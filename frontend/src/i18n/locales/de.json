@@ -166,7 +166,8 @@
     "inputLabel": "Dateien auswählen",
     "saved": "Gespeichert",
     "iosSaveHint": "Tippe im Safari-Fenster auf „Laden“",
-    "saveAgainConfirm": "Gerade gespeichert. Erneut laden?"
+    "saveAgainConfirm": "Gerade gespeichert. Erneut laden?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Text teilen",
@@ -788,5 +789,8 @@
   },
   "common": {
     "newFeature": "Neu"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

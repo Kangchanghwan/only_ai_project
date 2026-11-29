@@ -166,7 +166,8 @@
     "inputLabel": "Välj filer",
     "saved": "Sparad",
     "iosSaveHint": "Tryck på ”Hämta” i Safari-rutan",
-    "saveAgainConfirm": "Nyss sparad. Hämta igen?"
+    "saveAgainConfirm": "Nyss sparad. Hämta igen?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Dela text",
@@ -661,5 +662,8 @@
   },
   "common": {
     "newFeature": "Ny"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

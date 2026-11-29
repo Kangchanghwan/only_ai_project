@@ -9,14 +9,19 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useTheme } from '../composables/useTheme'
-import { editorKindOf, extOf, baseNameOf, savedName } from '../utils/editTarget'
+import { editorKindOf, mediaToolOf, markMediaEditSeen, extOf, baseNameOf, savedName } from '../utils/editTarget'
 import { createEditorClient } from '../services/editorClient'
+import { isPhone } from '../utils/isPhone'
+import { trackEvent } from '../utils/analytics'
 
 const props = defineProps({
-  file: { type: Object, required: true },
+  // 사인(tool='sign')은 파일 없이 새로 만든다 (file=null)
+  file: { type: Object, default: null },
+  tool: { type: String, default: '' },
   scope: { type: String, default: null },
   // { maxBytes, getBytes(file)=>{name,bytes},
-  //   replace(current, File, scope)=>Promise<{ ok, next, removed }> }  원본 자리에 덮어쓴다 (src/services/editRoom.js)
+  //   replace(current, File, scope)=>Promise<{ ok, next, removed }>  원본 자리에 덮어쓴다 (hwp·office),
+  //   add(current|null, File, scope)=>Promise<{ ok }>  원본은 두고 새 파일로 올린다 (사진·영상·사인) } (src/services/editRoom.js)
   hooks: { type: Object, required: true },
   // 잠긴 파일은 복호화 전에는 이름을 모르므로, 방에서 알고 있는 원래 이름을 힌트로 받는다
   nameHint: { type: String, default: '' },
@@ -26,27 +31,36 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const MAX_EDIT_BYTES = 200 * 1024 * 1024 // 브라우저 메모리 보호
+const MAX_VIDEO_BYTES = 500 * 1024 * 1024
+const MEDIA_EXPORT_TIMEOUT = 10 * 60 * 1000 // 영상 변환은 오래 걸린다
 const STR = {
-  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: '파일이 커서 이 화면에서 수정할 수 없어요', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.' },
-  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: 'This file is too large to edit on this screen', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.' },
+  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: '파일이 커서 이 화면에서 수정할 수 없어요', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인' },
+  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: 'This file is too large to edit on this screen', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature' },
 }
 const i18n = useI18n()
 const s = computed(() => (String(i18n.locale?.value ?? '').startsWith('ko') ? STR.ko : STR.en))
 
-const kind = editorKindOf(props.nameHint || props.file.name) // 'hwp' | 'office'
+const fileName0 = props.nameHint || props.file?.name || ''
+const mediaTool = props.tool === 'sign' || !props.file ? 'sign' : mediaToolOf(fileName0) // 'photo' | 'video' | 'sign' | null
+const kind = mediaTool ? 'media' : editorKindOf(fileName0) // 'hwp' | 'office' | 'media'
+const isMedia = kind === 'media'
+const phoneDevice = isPhone()
+const maxBytes = mediaTool === 'video' ? MAX_VIDEO_BYTES : MAX_EDIT_BYTES
 const ORIGINS = {
   hwp: import.meta.env.VITE_HWP_EDITOR_ORIGIN || 'https://hwp.clipboardapp.org',
   office: import.meta.env.VITE_OFFICE_EDITOR_ORIGIN || 'https://office.clipboardapp.org',
+  media: import.meta.env.VITE_MEDIA_EDITOR_ORIGIN || 'https://media.clipboardapp.org',
 }
 const origin = String(ORIGINS[kind]).replace(/\/+$/, '')
 const { currentTheme } = useTheme()
 const initialTheme = currentTheme.value === 'light' ? 'light' : 'dark'
-const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}`
+const langParam = String(i18n.locale?.value ?? '').startsWith('ko') ? 'ko' : 'en'
+const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}` : '')
 
-const name = ref(props.nameHint || props.file.name)
+const name = ref(fileName0 || (isMedia && mediaTool === 'sign' ? s.value.signTitle : ''))
 // 덮어쓴 뒤의 "지금 파일" (잠긴 파일·확장자 변환은 저장할 때 새 항목이 생기고 원본은 지운다)
 let current = props.file
-const phase = ref((props.file.size || 0) > MAX_EDIT_BYTES ? 'error' : 'loading') // loading | ready | error
+const phase = ref((props.file?.size || 0) > maxBytes ? 'error' : 'loading') // loading | ready | error
 const errorText = ref(phase.value === 'error' ? STR.ko.tooBig : '') // 아래에서 현재 언어로 바꿔 쓴다
 const tooBig = phase.value === 'error'
 const stepText = ref('')
@@ -78,6 +92,8 @@ const barStyle = computed(() => {
 })
 
 const origExt = extOf(name.value)
+const progressPct = ref(null)
+const working = ref(false)
 const downloadItems = computed(() => {
   if (kind !== 'hwp') return [{ key: 'orig', label: s.value.dl, format: null }]
   const hwp = { key: 'hwp', label: s.value.dlHwp, format: 'hwp' }
@@ -87,6 +103,12 @@ const downloadItems = computed(() => {
 
 async function boot() {
   try {
+    if (mediaTool === 'sign') { // 파일 없이 새로 만들기: ready 만 기다린다
+      try { await client.whenReady() } catch { return fail(s.value.fail) }
+      dirty.value = false
+      phase.value = 'ready'
+      return
+    }
     const f = props.hooks.getBytes(props.file)
     stepText.value = s.value.fileBusy
     const ready = client.whenReady()
@@ -94,7 +116,7 @@ async function boot() {
     f.catch(() => {})
     let got
     try { got = await f } catch { return fail(s.value.failFile) }
-    if (got.bytes.byteLength > MAX_EDIT_BYTES) { return fail(s.value.tooBig) }
+    if (got.bytes.byteLength > maxBytes) { return fail(s.value.tooBig) }
     name.value = got.name || name.value
     stepText.value = ''
     try { await ready } catch { return fail(s.value.fail) }
@@ -112,10 +134,12 @@ async function boot() {
 
 function setup() {
   const make = props.clientFactory || ((o) => createEditorClient(o))
-  client = make({ getWindow: () => frameEl.value?.contentWindow || null, origin })
+  client = make({ getWindow: () => frameEl.value?.contentWindow || null, origin, ...(isMedia ? { timeouts: { export: MEDIA_EXPORT_TIMEOUT } } : {}) })
+  if (isMedia) { markMediaEditSeen(); trackEvent('media_edit_open', { tool: mediaTool }) }
   unsubs.push(
     client.on('ready', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('chrome', (d) => { if (d?.chrome) chrome.value = d.chrome }),
+    client.on('progress', (d) => { const p = Number(d?.pct); progressPct.value = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; working.value = !busy.value || progressPct.value !== 100 ? true : working.value }),
     client.on('dirty', (d) => { dirty.value = !!d?.dirty }),
     client.on('saveRequest', () => { if (phase.value === 'ready') uploadToRoom() }), // 편집기 안 Ctrl/Cmd+S = 덮어쓰기 저장
     client.on('error', () => { fail(s.value.engineDown) }),
@@ -146,7 +170,48 @@ async function exportDoc(format) {
 }
 const converted = (ext) => (kind === 'office' && ext && ext !== origExt ? s.value.saveAs(ext) + ' · ' : '')
 
+const pad2 = (n) => String(n).padStart(2, '0')
+function mediaOutName(ext) {
+  if (mediaTool === 'sign') {
+    const d = new Date()
+    return `signature-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.${ext || 'png'}`
+  }
+  return `${baseNameOf(name.value)}-edited.${ext || origExt}`
+}
+
+// 사진·영상·사인: 원본은 두고 방에 새 파일로 올린다
+async function addToRoom() {
+  if (busy.value) return
+  menuOpen.value = false
+  busy.value = true
+  working.value = true
+  progressPct.value = null
+  setMsg(s.value.working(null))
+  try {
+    let out
+    try { out = await exportDoc(undefined) } catch { setMsg(s.value.exfail); return }
+    const up = mediaOutName(out.ext)
+    const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
+    if (f.size > props.hooks.maxBytes) { setMsg(s.value.upfail); return }
+    setMsg(s.value.upping)
+    const r = await props.hooks.add(current, f, props.scope)
+    if (r && r.ok) {
+      setMsg(s.value.upNewOk + up)
+      trackEvent('media_edit_save', { tool: mediaTool, method: 'room' })
+      try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
+    } else {
+      setMsg(r && r.code === 'LOCK' ? s.value.lockOff : s.value.upfail)
+    }
+  } catch {
+    setMsg(s.value.upfail)
+  } finally {
+    busy.value = false
+    working.value = false
+  }
+}
+
 async function uploadToRoom() {
+  if (isMedia) return addToRoom()
   if (busy.value) return
   menuOpen.value = false
   busy.value = true
@@ -178,9 +243,11 @@ async function downloadAs(format) {
   if (busy.value) return
   menuOpen.value = false
   busy.value = true
+  if (isMedia) { working.value = true; progressPct.value = null; setMsg(s.value.working(null)) }
   try {
     const out = await exportDoc(format || undefined)
-    triggerDownload(out.bytes, `${baseNameOf(name.value) || 'document'}.${out.ext}`, out.mime)
+    triggerDownload(out.bytes, isMedia ? mediaOutName(out.ext) : `${baseNameOf(name.value) || 'document'}.${out.ext}`, out.mime)
+    if (isMedia) { setMsg(''); trackEvent('media_edit_save', { tool: mediaTool, method: 'download' }) }
     const note = converted(out.ext)
     if (note) setMsg(note.replace(/ · $/, ''))
     try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
@@ -188,6 +255,7 @@ async function downloadAs(format) {
     setMsg(s.value.exfail)
   } finally {
     busy.value = false
+    working.value = false
   }
 }
 
@@ -238,13 +306,13 @@ onBeforeUnmount(() => {
     <div class="fe-bar" :style="barStyle" data-testid="edit-bar">
       <span class="fe-name" :title="name" data-testid="edit-name">{{ name }}</span>
       <span v-if="dirty" class="fe-dot" data-testid="edit-dirty">{{ s.changed }}</span>
-      <span class="fe-msg" role="status" data-testid="edit-msg">{{ barMsg }}</span>
+      <span class="fe-msg" role="status" data-testid="edit-msg">{{ working && isMedia ? s.working(progressPct) : barMsg }}</span>
       <div class="fe-actions">
         <button v-if="phase === 'ready'" type="button" class="fe-g" aria-haspopup="menu" :aria-expanded="menuOpen" data-testid="edit-save" @click="menuOpen = !menuOpen">{{ s.save }}</button>
         <button type="button" class="fe-g fe-gi" :aria-label="s.close" :title="s.close" data-testid="edit-close" @click="requestClose">✕</button>
       </div>
       <div v-if="menuOpen" class="fe-menu" role="menu" data-testid="edit-menu">
-        <button type="button" role="menuitem" class="fe-primary-item" data-testid="edit-upload" :disabled="busy" @click="uploadToRoom">{{ s.up }}</button>
+        <button type="button" role="menuitem" class="fe-primary-item" data-testid="edit-upload" :disabled="busy" @click="uploadToRoom">{{ isMedia ? s.upNew : s.up }}</button>
         <button v-for="it in downloadItems" :key="it.key" type="button" role="menuitem" :data-testid="'edit-dl-' + it.key" :disabled="busy" @click="downloadAs(it.format)">{{ it.label }}</button>
       </div>
     </div>

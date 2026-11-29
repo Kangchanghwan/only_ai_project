@@ -166,7 +166,8 @@
     "inputLabel": "Fájlok kiválasztása",
     "saved": "Mentve",
     "iosSaveHint": "Koppints a Safari ablakában a „Letöltés” gombra",
-    "saveAgainConfirm": "Épp most mentetted. Letöltöd újra?"
+    "saveAgainConfirm": "Épp most mentetted. Letöltöd újra?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Szöveg megosztása",
@@ -661,5 +662,8 @@
   },
   "common": {
     "newFeature": "Új"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

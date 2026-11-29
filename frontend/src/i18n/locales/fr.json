@@ -166,7 +166,8 @@
     "inputLabel": "Choisir des fichiers",
     "saved": "Enregistré",
     "iosSaveHint": "Touchez « Télécharger » dans la fenêtre Safari",
-    "saveAgainConfirm": "Fichier déjà enregistré. Le télécharger à nouveau ?"
+    "saveAgainConfirm": "Fichier déjà enregistré. Le télécharger à nouveau ?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Partager le texte",
@@ -788,5 +789,8 @@
   },
   "common": {
     "newFeature": "Nouveau"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

@@ -7,7 +7,7 @@ import FileQRCodeModal from './FileQRCodeModal.vue'
 import SenderLabel from './SenderLabel.vue'
 import FileTypeIcon from './icons/FileTypeIcon.vue'
 import { trackEvent } from '../utils/analytics'
-import { isEditableName } from '../utils/editTarget'
+import { canEditOn, mediaBadgeFor } from '../utils/editTarget'
 import { isPhone } from '../utils/isPhone'
 import { trackStoreFallback } from '../utils/storeFallback'
 import { useScopeAccent } from '../composables/useScopeAccent'
@@ -168,7 +168,8 @@ function handleSheetDownload(event) {
 
 // 한글·오피스 파일(폰 제외)은 이름을 누르면 수정이 열린다 (행의 나머지 부분은 기존처럼 선택 토글)
 const phone = isPhone()
-const canEdit = computed(() => !phone && isEditableName(props.file.name))
+const canEdit = computed(() => canEditOn(props.file.name, phone))
+const showNewBadge = computed(() => canEdit.value && mediaBadgeFor(props.file.name))
 const editLabel = computed(() => (String(locale?.value ?? '').startsWith('ko') ? '수정' : 'Edit'))
 function onNameClick(event) {
   if (!canEdit.value) return
@@ -337,6 +338,7 @@ async function handleShare(event) {
             >
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span class="text-sm font-medium">{{ editLabel }}</span>
+              <span v-if="showNewBadge" class="ml-1 px-1.5 text-[10px] font-extrabold bg-ink text-on-ink" data-testid="edit-new-badge">{{ t('file.newFeature') }}</span>
             </button>
             <button
               class="sheet-download w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"

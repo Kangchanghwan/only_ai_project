@@ -166,7 +166,8 @@
     "inputLabel": "Выбрать файлы",
     "saved": "Сохранено",
     "iosSaveHint": "Нажмите «Загрузить» в окне Safari",
-    "saveAgainConfirm": "Файл только что сохранён. Скачать ещё раз?"
+    "saveAgainConfirm": "Файл только что сохранён. Скачать ещё раз?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Поделиться текстом",
@@ -661,5 +662,8 @@
   },
   "common": {
     "newFeature": "Новое"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

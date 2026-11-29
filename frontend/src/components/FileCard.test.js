@@ -224,7 +224,7 @@ describe('수정(편집기) 진입', () => {
   })
   it('대상이 아니면 지금 동작 그대로 (선택 토글)', async () => {
     setPhone(false)
-    mountCard()
+    mountCard({ file: { ...doc, name: 'notes.txt' } })
     await wrapper.get('[data-testid="file-name"]').trigger('click')
     expect(wrapper.emitted('edit-file')).toBeUndefined()
   })
@@ -254,7 +254,7 @@ describe('수정(편집기) 진입', () => {
     expect(findSheet().find('.sheet-edit').exists()).toBe(false)
     wrapper.unmount()
     setPhone(false)
-    mountCard()
+    mountCard({ file: { ...doc, name: 'notes.txt' } })
     await wrapper.find('[aria-label="file.moreActions"]').trigger('click')
     expect(findSheet().find('.sheet-edit').exists()).toBe(false)
   })

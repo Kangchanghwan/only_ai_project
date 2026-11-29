@@ -112,6 +112,7 @@ const emit = defineEmits([
   'upload-files',
   'download-file',
   'edit-file',
+  'open-sign',
   'download-parallel',
   'copy-selected-to-clipboard',
   'delete-file',
@@ -408,6 +409,7 @@ watch(
                     @share-text="$emit('share-text', $event)"
                     @upload-files="$emit('upload-files', $event)"
                     @paste-content="$emit('paste-content')"
+                    @open-sign="$emit('open-sign')"
                   />
                 </template>
               </FileGallery>

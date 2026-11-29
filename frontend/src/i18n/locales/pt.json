@@ -166,7 +166,8 @@
     "inputLabel": "Escolher arquivos",
     "saved": "Salvo",
     "iosSaveHint": "Toque em 'Transferir' na janela do Safari",
-    "saveAgainConfirm": "Você acabou de salvar. Baixar de novo?"
+    "saveAgainConfirm": "Você acabou de salvar. Baixar de novo?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Compartilhar texto",
@@ -788,5 +789,8 @@
   },
   "common": {
     "newFeature": "Novo"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

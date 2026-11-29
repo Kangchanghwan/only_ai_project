@@ -26,14 +26,15 @@ function fakeClientFactory(opts = {}) {
 }
 
 let wrapper, client
-async function mountSheet({ file = { name: 'a.docx', roomId: 'r1', size: 100 }, upload, replace, client: cl, getBytes } = {}) {
+async function mountSheet({ file = { name: 'a.docx', roomId: 'r1', size: 100 }, upload, replace, client: cl, getBytes, add, tool } = {}) {
   client = cl || fakeClientFactory()
   const hooks = {
     maxBytes: 5 * 1024 ** 3,
     getBytes: getBytes || vi.fn(async () => ({ name: file.name, bytes: new ArrayBuffer(10) })),
+    add: add || vi.fn(async () => ({ ok: true })),
     replace: replace || vi.fn(async (cur, f, scope) => ({ ok: await (upload || (async () => true))(f, scope), next: cur, removed: true })),
   }
-  wrapper = mount(FileEditSheet, { props: { file, scope: 'ip', hooks, clientFactory: () => client }, attachTo: document.body })
+  wrapper = mount(FileEditSheet, { props: { file, tool, scope: 'ip', hooks, clientFactory: () => client }, attachTo: document.body })
   await flushPromises()
   return hooks
 }
@@ -196,3 +197,53 @@ describe('FileEditSheet', () => {
     } finally { vi.useRealTimers() }
   })
 })
+
+describe('FileEditSheet media', () => {
+  it('사진: tool/device/lang 주소, open 뒤 저장 메뉴는 새 파일로 올리기 → add (원본 -edited 이름, replace 미호출)', async () => {
+    const file = { name: '여행 사진.jpg', roomId: 'r1', size: 100 }
+    const hooks = await mountSheet({ file, client: fakeClientFactory({ ext: 'jpg' }) })
+    expect(wrapper.get('[data-testid=edit-frame]').attributes('src')).toMatch(/^https:\/\/media\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&tool=photo&device=(phone|desktop)&lang=ko$/)
+    expect(client.calls[0][0]).toBe('open')
+    await wrapper.get('[data-testid=edit-save]').trigger('click')
+    expect(wrapper.get('[data-testid=edit-upload]').text()).toBe('방에 새 파일로 올리기')
+    await wrapper.get('[data-testid=edit-upload]').trigger('click')
+    await flushPromises()
+    const [cur, f, scope] = hooks.add.mock.calls[0]
+    expect(cur).toEqual(file)
+    expect(f.name).toBe('여행 사진-edited.jpg')
+    expect(scope).toBe('ip')
+    expect(hooks.replace).not.toHaveBeenCalled()
+    expect(client.markSaved).toHaveBeenCalledOnce()
+    expect(localStorage.getItem('cs.mediaEditSeen')).toBe('1')
+  })
+  it('사인: open/getBytes 없이 ready 만 기다리고, 내보내면 signature-날짜.png 로 add(null)', async () => {
+    const hooks = await mountSheet({ file: null, tool: 'sign', client: fakeClientFactory({ ext: 'png' }) })
+    expect(hooks.getBytes).not.toHaveBeenCalled()
+    expect(client.open).not.toHaveBeenCalled()
+    expect(wrapper.get('[data-testid=edit-frame]').attributes('src')).toContain('tool=sign')
+    expect(wrapper.find('[data-testid=edit-loading]').exists()).toBe(false)
+    client.emit('dirty', { dirty: true })
+    await flushPromises()
+    expect(wrapper.find('[data-testid=edit-dirty]').exists()).toBe(true)
+    await wrapper.get('[data-testid=edit-save]').trigger('click')
+    await wrapper.get('[data-testid=edit-upload]').trigger('click')
+    await flushPromises()
+    const [cur, f] = hooks.add.mock.calls[0]
+    expect(cur).toBeNull()
+    expect(f.name).toMatch(/^signature-\d{8}-\d{4}\.png$/)
+  })
+  it('progress 이벤트를 바에 처리 중 NN% 로 보여 준다', async () => {
+    await mountSheet({ file: { name: 'a.png', roomId: 'r1', size: 1 } })
+    client.emit('progress', { pct: 42, label: 'x' })
+    await flushPromises()
+    expect(wrapper.get('[data-testid=edit-msg]').text()).toBe('처리 중 42%')
+  })
+  it('영상은 500MB 까지, 사진은 200MB 초과면 열지 않는다', async () => {
+    await mountSheet({ file: { name: 'a.mp4', roomId: 'r1', size: 300 * 1024 * 1024 } })
+    expect(wrapper.find('[data-testid=edit-error]').exists()).toBe(false)
+    wrapper.unmount()
+    await mountSheet({ file: { name: 'a.jpg', roomId: 'r1', size: 300 * 1024 * 1024 } })
+    expect(wrapper.find('[data-testid=edit-error]').exists()).toBe(true)
+  })
+})
+

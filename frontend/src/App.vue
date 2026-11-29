@@ -1038,6 +1038,11 @@ async function handleCopyImage(imageUrl) {
 const FileEditSheet = defineAsyncComponent(() => import('./components/FileEditSheet.vue'))
 const editSheet = ref(null)
 
+async function handleOpenSign() {
+  const { createEditRoomHooks } = await import('./services/editRoom.js')
+  editSheet.value = { file: null, tool: 'sign', scope: shareScope.scope.value, nameHint: '', hooks: makeEditHooks(createEditRoomHooks) }
+}
+
 async function handleEditFile(file) {
   const { createEditRoomHooks } = await import('./services/editRoom.js')
   editSheet.value = {
@@ -1045,14 +1050,18 @@ async function handleEditFile(file) {
     // 공유 범위('prv:<roomId>')를 넘긴다. App 의 scopeForRoom 은 알림 대상(roomId 그대로)이라 그룹·1:1 방 저장이 실패했다
     scope: roomManager.scopeForRoom(file.roomId),
     nameHint: file.locked ? (lockState.nameFor(file.roomId, file.name) || '') : file.name,
-    hooks: createEditRoomHooks({
-      lockState,
-      files: () => fileManager.files.value,
-      upload: (f, scope, lock) => uploadFiles([f], scope, lock),
-      remove: async (f) => { await fileManager.deleteFile(f.roomId, f.name); publishFileDeleted(f) },
-      isPrivate: (scope) => isPrivateScope(scope),
-    }),
+    hooks: makeEditHooks(createEditRoomHooks),
   }
+}
+
+function makeEditHooks(createEditRoomHooks) {
+  return createEditRoomHooks({
+    lockState,
+    files: () => fileManager.files.value,
+    upload: (f, scope, lock) => uploadFiles([f], scope, lock),
+    remove: async (f) => { await fileManager.deleteFile(f.roomId, f.name); publishFileDeleted(f) },
+    isPrivate: (scope) => isPrivateScope(scope),
+  })
 }
 
 async function handleDownloadFile(file) {
@@ -1826,6 +1835,7 @@ onUnmounted(() => {
         @clear-all-texts="handleClearAllTexts"
         @copy-text="handleCopyText"
         @paste-content="handlePasteContent"
+        @open-sign="handleOpenSign"
         :prefill-text="prefillText"
         @share-text="handleShareText"
         :uploads="notification.uploads.value"
@@ -1901,7 +1911,7 @@ onUnmounted(() => {
         @close="groupRooms.closeLegacy" @create="groupRooms.createFromLegacy" />
       <GroupJoinSheet :sheet="groupRooms.joinSheet.value" @confirm="groupRooms.confirmJoin" @cancel="groupRooms.cancelJoin" />
 
-      <FileEditSheet v-if="editSheet" :file="editSheet.file" :scope="editSheet.scope" :hooks="editSheet.hooks" :name-hint="editSheet.nameHint" @close="editSheet = null" />
+      <FileEditSheet v-if="editSheet" :file="editSheet.file" :tool="editSheet.tool" :scope="editSheet.scope" :hooks="editSheet.hooks" :name-hint="editSheet.nameHint" @close="editSheet = null" />
 
       <!-- 모바일 Share Sheet 공유 확인 시트 -->
       <ShareConfirmSheet

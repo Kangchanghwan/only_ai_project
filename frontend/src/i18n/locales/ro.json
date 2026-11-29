@@ -166,7 +166,8 @@
     "inputLabel": "Alege fișiere",
     "saved": "Salvat",
     "iosSaveHint": "Atinge „Descarcă” în fereastra Safari",
-    "saveAgainConfirm": "Tocmai ai salvat fișierul. Îl descarci din nou?"
+    "saveAgainConfirm": "Tocmai ai salvat fișierul. Îl descarci din nou?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Partajează text",
@@ -661,5 +662,8 @@
   },
   "common": {
     "newFeature": "Nou"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

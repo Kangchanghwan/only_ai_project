@@ -166,7 +166,8 @@
     "inputLabel": "Wybierz pliki",
     "saved": "Zapisano",
     "iosSaveHint": "Dotknij „Pobierz” w oknie Safari",
-    "saveAgainConfirm": "Właśnie zapisano. Pobrać ponownie?"
+    "saveAgainConfirm": "Właśnie zapisano. Pobrać ponownie?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Udostępnij tekst",
@@ -661,5 +662,8 @@
   },
   "common": {
     "newFeature": "Nowość"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

@@ -166,7 +166,8 @@
     "inputLabel": "انتخاب فایل‌ها",
     "saved": "ذخیره شد",
     "iosSaveHint": "در پنجرهٔ Safari روی «دانلود» بزنید",
-    "saveAgainConfirm": "همین الان ذخیره شد. دوباره دانلود شود؟"
+    "saveAgainConfirm": "همین الان ذخیره شد. دوباره دانلود شود؟",
+    "newFeature": "New"
   },
   "text": {
     "share": "اشتراک‌گذاری متن",
@@ -661,5 +662,8 @@
   },
   "common": {
     "newFeature": "جدید"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

@@ -48,6 +48,23 @@ export function createEditRoomHooks({ lockState, files, upload, remove, isPrivat
       try { await remove(current) } catch { removed = false }
       return { ok: true, next: added || { ...current, name: stored, locked: !!current.locked }, removed }
     },
+    /**
+     * 원본은 그대로 두고 새 파일로만 올린다 (사진·영상·사인). 잠금 규칙은 replace 와 같다.
+     * current 가 없으면(사인) 현재 범위로 올린다: 범위 규칙(1:1/그룹은 방 키 잠금, 그 외 평문)을 따른다.
+     * 반환: { ok } 또는 { ok:false, code:'LOCK' }
+     */
+    async add(current, file, scope) {
+      let lock = false
+      if (isPrivate(scope)) lock = undefined
+      else if (current && current.locked) {
+        let meta = null
+        try { meta = await lockedMeta(current.roomId, current.name) } catch { meta = null }
+        lock = await lockFromKeyring(lockState, meta && meta.salt)
+        if (!lock) return { ok: false, code: 'LOCK' }
+      }
+      const ok = await upload(file, scope, lock)
+      return ok ? { ok: true } : { ok: false }
+    },
     async getBytes(file) {
       if (file.locked) {
         const entry = await prepareLockedEntry({ roomId: file.roomId, id: file.name, lockState })

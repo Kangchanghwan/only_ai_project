@@ -166,7 +166,8 @@
     "inputLabel": "Bestanden kiezen",
     "saved": "Opgeslagen",
     "iosSaveHint": "Tik in het Safari-venster op 'Download'",
-    "saveAgainConfirm": "Net opgeslagen. Opnieuw downloaden?"
+    "saveAgainConfirm": "Net opgeslagen. Opnieuw downloaden?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Tekst delen",
@@ -661,5 +662,8 @@
   },
   "common": {
     "newFeature": "Nieuw"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

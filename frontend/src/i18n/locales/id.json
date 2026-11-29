@@ -166,7 +166,8 @@
     "inputLabel": "Pilih file",
     "saved": "Tersimpan",
     "iosSaveHint": "Ketuk 'Unduh' di jendela Safari",
-    "saveAgainConfirm": "Baru saja disimpan. Unduh lagi?"
+    "saveAgainConfirm": "Baru saja disimpan. Unduh lagi?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Bagikan Teks",
@@ -788,5 +789,8 @@
   },
   "common": {
     "newFeature": "Baru"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }
