@@ -13,6 +13,9 @@ import { inviteErrorText } from './usePairFlow.js'
 
 export const QR_FALLBACK_FLAG = 'cs_qr_fallback_sent'
 export const QR_ROSTER_TIMEOUT_MS = 5000
+// ALREADY_PAIRED일 때 저장된 방이 다시 붙기를 기다리는 간격과 최대 횟수
+export const QR_PAIRED_POLL_MS = 500
+export const QR_PAIRED_POLL_MAX = 8
 
 /** 연결 세션 종료 사유 → 측정 값 */
 export function resultOfReason(reason) {
@@ -80,6 +83,18 @@ export function useQrArrival({
     try { notifyRoomOpen(roomId, toSocketId) } catch { /* 알림 실패 무시 */ }
   }
 
+  /** 서버는 이미 연결됐다는데 내 방 목록이 아직 안 붙었을 때: 같은 방이 보일 때까지 잠깐 기다린다 (없으면 null) */
+  async function waitPairedRoom(socketId) {
+    for (let i = 0; i < QR_PAIRED_POLL_MAX; i++) {
+      const st = getPairStates()?.[socketId]
+      if (st?.state === 'paired' && st.roomId) return st.roomId
+      await new Promise((resolve) => setTimer(resolve, QR_PAIRED_POLL_MS))
+      if (!link) return null // 중간에 끝났다
+    }
+    const st = getPairStates()?.[socketId]
+    return st?.state === 'paired' && st.roomId ? st.roomId : null
+  }
+
   /** 꼬리표가 맞는 내 방 ID (없으면 null) */
   async function findTaggedRoom(x, r) {
     let ids = []
@@ -140,6 +155,16 @@ export function useQrArrival({
     if (!res?.ok || !res.sessionId) {
       pinned.value = null
       const code = res?.code
+      if (code === 'ALREADY_PAIRED') {
+        // 새로 연 폰은 저장된 방이 아직 붙기 전이라 서버만 먼저 안다: 방을 찾아 연다
+        const roomId = await waitPairedRoom(target.socketId)
+        if (roomId) {
+          openRoom(roomId)
+          safeNotifyRoomOpen(roomId, target.socketId)
+          finish('room_ok')
+          return
+        }
+      }
       if (code === 'TARGET_NOT_FOUND') { notify.showError(t('qrLink.notFound')); finish('not_found'); return }
       notify.showError(inviteErrorText(code, t))
       finish(code === 'COOLDOWN' || code === 'BLOCKED' ? 'declined' : 'error')

@@ -71,6 +71,15 @@ describe('RoomScreen.vue', () => {
       expect(document.body.querySelector('[data-testid="phone-connect-sheet"]')).not.toBeNull()
       w.unmount()
     })
+    it('비공개 방 범위로 바뀌면 휴대폰 초대 시트가 닫힌다', async () => {
+      i18n.global.locale.value = 'ko'
+      const w = mount(RoomScreen, { props: { ...defaultProps, mySocketId: 'me', myIdentity: me.identity, ipRoomDevices: [me, other] }, attachTo: document.body, global: { plugins: [i18n], stubs: stubCC } })
+      await w.find('[data-testid="cc"]').trigger('click')
+      expect(document.body.querySelector('[data-testid="phone-connect-sheet"]')).not.toBeNull()
+      await w.setProps({ scope: 'prv:prv-1' })
+      expect(document.body.querySelector('[data-testid="phone-connect-sheet"]')).toBeNull()
+      w.unmount()
+    })
   })
 
   describe('도움말 창 안의 안내·소개·푸터', () => {
