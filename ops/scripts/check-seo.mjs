@@ -19,7 +19,7 @@ const llms = readFileSync(join(PUB, 'llms.txt'), 'utf8')
 const llmsUrls = [...new Set([...llms.matchAll(/\((https:\/\/www\.clipboardapp\.org[^)\s]*)\)/g)].map(m => m[1]))]
 
 // SPA가 렌더링하는 경로 (정적 파일 아님)
-const SPA = new Set([`${ORIGIN}/`, `${ORIGIN}/en/`, `${ORIGIN}/ja/`, `${ORIGIN}/ru/`])
+const SPA = new Set([`${ORIGIN}/`, `${ORIGIN}/en/`, `${ORIGIN}/ja/`, `${ORIGIN}/ru/`, `${ORIGIN}/zh/`, `${ORIGIN}/vi/`])
 
 const fileFor = (url) => {
   let p = url.replace(ORIGIN, '')

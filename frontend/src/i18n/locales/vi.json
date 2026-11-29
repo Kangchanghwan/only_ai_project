@@ -294,8 +294,8 @@
     "more3": "Phím tắt: Ctrl+V dán để gửi · Ctrl+Enter gửi văn bản đã gõ · Ctrl+C sao chép một tệp đã chọn (dùng ⌘ thay cho Ctrl trên Mac)"
   },
   "seo": {
-    "title": "Clipboard Trực Tuyến – Chia Sẻ Văn Bản & Tệp Giữa Điện Thoại, PC",
-    "description": "Clipboard trực tuyến miễn phí, không tài khoản, không ứng dụng. Cùng Wi-Fi tự kết nối, chia sẻ văn bản, ảnh chụp màn hình và tệp ngay lập tức. Xóa khi rời đi."
+    "title": "Clipboard online - chuyển file điện thoại sang máy tính",
+    "description": "Clipboard online miễn phí, không cần đăng ký hay cài app. Chuyển file, ảnh, văn bản từ điện thoại sang máy tính qua cùng Wi-Fi. Tự xóa khi rời đi."
   },
   "landing": {
     "headline": "Clipboard trực tuyến giữa điện thoại và PC của bạn",
@@ -410,7 +410,11 @@
     "selectAllHint": "Chọn tất cả tệp",
     "deselectAllHint": "Bỏ chọn tất cả tệp",
     "downloadHint": "Tải các tệp đã chọn trong một ZIP (trên 200MB tải riêng)",
-    "qrCodeHint": "Tạo mã QR cho các tệp đã chọn"
+    "qrCodeHint": "Tạo mã QR cho các tệp đã chọn",
+    "error": "Đã xảy ra lỗi",
+    "invalidLink": "Liên kết không hợp lệ. Vui lòng kiểm tra lại URL.",
+    "pageLoadError": "Đã xảy ra lỗi khi tải trang",
+    "backToMain": "Về trang chính"
   },
   "pair": {
     "button": "Kết nối trong phòng",
@@ -424,11 +428,73 @@
     "checking": "Đang kiểm tra",
     "peerChecking": "Đang chờ bên kia",
     "request": {
-      "title": "Yêu cầu kết nối phòng"
+      "title": "Yêu cầu kết nối phòng",
+      "body": "Nếu bạn chấp nhận, cả hai sẽ kiểm tra hình ảnh có khớp không, rồi một phòng riêng cho hai người sẽ mở ra.",
+      "sameNetwork": "Cùng mạng",
+      "otherNetwork": "Khác mạng",
+      "decline": "Từ chối",
+      "accept": "Chấp nhận",
+      "block": "Không nhận yêu cầu từ thiết bị này trong lần truy cập này",
+      "announce": "{name} muốn kết nối trong một phòng",
+      "compare": "Khớp thì chấp nhận, không khớp thì từ chối"
     },
     "otherNetworkLine": "Còn {n} thiết bị ở mạng khác",
     "otherNetworkShow": "Xem",
-    "otherNetworkHide": "Ẩn"
+    "otherNetworkHide": "Ẩn",
+    "pending": "Đang chờ họ chấp nhận",
+    "unknownDevice": "Thiết bị không xác định",
+    "confirm": {
+      "title": "Kiểm tra cả hai màn hình hiện cùng hình ảnh",
+      "preparing": "Đang chuẩn bị…",
+      "waiting": "Đang chờ thiết bị kia",
+      "different": "Khác",
+      "same": "Giống",
+      "sameInline": "Hình ảnh khớp với {name}",
+      "askSame": "Có giống hình trên màn hình của họ không?",
+      "doneWaitingAccept": "Đã xác nhận · đang chờ họ chấp nhận",
+      "doneWaitingPeer": "Đã xác nhận · đang chờ họ xác nhận"
+    },
+    "connected": "Đã kết nối với {name}",
+    "ended": {
+      "mismatch": "Hình ảnh không khớp nên kết nối đã bị hủy. Vui lòng thử lại.",
+      "declined": "Họ đã từ chối yêu cầu",
+      "cancelled": "Họ đã hủy yêu cầu",
+      "expired": "Yêu cầu đã hết thời gian",
+      "peerLeft": "Họ đã rời đi nên kết nối bị hủy",
+      "failed": "Không kết nối được. Vui lòng thử lại."
+    },
+    "errors": {
+      "COOLDOWN": "Họ vừa từ chối. Hãy thử lại sau giây lát",
+      "TOO_MANY": "Có quá nhiều yêu cầu đang xử lý",
+      "BLOCKED": "Thiết bị này không nhận yêu cầu",
+      "TARGET_NOT_FOUND": "Thiết bị đó không còn trong danh sách",
+      "ALREADY_PAIRED": "Đã kết nối với thiết bị này",
+      "RATE_LIMITED": "Quá nhiều yêu cầu. Hãy thử lại sau giây lát",
+      "TIMEOUT": "Máy chủ không phản hồi. Vui lòng thử lại",
+      "generic": "Không gửi được yêu cầu",
+      "leaveFailed": "Không ngắt kết nối được. Vui lòng thử lại",
+      "noRoom": "Phòng này không khả dụng"
+    },
+    "tabTitle": "Phòng với {name}",
+    "stripTitle": "Phòng với {name}",
+    "stripNote": "Tệp và văn bản ở đây chỉ hai bạn thấy và được mã hóa tự động",
+    "statusOnline": "Trực tuyến",
+    "statusLeft": "Đã rời",
+    "leave": "Rời phòng",
+    "leaveConfirmTitle": "Rời phòng này?",
+    "leaveConfirmBody": "Tệp và văn bản trong phòng sẽ biến mất khỏi màn hình này. Bạn cần kết nối lại để xem chúng.",
+    "uploadHint": "Cũng có thể kéo và thả, và được mã hóa tự động",
+    "peerLeftNotice": "Họ đã kết thúc kết nối",
+    "reconnect": "Kết nối lại",
+    "peerLeftToast": "Họ đã rời phòng",
+    "unreadableText": "Văn bản không đọc được",
+    "otherNetworkGroup": "{n} thiết bị ở mạng khác",
+    "statusOffline": "Ngoại tuyến",
+    "statusConnecting": "Đang kết nối…",
+    "offlineUploadNote": "Họ có thể nhận khi trực tuyến (tệp được giữ tối đa 1 ngày)",
+    "offlineTextNote": "Bạn có thể gửi văn bản khi họ trực tuyến",
+    "expired": "Thẻ vào phòng đã hết hạn. Vui lòng kết nối lại",
+    "acceptNote": "Bạn sẽ kết nối khi họ chấp nhận"
   },
   "group": {
     "create": "Tạo phòng nhóm",
@@ -586,7 +652,56 @@
     "offConfirmYes": "Tắt",
     "reloadOff": "Khóa đã tắt khi tải lại trang. Nội dung gửi bây giờ sẽ không được khóa.",
     "reloadRelock": "Khóa lại",
-    "tag": "Đã khóa"
+    "tag": "Đã khóa",
+    "chipStart": "Khóa bằng mật khẩu",
+    "chipHint": "Tối thiểu 4 ký tự. Trong phiên này, tệp và văn bản bạn gửi vào không gian này sẽ được khóa ngay trên thiết bị của bạn trước khi gửi. Hãy báo mật khẩu cho người nhận qua kênh khác.",
+    "apply": "Bật khóa",
+    "settingUp": "Đang thiết lập…",
+    "passwordPlaceholder": "Mật khẩu",
+    "passwordTooShort": "Mật khẩu phải có ít nhất {min} ký tự.",
+    "confirmLabel": "Mật khẩu (không bắt buộc)",
+    "confirmPlaceholder": "Để trống để gửi không khóa",
+    "confirmHint": "Nếu bạn nhập, tệp và văn bản sẽ được khóa ngay trên thiết bị này trước khi gửi, và chỉ người có mật khẩu mới mở được. Nếu để trống, văn bản được giữ dạng thường trong 10 phút.",
+    "confirmAlreadyLocked": "Khóa đã bật cho Mọi người. Tệp bạn gửi sẽ được khóa bằng mật khẩu của bạn.",
+    "lockedFile": "Tệp đã khóa",
+    "hiddenName": "Chỉ người biết mật khẩu mới thấy tên tệp",
+    "unlockedHere": "Chỉ mở khóa trên thiết bị này",
+    "unlock": "Mở khóa",
+    "checking": "Đang kiểm tra mật khẩu…",
+    "decrypting": "Đang tải và mở khóa {percent}%",
+    "wrongPassword": "Sai mật khẩu · còn {count} lần thử",
+    "wrongPasswordNoCount": "Sai mật khẩu.",
+    "lockedOut": "Sai quá nhiều lần. Không thể tải tệp này nữa.",
+    "tooLargeForDevice": "Thiết bị này không thể nhận tệp đã khóa lớn hơn {size}. Hãy tải trên máy tính hoặc Chrome cho Android.",
+    "progress": {
+      "encrypting": "Đang khóa",
+      "uploading": "Đang tải lên"
+    },
+    "errors": {
+      "metaFailed": "Không tải được thông tin tệp đã khóa ({status})",
+      "unlockFailed": "Không mở được tệp đã khóa ({status})",
+      "setFailed": "Không bật được khóa. Vui lòng thử lại.",
+      "notFound": "Không tìm thấy tệp. Có thể tệp đã bị xóa.",
+      "downloadFailed": "Đã xảy ra sự cố khi tải xuống. Vui lòng thử lại.",
+      "deleteForbidden": "Chỉ người biết mật khẩu mới xóa được tệp này."
+    },
+    "sheetTitle": "Nhập mật khẩu",
+    "showPassword": "Hiện",
+    "hidePassword": "Ẩn",
+    "qrScan": "Quét để nhận tệp này mà không cần mật khẩu",
+    "qrHint": "Mã QR và liên kết này chứa khóa của tệp. Ai có chúng đều tải được mà không cần mật khẩu, nên chỉ cho người nhận xem. Chúng ngừng hoạt động khi tệp bị xóa hoặc sau một ngày.",
+    "qrNeedKey": "Hãy mở khóa bằng mật khẩu một lần để tạo mã QR.",
+    "qrFailed": "Không tạo được mã QR. Vui lòng thử lại.",
+    "qrPreparing": "Đang tạo mã QR…",
+    "link": {
+      "title": "Tệp đã khóa",
+      "loading": "Đang kiểm tra tệp…",
+      "done": "Đã lưu",
+      "again": "Tải lại",
+      "openApp": "Mở Clipboard Share",
+      "invalid": "Liên kết này không hợp lệ. Vui lòng quét lại mã QR.",
+      "expired": "Không tìm thấy tệp. Có thể đã hết hạn sau một ngày hoặc đã bị xóa."
+    }
   },
   "roster": {
     "findTitle": "Tìm thiết bị",
@@ -632,5 +747,16 @@
     "message": "Trang này bằng tiếng Hàn.",
     "link": "Xem bằng {language} →",
     "dismiss": "Đóng"
+  },
+  "pwa": {
+    "installLabel": "Cài đặt ứng dụng",
+    "installAria": "Cài đặt như một ứng dụng",
+    "guideTitle": "Thêm vào Màn hình chính",
+    "guideBenefit": "Mở thẳng từ màn hình chính, toàn màn hình",
+    "step1Phone": "Nhấn nút Chia sẻ ở cuối Safari",
+    "step1Tablet": "Nhấn nút Chia sẻ ở đầu Safari",
+    "step2": "Chọn \"Thêm vào Màn hình chính\"",
+    "step3": "Nhấn \"Thêm\" ở góc trên bên phải",
+    "close": "Đóng"
   }
 }

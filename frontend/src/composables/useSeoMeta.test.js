@@ -18,6 +18,8 @@ describe('canonicalFor', () => {
   it('/ja, /ru 경로는 각자의 canonical', () => {
     expect(canonicalFor('/ja/')).toBe('https://www.clipboardapp.org/ja/')
     expect(canonicalFor('/ru')).toBe('https://www.clipboardapp.org/ru/')
+    expect(canonicalFor('/zh/')).toBe('https://www.clipboardapp.org/zh/')
+    expect(canonicalFor('/vi/')).toBe('https://www.clipboardapp.org/vi/')
   })
 })
 

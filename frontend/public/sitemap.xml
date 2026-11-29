@@ -7,7 +7,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.clipboardapp.org/ja/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.clipboardapp.org/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.clipboardapp.org/zh/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.clipboardapp.org/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/" />
   </url>
   <url>
     <loc>https://www.clipboardapp.org/en/</loc>
@@ -16,7 +18,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.clipboardapp.org/ja/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.clipboardapp.org/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.clipboardapp.org/zh/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.clipboardapp.org/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/" />
   </url>
   <url>
     <loc>https://www.clipboardapp.org/how-to-use.html</loc>
@@ -86,7 +90,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.clipboardapp.org/ja/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.clipboardapp.org/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.clipboardapp.org/zh/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.clipboardapp.org/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/" />
   </url>
   <url>
     <loc>https://www.clipboardapp.org/ru/</loc>
@@ -95,7 +101,31 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.clipboardapp.org/ja/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.clipboardapp.org/ru/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.clipboardapp.org/zh/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.clipboardapp.org/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/" />
+  </url>
+  <url>
+    <loc>https://www.clipboardapp.org/zh/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.clipboardapp.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.clipboardapp.org/ja/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.clipboardapp.org/ru/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.clipboardapp.org/zh/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.clipboardapp.org/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/" />
+  </url>
+  <url>
+    <loc>https://www.clipboardapp.org/vi/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.clipboardapp.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.clipboardapp.org/ja/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.clipboardapp.org/ru/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.clipboardapp.org/zh/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.clipboardapp.org/vi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/" />
   </url>
   <url>
     <loc>https://www.clipboardapp.org/ja/guide/</loc>

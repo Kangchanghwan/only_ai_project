@@ -56,6 +56,24 @@ const RU_KEYWORDS = [
   'без регистрации',
   'аналог Snapdrop'
 ].join(', ')
+const ZH_KEYWORDS = [
+  '在线剪贴板',
+  '剪贴板共享',
+  '手机传文件到电脑',
+  '手机电脑文件传输',
+  '同一Wi-Fi文件传输',
+  '免注册',
+  '无需安装'
+].join(', ')
+const VI_KEYWORDS = [
+  'clipboard online',
+  'chia sẻ clipboard',
+  'chuyển file điện thoại sang máy tính',
+  'gửi file từ điện thoại sang máy tính qua wifi',
+  'chuyển ảnh iPhone sang máy tính',
+  'không cần đăng ký',
+  'không cần cài app'
+].join(', ')
 
 const routes = [
   {
@@ -104,6 +122,30 @@ const routes = [
       canonical: 'https://www.clipboardapp.org/ru/',
       headline: 'Онлайн-буфер обмена между вашим телефоном и PC',
       faqFirstQuestion: 'Это правда бесплатно?'
+    }
+  },
+  {
+    path: '/zh/',
+    locale: 'zh',
+    language: 'zh-CN',
+    keywords: ZH_KEYWORDS,
+    expect: {
+      lang: '<html lang="zh"',
+      canonical: 'https://www.clipboardapp.org/zh/',
+      headline: '手机与PC之间的在线剪贴板',
+      faqFirstQuestion: '真的免费吗？'
+    }
+  },
+  {
+    path: '/vi/',
+    locale: 'vi',
+    language: 'vi-VN',
+    keywords: VI_KEYWORDS,
+    expect: {
+      lang: '<html lang="vi"',
+      canonical: 'https://www.clipboardapp.org/vi/',
+      headline: 'Clipboard trực tuyến giữa điện thoại và PC của bạn',
+      faqFirstQuestion: 'Có thực sự miễn phí không?'
     }
   }
 ]

@@ -14,7 +14,7 @@ export function ogLocaleFor(code) {
   return OG_LOCALES[code] || 'en_US'
 }
 
-/** 경로 기준 canonical: /en·/ja·/ru 계열이면 그 언어 페이지, 그 외는 루트 */
+/** 경로 기준 canonical: /en·/ja·/ru·/zh·/vi 계열이면 그 언어 페이지, 그 외는 루트 */
 export function canonicalFor(pathname) {
   const l = pathLocale(pathname)
   return l ? `${SITE}/${l}/` : `${SITE}/`

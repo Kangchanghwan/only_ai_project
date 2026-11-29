@@ -8,6 +8,8 @@ import ko from '../i18n/locales/ko.json'
 import en from '../i18n/locales/en.json'
 import ja from '../i18n/locales/ja.json'
 import ru from '../i18n/locales/ru.json'
+import zh from '../i18n/locales/zh.json'
+import vi from '../i18n/locales/vi.json'
 
 const KO_HREFS = [
   '/how-to-use.html',
@@ -205,5 +207,14 @@ describe('LandingContent.vue', () => {
     const b = mountWith('ru', { messages: { ko, en, ru } }).w
     expect(hrefs(b).every((h) => h.startsWith('/ru/guide/'))).toBe(true)
     expect(hrefs(b)).toHaveLength(3)
+  })
+
+  it('/zh/ 와 /vi/ 는 가이드 폴더가 없어 가이드 링크를 숨긴다', () => {
+    window.history.replaceState({}, '', '/zh/')
+    const a = mountWith('zh', { messages: { ko, en, zh } }).w
+    expect(hrefs(a)).toHaveLength(0)
+    window.history.replaceState({}, '', '/vi/')
+    const b = mountWith('vi', { messages: { ko, en, vi } }).w
+    expect(hrefs(b)).toHaveLength(0)
   })
 })

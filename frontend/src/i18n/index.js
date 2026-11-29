@@ -50,12 +50,12 @@ export const languages = [
 
 const SUPPORTED = new Set(languages.map((lang) => lang.code))
 
-/** 언어별 정적 경로가 있는 로케일. `/en`, `/ja/...`처럼 경로가 시작하면 그 언어 */
-export const PATH_LOCALES = ['en', 'ja', 'ru']
+/** 언어별 정적 경로가 있는 로케일. `/en`, `/ja/...`, `/zh/`처럼 경로가 시작하면 그 언어 */
+export const PATH_LOCALES = ['en', 'ja', 'ru', 'zh', 'vi']
 
 /** `/en`, `/ja/`, `/ru/guide/...` 같은 경로면 그 언어 코드, 아니면 null */
 export function pathLocale(pathname) {
-  const m = /^\/(en|ja|ru)(\/|$)/.exec(pathname || '')
+  const m = /^\/(en|ja|ru|zh|vi)(\/|$)/.exec(pathname || '')
   return m ? m[1] : null
 }
 
