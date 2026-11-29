@@ -1,6 +1,6 @@
 # Intent: 추천(Referral) 유입 0 → 제3자 링크 출처 다시 만들기
 
-Author: growth-operator (agent). Status: proposed. Created: 2026-11-02.
+Author: growth-operator (agent). Status: shipped. Created: 2026-11-02.
 Trigger: bands.mjs diagnose — 7일 추천 유입 세션 0 (-100%, 7일 전 11), 3주 연속 악화(드리프트).
 
 ## Problem (읽기 전용 진단, GA4 10-26–11-01)
@@ -30,3 +30,4 @@ Trigger: bands.mjs diagnose — 7일 추천 유입 세션 0 (-100%, 7일 전 11)
 - 2026-11-04: bands **diagnose** 재진입 (referral7 2, -78%, 3주 연속 악화). 2건 모두 m.search.naver.com(네이버 검색 앱 유입이 referral로 잡힘), 네이버 cafe 6·blog 3은 Organic Social 10. 제3자 링크는 여전히 0. Change 1 실행: hemanth/awesome-pwa PR #603 https://github.com/hemanth/awesome-pwa/pull/603 ("Tools and Utilities", ChipBreaker와 Emoji Log 사이 1줄, CONTRIBUTING·PR 템플릿 없음, star 약 4,900, 마지막 병합 2026-08-10 일괄 33건+). 병합 여부는 다음 월요일(11-09) 확인, 거절되면 재시도 안 함.
 - 2026-11-05: bands **diagnose** 유지 (referral7 3, -57%, 3주 연속 악화). 3건 모두 m.search.naver.com, 네이버 cafe 8·blog 3은 Organic Social 13. 제3자 링크 0. Change 4 실행: velog 4편·DEV.to 6편 첫 문단 끝에 사이트 링크 1회. awesome-pwa PR #603 열림(코멘트 0), 11-09 확인.
 - 2026-11-08: bands log (referral7 4, +33%). Referral 상위 m.search.naver.com 3, 제3자 링크 0. Reddit 도움 댓글 3(링크 없음, karma용). awesome-pwa PR #603 열림(코멘트 0), 11-09 확인.
+- 2026-11-30 4주 판독(GA4 11-23~11-29): Referral 채널 7일 세션 7(velog.io 5·news.hada.io 1·search.brave.com 1, 네이버 계열 제외 제3자 6) → 목표 "네이버 제외 7일 5 이상" 달성. Change 1 결과: hemanth/awesome-pwa PR #603은 병합 대신 관리자가 11-26 일괄 커밋 11a6aab("Merge verified PWA submissions")로 항목을 직접 넣고 co-author로 크레딧을 준 뒤 닫았다. README 390행에 "Clipboard Share" 항목이 실렸다(아직 이 출처 유입은 0). awesome-no-login-web-apps #987은 open. → 종료(shipped). 이후 Referral은 bands로만 본다.
