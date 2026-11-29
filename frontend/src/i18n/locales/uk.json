@@ -166,7 +166,8 @@
     "inputLabel": "Вибрати файли",
     "saved": "Збережено",
     "iosSaveHint": "Натисніть «Завантажити» у вікні Safari",
-    "saveAgainConfirm": "Щойно збережено. Завантажити ще раз?"
+    "saveAgainConfirm": "Щойно збережено. Завантажити ще раз?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Поділитися текстом",
@@ -632,5 +633,8 @@
     "message": "Ця сторінка корейською.",
     "link": "Відкрити версію: {language} →",
     "dismiss": "Закрити"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

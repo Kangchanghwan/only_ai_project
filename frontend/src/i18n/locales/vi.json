@@ -166,7 +166,8 @@
     "inputLabel": "Chọn tệp",
     "saved": "Đã lưu",
     "iosSaveHint": "Chạm 'Tải xuống' trong cửa sổ Safari",
-    "saveAgainConfirm": "Bạn vừa lưu xong. Tải lại lần nữa?"
+    "saveAgainConfirm": "Bạn vừa lưu xong. Tải lại lần nữa?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Chia sẻ văn bản",
@@ -632,5 +633,8 @@
     "message": "Trang này bằng tiếng Hàn.",
     "link": "Xem bằng {language} →",
     "dismiss": "Đóng"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

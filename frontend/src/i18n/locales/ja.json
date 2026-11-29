@@ -166,7 +166,8 @@
     "inputLabel": "ファイルを選択",
     "saved": "保存しました",
     "iosSaveHint": "Safariの表示で「ダウンロード」を押してください",
-    "saveAgainConfirm": "さきほど保存しました。もう一度ダウンロードしますか?"
+    "saveAgainConfirm": "さきほど保存しました。もう一度ダウンロードしますか?",
+    "newFeature": "New"
   },
   "text": {
     "share": "テキストを共有",
@@ -636,5 +637,8 @@
     "message": "このページは韓国語です。",
     "link": "{language}版を見る →",
     "dismiss": "閉じる"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

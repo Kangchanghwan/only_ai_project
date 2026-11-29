@@ -166,7 +166,8 @@
     "inputLabel": "Vybrat soubory",
     "saved": "Uloženo",
     "iosSaveHint": "Klepněte v okně Safari na „Stáhnout“",
-    "saveAgainConfirm": "Právě uloženo. Stáhnout znovu?"
+    "saveAgainConfirm": "Právě uloženo. Stáhnout znovu?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Sdílet text",
@@ -632,5 +633,8 @@
     "message": "Tato stránka je v korejštině.",
     "link": "Zobrazit v jazyce: {language} →",
     "dismiss": "Zavřít"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

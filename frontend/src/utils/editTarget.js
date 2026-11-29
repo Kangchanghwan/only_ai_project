@@ -5,6 +5,21 @@
 const HWP = new Set(['hwp', 'hwpx'])
 const OFFICE = new Set(['docx', 'xlsx', 'pptx', 'doc', 'xls', 'ppt', 'pdf'])
 
+/** 파일 이름 → 'photo' | 'video' | null (사진·영상·사인 편집기 대상). gif 는 정지 이미지로 처리하면 움직임이 사라지므로 제외 */
+export function mediaToolOf(name) {
+  const e = extOf(name)
+  return /^(jpe?g|png|webp)$/.test(e) ? 'photo' : /^(mp4|mov|webm|m4v)$/.test(e) ? 'video' : null
+}
+
+/** 폰에서 열 수 있는 media 도구 (영상은 PC 전용) */
+export const MEDIA_PHONE_OK = { photo: true, video: false, sign: true }
+
+/** 이 기기에서 "수정"을 보일지: hwp/office 는 PC 만, 사진은 폰도, 영상은 PC 만 */
+export function canEditOn(name, isPhone) {
+  const tool = mediaToolOf(name)
+  return tool ? !isPhone || MEDIA_PHONE_OK[tool] : !isPhone && isEditableName(name)
+}
+
 export function extOf(name) {
   const m = /\.([^./\\]+)$/.exec(String(name || ''))
   return m ? m[1].toLowerCase() : ''
@@ -45,4 +60,13 @@ export function storedNameOf(name) {
 export function savedName(name, ext) {
   const useExt = String(ext || extOf(name) || '').replace(/^\./, '').toLowerCase()
   return storedNameOf(`${baseNameOf(name)}${useExt ? '.' + useExt : ''}`)
+}
+
+/** 이 기기에서 media 편집을 한 번이라도 열었는지 (⋯ 시트의 '새 기능' 배지는 그 뒤로 숨긴다) */
+const SEEN_KEY = 'cs.mediaEditSeen'
+export function mediaBadgeFor(name) {
+  try { return !!mediaToolOf(name) && localStorage.getItem(SEEN_KEY) !== '1' } catch { return !!mediaToolOf(name) }
+}
+export function markMediaEditSeen() {
+  try { localStorage.setItem(SEEN_KEY, '1') } catch { /* 저장소를 못 쓰면 배지만 계속 보인다 */ }
 }

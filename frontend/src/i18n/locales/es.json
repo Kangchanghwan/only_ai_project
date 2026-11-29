@@ -166,7 +166,8 @@
     "inputLabel": "Elegir archivos",
     "saved": "Guardado",
     "iosSaveHint": "Toca «Descargar» en la ventana de Safari",
-    "saveAgainConfirm": "Acabas de guardarlo. ¿Descargar de nuevo?"
+    "saveAgainConfirm": "Acabas de guardarlo. ¿Descargar de nuevo?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Compartir Texto",
@@ -632,5 +633,8 @@
     "message": "Esta página está en coreano.",
     "link": "Ver en {language} →",
     "dismiss": "Cerrar"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

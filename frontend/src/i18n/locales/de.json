@@ -166,7 +166,8 @@
     "inputLabel": "Dateien auswählen",
     "saved": "Gespeichert",
     "iosSaveHint": "Tippe im Safari-Fenster auf „Laden“",
-    "saveAgainConfirm": "Gerade gespeichert. Erneut laden?"
+    "saveAgainConfirm": "Gerade gespeichert. Erneut laden?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Text teilen",
@@ -632,5 +633,8 @@
     "message": "Diese Seite ist auf Koreanisch.",
     "link": "Auf {language} ansehen →",
     "dismiss": "Schließen"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

@@ -37,7 +37,7 @@ const props = defineProps({
   hasItems: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['share-text', 'upload-files', 'paste-content', 'open-sign'])
 
 const { bg: accentBg } = useScopeAccent(() => props.scope)
 const isPrivate = computed(() => isPrivateScope(props.scope))
@@ -199,6 +199,16 @@ function onKeydown(event) {
           @click="openFileDialog"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span class="truncate max-sm:@max-[4rem]:hidden min-w-0">{{ t('file.chooseFiles') }}</span>
+        </button>
+        <button
+          type="button"
+          class="order-1 shrink-0 min-w-[44px] min-h-[44px] rounded-none border-2 border-ink bg-surface text-text-primary inline-flex items-center justify-center"
+          data-testid="open-sign"
+          :aria-label="t('sign.open')"
+          :title="t('sign.open')"
+          @click="emit('open-sign')"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         </button>
         <button
           type="submit"

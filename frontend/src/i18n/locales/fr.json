@@ -166,7 +166,8 @@
     "inputLabel": "Choisir des fichiers",
     "saved": "Enregistré",
     "iosSaveHint": "Touchez « Télécharger » dans la fenêtre Safari",
-    "saveAgainConfirm": "Fichier déjà enregistré. Le télécharger à nouveau ?"
+    "saveAgainConfirm": "Fichier déjà enregistré. Le télécharger à nouveau ?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Partager le texte",
@@ -632,5 +633,8 @@
     "message": "Cette page est en coréen.",
     "link": "Voir en {language} →",
     "dismiss": "Fermer"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

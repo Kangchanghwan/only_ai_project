@@ -23,7 +23,7 @@ import { openLockedFile, createLockedShareLink } from '../services/lockedDownloa
 import FileQRCodeModal from './FileQRCodeModal.vue'
 import { r2Service } from '../services/r2Service.js'
 import { trackEvent } from '../utils/analytics'
-import { isEditableName } from '../utils/editTarget'
+import { canEditOn, mediaBadgeFor } from '../utils/editTarget'
 import { isPhone } from '../utils/isPhone'
 import { useNotification } from '../composables/useNotification'
 
@@ -308,7 +308,8 @@ async function handleSheetQR() {
 
 // 수정: 원래 이름을 이미 알고(푼 상태) 바로 받을 수 있을 때만, 폰 제외. 풀기는 App의 기존 복호화 경로를 쓴다
 const phone = isPhone()
-const canEdit = computed(() => !phone && isEditableName(knownName.value) && canReceiveDirectly.value)
+const canEdit = computed(() => canEditOn(knownName.value, phone) && canReceiveDirectly.value)
+const showNewBadge = computed(() => canEdit.value && mediaBadgeFor(knownName.value))
 const editLabel = computed(() => (String(locale?.value ?? '').startsWith('ko') ? '수정' : 'Edit'))
 function onNameClick(event) {
   if (!canEdit.value) return
@@ -539,6 +540,7 @@ onUnmounted(() => clearInterval(revealTimer))
             >
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span class="text-sm font-medium">{{ editLabel }}</span>
+              <span v-if="showNewBadge" class="ml-1 px-1.5 text-[10px] font-extrabold bg-ink text-on-ink" data-testid="edit-new-badge">{{ t('file.newFeature') }}</span>
             </button>
             <button
               v-if="canShareQR"

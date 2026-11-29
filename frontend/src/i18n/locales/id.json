@@ -166,7 +166,8 @@
     "inputLabel": "Pilih file",
     "saved": "Tersimpan",
     "iosSaveHint": "Ketuk 'Unduh' di jendela Safari",
-    "saveAgainConfirm": "Baru saja disimpan. Unduh lagi?"
+    "saveAgainConfirm": "Baru saja disimpan. Unduh lagi?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Bagikan Teks",
@@ -632,5 +633,8 @@
     "message": "Halaman ini berbahasa Korea.",
     "link": "Lihat dalam {language} →",
     "dismiss": "Tutup"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

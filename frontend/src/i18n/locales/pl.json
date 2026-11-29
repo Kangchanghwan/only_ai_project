@@ -166,7 +166,8 @@
     "inputLabel": "Wybierz pliki",
     "saved": "Zapisano",
     "iosSaveHint": "Dotknij „Pobierz” w oknie Safari",
-    "saveAgainConfirm": "Właśnie zapisano. Pobrać ponownie?"
+    "saveAgainConfirm": "Właśnie zapisano. Pobrać ponownie?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Udostępnij tekst",
@@ -632,5 +633,8 @@
     "message": "Ta strona jest po koreańsku.",
     "link": "Zobacz po: {language} →",
     "dismiss": "Zamknij"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

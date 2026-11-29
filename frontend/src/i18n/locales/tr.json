@@ -166,7 +166,8 @@
     "inputLabel": "Dosya seç",
     "saved": "Kaydedildi",
     "iosSaveHint": "Safari penceresinde 'İndir'e dokunun",
-    "saveAgainConfirm": "Az önce kaydedildi. Tekrar indirilsin mi?"
+    "saveAgainConfirm": "Az önce kaydedildi. Tekrar indirilsin mi?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Metin Paylaş",
@@ -632,5 +633,8 @@
     "message": "Bu sayfa Korece.",
     "link": "{language} olarak görüntüle →",
     "dismiss": "Kapat"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

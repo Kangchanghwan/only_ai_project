@@ -166,7 +166,8 @@
     "inputLabel": "Fájlok kiválasztása",
     "saved": "Mentve",
     "iosSaveHint": "Koppints a Safari ablakában a „Letöltés” gombra",
-    "saveAgainConfirm": "Épp most mentetted. Letöltöd újra?"
+    "saveAgainConfirm": "Épp most mentetted. Letöltöd újra?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Szöveg megosztása",
@@ -632,5 +633,8 @@
     "message": "Ez az oldal koreai nyelvű.",
     "link": "Megtekintés: {language} →",
     "dismiss": "Bezárás"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

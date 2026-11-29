@@ -84,3 +84,32 @@ describe('editRoom.replace (원본 덮어쓰기)', () => {
     expect(r.removed).toBe(false)
   })
 })
+
+describe('editRoom.add (새 파일로 올리기)', () => {
+  it('올리기만 하고 원본은 지우지 않는다', async () => {
+    const orig = { roomId: 'r', name: 'a.jpg' }
+    const { hooks, remove, upload } = setup([orig])
+    const r = await hooks.add(orig, mk('a-edited.jpg', null), 'ip')
+    expect(r).toEqual({ ok: true })
+    expect(upload).toHaveBeenCalledOnce()
+    expect(upload.mock.calls[0][2]).toBe(false)
+    expect(remove).not.toHaveBeenCalled()
+  })
+  it('원본이 없어도(사인) 현재 범위로 올린다, 비공개 범위면 방 키 잠금(undefined)', async () => {
+    const { hooks, upload, isPrivate, remove } = setup([])
+    isPrivate.mockReturnValue(true)
+    expect((await hooks.add(null, mk('signature-1.png', null), 'prv')).ok).toBe(true)
+    expect(upload.mock.calls[0][1]).toBe('prv')
+    expect(upload.mock.calls[0][2]).toBeUndefined()
+    expect(remove).not.toHaveBeenCalled()
+  })
+  it('잠긴 원본의 키를 모르면 LOCK, 업로드 실패면 ok:false', async () => {
+    const lockedOrig = { roomId: 'r', name: 'ID', locked: true }
+    const a = setup([lockedOrig])
+    expect(await a.hooks.add(lockedOrig, mk('x.jpg', null), 'ip')).toEqual({ ok: false, code: 'LOCK' })
+    expect(a.upload).not.toHaveBeenCalled()
+    const b = setup([])
+    b.upload.mockResolvedValue(false)
+    expect(await b.hooks.add(null, mk('x.png', null), 'ip')).toEqual({ ok: false })
+  })
+})

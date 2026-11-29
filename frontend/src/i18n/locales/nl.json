@@ -166,7 +166,8 @@
     "inputLabel": "Bestanden kiezen",
     "saved": "Opgeslagen",
     "iosSaveHint": "Tik in het Safari-venster op 'Download'",
-    "saveAgainConfirm": "Net opgeslagen. Opnieuw downloaden?"
+    "saveAgainConfirm": "Net opgeslagen. Opnieuw downloaden?",
+    "newFeature": "New"
   },
   "text": {
     "share": "Tekst delen",
@@ -632,5 +633,8 @@
     "message": "Deze pagina is in het Koreaans.",
     "link": "Bekijk in {language} →",
     "dismiss": "Sluiten"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }

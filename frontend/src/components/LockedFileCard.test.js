@@ -245,7 +245,7 @@ describe('LockedFileCard 수정(편집기) 진입', () => {
     await w.find('[data-testid="locked-name"]').trigger('click')
     expect(w.emitted('edit-file')).toBeUndefined()
     setPhone(false)
-    useLockState().rememberName('room-1', 'abc123', 'photo.png')
+    useLockState().rememberName('room-1', 'abc123', 'notes.txt')
     const w2 = mountCard()
     await w2.find('[data-testid="locked-name"]').trigger('click')
     expect(w2.emitted('edit-file')).toBeUndefined()

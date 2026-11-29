@@ -22,3 +22,15 @@ describe('savedName', () => {
   })
   it('baseNameOf', () => { expect(baseNameOf('x.y.docx')).toBe('x.y'); expect(baseNameOf('noext')).toBe('noext') })
 })
+
+import { mediaToolOf, canEditOn, MEDIA_PHONE_OK } from './editTarget'
+
+describe('media 편집 대상', () => {
+  it.each([['a.JPG', 'photo'], ['a.jpeg', 'photo'], ['a.png', 'photo'], ['a.webp', 'photo'], ['a.mp4', 'video'], ['a.MOV', 'video'], ['a.webm', 'video'], ['a.m4v', 'video'], ['a.gif', null], ['a.txt', null], ['', null], [null, null]])('mediaToolOf %s', (n, t) => expect(mediaToolOf(n)).toBe(t))
+  it('폰 허용 표', () => expect(MEDIA_PHONE_OK).toEqual({ photo: true, video: false, sign: true }))
+  it.each([
+    ['a.hwp', false, true], ['a.hwp', true, false], ['a.docx', false, true], ['a.pdf', true, false],
+    ['a.jpg', false, true], ['a.jpg', true, true], ['a.mp4', false, true], ['a.mp4', true, false],
+    ['a.txt', false, false], ['a.txt', true, false], ['a.gif', true, false],
+  ])('canEditOn(%s, phone=%s) = %s', (n, phone, ok) => expect(canEditOn(n, phone)).toBe(ok))
+})

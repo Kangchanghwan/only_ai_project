@@ -166,7 +166,8 @@
     "inputLabel": "选择文件",
     "saved": "已保存",
     "iosSaveHint": "请在 Safari 弹窗中点按“下载”",
-    "saveAgainConfirm": "刚刚已保存。要再下载一次吗?"
+    "saveAgainConfirm": "刚刚已保存。要再下载一次吗?",
+    "newFeature": "New"
   },
   "text": {
     "share": "分享文本",
@@ -632,5 +633,8 @@
     "message": "此页面为韩语。",
     "link": "查看{language}版 →",
     "dismiss": "关闭"
+  },
+  "sign": {
+    "open": "Draw a signature"
   }
 }
