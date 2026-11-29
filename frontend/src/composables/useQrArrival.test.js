@@ -176,3 +176,30 @@ describe('useQrArrival', () => {
     expect(s2.track).not.toHaveBeenCalled()
   })
 })
+
+describe('useQrArrival ALREADY_PAIRED', () => {
+  const fast = { setTimer: (fn) => setTimeout(fn, 0), clearTimer: (id) => clearTimeout(id) }
+
+  it('ALREADY_PAIRED면 에러 없이 방이 붙기를 기다렸다가 그 방을 열고 PC에 알린다', async () => {
+    const s = setup({ ...fast, invite: vi.fn(async () => ({ ok: false, code: 'ALREADY_PAIRED' })) })
+    s.q.start(link)
+    s.state.ip = [ME]; s.state.global = [ME, PC]
+    s.q.update()
+    await flush()
+    s.state.states = { pc1: { state: 'paired', roomId: ROOM } }
+    await vi.waitFor(() => expect(s.openRoom).toHaveBeenCalledWith(ROOM))
+    expect(s.notifyRoomOpen).toHaveBeenCalledWith(ROOM, 'pc1')
+    expect(s.notify.showError).not.toHaveBeenCalled()
+    expect(s.track).toHaveBeenCalledWith('qr_code_fallback', { result: 'room_ok' })
+  })
+
+  it('끝내 방이 안 붙으면 지금처럼 에러 토스트', async () => {
+    const s = setup({ ...fast, invite: vi.fn(async () => ({ ok: false, code: 'ALREADY_PAIRED' })) })
+    s.q.start(link)
+    s.state.ip = [ME]; s.state.global = [ME, PC]
+    s.q.update()
+    await vi.waitFor(() => expect(s.notify.showError).toHaveBeenCalled(), { timeout: 3000 })
+    expect(s.openRoom).not.toHaveBeenCalled()
+    expect(s.notifyRoomOpen).not.toHaveBeenCalled()
+  })
+})

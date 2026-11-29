@@ -171,6 +171,8 @@ const groupOthers = computed(() => {
 // 같은 네트워크 탭 "휴대폰 초대" 시트 (측정은 접속당 한 번: 방 초대 창과 같은 세션 플래그)
 const phoneSheetOpen = ref(false)
 let phoneOpenSent = false
+// 비공개 방으로 이동하면(QR로 방이 열림) 휴대폰 초대 시트는 닫는다
+watch(() => props.scope, (sc) => { if (isPrivateScope(sc)) phoneSheetOpen.value = false })
 const phoneSheetMode = ref('ip')
 function openPhoneSheet() {
   phoneSheetMode.value = props.scope === 'global' ? 'global' : 'ip'
