@@ -1331,15 +1331,15 @@ Clipboard Share works differently. As of November 2026, devices on the same Wi-F
 ## How to do it
 - Put both devices on the same Wi-Fi network. A desktop on Ethernet counts as long as it is behind the same router.
 - Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) in a browser on each device. Devices on the same network are grouped automatically under the **Same network** tab. There is no code to type and no invite to send.
-- On a computer, press Ctrl+V (Cmd+V on a Mac) anywhere on the page to share whatever is on your clipboard: text, a link, or an image. On a phone, tap the **Paste** card once and allow clipboard access.
-- For documents, photos or anything larger, use the **Upload File** card, or drag files onto the page on a computer. Files up to 5GB are sent without compression.
-- The item shows up on the other device right away. Tap or click it to copy it to that device's clipboard, or use the download button to save a file.
+- On a computer, press Ctrl+V (Cmd+V on a Mac) anywhere on the page to share whatever is on your clipboard: text, a link, or an image. On a phone, tap **Paste** in the send box once (a clipboard icon on narrow screens) and allow clipboard access.
+- For documents, photos or anything larger, tap **Choose files** in the send box, or drag files onto the page on a computer. Files up to 5GB are sent without compression.
+- The item shows up on the other device right away. Tap **Copy** to put text on that device's clipboard, or **Receive** to download a file. For several files, check them and tap **Download** to get one ZIP (files over 200MB download separately).
 - Once every device has left the page, the shared items are deleted automatically. Nothing is kept in an account because there is no account.
 
 ## Good to know
 - Your clipboard is never read in the background. Only what you deliberately paste or upload is shared, and the browser asks for clipboard permission the first time on a phone.
 - Add the page to your home screen (Share, then Add to Home Screen on iPhone; the Chrome menu on Android) and it opens like an app. On Android it also appears in the share sheet of other apps.
-- If the two devices are on different networks, switch to the **Everyone** tab. Items there are visible to anyone with the service open, so keep personal files and one-time codes on the same network instead.
+- If the two devices are on different networks (for example a phone on mobile data), press **＋ Room** → **Create a new room**, then scan the invite QR code on the other device or join with the 4 pictures. Files and text shared inside a room are encrypted on your device, and the room key never goes to the server. The **Everyone** tab also works across networks, but items there are visible to anyone with the service open, so keep personal files and one-time codes out of it.
 - The interface is available in 21 languages and follows your system dark mode.
 
 ## Questions
