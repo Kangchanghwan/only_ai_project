@@ -292,7 +292,7 @@
     "more1": "Uygulamayı yükleme: doğrudan ana ekrandan açın ve dosya göndermek için diğer uygulamaların Paylaş düğmesinden seçin. Android’de ve PC’de (Chrome, Edge) adres çubuğundaki yükleme simgesini kullanın; iPhone’da (Safari) Paylaş düğmesine dokunup “Ana Ekrana Ekle” seçeneğini seçin.",
     "more2": "Varış bildirimleri: sekme arka plandayken bile yeni dosya ve metinlerden haberdar olmak için ⋯ menüsünden açın.",
     "more3": "Kısayollar: Ctrl+V yapıştırıp gönder · Ctrl+Enter yazılan metni gönder · Ctrl+C seçili bir dosyayı kopyala (Mac’te Ctrl yerine ⌘)",
-    "send6": "Klasörü olduğu gibi paylaşma (deneysel): Bilgisayarda Chrome veya Edge’de ‘Dosya seç’ yanındaki ▾ → ‘Klasör paylaş’ seçeneğini seçerseniz, o klasöre koyduğunuz dosyalar aynı ağ odasındaki, grup odalarındaki ve 1:1 odalarındaki cihazlar için otomatik olarak yüklenir. Alt klasörler yola göre gruplanmış görünür ve bu sekmeyi kapatırsanız paylaşım durur. Önceden yüklenmiş dosyalar sekme kapatılsa da alınabilir."
+    "send6": "Klasörü olduğu gibi paylaşma: Bilgisayarda Chrome veya Edge’de ‘Dosya seç’ yanındaki ▾ → ‘Klasör paylaş’ seçeneğini seçerseniz, o klasöre koyduğunuz dosyalar aynı ağ odasındaki, grup odalarındaki ve 1:1 odalarındaki cihazlar için otomatik olarak yüklenir. Alt klasörler yola göre gruplanmış görünür ve bu sekmeyi kapatırsanız paylaşım durur. Önceden yüklenmiş dosyalar sekme kapatılsa da alınabilir."
   },
   "seo": {
     "title": "Çevrimiçi pano - telefondan bilgisayara dosya aktarımı",
@@ -763,7 +763,7 @@
     "collapse": "Daralt",
     "selectAria": "{name} klasöründeki tüm dosyaları seç",
     "menuAria": "Göndermenin diğer yolları",
-    "menuFolder": "Klasör paylaş (deneysel)",
+    "menuFolder": "Klasör paylaş",
     "reasonGlobal": "Bu odayı yabancılar da görebildiği için burada kullanılamaz. Aynı ağ sekmesinde kullanın.",
     "reasonPrivate": "Aynı ağ sekmesinde kullanılabilir",
     "pendingTitle": "{name} · Paylaşmadan önce kontrol et",

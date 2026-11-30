@@ -292,7 +292,7 @@
     "more1": "Instalar la app: ábrela directamente desde la pantalla de inicio y elígela en el botón Compartir de otras apps para enviar archivos. En Android y PC (Chrome, Edge), usa el icono de instalación de la barra de direcciones; en iPhone (Safari), toca el botón Compartir y elige «Añadir a pantalla de inicio».",
     "more2": "Avisos de llegada: actívalos en el menú ⋯ para recibir notificaciones de archivos y texto nuevos aunque la pestaña esté en segundo plano.",
     "more3": "Atajos: Ctrl+V pegar para enviar · Ctrl+Enter enviar el texto escrito · Ctrl+C copiar un archivo seleccionado (⌘ en lugar de Ctrl en Mac)",
-    "send6": "Compartir una carpeta entera (experimental): en Chrome o Edge en el PC, elige ▾ junto a «Elegir archivos» → «Compartir carpeta», y los archivos que pongas en esa carpeta se subirán automáticamente para los dispositivos de la sala de la misma red, de las salas de grupo y de las salas 1:1. Las subcarpetas se muestran agrupadas por ruta y, si cierras esta pestaña, el uso compartido se detiene. Los archivos que ya se subieron se pueden recibir aunque cierres la pestaña."
+    "send6": "Compartir una carpeta entera: en Chrome o Edge en el PC, elige ▾ junto a «Elegir archivos» → «Compartir carpeta», y los archivos que pongas en esa carpeta se subirán automáticamente para los dispositivos de la sala de la misma red, de las salas de grupo y de las salas 1:1. Las subcarpetas se muestran agrupadas por ruta y, si cierras esta pestaña, el uso compartido se detiene. Los archivos que ya se subieron se pueden recibir aunque cierres la pestaña."
   },
   "seo": {
     "title": "Portapapeles online - pasar archivos del móvil al PC",
@@ -763,7 +763,7 @@
     "collapse": "Contraer",
     "selectAria": "Seleccionar todos los archivos de la carpeta {name}",
     "menuAria": "Más formas de enviar",
-    "menuFolder": "Compartir carpeta (experimental)",
+    "menuFolder": "Compartir carpeta",
     "reasonGlobal": "Esta sala la pueden ver desconocidos, así que no se puede usar aquí. Úsalo en la pestaña de la misma red.",
     "reasonPrivate": "Disponible en la pestaña de la misma red",
     "pendingTitle": "{name} · Revisar antes de compartir",
