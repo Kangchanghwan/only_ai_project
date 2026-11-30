@@ -579,7 +579,9 @@
     "terminalTitle": "Tippe diese eine Zeile im Linux-Terminal ein",
     "terminalNote": "Das installiert die App und tritt dem Raum in einem Schritt bei. Sobald es verbunden ist, tippe hier auf „Einlassen“. Der Code ist 5 Minuten gültig.",
     "terminalCopy": "Befehl kopieren",
-    "terminalCopied": "Befehl kopiert"
+    "terminalCopied": "Befehl kopiert",
+    "terminalCopyHint": "Zum Kopieren klicken",
+    "terminalCopiedShort": "Kopiert"
   },
   "arrival": {
     "notifyPrompt": "Benachrichtigen, wenn etwas ankommt, während dieser Tab im Hintergrund ist?",

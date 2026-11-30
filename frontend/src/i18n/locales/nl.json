@@ -513,7 +513,9 @@
     "terminalTitle": "Typ deze ene regel in een Linux-terminal",
     "terminalNote": "Dit installeert de app en neemt deel aan de ruimte in één keer. Zodra het verbonden is, tik je hier op 'Toelaten'. De code is 5 minuten geldig.",
     "terminalCopy": "Opdracht kopiëren",
-    "terminalCopied": "Opdracht gekopieerd"
+    "terminalCopied": "Opdracht gekopieerd",
+    "terminalCopyHint": "Klik om te kopiëren",
+    "terminalCopiedShort": "Gekopieerd"
   },
   "arrival": {
     "notifyPrompt": "Een melding krijgen als er iets binnenkomt terwijl dit tabblad op de achtergrond staat?",

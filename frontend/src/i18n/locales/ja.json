@@ -517,7 +517,9 @@
     "terminalTitle": "Linuxのターミナルでこの1行を入力してください",
     "terminalNote": "インストールとルーム参加が一度にできます。つながったら、ここで「入れる」を押すと入れます。コードは5分間だけ有効です。",
     "terminalCopy": "コマンドをコピー",
-    "terminalCopied": "コマンドをコピーしました"
+    "terminalCopied": "コマンドをコピーしました",
+    "terminalCopyHint": "クリックでコピー",
+    "terminalCopiedShort": "コピーしました"
   },
   "arrival": {
     "notifyPrompt": "タブが裏にあるときも到着を通知しますか？",

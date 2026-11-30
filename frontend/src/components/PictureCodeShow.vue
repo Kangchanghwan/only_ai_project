@@ -28,6 +28,18 @@ const isTerminal = computed(() => props.mode === 'terminal')
 /** 사람이 치는 한 줄: 설치 + 방 입장 (코드는 일회용·5분) */
 const command = computed(() => (props.code ? `curl -fsSL clipboardapp.org/c | sh -s ${codeToDigits(props.code)}` : ''))
 
+/** 상자를 누르면 복사(실제 복사는 부모가 한다). 2초 동안 '복사됨' */
+const copied = ref(false)
+let copiedTimer = null
+function copyCommand() {
+  if (!command.value) return
+  emit('copy-command', command.value)
+  copied.value = true
+  if (copiedTimer) clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => { copied.value = false }, 2000)
+}
+onBeforeUnmount(() => { if (copiedTimer) clearTimeout(copiedTimer) })
+
 const now = ref(Date.now())
 let timer = null
 onMounted(() => { timer = setInterval(() => { now.value = Date.now() }, 1000) })
@@ -51,19 +63,28 @@ const reqDevice = computed(() => (from.value ? deviceAndBrowser(from.value, t) :
   <div data-testid="picture-code-show">
     <p class="m-0 text-sm font-semibold text-text-primary text-center" data-testid="picture-code-title">{{ isTerminal ? t('code.terminalTitle') : t('code.showTitle') }}</p>
     <div v-if="isTerminal" class="mt-3" data-testid="terminal-code">
-      <p
-        class="m-0 p-3 rounded-none bg-background border border-border font-mono text-sm text-text-primary break-all select-all"
+      <!-- 명령 상자 자체가 복사 버튼: 오른쪽 안의 아이콘·'눌러서 복사'로 누르면 복사된다는 것을 보여 주고, 누르면 '복사됨'으로 바뀐다 -->
+      <button
+        type="button"
+        class="group w-full flex items-center gap-3 p-3 rounded-none bg-background border-2 text-left transition-colors disabled:opacity-50 disabled:cursor-default cursor-pointer"
+        :class="copied ? 'border-ink bg-tint' : 'border-border hover:border-ink hover:bg-tint'"
+        :disabled="!command"
+        :aria-label="t('code.terminalCopy') + ': ' + command"
         data-testid="terminal-code-command"
-      >{{ command || '…' }}</p>
-      <div class="mt-2 flex justify-end">
-        <button
-          type="button"
-          class="min-h-[44px] px-4 rounded-none border-2 border-ink text-ink hover:bg-tint text-sm font-bold disabled:opacity-50"
-          :disabled="!command"
+        @click="copyCommand"
+      >
+        <code class="flex-1 min-w-0 font-mono text-[13px] leading-6 text-text-primary whitespace-nowrap overflow-x-auto" data-testid="terminal-code-text">{{ command || '…' }}</code>
+        <span
+          class="shrink-0 flex items-center gap-1 pl-3 border-l border-border text-xs font-bold"
+          :class="copied ? 'text-ink' : 'text-text-secondary group-hover:text-ink'"
+          aria-hidden="true"
           data-testid="terminal-code-copy"
-          @click="emit('copy-command', command)"
-        >{{ t('code.terminalCopy') }}</button>
-      </div>
+        >
+          <svg v-if="copied" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M20 6 9 17l-5-5" /></svg>
+          <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect x="9" y="9" width="12" height="12" rx="1" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+          {{ copied ? t('code.terminalCopiedShort') : t('code.terminalCopyHint') }}
+        </span>
+      </button>
     </div>
     <div v-else-if="tiles.length === 4" class="mt-3 grid grid-cols-4 gap-2" data-testid="picture-code-tiles">
       <div

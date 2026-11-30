@@ -579,7 +579,9 @@
     "terminalTitle": "Bu tek satırı Linux terminaline yazın",
     "terminalNote": "Uygulamayı kurar ve odaya tek seferde katılır. Bağlanınca burada “İçeri al”a dokunun. Kod 5 dakika geçerlidir.",
     "terminalCopy": "Komutu kopyala",
-    "terminalCopied": "Komut kopyalandı"
+    "terminalCopied": "Komut kopyalandı",
+    "terminalCopyHint": "Kopyalamak için tıklayın",
+    "terminalCopiedShort": "Kopyalandı"
   },
   "arrival": {
     "notifyPrompt": "Sekme arka plandayken bir şey geldiğinde bildirim almak ister misiniz?",

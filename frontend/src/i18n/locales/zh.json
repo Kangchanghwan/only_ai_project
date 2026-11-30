@@ -579,7 +579,9 @@
     "terminalTitle": "请在 Linux 终端输入这一行",
     "terminalNote": "一次完成安装并加入房间。连上后，在这里点“放行”才能进入。代码仅 5 分钟内有效。",
     "terminalCopy": "复制命令",
-    "terminalCopied": "已复制命令"
+    "terminalCopied": "已复制命令",
+    "terminalCopyHint": "点击复制",
+    "terminalCopiedShort": "已复制"
   },
   "arrival": {
     "notifyPrompt": "标签页在后台时，有内容到达要通知您吗？",

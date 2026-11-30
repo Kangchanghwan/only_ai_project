@@ -513,7 +513,9 @@
     "terminalTitle": "اكتب هذا السطر في طرفية لينكس",
     "terminalNote": "يثبّت التطبيق ويدخل الغرفة في خطوة واحدة. بعد الاتصال اضغط هنا على «السماح بالدخول». الرمز صالح لمدة 5 دقائق.",
     "terminalCopy": "نسخ الأمر",
-    "terminalCopied": "تم نسخ الأمر"
+    "terminalCopied": "تم نسخ الأمر",
+    "terminalCopyHint": "انقر للنسخ",
+    "terminalCopiedShort": "تم النسخ"
   },
   "arrival": {
     "notifyPrompt": "هل تريد إشعارًا عند وصول شيء والتبويب في الخلفية؟",

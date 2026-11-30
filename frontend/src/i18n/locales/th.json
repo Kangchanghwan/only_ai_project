@@ -637,7 +637,9 @@
     "terminalTitle": "พิมพ์บรรทัดเดียวนี้ในเทอร์มินัล Linux",
     "terminalNote": "ติดตั้งแอปและเข้าห้องได้ในครั้งเดียว เมื่อเชื่อมต่อแล้วให้แตะ “ให้เข้า” ที่นี่ รหัสใช้ได้ 5 นาที",
     "terminalCopy": "คัดลอกคำสั่ง",
-    "terminalCopied": "คัดลอกคำสั่งแล้ว"
+    "terminalCopied": "คัดลอกคำสั่งแล้ว",
+    "terminalCopyHint": "คลิกเพื่อคัดลอก",
+    "terminalCopiedShort": "คัดลอกแล้ว"
   },
   "pwa": {
     "installLabel": "ติดตั้งแอป",

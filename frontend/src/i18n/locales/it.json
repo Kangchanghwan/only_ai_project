@@ -637,7 +637,9 @@
     "terminalTitle": "Scrivi questa riga in un terminale Linux",
     "terminalNote": "Installa l'app ed entra nella stanza in un colpo solo. Quando si collega, tocca «Fai entrare» qui. Il codice vale 5 minuti.",
     "terminalCopy": "Copia comando",
-    "terminalCopied": "Comando copiato"
+    "terminalCopied": "Comando copiato",
+    "terminalCopyHint": "Clicca per copiare",
+    "terminalCopiedShort": "Copiato"
   },
   "pwa": {
     "installLabel": "Installa l'app",

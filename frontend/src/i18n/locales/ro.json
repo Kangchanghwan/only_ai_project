@@ -513,7 +513,9 @@
     "terminalTitle": "Scrie această linie într-un terminal Linux",
     "terminalNote": "Instalează aplicația și intră în cameră dintr-o dată. După ce se conectează, apasă aici „Lasă să intre”. Codul e valabil 5 minute.",
     "terminalCopy": "Copiază comanda",
-    "terminalCopied": "Comandă copiată"
+    "terminalCopied": "Comandă copiată",
+    "terminalCopyHint": "Clic pentru copiere",
+    "terminalCopiedShort": "Copiat"
   },
   "arrival": {
     "notifyPrompt": "Vrei să fii notificat când sosește ceva cât timp fila este în fundal?",

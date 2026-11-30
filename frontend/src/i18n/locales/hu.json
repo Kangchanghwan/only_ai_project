@@ -513,7 +513,9 @@
     "terminalTitle": "Írd be ezt az egy sort egy Linux terminálban",
     "terminalNote": "Egy lépésben telepíti az appot és belép a szobába. Amint csatlakozott, itt koppints a „Beengedés” gombra. A kód 5 percig érvényes.",
     "terminalCopy": "Parancs másolása",
-    "terminalCopied": "Parancs másolva"
+    "terminalCopied": "Parancs másolva",
+    "terminalCopyHint": "Kattints a másoláshoz",
+    "terminalCopiedShort": "Másolva"
   },
   "arrival": {
     "notifyPrompt": "Értesítést kér, ha valami megérkezik, miközben a lap a háttérben van?",

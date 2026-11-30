@@ -579,7 +579,9 @@
     "terminalTitle": "Gõ một dòng này trong terminal Linux",
     "terminalNote": "Cài ứng dụng và vào phòng chỉ trong một bước. Khi kết nối xong, hãy nhấn “Cho vào” ở đây. Mã chỉ có hiệu lực trong 5 phút.",
     "terminalCopy": "Sao chép lệnh",
-    "terminalCopied": "Đã sao chép lệnh"
+    "terminalCopied": "Đã sao chép lệnh",
+    "terminalCopyHint": "Bấm để sao chép",
+    "terminalCopiedShort": "Đã sao chép"
   },
   "arrival": {
     "notifyPrompt": "Nhận thông báo khi có nội dung đến lúc tab đang chạy nền?",

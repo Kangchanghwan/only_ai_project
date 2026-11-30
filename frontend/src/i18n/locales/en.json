@@ -637,7 +637,9 @@
     "terminalTitle": "Type this one line in a terminal",
     "terminalNote": "It installs the app and joins the room in one go. Once it connects, tap 'Let in' here to let it in. The code is valid for 5 minutes.",
     "terminalCopy": "Copy command",
-    "terminalCopied": "Command copied"
+    "terminalCopied": "Command copied",
+    "terminalCopyHint": "Click to copy",
+    "terminalCopiedShort": "Copied"
   },
   "pwa": {
     "installLabel": "Install app",

@@ -513,7 +513,9 @@
     "terminalTitle": "Skriv den här raden i en Linux-terminal",
     "terminalNote": "Den installerar appen och går med i rummet i ett steg. När den har anslutit trycker du på ”Släpp in” här. Koden gäller i 5 minuter.",
     "terminalCopy": "Kopiera kommando",
-    "terminalCopied": "Kommandot kopierades"
+    "terminalCopied": "Kommandot kopierades",
+    "terminalCopyHint": "Klicka för att kopiera",
+    "terminalCopiedShort": "Kopierat"
   },
   "arrival": {
     "notifyPrompt": "Vill du få en avisering när något kommer medan fliken ligger i bakgrunden?",

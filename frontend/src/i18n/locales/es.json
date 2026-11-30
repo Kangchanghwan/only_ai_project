@@ -579,7 +579,9 @@
     "terminalTitle": "Escribe esta línea en una terminal de Linux",
     "terminalNote": "Instala la app y entra en la sala de una vez. Cuando se conecte, pulsa «Dejar entrar» aquí. El código vale 5 minutos.",
     "terminalCopy": "Copiar comando",
-    "terminalCopied": "Comando copiado"
+    "terminalCopied": "Comando copiado",
+    "terminalCopyHint": "Haz clic para copiar",
+    "terminalCopiedShort": "Copiado"
   },
   "arrival": {
     "notifyPrompt": "¿Quieres recibir un aviso cuando llegue algo con la pestaña en segundo plano?",

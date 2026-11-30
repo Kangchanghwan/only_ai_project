@@ -513,7 +513,9 @@
     "terminalTitle": "Wpisz tę jedną linię w terminalu Linux",
     "terminalNote": "Instaluje aplikację i dołącza do pokoju za jednym razem. Gdy się połączy, dotknij tutaj „Wpuść”. Kod jest ważny 5 minut.",
     "terminalCopy": "Kopiuj polecenie",
-    "terminalCopied": "Skopiowano polecenie"
+    "terminalCopied": "Skopiowano polecenie",
+    "terminalCopyHint": "Kliknij, aby skopiować",
+    "terminalCopiedShort": "Skopiowano"
   },
   "arrival": {
     "notifyPrompt": "Powiadamiać, gdy coś dotrze, a karta jest w tle?",

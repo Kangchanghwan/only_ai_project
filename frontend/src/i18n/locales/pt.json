@@ -579,7 +579,9 @@
     "terminalTitle": "Digite esta linha em um terminal Linux",
     "terminalNote": "Instala o app e entra na sala de uma vez. Quando conectar, toque em “Deixar entrar” aqui. O código vale por 5 minutos.",
     "terminalCopy": "Copiar comando",
-    "terminalCopied": "Comando copiado"
+    "terminalCopied": "Comando copiado",
+    "terminalCopyHint": "Clique para copiar",
+    "terminalCopiedShort": "Copiado"
   },
   "arrival": {
     "notifyPrompt": "Receber aviso quando algo chegar com a aba em segundo plano?",

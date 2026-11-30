@@ -579,7 +579,9 @@
     "terminalTitle": "Ketik satu baris ini di terminal Linux",
     "terminalNote": "Memasang aplikasi dan masuk ke ruangan sekaligus. Setelah tersambung, ketuk “Izinkan masuk” di sini. Kode berlaku 5 menit.",
     "terminalCopy": "Salin perintah",
-    "terminalCopied": "Perintah disalin"
+    "terminalCopied": "Perintah disalin",
+    "terminalCopyHint": "Klik untuk menyalin",
+    "terminalCopiedShort": "Tersalin"
   },
   "arrival": {
     "notifyPrompt": "Dapatkan pemberitahuan saat ada yang masuk ketika tab di latar belakang?",

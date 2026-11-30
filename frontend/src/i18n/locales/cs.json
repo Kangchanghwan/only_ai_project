@@ -513,7 +513,9 @@
     "terminalTitle": "Zadejte tento jeden řádek v terminálu Linuxu",
     "terminalNote": "Nainstaluje aplikaci a připojí se do místnosti naráz. Po připojení tady klepněte na „Pustit dál“. Kód platí 5 minut.",
     "terminalCopy": "Kopírovat příkaz",
-    "terminalCopied": "Příkaz zkopírován"
+    "terminalCopied": "Příkaz zkopírován",
+    "terminalCopyHint": "Klikněte pro kopírování",
+    "terminalCopiedShort": "Zkopírováno"
   },
   "arrival": {
     "notifyPrompt": "Chcete dostávat upozornění, když něco dorazí a karta je na pozadí?",
