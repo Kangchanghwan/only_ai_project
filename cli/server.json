@@ -1,18 +1,16 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kangchanghwan/clipshare",
-  "description": "Send and receive files and text through end-to-end encrypted Clipboard Share rooms from an AI assistant.",
-  "status": "active",
+  "description": "Send and receive files and text in end-to-end encrypted Clipboard Share rooms.",
   "repository": { "url": "https://github.com/Kangchanghwan/only_ai_project", "source": "github", "subfolder": "cli" },
   "version": "0.1.0",
   "packages": [
     {
-      "registry_type": "npm",
-      "registry_base_url": "https://registry.npmjs.org",
+      "registryType": "npm",
       "identifier": "clipshare",
       "version": "0.1.0",
       "transport": { "type": "stdio" },
-      "package_arguments": [{ "type": "positional", "value": "mcp" }]
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }
   ]
 }
