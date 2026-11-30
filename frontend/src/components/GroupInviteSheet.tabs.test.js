@@ -13,10 +13,10 @@ const q = (id) => document.body.querySelector(`[data-testid="${id}"]`)
 afterEach(() => w?.unmount())
 
 describe('GroupInviteSheet 탭', () => {
-  it('탭은 [그림][QR][링크][리눅스 터미널] 순서이고 기본은 QR', () => {
+  it('탭은 [그림][QR][링크][터미널] 순서이고 기본은 QR', () => {
     mountSheet()
     const tabs = [...document.body.querySelectorAll('[role="tab"]')].map((b) => b.textContent)
-    expect(tabs).toEqual(['그림', 'QR', '링크', '리눅스 터미널'])
+    expect(tabs).toEqual(['그림', 'QR', '링크', '터미널'])
     expect(q('group-invite-tab-qr').getAttribute('aria-selected')).toBe('true')
     expect(q('group-invite-qr')).not.toBeNull()
     expect(q('picture-code-show')).toBeNull()

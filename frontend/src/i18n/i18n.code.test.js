@@ -14,7 +14,7 @@ const KEYS = [
 ].map((k) => `code.${k}`)
 const PIC_KEYS = PICTURE_IDS.map((id) => `code.pic.${id}`)
 /** 로케일과 무관하게 같을 수 있는 키(약어 QR, 외래어 Link, 자리표시자만 있는 키) */
-const MAY_EQUAL_EN = new Set(['code.tabQr', 'code.tabLink', 'code.requestDevice'])
+const MAY_EQUAL_EN = new Set(['code.tabTerminal', 'code.tabQr', 'code.tabLink', 'code.requestDevice'])
 /** 영어와 같은 단어를 쓰는 언어가 흔한 라틴 문자 로케일(그림 이름 일부: Pizza, Hamburger 등)은 영어와 달라야 한다고 요구하지 않는다 */
 const NON_LATIN = ['ko', 'ja', 'zh', 'ru', 'uk', 'ar', 'fa']
 
