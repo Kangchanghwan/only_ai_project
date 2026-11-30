@@ -118,7 +118,7 @@ const colsClass = computed(() => {
           <path d="M12 10v6" />
           <path d="m9 13 3 3 3-3" />
         </svg>
-        <span v-if="autoRunning && autoSaved > 0" class="dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface" :class="autoFailed > 0 ? 'bg-danger text-on-accent' : 'bg-ink text-on-ink'" aria-hidden="true" data-testid="dc-badge">{{ fmt(autoSaved) }}</span>
+        <span v-if="autoRunning && (autoSaved > 0 || autoFailed > 0)" class="dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface" :class="autoFailed > 0 ? 'bg-danger text-on-accent' : 'bg-ink text-on-ink'" aria-hidden="true" data-testid="dc-badge">{{ fmt(autoSaved) }}</span>
       </span>
       <span class="dc-label text-[11px] leading-tight text-center">{{ autoRunning ? t('receiveFolder.saving') : t('receiveFolder.autoSave') }}<span v-if="autoRunning" class="sr-only"> ({{ t('receiveFolder.savingHint', { n: autoSaved, m: autoFailed }) }})</span></span>
     </button>
