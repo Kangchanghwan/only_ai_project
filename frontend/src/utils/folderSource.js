@@ -34,21 +34,6 @@ export function isFolderPickerSupported(win = typeof window !== 'undefined' ? wi
   return !!win && typeof win.showDirectoryPicker === 'function'
 }
 
-/** 실험 플래그: localStorage cs_folder=1 또는 ?folder=1 (쿼리로 켜면 localStorage에 저장) */
-export function isFolderFlagOn(win = typeof window !== 'undefined' ? window : undefined) {
-  if (!win) return false
-  try {
-    const q = new URLSearchParams(win.location?.search || '')
-    if (q.get('folder') === '1') {
-      try { win.localStorage?.setItem('cs_folder', '1') } catch { /* 저장 못 해도 이번 방문은 켠다 */ }
-      return true
-    }
-    return win.localStorage?.getItem('cs_folder') === '1'
-  } catch {
-    return false
-  }
-}
-
 /** 폴더 선택창. 취소하면 null */
 export async function pickDirectory(win = window) {
   try {

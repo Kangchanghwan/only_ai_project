@@ -46,7 +46,7 @@ const maxFileSizeMB = computed(() => import.meta.env.VITE_MAX_FILE_SIZE_MB || 51
 
 // 폴더 공유(실험): 플래그가 켜지고 지원 브라우저일 때만 "파일 선택" 옆에 ▾ 메뉴가 붙는다. 아니면 버튼은 그대로
 const folderShare = inject(FOLDER_SHARE_KEY, null)
-const folderMenuOn = computed(() => !!folderShare && folderShare.enabled)
+const folderMenuOn = computed(() => !!folderShare && !!folderShare.enabled?.value)
 const folderMenuOpen = ref(false)
 const folderMenuRef = ref(null)
 const folderAvail = computed(() => (folderShare ? folderShare.scopeAvailability(props.scope) : 'off'))

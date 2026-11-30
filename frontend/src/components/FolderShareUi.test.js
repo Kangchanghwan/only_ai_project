@@ -10,7 +10,7 @@ import ko from '../i18n/locales/ko.json'
 const stubs = { FileCard: true, LockedFileCard: true, DownloadControls: true, TransferProgress: true, MultiFileQRCodeModal: true, LockChip: true, PasteSection: true, LockBar: true }
 
 const fakeShare = (over = {}) => ({
-  enabled: true,
+  enabled: ref(true),
   state: ref('idle'),
   pending: ref(null),
   error: ref(''),
@@ -37,8 +37,8 @@ describe('보내기 상자 ▾ 메뉴 노출 조건', () => {
     expect(w.find('[data-testid="folder-menu-toggle"]').exists()).toBe(false)
   })
 
-  it('enabled=false(플래그 꺼짐·Safari 등)이면 ▾ 없음', () => {
-    const w = mountBox(fakeShare({ enabled: false }))
+  it('enabled=false(백엔드 미지원·Safari 등)이면 ▾ 없음', () => {
+    const w = mountBox(fakeShare({ enabled: ref(false) }))
     expect(w.find('[data-testid="folder-menu-toggle"]').exists()).toBe(false)
     expect(w.find('[data-testid="choose-files"]').exists()).toBe(true)
   })

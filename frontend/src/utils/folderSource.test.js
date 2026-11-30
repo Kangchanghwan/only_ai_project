@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { scanDirectory, isExcludedName, watchDirectory, isFolderFlagOn, isFolderPickerSupported, FOLDER_MAX_DEPTH } from './folderSource'
+import { scanDirectory, isExcludedName, watchDirectory, isFolderPickerSupported, FOLDER_MAX_DEPTH } from './folderSource'
 
 export const fileH = (name, size = 5, lastModified = 1) => ({ kind: 'file', name, getFile: async () => ({ name, size, lastModified }) })
 export const dirH = (name, children = []) => ({
@@ -105,18 +105,7 @@ describe('watchDirectory', () => {
   })
 })
 
-describe('플래그와 지원 여부', () => {
-  const mk = (search, stored) => {
-    const store = { ...(stored ? { cs_folder: stored } : {}) }
-    return { location: { search }, localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v } }, store }
-  }
-  it('아무것도 없으면 꺼짐', () => expect(isFolderFlagOn(mk('', null))).toBe(false))
-  it('localStorage cs_folder=1 이면 켜짐', () => expect(isFolderFlagOn(mk('', '1'))).toBe(true))
-  it('?folder=1 이면 켜지고 localStorage 에 저장', () => {
-    const w = mk('?folder=1', null)
-    expect(isFolderFlagOn(w)).toBe(true)
-    expect(w.store.cs_folder).toBe('1')
-  })
+describe('지원 여부', () => {
   it('showDirectoryPicker 가 있어야 지원', () => {
     expect(isFolderPickerSupported({})).toBe(false)
     expect(isFolderPickerSupported({ showDirectoryPicker() {} })).toBe(true)

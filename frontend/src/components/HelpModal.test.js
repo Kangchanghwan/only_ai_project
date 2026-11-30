@@ -29,7 +29,7 @@ describe('HelpModal.vue', () => {
     const ids = m.findAll('[data-testid^="help-section-"]').map((e) => e.attributes('data-testid').replace('help-section-', ''))
     expect(ids).toEqual(['connect', 'send', 'receive', 'who', 'keep', 'more'])
     const text = m.text()
-    for (const k of ['help.connectTitle', 'help.connect1', 'help.connect7', 'help.send5', 'help.receive3', 'help.who6', 'help.keep3', 'help.more3']) {
+    for (const k of ['help.connectTitle', 'help.connect1', 'help.connect7', 'help.send5', 'help.send6', 'help.receive3', 'help.who6', 'help.keep3', 'help.more3']) {
       expect(text).toContain(k)
     }
     expect(m.findAll('[data-testid="help-section-connect"] li')).toHaveLength(7)

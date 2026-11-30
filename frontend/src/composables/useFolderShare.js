@@ -1,6 +1,6 @@
 /**
  * @file useFolderShare.js
- * @description 폴더 공유 엔진 (실험 플래그 뒤). 같은 네트워크(ip) 방에서 내 폴더를 방에 올려 두고,
+ * @description 폴더 공유 엔진 . 같은 네트워크(ip) 방에서 내 폴더를 방에 올려 두고,
  *   폴더가 바뀌면 바뀐 파일만 다시 올리거나 지운다. 이 탭이 열려 있는 동안만 동작한다.
  *
  *   상태: idle(없음) → scanning(폴더 훑는 중) → pending(공유 전 확인) → live ⇄ paused
@@ -19,6 +19,7 @@
  *   register({roomId, folderId, root})  소켓 folder-register
  *   canStart()                  시작할 수 없는 이유 키(예: 잠금 켜짐) 또는 null
  *   getDailyRemaining()         오늘 남은 업로드 한도(바이트) 또는 null(모름)
+ *   fetchFeatures()             백엔드 /health 의 features 배열 (실패하면 빈 배열). 'folder-share' 가 없으면 메뉴를 숨긴다
  *   track(name, params)         GA4 (파일명 같은 개인정보는 넣지 않는다)
  *   pick / scan / watch / genId 테스트용 교체 지점
  */
@@ -27,7 +28,6 @@ import { diffFolder } from '../utils/folderDiff'
 import {
   FOLDER_MAX_FILES,
   isFolderPickerSupported,
-  isFolderFlagOn,
   pickDirectory,
   scanDirectory,
   watchDirectory
@@ -56,9 +56,18 @@ export function useFolderShare(deps = {}) {
   const track = deps.track || (() => {})
 
   const supported = isFolderPickerSupported(win)
-  const flagOn = isFolderFlagOn(win)
-  /** 메뉴를 보여 줄지: 지원 브라우저 + 플래그. 아니면 보내기 버튼은 지금과 똑같다 */
-  const enabled = supported && flagOn
+  /** 메뉴를 보여 줄지: 지원 브라우저 + 백엔드가 폴더 공유를 지원(/health features). 백엔드가 늦게 배포돼도 안전하게 숨는다 */
+  const enabled = ref(false)
+  const fetchFeatures = deps.fetchFeatures || (async () => {
+    const base = import.meta.env?.VITE_API_URL || 'http://localhost:3001'
+    const res = await fetch(`${base}/health`)
+    const body = await res.json()
+    return Array.isArray(body?.features) ? body.features : []
+  })
+  /** 백엔드 지원 확인이 끝나면 resolve (begin·restore 가 기다린다) */
+  const ready = supported
+    ? Promise.resolve().then(fetchFeatures).then((f) => { enabled.value = Array.isArray(f) && f.includes('folder-share') }).catch(() => { enabled.value = false })
+    : Promise.resolve()
 
   const state = ref('idle')
   const pending = ref(null)
@@ -101,7 +110,7 @@ export function useFolderShare(deps = {}) {
 
   /** 이 방(ip)에서 쓸 수 있는 범위인지: 'ok' | 'global' | 'private' | 'off' */
   function scopeAvailability(scope) {
-    if (!enabled) return 'off'
+    if (!enabled.value) return 'off'
     if (scope === 'ip') return 'ok'
     if (scope === 'global') return 'global'
     return 'private'
@@ -168,7 +177,8 @@ export function useFolderShare(deps = {}) {
   /** 메뉴에서 "폴더 공유"를 눌렀을 때: 폴더 선택 → 스캔 → 공유 전 확인(pending) */
   async function begin() {
     setError('')
-    if (!enabled) return false
+    await ready
+    if (!enabled.value) return false
     if (deps.getScope?.() !== 'ip') return false
     if (state.value !== 'idle') { setError('ALREADY'); return false }
     const rid = deps.getIpRoomId?.()
@@ -389,7 +399,8 @@ export function useFolderShare(deps = {}) {
 
   /** 페이지를 다시 열었을 때(ip 방 ID를 안 뒤): 저장된 공유가 있으면 이어 간다 */
   async function restore() {
-    if (!enabled || state.value !== 'idle') return
+    await ready
+    if (!enabled.value || state.value !== 'idle') return
     const rec = await idb.load()
     if (!rec || !rec.folderId || !rec.handle) return
     const ipRoom = deps.getIpRoomId?.()
@@ -469,6 +480,7 @@ export function useFolderShare(deps = {}) {
   return {
     // 상태
     enabled,
+    ready,
     state,
     pending,
     error,

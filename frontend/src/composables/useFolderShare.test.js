@@ -3,10 +3,9 @@ import { useFolderShare, PRESIGN_BATCH, STABLE_MS } from './useFolderShare'
 
 const ROOM = 'ip-room-1'
 
-function makeWin({ flag = true, picker = true } = {}) {
+function makeWin({ picker = true } = {}) {
   return {
     location: { search: '' },
-    localStorage: { getItem: (k) => (k === 'cs_folder' && flag ? '1' : null), setItem() {} },
     ...(picker ? { showDirectoryPicker() {} } : {})
   }
 }
@@ -33,6 +32,7 @@ function makeEnv(over = {}) {
   const toEntries = () => env.files.map((f) => ({ relPath: f.relPath, pathParts: f.parts, file: { name: f.relPath.split('/').pop(), size: f.size, lastModified: f.lastModified } }))
   const deps = {
     win: makeWin(over.win),
+    fetchFeatures: vi.fn(async () => (over.features ?? ['folder-share'])),
     idb: {
       load: vi.fn(async () => env.stored),
       save: vi.fn(async (rec) => { env.stored = rec; return true }),
@@ -167,22 +167,39 @@ describe('useFolderShare 시작', () => {
 })
 
 describe('useFolderShare 조건', () => {
-  it('플래그가 꺼져 있으면 메뉴가 없고 시작도 안 된다', async () => {
-    const env = makeEnv({ win: { flag: false } })
+  it('백엔드가 folder-share 를 모르면 메뉴가 없고 시작도 안 된다', async () => {
+    const env = makeEnv({ features: [] })
     const fs = useFolderShare(env.deps)
-    expect(fs.enabled).toBe(false)
+    await fs.ready
+    expect(fs.enabled.value).toBe(false)
     expect(fs.scopeAvailability('ip')).toBe('off')
     expect(await fs.begin()).toBe(false)
   })
 
-  it('폴더 선택 API가 없는 브라우저(Safari 등)는 꺼져 있다', () => {
+  it('/health 호출이 실패해도 메뉴가 없다', async () => {
+    const env = makeEnv()
+    env.deps.fetchFeatures = vi.fn(async () => { throw new Error('x') })
+    const fs = useFolderShare(env.deps)
+    await fs.ready
+    expect(fs.enabled.value).toBe(false)
+  })
+
+  it('지원 브라우저 + 백엔드 지원이면 켜진다', async () => {
+    const fs = useFolderShare(makeEnv().deps)
+    await fs.ready
+    expect(fs.enabled.value).toBe(true)
+  })
+
+  it('폴더 선택 API가 없는 브라우저(Safari 등)는 꺼져 있다', async () => {
     const fs = useFolderShare(makeEnv({ win: { picker: false } }).deps)
-    expect(fs.enabled).toBe(false)
+    await fs.ready
+    expect(fs.enabled.value).toBe(false)
     expect(fs.scopeAvailability('ip')).toBe('off')
   })
 
-  it('범위별: ip 는 사용 가능, global/prv 는 이유와 함께 막힘', () => {
+  it('범위별: ip 는 사용 가능, global/prv 는 이유와 함께 막힘', async () => {
     const fs = useFolderShare(makeEnv().deps)
+    await fs.ready
     expect(fs.scopeAvailability('ip')).toBe('ok')
     expect(fs.scopeAvailability('global')).toBe('global')
     expect(fs.scopeAvailability('prv:room-1')).toBe('private')
@@ -377,8 +394,8 @@ describe('useFolderShare 중지·재연결·다시 열기', () => {
     expect(env.stored).toBeNull()
   })
 
-  it('플래그가 꺼져 있으면 저장된 공유도 이어 가지 않는다', async () => {
-    const env = makeEnv({ win: { flag: false } })
+  it('백엔드가 폴더 공유를 모르면 저장된 공유도 이어 가지 않는다', async () => {
+    const env = makeEnv({ features: [] })
     env.stored = { folderId: 'AbCdEfGhIj12', roomId: ROOM, root: 'docs', entries: {}, handle: env.handle }
     const fs = useFolderShare(env.deps)
     await fs.restore()

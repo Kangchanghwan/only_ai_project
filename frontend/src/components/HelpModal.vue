@@ -43,7 +43,7 @@ const currentYear = new Date().getFullYear()
 /** 사용자가 묻는 순서대로: 연결 → 보내기 → 받기 → 누가 보나 → 얼마나 남나 → 더 편하게. 항목 문구는 help.{id}{번호} */
 const HELP_SECTIONS = [
   { id: 'connect', count: 7 },
-  { id: 'send', count: 5 },
+  { id: 'send', count: 6 },
   { id: 'receive', count: 3 },
   { id: 'who', count: 6 },
   { id: 'keep', count: 3 },

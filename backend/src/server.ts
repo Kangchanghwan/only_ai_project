@@ -123,6 +123,7 @@ setupSocketHandlers(io, roomManager);
 app.get('/health', (_req, res) => {
     res.json({
         status: 'ok',
+        features: ['folder-share'],
         timestamp: new Date().toISOString(),
         totalRooms: roomManager.getTotalRooms(),
         totalUsers: roomManager.getConnectedUserCount()
