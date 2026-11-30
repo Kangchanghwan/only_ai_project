@@ -781,5 +781,13 @@
     "scanning": "Đang kiểm tra thư mục…",
     "lockOn": "Không thể chia sẻ thư mục khi đang bật khóa mật khẩu.",
     "failed": "Chia sẻ thư mục gặp sự cố. Vui lòng thử lại sau ít phút."
+  },
+  "receiveFolder": {
+    "start": "Nhận vào thư mục",
+    "progress": "Đang nhận · {done}/{total}",
+    "saved": "Đang nhận · đã lưu {n}",
+    "stop": "Dừng nhận",
+    "skipped": "Bỏ qua {n} tệp bị khóa",
+    "failed": "{n} lỗi"
   }
 }

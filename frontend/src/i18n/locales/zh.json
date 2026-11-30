@@ -781,5 +781,13 @@
     "scanning": "正在检查文件夹…",
     "lockOn": "开启密码锁时无法使用文件夹共享。",
     "failed": "文件夹共享出了点问题，请稍后再试。"
+  },
+  "receiveFolder": {
+    "start": "接收到文件夹",
+    "progress": "接收中 · {done}/{total}",
+    "saved": "接收中 · 已保存 {n} 个",
+    "stop": "停止接收",
+    "skipped": "已跳过 {n} 个已锁定文件",
+    "failed": "{n} 个失败"
   }
 }

@@ -781,5 +781,13 @@
     "scanning": "Revisando la carpeta…",
     "lockOn": "No se puede compartir carpetas mientras el bloqueo con contraseña esté activado.",
     "failed": "Algo salió mal al compartir la carpeta. Inténtalo de nuevo en un momento."
+  },
+  "receiveFolder": {
+    "start": "Recibir en carpeta",
+    "progress": "Recibiendo · {done}/{total}",
+    "saved": "Recibiendo · {n} guardados",
+    "stop": "Dejar de recibir",
+    "skipped": "{n} bloqueados omitidos",
+    "failed": "{n} fallidos"
   }
 }

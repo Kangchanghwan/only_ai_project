@@ -781,5 +781,13 @@
     "scanning": "Memeriksa folder…",
     "lockOn": "Berbagi folder tidak bisa dipakai saat kunci sandi aktif.",
     "failed": "Terjadi masalah saat berbagi folder. Coba lagi sebentar lagi."
+  },
+  "receiveFolder": {
+    "start": "Terima ke folder",
+    "progress": "Menerima · {done}/{total}",
+    "saved": "Menerima · {n} tersimpan",
+    "stop": "Berhenti menerima",
+    "skipped": "{n} file terkunci dilewati",
+    "failed": "{n} gagal"
   }
 }

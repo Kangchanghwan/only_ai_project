@@ -781,5 +781,13 @@
     "scanning": "Checking the folder…",
     "lockOn": "Folder sharing can't be used while a password lock is on.",
     "failed": "Something went wrong with folder sharing. Please try again in a moment."
+  },
+  "receiveFolder": {
+    "start": "Receive to folder",
+    "progress": "Receiving · {done}/{total}",
+    "saved": "Receiving · {n} saved",
+    "stop": "Stop receiving",
+    "skipped": "{n} locked skipped",
+    "failed": "{n} failed"
   }
 }

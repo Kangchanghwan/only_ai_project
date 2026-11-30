@@ -781,5 +781,13 @@
     "scanning": "Controllo della cartella…",
     "lockOn": "La condivisione cartella non è disponibile con il blocco password attivo.",
     "failed": "Qualcosa è andato storto con la condivisione della cartella. Riprova tra poco."
+  },
+  "receiveFolder": {
+    "start": "Ricevi in una cartella",
+    "progress": "Ricezione · {done}/{total}",
+    "saved": "Ricezione · {n} salvati",
+    "stop": "Smetti di ricevere",
+    "skipped": "{n} bloccati saltati",
+    "failed": "{n} non riusciti"
   }
 }

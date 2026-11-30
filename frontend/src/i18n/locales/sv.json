@@ -655,5 +655,13 @@
     "scanning": "Kontrollerar mappen…",
     "lockOn": "Mappdelning går inte att använda när lösenordslåset är på.",
     "failed": "Något gick fel med mappdelningen. Försök igen om en stund."
+  },
+  "receiveFolder": {
+    "start": "Ta emot i mapp",
+    "progress": "Tar emot · {done}/{total}",
+    "saved": "Tar emot · {n} sparade",
+    "stop": "Sluta ta emot",
+    "skipped": "{n} låsta hoppades över",
+    "failed": "{n} misslyckades"
   }
 }

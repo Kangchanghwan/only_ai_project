@@ -781,5 +781,13 @@
     "scanning": "Klasör kontrol ediliyor…",
     "lockOn": "Parola kilidi açıkken klasör paylaşımı kullanılamaz.",
     "failed": "Klasör paylaşımında bir sorun oluştu. Lütfen biraz sonra tekrar deneyin."
+  },
+  "receiveFolder": {
+    "start": "Klasöre al",
+    "progress": "Alınıyor · {done}/{total}",
+    "saved": "Alınıyor · {n} kaydedildi",
+    "stop": "Almayı durdur",
+    "skipped": "{n} kilitli atlandı",
+    "failed": "{n} başarısız"
   }
 }

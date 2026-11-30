@@ -655,5 +655,13 @@
     "scanning": "Mappa ellenőrzése…",
     "lockOn": "Bekapcsolt jelszavas zár mellett nem használható a mappamegosztás.",
     "failed": "Hiba történt a mappamegosztás közben. Próbáld újra egy kis idő múlva."
+  },
+  "receiveFolder": {
+    "start": "Fogadás mappába",
+    "progress": "Fogadás · {done}/{total}",
+    "saved": "Fogadás · {n} mentve",
+    "stop": "Fogadás leállítása",
+    "skipped": "{n} zárolt kihagyva",
+    "failed": "{n} sikertelen"
   }
 }
