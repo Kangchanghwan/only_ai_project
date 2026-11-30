@@ -632,5 +632,12 @@
     "message": "Trang này bằng tiếng Hàn.",
     "link": "Xem bằng {language} →",
     "dismiss": "Đóng"
+  },
+  "folderShare": {
+    "live": "Trực tiếp",
+    "offline": "Ngoại tuyến",
+    "more": "Xem thêm {n} tệp trong {name}",
+    "collapse": "Thu gọn",
+    "selectAria": "Chọn tất cả tệp trong thư mục {name}"
   }
 }

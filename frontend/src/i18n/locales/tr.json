@@ -632,5 +632,12 @@
     "message": "Bu sayfa Korece.",
     "link": "{language} olarak görüntüle →",
     "dismiss": "Kapat"
+  },
+  "folderShare": {
+    "live": "Canlı",
+    "offline": "Çevrimdışı",
+    "more": "{name} içinde {n} dosya daha göster",
+    "collapse": "Daralt",
+    "selectAria": "{name} klasöründeki tüm dosyaları seç"
   }
 }

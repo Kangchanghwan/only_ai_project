@@ -822,7 +822,20 @@ export function useFileManager() {
     return true
   }
 
+  /** 폴더 공유 상태(live/offline)를 그 folder.id 의 모든 파일에 반영. 바뀐 파일이 있으면 true */
+  function setFolderStatus(folderId, status) {
+    let changed = false
+    files.value.forEach((f, i) => {
+      if (f.folder && f.folder.id === folderId && f.folder.status !== status) {
+        files.value.splice(i, 1, { ...f, folder: { ...f.folder, status } })
+        changed = true
+      }
+    })
+    return changed
+  }
+
   return {
+    setFolderStatus,
     /**
      * @property {import('vue').Readonly<Array>} files
      * 병합된 파일 목록 (읽기 전용). 각 파일은 roomId를 보유한다.

@@ -649,6 +649,11 @@ function setupSocketListeners() {
       handlePrivateLeftMessage(message)
       return
     }
+    // 폴더 공유 상태(실시간/오프라인): folderId로 파일을 찾으므로 roomId 검사 전에 처리한다
+    if (message.type === 'folder-status') {
+      applyFileMessage(message, fileManager)
+      return
+    }
     // 내가 들어간 방(ip, global, 내 1:1 방)이 아닌 roomId의 메시지는 무시한다
     if (!isMyRoom(message.roomId)) return
     if (message.type === 'room-open') {

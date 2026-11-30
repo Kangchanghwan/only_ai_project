@@ -758,5 +758,12 @@
     "message": "이 페이지는 한국어예요.",
     "link": "{language} 버전 보기 →",
     "dismiss": "닫기"
+  },
+  "folderShare": {
+    "live": "실시간",
+    "offline": "오프라인",
+    "more": "{name}의 파일 {n}개 더 보기",
+    "collapse": "접기",
+    "selectAria": "폴더 {name} 파일 전체 선택"
   }
 }

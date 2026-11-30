@@ -632,5 +632,12 @@
     "message": "هذه الصفحة باللغة الكورية.",
     "link": "عرض بـ{language} ←",
     "dismiss": "إغلاق"
+  },
+  "folderShare": {
+    "live": "مباشر",
+    "offline": "غير متصل",
+    "more": "عرض {n} ملفات أخرى من {name}",
+    "collapse": "طي",
+    "selectAria": "تحديد كل ملفات المجلد {name}"
   }
 }

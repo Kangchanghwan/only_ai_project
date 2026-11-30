@@ -636,5 +636,12 @@
     "message": "このページは韓国語です。",
     "link": "{language}版を見る →",
     "dismiss": "閉じる"
+  },
+  "folderShare": {
+    "live": "リアルタイム",
+    "offline": "オフライン",
+    "more": "{name}のファイルをあと{n}件表示",
+    "collapse": "閉じる",
+    "selectAria": "フォルダ {name} のファイルをすべて選択"
   }
 }

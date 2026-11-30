@@ -632,5 +632,12 @@
     "message": "Tato stránka je v korejštině.",
     "link": "Zobrazit v jazyce: {language} →",
     "dismiss": "Zavřít"
+  },
+  "folderShare": {
+    "live": "Živě",
+    "offline": "Offline",
+    "more": "Zobrazit dalších {n} souborů ve složce {name}",
+    "collapse": "Sbalit",
+    "selectAria": "Vybrat všechny soubory ve složce {name}"
   }
 }

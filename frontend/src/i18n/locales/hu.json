@@ -632,5 +632,12 @@
     "message": "Ez az oldal koreai nyelvű.",
     "link": "Megtekintés: {language} →",
     "dismiss": "Bezárás"
+  },
+  "folderShare": {
+    "live": "Élő",
+    "offline": "Offline",
+    "more": "Még {n} fájl megjelenítése: {name}",
+    "collapse": "Összecsukás",
+    "selectAria": "A(z) {name} mappa összes fájljának kijelölése"
   }
 }

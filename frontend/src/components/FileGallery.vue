@@ -4,6 +4,8 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import FileCard from './FileCard.vue'
 import LockedFileCard from './LockedFileCard.vue'
 import TextItemRow from './TextItemRow.vue'
+import FolderFrame from './FolderFrame.vue'
+import { groupFolderItems } from '../utils/groupFolderItems'
 import { useI18n } from 'vue-i18n'
 import TransferProgress from './TransferProgress.vue'
 import DownloadControls from './DownloadControls.vue'
@@ -96,6 +98,8 @@ const items = computed(() => {
   }
   return out
 })
+/** 폴더 파일은 경로별 테두리 묶음으로. 폴더 데이터가 없으면 items 그대로 */
+const renderItems = computed(() => groupFolderItems(items.value))
 const hasItems = computed(() => props.files.length > 0 || props.texts.length > 0)
 /** 로딩 자리 표시 줄 수: 지난번 목록을 기억하면 그만큼(비어 있었으면 0), 모르면 두 줄 */
 const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : 2))
@@ -165,6 +169,24 @@ function toggleFileSelection(file) {
   }
   // Set은 반응성을 위해 새 객체로 교체
   selectedFiles.value = new Set(selectedFiles.value)
+}
+
+// 폴더 테두리 제목: 그 테두리 안 파일 전체를 선택/해제 (기존 선택 Set 재사용)
+function frameSelectableKeys(frame) {
+  const ok = new Set(selectableFiles.value.map(fileKey))
+  return frame.items.map((it) => fileKey(it.file)).filter((k) => ok.has(k))
+}
+function isFrameAllSelected(frame) {
+  const keys = frameSelectableKeys(frame)
+  return keys.length > 0 && keys.every((k) => selectedFiles.value.has(k))
+}
+function toggleFrameSelection(frame) {
+  const keys = frameSelectableKeys(frame)
+  if (keys.length === 0) return
+  const next = new Set(selectedFiles.value)
+  if (keys.every((k) => next.has(k))) keys.forEach((k) => next.delete(k))
+  else keys.forEach((k) => next.add(k))
+  selectedFiles.value = next
 }
 
 // 전체 선택/해제
@@ -285,7 +307,7 @@ onUnmounted(() => {
         ><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>{{ t('text.clearAll') }}</button>
       </div>
       <TransitionGroup name="card-land" @before-enter="onCardBeforeEnter">
-        <template v-for="item in items">
+        <template v-for="item in renderItems">
           <TextItemRow
             v-if="item.kind === 'text'"
             :key="item.key"
@@ -296,6 +318,39 @@ onUnmounted(() => {
             @send-as-file="$emit('send-as-file', $event)"
             @copy-text="$emit('copy-text', $event)"
           />
+          <FolderFrame
+            v-else-if="item.kind === 'folder-frame'"
+            :key="item.key"
+            :frame="item"
+            :all-selected="isFrameAllSelected(item)"
+            @toggle-select="toggleFrameSelection"
+          >
+            <template #card="{ item: fi }">
+              <LockedFileCard
+                v-if="fi.file.locked"
+                :key="'locked:' + fileKey(fi.file)"
+                :file="fi.file"
+                :scope="scope"
+                :selectable="isPrivate"
+                :is-selected="isPrivate && selectedFiles.has(fileKey(fi.file))"
+                @toggle-selection="toggleFileSelection(fi.file)"
+                @delete-file="$emit('delete-file', fi.file)"
+                @edit-file="$emit('edit-file', fi.file)"
+              />
+              <FileCard
+                v-else
+                :key="fi.key"
+                :file="fi.file"
+                :is-selected="selectedFiles.has(fileKey(fi.file))"
+                :scope="scope"
+                @copy-image="$emit('copy-image', fi.file.url)"
+                @toggle-selection="toggleFileSelection(fi.file)"
+                @download-file="$emit('download-file', fi.file)"
+                @edit-file="$emit('edit-file', fi.file)"
+                @delete-file="$emit('delete-file', fi.file)"
+              />
+            </template>
+          </FolderFrame>
           <LockedFileCard
             v-else-if="item.file.locked"
             :key="'locked:' + fileKey(item.file)"

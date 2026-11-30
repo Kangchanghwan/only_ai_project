@@ -632,5 +632,12 @@
     "message": "Această pagină este în coreeană.",
     "link": "Vezi în {language} →",
     "dismiss": "Închide"
+  },
+  "folderShare": {
+    "live": "În direct",
+    "offline": "Offline",
+    "more": "Arată încă {n} fișiere din {name}",
+    "collapse": "Restrânge",
+    "selectAria": "Selectează toate fișierele din folderul {name}"
   }
 }

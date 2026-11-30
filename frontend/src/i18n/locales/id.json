@@ -632,5 +632,12 @@
     "message": "Halaman ini berbahasa Korea.",
     "link": "Lihat dalam {language} →",
     "dismiss": "Tutup"
+  },
+  "folderShare": {
+    "live": "Langsung",
+    "offline": "Luring",
+    "more": "Tampilkan {n} berkas lagi di {name}",
+    "collapse": "Ciutkan",
+    "selectAria": "Pilih semua berkas di folder {name}"
   }
 }

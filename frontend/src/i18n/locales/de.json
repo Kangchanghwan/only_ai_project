@@ -632,5 +632,12 @@
     "message": "Diese Seite ist auf Koreanisch.",
     "link": "Auf {language} ansehen →",
     "dismiss": "Schließen"
+  },
+  "folderShare": {
+    "live": "Live",
+    "offline": "Offline",
+    "more": "{n} weitere Dateien in {name} anzeigen",
+    "collapse": "Einklappen",
+    "selectAria": "Alle Dateien im Ordner {name} auswählen"
   }
 }

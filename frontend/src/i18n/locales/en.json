@@ -758,5 +758,12 @@
     "message": "This page is in Korean.",
     "link": "View in {language} →",
     "dismiss": "Dismiss"
+  },
+  "folderShare": {
+    "live": "Live",
+    "offline": "Offline",
+    "more": "Show {n} more files in {name}",
+    "collapse": "Collapse",
+    "selectAria": "Select all files in folder {name}"
   }
 }

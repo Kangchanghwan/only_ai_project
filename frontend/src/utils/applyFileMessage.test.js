@@ -80,3 +80,15 @@ describe('applyFileMessage', () => {
     expect(applyFileMessage('nope', fm)).toBe('ignored')
   })
 })
+
+describe('applyFileMessage 폴더', () => {
+  it('file-uploaded의 folder를 파일에 보존하고 folder-status로 상태를 갱신한다', () => {
+    const fm = useFileManager()
+    const folder = { id: 'f9', path: ['A'], root: 'A', status: 'live' }
+    expect(applyFileMessage({ ...uploaded, folder }, fm)).toBe('added')
+    expect(fm.files.value[0].folder).toEqual(folder)
+    expect(applyFileMessage({ type: 'folder-status', folderId: 'f9', status: 'offline' }, fm)).toBe('updated')
+    expect(fm.files.value[0].folder.status).toBe('offline')
+    expect(applyFileMessage({ type: 'folder-status', folderId: 'none', status: 'live' }, fm)).toBe('ignored')
+  })
+})

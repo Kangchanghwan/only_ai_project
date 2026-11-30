@@ -632,5 +632,12 @@
     "message": "Den här sidan är på koreanska.",
     "link": "Visa på {language} →",
     "dismiss": "Stäng"
+  },
+  "folderShare": {
+    "live": "Live",
+    "offline": "Offline",
+    "more": "Visa {n} filer till i {name}",
+    "collapse": "Fäll ihop",
+    "selectAria": "Markera alla filer i mappen {name}"
   }
 }

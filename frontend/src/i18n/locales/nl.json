@@ -632,5 +632,12 @@
     "message": "Deze pagina is in het Koreaans.",
     "link": "Bekijk in {language} →",
     "dismiss": "Sluiten"
+  },
+  "folderShare": {
+    "live": "Live",
+    "offline": "Offline",
+    "more": "Nog {n} bestanden in {name} tonen",
+    "collapse": "Inklappen",
+    "selectAria": "Alle bestanden in map {name} selecteren"
   }
 }
