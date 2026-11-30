@@ -27,6 +27,7 @@ import { newRoomSecret } from '../../frontend/src/utils/pairCrypto.js'
 import { b64u, fromB64u } from '../../frontend/src/utils/lockCrypto.js'
 import { resolveFolder } from '../../frontend/src/utils/privateFolder.js'
 import { isGroupRoomId } from '../../frontend/src/utils/groupRoom.js'
+import * as svc from './service.js'
 
 class Ctx {
   constructor(argv, env, io) {
@@ -363,6 +364,48 @@ export async function runLong(ctx, mode, { onSignal } = {}) {
   await stop()
 }
 
+// === 서비스 ===
+
+async function cmdService(ctx) {
+  const [sub, nameArg] = ctx.args
+  const t = ctx.t
+  const out = ctx.out
+  if (sub === 'install') {
+    const modes = ['share', 'receive', 'sync'].filter((m) => ctx.flags[m])
+    if (modes.length === 0) throw new CliError(t('serviceNeedMode'), 'USAGE')
+    if (modes.length > 1) throw new CliError(t('serviceOneMode'), 'USAGE')
+    const mode = modes[0]
+    const config = new Config(configDirOf(ctx.env))
+    const room = choose(ctx, config)
+    const name = ctx.flags.name || svc.defaultServiceName(mode, room)
+    if (!svc.NAME_RE.test(name)) throw new CliError(t('serviceBadName'), 'USAGE')
+    const dir = path.resolve(ctx.flags[mode])
+    const unit = svc.buildUnit({
+      name, mode, dir, roomId: room.roomId,
+      nodePath: process.execPath, scriptPath: fs.realpathSync(process.argv[1]),
+      server: resolveServer(ctx.flags, ctx.env), env: ctx.env
+    })
+    if (ctx.flags.print) { out(unit); return }
+    svc.installService({ unit, name, env: ctx.env, t, out })
+    return
+  }
+  if (sub === 'list') {
+    const names = svc.listServices(ctx.env)
+    if (!names.length) { out(t('serviceNone')); return }
+    if (ctx.json) { ctx.print(names.map((n) => ({ name: n, active: svc.hasSystemctl() ? svc.serviceActive(n) : 'unknown' }))); return }
+    for (const n of names) out(`${n}  ${svc.hasSystemctl() ? svc.serviceActive(n) : ''}`.trim())
+    return
+  }
+  if (sub === 'status' || sub === 'logs' || sub === 'uninstall') {
+    const name = svc.pickService(svc.listServices(ctx.env), nameArg, t)
+    if (sub === 'status') svc.serviceStatus(name, t)
+    else if (sub === 'logs') svc.serviceLogs(name, t)
+    else svc.uninstallService({ name, env: ctx.env, t, out })
+    return
+  }
+  throw new UsageError('service install|list|status|logs|uninstall')
+}
+
 // === 진입 ===
 
 /** @returns {Promise<number>} 종료 코드 */
@@ -375,7 +418,8 @@ export async function main(argv, env = process.env, io = { out: (s) => console.l
     const table = {
       join: cmdJoin, create: cmdCreate, invite: cmdInvite, rooms: cmdRooms, leave: cmdLeave,
       send: cmdSend, text: cmdText, ls: cmdLs, get: cmdGet,
-      share: (c) => runLong(c, 'share'), receive: (c) => runLong(c, 'receive'), sync: (c) => runLong(c, 'sync')
+      share: (c) => runLong(c, 'share'), receive: (c) => runLong(c, 'receive'), sync: (c) => runLong(c, 'sync'),
+      service: cmdService
     }
     const fn = table[ctx.cmd]
     if (!fn) { io.err(ctx.t('unknownCommand', { cmd: ctx.cmd })); return 1 }
