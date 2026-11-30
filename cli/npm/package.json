@@ -10,5 +10,5 @@
   "homepage": "https://www.clipboardapp.org/ways.html?ref=npm",
   "bugs": { "url": "https://github.com/Kangchanghwan/only_ai_project/issues" },
   "keywords": ["file transfer", "clipboard", "share", "mcp", "linux", "cli", "e2e encryption", "model context protocol"],
-  "mcpName": "io.github.kangchanghwan/clipshare"
+  "mcpName": "io.github.Kangchanghwan/clipshare"
 }

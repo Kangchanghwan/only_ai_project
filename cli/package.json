@@ -2,6 +2,6 @@
   "name": "clipshare-cli",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Clipboard Share 터미널 클라이언트 (clipshare). 빌드: frontend 의 npm run build 가 dist/cli/ 에 번들을 만든다."
 }
