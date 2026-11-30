@@ -66,16 +66,16 @@ const reqDevice = computed(() => (from.value ? deviceAndBrowser(from.value, t) :
       <!-- 명령 상자 자체가 복사 버튼: 오른쪽 안의 아이콘·'눌러서 복사'로 누르면 복사된다는 것을 보여 주고, 누르면 '복사됨'으로 바뀐다 -->
       <button
         type="button"
-        class="group w-full flex items-center gap-3 p-3 rounded-none bg-background border-2 text-left transition-colors disabled:opacity-50 disabled:cursor-default cursor-pointer"
+        class="group w-full flex flex-col items-stretch gap-1.5 p-3 rounded-none bg-background border-2 text-left transition-colors disabled:opacity-50 disabled:cursor-default cursor-pointer"
         :class="copied ? 'border-ink bg-tint' : 'border-border hover:border-ink hover:bg-tint'"
         :disabled="!command"
         :aria-label="t('code.terminalCopy') + ': ' + command"
         data-testid="terminal-code-command"
         @click="copyCommand"
       >
-        <code class="flex-1 min-w-0 font-mono text-[13px] leading-6 text-text-primary whitespace-nowrap overflow-x-auto" data-testid="terminal-code-text">{{ command || '…' }}</code>
+        <code class="block min-w-0 font-mono text-[13px] leading-6 text-text-primary whitespace-nowrap overflow-x-auto" data-testid="terminal-code-text">{{ command || '…' }}</code>
         <span
-          class="shrink-0 flex items-center gap-1 pl-3 border-l border-border text-xs font-bold"
+          class="self-end flex items-center gap-1 text-xs font-bold"
           :class="copied ? 'text-ink' : 'text-text-secondary group-hover:text-ink'"
           aria-hidden="true"
           data-testid="terminal-code-copy"
