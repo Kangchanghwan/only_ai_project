@@ -15,6 +15,8 @@ import { Session } from './net.js'
 import { DiskFile } from './files.js'
 import { roomCrypto, contentHash, plainHash, uploadLockedFile, uploadPublicFile, fileUploadedMessage, sendText, prepareLocked, downloadTo, downloadPublicTo, MAX_FILE_BYTES } from './transfer.js'
 import { senderName } from './names.js'
+import { Sharer } from './share.js'
+import { Receiver } from './receive.js'
 import { selectRows, rowPath } from './select.js'
 import { resolveServer, DEFAULT_WEB } from './server.js'
 import { VERSION } from './ua.js'
@@ -316,6 +318,51 @@ async function cmdGet(ctx) {
   if (failed) throw new CliError('', 'GET_FAILED')
 }
 
+// === 폴더 ===
+
+/** 오래 도는 명령(share/receive/sync)의 공통 뼈대. 종료 신호를 받으면 정리하고 끝낸다 */
+export async function runLong(ctx, mode, { onSignal } = {}) {
+  if (ctx.flags.net) throw new CliError(ctx.t('netUnsupported'), 'USAGE')
+  const dir = ctx.args[0]
+  if (!dir) throw new UsageError(`${mode} <dir>`)
+  const o = await open(ctx)
+  const stamp = (line) => ctx.out(`${new Date().toISOString().slice(11, 19)} ${line}`)
+  const features = await o.api.features()
+  const roomName = o.room.name || o.room.roomId
+  let sharer = null
+  let receiver = null
+  const stop = async () => {
+    ctx.err(ctx.t('shareStop'))
+    try { await sharer?.stop() } catch { /* ignore */ }
+    receiver?.stop()
+    await o.session.close()
+  }
+  try {
+    if (mode === 'share' || mode === 'sync') {
+      sharer = new Sharer({ api: o.api, session: o.session, ctx: o.ctx, config: o.config, dir, log: stamp, t: ctx.t, features, roomName })
+      await sharer.start()
+    }
+    if (mode === 'receive' || mode === 'sync') {
+      receiver = new Receiver({
+        api: o.api, session: o.session, ctx: o.ctx, config: o.config, dir, log: stamp, t: ctx.t, roomName,
+        myFolderId: () => sharer?.folderId || '',
+        hasLocalHash: (h) => !!sharer?.hasLocalHash(h)
+      })
+      await receiver.start()
+    }
+  } catch (e) {
+    await stop()
+    throw e
+  }
+  await new Promise((resolve) => {
+    const done = () => { resolve() }
+    process.once('SIGINT', done)
+    process.once('SIGTERM', done)
+    onSignal?.(done)
+  })
+  await stop()
+}
+
 // === 진입 ===
 
 /** @returns {Promise<number>} 종료 코드 */
@@ -327,7 +374,8 @@ export async function main(argv, env = process.env, io = { out: (s) => console.l
     if (ctx.flags.help || !ctx.cmd) { ctx.out(ctx.t('usage')); return ctx.cmd || ctx.flags.help ? 0 : 1 }
     const table = {
       join: cmdJoin, create: cmdCreate, invite: cmdInvite, rooms: cmdRooms, leave: cmdLeave,
-      send: cmdSend, text: cmdText, ls: cmdLs, get: cmdGet
+      send: cmdSend, text: cmdText, ls: cmdLs, get: cmdGet,
+      share: (c) => runLong(c, 'share'), receive: (c) => runLong(c, 'receive'), sync: (c) => runLong(c, 'sync')
     }
     const fn = table[ctx.cmd]
     if (!fn) { io.err(ctx.t('unknownCommand', { cmd: ctx.cmd })); return 1 }
