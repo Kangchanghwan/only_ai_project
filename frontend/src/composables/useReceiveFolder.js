@@ -19,26 +19,12 @@
  */
 import { ref, computed, watch } from 'vue'
 import { computeFingerprint, createFingerprinter } from '../utils/contentFingerprintCore.js'
+import { sanitizeSegment, numberedName } from '../utils/receivePath.js'
+
+export { sanitizeSegment, numberedName }
 
 export const RECEIVE_CONCURRENCY = 3
 export const RECEIVE_MAX_TRY = 3
-
-// eslint-disable-next-line no-control-regex
-const CONTROL = /[\u0000-\u001f\u007f]/g
-
-/** 경로 한 칸을 안전하게: / \ 와 제어문자를 지우고, 비었거나 . .. 이면 _ */
-export function sanitizeSegment(name) {
-  const s = String(name ?? '').replace(CONTROL, '').replace(/[/\\]/g, '').trim()
-  if (!s || s === '.' || s === '..' || /^\.+$/.test(s)) return '_'
-  return s
-}
-
-/** 이름 충돌 시 '이름 (n).확장자' */
-export function numberedName(name, n) {
-  const dot = name.lastIndexOf('.')
-  if (dot <= 0) return `${name} (${n})`
-  return `${name.slice(0, dot)} (${n})${name.slice(dot)}`
-}
 
 export function useReceiveFolder(deps = {}) {
   const win = deps.win || (typeof window !== 'undefined' ? window : undefined)
