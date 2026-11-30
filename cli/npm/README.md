@@ -9,8 +9,8 @@ Terminal client for [Clipboard Share](https://www.clipboardapp.org/ways.html?ref
 On the web invite screen, open the "Linux terminal" tab to get a number code, then:
 
 ```sh
-npx clipshare join-code 1234-5678     # approve the join on the web
-npm i -g clipshare                    # optional: install the `clipshare` command
+npx clipboardapp join-code 1234-5678     # approve the join on the web
+npm i -g clipboardapp                   # optional: install the `clipshare` command
 ```
 
 ## Main commands
@@ -35,13 +35,13 @@ Join a room first (`clipshare join-code ...`), then add the server.
 Claude Desktop (`claude_desktop_config.json`):
 
 ```json
-{ "mcpServers": { "clipshare": { "command": "npx", "args": ["-y", "clipshare", "mcp"] } } }
+{ "mcpServers": { "clipshare": { "command": "npx", "args": ["-y", "clipboardapp", "mcp"] } } }
 ```
 
 Claude Code:
 
 ```sh
-claude mcp add clipshare -- npx -y clipshare mcp
+claude mcp add clipshare -- npx -y clipboardapp mcp
 ```
 
 Tools: `send_file` (path, room), `send_text` (text, room), `list_files` (room), `get_file` (name or id, dest, room), `list_rooms`. If no room is saved, the tool replies with a hint to run `clipshare join-code` first. stdout carries JSON-RPC only; logs go to stderr.
