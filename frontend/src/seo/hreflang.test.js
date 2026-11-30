@@ -7,14 +7,14 @@ import { dirname, join } from 'node:path'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const read = (p) => readFileSync(join(root, p), 'utf8')
 const O = 'https://www.clipboardapp.org'
-const HOMES = { ko: '/', en: '/en/', ja: '/ja/', ru: '/ru/', zh: '/zh/', vi: '/vi/' }
+const HOMES = { ko: '/', en: '/en/', ja: '/ja/', ru: '/ru/', zh: '/zh/', vi: '/vi/', es: '/es/', pt: '/pt/', it: '/it/', id: '/id/', de: '/de/', fr: '/fr/', tr: '/tr/', hi: '/hi/', th: '/th/' }
 const EXPECTED = { ...Object.fromEntries(Object.entries(HOMES).map(([l, p]) => [l, O + p])), 'x-default': O + '/en/' }
 
 const alternates = (html) =>
   Object.fromEntries([...html.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]))
 
 describe('홈 hreflang 묶음', () => {
-  it('index.html: 6개 언어 + x-default는 영어(/en/)', () => {
+  it('index.html: 15개 언어 + x-default는 영어(/en/)', () => {
     expect(alternates(read('index.html'))).toEqual(EXPECTED)
   })
 
@@ -40,7 +40,18 @@ describe('홈 hreflang 묶음', () => {
   })
 })
 
-describe('zh·vi SEO 제목', () => {
+describe('신규 언어 SEO 제목', () => {
+  it.each([
+    ['es', 'ortapapeles online'], ['pt', 'rea de transfer'], ['it', 'ppunti online'], ['id', 'lipboard online'],
+    ['de', 'nline-Zwischenablage'], ['fr', 'resse-papiers en ligne'], ['tr', 'evrimiçi pano'],
+    ['hi', 'ऑनलाइन क्लिपबोर्ड'], ['th', 'คลิปบอร์ดออนไลน์']
+  ])('%s', (n, term) => {
+    const s = JSON.parse(read(`src/i18n/locales/${n}.json`)).seo
+    expect(s.title).toContain(term)
+    expect(s.title.length).toBeLessThanOrEqual(64)
+    expect(s.description.length).toBeLessThanOrEqual(160)
+  })
+
   const load = (n) => JSON.parse(read(`src/i18n/locales/${n}.json`)).seo
   it('zh', () => {
     const s = load('zh')
@@ -56,14 +67,14 @@ describe('zh·vi SEO 제목', () => {
   })
 })
 
-describe('zh·vi 번역 키', () => {
+describe('홈 전용 언어 번역 키', () => {
   const flat = (o, p = '', r = []) => {
     for (const k in o) typeof o[k] === 'object' ? flat(o[k], p + k + '.', r) : r.push(p + k)
     return r
   }
   it('en의 모든 키를 가진다', () => {
     const en = flat(JSON.parse(read('src/i18n/locales/en.json')))
-    for (const n of ['zh', 'vi']) {
+    for (const n of ['zh', 'vi', 'es', 'pt', 'it', 'id', 'de', 'fr', 'tr', 'hi', 'th']) {
       const have = new Set(flat(JSON.parse(read(`src/i18n/locales/${n}.json`))))
       expect(en.filter((k) => !have.has(k)), n).toEqual([])
     }

@@ -6,7 +6,7 @@ const SITE = 'https://www.clipboardapp.org'
 const OG_LOCALES = {
   ko: 'ko_KR', en: 'en_US', zh: 'zh_CN', ja: 'ja_JP', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR',
   ar: 'ar_AR', ru: 'ru_RU', id: 'id_ID', de: 'de_DE', fa: 'fa_IR', tr: 'tr_TR', pl: 'pl_PL',
-  nl: 'nl_NL', cs: 'cs_CZ', vi: 'vi_VN', uk: 'uk_UA', sv: 'sv_SE', hu: 'hu_HU', ro: 'ro_RO'
+  nl: 'nl_NL', cs: 'cs_CZ', vi: 'vi_VN', uk: 'uk_UA', sv: 'sv_SE', hu: 'hu_HU', ro: 'ro_RO', it: 'it_IT', hi: 'hi_IN', th: 'th_TH'
 }
 
 /** 언어 코드 → og:locale 값. 매핑이 없으면 en_US로 떨어진다. */

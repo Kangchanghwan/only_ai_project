@@ -24,7 +24,7 @@ describe('LocaleNotice', () => {
     expect(window.gtag).toHaveBeenCalledWith('event', 'locale_notice_shown', { target_locale: 'ja' })
   })
   it('미지원 언어는 /en/ 로 안내한다', async () => {
-    setup({ lang: 'de-DE' })
+    setup({ lang: 'pl-PL' })
     i18n.global.locale.value = 'en'
     const w = await mnt()
     expect(w.find(sel('locale-notice-link')).attributes('href')).toBe('/en/')

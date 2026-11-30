@@ -150,8 +150,8 @@ describe('LandingContent.vue', () => {
       expect(alt.text()).toBe('このページを日本語で見る')
     })
 
-    it('경로 페이지가 없는 언어(독일어 UI)는 영어 페이지로 안내한다', () => {
-      const { w } = mountWith('de', { messages: { ko, en, de: { app: { title: 'x' } } } })
+    it('경로 페이지가 없는 언어(폴란드어 UI)는 영어 페이지로 안내한다', () => {
+      const { w } = mountWith('pl', { messages: { ko, en, pl: { app: { title: 'x' } } } })
       expect(w.find('[data-testid="landing-alt-link"]').attributes('href')).toBe('/en/')
     })
 

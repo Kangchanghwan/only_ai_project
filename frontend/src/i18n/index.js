@@ -22,6 +22,9 @@ import uk from './locales/uk.json'
 import sv from './locales/sv.json'
 import hu from './locales/hu.json'
 import ro from './locales/ro.json'
+import th from './locales/th.json'
+import hi from './locales/hi.json'
+import it from './locales/it.json'
 
 // 지원하는 언어 목록
 export const languages = [
@@ -45,17 +48,22 @@ export const languages = [
   { code: 'uk', name: 'Українська', nativeName: 'Ukrainian' },
   { code: 'sv', name: 'Svenska', nativeName: 'Swedish' },
   { code: 'hu', name: 'Magyar', nativeName: 'Hungarian' },
-  { code: 'ro', name: 'Română', nativeName: 'Romanian' }
+  { code: 'ro', name: 'Română', nativeName: 'Romanian' },
+  { code: 'it', name: 'Italiano', nativeName: 'Italian' },
+  { code: 'hi', name: 'हिन्दी', nativeName: 'Hindi' },
+  { code: 'th', name: 'ไทย', nativeName: 'Thai' }
 ]
 
 const SUPPORTED = new Set(languages.map((lang) => lang.code))
 
 /** 언어별 정적 경로가 있는 로케일. `/en`, `/ja/...`, `/zh/`처럼 경로가 시작하면 그 언어 */
-export const PATH_LOCALES = ['en', 'ja', 'ru', 'zh', 'vi']
+export const PATH_LOCALES = ['en', 'ja', 'ru', 'zh', 'vi', 'es', 'pt', 'it', 'id', 'de', 'fr', 'tr', 'hi', 'th']
+
+const PATH_RE = new RegExp(`^/(${PATH_LOCALES.join('|')})(/|$)`)
 
 /** `/en`, `/ja/`, `/ru/guide/...` 같은 경로면 그 언어 코드, 아니면 null */
 export function pathLocale(pathname) {
-  const m = /^\/(en|ja|ru|zh|vi)(\/|$)/.exec(pathname || '')
+  const m = PATH_RE.exec(pathname || '')
   return m ? m[1] : null
 }
 
@@ -152,7 +160,13 @@ const i18n = createI18n({
     uk,
     sv,
     hu,
-    ro
+    ro,
+    it,
+    hi,
+    th,
+    it,
+    hi,
+    th
   }
 })
 

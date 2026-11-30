@@ -116,6 +116,9 @@ describe('resolveLocale', () => {
     expect(pathLocale('/ru/guide/analog-snapdrop.html')).toBe('ru')
     expect(pathLocale('/zh/')).toBe('zh')
     expect(pathLocale('/vi')).toBe('vi')
+    for (const c of ['es', 'pt', 'it', 'id', 'de', 'fr', 'tr', 'hi', 'th']) expect(pathLocale('/' + c + '/')).toBe(c)
+    expect(pathLocale('/italy')).toBeNull()
+    expect(pathLocale('/design')).toBeNull()
     expect(pathLocale('/vietnam')).toBeNull()
     expect(pathLocale('/zhang/')).toBeNull()
     expect(pathLocale('/japan')).toBeNull()
@@ -378,7 +381,7 @@ describe('localeNoticeTarget', () => {
     expect(localeNoticeTarget({ ...base, browserLanguage: 'zh-CN' })).toEqual({ locale: 'zh', path: '/zh/' })
     expect(localeNoticeTarget({ ...base, browserLanguage: 'vi-VN' })).toEqual({ locale: 'vi', path: '/vi/' })
     expect(localeNoticeTarget({ ...base, browserLanguage: 'en-US' })).toEqual({ locale: 'en', path: '/en/' })
-    expect(localeNoticeTarget({ ...base, browserLanguage: 'de-DE' })).toEqual({ locale: 'en', path: '/en/' })
+    expect(localeNoticeTarget({ ...base, browserLanguage: 'pl-PL' })).toEqual({ locale: 'en', path: '/en/' })
   })
   it('한국어 브라우저, 저장된 언어, 경로 언어가 있으면 안내하지 않는다', () => {
     expect(localeNoticeTarget({ ...base, browserLanguage: 'ko-KR' })).toBeNull()

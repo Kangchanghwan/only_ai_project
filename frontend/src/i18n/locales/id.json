@@ -294,8 +294,8 @@
     "more3": "Pintasan: Ctrl+V tempel untuk mengirim · Ctrl+Enter kirim teks yang diketik · Ctrl+C salin satu file terpilih (⌘ sebagai ganti Ctrl di Mac)"
   },
   "seo": {
-    "title": "Clipboard Online – Bagikan Teks, Gambar & File di HP dan PC",
-    "description": "Clipboard online gratis tanpa daftar/aplikasi. Perangkat di Wi-Fi sama terhubung otomatis untuk berbagi teks, screenshot, dan file instan. Terhapus saat keluar."
+    "title": "Clipboard online - kirim file HP ke laptop tanpa daftar",
+    "description": "Clipboard online gratis, tanpa daftar dan aplikasi. Kirim file, foto, teks dari HP ke laptop lewat Wi-Fi sama, di browser. Terhapus saat keluar."
   },
   "landing": {
     "headline": "Clipboard online antara HP dan PC kamu",
@@ -410,7 +410,11 @@
     "selectAllHint": "Pilih semua file",
     "deselectAllHint": "Batalkan pilihan semua file",
     "downloadHint": "Unduh file terpilih dalam satu ZIP (di atas 200MB terpisah)",
-    "qrCodeHint": "Buat kode QR untuk file yang dipilih"
+    "qrCodeHint": "Buat kode QR untuk file yang dipilih",
+    "error": "Terjadi Kesalahan",
+    "invalidLink": "Tautan tidak valid. Silakan periksa URL-nya.",
+    "pageLoadError": "Terjadi kesalahan saat memuat halaman",
+    "backToMain": "Kembali ke Utama"
   },
   "pair": {
     "button": "Hubungkan dalam ruang",
@@ -424,11 +428,73 @@
     "checking": "Memeriksa",
     "peerChecking": "Menunggu lawan",
     "request": {
-      "title": "Permintaan koneksi ruang"
+      "title": "Permintaan koneksi ruang",
+      "body": "Jika Anda menerimanya, Anda berdua akan memeriksa kecocokan gambar, lalu sebuah ruangan khusus untuk Anda berdua akan terbuka.",
+      "sameNetwork": "Jaringan yang sama",
+      "otherNetwork": "Jaringan yang berbeda",
+      "decline": "Menolak",
+      "accept": "Menerima",
+      "block": "Jangan terima permintaan dari perangkat ini pada kunjungan ini",
+      "announce": "{name} ingin terhubung dalam sebuah ruangan",
+      "compare": "Terima jika cocok, tolak jika tidak"
     },
     "otherNetworkLine": "Ada {n} perangkat lagi di jaringan lain",
     "otherNetworkShow": "Lihat",
-    "otherNetworkHide": "Sembunyikan"
+    "otherNetworkHide": "Sembunyikan",
+    "pending": "Menunggu mereka menerimanya",
+    "unknownDevice": "Perangkat tidak dikenal",
+    "confirm": {
+      "title": "Periksa apakah kedua layar menampilkan gambar yang sama",
+      "preparing": "Bersiap…",
+      "waiting": "Menunggu perangkat lain",
+      "different": "Berbeda",
+      "same": "Sama",
+      "sameInline": "Gambar cocok dengan {name}",
+      "askSame": "Gambar yang sama dengan layarnya?",
+      "doneWaitingAccept": "Dikonfirmasi · menunggu mereka menerima",
+      "doneWaitingPeer": "Dikonfirmasi · menunggu mereka mengkonfirmasi"
+    },
+    "connected": "Terhubung dengan {name}",
+    "ended": {
+      "mismatch": "Gambarnya tidak cocok, jadi sambungan dibatalkan. Silakan coba lagi.",
+      "declined": "Mereka menolak permintaan tersebut",
+      "cancelled": "Mereka membatalkan permintaan tersebut",
+      "expired": "Waktu permintaan telah habis",
+      "peerLeft": "Mereka pergi, jadi sambungan dibatalkan",
+      "failed": "Tidak dapat terhubung. Silakan coba lagi."
+    },
+    "errors": {
+      "COOLDOWN": "Mereka menolak begitu saja. Coba lagi sebentar lagi",
+      "TOO_MANY": "Terlalu banyak permintaan yang sedang diproses",
+      "BLOCKED": "Perangkat ini tidak menerima permintaan",
+      "TARGET_NOT_FOUND": "Perangkat tersebut tidak lagi ada dalam daftar",
+      "ALREADY_PAIRED": "Sudah terhubung ke perangkat ini",
+      "RATE_LIMITED": "Terlalu banyak permintaan. Coba lagi sebentar lagi",
+      "TIMEOUT": "Server tidak merespons. Silakan coba lagi",
+      "generic": "Tidak dapat mengirimkan permintaan",
+      "leaveFailed": "Tidak dapat memutuskan sambungan. Silakan coba lagi",
+      "noRoom": "Ruangan ini tidak tersedia"
+    },
+    "tabTitle": "Kamar dengan {name}",
+    "stripTitle": "Kamar dengan {name}",
+    "stripNote": "File dan teks di sini hanya dapat dilihat oleh Anda berdua dan dienkripsi secara otomatis",
+    "statusOnline": "On line",
+    "statusLeft": "Kiri",
+    "leave": "Tinggalkan ruangan",
+    "leaveConfirmTitle": "Tinggalkan ruangan ini?",
+    "leaveConfirmBody": "File dan teks di ruangan ini menghilang dari layar ini. Anda harus terhubung lagi untuk melihatnya.",
+    "uploadHint": "Seret dan lepas juga berfungsi, dan dienkripsi secara otomatis",
+    "peerLeftNotice": "Mereka mengakhiri koneksinya",
+    "reconnect": "Hubungkan kembali",
+    "peerLeftToast": "Mereka meninggalkan ruangan",
+    "unreadableText": "Teks yang tidak dapat dibaca",
+    "otherNetworkGroup": "Perangkat {n} di jaringan lain",
+    "statusOffline": "Luring",
+    "statusConnecting": "Menghubungkan…",
+    "offlineUploadNote": "Mereka dapat menerimanya saat online (file disimpan hingga 1 hari)",
+    "offlineTextNote": "Anda dapat mengirim SMS saat mereka sedang online",
+    "expired": "Tiket kamar Anda sudah habis masa berlakunya. Silakan sambungkan lagi",
+    "acceptNote": "Anda akan terhubung setelah mereka menerimanya"
   },
   "group": {
     "create": "Buat ruang grup",
@@ -586,7 +652,56 @@
     "offConfirmYes": "Matikan",
     "reloadOff": "Kunci mati saat halaman dimuat ulang. Yang Anda kirim sekarang tidak terkunci.",
     "reloadRelock": "Kunci lagi",
-    "tag": "Terkunci"
+    "tag": "Terkunci",
+    "chipStart": "Kunci dengan kata sandi",
+    "chipHint": "Setidaknya 4 karakter. Untuk sesi ini, file dan teks yang Anda kirim ke ruang ini dikunci di perangkat ini sebelum dikirim. Beri tahukan kata sandinya kepada penerima secara terpisah.",
+    "apply": "Aktifkan kunci",
+    "settingUp": "Menyiapkan…",
+    "passwordPlaceholder": "Kata sandi",
+    "passwordTooShort": "Kata sandi minimal harus berupa karakter {min}.",
+    "confirmLabel": "Kata sandi (opsional)",
+    "confirmPlaceholder": "Biarkan kosong untuk dikirim tanpa kunci",
+    "confirmHint": "Jika Anda memasukkannya, file dan teks akan dikunci di perangkat ini sebelum dikirim, dan hanya orang yang memiliki kata sandi yang dapat membukanya. Biarkan kosong dan teks disimpan sebagai teks biasa selama 10 menit.",
+    "confirmAlreadyLocked": "Kunci aktif untuk Semua Orang. File yang Anda kirim dikunci dengan kata sandi Anda.",
+    "lockedFile": "Berkas terkunci",
+    "hiddenName": "Nama file hanya dapat dilihat oleh orang yang mengetahui kata sandinya",
+    "unlockedHere": "Tidak terkunci hanya di perangkat ini",
+    "unlock": "Membuka kunci",
+    "checking": "Memeriksa kata sandi…",
+    "decrypting": "Mengunduh dan membuka kunci {percent}%",
+    "wrongPassword": "Kata sandi salah · {count} mencoba ke kiri",
+    "wrongPasswordNoCount": "Kata sandi salah.",
+    "lockedOut": "Terlalu banyak percobaan yang salah. File ini tidak dapat diunduh lagi.",
+    "tooLargeForDevice": "Perangkat ini tidak dapat menerima file terkunci yang berukuran lebih besar dari {size}. Silakan download di PC atau Chrome untuk Android.",
+    "progress": {
+      "encrypting": "Mengunci",
+      "uploading": "Mengunggah"
+    },
+    "errors": {
+      "metaFailed": "Tidak dapat memuat info file yang terkunci ({status})",
+      "unlockFailed": "Tidak dapat membuka file yang terkunci ({status})",
+      "setFailed": "Tidak dapat mengaktifkan kunci. Silakan coba lagi.",
+      "notFound": "Berkas tidak ditemukan. Itu mungkin telah dihapus.",
+      "downloadFailed": "Ada yang tidak beres saat mengunduh. Silakan coba lagi.",
+      "deleteForbidden": "Hanya orang yang mengetahui kata sandinya yang dapat menghapus file ini."
+    },
+    "sheetTitle": "Masukkan kata sandi",
+    "showPassword": "Menunjukkan",
+    "hidePassword": "Bersembunyi",
+    "qrScan": "Pindai untuk mendapatkan file ini tanpa kata sandi",
+    "qrHint": "Kode QR dan tautan ini berisi kunci ke file ini. Siapa pun yang memilikinya dapat mengunduhnya tanpa kata sandi, jadi tunjukkan saja kepada penerimanya. Mereka berhenti bekerja setelah file dihapus atau setelah satu hari.",
+    "qrNeedKey": "Buka kuncinya dengan kata sandi satu kali untuk membuat kode QR.",
+    "qrFailed": "Tidak dapat membuat kode QR. Silakan coba lagi.",
+    "qrPreparing": "Membuat QR…",
+    "link": {
+      "title": "Berkas terkunci",
+      "loading": "Memeriksa file…",
+      "done": "Disimpan",
+      "again": "Unduh lagi",
+      "openApp": "Buka Berbagi Papan Klip",
+      "invalid": "Tautan ini tidak valid. Silakan pindai kode QR lagi.",
+      "expired": "Berkas tidak ditemukan. Ini mungkin telah kedaluwarsa setelah satu hari atau telah dihapus."
+    }
   },
   "roster": {
     "findTitle": "Cari perangkat",
@@ -632,5 +747,16 @@
     "message": "Halaman ini berbahasa Korea.",
     "link": "Lihat dalam {language} →",
     "dismiss": "Tutup"
+  },
+  "pwa": {
+    "installLabel": "Instal aplikasi",
+    "installAria": "Instal sebagai aplikasi",
+    "guideTitle": "Tambahkan ke Layar Utama",
+    "guideBenefit": "Buka langsung dari layar beranda Anda, dalam layar penuh",
+    "step1Phone": "Ketuk tombol Bagikan di bagian bawah Safari",
+    "step1Tablet": "Ketuk tombol Bagikan di bagian atas Safari",
+    "step2": "Pilih \"Tambahkan ke Layar Utama\"",
+    "step3": "Ketuk \"Tambahkan\" di kanan atas",
+    "close": "Menutup"
   }
 }

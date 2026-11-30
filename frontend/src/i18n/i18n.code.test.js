@@ -20,11 +20,11 @@ const NON_LATIN = ['ko', 'ja', 'zh', 'ru', 'uk', 'ar', 'fa']
 const entries = Object.entries(locales).map(([path, mod]) => [path.match(/([a-z]+)\.json$/)[1], mod.default || mod])
 
 describe('i18n 그림 코드(code) 블록', () => {
-  it('로케일 21개가 모두 있다', () => {
-    expect(entries.length).toBe(21)
+  it('로케일 24개가 모두 있다', () => {
+    expect(entries.length).toBe(24)
   })
 
-  it('21개 로케일 모두 code 블록 키가 있고, 영어 원문을 그대로 복사하지 않았다(en 제외)', () => {
+  it('24개 로케일 모두 code 블록 키가 있고, 영어 원문을 그대로 복사하지 않았다(en 제외)', () => {
     for (const [lang, json] of entries) {
       for (const key of KEYS) {
         const v = get(json, key)
@@ -35,7 +35,7 @@ describe('i18n 그림 코드(code) 블록', () => {
     }
   })
 
-  it('그림 이름 24개가 21개 로케일에 모두 있고, 비라틴 문자 로케일은 영어와 다르다', () => {
+  it('그림 이름 24개가 24개 로케일에 모두 있고, 비라틴 문자 로케일은 영어와 다르다', () => {
     expect(PIC_KEYS).toHaveLength(24)
     for (const [lang, json] of entries) {
       for (const key of PIC_KEYS) {

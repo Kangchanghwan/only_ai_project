@@ -71,12 +71,21 @@ Full text of every guide below, as Markdown: https://www.clipboardapp.org/llms-f
 - [Guide index (Korean)](https://www.clipboardapp.org/guide/): All Korean guides grouped by device combination and task.
 - [Guide index (English)](https://www.clipboardapp.org/en/guide/): All English guides grouped by task.
 
-## Japanese, Russian, Chinese and Vietnamese pages
+## Other language home pages (Japanese, Russian, Chinese, Vietnamese, Spanish, Portuguese, Italian, Indonesian, German, French, Turkish, Hindi, Thai)
 
 - [Home (Japanese)](https://www.clipboardapp.org/ja/): Japanese version of the app and its landing page.
 - [Home (Russian)](https://www.clipboardapp.org/ru/): Russian version of the app and its landing page.
 - [Home (Chinese)](https://www.clipboardapp.org/zh/): Simplified Chinese version of the app and its landing page.
 - [Home (Vietnamese)](https://www.clipboardapp.org/vi/): Vietnamese version of the app and its landing page.
+- [Home (Spanish)](https://www.clipboardapp.org/es/): Spanish version of the app and its landing page.
+- [Home (Portuguese)](https://www.clipboardapp.org/pt/): Portuguese version of the app and its landing page.
+- [Home (Italian)](https://www.clipboardapp.org/it/): Italian version of the app and its landing page.
+- [Home (Indonesian)](https://www.clipboardapp.org/id/): Indonesian version of the app and its landing page.
+- [Home (German)](https://www.clipboardapp.org/de/): German version of the app and its landing page.
+- [Home (French)](https://www.clipboardapp.org/fr/): French version of the app and its landing page.
+- [Home (Turkish)](https://www.clipboardapp.org/tr/): Turkish version of the app and its landing page.
+- [Home (Hindi)](https://www.clipboardapp.org/hi/): Hindi version of the app and its landing page.
+- [Home (Thai)](https://www.clipboardapp.org/th/): Thai version of the app and its landing page.
 - [Clipboard Share ガイド一覧](https://www.clipboardapp.org/ja/guide/): iPhone・Android・Windows・Macのあいだで、写真・ファイル・クリップボードのテキストを、ケーブルやアプリや会員登録なしで渡す方法をまとめたガイド一覧です。 (Japanese).
 - [PCとスマホでクリップボードを共有する方法](https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html): Windows・iPhone・Android・Macのあいだでクリップボードを共有する方法です。オンラインのブラウザだけで、テキストも画像もファイルも渡せます。登録もアプリも不要です。 (Japanese).
 - [スマホとPCのファイル転送をWi-Fiで行う方法](https://www.clipboardapp.org/ja/guide/smartphone-pc-file-transfer-wifi.html): スマホとPCのファイル転送をWi-Fiで行う方法です。iPhone・Android・Windows・Macのどの組み合わせでも、ブラウザを開くだけ。ケーブルもアプリも会員登録も不要です。 (Japanese).
