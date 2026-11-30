@@ -19,9 +19,10 @@ import { isPrivateScope } from '../composables/useShareScope'
 // 폴더 공유 엔진 (App 이 provide. 없으면 폴더 공유 UI 는 전혀 나오지 않는다)
 const folderShare = inject(FOLDER_SHARE_KEY, null)
 const folderTopState = computed(() => folderShare?.state.value || 'idle')
+// 공유 중지는 확인창 없이 바로 멈춘다 (owner 요청: 폴더 공유 흐름에 확인 알림을 두지 않음)
 function confirmStopFolder() {
   if (!folderShare) return
-  if (window.confirm(t('folderShare.confirmStop', { n: folderShare.count.value }))) folderShare.stop()
+  folderShare.stop()
 }
 
 const props = defineProps({
