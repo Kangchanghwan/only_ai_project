@@ -73,8 +73,8 @@ npm run e2e:cli                   # 통합 시험: 로컬 백엔드(가짜 R2)�
 
 ## npm 패키지와 MCP
 
-- `npx clipshare join-code 1234-5678` 처럼 npm 으로도 쓴다. 패키지는 `cd frontend && npm run build:cli` 가 `frontend/dist/npm/` 에 만든다(번들 + package.json + README + LICENSE, 의존성 0). 확인: `cd dist/npm && npm pack --dry-run`. 원본 템플릿은 `cli/npm/`. **publish 는 소유자 승인 뒤에만 한다.**
+- `npx clipboardapp join-code 1234-5678` 처럼 npm 으로도 쓴다. 패키지는 `cd frontend && npm run build:cli` 가 `frontend/dist/npm/` 에 만든다(번들 + package.json + README + LICENSE, 의존성 0). 확인: `cd dist/npm && npm pack --dry-run`. 원본 템플릿은 `cli/npm/`. **publish 는 소유자 승인 뒤에만 한다.**
 - `clipshare mcp` 는 표준 MCP(stdio, JSON-RPC 2.0) 서버다. 도구: `send_file`, `send_text`, `list_files`, `get_file`, `list_rooms`. 기존 명령(`--json`)을 그대로 불러 쓰고, 저장된 방이 없으면 `clipshare join-code` 를 먼저 하라는 안내를 결과로 돌려준다. stdout 은 JSON-RPC 전용, 로그는 stderr.
-- Claude Desktop: `{"mcpServers":{"clipshare":{"command":"npx","args":["-y","clipshare","mcp"]}}}`
-- Claude Code: `claude mcp add clipshare -- npx -y clipshare mcp`
+- Claude Desktop: `{"mcpServers":{"clipshare":{"command":"npx","args":["-y","clipboardapp","mcp"]}}}`
+- Claude Code: `claude mcp add clipshare -- npx -y clipboardapp mcp`
 - `cli/server.json` 은 공식 MCP 레지스트리용 초안이다(제출하지 않았다).

@@ -1,5 +1,5 @@
 {
-  "name": "clipshare",
+  "name": "clipboardapp",
   "version": "0.0.0",
   "description": "Clipboard Share terminal client for Linux: end-to-end encrypted file and text transfer, plus an MCP (stdio) server for AI assistants.",
   "bin": { "clipshare": "clipshare.mjs" },
