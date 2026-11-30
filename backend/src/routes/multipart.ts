@@ -4,6 +4,7 @@ import { getR2Service } from '../services/r2Service';
 import { rejectPrivateRoom } from '../middleware/rejectPrivateRoom';
 import logger from '../utils/logger';
 import { recordUploader, Sender } from '../utils/uploaderStore';
+import { recordFolderFile, FolderInput } from '../utils/folderStore';
 import { getMaxFileSizeBytes, checkRoomSize } from '../utils/uploadLimits';
 import {
     MULTIPART_PART_SIZE,
@@ -129,7 +130,9 @@ export function registerMultipartRoutes(
     app: Express,
     auth: RequestHandler,
     resolveUploader?: (roomId: unknown, socketId: unknown) => Sender | undefined,
-    variant: MultipartVariant = NORMAL_MULTIPART
+    variant: MultipartVariant = NORMAL_MULTIPART,
+    /** 폴더 공유 입력 검증(ip 방만 허용). 잠금 변형에서는 쓰지 않는다 */
+    resolveFolders?: (req: Request, res: Response, roomId: unknown, raws: unknown[]) => { ok: true; folders: Array<FolderInput | undefined> } | { ok: false }
 ): void {
     const base = variant.basePath;
     /** 잠금 변형은 잠금 버킷이 설정된 경우에만 동작한다 */
@@ -158,6 +161,12 @@ export function registerMultipartRoutes(
             if (declared > getMaxFileSizeBytes()) {
                 fail(res, 413, `파일 크기는 ${getMaxFileSizeBytes() / 1024 / 1024}MB를 초과할 수 없습니다`, 'FILE_TOO_LARGE');
                 return;
+            }
+            let folder: FolderInput | undefined;
+            if (!variant.locked && resolveFolders) {
+                const folderCheck = resolveFolders(req, res, roomId, [req.body?.folder]);
+                if (!folderCheck.ok) return;
+                folder = folderCheck.folders[0];
             }
             // 잠금 업로드: 선언 크기는 평문, 저장·파트·한도 계산은 암호문 크기로 한다
             const lockMeta = variant.locked ? normalizeLockMeta(req.body?.lock, declared) : null;
@@ -207,6 +216,7 @@ export function registerMultipartRoutes(
 
             const uploader = resolveUploader?.(roomId, req.body?.socketId);
             if (uploader && key.startsWith(`${roomId}/`)) recordUploader(roomId, key.slice(roomId.length + 1), uploader);
+            if (folder && key.startsWith(`${roomId}/`)) recordFolderFile(roomId, key.slice(roomId.length + 1), folder);
 
             res.json({
                 uploadId,

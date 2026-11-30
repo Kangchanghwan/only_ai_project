@@ -5,6 +5,7 @@ import { extractClientIp, deriveIpRoomId } from '../utils/clientIp';
 import { parseDeviceInfo, sanitizeHints, DeviceInfo } from '../utils/deviceInfo';
 import { assignIdentity, collectUsed, sanitizeIdentity, REROLL_COOLDOWN_MS } from '../utils/identity';
 import { toSender } from '../utils/uploaderStore';
+import { isValidFolderId, registerFolderOwner, markOwnerOffline } from '../utils/folderStore';
 import { issueRoomTokens, getRoomTokenTtlSec } from '../utils/roomToken';
 import { PairSessionManager, PairSession } from '../managers/PairSessionManager';
 import { newGroupRoomId, isPrivateRoomId, isGroupRoomId } from '../utils/privateRoom';
@@ -601,6 +602,10 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
 
         socket.on('disconnect', (reason: string) => {
             legacySockets.delete(socket.id);
+            // 폴더 공유자가 끊기면 그 폴더를 offline으로 바꾸고 방에 알린다 (자리 비움 유예와 무관하게 즉시)
+            for (const { roomId, folderId } of markOwnerOffline(socket.id)) {
+                io.to(roomId).emit('message', { type: 'folder-status', folderId, status: 'offline' });
+            }
             if (clientId && clientSockets.get(clientId) === socket.id) clientSockets.delete(clientId);
             logger.info(`[conn] disconnect sid=${short(socket.id)} reason=${reason} secs=${Math.round((Date.now() - connectedAt) / 1000)}`);
             handleDisconnect(socket, io, roomManager, pairs, reason, clientId);
@@ -613,6 +618,21 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
         socket.on('publish', (msg: any, target: PublishTarget, ack?: (error: Error | null, response?: PublishResponse) => void) =>
             handlePublish(socket, io, roomManager, textQueue, msg, target, ack)
         );
+
+        // 폴더 공유자 등록: ip 방에 들어 있는 소켓만. 방에 live 상태를 알린다
+        socket.on('folder-register', (payload: unknown, ack?: (res: { success: boolean }) => void) => {
+            const p = (payload && typeof payload === 'object' ? payload : {}) as { roomId?: unknown; folderId?: unknown; root?: unknown };
+            const root = typeof p.root === 'string' ? p.root.trim() : '';
+            const valid = typeof p.roomId === 'string' && p.roomId === socket.ipRoomId && socket.rooms.has(p.roomId)
+                && isValidFolderId(p.folderId) && root.length >= 1 && root.length <= 100 && !/[\/\\\u0000-\u001f\u007f]/.test(root);
+            if (!valid) {
+                if (typeof ack === 'function') ack({ success: false });
+                return;
+            }
+            registerFolderOwner(p.roomId as string, p.folderId as string, root, socket.id);
+            io.to(p.roomId as string).emit('message', { type: 'folder-status', folderId: p.folderId, status: 'live' });
+            if (typeof ack === 'function') ack({ success: true });
+        });
 
         // 이름표 다시 뽑기 (소켓당 3초 쿨다운)
         socket.on('identity:reroll', (ack?: (res: RerollResponse) => void) =>
