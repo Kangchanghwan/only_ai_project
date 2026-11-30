@@ -4,13 +4,13 @@
  *
  * 애플리케이션의 주요 기능과 사용 방법을 설명하는 모달 컴포넌트
  */
-import { onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FEEDBACK_FORM_URL } from '../constants/feedback.js'
 import { trapTab } from '../utils/focusTrap'
 import { trackEvent } from '../utils/analytics.js'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const props = defineProps({
   isOpen: {
@@ -37,6 +37,8 @@ watch(() => props.isOpen, async (open) => {
     if (el.isConnected) el.focus()
   }
 })
+
+const waysHref = computed(() => (locale?.value === 'ko' ? '/ways.html' : '/en/ways.html'))
 
 const currentYear = new Date().getFullYear()
 
@@ -129,6 +131,14 @@ onUnmounted(() => {
                 {{ t('help.aboutTitle') }}
               </h3>
               <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-text-secondary">
+                <a
+                  :href="waysHref"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="ways-link"
+                  class="text-ink hover:underline"
+                >{{ t('help.waysLink') }}</a>
+                <span class="text-text-secondary/50">·</span>
                 <a
                   href="https://github.com/Kangchanghwan/only_ai_project/blob/master/PRIVACY.md"
                   target="_blank"

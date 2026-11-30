@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>More ways to use Clipboard Share | Windows app, terminal</title>
+  <meta name="description" content="More ways to use Clipboard Share: the Windows app, folder sharing, auto-save, the Linux terminal, installing on a phone, the iPhone share sheet and asking an AI assistant. Short steps for each." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.clipboardapp.org/en/ways.html" />
+  <link rel="alternate" hreflang="ko" href="https://www.clipboardapp.org/ways.html" />
+  <link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/ways.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/ways.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.clipboardapp.org/en/ways.html" />
+  <meta property="og:title" content="More ways to use Clipboard Share | Windows app, terminal" />
+  <meta property="og:description" content="More ways to use Clipboard Share: the Windows app, folder sharing, auto-save, the Linux terminal, installing on a phone, the iPhone share sheet and asking an AI assistant. Short steps for each." />
+  <meta property="og:image" content="https://www.clipboardapp.org/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Clipboard Share" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.clipboardapp.org/en/" },
+      { "@type": "ListItem", "position": 2, "name": "More ways to use", "item": "https://www.clipboardapp.org/en/ways.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --border: #E9E3DA;
+      --text: #2A2622;
+      --muted: #8A8178;
+      --accent: #FF6B4A;
+      --accent-text: #C8432A;
+      --cta-text: #2A2622;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1C1917;
+        --surface: #262220;
+        --border: #3A3430;
+        --text: #F2EDE7;
+        --muted: #A69A8D;
+        --accent: #FF7A5C;
+        --accent-text: #FF7A5C;
+        --cta-text: #1C1917;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 8px 16px 64px; }
+
+    header.site { display: flex; align-items: center; gap: 16px; padding: 16px 0 32px; }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .brand em { font-style: normal; color: var(--accent-text); }
+
+    h1 { font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin: 0 0 16px; }
+    h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 40px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p { margin: 0 0 16px; }
+    .lead { color: var(--text); }
+
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    ol, ul { margin: 0 0 16px; padding-left: 24px; }
+    li { margin: 0 0 8px; }
+    li:last-child { margin-bottom: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .card > :last-child { margin-bottom: 0; }
+    .card h3:first-child { margin-top: 0; }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--cta-text);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 8px 0 0;
+    }
+    .cta:hover { opacity: 0.88; text-decoration: none; }
+    .cta-secondary { background: transparent; color: var(--accent-text); border: 1px solid var(--accent-text); margin-left: 8px; }
+
+    .related ul { list-style: none; padding: 0; }
+
+    footer.site {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+    }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+    }
+  
+    .toc { list-style: none; padding: 0; }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
+    th, td { text-align: left; border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; margin: 0 0 16px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/en/">Clipboard <em>Share</em></a>
+    </header>
+
+    <main>
+      <article>
+        <h1>More ways to use Clipboard Share</h1>
+        <p class="lead">A browser tab is all you need for basic use. This page collects other ways to use Clipboard Share. The basic steps are on the <a href="/en/how-to-use.html">How to use</a> page.</p>
+
+        <nav aria-label="Jump to">
+          <h2>Jump to</h2>
+          <ol class="toc">
+            <li><a href="#windows">1. Windows app</a></li>
+            <li><a href="#folder-share">2. Folder sharing</a></li>
+            <li><a href="#auto-save">3. Auto-save</a></li>
+            <li><a href="#linux-terminal">4. Linux terminal</a></li>
+            <li><a href="#phone-app">5. Install on your phone as an app</a></li>
+            <li><a href="#iphone-share">6. iPhone share sheet</a></li>
+            <li><a href="#ask-ai">7. Ask an AI assistant to send it to your phone</a></li>
+          </ol>
+        </nav>
+
+        <section id="windows">
+          <h2>Windows app</h2>
+          <p>You can install the Clipboard Share app from the Microsoft Store.</p>
+          <p class="meta"><strong>Works on</strong>: Windows 10 and 11</p>
+          <ol>
+            <li>Install it from the Microsoft Store.</li>
+            <li>Open Clipboard Share from the Start menu.</li>
+            <li>Send and receive just like on the web.</li>
+          </ol>
+          <p><a class="cta" href="https://apps.microsoft.com/detail/9N2BTKVCPCC5" rel="noopener">Get it from Microsoft Store</a></p><p class="meta">In the Store it is listed as "Clipboard Share - 온라인 클립보드".</p>
+        </section>
+
+        <section id="folder-share">
+          <h2>Folder sharing</h2>
+          <p>Link one folder to a room, and files you put in it upload automatically.</p>
+          <p class="meta"><strong>Works on</strong>: Chrome and Edge on a PC. Works in same-network rooms, group rooms and 1:1 rooms, not on the Everyone tab.</p>
+          <ol>
+            <li>Press ▾ next to "Choose files" and pick "Share folder".</li>
+            <li>Pick the folder to share.</li>
+            <li>Files you put in that folder upload to the devices in the room automatically.</li>
+          </ol>
+          <ul><li>Subfolders show up grouped by their path.</li><li>Closing the tab stops sharing. Files already uploaded stay in the room.</li><li>Up to 1000 files.</li></ul>
+        </section>
+
+        <section id="auto-save">
+          <h2>Auto-save</h2>
+          <p>Save files that arrive in a room to a folder on your PC automatically.</p>
+          <p class="meta"><strong>Works on</strong>: Chrome and Edge on a PC</p>
+          <ol>
+            <li>Press "Auto-save" in the bar at the bottom.</li>
+            <li>Pick the folder to save into.</li>
+            <li>Files that arrive in the room are saved there, keeping their folder structure.</li>
+          </ol>
+          <ul><li>Press "Auto-save" again to stop.</li><li>Files with the same content are not saved twice.</li></ul>
+        </section>
+
+        <section id="linux-terminal">
+          <h2>Linux terminal</h2>
+          <p>Send and receive files with commands in a terminal.</p>
+          <p class="meta"><strong>Works on</strong>: Linux with Node.js 18 or newer</p>
+          <ol>
+            <li>On the web, press "Invite" in the room and open the "Terminal" tab.</li>
+            <li>Copy the command shown and paste it into your terminal.</li>
+            <li>Approve it on the web with "Let in".</li>
+          </ol>
+          <p>The command looks like this. The code is valid for about 5 minutes.</p><pre><code>curl -fsSL clipboardapp.org/c | sh -s 1234-5678</code></pre><p>After installing, you can use these commands.</p><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>clipshare send FILE</code></td><td>Sends a file to the room.</td></tr><tr><td><code>clipshare get</code></td><td>Downloads files from the room. Give a name or number, or add <code>--all</code>.</td></tr><tr><td><code>clipshare sync FOLDER</code></td><td>Keeps a folder and the room in step both ways.</td></tr><tr><td><code>clipshare service install --room ROOM --sync FOLDER</code></td><td>Registers it as a systemd user service that keeps running.</td></tr></tbody></table><p>See <code>clipshare --help</code> for all commands.</p>
+        </section>
+
+        <section id="phone-app">
+          <h2>Install on your phone as an app</h2>
+          <p>Add it to your home screen and it opens like an app.</p>
+          <p class="meta"><strong>Works on</strong>: iPhone (Safari), Android (Chrome)</p>
+          <ol>
+            <li>Use "Add to Home Screen" in the browser menu. On iPhone it is under Safari's share button, on Android in the Chrome menu.</li>
+            <li>Open it from the new icon on your home screen.</li>
+            <li>On Android, Clipboard Share then appears in the share list of the Gallery and Files apps.</li>
+          </ol>
+          <p>On iPhone and iPad, adding it to the home screen does not add it to the share list. Use the iPhone share sheet method below.</p><p>The full steps are in the <a href="/en/how-to-use.html#app-install">How to use</a> page.</p>
+        </section>
+
+        <section id="iphone-share">
+          <h2>iPhone share sheet</h2>
+          <p>Add a Shortcut and send straight from the share button without opening the site.</p>
+          <p class="meta"><strong>Works on</strong>: iPhone and iPad. Sends to PCs on the same Wi-Fi.</p>
+          <ol>
+            <li>Add a shortcut below, once.</li>
+            <li>In Photos or Files, pick what to send and press the share button.</li>
+            <li>Tap "Clipboard Share로 파일 보내기" in the list.</li>
+          </ol>
+          <p><a class="cta" href="https://www.icloud.com/shortcuts/feee389a0a124572bbdf641802930de1" rel="noopener">Send files shortcut</a> <a class="cta cta-secondary" href="https://www.icloud.com/shortcuts/3e561d8b724c460bae6f9f35e53cac59" rel="noopener">Send text shortcut</a></p><ul><li>Items go to the same-network tab only.</li><li>A file can be up to 95MB.</li><li>The shortcut names are in Korean.</li></ul><p>More detail is in the <a href="/en/how-to-use.html#ios-shortcut">How to use</a> page.</p>
+        </section>
+
+        <section id="ask-ai">
+          <h2>Ask an AI assistant to send it to your phone</h2>
+          <p>Ask ChatGPT or Claude for a link that carries your text.</p>
+          <p class="meta"><strong>Works on</strong>: Any browser that can open a link</p>
+          <ol>
+            <li>Tell the AI your text and ask it to send it to your phone.</li>
+            <li>Open the link it gives you on your phone.</li>
+            <li>Press Share.</li>
+          </ol>
+          <p><a href="/en/guide/ask-ai-to-send-text-to-your-phone.html">Read the full guide</a></p>
+        </section>
+
+        <p><a class="cta" href="/en/">Try it now</a></p>
+
+        <section class="related">
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/en/guide/">Guides</a></li>
+            <li><a href="/en/how-to-use.html">How to use</a></li>
+            <li><a href="/faq.html">FAQ (Korean)</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site">
+      <nav>
+      <a href="/en/">Home</a>
+      <a href="/en/ways.html">More ways to use</a>
+      <a href="/en/how-to-use.html">How to use</a>
+      <a href="/faq.html">FAQ (Korean)</a>
+      <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a>
+      </nav>
+      <p>A clipboard you share by opening a browser tab. No app, no account.</p>
+    </footer>
+  </div>
+</body>
+</html>

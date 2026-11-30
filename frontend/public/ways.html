@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Clipboard Share 더 편하게 쓰는 방법 | 윈도우 앱, 폴더 공유, 터미널</title>
+  <meta name="description" content="Clipboard Share를 더 편하게 쓰는 방법을 모았어요. 윈도우 앱, 폴더 공유, 자동 저장, 리눅스 터미널, 휴대폰 앱 설치, 아이폰 공유 메뉴, AI에게 부탁하기를 단계별로 알려 줘요." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.clipboardapp.org/ways.html" />
+  <link rel="alternate" hreflang="ko" href="https://www.clipboardapp.org/ways.html" />
+  <link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/ways.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/ways.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.clipboardapp.org/ways.html" />
+  <meta property="og:title" content="Clipboard Share 더 편하게 쓰는 방법 | 윈도우 앱, 폴더 공유, 터미널" />
+  <meta property="og:description" content="Clipboard Share를 더 편하게 쓰는 방법을 모았어요. 윈도우 앱, 폴더 공유, 자동 저장, 리눅스 터미널, 휴대폰 앱 설치, 아이폰 공유 메뉴, AI에게 부탁하기를 단계별로 알려 줘요." />
+  <meta property="og:image" content="https://www.clipboardapp.org/og-image.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Clipboard Share" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.clipboardapp.org/" },
+      { "@type": "ListItem", "position": 2, "name": "더 편하게 쓰는 방법", "item": "https://www.clipboardapp.org/ways.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --border: #E9E3DA;
+      --text: #2A2622;
+      --muted: #8A8178;
+      --accent: #FF6B4A;
+      --accent-text: #C8432A;
+      --cta-text: #2A2622;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1C1917;
+        --surface: #262220;
+        --border: #3A3430;
+        --text: #F2EDE7;
+        --muted: #A69A8D;
+        --accent: #FF7A5C;
+        --accent-text: #FF7A5C;
+        --cta-text: #1C1917;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 8px 16px 64px; }
+
+    header.site { display: flex; align-items: center; gap: 16px; padding: 16px 0 32px; }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .brand em { font-style: normal; color: var(--accent-text); }
+
+    h1 { font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin: 0 0 16px; }
+    h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 40px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p { margin: 0 0 16px; }
+    .lead { color: var(--text); }
+
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    ol, ul { margin: 0 0 16px; padding-left: 24px; }
+    li { margin: 0 0 8px; }
+    li:last-child { margin-bottom: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .card > :last-child { margin-bottom: 0; }
+    .card h3:first-child { margin-top: 0; }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--cta-text);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 8px 0 0;
+    }
+    .cta:hover { opacity: 0.88; text-decoration: none; }
+    .cta-secondary { background: transparent; color: var(--accent-text); border: 1px solid var(--accent-text); margin-left: 8px; }
+
+    .related ul { list-style: none; padding: 0; }
+
+    footer.site {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+    }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+    }
+  
+    .toc { list-style: none; padding: 0; }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
+    th, td { text-align: left; border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; margin: 0 0 16px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/">Clipboard <em>Share</em></a>
+    </header>
+
+    <main>
+      <article>
+        <h1>Clipboard Share 더 편하게 쓰는 방법</h1>
+        <p class="lead">브라우저 탭 하나면 바로 쓸 수 있어요. 이 페이지는 더 편하게 쓰는 방법을 모았어요. 기본 사용법은 <a href="/how-to-use.html">사용법</a>에서 볼 수 있어요.</p>
+
+        <nav aria-label="바로가기">
+          <h2>바로가기</h2>
+          <ol class="toc">
+            <li><a href="#windows">1. 윈도우 앱</a></li>
+            <li><a href="#folder-share">2. 폴더 공유</a></li>
+            <li><a href="#auto-save">3. 자동 저장</a></li>
+            <li><a href="#linux-terminal">4. 리눅스 터미널</a></li>
+            <li><a href="#phone-app">5. 휴대폰에 앱으로 설치</a></li>
+            <li><a href="#iphone-share">6. 아이폰 공유 메뉴</a></li>
+            <li><a href="#ask-ai">7. AI에게 '폰으로 보내 줘'</a></li>
+          </ol>
+        </nav>
+
+        <section id="windows">
+          <h2>윈도우 앱</h2>
+          <p>Microsoft Store에서 Clipboard Share 앱을 설치해서 쓸 수 있어요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: Windows 10·11</p>
+          <ol>
+            <li>Microsoft Store에서 설치해요.</li>
+            <li>시작 메뉴에서 Clipboard Share를 열어요.</li>
+            <li>웹과 똑같이 보내고 받아요.</li>
+          </ol>
+          <p><a class="cta" href="https://apps.microsoft.com/detail/9N2BTKVCPCC5" rel="noopener">Microsoft Store 에서 받기</a></p><p class="meta">Store 이름은 "Clipboard Share - 온라인 클립보드"예요.</p>
+        </section>
+
+        <section id="folder-share">
+          <h2>폴더 공유</h2>
+          <p>폴더 하나를 방과 이어 두면 그 폴더에 넣는 파일이 자동으로 올라가요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: PC의 Chrome·Edge. 같은 네트워크 방, 그룹 방, 1:1 방에서 쓸 수 있어요. 전체 공유 탭에서는 쓸 수 없어요.</p>
+          <ol>
+            <li>'파일 선택' 옆 ▾를 누르고 '폴더 공유'를 골라요.</li>
+            <li>공유할 폴더를 골라요.</li>
+            <li>그 폴더에 넣는 파일이 방에 있는 기기에 자동으로 올라가요.</li>
+          </ol>
+          <ul><li>하위 폴더는 경로로 묶여 보여요.</li><li>탭을 닫으면 공유가 멈춰요. 이미 올라간 파일은 그대로 남아요.</li><li>파일은 1000개까지 올릴 수 있어요.</li></ul>
+        </section>
+
+        <section id="auto-save">
+          <h2>자동 저장</h2>
+          <p>방에 올라오는 파일을 내 PC 폴더에 알아서 저장해요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: PC의 Chrome·Edge</p>
+          <ol>
+            <li>아래 막대의 '자동 저장'을 눌러요.</li>
+            <li>저장할 폴더를 골라요.</li>
+            <li>방에 올라오는 파일이 폴더 구조 그대로 저장돼요.</li>
+          </ol>
+          <ul><li>'자동 저장'을 다시 누르면 멈춰요.</li><li>같은 내용의 파일은 다시 저장하지 않아요.</li></ul>
+        </section>
+
+        <section id="linux-terminal">
+          <h2>리눅스 터미널</h2>
+          <p>터미널에서 명령으로 파일을 보내고 받을 수 있어요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: Linux, Node.js 18 이상</p>
+          <ol>
+            <li>웹에서 방의 '초대'를 누르고 '터미널' 탭을 열어요.</li>
+            <li>보이는 명령을 복사해서 터미널에 붙여넣어요.</li>
+            <li>웹에서 '들이기'를 눌러 승인해요.</li>
+          </ol>
+          <p>명령은 이렇게 생겼어요. 코드는 약 5분 동안만 쓸 수 있어요.</p><pre><code>curl -fsSL clipboardapp.org/c | sh -s 1234-5678</code></pre><p>설치한 뒤에는 이런 명령을 쓸 수 있어요.</p><table><thead><tr><th>명령</th><th>하는 일</th></tr></thead><tbody><tr><td><code>clipshare send 파일</code></td><td>파일을 방에 보내요.</td></tr><tr><td><code>clipshare get</code></td><td>방의 파일을 받아요. 이름이나 번호를 적거나 <code>--all</code>을 붙여요.</td></tr><tr><td><code>clipshare sync 폴더</code></td><td>폴더를 방과 양쪽으로 맞춰요.</td></tr><tr><td><code>clipshare service install --room 방이름 --sync 폴더</code></td><td>systemd 사용자 서비스로 등록해서 계속 켜 둬요.</td></tr></tbody></table><p>전체 명령은 <code>clipshare --help</code>에서 볼 수 있어요.</p>
+        </section>
+
+        <section id="phone-app">
+          <h2>휴대폰에 앱으로 설치</h2>
+          <p>홈 화면에 추가하면 앱처럼 열려요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: 아이폰(사파리), 안드로이드(크롬)</p>
+          <ol>
+            <li>브라우저 메뉴에서 홈 화면에 추가를 눌러요. 아이폰은 사파리의 공유 버튼, 안드로이드는 크롬 메뉴에 있어요.</li>
+            <li>홈 화면에 생긴 아이콘으로 열어요.</li>
+            <li>안드로이드는 갤러리나 파일 앱의 공유 버튼 목록에 Clipboard Share가 나타나요.</li>
+          </ol>
+          <p>아이폰·아이패드는 홈 화면에 추가해도 공유 목록에는 나타나지 않아요. 아래 아이폰 공유 메뉴 방법을 써 주세요.</p><p><a href="/how-to-use.html#app-install">사용법의 앱으로 설치</a></p>
+        </section>
+
+        <section id="iphone-share">
+          <h2>아이폰 공유 메뉴</h2>
+          <p>단축어를 추가하면 사이트를 열지 않고 공유 버튼에서 바로 보내요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: 아이폰·아이패드. 같은 와이파이의 PC로 보내요.</p>
+          <ol>
+            <li>아래 단축어를 한 번 추가해요.</li>
+            <li>사진 앱이나 파일 앱에서 보낼 항목을 고르고 공유 버튼을 눌러요.</li>
+            <li>목록에서 'Clipboard Share로 파일 보내기'를 눌러요.</li>
+          </ol>
+          <p><a class="cta" href="https://www.icloud.com/shortcuts/feee389a0a124572bbdf641802930de1" rel="noopener">파일 보내기 단축어</a> <a class="cta cta-secondary" href="https://www.icloud.com/shortcuts/3e561d8b724c460bae6f9f35e53cac59" rel="noopener">텍스트 보내기 단축어</a></p><ul><li>보낸 항목은 같은 네트워크 탭으로만 가요.</li><li>파일은 하나에 95MB까지 보낼 수 있어요.</li></ul><p><a href="/how-to-use.html#ios-shortcut">사용법의 자세한 설명</a></p>
+        </section>
+
+        <section id="ask-ai">
+          <h2>AI에게 '폰으로 보내 줘'</h2>
+          <p>ChatGPT나 Claude 같은 AI에게 링크를 만들어 달라고 할 수 있어요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: 링크를 열 수 있는 모든 브라우저</p>
+          <ol>
+            <li>AI에게 보낼 글과 함께 '폰으로 보내 줘'라고 말해요.</li>
+            <li>AI가 알려 준 링크를 폰에서 열어요.</li>
+            <li>공유 버튼을 눌러요.</li>
+          </ol>
+          <p><a href="/guide/ask-ai-to-send-to-phone.html">자세한 방법 보기</a></p>
+        </section>
+
+        <p><a class="cta" href="/">지금 바로 써보기</a></p>
+
+        <section class="related">
+          <h2>함께 보기</h2>
+          <ul>
+            <li><a href="/how-to-use.html">사용법</a></li>
+            <li><a href="/faq.html">자주 묻는 질문</a></li>
+            <li><a href="/guide/">기기별 옮기기 가이드</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site">
+      <nav>
+      <a href="/">홈</a>
+      <a href="/how-to-use.html">사용법</a>
+      <a href="/ways.html">더 편하게 쓰는 방법</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a>
+      </nav>
+      <p>설치도 가입도 없이, 브라우저만 열면 되는 클립보드.</p>
+    </footer>
+  </div>
+</body>
+</html>
