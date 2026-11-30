@@ -44,7 +44,7 @@ describe('보내기 상자 ▾ 메뉴 노출 조건', () => {
     await w.find('[data-testid="folder-menu-toggle"]').trigger('click')
     expect(w.find('[data-testid="folder-menu-files"]').text()).toBe(ko.file.chooseFiles)
     const item = w.find('[data-testid="folder-menu-folder"]')
-    expect(item.text()).toBe('폴더 공유 (실험)')
+    expect(item.text()).toBe('폴더 공유')
     expect(item.attributes('disabled')).toBeUndefined()
     await item.trigger('click')
     expect(share.begin).toHaveBeenCalledTimes(1)
