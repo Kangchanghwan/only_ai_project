@@ -273,7 +273,7 @@
     "send3": "Text napsaný do pole se odešle tlačítkem „Sdílet“ nebo klávesami Ctrl+Enter (⌘+Enter na Macu).",
     "send4": "Každý soubor může mít až 5GB a při přerušení připojení se nahrávání obnoví tam, kde skončilo.",
     "send5": "Na iPhonu a iPadu přidejte zkratku, abyste mohli odesílat přímo z tlačítka Sdílet v aplikaci Fotky.",
-    "send6": "Sdílení celé složky (experimentální): v Chrome nebo Edge na počítači zvolte ▾ vedle „Vybrat soubory“ → „Sdílet složku“ a soubory, které do složky vložíte, se automaticky nahrají pro zařízení ve stejné síti. Podsložky se zobrazí seskupené podle cesty a po zavření této karty se sdílení zastaví. Už nahrané soubory lze přijmout i po zavření karty.",
+    "send6": "Sdílení celé složky (experimentální): v Chrome nebo Edge na počítači zvolte ▾ vedle „Vybrat soubory“ → „Sdílet složku“ a soubory, které do složky vložíte, se automaticky nahrají pro zařízení v místnosti stejné sítě i ve skupinových místnostech a místnostech 1:1. Podsložky se zobrazí seskupené podle cesty a po zavření této karty se sdílení zastaví. Už nahrané soubory lze přijmout i po zavření karty.",
     "receiveTitle": "Příjem",
     "receive1": "Klepnutím na „Přijmout“ stáhnete soubor a klepnutím na „Kopírovat“ zkopírujete text do schránky.",
     "receive2": "U více souborů je zaškrtněte a klepnutím na „Stáhnout“ získáte jeden ZIP. Soubory větší než 200MB se stahují zvlášť.",

@@ -292,7 +292,7 @@
     "more1": "App installieren: Öffne sie direkt vom Home-Bildschirm und wähle sie in der Teilen-Taste anderer Apps aus, um Dateien zu senden. Auf Android und am PC (Chrome, Edge) nutzt du das Installationssymbol in der Adressleiste, auf dem iPhone (Safari) tippst du auf die Teilen-Taste und wählst „Zum Home-Bildschirm“.",
     "more2": "Ankunftsbenachrichtigungen: Schalte sie im ⋯-Menü ein, um über neue Dateien und Texte benachrichtigt zu werden, auch wenn der Tab im Hintergrund ist.",
     "more3": "Tastenkürzel: Ctrl+V einfügen zum Senden · Ctrl+Enter getippten Text senden · Ctrl+C eine ausgewählte Datei kopieren (am Mac ⌘ statt Ctrl)",
-    "send6": "Ganze Ordner teilen (experimentell): Wähle in Chrome oder Edge am PC das ▾ neben „Dateien auswählen“ → „Ordner teilen“. Dateien, die du in diesen Ordner legst, werden dann automatisch für Geräte im selben Netzwerk hochgeladen. Unterordner erscheinen nach Pfad gruppiert, und das Teilen endet, wenn du diesen Tab schließt. Bereits hochgeladene Dateien kann man auch nach dem Schließen noch empfangen."
+    "send6": "Ganze Ordner teilen (experimentell): Wähle in Chrome oder Edge am PC das ▾ neben „Dateien auswählen“ → „Ordner teilen“. Dateien, die du in diesen Ordner legst, werden dann automatisch für Geräte im Raum „Gleiches Netzwerk“ sowie in Gruppen- und 1:1-Räumen hochgeladen. Unterordner erscheinen nach Pfad gruppiert, und das Teilen endet, wenn du diesen Tab schließt. Bereits hochgeladene Dateien kann man auch nach dem Schließen noch empfangen."
   },
   "seo": {
     "title": "Online-Zwischenablage - Dateien vom Handy auf den PC",

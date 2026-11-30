@@ -123,7 +123,7 @@ setupSocketHandlers(io, roomManager);
 app.get('/health', (_req, res) => {
     res.json({
         status: 'ok',
-        features: ['folder-share'],
+        features: ['folder-share', 'folder-share-private'],
         timestamp: new Date().toISOString(),
         totalRooms: roomManager.getTotalRooms(),
         totalUsers: roomManager.getConnectedUserCount()
@@ -161,7 +161,7 @@ const resolveUploader = (roomId: unknown, socketId: unknown): Sender | undefined
  * 업로드 요청의 folder 항목을 검증한다. 폴더 공유는 ip 방(같은 공인 IP 방)에서만 허용한다.
  * 잘못되면 응답을 보내고 false, 정상이면 true (folders[i]는 입력 raw[i]의 검증 결과, 없으면 undefined)
  */
-const resolveFolders = (req: Request, res: Response, roomId: unknown, raws: unknown[]): { ok: true; folders: Array<FolderInput | undefined> } | { ok: false } => {
+const resolveFolders = (req: Request, res: Response, roomId: unknown, raws: unknown[], locked = false): { ok: true; folders: Array<FolderInput | undefined> } | { ok: false } => {
     const folders: Array<FolderInput | undefined> = [];
     for (const raw of raws) {
         const parsed = parseFolderInput(raw);
@@ -171,9 +171,17 @@ const resolveFolders = (req: Request, res: Response, roomId: unknown, raws: unkn
         }
         folders.push(parsed.folder);
     }
-    if (folders.some(Boolean) && !isIpRoomRequest(req, roomId)) {
-        res.status(400).json({ error: '폴더 공유는 같은 네트워크 방에서만 사용할 수 있습니다', code: 'FOLDER_SCOPE' });
-        return { ok: false };
+    const given = folders.filter((f): f is FolderInput => !!f);
+    if (given.length > 0) {
+        const encCount = given.filter((f) => f.ep !== undefined).length;
+        // path형은 ip 방만, ep형(암호화 경로)은 방 권한을 통과한 잠금 업로드의 prv 방만. 섞이면 거부
+        const ok = encCount === 0
+            ? !locked && isIpRoomRequest(req, roomId)
+            : encCount === given.length && locked && typeof roomId === 'string' && hasPrivateRoomPrefix(roomId);
+        if (!ok) {
+            res.status(400).json({ error: '이 방에서는 폴더 공유를 사용할 수 없습니다', code: 'FOLDER_SCOPE' });
+            return { ok: false };
+        }
     }
     return { ok: true, folders };
 };
@@ -194,7 +202,7 @@ const isIpRoomRequest = (req: Request, roomId: unknown): boolean => {
 registerMultipartRoutes(app, roomIdFromBody, resolveUploader, NORMAL_MULTIPART, resolveFolders);
 
 // 비밀번호 잠금 업로드(비공개 버킷) + 해제/삭제. R2_LOCKED_BUCKET_NAME이 없으면 503
-registerMultipartRoutes(app, roomIdFromBody, resolveUploader, LOCKED_MULTIPART);
+registerMultipartRoutes(app, roomIdFromBody, resolveUploader, LOCKED_MULTIPART, resolveFolders);
 registerLockedRoutes(app, roomIdFromBody);
 
 // 빠른 보내기(iOS 단축어): 룸 토큰 없이 요청 IP의 같은 네트워크 방으로만 보낸다
@@ -514,7 +522,12 @@ app.get('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
                 const uploader = getUploader(roomId, f.name);
                 const fo = getFolderOf(roomId, f.name);
                 const withUploader = uploader ? { ...f, uploader } : f;
-                return fo ? { ...withUploader, folder: { id: fo.id, path: fo.path, root: fo.root, status: fo.status } } : withUploader;
+                if (!fo) return withUploader;
+                // prv 방은 암호화된 경로(ep)·루트(er)만 있다
+                const folder = fo.ep !== undefined
+                    ? { id: fo.id, ep: fo.ep, ...(fo.er ? { er: fo.er } : {}), status: fo.status }
+                    : { id: fo.id, path: fo.path, root: fo.root, status: fo.status };
+                return { ...withUploader, folder };
             }),
         });
     } catch (error) {

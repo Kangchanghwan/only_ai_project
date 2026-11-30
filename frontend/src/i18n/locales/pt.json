@@ -292,7 +292,7 @@
     "more1": "Instalar o app: abra-o direto da tela inicial e escolha-o no botão Compartilhar de outros apps para enviar arquivos. No Android e no PC (Chrome, Edge), use o ícone de instalação na barra de endereço; no iPhone (Safari), toque no botão Compartilhar e escolha “Adicionar à Tela de Início”.",
     "more2": "Avisos de chegada: ative-os no menu ⋯ para ser notificado sobre novos arquivos e textos mesmo com a aba em segundo plano.",
     "more3": "Atalhos: Ctrl+V colar para enviar · Ctrl+Enter enviar o texto digitado · Ctrl+C copiar um arquivo selecionado (⌘ no lugar de Ctrl no Mac)",
-    "send6": "Compartilhar uma pasta inteira (experimental): no Chrome ou Edge do PC, escolha ▾ ao lado de “Escolher arquivos” → “Compartilhar pasta”, e os arquivos que você colocar nessa pasta serão enviados automaticamente para os dispositivos da mesma rede. As subpastas aparecem agrupadas por caminho, e o compartilhamento para quando você fecha esta aba. Os arquivos já enviados continuam disponíveis para receber mesmo depois de fechar a aba."
+    "send6": "Compartilhar uma pasta inteira (experimental): no Chrome ou Edge do PC, escolha ▾ ao lado de “Escolher arquivos” → “Compartilhar pasta”, e os arquivos que você colocar nessa pasta serão enviados automaticamente para os dispositivos da sala da mesma rede, das salas de grupo e das salas 1:1. As subpastas aparecem agrupadas por caminho, e o compartilhamento para quando você fecha esta aba. Os arquivos já enviados continuam disponíveis para receber mesmo depois de fechar a aba."
   },
   "seo": {
     "title": "Área de transferência online - arquivos do celular ao PC",

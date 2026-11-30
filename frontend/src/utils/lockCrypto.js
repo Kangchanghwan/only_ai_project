@@ -29,6 +29,7 @@ const INFO_ENC = enc.encode('cs-lock-v1/enc')
 const INFO_VERIFY = enc.encode('cs-lock-v1/verify')
 const AAD_KEY = enc.encode('cs-lock-v1/key')
 const AAD_NAME = enc.encode('cs-lock-v1/name')
+const AAD_FOLDER = enc.encode('cs-folder-v1')
 const AAD_RECORD_PREFIX = enc.encode('cs-lock-v1')
 
 const subtle = () => globalThis.crypto.subtle
@@ -105,6 +106,31 @@ export async function deriveLockFromMaster(masterBytes, saltB64u) {
   const verifierBits = await subtle().deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: empty, info: INFO_VERIFY }, hkdf, 256)
   const vh = toHex(await subtle().digest('SHA-256', verifierBits))
   return { salt: saltB64u, encKey, verifier: b64u(verifierBits), vh }
+}
+
+// === 폴더 공유 메타(경로·루트 이름) ===
+
+/** 서버가 받는 폴더 암호문 길이 상한 (backend folderStore.isValidEncMeta 와 같다) */
+export const FOLDER_META_MAX = 2048
+
+/** 폴더 경로·루트 이름을 방 열쇠(encKey)로 잠가 `b64u(iv).b64u(ct)` 문자열로 만든다. 서버는 풀 수 없다 */
+export async function encryptFolderMeta(encKey, obj) {
+  const iv = randomBytes(12)
+  const ct = await subtle().encrypt({ name: 'AES-GCM', iv, additionalData: AAD_FOLDER }, encKey, enc.encode(JSON.stringify(obj)))
+  return `${b64u(iv)}.${b64u(ct)}`
+}
+
+/** encryptFolderMeta 의 짝. 형식이 틀렸거나 열쇠가 다르면 null */
+export async function decryptFolderMeta(encKey, str) {
+  try {
+    if (typeof str !== 'string') return null
+    const [iv, ct, extra] = str.split('.')
+    if (!iv || !ct || extra !== undefined) return null
+    const pt = await subtle().decrypt({ name: 'AES-GCM', iv: fromB64u(iv), additionalData: AAD_FOLDER }, encKey, fromB64u(ct))
+    return JSON.parse(dec.decode(pt))
+  } catch {
+    return null
+  }
 }
 
 // === 파일 키 ===

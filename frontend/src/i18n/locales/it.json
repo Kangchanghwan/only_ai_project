@@ -295,7 +295,7 @@
     "more1": "Installa l'app: aprila direttamente dalla schermata iniziale e selezionala dal pulsante Condividi di altre app per inviare file. Su Android e PC (Chrome, Edge), utilizza l'icona di installazione nella barra degli indirizzi; su iPhone (Safari), tocca il pulsante Condividi e scegli \"Aggiungi alla schermata principale\".",
     "more2": "Avvisi di arrivo: attivali nel menu ⋯ per ricevere notifiche su nuovi file e testi anche quando la scheda è in background.",
     "more3": "Scorciatoie: Ctrl+V incolla per inviare · Ctrl+Invio invia testo digitato · Ctrl+C copia un file selezionato (⌘ invece di Ctrl su Mac)",
-    "send6": "Condividere un'intera cartella (sperimentale): in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi sulla stessa rete. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda."
+    "send6": "Condividere un'intera cartella (sperimentale): in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi della stanza della stessa rete, delle stanze di gruppo e delle stanze 1:1. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda."
   },
   "footer": {
     "privacyPolicy": "politica sulla riservatezza",

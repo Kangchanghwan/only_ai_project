@@ -30,6 +30,7 @@ import { parseRoute } from './utils/router'
 import { parseInvite } from './utils/groupInvite'
 import { isGroupRoomId } from './utils/groupRoom'
 import { applyFileMessage } from './utils/applyFileMessage'
+import { makeFolderEr, hasEncFolder, resolveFolderMessage } from './utils/privateFolder'
 import { trackEvent } from './utils/analytics'
 import { trackUploadFileInfo, textMetaParams } from './utils/uploadMeta'
 import { reportError } from './utils/userErrors.js'
@@ -668,6 +669,15 @@ function setupSocketListeners() {
       }
       return
     }
+    if (message.type === 'file-uploaded' && hasEncFolder(message)) {
+      // 그룹·1:1 방 폴더 공유: 암호화된 경로를 방 열쇠로 푼 뒤(못 풀면 낱개 파일로) 같은 경로로 처리한다
+      resolveFolderMessage(message, (rid) => privateRooms.lockFor(rid)?.encKey || null).then(handleFileMessage).catch(() => {})
+      return
+    }
+    handleFileMessage(message)
+  })
+
+  function handleFileMessage(message) {
     if (message.type === 'file-uploaded' || message.type === 'file-deleted' || message.type === 'files-cleared') {
       // 메시지에 담긴 정보만으로 로컬 목록을 갱신한다 — 업로드마다 전체 목록을 재조회하지 않는다.
       // 정보가 부족한 구버전 메시지('reload')일 때만 기존처럼 재조회한다.
@@ -689,7 +699,7 @@ function setupSocketListeners() {
       textShare.clearTextsForRoom(message.roomId)
       notification.showInfo(t('inRoom.textsCleared', { where: roomWhere(message.roomId) }))
     }
-  })
+  }
 
   // 인원수만 갱신한다. 예전 "현재 N명이 룸에 있습니다" 토스트는 어느 방인지 알 수 없고, 전체 공유에서는
   // 모르는 사람이 나갈 때마다 떠서 없앴다. 나감은 방 이름을 붙인 presence 토스트가 알린다
@@ -699,10 +709,18 @@ function setupSocketListeners() {
 // ========================================
 // 폴더 공유 (실험 플래그 뒤): 엔진은 composables/useFolderShare.js, 여기서는 기존 업로드·삭제 함수만 이어 준다
 // ========================================
+// 그룹·1:1 방 파일 목록의 암호화된 폴더 경로를 방 열쇠로 풀 수 있게 한다
+fileManager.setFolderKeyResolver?.((rid) => privateRooms.lockFor(rid)?.encKey || null)
 const folderShare = useFolderShare({
   getScope: () => shareScope.getScope(),
   getIpRoomId: () => roomManager.roomIdForScope('ip'),
-  upload: (files, opts) => uploadFiles(files, 'ip', undefined, { folder: opts.folder, onResult: opts.onResult }),
+  getRoomId: (scope) => roomManager.roomIdForScope(scope),
+  // 재연결 뒤에도 그 그룹·1:1 방에 들어 있는지 (나갔거나 지워졌으면 공유를 끝낸다)
+  isJoined: (roomId) => {
+    const r = privateRooms.rooms.find((x) => x.roomId === roomId)
+    return !!r && r.status !== 'left'
+  },
+  upload: (files, opts) => uploadFiles(files, opts.scope || 'ip', undefined, { folder: opts.folder, onResult: opts.onResult }),
   deleteFile: async (roomId, name) => {
     await fileManager.deleteFile(roomId, name)
     publishFileDeleted({ name, roomId })
@@ -717,9 +735,14 @@ const folderShare = useFolderShare({
     } while (token)
     return names
   },
+  // 그룹·1:1 방은 루트 이름을 방 열쇠로 잠가(er) 보낸다. 서버는 평문 이름을 받지 않는다
+  encryptRoot: async ({ roomId, root }) => {
+    const lock = privateRooms.lockFor(roomId)
+    return lock?.encKey ? makeFolderEr(lock.encKey, root) : null
+  },
   register: (p) => socketService.emitWithAck('folder-register', p),
   unregister: (p) => socketService.emitWithAck('folder-unregister', p),
-  canStart: () => (lockState.getLock('ip') ? 'LOCK_ON' : null),
+  canStart: () => (shareScope.getScope() === 'ip' && lockState.getLock('ip') ? 'LOCK_ON' : null),
   getDailyRemaining: () => null, // 서버에 남은 한도를 묻는 API가 아직 없다
   track: trackEvent
 })
@@ -803,7 +826,8 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
   }
   // 폴더 공유 업로드: 잠금과 함께 쓰지 않고, 파일마다 알리지 않고 묶어서(배치) 알린다
   const folderMode = !!extra.folder
-  if (folderMode && (lock || isPrv)) return false
+  // 비밀번호 잠금이 켜진 ip 방은 막고, 그룹·1:1 방은 방 열쇠로 잠금 업로드하며 허용한다
+  if (folderMode && lock && !isPrv) return false
   const target = publishTargetForScope(targetScope)
   const uploadedForMeta = [] // 측정용: 이름·크기만 잠깐 들고 있다가 범주로만 바꿔 보낸다
   const folderBatch = [] // 폴더 공유: 올라간 파일 알림 묶음
@@ -819,10 +843,25 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
       try { uploadedForMeta.push({ name: file?.name, size: file?.size }) } catch { /* 측정 전용 */ }
       if (folderMode) {
         const f = extra.folder(file)
-        folderBatch.push({ fileName: result.fileName, url: result.url, size: result.size, created: result.created, folder: { id: f.id, path: f.path, root: f.root || f.path[0], status: 'live' } })
+        const plainFolder = { id: f.id, path: f.path, root: f.root || f.path[0], status: 'live' }
         extra.onResult?.(file, result)
         const uploader = socket.getSelfSender()
-        if (uploader) fileManager.addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader })
+        if (result.locked) {
+          // 그룹·1:1 방: 원본이 바뀌거나 지워질 때 지울 수 있게 삭제 키·이름을 기억한다. 알림에는 url·평문 경로·원래 이름을 싣지 않는다
+          lockState.rememberName(targetRoomId, result.fileName, result.originalName)
+          lockState.rememberDeleteKey(targetRoomId, result.fileName, result.deleteKey)
+          folderBatch.push({
+            fileName: result.fileName,
+            locked: true,
+            size: result.size,
+            created: result.created,
+            ...(result.ep ? { folder: { id: f.id, ep: result.ep, status: 'live' } } : {})
+          })
+          if (uploader) fileManager.addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.ep ? { folder: plainFolder } : {}) })
+        } else {
+          folderBatch.push({ fileName: result.fileName, url: result.url, size: result.size, created: result.created, folder: plainFolder })
+          if (uploader) fileManager.addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader })
+        }
         progress.complete(file)
         return
       }

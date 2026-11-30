@@ -262,7 +262,7 @@ class R2Service {
   /** 잠금 업로드용 multipartUploader API 어댑터. create 본문은 { size: 평문 크기, lock: 잠금 메타데이터 } */
   get lockedMultipartApi() {
     return {
-      create: (roomId, p) => this.lockedMultipartCall(roomId, 'create', { size: p.size, lock: p.lock }),
+      create: (roomId, p) => this.lockedMultipartCall(roomId, 'create', { size: p.size, lock: p.lock, ...(p.folder ? { folder: p.folder } : {}) }),
       sign: (roomId, p) => this.lockedMultipartCall(roomId, 'sign', p),
       parts: (roomId, p) => this.lockedMultipartCall(roomId, 'parts', p),
       complete: (roomId, p) => this.lockedMultipartCall(roomId, 'complete', p),
@@ -414,7 +414,9 @@ class R2Service {
           created: file.lastModified,
           size: file.size,
           type: 'application/octet-stream',
-          ...(file.uploader ? { uploader: file.uploader } : {})
+          ...(file.uploader ? { uploader: file.uploader } : {}),
+          // 그룹·1:1 방 폴더 공유: 암호화된 경로(ep). 받는 쪽이 방 열쇠로 푼다
+          ...(file.folder ? { folder: file.folder } : {})
         }) : ({
           name: file.name,
           url: file.url,

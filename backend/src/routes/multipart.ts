@@ -131,8 +131,8 @@ export function registerMultipartRoutes(
     auth: RequestHandler,
     resolveUploader?: (roomId: unknown, socketId: unknown) => Sender | undefined,
     variant: MultipartVariant = NORMAL_MULTIPART,
-    /** 폴더 공유 입력 검증(ip 방만 허용). 잠금 변형에서는 쓰지 않는다 */
-    resolveFolders?: (req: Request, res: Response, roomId: unknown, raws: unknown[]) => { ok: true; folders: Array<FolderInput | undefined> } | { ok: false }
+    /** 폴더 공유 입력 검증. 일반은 ip 방 path형, 잠금은 prv 방 ep형만 허용 */
+    resolveFolders?: (req: Request, res: Response, roomId: unknown, raws: unknown[], locked?: boolean) => { ok: true; folders: Array<FolderInput | undefined> } | { ok: false }
 ): void {
     const base = variant.basePath;
     /** 잠금 변형은 잠금 버킷이 설정된 경우에만 동작한다 */
@@ -163,8 +163,8 @@ export function registerMultipartRoutes(
                 return;
             }
             let folder: FolderInput | undefined;
-            if (!variant.locked && resolveFolders) {
-                const folderCheck = resolveFolders(req, res, roomId, [req.body?.folder]);
+            if (resolveFolders) {
+                const folderCheck = resolveFolders(req, res, roomId, [req.body?.folder], !!variant.locked);
                 if (!folderCheck.ok) return;
                 folder = folderCheck.folders[0];
             }

@@ -13,11 +13,14 @@
  *   win                         브라우저 window (기본 window)
  *   idb                         createFolderIdb() 결과 (기본 실제 IndexedDB)
  *   getScope()                  지금 보고 있는 범위 ('ip' | 'global' | 'prv:...')
+ *   getRoomId(scope)            그 범위의 방 ID (ip, 그룹·1:1 방 모두). 없으면 getIpRoomId() 로 ip 방만 찾는다
  *   getIpRoomId()               같은 네트워크 방 ID (모르면 null)
+ *   isJoined(roomId)            소켓 재연결 뒤에도 그 방에 들어 있는지 (그룹·1:1 방. false 면 공유를 끝낸다)
+ *   encryptRoot({roomId, root}) 그룹·1:1 방에서 루트 이름을 방 열쇠로 잠근 문자열(er). 서버에는 평문 이름을 보내지 않는다
  *   upload(files, {roomId, folder, onResult})  기존 업로드 경로. folder(file) → {id, path, root}, onResult(file, result)
  *   deleteFile(roomId, fileName) 기존 삭제 경로 (DELETE + file-deleted 발행)
  *   listServerNames(roomId)     서버에 있는 파일 이름 Set
- *   register({roomId, folderId, root})  소켓 folder-register
+ *   register({roomId, folderId, root})  소켓 folder-register (그룹·1:1 방은 {roomId, folderId, er})
  *   canStart()                  시작할 수 없는 이유 키(예: 잠금 켜짐) 또는 null
  *   getDailyRemaining()         오늘 남은 업로드 한도(바이트) 또는 null(모름)
  *   fetchFeatures()             백엔드 /health 의 features 배열 (실패하면 빈 배열). 'folder-share' 가 없으면 메뉴를 숨긴다
@@ -59,6 +62,8 @@ export function useFolderShare(deps = {}) {
   const supported = isFolderPickerSupported(win)
   /** 메뉴를 보여 줄지: 지원 브라우저 + 백엔드가 폴더 공유를 지원(/health features). 백엔드가 늦게 배포돼도 안전하게 숨는다 */
   const enabled = ref(false)
+  /** 백엔드가 알려 준 기능 목록 ('folder-share-private' 이 있어야 그룹·1:1 방에서 쓴다) */
+  const features = ref([])
   const fetchFeatures = deps.fetchFeatures || (async () => {
     const base = import.meta.env?.VITE_API_URL || 'http://localhost:3001'
     const res = await fetch(`${base}/health`)
@@ -67,7 +72,10 @@ export function useFolderShare(deps = {}) {
   })
   /** 백엔드 지원 확인이 끝나면 resolve (begin·restore 가 기다린다) */
   const ready = supported
-    ? Promise.resolve().then(fetchFeatures).then((f) => { enabled.value = Array.isArray(f) && f.includes('folder-share') }).catch(() => { enabled.value = false })
+    ? Promise.resolve().then(fetchFeatures).then((f) => {
+      features.value = Array.isArray(f) ? f : []
+      enabled.value = features.value.includes('folder-share')
+    }).catch(() => { enabled.value = false })
     : Promise.resolve()
 
   const state = ref('idle')
@@ -76,6 +84,8 @@ export function useFolderShare(deps = {}) {
   const folderId = ref('')
   const root = ref('')
   const roomId = ref('')
+  /** 공유를 시작한 범위 ('ip' | 'prv:...') */
+  const shareScope = ref('')
   const count = ref(0)
   const busy = ref(false)
   const uploadedCount = computed(() => count.value)
@@ -124,7 +134,8 @@ export function useFolderShare(deps = {}) {
     if (!enabled.value) return 'off'
     if (scope === 'ip') return 'ok'
     if (scope === 'global') return 'global'
-    return 'private'
+    // 그룹·1:1 방: 백엔드가 암호화 경로를 받을 수 있을 때만
+    return features.value.includes('folder-share-private') ? 'ok' : 'private'
   }
 
   /** 탭을 나가면 공유가 끝나므로 기록을 남기지 않는다 (예전 버전이 남긴 기록은 restore 가 지운다) */
@@ -140,6 +151,7 @@ export function useFolderShare(deps = {}) {
         byFile.set(it.file, it)
         return it.file
       })
+      // 그룹·1:1 방도 같은 평문 정보를 넘긴다. 잠그는 일은 업로드 경로(App → useFileManager)가 방 열쇠로 한다
       const infoOf = (file) => {
         const it = byFile.get(file)
         return { id: folderId.value, path: it.pathParts, root: root.value }
@@ -147,6 +159,7 @@ export function useFolderShare(deps = {}) {
       const done = []
       await deps.upload(files, {
         roomId: roomId.value,
+        scope: shareScope.value || 'ip',
         folder: infoOf,
         onResult: (file, result) => { done.push([file, result]) }
       })
@@ -188,11 +201,12 @@ export function useFolderShare(deps = {}) {
     setError('')
     await ready
     if (!enabled.value) return false
-    if (deps.getScope?.() !== 'ip') return false
+    const scope = deps.getScope?.()
+    if (scopeAvailability(scope) !== 'ok') return false
     if (state.value === 'scanning' || state.value === 'pending') return false
     // 이미 공유 중이면 새 폴더를 고르는 동안 잠시 멈춰 둔다. [공유 시작]을 누르면 이전 공유는 끝나고, 취소하면 이어 간다
     if (state.value === 'live') { stopWatching(); suspendedPrev = true }
-    const rid = deps.getIpRoomId?.()
+    const rid = deps.getRoomId ? deps.getRoomId(scope) : (scope === 'ip' ? deps.getIpRoomId?.() : null)
     if (!rid) { setError('NO_ROOM'); return false }
     const blocked = deps.canStart?.()
     if (blocked) { setError(blocked); return false }
@@ -213,7 +227,7 @@ export function useFolderShare(deps = {}) {
         .slice(0, 3)
         .map((e) => ({ relPath: e.relPath, name: e.file.name, size: e.file.size, lastModified: e.file.lastModified }))
       const left = deps.getDailyRemaining?.()
-      pendingScan = { handle: picked, result, roomId: rid }
+      pendingScan = { handle: picked, result, roomId: rid, scope }
       pending.value = {
         name: picked.name,
         count: result.entries.length,
@@ -276,6 +290,7 @@ export function useFolderShare(deps = {}) {
     folderId.value = ''
     root.value = ''
     roomId.value = ''
+    shareScope.value = ''
     syncCount()
     if (state.value === 'live') state.value = 'idle'
     if (prev.folderId) track('folder_share_stop', {})
@@ -284,12 +299,13 @@ export function useFolderShare(deps = {}) {
   /** [공유 시작] */
   async function confirm() {
     if (state.value !== 'pending' || !pendingScan || pending.value?.overLimit || pending.value?.empty) return false
-    const { handle: h, result, roomId: rid } = pendingScan
+    const { handle: h, result, roomId: rid, scope } = pendingScan
     // 이전 공유(이 탭)가 있으면 끝내고, 다른 탭의 공유는 잠금을 빼앗아 끝낸다
     if (suspendedPrev) { suspendedPrev = false; endShare() }
     await acquireLock()
     handle = h
     roomId.value = rid
+    shareScope.value = scope || 'ip'
     root.value = h.name
     folderId.value = genId()
     entries = {}
@@ -314,7 +330,16 @@ export function useFolderShare(deps = {}) {
   }
 
   async function register() {
-    try { await deps.register?.({ roomId: roomId.value, folderId: folderId.value, root: root.value }) } catch { /* 재연결 때 다시 보낸다 */ }
+    try {
+      if (shareScope.value && shareScope.value !== 'ip') {
+        // 그룹·1:1 방: 루트 이름은 방 열쇠로 잠가서(er) 보낸다. 평문 이름은 서버로 가지 않는다
+        const er = await deps.encryptRoot?.({ roomId: roomId.value, root: root.value })
+        if (!er) return
+        await deps.register?.({ roomId: roomId.value, folderId: folderId.value, er })
+        return
+      }
+      await deps.register?.({ roomId: roomId.value, folderId: folderId.value, root: root.value })
+    } catch { /* 재연결 때 다시 보낸다 */ }
   }
 
   // ===== 감시와 변경 반영 =====
@@ -418,6 +443,12 @@ export function useFolderShare(deps = {}) {
   /** 소켓 재연결: 공유자 등록을 다시 보낸다. 같은 네트워크 방이 아니게 되었으면 멈춘다 */
   async function onReconnected() {
     if (state.value !== 'live') return
+    if (shareScope.value && shareScope.value !== 'ip') {
+      // 그룹·1:1 방: 그 방에 더 이상 들어 있지 않으면 끝낸다
+      if (deps.isJoined?.(roomId.value) === false) { endShare(); return }
+      await register()
+      return
+    }
     const ipRoom = deps.getIpRoomId?.()
     // 네트워크가 바뀌면 이전 방의 공유는 끝낸다
     if (ipRoom && ipRoom !== roomId.value) { endShare(); return }
@@ -436,6 +467,7 @@ export function useFolderShare(deps = {}) {
     error,
     folderId,
     root,
+    features,
     count: uploadedCount,
     busy,
     // 동작

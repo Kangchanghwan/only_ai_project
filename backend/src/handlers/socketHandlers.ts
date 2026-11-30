@@ -5,10 +5,10 @@ import { extractClientIp, deriveIpRoomId } from '../utils/clientIp';
 import { parseDeviceInfo, sanitizeHints, DeviceInfo } from '../utils/deviceInfo';
 import { assignIdentity, collectUsed, sanitizeIdentity, REROLL_COOLDOWN_MS } from '../utils/identity';
 import { toSender } from '../utils/uploaderStore';
-import { isValidFolderId, registerFolderOwner, markFolderOffline, markOwnerOffline } from '../utils/folderStore';
+import { isValidEncMeta, isValidFolderId, registerFolderOwner, markFolderOffline, markOwnerOffline } from '../utils/folderStore';
 import { issueRoomTokens, getRoomTokenTtlSec } from '../utils/roomToken';
 import { PairSessionManager, PairSession } from '../managers/PairSessionManager';
-import { newGroupRoomId, isPrivateRoomId, isGroupRoomId } from '../utils/privateRoom';
+import { hasPrivateRoomPrefix, newGroupRoomId, isPrivateRoomId, isGroupRoomId } from '../utils/privateRoom';
 import { issueTicket, verifyTicket, getPrivateInviteTtlSec } from '../utils/privateTicket';
 import { TokenBucket } from '../utils/tokenBucket';
 import { TextQueue, QueuedText, getTextQueue, toPublicText } from '../utils/textQueue';
@@ -621,7 +621,18 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
 
         // 폴더 공유자 등록: ip 방에 들어 있는 소켓만. 방에 live 상태를 알린다
         socket.on('folder-register', (payload: unknown, ack?: (res: { success: boolean }) => void) => {
-            const p = (payload && typeof payload === 'object' ? payload : {}) as { roomId?: unknown; folderId?: unknown; root?: unknown };
+            const p = (payload && typeof payload === 'object' ? payload : {}) as { roomId?: unknown; folderId?: unknown; root?: unknown; er?: unknown };
+            // prv 방(그룹·1:1)은 암호화된 루트(er)만 받는다. 서버는 평문 이름을 받지 않는다
+            if (typeof p.roomId === 'string' && hasPrivateRoomPrefix(p.roomId)) {
+                if (!socket.rooms.has(p.roomId) || !isValidFolderId(p.folderId) || p.root !== undefined || !isValidEncMeta(p.er)) {
+                    if (typeof ack === 'function') ack({ success: false });
+                    return;
+                }
+                registerFolderOwner(p.roomId, p.folderId, { er: p.er }, socket.id);
+                io.to(p.roomId).emit('message', { type: 'folder-status', folderId: p.folderId, status: 'live' });
+                if (typeof ack === 'function') ack({ success: true });
+                return;
+            }
             const root = typeof p.root === 'string' ? p.root.trim() : '';
             const valid = typeof p.roomId === 'string' && p.roomId === socket.ipRoomId && socket.rooms.has(p.roomId)
                 && isValidFolderId(p.folderId) && root.length >= 1 && root.length <= 100 && !/[\/\\\u0000-\u001f\u007f]/.test(root);

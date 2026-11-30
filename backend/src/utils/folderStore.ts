@@ -11,26 +11,35 @@ export type FolderStatus = 'live' | 'offline';
 /** 클라이언트가 업로드 요청에 붙이는 폴더 정보 */
 export interface FolderInput {
     id: string;
-    path: string[];
+    /** ip 방: 평문 하위 경로 */
+    path?: string[];
+    /** 그룹·1:1(prv-) 방: 방 열쇠로 암호화한 경로(서버는 풀 수 없다). path와 둘 중 정확히 하나 */
+    ep?: string;
 }
 
 /** 파일 목록·알림에 붙는 폴더 정보 */
 export interface FolderInfo {
     id: string;
-    path: string[];
-    root: string;
+    /** ip 방 */
+    path?: string[];
+    root?: string;
+    /** prv 방: 암호화된 경로·루트(서버는 평문을 모른다) */
+    ep?: string;
+    er?: string;
     status: FolderStatus;
     owner?: string;
 }
 
 interface FileEntry {
     folderId: string;
-    path: string[];
+    path?: string[];
+    ep?: string;
     at: number;
 }
 
 interface FolderEntry {
-    root: string;
+    root?: string;
+    er?: string;
     ownerSocketId: string;
     status: FolderStatus;
     updatedAt: number;
@@ -57,7 +66,9 @@ export function recordFolderFile(roomId: string, fileName: string, folder: Folde
     makeRoom(files, sweepExpired, now);
     const key = keyOf(roomId, fileName);
     files.delete(key);
-    files.set(key, { folderId: folder.id, path: [...folder.path], at: now });
+    files.set(key, folder.ep !== undefined
+        ? { folderId: folder.id, ep: folder.ep, at: now }
+        : { folderId: folder.id, path: [...(folder.path ?? [])], at: now });
 }
 
 export function getFolderOf(roomId: string, fileName: string, now: number = Date.now()): FolderInfo | undefined {
@@ -69,13 +80,11 @@ export function getFolderOf(roomId: string, fileName: string, now: number = Date
         return undefined;
     }
     const folder = folders.get(keyOf(roomId, entry.folderId));
-    const info: FolderInfo = {
-        id: entry.folderId,
-        path: entry.path,
-        // 폴더가 재등록되지 않았으면(서버 재시작 등) 루트 이름을 모르고 공유자도 오프라인으로 본다
-        root: folder?.root ?? '',
-        status: folder?.status ?? 'offline',
-    };
+    // 폴더가 재등록되지 않았으면(서버 재시작 등) 루트 이름을 모르고 공유자도 오프라인으로 본다
+    const info: FolderInfo = entry.ep !== undefined
+        ? { id: entry.folderId, ep: entry.ep, status: folder?.status ?? 'offline' }
+        : { id: entry.folderId, path: entry.path, root: folder?.root ?? '', status: folder?.status ?? 'offline' };
+    if (entry.ep !== undefined && folder?.er) info.er = folder.er;
     if (folder) info.owner = folder.ownerSocketId;
     return info;
 }
@@ -95,11 +104,12 @@ export function clearRoomFolders(roomId: string, keep?: Set<string>): void {
     }
 }
 
-export function registerFolderOwner(roomId: string, folderId: string, root: string, socketId: string, now: number = Date.now()): void {
+/** root는 ip 방의 평문 루트 이름, 암호화 루트(er)는 prv 방용 (서버는 풀 수 없다) */
+export function registerFolderOwner(roomId: string, folderId: string, root: string | { er: string }, socketId: string, now: number = Date.now()): void {
     makeRoom(folders, sweepExpired, now);
     const key = keyOf(roomId, folderId);
     folders.delete(key);
-    folders.set(key, { root, ownerSocketId: socketId, status: 'live', updatedAt: now });
+    folders.set(key, { ...(typeof root === 'string' ? { root } : { er: root.er }), ownerSocketId: socketId, status: 'live', updatedAt: now });
 }
 
 /** 소켓이 공유자인 폴더를 모두 offline으로 바꾸고, 실제로 바뀐 것만 돌려준다 */
@@ -153,6 +163,9 @@ export function resetFolders(): void {
 // === 입력 검증 ===
 
 const FOLDER_ID_RE = /^[A-Za-z0-9_-]{6,40}$/;
+/** 암호화 메타: b64u(iv).b64u(ct) */
+const ENC_META_RE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+export const isValidEncMeta = (v: unknown): v is string => typeof v === 'string' && v.length >= 20 && v.length <= 2048 && ENC_META_RE.test(v);
 const MAX_PATH_DEPTH = 8;
 const MAX_SEGMENT_LENGTH = 100;
 // eslint-disable-next-line no-control-regex
@@ -170,8 +183,12 @@ export const isValidFolderId = (v: unknown): v is string => typeof v === 'string
 export function parseFolderInput(raw: unknown): ParsedFolder {
     if (raw === undefined || raw === null) return { ok: true, folder: undefined };
     if (typeof raw !== 'object' || Array.isArray(raw)) return { ok: false };
-    const { id, path } = raw as { id?: unknown; path?: unknown };
+    const { id, path, ep } = raw as { id?: unknown; path?: unknown; ep?: unknown };
     if (!isValidFolderId(id)) return { ok: false };
+    if (ep !== undefined) {
+        if (path !== undefined || !isValidEncMeta(ep)) return { ok: false };
+        return { ok: true, folder: { id, ep } };
+    }
     if (!Array.isArray(path) || path.length < 1 || path.length > MAX_PATH_DEPTH) return { ok: false };
     const cleaned: string[] = [];
     for (const seg of path) {
