@@ -226,40 +226,50 @@ function onKeydown(event) {
       <!-- 도구 줄: 파일 선택 · 붙여넣기 · 잠금 · 공유 (모바일은 두 줄) -->
       <div class="flex items-center gap-1.5 sm:gap-2 p-2 border-t border-border" :class="lockEditing ? 'flex-wrap' : 'flex-nowrap sm:flex-wrap'" data-testid="send-toolbar">
         <input ref="fileInputRef" type="file" multiple class="sr-only" tabindex="-1" :aria-label="t('file.inputLabel')" data-testid="file-input" @change="handleFileSelect" @click.stop />
-        <button
-          type="button"
-          class="order-1 min-w-[44px] max-sm:[container-type:inline-size] flex-1 sm:flex-none min-h-[44px] px-2 sm:px-4 rounded-none text-on-accent font-extrabold text-sm whitespace-nowrap inline-flex items-center justify-center gap-2"
-          :class="accentBg"
-          data-testid="choose-files"
-          :aria-label="t('file.chooseFiles')"
-          @click="openFileDialog"
+        <!-- 파일 선택 + ▾ : 한 덩어리 분할 버튼. 폴더 메뉴가 없으면 래퍼는 display:contents 라 지금과 같은 배치 -->
+        <div
+          ref="folderMenuRef"
+          class="order-1 relative min-w-0"
+          :class="folderMenuOn ? 'flex flex-1 sm:flex-none items-stretch' : 'contents'"
+          :data-testid="folderMenuOn ? 'folder-menu-wrap' : undefined"
         >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span class="truncate max-sm:@max-[4rem]:hidden min-w-0">{{ t('file.chooseFiles') }}</span>
-        </button>
-        <div v-if="folderMenuOn" ref="folderMenuRef" class="order-1 relative shrink-0" data-testid="folder-menu-wrap">
           <button
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-none text-on-accent font-extrabold text-sm inline-flex items-center justify-center border-l border-on-accent/30"
+            class="order-1 min-w-[44px] max-sm:[container-type:inline-size] flex-1 sm:flex-none min-h-[44px] px-2 sm:px-4 rounded-none text-on-accent font-extrabold text-sm whitespace-nowrap inline-flex items-center justify-center gap-2"
             :class="accentBg"
-            :aria-label="t('folderShare.menuAria')"
-            aria-haspopup="menu"
-            :aria-expanded="folderMenuOpen"
-            data-testid="folder-menu-toggle"
-            @click.stop="folderMenuOpen = !folderMenuOpen"
-          ><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-          <div v-if="folderMenuOpen" class="absolute left-0 top-full mt-1 z-20 w-64 max-w-[80vw] border border-border bg-surface flex flex-col" role="menu" data-testid="folder-menu">
-            <button type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint" data-testid="folder-menu-files" @click="chooseFilesFromMenu">{{ t('file.chooseFiles') }}</button>
+            data-testid="choose-files"
+            :aria-label="t('file.chooseFiles')"
+            @click="openFileDialog"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span class="truncate max-sm:@max-[4rem]:hidden min-w-0">{{ t('file.chooseFiles') }}</span>
+          </button>
+          <template v-if="folderMenuOn">
+            <!-- 같은 색 바탕 위의 얇은 세로 구분선 -->
+            <span class="order-2 flex items-center" :class="accentBg" aria-hidden="true"><span class="block w-px h-5 bg-on-accent/35"></span></span>
             <button
               type="button"
-              role="menuitem"
-              class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint disabled:opacity-50 disabled:cursor-not-allowed"
-              :disabled="folderAvail !== 'ok' || folderBusy"
-              :aria-disabled="folderAvail !== 'ok' || folderBusy"
-              data-testid="folder-menu-folder"
-              @click="startFolderFromMenu"
-            >{{ t('folderShare.menuFolder') }}</button>
-            <p v-if="folderReason" class="m-0 px-3 pb-2 text-xs text-text-secondary" data-testid="folder-menu-reason">{{ folderReason }}</p>
-          </div>
+              class="order-2 min-w-[44px] min-h-[44px] rounded-none text-on-accent font-extrabold text-sm inline-flex items-center justify-center shadow-[inset_0_0_0_999px_rgba(0,0,0,0.08)] hover:shadow-[inset_0_0_0_999px_rgba(0,0,0,0.14)]"
+              :class="accentBg"
+              :aria-label="t('folderShare.menuAria')"
+              aria-haspopup="menu"
+              :aria-expanded="folderMenuOpen"
+              data-testid="folder-menu-toggle"
+              @click.stop="folderMenuOpen = !folderMenuOpen"
+            ><svg class="w-4 h-4 transition-transform" :class="folderMenuOpen ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div v-if="folderMenuOpen" class="absolute left-0 top-full mt-1 z-20 w-64 max-w-[80vw] border border-border bg-surface flex flex-col" role="menu" data-testid="folder-menu">
+              <button type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint" data-testid="folder-menu-files" @click="chooseFilesFromMenu">{{ t('file.chooseFiles') }}</button>
+              <button
+                type="button"
+                role="menuitem"
+                class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint disabled:opacity-50 disabled:cursor-not-allowed"
+                :disabled="folderAvail !== 'ok' || folderBusy"
+                :aria-disabled="folderAvail !== 'ok' || folderBusy"
+                data-testid="folder-menu-folder"
+                @click="startFolderFromMenu"
+              >{{ t('folderShare.menuFolder') }}</button>
+              <p v-if="folderReason" class="m-0 px-3 pb-2 text-xs text-text-secondary" data-testid="folder-menu-reason">{{ folderReason }}</p>
+            </div>
+          </template>
         </div>
         <button
           type="submit"
