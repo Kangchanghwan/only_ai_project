@@ -110,7 +110,8 @@ describe('FileGallery 공유 전 확인 묶음과 내 폴더 테두리', () => {
   it('내 폴더 테두리: ⋯ 메뉴(일시정지·공유 중지)와 탭 경고 줄', async () => {
     const share = fakeShare({ state: ref('live'), isMine: (id) => id === 'F1', count: ref(1) })
     const w = mountGallery(share, mineFiles)
-    expect(w.find('[data-testid="folder-frame-tabwarn"]').text()).toBe('이 탭을 닫으면 공유가 멈춰요')
+    // owner 요청으로 탭 경고 줄은 두지 않는다
+    expect(w.find('[data-testid="folder-frame-tabwarn"]').exists()).toBe(false)
     await w.find('[data-testid="folder-frame-more-menu"]').trigger('click')
     await w.find('[data-testid="folder-menu-pause"]').trigger('click')
     expect(share.pause).toHaveBeenCalled()
