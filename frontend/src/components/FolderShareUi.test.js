@@ -78,6 +78,11 @@ describe('보내기 상자 폴더 오류 줄', () => {
 })
 
 describe('FileGallery 내 폴더 테두리', () => {
+  it('파일 목록 위 받기 폴더 줄이 없다', () => {
+    const w = mount(FileGallery, { props: { files: [{ name: 'a', roomId: 'r', url: 'u', size: 1, created: '2026-01-02T00:00:00.000Z' }], roomId: 'r' }, global: { plugins: [i18n], stubs } })
+    expect(w.find('[data-testid="receive-folder-row"]').exists()).toBe(false)
+  })
+
   const pending = { name: 'docs', count: 12, bytes: 3 * 1024 * 1024, excluded: 3, excludedNames: ['.env', 'a.tmp'], overLimit: false, empty: false, quotaExceeded: false, quotaLeft: null,
     recent: [{ relPath: 'a.txt', name: 'a.txt', size: 10 }, { relPath: 'b.txt', name: 'b.txt', size: 20 }] }
   const mountGallery = (share, files = []) =>

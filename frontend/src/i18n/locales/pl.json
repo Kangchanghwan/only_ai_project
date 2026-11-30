@@ -399,8 +399,7 @@
     "downloadSelected": "Pobierz",
     "selectAllHint": "Zaznacz wszystkie pliki",
     "deselectAllHint": "Odznacz wszystkie pliki",
-    "downloadHint": "Pobierz wybrane pliki w jednym ZIP (powyżej 200 MB osobno)",
-    "folderShare": "Udostępnij folder"
+    "downloadHint": "Pobierz wybrane pliki w jednym ZIP (powyżej 200 MB osobno)"
   },
   "pair": {
     "button": "Połącz w pokoju",
@@ -647,11 +646,9 @@
     "failed": "Coś poszło nie tak przy udostępnianiu folderu. Spróbuj ponownie za chwilę."
   },
   "receiveFolder": {
-    "start": "Odbieraj do folderu",
-    "progress": "Odbieranie · {done}/{total}",
-    "saved": "Odbieranie · zapisano {n}",
-    "stop": "Przestań odbierać",
-    "skipped": "Pominięto zablokowane: {n}",
-    "failed": "Niepowodzeń: {n}"
+    "autoSave": "Autozapis",
+    "saving": "Zapisywanie",
+    "savingHint": "Zapisano: {n} · błędy: {m} · dotknij, aby zatrzymać",
+    "startHint": "Dotknij, aby automatycznie zapisywać pliki w wybranym folderze"
   }
 }

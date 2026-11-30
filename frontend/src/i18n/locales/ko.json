@@ -253,8 +253,7 @@
     "downloadSelected": "다운로드",
     "selectAllHint": "모든 파일 선택",
     "deselectAllHint": "모든 파일 선택 해제",
-    "downloadHint": "선택한 파일을 ZIP 하나로 받아요 (200MB가 넘는 파일은 따로)",
-    "folderShare": "폴더 공유"
+    "downloadHint": "선택한 파일을 ZIP 하나로 받아요 (200MB가 넘는 파일은 따로)"
   },
   "help": {
     "close": "닫기",
@@ -773,11 +772,9 @@
     "failed": "폴더 공유 중 문제가 생겼어요. 잠시 뒤 다시 해 주세요."
   },
   "receiveFolder": {
-    "start": "폴더로 받기",
-    "progress": "받는 중 · {done}/{total}",
-    "saved": "받는 중 · {n}개 저장됨",
-    "stop": "그만 받기",
-    "skipped": "잠긴 파일 {n}개 건너뜀",
-    "failed": "{n}개 실패"
+    "autoSave": "자동 저장",
+    "saving": "저장 중",
+    "savingHint": "저장 {n}개 · 실패 {m}개 · 누르면 그만 받아요",
+    "startHint": "누르면 고른 폴더에 자동으로 저장해요"
   }
 }

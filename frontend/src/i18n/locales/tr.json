@@ -403,8 +403,7 @@
     "error": "Hata Oluştu",
     "invalidLink": "Geçersiz bağlantı. Lütfen URL'yi kontrol edin.",
     "pageLoadError": "Sayfa yüklenirken bir hata oluştu",
-    "backToMain": "Ana Sayfaya Geri Dön",
-    "folderShare": "Klasörü paylaş"
+    "backToMain": "Ana Sayfaya Geri Dön"
   },
   "pair": {
     "button": "Odada bağlan",
@@ -773,11 +772,9 @@
     "failed": "Klasör paylaşımında bir sorun oluştu. Lütfen biraz sonra tekrar deneyin."
   },
   "receiveFolder": {
-    "start": "Klasöre al",
-    "progress": "Alınıyor · {done}/{total}",
-    "saved": "Alınıyor · {n} kaydedildi",
-    "stop": "Almayı durdur",
-    "skipped": "{n} kilitli atlandı",
-    "failed": "{n} başarısız"
+    "autoSave": "Otomatik kaydet",
+    "saving": "Kaydediliyor",
+    "savingHint": "{n} kaydedildi · {m} başarısız · durdurmak için dokunun",
+    "startHint": "Dosyaları seçtiğiniz klasöre otomatik kaydetmek için dokunun"
   }
 }

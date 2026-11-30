@@ -403,8 +403,7 @@
     "error": "Terjadi Kesalahan",
     "invalidLink": "Tautan tidak valid. Silakan periksa URL-nya.",
     "pageLoadError": "Terjadi kesalahan saat memuat halaman",
-    "backToMain": "Kembali ke Utama",
-    "folderShare": "Bagikan folder"
+    "backToMain": "Kembali ke Utama"
   },
   "pair": {
     "button": "Hubungkan dalam ruang",
@@ -773,11 +772,9 @@
     "failed": "Terjadi masalah saat berbagi folder. Coba lagi sebentar lagi."
   },
   "receiveFolder": {
-    "start": "Terima ke folder",
-    "progress": "Menerima · {done}/{total}",
-    "saved": "Menerima · {n} tersimpan",
-    "stop": "Berhenti menerima",
-    "skipped": "{n} file terkunci dilewati",
-    "failed": "{n} gagal"
+    "autoSave": "Simpan otomatis",
+    "saving": "Menyimpan",
+    "savingHint": "{n} tersimpan · {m} gagal · ketuk untuk berhenti",
+    "startHint": "Ketuk untuk menyimpan file otomatis ke folder pilihan"
   }
 }

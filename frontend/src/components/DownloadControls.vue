@@ -2,7 +2,7 @@
 import { computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScopeAccent } from '../composables/useScopeAccent'
-import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
+import { RECEIVE_FOLDER_KEY } from '../utils/receiveFolderContext'
 
 const { t } = useI18n()
 
@@ -37,27 +37,28 @@ const emit = defineEmits(['download-parallel', 'toggle-select-all', 'delete-sele
 
 const { text: accentText } = useScopeAccent(() => props.scope)
 
-// 폴더 공유(PC 전용): TextShareBox 의 ▾ 메뉴 '폴더 공유'와 같은 조건·동작
-const folderShare = inject(FOLDER_SHARE_KEY, null)
-const folderBtnOn = computed(() =>
-  !!folderShare && !!folderShare.enabled?.value && typeof window !== 'undefined' && typeof window.showDirectoryPicker === 'function')
-const folderAvail = computed(() => (folderShare ? folderShare.scopeAvailability(props.scope) : 'off'))
-const folderBusy = computed(() => !!folderShare && (folderShare.state?.value === 'scanning' || folderShare.state?.value === 'pending'))
-const folderReason = computed(() => {
-  if (folderAvail.value === 'global') return t('folderShare.reasonGlobal')
-  if (folderAvail.value === 'private') return t('folderShare.reasonPrivate')
-  return ''
+// 자동 저장(PC 전용): 이 방의 파일을 내 폴더에 받고, 열려 있는 동안 새 파일도 자동으로 저장한다
+const receiveFolder = inject(RECEIVE_FOLDER_KEY, null)
+const autoOn = computed(() => !!receiveFolder && (!!receiveFolder.usable || receiveFolder.state.value === 'running'))
+const autoRunning = computed(() => !!receiveFolder && receiveFolder.state.value === 'running')
+const autoSaved = computed(() => receiveFolder?.done.value || 0)
+const autoFailed = computed(() => receiveFolder?.failed.value || 0)
+const autoDisabled = computed(() => !autoRunning.value && !receiveFolder?.available.value)
+const autoTitle = computed(() => {
+  if (autoRunning.value) return t('receiveFolder.savingHint', { n: autoSaved.value, m: autoFailed.value })
+  if (autoDisabled.value) return props.scope === 'global' ? t('folderShare.reasonGlobal') : ''
+  return t('receiveFolder.startHint')
 })
-const folderDisabled = computed(() => folderAvail.value !== 'ok' || folderBusy.value)
-function onFolderShare() {
-  if (folderDisabled.value) return
-  folderShare.begin()
+function onAutoSave() {
+  if (!receiveFolder) return
+  if (autoRunning.value) receiveFolder.stop()
+  else if (!autoDisabled.value) receiveFolder.start()
 }
 
 // 버튼 개수만큼 열을 나눈다 (Tailwind 가 읽도록 클래스는 통째로 적는다)
 const COLS = ['grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4', 'grid-cols-5']
 const colsClass = computed(() => {
-  const n = 1 + (props.selectedCount > 0 ? 2 : 0) + (folderBtnOn.value ? 1 : 0) + (props.privateMode ? 0 : 1)
+  const n = 1 + (props.selectedCount > 0 ? 2 : 0) + (autoOn.value ? 1 : 0) + (props.privateMode ? 0 : 1)
   return COLS[n - 1]
 })
 </script>
@@ -105,18 +106,21 @@ const colsClass = computed(() => {
     </button>
     <button
       class="dc-btn flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 disabled:text-text-secondary disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-black/5 transition-colors text-ink"
-      v-if="folderBtnOn"
-      :disabled="folderDisabled"
-      data-testid="dc-folder-share"
-      :title="folderReason"
-      @click="onFolderShare"
+      v-if="autoOn"
+      :disabled="autoDisabled"
+      data-testid="dc-auto-save"
+      :title="autoTitle"
+      @click="onAutoSave"
     >
       <span class="dc-icon relative inline-flex">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
           <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+          <path d="M12 10v6" />
+          <path d="m9 13 3 3 3-3" />
         </svg>
+        <span v-if="autoRunning && autoSaved > 0" class="dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface" :class="autoFailed > 0 ? 'bg-danger text-on-accent' : 'bg-ink text-on-ink'" aria-hidden="true" data-testid="dc-badge">{{ fmt(autoSaved) }}</span>
       </span>
-      <span class="dc-label text-[11px] leading-tight text-center">{{ t('download.folderShare') }}</span>
+      <span class="dc-label text-[11px] leading-tight text-center">{{ autoRunning ? t('receiveFolder.saving') : t('receiveFolder.autoSave') }}<span v-if="autoRunning" class="sr-only"> ({{ t('receiveFolder.savingHint', { n: autoSaved, m: autoFailed }) }})</span></span>
     </button>
     <button
       class="dc-btn flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 text-danger disabled:text-text-secondary disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-black/5 transition-colors"

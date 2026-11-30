@@ -253,8 +253,7 @@
     "downloadSelected": "Download",
     "selectAllHint": "Select all files",
     "deselectAllHint": "Deselect all files",
-    "downloadHint": "Download the selected files as one ZIP (files over 200MB separately)",
-    "folderShare": "Share folder"
+    "downloadHint": "Download the selected files as one ZIP (files over 200MB separately)"
   },
   "help": {
     "close": "Close",
@@ -773,11 +772,9 @@
     "failed": "Something went wrong with folder sharing. Please try again in a moment."
   },
   "receiveFolder": {
-    "start": "Receive to folder",
-    "progress": "Receiving · {done}/{total}",
-    "saved": "Receiving · {n} saved",
-    "stop": "Stop receiving",
-    "skipped": "{n} locked skipped",
-    "failed": "{n} failed"
+    "autoSave": "Auto-save",
+    "saving": "Saving",
+    "savingHint": "{n} saved · {m} failed · tap to stop",
+    "startHint": "Tap to save files automatically to a folder you choose"
   }
 }

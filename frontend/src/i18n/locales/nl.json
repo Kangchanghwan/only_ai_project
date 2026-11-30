@@ -399,8 +399,7 @@
     "downloadSelected": "Downloaden",
     "selectAllHint": "Alle bestanden selecteren",
     "deselectAllHint": "Selectie van alle bestanden opheffen",
-    "downloadHint": "Geselecteerde bestanden als één ZIP downloaden (boven 200 MB apart)",
-    "folderShare": "Map delen"
+    "downloadHint": "Geselecteerde bestanden als één ZIP downloaden (boven 200 MB apart)"
   },
   "pair": {
     "button": "Verbinden in een kamer",
@@ -647,11 +646,9 @@
     "failed": "Er ging iets mis bij het delen van de map. Probeer het zo nog eens."
   },
   "receiveFolder": {
-    "start": "Ontvangen in map",
-    "progress": "Ontvangen · {done}/{total}",
-    "saved": "Ontvangen · {n} opgeslagen",
-    "stop": "Stop met ontvangen",
-    "skipped": "{n} vergrendeld overgeslagen",
-    "failed": "{n} mislukt"
+    "autoSave": "Automatisch opslaan",
+    "saving": "Opslaan",
+    "savingHint": "{n} opgeslagen · {m} mislukt · tik om te stoppen",
+    "startHint": "Tik om bestanden automatisch op te slaan in een gekozen map"
   }
 }

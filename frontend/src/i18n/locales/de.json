@@ -403,8 +403,7 @@
     "error": "Es ist ein Fehler aufgetreten",
     "invalidLink": "Ungültiger Link. Bitte überprüfen Sie die URL.",
     "pageLoadError": "Beim Laden der Seite ist ein Fehler aufgetreten",
-    "backToMain": "Zurück zum Main",
-    "folderShare": "Ordner teilen"
+    "backToMain": "Zurück zum Main"
   },
   "pair": {
     "button": "In einem Raum verbinden",
@@ -773,11 +772,9 @@
     "failed": "Bei der Ordnerfreigabe ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal."
   },
   "receiveFolder": {
-    "start": "In Ordner empfangen",
-    "progress": "Empfange · {done}/{total}",
-    "saved": "Empfange · {n} gespeichert",
-    "stop": "Empfang beenden",
-    "skipped": "{n} gesperrte übersprungen",
-    "failed": "{n} fehlgeschlagen"
+    "autoSave": "Auto-Speichern",
+    "saving": "Speichert",
+    "savingHint": "{n} gespeichert · {m} fehlgeschlagen · Tippen zum Stoppen",
+    "startHint": "Tippen, um Dateien automatisch in einem gewählten Ordner zu speichern"
   }
 }

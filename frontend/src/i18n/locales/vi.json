@@ -403,8 +403,7 @@
     "error": "Đã xảy ra lỗi",
     "invalidLink": "Liên kết không hợp lệ. Vui lòng kiểm tra lại URL.",
     "pageLoadError": "Đã xảy ra lỗi khi tải trang",
-    "backToMain": "Về trang chính",
-    "folderShare": "Chia sẻ thư mục"
+    "backToMain": "Về trang chính"
   },
   "pair": {
     "button": "Kết nối trong phòng",
@@ -773,11 +772,9 @@
     "failed": "Chia sẻ thư mục gặp sự cố. Vui lòng thử lại sau ít phút."
   },
   "receiveFolder": {
-    "start": "Nhận vào thư mục",
-    "progress": "Đang nhận · {done}/{total}",
-    "saved": "Đang nhận · đã lưu {n}",
-    "stop": "Dừng nhận",
-    "skipped": "Bỏ qua {n} tệp bị khóa",
-    "failed": "{n} lỗi"
+    "autoSave": "Tự động lưu",
+    "saving": "Đang lưu",
+    "savingHint": "Đã lưu {n} · lỗi {m} · chạm để dừng",
+    "startHint": "Chạm để tự động lưu tệp vào thư mục bạn chọn"
   }
 }

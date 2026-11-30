@@ -253,8 +253,7 @@
     "downloadSelected": "ダウンロード",
     "selectAllHint": "すべてのファイルを選択",
     "deselectAllHint": "すべてのファイルの選択を解除",
-    "downloadHint": "選択したファイルをZIPひとつでダウンロード(200MB超は個別)",
-    "folderShare": "フォルダ共有"
+    "downloadHint": "選択したファイルをZIPひとつでダウンロード(200MB超は個別)"
   },
   "help": {
     "close": "閉じる",
@@ -651,11 +650,9 @@
     "failed": "フォルダ共有で問題が起きました。しばらくしてからもう一度お試しください。"
   },
   "receiveFolder": {
-    "start": "フォルダに受け取る",
-    "progress": "受信中 · {done}/{total}",
-    "saved": "受信中 · {n}件保存済み",
-    "stop": "受信をやめる",
-    "skipped": "ロック中 {n}件をスキップ",
-    "failed": "{n}件失敗"
+    "autoSave": "自動保存",
+    "saving": "保存中",
+    "savingHint": "保存 {n}件 · 失敗 {m}件 · タップで停止",
+    "startHint": "タップすると選んだフォルダに自動で保存します"
   }
 }

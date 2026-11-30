@@ -399,8 +399,7 @@
     "downloadSelected": "Descarcă",
     "selectAllHint": "Selectează toate fișierele",
     "deselectAllHint": "Deselectează toate fișierele",
-    "downloadHint": "Descarcă fișierele selectate într-un ZIP (peste 200 MB separat)",
-    "folderShare": "Distribuie folderul"
+    "downloadHint": "Descarcă fișierele selectate într-un ZIP (peste 200 MB separat)"
   },
   "pair": {
     "button": "Conectează într-o cameră",
@@ -647,11 +646,9 @@
     "failed": "A apărut o problemă la partajarea folderului. Încearcă din nou peste puțin timp."
   },
   "receiveFolder": {
-    "start": "Primește în folder",
-    "progress": "Se primesc · {done}/{total}",
-    "saved": "Se primesc · {n} salvate",
-    "stop": "Oprește primirea",
-    "skipped": "{n} blocate omise",
-    "failed": "{n} eșuate"
+    "autoSave": "Salvare automată",
+    "saving": "Se salvează",
+    "savingHint": "{n} salvate · {m} eșuate · atinge pentru a opri",
+    "startHint": "Atinge pentru a salva automat fișierele într-un folder ales"
   }
 }

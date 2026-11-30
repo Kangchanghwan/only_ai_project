@@ -403,8 +403,7 @@
     "error": "Ocorreu um erro",
     "invalidLink": "Link inválido. Por favor, verifique o URL.",
     "pageLoadError": "Ocorreu um erro ao carregar a página",
-    "backToMain": "Voltar ao principal",
-    "folderShare": "Compartilhar pasta"
+    "backToMain": "Voltar ao principal"
   },
   "pair": {
     "button": "Conectar numa sala",
@@ -773,11 +772,9 @@
     "failed": "Algo deu errado no compartilhamento da pasta. Tente de novo daqui a pouco."
   },
   "receiveFolder": {
-    "start": "Receber em pasta",
-    "progress": "Recebendo · {done}/{total}",
-    "saved": "Recebendo · {n} salvos",
-    "stop": "Parar de receber",
-    "skipped": "{n} bloqueados ignorados",
-    "failed": "{n} com falha"
+    "autoSave": "Salvar auto",
+    "saving": "Salvando",
+    "savingHint": "{n} salvos · {m} com falha · toque para parar",
+    "startHint": "Toque para salvar automaticamente em uma pasta escolhida"
   }
 }

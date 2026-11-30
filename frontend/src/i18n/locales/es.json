@@ -403,8 +403,7 @@
     "error": "Se produjo un error",
     "invalidLink": "Enlace no válido. Por favor verifique la URL.",
     "pageLoadError": "Se produjo un error al cargar la página.",
-    "backToMain": "Volver a principal",
-    "folderShare": "Compartir carpeta"
+    "backToMain": "Volver a principal"
   },
   "pair": {
     "button": "Conectar en una sala",
@@ -773,11 +772,9 @@
     "failed": "Algo salió mal al compartir la carpeta. Inténtalo de nuevo en un momento."
   },
   "receiveFolder": {
-    "start": "Recibir en carpeta",
-    "progress": "Recibiendo · {done}/{total}",
-    "saved": "Recibiendo · {n} guardados",
-    "stop": "Dejar de recibir",
-    "skipped": "{n} bloqueados omitidos",
-    "failed": "{n} fallidos"
+    "autoSave": "Autoguardado",
+    "saving": "Guardando",
+    "savingHint": "{n} guardados · {m} fallidos · toca para detener",
+    "startHint": "Toca para guardar automáticamente en una carpeta que elijas"
   }
 }

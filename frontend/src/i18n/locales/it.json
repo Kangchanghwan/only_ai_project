@@ -253,8 +253,7 @@
     "downloadSelected": "Scaricamento",
     "selectAllHint": "Seleziona tutti i file",
     "deselectAllHint": "Deseleziona tutti i file",
-    "downloadHint": "Scarica i file selezionati come un unico ZIP (file superiori a 200 MB separatamente)",
-    "folderShare": "Condividi cartella"
+    "downloadHint": "Scarica i file selezionati come un unico ZIP (file superiori a 200 MB separatamente)"
   },
   "help": {
     "close": "Vicino",
@@ -773,11 +772,9 @@
     "failed": "Qualcosa è andato storto con la condivisione della cartella. Riprova tra poco."
   },
   "receiveFolder": {
-    "start": "Ricevi in una cartella",
-    "progress": "Ricezione · {done}/{total}",
-    "saved": "Ricezione · {n} salvati",
-    "stop": "Smetti di ricevere",
-    "skipped": "{n} bloccati saltati",
-    "failed": "{n} non riusciti"
+    "autoSave": "Salva auto",
+    "saving": "Salvataggio",
+    "savingHint": "{n} salvati · {m} falliti · tocca per fermare",
+    "startHint": "Tocca per salvare automaticamente in una cartella scelta"
   }
 }

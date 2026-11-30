@@ -6,7 +6,6 @@ import LockedFileCard from './LockedFileCard.vue'
 import TextItemRow from './TextItemRow.vue'
 import FolderFrame from './FolderFrame.vue'
 import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
-import { RECEIVE_FOLDER_KEY } from '../utils/receiveFolderContext'
 import { groupFolderItems } from '../utils/groupFolderItems'
 import { useI18n } from 'vue-i18n'
 import TransferProgress from './TransferProgress.vue'
@@ -16,7 +15,6 @@ import { isPrivateScope } from '../composables/useShareScope'
 
 // 폴더 공유 엔진 (App 이 provide. 없으면 폴더 공유 UI 는 전혀 나오지 않는다)
 const folderShare = inject(FOLDER_SHARE_KEY, null)
-const receiveFolder = inject(RECEIVE_FOLDER_KEY, null)
 const folderTopState = computed(() => folderShare?.state.value || 'idle')
 
 const props = defineProps({
@@ -285,13 +283,6 @@ onUnmounted(() => {
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
     <div v-else class="flex flex-col gap-2" :class="{ 'mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
-      <div v-if="receiveFolder && (receiveFolder.available.value || receiveFolder.state.value === 'running') && hasItems" class="flex justify-end items-center gap-1 -mb-1" data-testid="receive-folder-row">
-        <template v-if="receiveFolder.state.value === 'running'">
-          <span class="text-xs text-text-secondary" data-testid="receive-folder-status">{{ receiveFolder.done.value >= receiveFolder.total.value - receiveFolder.skipped.value - receiveFolder.failed.value ? t('receiveFolder.saved', { n: receiveFolder.done.value }) : t('receiveFolder.progress', { done: receiveFolder.done.value, total: receiveFolder.total.value }) }}<template v-if="receiveFolder.skipped.value"> · {{ t('receiveFolder.skipped', { n: receiveFolder.skipped.value }) }}</template><template v-if="receiveFolder.failed.value"> · {{ t('receiveFolder.failed', { n: receiveFolder.failed.value }) }}</template></span>
-          <button type="button" class="min-h-[44px] px-3 text-xs text-text-secondary hover:text-ink" data-testid="receive-folder-stop" @click="receiveFolder.stop()">{{ t('receiveFolder.stop') }}</button>
-        </template>
-        <button v-else type="button" class="min-h-[44px] px-3 text-xs text-text-secondary hover:text-ink" data-testid="receive-folder-start" @click="receiveFolder.start()">{{ t('receiveFolder.start') }}</button>
-      </div>
       <div v-if="texts.length > 0" class="flex justify-end -mb-1">
         <button
           type="button"

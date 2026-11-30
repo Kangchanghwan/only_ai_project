@@ -399,8 +399,7 @@
     "downloadSelected": "Letöltés",
     "selectAllHint": "Összes fájl kijelölése",
     "deselectAllHint": "Összes fájl kijelölésének törlése",
-    "downloadHint": "A kijelölt fájlok letöltése egy ZIP-ben (200 MB felett külön)",
-    "folderShare": "Mappa megosztása"
+    "downloadHint": "A kijelölt fájlok letöltése egy ZIP-ben (200 MB felett külön)"
   },
   "pair": {
     "button": "Csatlakozás szobában",
@@ -647,11 +646,9 @@
     "failed": "Hiba történt a mappamegosztás közben. Próbáld újra egy kis idő múlva."
   },
   "receiveFolder": {
-    "start": "Fogadás mappába",
-    "progress": "Fogadás · {done}/{total}",
-    "saved": "Fogadás · {n} mentve",
-    "stop": "Fogadás leállítása",
-    "skipped": "{n} zárolt kihagyva",
-    "failed": "{n} sikertelen"
+    "autoSave": "Automatikus mentés",
+    "saving": "Mentés",
+    "savingHint": "Mentve: {n} · sikertelen: {m} · koppintson a leállításhoz",
+    "startHint": "Koppintson a fájlok automatikus mentéséhez a kiválasztott mappába"
   }
 }

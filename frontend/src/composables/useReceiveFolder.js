@@ -52,6 +52,9 @@ export function useReceiveFolder(deps = {}) {
   const skipped = ref(0)
   const failed = ref(0)
 
+  /** PC 이고 폴더 선택 API 를 쓸 수 있는 브라우저 (방 범위와 무관. 버튼을 보일지 정할 때 쓴다) */
+  const usable = !!supported && !isMobile
+
   const available = computed(() => supported && !isMobile && !!deps.getScope && deps.getScope() !== 'global' && !!deps.getRoomId?.())
 
   let root = null
@@ -250,5 +253,5 @@ export function useReceiveFolder(deps = {}) {
     return true
   }
 
-  return { state, total, done, skipped, failed, available, start, stop, sync }
+  return { state, total, done, skipped, failed, available, usable, start, stop, sync }
 }

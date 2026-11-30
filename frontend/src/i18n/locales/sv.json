@@ -399,8 +399,7 @@
     "downloadSelected": "Ladda ner",
     "selectAllHint": "Markera alla filer",
     "deselectAllHint": "Avmarkera alla filer",
-    "downloadHint": "Ladda ner valda filer som en ZIP (över 200 MB separat)",
-    "folderShare": "Dela mapp"
+    "downloadHint": "Ladda ner valda filer som en ZIP (över 200 MB separat)"
   },
   "pair": {
     "button": "Anslut i ett rum",
@@ -647,11 +646,9 @@
     "failed": "Något gick fel med mappdelningen. Försök igen om en stund."
   },
   "receiveFolder": {
-    "start": "Ta emot i mapp",
-    "progress": "Tar emot · {done}/{total}",
-    "saved": "Tar emot · {n} sparade",
-    "stop": "Sluta ta emot",
-    "skipped": "{n} låsta hoppades över",
-    "failed": "{n} misslyckades"
+    "autoSave": "Autospara",
+    "saving": "Sparar",
+    "savingHint": "{n} sparade · {m} misslyckades · tryck för att stoppa",
+    "startHint": "Tryck för att automatiskt spara filer i en vald mapp"
   }
 }

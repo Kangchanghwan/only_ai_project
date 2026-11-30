@@ -399,8 +399,7 @@
     "downloadSelected": "Stáhnout",
     "selectAllHint": "Vybrat všechny soubory",
     "deselectAllHint": "Zrušit výběr všech souborů",
-    "downloadHint": "Stáhnout vybrané soubory v jednom ZIP (nad 200 MB zvlášť)",
-    "folderShare": "Sdílet složku"
+    "downloadHint": "Stáhnout vybrané soubory v jednom ZIP (nad 200 MB zvlášť)"
   },
   "pair": {
     "button": "Připojit v místnosti",
@@ -647,11 +646,9 @@
     "failed": "Při sdílení složky se něco pokazilo. Zkuste to za chvíli znovu."
   },
   "receiveFolder": {
-    "start": "Přijímat do složky",
-    "progress": "Přijímání · {done}/{total}",
-    "saved": "Přijímání · uloženo {n}",
-    "stop": "Přestat přijímat",
-    "skipped": "Přeskočeno zamčených: {n}",
-    "failed": "Selhalo: {n}"
+    "autoSave": "Automatické ukládání",
+    "saving": "Ukládání",
+    "savingHint": "Uloženo: {n} · selhalo: {m} · klepnutím zastavíte",
+    "startHint": "Klepnutím začnete automaticky ukládat soubory do vybrané složky"
   }
 }
