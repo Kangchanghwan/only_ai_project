@@ -1,4 +1,5 @@
 <script setup>
+import { FOLDER_MAX_FILES } from '../utils/folderSource'
 /**
  * TextShareBox.vue - 텍스트 공유
  * - 직접 입력(textarea) + 공유 버튼, 보이는 붙여넣기 버튼
@@ -59,7 +60,9 @@ const folderReason = computed(() => {
 })
 const folderErrorText = computed(() => {
   const code = folderShare?.error.value
-  if (!code || code === 'TOO_MANY') return '' // 개수 초과는 확인 묶음 안에서 알린다
+  if (!code) return ''
+  if (code === 'TOO_MANY') return t('folderShare.tooMany', { limit: FOLDER_MAX_FILES })
+  if (code === 'EMPTY') return t('folderShare.empty')
   if (code === 'LOCK_ON') return t('folderShare.lockOn')
   return t('folderShare.failed')
 })
