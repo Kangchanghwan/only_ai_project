@@ -78,15 +78,18 @@ Components (UI) → Composables (Logic) → Services (API)
 ### REST API Endpoints (backend)
 - `GET /health` — Server status + room/user counts
 - `GET /stats` — Room/user counts
-- `POST /api/r2/presigned-url` — Generate upload URL (body: roomId, fileName, contentType)
+- `POST /api/r2/presigned-url` — Generate upload URL (body: roomId, fileName, contentType, folder?). `folder` `{id, path[]}` = 폴더 공유 메타데이터(ip 방 전용, 아니면 400 `FOLDER_SCOPE`, 형식 오류 400 `INVALID_FOLDER`). `presigned-urls`는 파일 항목별 `folder`(없으면 요청 공통 `folder`), `/api/r2/upload`는 JSON 문자열 필드 `folder`, `multipart/create`(비잠금)도 동일
 - `POST /api/r2/upload` — Direct upload via multer (max 1MB)
-- `GET /api/r2/files/:roomId` — List files (query: limit, continuationToken)
+- `GET /api/r2/files/:roomId` — List files (query: limit, continuationToken). 업로더·폴더 기록이 있는 파일에는 `uploader`, `folder: {id, path, root, status}`가 붙는다
 - `GET /api/r2/size/:roomId` — Room total size in bytes
 - `DELETE /api/r2/files/:roomId` — Delete all room files
 - `DELETE /api/r2/files/:roomId/:fileName` — Delete single file
 - `GET /api/texts/:roomId` — Queued texts (10-minute text queue; plain texts as-is, locked texts carry only `lock.salt`, no ciphertext)
 - `POST /api/texts/unlock` — Ciphertext of locked queued texts (body: roomId, textIds, verifier; shares the locked-file attempt limiter)
 - `POST /api/texts/delete` — Delete queued texts (body: roomId, textIds | all, deleteKeys?, proofs?[{salt, verifier}]; 1:1 rooms and plain texts need membership only)
+
+### Folder sharing (폴더 공유, ip 방 전용)
+`backend/src/utils/folderStore.ts`: 파일 → `{folderId, path}`, 폴더 → `{root, ownerSocketId, status}`를 서버 메모리에 24시간 보관(재시작 시 사라지며 공유자 탭이 재등록). 소켓 `folder-register {roomId, folderId, root}`(ack `{success}`) 후 방에 `message {type:'folder-status', folderId, status:'live'|'offline'}`가 나가고, 공유자 소켓이 끊기면 offline으로 바뀐다. `file-uploaded` 메시지의 `folder` 필드는 그대로 중계된다.
 
 ### Storage
 - **Primary**: CloudFlare R2 via AWS S3 SDK. Files stored as `{roomId}/{fileName}`.
