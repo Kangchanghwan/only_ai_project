@@ -1,10 +1,12 @@
 <script setup>
 import { isEditableTarget } from '../utils/editable'
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, inject } from 'vue'
 import FileCard from './FileCard.vue'
 import LockedFileCard from './LockedFileCard.vue'
 import TextItemRow from './TextItemRow.vue'
 import FolderFrame from './FolderFrame.vue'
+import FolderPendingBox from './FolderPendingBox.vue'
+import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
 import { groupFolderItems } from '../utils/groupFolderItems'
 import { useI18n } from 'vue-i18n'
 import TransferProgress from './TransferProgress.vue'
@@ -13,6 +15,14 @@ import MultiFileQRCodeModal from './MultiFileQRCodeModal.vue'
 import { createEnterStagger } from '../utils/enterStagger'
 import { trackEvent } from '../utils/analytics'
 import { isPrivateScope } from '../composables/useShareScope'
+
+// 폴더 공유 엔진 (App 이 provide. 없으면 폴더 공유 UI 는 전혀 나오지 않는다)
+const folderShare = inject(FOLDER_SHARE_KEY, null)
+const folderTopState = computed(() => folderShare?.state.value || 'idle')
+function confirmStopFolder() {
+  if (!folderShare) return
+  if (window.confirm(t('folderShare.confirmStop', { n: folderShare.count.value }))) folderShare.stop()
+}
 
 const props = defineProps({
   /** 받은 텍스트: 파일과 한 목록에 시간순(최신 먼저)으로 섞어 보여 준다. 선택·일괄 작업 대상은 아니다 */
@@ -297,7 +307,20 @@ onUnmounted(() => {
     </div>
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
-    <div v-else class="flex flex-col gap-2" :class="{ 'mt-4': hasItems }" data-testid="unified-list">
+    <div v-else class="flex flex-col gap-2" :class="{ 'mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
+      <!-- 폴더 공유 시작 전 확인: 정렬과 상관없이 맨 위 -->
+      <FolderPendingBox
+        v-if="folderShare && (folderTopState === 'pending' || folderTopState === 'scanning') && (folderShare.pending.value || folderTopState === 'scanning')"
+        :pending="folderShare.pending.value || { name: '', count: 0, bytes: 0, excluded: 0, excludedNames: [], recent: [] }"
+        :scanning="folderTopState === 'scanning'"
+        @cancel="folderShare.cancel()"
+        @start="folderShare.confirm()"
+      />
+      <!-- 다른 네트워크에서 시작한 공유: 재개하지 않고 안내만 -->
+      <div v-if="folderShare && folderTopState === 'foreign'" class="flex items-center justify-between gap-2 text-xs text-text-secondary" role="status" data-testid="folder-foreign">
+        <span class="min-w-0">{{ t('folderShare.otherNetwork') }}</span>
+        <button type="button" class="min-h-[44px] px-3 shrink-0 font-bold text-ink underline" data-testid="folder-foreign-discard" @click="folderShare.discardForeign()">{{ t('folderShare.discard') }}</button>
+      </div>
       <div v-if="texts.length > 0" class="flex justify-end -mb-1">
         <button
           type="button"
@@ -323,7 +346,13 @@ onUnmounted(() => {
             :key="item.key"
             :frame="item"
             :all-selected="isFrameAllSelected(item)"
+            :mine="!!folderShare && folderShare.isMine(item.folderId)"
+            :share-state="folderShare ? folderTopState : ''"
             @toggle-select="toggleFrameSelection"
+            @pause="folderShare.pause()"
+            @resume="folderShare.resume()"
+            @stop="confirmStopFolder"
+            @reconnect="folderShare.reconnectPermission()"
           >
             <template #card="{ item: fi }">
               <LockedFileCard

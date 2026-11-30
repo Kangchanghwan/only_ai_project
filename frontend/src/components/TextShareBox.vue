@@ -8,7 +8,7 @@
  *  . 보낸 직후 성공 문장은 화면에 고정하지 않는다(토스트·카드의 남은 시간으로 충분)
  * - 받은 텍스트 목록은 TextItemRow가 파일과 같은 한 목록(FileGallery)에서 그린다
  */
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, inject, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../composables/useShareScope'
 import { useScopeAccent } from '../composables/useScopeAccent'
@@ -16,6 +16,7 @@ import { formatSizeMB } from '../utils/fileUtils'
 import PasteSection from './PasteSection.vue'
 import LockChip from './LockChip.vue'
 import LockBar from './LockBar.vue'
+import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
 
 const { t } = useI18n()
 
@@ -42,6 +43,41 @@ const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
 const { bg: accentBg } = useScopeAccent(() => props.scope)
 const isPrivate = computed(() => isPrivateScope(props.scope))
 const maxFileSizeMB = computed(() => import.meta.env.VITE_MAX_FILE_SIZE_MB || 5120)
+
+// 폴더 공유(실험): 플래그가 켜지고 지원 브라우저일 때만 "파일 선택" 옆에 ▾ 메뉴가 붙는다. 아니면 버튼은 그대로
+const folderShare = inject(FOLDER_SHARE_KEY, null)
+const folderMenuOn = computed(() => !!folderShare && folderShare.enabled)
+const folderMenuOpen = ref(false)
+const folderMenuRef = ref(null)
+const folderAvail = computed(() => (folderShare ? folderShare.scopeAvailability(props.scope) : 'off'))
+const folderBusy = computed(() => !!folderShare && folderShare.state.value !== 'idle')
+const folderReason = computed(() => {
+  if (folderAvail.value === 'global') return t('folderShare.reasonGlobal')
+  if (folderAvail.value === 'private') return t('folderShare.reasonPrivate')
+  if (folderBusy.value) return t('folderShare.already')
+  return ''
+})
+const folderErrorText = computed(() => {
+  const code = folderShare?.error.value
+  if (!code || code === 'TOO_MANY') return '' // 개수 초과는 확인 묶음 안에서 알린다
+  if (code === 'LOCK_ON') return t('folderShare.lockOn')
+  if (code === 'ALREADY') return t('folderShare.already')
+  return t('folderShare.failed')
+})
+function onDocClick(e) {
+  if (folderMenuOpen.value && folderMenuRef.value && !folderMenuRef.value.contains(e.target)) folderMenuOpen.value = false
+}
+onMounted(() => document.addEventListener('click', onDocClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
+function chooseFilesFromMenu() {
+  folderMenuOpen.value = false
+  openFileDialog()
+}
+function startFolderFromMenu() {
+  if (folderAvail.value !== 'ok' || folderBusy.value) return
+  folderMenuOpen.value = false
+  folderShare.begin()
+}
 
 // 파일 올리기: 상자 전체가 드롭 대상
 const fileInputRef = ref(null)
@@ -200,6 +236,31 @@ function onKeydown(event) {
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span class="truncate max-sm:@max-[4rem]:hidden min-w-0">{{ t('file.chooseFiles') }}</span>
         </button>
+        <div v-if="folderMenuOn" ref="folderMenuRef" class="order-1 relative shrink-0" data-testid="folder-menu-wrap">
+          <button
+            type="button"
+            class="min-w-[44px] min-h-[44px] rounded-none text-on-accent font-extrabold text-sm inline-flex items-center justify-center border-l border-on-accent/30"
+            :class="accentBg"
+            :aria-label="t('folderShare.menuAria')"
+            aria-haspopup="menu"
+            :aria-expanded="folderMenuOpen"
+            data-testid="folder-menu-toggle"
+            @click.stop="folderMenuOpen = !folderMenuOpen"
+          ><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div v-if="folderMenuOpen" class="absolute left-0 top-full mt-1 z-20 w-64 max-w-[80vw] border border-border bg-surface flex flex-col" role="menu" data-testid="folder-menu">
+            <button type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint" data-testid="folder-menu-files" @click="chooseFilesFromMenu">{{ t('file.chooseFiles') }}</button>
+            <button
+              type="button"
+              role="menuitem"
+              class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint disabled:opacity-50 disabled:cursor-not-allowed"
+              :disabled="folderAvail !== 'ok' || folderBusy"
+              :aria-disabled="folderAvail !== 'ok' || folderBusy"
+              data-testid="folder-menu-folder"
+              @click="startFolderFromMenu"
+            >{{ t('folderShare.menuFolder') }}</button>
+            <p v-if="folderReason" class="m-0 px-3 pb-2 text-xs text-text-secondary" data-testid="folder-menu-reason">{{ folderReason }}</p>
+          </div>
+        </div>
         <button
           type="submit"
           form="text-compose-form"
@@ -224,6 +285,7 @@ function onKeydown(event) {
         data-testid="send-drop-overlay"
       >{{ t('dropOverlay.title') }}</div>
     </div>
+    <p v-if="folderErrorText" class="m-0 mt-2 text-xs text-primary" role="alert" data-testid="folder-error">{{ folderErrorText }}</p>
     <p v-if="composeDisabled && composeNote" class="m-0 mt-2 text-xs text-text-secondary" role="status" data-testid="text-compose-note">{{ composeNote }}</p>
     <!-- 페이지 어디서나 붙여넣기 자동 공유 안내는 스크린리더용 -->
     <p class="sr-only" data-testid="text-autoshare-hint">{{ t('text.autoShareHint') }}</p>

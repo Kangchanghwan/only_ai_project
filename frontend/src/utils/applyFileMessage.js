@@ -16,6 +16,13 @@ export function applyFileMessage(message, fileManager) {
 
   switch (message.type) {
     case 'file-uploaded': {
+      // 배치: files[] 각 항목이 파일 하나(폴더 공유처럼 한꺼번에 많이 올릴 때). 항목의 값이 메시지 공통 값(roomId, sender, folder)보다 우선한다
+      if (Array.isArray(message.files)) {
+        const { files: list, ...common } = message
+        const results = list.map((f) => applyFileMessage({ ...common, ...(f || {}) }, fileManager))
+        if (results.includes('reload')) return 'reload'
+        return results.includes('added') ? 'added' : 'updated'
+      }
       const { fileName, url, roomId, size, created, sender, folder } = message
       // 폴더 공유로 올라온 파일이면 폴더 정보를 보존한다(없으면 필드 자체를 붙이지 않는다)
       const folderPart = folder && typeof folder === 'object' ? { folder } : {}

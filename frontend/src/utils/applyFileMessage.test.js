@@ -91,4 +91,35 @@ describe('applyFileMessage 폴더', () => {
     expect(fm.files.value[0].folder.status).toBe('offline')
     expect(applyFileMessage({ type: 'folder-status', folderId: 'none', status: 'live' }, fm)).toBe('ignored')
   })
+  describe('배치 file-uploaded (폴더 공유)', () => {
+    let fm
+    beforeEach(() => { fm = useFileManager() })
+
+    it('파일별 folder를 각각 보존한다 (하위 폴더가 섞여도)', () => {
+      const msg = {
+        type: 'file-uploaded',
+        roomId: 'room-x',
+        files: [
+          { fileName: 'a.txt', url: 'u/a', size: 1, created: 'c1', folder: { id: 'folder-123456', path: ['docs'], root: 'docs', status: 'live' } },
+          { fileName: 'b.txt', url: 'u/b', size: 2, created: 'c2', folder: { id: 'folder-123456', path: ['docs', 'sub'], root: 'docs', status: 'live' } }
+        ]
+      }
+      expect(applyFileMessage(msg, fm)).toBe('added')
+      const byName = Object.fromEntries(fm.files.value.map((f) => [f.name, f]))
+      expect(byName['a.txt'].folder.path).toEqual(['docs'])
+      expect(byName['b.txt'].folder.path).toEqual(['docs', 'sub'])
+    })
+
+    it('파일에 folder가 없으면 메시지 공통 folder를 쓴다', () => {
+      const folder = { id: 'folder-123456', path: ['docs'], root: 'docs', status: 'live' }
+      const msg = { type: 'file-uploaded', roomId: 'room-x', folder, files: [{ fileName: 'a.txt', url: 'u/a', size: 1, created: 'c1' }] }
+      applyFileMessage(msg, fm)
+      expect(fm.files.value[0].folder).toEqual(folder)
+    })
+
+    it('항목 하나라도 정보가 부족하면 reload', () => {
+      const msg = { type: 'file-uploaded', roomId: 'room-x', files: [{ fileName: 'a.txt', url: 'u/a' }] }
+      expect(applyFileMessage(msg, fm)).toBe('reload')
+    })
+  })
 })
