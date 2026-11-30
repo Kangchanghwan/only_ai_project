@@ -5,7 +5,7 @@
  * 전체 공유 룸(room-shared)과 IP 격리 룸에 동시 입장합니다.
  * 업로드 시 공유 대상을 선택할 수 있습니다.
  */
-import { onMounted, onUnmounted, ref, computed, watch, nextTick, defineAsyncComponent } from 'vue'
+import { onMounted, onUnmounted, ref, computed, watch, nextTick, defineAsyncComponent, provide } from 'vue'
 import { useRoomManager } from './composables/useRoomManager'
 import { useFileManager } from './composables/useFileManager'
 import { useClipboard } from './composables/useClipboard'
@@ -43,6 +43,9 @@ import WindowDropOverlay from './components/WindowDropOverlay.vue'
 import { parseSendLink, consumePendingSendLink } from './utils/sendLink'
 import { formatSizeMB } from './utils/fileUtils'
 import { socketService } from './services/socketService'
+import { r2Service } from './services/r2Service'
+import { useFolderShare } from './composables/useFolderShare'
+import { FOLDER_SHARE_KEY } from './utils/folderShareContext'
 import { startP2pProbe } from './services/p2pProbe'
 import { openFileInNewTab } from './utils/openFile'
 import { createUploadProgress, cancelUpload, cancelAllUploads } from './utils/uploadProgress'
@@ -452,6 +455,8 @@ socket.onReconnected(({ recovered = false } = {}) => {
     globalRoomId: socket.globalRoomId.value,
     ipRoomId: socket.ipRoomId.value
   })
+  // 폴더 공유 중이면 공유자 등록을 다시 보낸다 (서버가 재시작했거나 소켓이 새로 만들어졌을 수 있다)
+  folderShare.onReconnected()
 
   if (recovered) {
     // 연결 복구: 방 입장·못 받은 메시지는 서버가 이미 되살렸다. 목록·텍스트·방 입장을 다시 묻는 왕복을 모두 건너뛴다
@@ -649,6 +654,11 @@ function setupSocketListeners() {
       handlePrivateLeftMessage(message)
       return
     }
+    // 폴더 공유 상태(실시간/오프라인): folderId로 파일을 찾으므로 roomId 검사 전에 처리한다
+    if (message.type === 'folder-status') {
+      applyFileMessage(message, fileManager)
+      return
+    }
     // 내가 들어간 방(ip, global, 내 1:1 방)이 아닌 roomId의 메시지는 무시한다
     if (!isMyRoom(message.roomId)) return
     if (message.type === 'room-open') {
@@ -687,6 +697,36 @@ function setupSocketListeners() {
 }
 
 // ========================================
+// 폴더 공유 (실험 플래그 뒤): 엔진은 composables/useFolderShare.js, 여기서는 기존 업로드·삭제 함수만 이어 준다
+// ========================================
+const folderShare = useFolderShare({
+  getScope: () => shareScope.getScope(),
+  getIpRoomId: () => roomManager.roomIdForScope('ip'),
+  upload: (files, opts) => uploadFiles(files, 'ip', undefined, { folder: opts.folder, onResult: opts.onResult }),
+  deleteFile: async (roomId, name) => {
+    await fileManager.deleteFile(roomId, name)
+    publishFileDeleted({ name, roomId })
+  },
+  listServerNames: async (roomId) => {
+    const names = new Set()
+    let token
+    do {
+      const res = await r2Service.loadFiles(roomId, { limit: 1000, continuationToken: token })
+      for (const f of res.files) names.add(f.name)
+      token = res.nextToken
+    } while (token)
+    return names
+  },
+  register: (p) => socketService.emitWithAck('folder-register', p),
+  canStart: () => (lockState.getLock('ip') ? 'LOCK_ON' : null),
+  getDailyRemaining: () => null, // 서버에 남은 한도를 묻는 API가 아직 없다
+  track: trackEvent
+})
+provide(FOLDER_SHARE_KEY, folderShare)
+// 같은 네트워크 방을 알게 되면 지난번 공유를 이어 간다 (플래그가 꺼져 있으면 아무 일도 없다)
+watch(() => roomManager.ipRoomId.value, (id) => { if (id) folderShare.restore() }, { immediate: true })
+
+// ========================================
 // 파일 및 클립보드 핸들러
 // ========================================
 
@@ -714,7 +754,7 @@ async function handleUploadFiles(files) {
   await uploadFiles(files)
 }
 
-async function uploadFiles(files, scopeOverride, lockOverride) {
+async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
   if (roomManager.roomIds.value.length === 0) return false
 
   // scope를 지금 시점으로 고정한다. 확인창을 기다리는 동안 탭이 바뀌어도 이 전송은 고정된 scope의 룸으로만 간다.
@@ -760,17 +800,31 @@ async function uploadFiles(files, scopeOverride, lockOverride) {
     notification.showError(t(isGroupRoomId(targetRoomId) ? 'group.noRoom' : 'pair.errors.noRoom'))
     return false
   }
+  // 폴더 공유 업로드: 잠금과 함께 쓰지 않고, 파일마다 알리지 않고 묶어서(배치) 알린다
+  const folderMode = !!extra.folder
+  if (folderMode && (lock || isPrv)) return false
   const target = publishTargetForScope(targetScope)
   const uploadedForMeta = [] // 측정용: 이름·크기만 잠깐 들고 있다가 범주로만 바꿔 보낸다
+  const folderBatch = [] // 폴더 공유: 올라간 파일 알림 묶음
 
   const summary = await fileManager.uploadFiles(targetRoomId, files, {
     lock,
+    ...(folderMode ? { folder: extra.folder } : {}),
     onQueue: (file, handle) => progress.queue(file, handle),
     onStart: (file) => progress.start(file),
     onCancel: (file, info) => progress.cancelled(file, info),
     onProgress: (file, percent, extra) => progress.progress(file, percent, extra),
     onComplete: (file, result) => {
       try { uploadedForMeta.push({ name: file?.name, size: file?.size }) } catch { /* 측정 전용 */ }
+      if (folderMode) {
+        const f = extra.folder(file)
+        folderBatch.push({ fileName: result.fileName, url: result.url, size: result.size, created: result.created, folder: { id: f.id, path: f.path, root: f.root || f.path[0], status: 'live' } })
+        extra.onResult?.(file, result)
+        const uploader = socket.getSelfSender()
+        if (uploader) fileManager.addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader })
+        progress.complete(file)
+        return
+      }
       // size/created를 함께 보내 수신 측이 목록을 재조회하지 않고 바로 추가할 수 있게 한다
       try {
         if (isPrv && !result.locked) return
@@ -813,6 +867,18 @@ async function uploadFiles(files, scopeOverride, lockOverride) {
     onError: (file, error) => progress.fail(file, error),
     onResume: () => notification.showInfo(t('notification.uploadResumed'))
   })
+
+  if (folderMode) {
+    // file-uploaded 한 통에 최대 50개. 받는 쪽 applyFileMessage 가 파일별 folder 를 보존한다
+    for (let i = 0; i < folderBatch.length; i += 50) {
+      try {
+        socket.publishMessage({ type: 'file-uploaded', roomId: targetRoomId, files: folderBatch.slice(i, i + 50) }, target)
+      } catch (error) {
+        console.warn('[App] 폴더 업로드 알림 전송 실패 (파일은 업로드됨):', error)
+      }
+    }
+    return summary.successCount > 0
+  }
 
   if (summary.successCount > 0) {
     // GA4 주요 이벤트: 실제로 업로드에 성공한 파일 수만 집계한다

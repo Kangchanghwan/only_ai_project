@@ -125,7 +125,7 @@ class R2Service {
 
     if (response.status === 404) {
       console.warn('[R2Service] 배치 presign 엔드포인트 없음(404) - 파일별 단일 presign으로 폴백')
-      return Promise.all(files.map(file => this.getUploadUrl(roomId, file.fileName, file.contentType, file.size)))
+      return Promise.all(files.map(file => this.getUploadUrl(roomId, file.fileName, file.contentType, file.size, file.folder)))
     }
 
     if (!response.ok) {
@@ -143,13 +143,14 @@ class R2Service {
    * @param {string} fileName - 원본 파일명
    * @param {string} contentType - Content-Type
    * @param {number} [size] - 파일 크기(바이트). 서버가 용량 검증과 Content-Length 서명에 사용
+   * @param {{id: string, path: string[]}} [folder] - 폴더 공유 파일이면 폴더 정보
    * @returns {Promise<{uploadUrl: string, fileUrl: string, fileName: string}>}
    */
-  async getUploadUrl(roomId, fileName, contentType, size) {
+  async getUploadUrl(roomId, fileName, contentType, size, folder) {
     const response = await this.fetchWithRoomAuth(roomId, `${this.apiUrl}/api/r2/presigned-url`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ roomId, fileName, contentType, size, ...socketIdField() }),
+      body: JSON.stringify({ roomId, fileName, contentType, size, ...(folder ? { folder } : {}), ...socketIdField() }),
     })
 
     if (!response.ok) {
@@ -421,7 +422,9 @@ class R2Service {
           size: file.size,
           type: this.getMimeTypeFromFileName(file.name),
           // 서버가 기록해 둔 업로더 (없으면 생략)
-          ...(file.uploader ? { uploader: file.uploader } : {})
+          ...(file.uploader ? { uploader: file.uploader } : {}),
+          // 폴더 공유로 올라온 파일의 폴더 경로 (없으면 생략). 새로고침·늦게 들어온 기기도 테두리로 묶어 보이게 한다
+          ...(file.folder ? { folder: file.folder } : {})
         })),
         nextToken
       }
@@ -507,7 +510,7 @@ class R2Service {
    * @param {File} file - 업로드할 파일
    * @returns {Promise<Object>} 업로드 결과
    */
-  async uploadDirect(roomId, file) {
+  async uploadDirect(roomId, file, folder) {
     console.log('[R2Service] 직접 업로드 방식 사용')
 
     try {
@@ -515,6 +518,7 @@ class R2Service {
       formData.append('roomId', roomId)
       const { socketId } = socketIdField()
       if (socketId) formData.append('socketId', socketId)
+      if (folder) formData.append('folder', JSON.stringify(folder))
       formData.append('file', file)
 
       const response = await this.fetchWithRoomAuth(roomId, `${this.apiUrl}/api/r2/upload`, {
@@ -556,7 +560,7 @@ class R2Service {
   async uploadWithPresignedUrl(roomId, file, options = {}) {
     console.log('[R2Service] Presigned URL 방식 사용')
 
-    const { onProgress } = options
+    const { onProgress, folder } = options
 
     try {
       // 1. 백엔드에서 Presigned URL 받기
@@ -570,6 +574,7 @@ class R2Service {
           fileName: file.name,
           contentType: file.type || 'application/octet-stream',
           size: file.size,
+          ...(folder ? { folder } : {}),
         }),
       })
 

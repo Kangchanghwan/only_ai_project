@@ -291,7 +291,8 @@
     "moreTitle": "Extras útiles",
     "more1": "Instalar la app: ábrela directamente desde la pantalla de inicio y elígela en el botón Compartir de otras apps para enviar archivos. En Android y PC (Chrome, Edge), usa el icono de instalación de la barra de direcciones; en iPhone (Safari), toca el botón Compartir y elige «Añadir a pantalla de inicio».",
     "more2": "Avisos de llegada: actívalos en el menú ⋯ para recibir notificaciones de archivos y texto nuevos aunque la pestaña esté en segundo plano.",
-    "more3": "Atajos: Ctrl+V pegar para enviar · Ctrl+Enter enviar el texto escrito · Ctrl+C copiar un archivo seleccionado (⌘ en lugar de Ctrl en Mac)"
+    "more3": "Atajos: Ctrl+V pegar para enviar · Ctrl+Enter enviar el texto escrito · Ctrl+C copiar un archivo seleccionado (⌘ en lugar de Ctrl en Mac)",
+    "send6": "Compartir una carpeta entera (experimental): en Chrome o Edge en el PC, elige ▾ junto a «Elegir archivos» → «Compartir carpeta», y los archivos que pongas en esa carpeta se subirán automáticamente para los dispositivos de la misma red. Las subcarpetas se muestran agrupadas por ruta y, si cierras esta pestaña, el uso compartido se detiene. Los archivos que ya se subieron se pueden recibir aunque cierres la pestaña."
   },
   "seo": {
     "title": "Portapapeles online - pasar archivos del móvil al PC",
@@ -758,5 +759,39 @@
     "step2": "Elija \"Agregar a la pantalla de inicio\"",
     "step3": "Toca \"Agregar\" en la parte superior derecha.",
     "close": "Cerca"
+  },
+  "folderShare": {
+    "live": "En vivo",
+    "offline": "Sin conexión",
+    "more": "Ver {n} archivos más de {name}",
+    "collapse": "Contraer",
+    "selectAria": "Seleccionar todos los archivos de la carpeta {name}",
+    "menuAria": "Más formas de enviar",
+    "menuFolder": "Compartir carpeta (experimental)",
+    "reasonGlobal": "Esta sala la pueden ver desconocidos, así que no se puede usar aquí. Úsalo en la pestaña de la misma red.",
+    "reasonPrivate": "Disponible en la pestaña de la misma red",
+    "pendingTitle": "{name} · Revisar antes de compartir",
+    "summary": "{count} archivos · {size}",
+    "summaryExcluded": " · {skipped} excluidos automáticamente ({names})",
+    "quotaWarn": "Es más grande que el límite de subida que queda hoy ({left}), así que puede que algunos archivos no se suban.",
+    "cancel": "Cancelar",
+    "start": "Empezar a compartir",
+    "tooMany": "Esta carpeta tiene más de {limit} archivos, así que no se puede empezar a compartir. Divídela en carpetas más pequeñas.",
+    "empty": "No hay archivos para compartir.",
+    "scanning": "Revisando la carpeta…",
+    "tabWarn": "Si cierras esta pestaña, se detiene el uso compartido",
+    "reconnect": "Volver a conectar",
+    "paused": "En pausa",
+    "ownerMenuAria": "Menú de carpeta compartida",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "stop": "Dejar de compartir",
+    "confirmStop": "Los {n} archivos subidos también se borrarán de la sala. ¿Dejar de compartir?",
+    "otherNetwork": "Este uso compartido se inició en otra red",
+    "discard": "Borrar registro de uso compartido",
+    "lockOn": "No se puede compartir carpetas mientras el bloqueo con contraseña esté activado.",
+    "already": "Ya se está compartiendo una carpeta. Detenla primero.",
+    "failed": "Algo salió mal al compartir la carpeta. Inténtalo de nuevo en un momento.",
+    "otherTab": "Compartiendo en otra pestaña"
   }
 }

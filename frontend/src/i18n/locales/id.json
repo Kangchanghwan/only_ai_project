@@ -291,7 +291,8 @@
     "moreTitle": "Fitur tambahan",
     "more1": "Pasang aplikasi: buka langsung dari layar utama, dan pilih dari tombol Bagikan aplikasi lain untuk mengirim file. Di Android dan PC (Chrome, Edge), pakai ikon pasang di bilah alamat; di iPhone (Safari), ketuk tombol Bagikan lalu pilih “Tambah ke Layar Utama”.",
     "more2": "Notifikasi kedatangan: aktifkan di menu ⋯ untuk mendapat pemberitahuan file dan teks baru, bahkan saat tab berada di latar belakang.",
-    "more3": "Pintasan: Ctrl+V tempel untuk mengirim · Ctrl+Enter kirim teks yang diketik · Ctrl+C salin satu file terpilih (⌘ sebagai ganti Ctrl di Mac)"
+    "more3": "Pintasan: Ctrl+V tempel untuk mengirim · Ctrl+Enter kirim teks yang diketik · Ctrl+C salin satu file terpilih (⌘ sebagai ganti Ctrl di Mac)",
+    "send6": "Bagikan satu folder sekaligus (eksperimen): di Chrome atau Edge pada PC, pilih ▾ di samping ‘Pilih file’ → ‘Bagikan folder’, lalu file yang kamu taruh di folder itu akan otomatis terunggah untuk perangkat di jaringan yang sama. Subfolder tampil dikelompokkan menurut path, dan berbagi berhenti jika tab ini ditutup. File yang sudah terunggah tetap bisa diterima meski tab ditutup."
   },
   "seo": {
     "title": "Clipboard online - kirim file HP ke laptop tanpa daftar",
@@ -758,5 +759,39 @@
     "step2": "Pilih \"Tambahkan ke Layar Utama\"",
     "step3": "Ketuk \"Tambahkan\" di kanan atas",
     "close": "Menutup"
+  },
+  "folderShare": {
+    "live": "Langsung",
+    "offline": "Offline",
+    "more": "Tampilkan {n} file lagi di {name}",
+    "collapse": "Ciutkan",
+    "selectAria": "Pilih semua file di folder {name}",
+    "menuAria": "Cara kirim lainnya",
+    "menuFolder": "Bagikan folder (eksperimen)",
+    "reasonGlobal": "Ruang ini bisa dilihat orang asing, jadi tidak bisa dipakai di sini. Gunakan di tab jaringan yang sama.",
+    "reasonPrivate": "Tersedia di tab jaringan yang sama",
+    "pendingTitle": "{name} · Periksa sebelum berbagi",
+    "summary": "{count} file · {size}",
+    "summaryExcluded": " · {skipped} dikecualikan otomatis ({names})",
+    "quotaWarn": "Ukurannya melebihi sisa batas unggah hari ini ({left}), jadi sebagian file mungkin tidak terunggah.",
+    "cancel": "Batal",
+    "start": "Mulai berbagi",
+    "tooMany": "Folder ini berisi lebih dari {limit} file, jadi berbagi tidak bisa dimulai. Pecah dulu foldernya.",
+    "empty": "Tidak ada file untuk dibagikan.",
+    "scanning": "Memeriksa folder…",
+    "tabWarn": "Berbagi berhenti jika tab ini ditutup",
+    "reconnect": "Hubungkan lagi",
+    "paused": "Dijeda",
+    "ownerMenuAria": "Menu berbagi folder",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "stop": "Hentikan berbagi",
+    "confirmStop": "{n} file yang sudah diunggah juga akan dihapus dari ruang. Hentikan berbagi?",
+    "otherNetwork": "Berbagi ini dimulai di jaringan lain",
+    "discard": "Hapus catatan berbagi",
+    "lockOn": "Berbagi folder tidak bisa dipakai saat kunci sandi aktif.",
+    "already": "Sudah ada folder yang sedang dibagikan. Hentikan dulu.",
+    "failed": "Terjadi masalah saat berbagi folder. Coba lagi sebentar lagi.",
+    "otherTab": "Sedang dibagikan di tab lain"
   }
 }

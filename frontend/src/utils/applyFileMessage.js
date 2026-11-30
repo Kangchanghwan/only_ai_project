@@ -16,18 +16,27 @@ export function applyFileMessage(message, fileManager) {
 
   switch (message.type) {
     case 'file-uploaded': {
-      const { fileName, url, roomId, size, created, sender } = message
+      // 배치: files[] 각 항목이 파일 하나(폴더 공유처럼 한꺼번에 많이 올릴 때). 항목의 값이 메시지 공통 값(roomId, sender, folder)보다 우선한다
+      if (Array.isArray(message.files)) {
+        const { files: list, ...common } = message
+        const results = list.map((f) => applyFileMessage({ ...common, ...(f || {}) }, fileManager))
+        if (results.includes('reload')) return 'reload'
+        return results.includes('added') ? 'added' : 'updated'
+      }
+      const { fileName, url, roomId, size, created, sender, folder } = message
+      // 폴더 공유로 올라온 파일이면 폴더 정보를 보존한다(없으면 필드 자체를 붙이지 않는다)
+      const folderPart = folder && typeof folder === 'object' ? { folder } : {}
       if (message.locked === true) {
         // 잠긴 파일: 공개 URL 없음, fileName은 서버 id, size는 평문 크기
         if (!fileName || !roomId || typeof size !== 'number' || !created) return 'reload'
-        const added = fileManager.addFile({ name: fileName, locked: true, size, created, roomId, ...(sender ? { uploader: sender } : {}) })
+        const added = fileManager.addFile({ name: fileName, locked: true, size, created, roomId, ...(sender ? { uploader: sender } : {}), ...folderPart })
         return added ? 'added' : 'updated'
       }
       if (!fileName || !url || !roomId || typeof size !== 'number' || !created) {
         return 'reload'
       }
       // sender는 서버가 붙인 보낸 사람 (구버전 백엔드는 없음)
-      const added = fileManager.addFile({ name: fileName, url, size, created, roomId, ...(sender ? { uploader: sender } : {}) })
+      const added = fileManager.addFile({ name: fileName, url, size, created, roomId, ...(sender ? { uploader: sender } : {}), ...folderPart })
       return added ? 'added' : 'updated'
     }
 
@@ -35,6 +44,12 @@ export function applyFileMessage(message, fileManager) {
       const { fileName, roomId } = message
       if (!fileName || !roomId) return 'ignored'
       return fileManager.removeFile(roomId, fileName) ? 'removed' : 'ignored'
+    }
+
+    case 'folder-status': {
+      const { folderId, status } = message
+      if (!folderId || (status !== 'live' && status !== 'offline')) return 'ignored'
+      return fileManager.setFolderStatus?.(folderId, status) ? 'updated' : 'ignored'
     }
 
     case 'files-cleared': {

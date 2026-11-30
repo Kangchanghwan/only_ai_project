@@ -291,7 +291,8 @@
     "moreTitle": "Petits plus pratiques",
     "more1": "Installer l’app : ouvrez-la directement depuis l’écran d’accueil et choisissez-la dans le bouton Partager d’autres apps pour envoyer des fichiers. Sur Android et PC (Chrome, Edge), utilisez l’icône d’installation de la barre d’adresse ; sur iPhone (Safari), touchez le bouton Partager et choisissez « Sur l’écran d’accueil ».",
     "more2": "Alertes d’arrivée : activez-les dans le menu ⋯ pour être prévenu des nouveaux fichiers et textes même quand l’onglet est en arrière-plan.",
-    "more3": "Raccourcis : Ctrl+V coller pour envoyer · Ctrl+Entrée envoyer le texte saisi · Ctrl+C copier un fichier sélectionné (⌘ au lieu de Ctrl sur Mac)"
+    "more3": "Raccourcis : Ctrl+V coller pour envoyer · Ctrl+Entrée envoyer le texte saisi · Ctrl+C copier un fichier sélectionné (⌘ au lieu de Ctrl sur Mac)",
+    "send6": "Partager un dossier entier (expérimental) : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils du même réseau. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture."
   },
   "seo": {
     "title": "Presse-papiers en ligne - fichiers du téléphone au PC",
@@ -758,5 +759,39 @@
     "step2": "Choisissez \"Ajouter à l'écran d'accueil\"",
     "step3": "Appuyez sur \"Ajouter\" en haut à droite",
     "close": "Fermer"
+  },
+  "folderShare": {
+    "live": "En direct",
+    "offline": "Hors ligne",
+    "more": "Afficher {n} fichiers de plus dans {name}",
+    "collapse": "Réduire",
+    "selectAria": "Sélectionner tous les fichiers du dossier {name}",
+    "menuAria": "Autres façons d’envoyer",
+    "menuFolder": "Partager un dossier (expérimental)",
+    "reasonGlobal": "Cette salle est visible par des inconnus, elle ne peut donc pas être utilisée ici. Utilisez l’onglet « Même réseau ».",
+    "reasonPrivate": "Disponible dans l’onglet « Même réseau »",
+    "pendingTitle": "{name} · À vérifier avant le partage",
+    "summary": "{count} fichiers · {size}",
+    "summaryExcluded": " · {skipped} exclus automatiquement ({names})",
+    "quotaWarn": "Ce dossier dépasse la limite d’envoi restante aujourd’hui ({left}) : certains fichiers risquent de ne pas être envoyés.",
+    "cancel": "Annuler",
+    "start": "Démarrer le partage",
+    "tooMany": "Ce dossier contient plus de {limit} fichiers, le partage ne peut pas démarrer. Veuillez le diviser.",
+    "empty": "Aucun fichier à partager.",
+    "scanning": "Vérification du dossier…",
+    "tabWarn": "Le partage s’arrête si vous fermez cet onglet",
+    "reconnect": "Reconnecter",
+    "paused": "En pause",
+    "ownerMenuAria": "Menu du partage de dossier",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "stop": "Arrêter le partage",
+    "confirmStop": "Les {n} fichiers envoyés seront aussi supprimés de la salle. Arrêter le partage ?",
+    "otherNetwork": "Ce partage a été lancé depuis un autre réseau",
+    "discard": "Effacer l’historique du partage",
+    "lockOn": "Le partage de dossier est indisponible quand le verrouillage par mot de passe est activé.",
+    "already": "Un dossier est déjà partagé. Arrêtez-le d’abord.",
+    "failed": "Un problème est survenu pendant le partage du dossier. Réessayez dans un instant.",
+    "otherTab": "Partage en cours dans un autre onglet"
   }
 }

@@ -291,7 +291,8 @@
     "moreTitle": "实用小功能",
     "more1": "安装应用：可直接从主屏幕打开，并在其他应用的分享按钮中选择它来发送文件。在 Android 和电脑（Chrome、Edge）上，使用地址栏中的安装图标；在 iPhone（Safari）上，点按分享按钮并选择“添加到主屏幕”。",
     "more2": "到达通知：在 ⋯ 菜单中开启，即使标签页在后台，也能收到新文件和文字的通知。",
-    "more3": "快捷键：Ctrl+V 粘贴并发送 · Ctrl+Enter 发送输入的文字 · Ctrl+C 复制选中的一个文件（Mac 上用 ⌘ 代替 Ctrl）"
+    "more3": "快捷键：Ctrl+V 粘贴并发送 · Ctrl+Enter 发送输入的文字 · Ctrl+C 复制选中的一个文件（Mac 上用 ⌘ 代替 Ctrl）",
+    "send6": "整个文件夹共享（实验）：在电脑的 Chrome 或 Edge 中，点击“选择文件”旁的 ▾ → “共享文件夹”，放进该文件夹的文件会自动上传给同一网络中的设备。子文件夹会按路径归类显示，关闭此标签页后共享会停止。已经上传的文件，即使关闭标签页也仍可接收。"
   },
   "seo": {
     "title": "在线剪贴板 - 手机电脑文件传输，免注册",
@@ -758,5 +759,39 @@
     "step2": "选择「添加到主屏幕」",
     "step3": "点按右上角的「添加」",
     "close": "关闭"
+  },
+  "folderShare": {
+    "live": "实时",
+    "offline": "离线",
+    "more": "再显示 {name} 中的 {n} 个文件",
+    "collapse": "收起",
+    "selectAria": "全选文件夹 {name} 中的文件",
+    "menuAria": "更多发送方式",
+    "menuFolder": "共享文件夹（实验）",
+    "reasonGlobal": "这个房间陌生人也能看到，所以不能在这里使用。请在同一网络的标签页中使用。",
+    "reasonPrivate": "可在同一网络标签页使用",
+    "pendingTitle": "{name} · 共享前确认",
+    "summary": "{count} 个文件 · {size}",
+    "summaryExcluded": " · 自动排除 {skipped} 个（{names}）",
+    "quotaWarn": "已超过今天剩余的上传额度（{left}），部分文件可能无法上传。",
+    "cancel": "取消",
+    "start": "开始共享",
+    "tooMany": "文件超过 {limit} 个，无法开始共享。请拆分文件夹。",
+    "empty": "没有可共享的文件。",
+    "scanning": "正在检查文件夹…",
+    "tabWarn": "关闭此标签页后，共享会停止",
+    "reconnect": "重新连接",
+    "paused": "已暂停",
+    "ownerMenuAria": "文件夹共享菜单",
+    "pause": "暂停",
+    "resume": "继续",
+    "stop": "停止共享",
+    "confirmStop": "已上传的 {n} 个文件也会从房间中删除。要停止共享吗？",
+    "otherNetwork": "这是在其他网络中开始的共享",
+    "discard": "清除共享记录",
+    "lockOn": "开启密码锁时无法使用文件夹共享。",
+    "already": "已有文件夹正在共享，请先停止。",
+    "failed": "文件夹共享出了点问题，请稍后再试。",
+    "otherTab": "正在其他标签页中共享"
   }
 }

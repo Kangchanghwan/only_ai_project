@@ -291,7 +291,8 @@
     "moreTitle": "Extras úteis",
     "more1": "Instalar o app: abra-o direto da tela inicial e escolha-o no botão Compartilhar de outros apps para enviar arquivos. No Android e no PC (Chrome, Edge), use o ícone de instalação na barra de endereço; no iPhone (Safari), toque no botão Compartilhar e escolha “Adicionar à Tela de Início”.",
     "more2": "Avisos de chegada: ative-os no menu ⋯ para ser notificado sobre novos arquivos e textos mesmo com a aba em segundo plano.",
-    "more3": "Atalhos: Ctrl+V colar para enviar · Ctrl+Enter enviar o texto digitado · Ctrl+C copiar um arquivo selecionado (⌘ no lugar de Ctrl no Mac)"
+    "more3": "Atalhos: Ctrl+V colar para enviar · Ctrl+Enter enviar o texto digitado · Ctrl+C copiar um arquivo selecionado (⌘ no lugar de Ctrl no Mac)",
+    "send6": "Compartilhar uma pasta inteira (experimental): no Chrome ou Edge do PC, escolha ▾ ao lado de “Escolher arquivos” → “Compartilhar pasta”, e os arquivos que você colocar nessa pasta serão enviados automaticamente para os dispositivos da mesma rede. As subpastas aparecem agrupadas por caminho, e o compartilhamento para quando você fecha esta aba. Os arquivos já enviados continuam disponíveis para receber mesmo depois de fechar a aba."
   },
   "seo": {
     "title": "Área de transferência online - arquivos do celular ao PC",
@@ -758,5 +759,39 @@
     "step2": "Escolha \"Adicionar à tela inicial\"",
     "step3": "Toque em \"Adicionar\" no canto superior direito",
     "close": "Fechar"
+  },
+  "folderShare": {
+    "live": "Ao vivo",
+    "offline": "Offline",
+    "more": "Mostrar mais {n} arquivos em {name}",
+    "collapse": "Recolher",
+    "selectAria": "Selecionar todos os arquivos da pasta {name}",
+    "menuAria": "Mais formas de enviar",
+    "menuFolder": "Compartilhar pasta (experimental)",
+    "reasonGlobal": "Esta sala pode ser vista por desconhecidos, então não dá para usar aqui. Use na aba da mesma rede.",
+    "reasonPrivate": "Disponível na aba da mesma rede",
+    "pendingTitle": "{name} · Confira antes de compartilhar",
+    "summary": "{count} arquivos · {size}",
+    "summaryExcluded": " · {skipped} excluídos automaticamente ({names})",
+    "quotaWarn": "Isso é maior que o limite de envio restante de hoje ({left}), então alguns arquivos podem não ser enviados.",
+    "cancel": "Cancelar",
+    "start": "Começar a compartilhar",
+    "tooMany": "Esta pasta tem mais de {limit} arquivos, então o compartilhamento não pode começar. Divida-a em pastas menores.",
+    "empty": "Não há arquivos para compartilhar.",
+    "scanning": "Verificando a pasta…",
+    "tabWarn": "O compartilhamento para se você fechar esta aba",
+    "reconnect": "Reconectar",
+    "paused": "Pausado",
+    "ownerMenuAria": "Menu de compartilhamento de pasta",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "stop": "Parar de compartilhar",
+    "confirmStop": "Os {n} arquivos enviados também serão removidos da sala. Parar de compartilhar?",
+    "otherNetwork": "Este compartilhamento foi iniciado em outra rede",
+    "discard": "Limpar registro de compartilhamento",
+    "lockOn": "Não é possível compartilhar pastas com o bloqueio por senha ativado.",
+    "already": "Já há uma pasta sendo compartilhada. Pare-a primeiro.",
+    "failed": "Algo deu errado no compartilhamento da pasta. Tente de novo daqui a pouco.",
+    "otherTab": "Compartilhando em outra aba"
   }
 }

@@ -336,8 +336,21 @@ export function useFileManager() {
       onCancel,
       signal,
       // 비밀번호 잠금 (useLockState.getLock). 있으면 크기와 상관없이 모든 파일을 잠금 업로드로 보낸다
-      lock = null
+      lock = null,
+      // 폴더 공유: { id, path, root? } 또는 파일별로 그 값을 돌려주는 함수. 없으면 일반 업로드
+      folder: folderOption = null
     } = options
+    const folderOf = (file) => {
+      const f = typeof folderOption === 'function' ? folderOption(file) : folderOption
+      return f && f.id && Array.isArray(f.path) ? { id: f.id, path: f.path } : null
+    }
+    // 목록에 바로 넣을 폴더 정보(루트 이름과 live 상태 포함)
+    const folderForList = (file) => {
+      const f = folderOf(file)
+      if (!f) return {}
+      const raw = typeof folderOption === 'function' ? folderOption(file) : folderOption
+      return { folder: { ...f, root: raw.root || f.path[0], status: 'live' } }
+    }
 
     pruneStaleUploads() // 24시간 지난 이어올리기 항목 정리
 
@@ -408,7 +421,7 @@ export function useFileManager() {
       try {
         targets = await r2Service.getUploadUrls(
           roomId,
-          small.map(file => ({ fileName: file.name, contentType: file.type || 'application/octet-stream', size: file.size }))
+          small.map(file => ({ fileName: file.name, contentType: file.type || 'application/octet-stream', size: file.size, ...(folderOf(file) ? { folder: folderOf(file) } : {}) }))
         )
       } catch (err) {
         console.error('[useFileManager] 배치 presign 실패:', err)
@@ -429,6 +442,7 @@ export function useFileManager() {
       try {
         const res = await multipartUpload(roomId, file, {
           api: r2Service.multipartApi,
+          folder: folderOf(file) || undefined,
           signal: handle.controller.signal,
           onCommit: () => { handle.state = 'committed' },
           onProgress: percent => onProgress?.(file, percent),
@@ -450,7 +464,7 @@ export function useFileManager() {
           size: res.size,
           created: new Date().toISOString()
         }
-        addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId })
+        addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId, ...folderForList(file) })
         outcomes.set(file, { result })
         onComplete?.(file, result)
         return result
@@ -526,7 +540,7 @@ export function useFileManager() {
         created: new Date().toISOString()
       }
 
-      addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId })
+      addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId, ...folderForList(file) })
       outcomes.set(file, { result })
       onComplete?.(file, result)
       return result
@@ -822,7 +836,20 @@ export function useFileManager() {
     return true
   }
 
+  /** 폴더 공유 상태(live/offline)를 그 folder.id 의 모든 파일에 반영. 바뀐 파일이 있으면 true */
+  function setFolderStatus(folderId, status) {
+    let changed = false
+    files.value.forEach((f, i) => {
+      if (f.folder && f.folder.id === folderId && f.folder.status !== status) {
+        files.value.splice(i, 1, { ...f, folder: { ...f.folder, status } })
+        changed = true
+      }
+    })
+    return changed
+  }
+
   return {
+    setFolderStatus,
     /**
      * @property {import('vue').Readonly<Array>} files
      * 병합된 파일 목록 (읽기 전용). 각 파일은 roomId를 보유한다.

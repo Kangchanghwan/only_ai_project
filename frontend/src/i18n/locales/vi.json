@@ -291,7 +291,8 @@
     "moreTitle": "Tiện ích thêm",
     "more1": "Cài ứng dụng: mở thẳng từ màn hình chính, và chọn nó trong nút Chia sẻ của các ứng dụng khác để gửi tệp. Trên Android và PC (Chrome, Edge), dùng biểu tượng cài đặt ở thanh địa chỉ; trên iPhone (Safari), chạm vào nút Chia sẻ rồi chọn “Thêm vào Màn hình chính”.",
     "more2": "Thông báo khi có tệp đến: bật trong menu ⋯ để nhận thông báo về tệp và văn bản mới, kể cả khi tab đang chạy nền.",
-    "more3": "Phím tắt: Ctrl+V dán để gửi · Ctrl+Enter gửi văn bản đã gõ · Ctrl+C sao chép một tệp đã chọn (dùng ⌘ thay cho Ctrl trên Mac)"
+    "more3": "Phím tắt: Ctrl+V dán để gửi · Ctrl+Enter gửi văn bản đã gõ · Ctrl+C sao chép một tệp đã chọn (dùng ⌘ thay cho Ctrl trên Mac)",
+    "send6": "Chia sẻ cả thư mục (thử nghiệm): trong Chrome hoặc Edge trên máy tính, chọn ▾ cạnh ‘Chọn tệp’ → ‘Chia sẻ thư mục’, các tệp bạn bỏ vào thư mục đó sẽ tự động được tải lên cho các thiết bị cùng mạng. Thư mục con hiển thị gom theo đường dẫn, và việc chia sẻ sẽ dừng khi bạn đóng tab này. Các tệp đã tải lên vẫn nhận được dù đã đóng tab."
   },
   "seo": {
     "title": "Clipboard online - chuyển file điện thoại sang máy tính",
@@ -758,5 +759,39 @@
     "step2": "Chọn \"Thêm vào Màn hình chính\"",
     "step3": "Nhấn \"Thêm\" ở góc trên bên phải",
     "close": "Đóng"
+  },
+  "folderShare": {
+    "live": "Trực tiếp",
+    "offline": "Ngoại tuyến",
+    "more": "Xem thêm {n} tệp trong {name}",
+    "collapse": "Thu gọn",
+    "selectAria": "Chọn tất cả tệp trong thư mục {name}",
+    "menuAria": "Thêm cách gửi",
+    "menuFolder": "Chia sẻ thư mục (thử nghiệm)",
+    "reasonGlobal": "Người lạ cũng thấy được phòng này nên không dùng được ở đây. Hãy dùng ở tab cùng mạng.",
+    "reasonPrivate": "Dùng được ở tab cùng mạng",
+    "pendingTitle": "{name} · Kiểm tra trước khi chia sẻ",
+    "summary": "{count} tệp · {size}",
+    "summaryExcluded": " · {skipped} tệp bị loại tự động ({names})",
+    "quotaWarn": "Dung lượng này lớn hơn hạn mức tải lên còn lại hôm nay ({left}), nên một số tệp có thể không tải lên được.",
+    "cancel": "Hủy",
+    "start": "Bắt đầu chia sẻ",
+    "tooMany": "Thư mục có hơn {limit} tệp nên không thể bắt đầu chia sẻ. Hãy chia nhỏ thư mục.",
+    "empty": "Không có tệp nào để chia sẻ.",
+    "scanning": "Đang kiểm tra thư mục…",
+    "tabWarn": "Đóng tab này thì việc chia sẻ sẽ dừng",
+    "reconnect": "Kết nối lại",
+    "paused": "Đã tạm dừng",
+    "ownerMenuAria": "Menu chia sẻ thư mục",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "stop": "Dừng chia sẻ",
+    "confirmStop": "{n} tệp đã tải lên cũng sẽ bị xóa khỏi phòng. Dừng chia sẻ?",
+    "otherNetwork": "Lượt chia sẻ này được bắt đầu ở mạng khác",
+    "discard": "Xóa bản ghi chia sẻ",
+    "lockOn": "Không thể chia sẻ thư mục khi đang bật khóa mật khẩu.",
+    "already": "Đã có một thư mục đang được chia sẻ. Hãy dừng nó trước.",
+    "failed": "Chia sẻ thư mục gặp sự cố. Vui lòng thử lại sau ít phút.",
+    "otherTab": "Đang chia sẻ ở tab khác"
   }
 }

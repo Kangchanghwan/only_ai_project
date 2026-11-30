@@ -294,7 +294,8 @@
     "moreTitle": "Extra utili",
     "more1": "Installa l'app: aprila direttamente dalla schermata iniziale e selezionala dal pulsante Condividi di altre app per inviare file. Su Android e PC (Chrome, Edge), utilizza l'icona di installazione nella barra degli indirizzi; su iPhone (Safari), tocca il pulsante Condividi e scegli \"Aggiungi alla schermata principale\".",
     "more2": "Avvisi di arrivo: attivali nel menu ⋯ per ricevere notifiche su nuovi file e testi anche quando la scheda è in background.",
-    "more3": "Scorciatoie: Ctrl+V incolla per inviare · Ctrl+Invio invia testo digitato · Ctrl+C copia un file selezionato (⌘ invece di Ctrl su Mac)"
+    "more3": "Scorciatoie: Ctrl+V incolla per inviare · Ctrl+Invio invia testo digitato · Ctrl+C copia un file selezionato (⌘ invece di Ctrl su Mac)",
+    "send6": "Condividere un'intera cartella (sperimentale): in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi sulla stessa rete. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda."
   },
   "footer": {
     "privacyPolicy": "politica sulla riservatezza",
@@ -758,5 +759,39 @@
     "message": "Questa pagina è in coreano.",
     "link": "Visualizza in {language} →",
     "dismiss": "Congedare"
+  },
+  "folderShare": {
+    "live": "In tempo reale",
+    "offline": "Offline",
+    "more": "Mostra altri {n} file in {name}",
+    "collapse": "Comprimi",
+    "selectAria": "Seleziona tutti i file della cartella {name}",
+    "menuAria": "Altri modi per inviare",
+    "menuFolder": "Condividi cartella (sperimentale)",
+    "reasonGlobal": "Anche gli sconosciuti vedono questa stanza, quindi qui non si può usare. Usalo nella scheda Stessa rete.",
+    "reasonPrivate": "Disponibile nella scheda Stessa rete",
+    "pendingTitle": "{name} · Controlla prima di condividere",
+    "summary": "{count} file · {size}",
+    "summaryExcluded": " · {skipped} esclusi automaticamente ({names})",
+    "quotaWarn": "Supera il limite di caricamento rimasto per oggi ({left}), quindi alcuni file potrebbero non essere caricati.",
+    "cancel": "Annulla",
+    "start": "Avvia condivisione",
+    "tooMany": "Questa cartella ha più di {limit} file, quindi la condivisione non può iniziare. Dividila in più cartelle.",
+    "empty": "Non ci sono file da condividere.",
+    "scanning": "Controllo della cartella…",
+    "tabWarn": "La condivisione si ferma se chiudi questa scheda",
+    "reconnect": "Riconnetti",
+    "paused": "In pausa",
+    "ownerMenuAria": "Menu condivisione cartella",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "stop": "Interrompi condivisione",
+    "confirmStop": "Anche i {n} file caricati verranno rimossi dalla stanza. Interrompere la condivisione?",
+    "otherNetwork": "Questa condivisione è stata avviata su un'altra rete",
+    "discard": "Cancella registro di condivisione",
+    "lockOn": "La condivisione cartella non è disponibile con il blocco password attivo.",
+    "already": "Una cartella è già condivisa. Interrompila prima.",
+    "failed": "Qualcosa è andato storto con la condivisione della cartella. Riprova tra poco.",
+    "otherTab": "Condivisione in un'altra scheda"
   }
 }

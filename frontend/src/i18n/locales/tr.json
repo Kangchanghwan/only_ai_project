@@ -291,7 +291,8 @@
     "moreTitle": "Kullanışlı ekstralar",
     "more1": "Uygulamayı yükleme: doğrudan ana ekrandan açın ve dosya göndermek için diğer uygulamaların Paylaş düğmesinden seçin. Android’de ve PC’de (Chrome, Edge) adres çubuğundaki yükleme simgesini kullanın; iPhone’da (Safari) Paylaş düğmesine dokunup “Ana Ekrana Ekle” seçeneğini seçin.",
     "more2": "Varış bildirimleri: sekme arka plandayken bile yeni dosya ve metinlerden haberdar olmak için ⋯ menüsünden açın.",
-    "more3": "Kısayollar: Ctrl+V yapıştırıp gönder · Ctrl+Enter yazılan metni gönder · Ctrl+C seçili bir dosyayı kopyala (Mac’te Ctrl yerine ⌘)"
+    "more3": "Kısayollar: Ctrl+V yapıştırıp gönder · Ctrl+Enter yazılan metni gönder · Ctrl+C seçili bir dosyayı kopyala (Mac’te Ctrl yerine ⌘)",
+    "send6": "Klasörü olduğu gibi paylaşma (deneysel): Bilgisayarda Chrome veya Edge’de ‘Dosya seç’ yanındaki ▾ → ‘Klasör paylaş’ seçeneğini seçerseniz, o klasöre koyduğunuz dosyalar aynı ağdaki cihazlar için otomatik olarak yüklenir. Alt klasörler yola göre gruplanmış görünür ve bu sekmeyi kapatırsanız paylaşım durur. Önceden yüklenmiş dosyalar sekme kapatılsa da alınabilir."
   },
   "seo": {
     "title": "Çevrimiçi pano - telefondan bilgisayara dosya aktarımı",
@@ -758,5 +759,39 @@
     "step2": "\"Ana Ekrana Ekle\"yi seçin",
     "step3": "Sağ üstteki \"Ekle\"ye dokunun",
     "close": "Kapalı"
+  },
+  "folderShare": {
+    "live": "Canlı",
+    "offline": "Çevrimdışı",
+    "more": "{name} içinde {n} dosya daha göster",
+    "collapse": "Daralt",
+    "selectAria": "{name} klasöründeki tüm dosyaları seç",
+    "menuAria": "Göndermenin diğer yolları",
+    "menuFolder": "Klasör paylaş (deneysel)",
+    "reasonGlobal": "Bu odayı yabancılar da görebildiği için burada kullanılamaz. Aynı ağ sekmesinde kullanın.",
+    "reasonPrivate": "Aynı ağ sekmesinde kullanılabilir",
+    "pendingTitle": "{name} · Paylaşmadan önce kontrol et",
+    "summary": "{count} dosya · {size}",
+    "summaryExcluded": " · {skipped} dosya otomatik hariç tutuldu ({names})",
+    "quotaWarn": "Bu, bugün kalan yükleme sınırından ({left}) büyük; bazı dosyalar yüklenmeyebilir.",
+    "cancel": "İptal",
+    "start": "Paylaşımı başlat",
+    "tooMany": "Bu klasörde {limit} dosyadan fazlası var, bu yüzden paylaşım başlatılamıyor. Lütfen klasörü bölün.",
+    "empty": "Paylaşılacak dosya yok.",
+    "scanning": "Klasör kontrol ediliyor…",
+    "tabWarn": "Bu sekmeyi kapatırsanız paylaşım durur",
+    "reconnect": "Yeniden bağlan",
+    "paused": "Duraklatıldı",
+    "ownerMenuAria": "Klasör paylaşımı menüsü",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "stop": "Paylaşımı durdur",
+    "confirmStop": "Yüklenen {n} dosya da odadan silinecek. Paylaşım durdurulsun mu?",
+    "otherNetwork": "Bu paylaşım başka bir ağda başlatılmış",
+    "discard": "Paylaşım kaydını sil",
+    "lockOn": "Parola kilidi açıkken klasör paylaşımı kullanılamaz.",
+    "already": "Zaten paylaşılan bir klasör var. Önce onu durdurun.",
+    "failed": "Klasör paylaşımında bir sorun oluştu. Lütfen biraz sonra tekrar deneyin.",
+    "otherTab": "Başka bir sekmede paylaşılıyor"
   }
 }

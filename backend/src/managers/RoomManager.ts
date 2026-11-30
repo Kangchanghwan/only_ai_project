@@ -2,6 +2,7 @@ import { Rooms, RoomData } from '../types';
 import { DeviceInfo } from '../utils/deviceInfo';
 import { StorageService } from '../services/StorageService';
 import { deleteUploadersForRoom } from '../utils/uploaderStore';
+import { clearRoomFolders } from '../utils/folderStore';
 import { isPrivateRoomId } from '../utils/privateRoom';
 import logger from '../utils/logger';
 
@@ -100,6 +101,7 @@ export class RoomManager {
         }
 
         deleteUploadersForRoom(roomId);
+        clearRoomFolders(roomId);
         delete this.rooms[roomId];
     }
 

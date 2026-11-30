@@ -1,11 +1,12 @@
 import { createServer } from 'http';
 import { Server } from 'socket.io';
-import express from 'express';
+import express, { Request, Response } from 'express';
 import multer from 'multer';
 import dotenv from 'dotenv';
-import { RoomManager } from './managers/RoomManager';
+import { RoomManager, SHARED_ROOM_ID } from './managers/RoomManager';
+import { hasPrivateRoomPrefix } from './utils/privateRoom';
 import { setupSocketHandlers } from './handlers/socketHandlers';
-import { ClientToServerEvents, ServerToClientEvents, InterServerEvents, SocketData } from './types';
+import { ExtendedSocket, ClientToServerEvents, ServerToClientEvents, InterServerEvents, SocketData } from './types';
 import logger from './utils/logger';
 import requestLogger from './middleware/requestLogger';
 import errorHandler from './middleware/errorHandler';
@@ -13,7 +14,7 @@ import { getR2Service } from './services/r2Service';
 import { checkFileSize, checkRoomSize, SizeCheckFailure } from './utils/uploadLimits';
 import { registerQuickSendRoutes } from './routes/quickSend';
 import { requireRoomToken } from './middleware/roomAuth';
-import { registerMultipartRoutes, LOCKED_MULTIPART } from './routes/multipart';
+import { registerMultipartRoutes, LOCKED_MULTIPART, NORMAL_MULTIPART } from './routes/multipart';
 import { rejectPrivateRoom } from './middleware/rejectPrivateRoom';
 import { registerLockedRoutes } from './routes/locked';
 import { registerTextRoutes } from './routes/texts';
@@ -23,6 +24,8 @@ import { isPushEnabled } from './services/pushNotifier';
 import { getTextQueue } from './utils/textQueue';
 import { r2TextQueueStore } from './services/textQueueStore';
 import { reservedBytesForRoom } from './utils/multipartStore';
+import { parseFolderInput, recordFolderFile, getFolderOf, removeFolderFile, clearRoomFolders, FolderInput } from './utils/folderStore';
+import { extractClientIp, deriveIpRoomId } from './utils/clientIp';
 import { recordUploader, getUploader, deleteUploader, deleteUploadersForRoom, toSender, Sender } from './utils/uploaderStore';
 import { quotaKeyFromRequest, reserveDailyQuota, releaseDailyQuota, dailyQuotaFailureBody } from './utils/dailyQuota';
 
@@ -120,6 +123,7 @@ setupSocketHandlers(io, roomManager);
 app.get('/health', (_req, res) => {
     res.json({
         status: 'ok',
+        features: ['folder-share'],
         timestamp: new Date().toISOString(),
         totalRooms: roomManager.getTotalRooms(),
         totalUsers: roomManager.getConnectedUserCount()
@@ -153,8 +157,41 @@ const resolveUploader = (roomId: unknown, socketId: unknown): Sender | undefined
     return device ? toSender(device) : undefined;
 };
 
+/**
+ * 업로드 요청의 folder 항목을 검증한다. 폴더 공유는 ip 방(같은 공인 IP 방)에서만 허용한다.
+ * 잘못되면 응답을 보내고 false, 정상이면 true (folders[i]는 입력 raw[i]의 검증 결과, 없으면 undefined)
+ */
+const resolveFolders = (req: Request, res: Response, roomId: unknown, raws: unknown[]): { ok: true; folders: Array<FolderInput | undefined> } | { ok: false } => {
+    const folders: Array<FolderInput | undefined> = [];
+    for (const raw of raws) {
+        const parsed = parseFolderInput(raw);
+        if (!parsed.ok) {
+            res.status(400).json({ error: '폴더 정보가 올바르지 않습니다', code: 'INVALID_FOLDER' });
+            return { ok: false };
+        }
+        folders.push(parsed.folder);
+    }
+    if (folders.some(Boolean) && !isIpRoomRequest(req, roomId)) {
+        res.status(400).json({ error: '폴더 공유는 같은 네트워크 방에서만 사용할 수 있습니다', code: 'FOLDER_SCOPE' });
+        return { ok: false };
+    }
+    return { ok: true, folders };
+};
+
+/** roomId가 요청 소켓(socketId) 또는 요청 IP의 ip 방인지. global·prv- 방과 임의의 방 ID는 거부 */
+const isIpRoomRequest = (req: Request, roomId: unknown): boolean => {
+    if (typeof roomId !== 'string' || roomId === SHARED_ROOM_ID || hasPrivateRoomPrefix(roomId)) return false;
+    const socketId = req.body?.socketId;
+    if (typeof socketId === 'string') {
+        const sock = io.sockets.sockets.get(socketId) as ExtendedSocket | undefined;
+        return !!sock && sock.ipRoomId === roomId && sock.rooms.has(roomId);
+    }
+    const ip = extractClientIp({ headers: req.headers, address: req.socket.remoteAddress });
+    return !!ip && deriveIpRoomId(ip, process.env.ROOM_ID_SECRET || 'dev-insecure-secret') === roomId;
+};
+
 // 멀티파트(조각) 업로드: 100MB 초과 ~ 파일당 한도까지
-registerMultipartRoutes(app, roomIdFromBody, resolveUploader);
+registerMultipartRoutes(app, roomIdFromBody, resolveUploader, NORMAL_MULTIPART, resolveFolders);
 
 // 비밀번호 잠금 업로드(비공개 버킷) + 해제/삭제. R2_LOCKED_BUCKET_NAME이 없으면 503
 registerMultipartRoutes(app, roomIdFromBody, resolveUploader, LOCKED_MULTIPART);
@@ -229,6 +266,9 @@ app.post('/api/r2/presigned-url', rejectPrivateRoom, roomIdFromBody, async (req,
             return;
         }
 
+        const folderCheck = resolveFolders(req, res, roomId, [req.body.folder]);
+        if (!folderCheck.ok) return;
+
         const sizeFailure = await validateUploadSizes(roomId, [size]);
         if (sizeFailure) {
             sendSizeFailure(res, sizeFailure);
@@ -249,6 +289,7 @@ app.post('/api/r2/presigned-url', rejectPrivateRoom, roomIdFromBody, async (req,
 
         const uploader = resolveUploader(roomId, req.body.socketId);
         if (uploader) recordUploader(roomId, result.fileName, uploader);
+        if (folderCheck.folders[0]) recordFolderFile(roomId, result.fileName, folderCheck.folders[0]);
 
         res.json(result);
     } catch (error) {
@@ -290,6 +331,10 @@ app.post('/api/r2/presigned-urls', rejectPrivateRoom, roomIdFromBody, async (req
             return;
         }
 
+        // 파일별 folder가 우선, 없으면 요청 공통 folder를 쓴다
+        const folderCheck = resolveFolders(req, res, roomId, files.map((f: { folder?: unknown }) => f.folder ?? req.body.folder));
+        if (!folderCheck.ok) return;
+
         const sizeFailure = await validateUploadSizes(
             roomId,
             files.map((f: { size?: unknown }) => f.size)
@@ -307,6 +352,7 @@ app.post('/api/r2/presigned-urls', rejectPrivateRoom, roomIdFromBody, async (req
 
         const uploader = resolveUploader(roomId, req.body.socketId);
         if (uploader) targets.forEach((t) => recordUploader(roomId, t.fileName, uploader));
+        targets.forEach((t, i) => { const fo = folderCheck.folders[i]; if (fo) recordFolderFile(roomId, t.fileName, fo); });
 
         logger.info(`[API] 배치 Presigned URL 생성: ${roomId}, ${targets.length}개`);
 
@@ -399,6 +445,14 @@ app.post('/api/r2/upload', upload.single('file'), rejectPrivateRoom, roomIdFromB
             return;
         }
 
+        // multipart form에서는 folder가 JSON 문자열 필드다
+        let rawFolder: unknown = req.body.folder;
+        if (typeof rawFolder === 'string') {
+            try { rawFolder = JSON.parse(rawFolder); } catch { rawFolder = '__invalid__'; }
+        }
+        const folderCheck = resolveFolders(req, res, roomId, [rawFolder]);
+        if (!folderCheck.ok) return;
+
         const quota = reserveDailyQuota(quotaKeyFromRequest(req), file.size);
         if (!quota.ok) {
             res.status(429).json(dailyQuotaFailureBody(quota.remaining));
@@ -416,6 +470,7 @@ app.post('/api/r2/upload', upload.single('file'), rejectPrivateRoom, roomIdFromB
 
         const uploader = resolveUploader(roomId, req.body.socketId);
         if (uploader) recordUploader(roomId, result.fileName, uploader);
+        if (folderCheck.folders[0]) recordFolderFile(roomId, result.fileName, folderCheck.folders[0]);
 
         logger.info(`[API] 직접 업로드 성공: ${roomId}/${generatedFileName}`);
 
@@ -457,7 +512,9 @@ app.get('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
             ...result,
             files: merged.map((f) => {
                 const uploader = getUploader(roomId, f.name);
-                return uploader ? { ...f, uploader } : f;
+                const fo = getFolderOf(roomId, f.name);
+                const withUploader = uploader ? { ...f, uploader } : f;
+                return fo ? { ...withUploader, folder: { id: fo.id, path: fo.path, root: fo.root, status: fo.status } } : withUploader;
             }),
         });
     } catch (error) {
@@ -489,6 +546,7 @@ app.delete('/api/r2/files/:roomId/:fileName', roomIdFromParams, async (req, res)
         const r2Service = getR2Service();
         await r2Service.deleteFile(roomId, fileName);
         deleteUploader(roomId, fileName);
+        removeFolderFile(roomId, fileName);
 
         res.json({ success: true });
     } catch (error) {
@@ -508,6 +566,7 @@ app.delete('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
         const lockedIds = new Set((await r2Service.listLockedFiles(roomId).catch(() => [])).map((l) => l.id));
         const deletedCount = await r2Service.deleteAllFiles(roomId, { includeLocked: false });
         deleteUploadersForRoom(roomId, lockedIds);
+        clearRoomFolders(roomId, lockedIds);
 
         res.json({ success: true, deletedCount });
     } catch (error) {
