@@ -1,0 +1,14 @@
+{
+  "name": "clipshare",
+  "version": "0.0.0",
+  "description": "Clipboard Share terminal client for Linux: end-to-end encrypted file and text transfer, plus an MCP (stdio) server for AI assistants.",
+  "bin": { "clipshare": "clipshare.mjs" },
+  "files": ["clipshare.mjs", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Kangchanghwan/only_ai_project.git", "directory": "cli" },
+  "homepage": "https://www.clipboardapp.org/ways.html?ref=npm",
+  "bugs": { "url": "https://github.com/Kangchanghwan/only_ai_project/issues" },
+  "keywords": ["file transfer", "clipboard", "share", "mcp", "linux", "cli", "e2e encryption", "model context protocol"],
+  "mcpName": "io.github.kangchanghwan/clipshare"
+}

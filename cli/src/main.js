@@ -30,6 +30,7 @@ import { isGroupRoomId } from '../../frontend/src/utils/groupRoom.js'
 import { joinWithCode } from './codejoin.js'
 import { digitsToCode } from '../../frontend/src/utils/codeCore.js'
 import * as svc from './service.js'
+import { runMcp } from './mcp.js'
 
 class Ctx {
   constructor(argv, env, io) {
@@ -484,7 +485,8 @@ export async function main(argv, env = process.env, io = { out: (s) => console.l
       join: cmdJoin, 'join-code': cmdJoinCode, create: cmdCreate, invite: cmdInvite, rooms: cmdRooms, leave: cmdLeave,
       send: cmdSend, text: cmdText, ls: cmdLs, get: cmdGet,
       share: (c) => runLong(c, 'share'), receive: (c) => runLong(c, 'receive'), sync: (c) => runLong(c, 'sync'),
-      service: cmdService
+      service: cmdService,
+      mcp: (c) => runMcp({ env: c.env, err: c.err, run: (a, io) => main(a, c.env, io) })
     }
     const fn = table[ctx.cmd]
     if (!fn) { io.err(ctx.t('unknownCommand', { cmd: ctx.cmd })); return 1 }
