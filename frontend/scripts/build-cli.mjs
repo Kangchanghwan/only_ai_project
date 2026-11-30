@@ -38,4 +38,20 @@ await build({
 })
 fs.copyFileSync(path.join(cli, 'install.sh'), path.join(outDir, 'install.sh'))
 fs.chmodSync(path.join(outDir, 'clipshare.mjs'), 0o755)
+
+// npm 공개용 패키지(dist/npm/): 같은 번들 + package.json(버전은 ua.js 의 VERSION) + README + LICENSE. 기본 출력일 때만 만든다.
+// 확인: cd dist/npm && npm pack --dry-run   (publish 는 소유자 승인 뒤에만)
+if (!process.argv[2]) {
+  const npmDir = path.join(frontend, 'dist', 'npm')
+  fs.mkdirSync(npmDir, { recursive: true })
+  const version = /VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(cli, 'src', 'ua.js'), 'utf8'))?.[1]
+  if (!version) throw new Error('VERSION not found in cli/src/ua.js')
+  const pkg = { ...JSON.parse(fs.readFileSync(path.join(cli, 'npm', 'package.json'), 'utf8')), version }
+  fs.writeFileSync(path.join(npmDir, 'package.json'), `${JSON.stringify(pkg, null, 2)}\n`)
+  fs.copyFileSync(path.join(cli, 'npm', 'README.md'), path.join(npmDir, 'README.md'))
+  fs.copyFileSync(path.join(frontend, '..', 'LICENSE'), path.join(npmDir, 'LICENSE'))
+  fs.copyFileSync(path.join(outDir, 'clipshare.mjs'), path.join(npmDir, 'clipshare.mjs'))
+  fs.chmodSync(path.join(npmDir, 'clipshare.mjs'), 0o755)
+  console.log(`[cli] npm package ${path.relative(process.cwd(), npmDir)} (clipshare@${version})`)
+}
 console.log(`[cli] ${path.relative(process.cwd(), outDir) || '.'}/clipshare.mjs ${(fs.statSync(path.join(outDir, 'clipshare.mjs')).size / 1024).toFixed(0)}KB`)

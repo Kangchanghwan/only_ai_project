@@ -29,6 +29,9 @@ const ko = {
   service install --room <방> (--share|--receive|--sync <폴더>) [--name <이름>] [--print]
   service list | status [이름] | logs [이름] | uninstall [이름]
 
+AI 도구 연결
+  mcp                          MCP(stdio) 서버로 실행 (Claude Desktop·Claude Code 등)
+
 옵션
   --room, -r <이름|ID>   쓸 방 (저장된 방이 하나면 생략)
   --net                  같은 네트워크 방 (보내기·목록·받기만, 저장된 방이 없으면 자동)
@@ -157,6 +160,9 @@ Folders
 Always on (systemd user service)
   service install --room <room> (--share|--receive|--sync <dir>) [--name <name>] [--print]
   service list | status [name] | logs [name] | uninstall [name]
+
+AI tools
+  mcp                          Run as an MCP (stdio) server for Claude Desktop, Claude Code, etc.
 
 Options
   --room, -r <name|id>   Room to use (optional when only one is saved)
