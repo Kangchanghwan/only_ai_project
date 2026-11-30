@@ -6,9 +6,9 @@ describe('i18n 다음엔 더 빨리 안내(nextTime) 문구', () => {
   const keys = ['iosText', 'iosAction', 'installText', 'installAction', 'bookmarkText', 'close']
   const en = locales['./locales/en.json'].default || locales['./locales/en.json']
 
-  it('21개 로케일 모두 nextTime 키가 있고, 영어 원문을 그대로 복사하지 않았다(en 제외)', () => {
+  it('24개 로케일 모두 nextTime 키가 있고, 영어 원문을 그대로 복사하지 않았다(en 제외)', () => {
     const entries = Object.entries(locales)
-    expect(entries.length).toBeGreaterThanOrEqual(21)
+    expect(entries.length).toBeGreaterThanOrEqual(24)
     for (const [path, mod] of entries) {
       const json = mod.default || mod
       for (const key of keys) {

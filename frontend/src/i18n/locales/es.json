@@ -294,8 +294,8 @@
     "more3": "Atajos: Ctrl+V pegar para enviar · Ctrl+Enter enviar el texto escrito · Ctrl+C copiar un archivo seleccionado (⌘ en lugar de Ctrl en Mac)"
   },
   "seo": {
-    "title": "Portapapeles online: comparte texto, imágenes y archivos",
-    "description": "Portapapeles online gratis, sin registro ni apps. Comparte texto, capturas y archivos al instante entre dispositivos en el mismo Wi-Fi. Se borra al salir."
+    "title": "Portapapeles online - pasar archivos del móvil al PC",
+    "description": "Portapapeles online gratis, sin registro ni app. Pasa archivos, fotos y texto del móvil al PC con la misma Wi-Fi, desde el navegador. Se borra todo al salir."
   },
   "landing": {
     "headline": "El portapapeles online entre tu móvil y tu PC",
@@ -410,7 +410,11 @@
     "selectAllHint": "Seleccionar todos los archivos",
     "deselectAllHint": "Deseleccionar todos los archivos",
     "downloadHint": "Descargar los archivos seleccionados en un ZIP (los de más de 200 MB por separado)",
-    "qrCodeHint": "Generar códigos QR de los archivos seleccionados"
+    "qrCodeHint": "Generar códigos QR de los archivos seleccionados",
+    "error": "Se produjo un error",
+    "invalidLink": "Enlace no válido. Por favor verifique la URL.",
+    "pageLoadError": "Se produjo un error al cargar la página.",
+    "backToMain": "Volver a principal"
   },
   "pair": {
     "button": "Conectar en una sala",
@@ -424,11 +428,73 @@
     "checking": "Comprobando",
     "peerChecking": "Esperando al otro",
     "request": {
-      "title": "Solicitud de conexión a sala"
+      "title": "Solicitud de conexión a sala",
+      "body": "Si acepta, ambos comprobarán una imagen que coincida y luego se abrirá una habitación solo para ustedes dos.",
+      "sameNetwork": "Misma red",
+      "otherNetwork": "Red diferente",
+      "decline": "Rechazar",
+      "accept": "Aceptar",
+      "block": "No acepte solicitudes desde este dispositivo en esta visita",
+      "announce": "{name} quiere conectarse en una habitación",
+      "compare": "Aceptar si coinciden, rechazar si no."
     },
     "otherNetworkLine": "Hay {n} más en otras redes",
     "otherNetworkShow": "Ver",
-    "otherNetworkHide": "Ocultar"
+    "otherNetworkHide": "Ocultar",
+    "pending": "esperando que acepten",
+    "unknownDevice": "Dispositivo desconocido",
+    "confirm": {
+      "title": "Comprueba que ambas pantallas muestran las mismas imágenes.",
+      "preparing": "Preparándose…",
+      "waiting": "Esperando el otro dispositivo",
+      "different": "Diferente",
+      "same": "Mismo",
+      "sameInline": "Las imágenes coinciden con {name}",
+      "askSame": "¿Las mismas imágenes que su pantalla?",
+      "doneWaitingAccept": "Confirmado · esperando que acepten",
+      "doneWaitingPeer": "Confirmado · esperando que confirmen"
+    },
+    "connected": "Conectado con {name}",
+    "ended": {
+      "mismatch": "Las imágenes no coincidían, por lo que se canceló la conexión. Por favor inténtalo de nuevo.",
+      "declined": "Rechazaron la solicitud",
+      "cancelled": "Cancelaron la solicitud",
+      "expired": "La solicitud expiró",
+      "peerLeft": "Se fueron, por lo que se canceló la conexión.",
+      "failed": "No se pudo conectar. Por favor inténtalo de nuevo."
+    },
+    "errors": {
+      "COOLDOWN": "Simplemente se negaron. Vuelve a intentarlo en un momento.",
+      "TOO_MANY": "Demasiadas solicitudes en curso",
+      "BLOCKED": "Este dispositivo no acepta solicitudes",
+      "TARGET_NOT_FOUND": "Ese dispositivo ya no está en la lista.",
+      "ALREADY_PAIRED": "Ya conectado a este dispositivo",
+      "RATE_LIMITED": "Demasiadas solicitudes. Vuelve a intentarlo en un momento.",
+      "TIMEOUT": "El servidor no respondió. Por favor inténtalo de nuevo",
+      "generic": "No se pudo enviar la solicitud",
+      "leaveFailed": "No se pudo desconectar. Por favor inténtalo de nuevo",
+      "noRoom": "Esta habitación no está disponible."
+    },
+    "tabTitle": "Habitación con {name}",
+    "stripTitle": "Habitación con {name}",
+    "stripNote": "Los archivos y el texto aquí solo los ven ustedes dos y se cifran automáticamente",
+    "statusOnline": "En línea",
+    "statusLeft": "Izquierda",
+    "leave": "dejar espacio",
+    "leaveConfirmTitle": "¿Salir de esta habitación?",
+    "leaveConfirmBody": "Los archivos y el texto de esta sala desaparecen de esta pantalla. Tendrás que conectarte nuevamente para verlos.",
+    "uploadHint": "Arrastrar y soltar también funciona y se cifra automáticamente",
+    "peerLeftNotice": "terminaron la conexión",
+    "reconnect": "Reconectar",
+    "peerLeftToast": "salieron de la habitacion",
+    "unreadableText": "Texto ilegible",
+    "otherNetworkGroup": "Dispositivos {n} en otras redes",
+    "statusOffline": "Desconectado",
+    "statusConnecting": "Conectando…",
+    "offlineUploadNote": "Pueden recibirlo cuando estén en línea (los archivos se conservan hasta 1 día)",
+    "offlineTextNote": "Puedes enviar mensajes de texto cuando estén en línea.",
+    "expired": "Tu pase de habitación expiró. Por favor conéctate de nuevo",
+    "acceptNote": "Te conectarás una vez que acepten."
   },
   "group": {
     "create": "Crear una sala de grupo",
@@ -586,7 +652,56 @@
     "offConfirmYes": "Quitar",
     "reloadOff": "El bloqueo se quitó al recargar la página. Lo que envíes ahora no estará bloqueado.",
     "reloadRelock": "Bloquear de nuevo",
-    "tag": "Bloqueado"
+    "tag": "Bloqueado",
+    "chipStart": "Bloquear con contraseña",
+    "chipHint": "Al menos 4 caracteres. Para esta sesión, los archivos y el texto que envíe a este espacio se bloquearán en este dispositivo antes de enviarlos. Dígale al destinatario la contraseña por separado.",
+    "apply": "Activar bloqueo",
+    "settingUp": "Configurando…",
+    "passwordPlaceholder": "Contraseña",
+    "passwordTooShort": "La contraseña debe tener al menos {min} caracteres.",
+    "confirmLabel": "Contraseña (opcional)",
+    "confirmPlaceholder": "Dejar vacío para enviar sin candado",
+    "confirmHint": "Si ingresa uno, los archivos y el texto se bloquean en este dispositivo antes de enviarlos, y solo las personas con la contraseña pueden abrirlos. Déjelo vacío y el texto se mantendrá como texto sin formato durante 10 minutos.",
+    "confirmAlreadyLocked": "El bloqueo está activado para todos. Los archivos que envía están bloqueados con su contraseña.",
+    "lockedFile": "archivo bloqueado",
+    "hiddenName": "El nombre del archivo es visible sólo para las personas que conocen la contraseña.",
+    "unlockedHere": "Desbloqueado solo en este dispositivo",
+    "unlock": "Descubrir",
+    "checking": "Comprobando contraseña…",
+    "decrypting": "Descargando y desbloqueando {percent}%",
+    "wrongPassword": "Contraseña incorrecta · {count} intenta salir",
+    "wrongPasswordNoCount": "Contraseña incorrecta.",
+    "lockedOut": "Demasiados intentos equivocados. Este archivo ya no se puede descargar.",
+    "tooLargeForDevice": "Este dispositivo no puede recibir archivos bloqueados de tamaño superior a {size}. Descárguelo en una PC o Chrome para Android.",
+    "progress": {
+      "encrypting": "Cierre",
+      "uploading": "Subiendo"
+    },
+    "errors": {
+      "metaFailed": "No se pudo cargar la información del archivo bloqueado ({status})",
+      "unlockFailed": "No se pudo abrir el archivo bloqueado ({status})",
+      "setFailed": "No se pudo abrir la cerradura. Por favor inténtalo de nuevo.",
+      "notFound": "Archivo no encontrado. Es posible que haya sido eliminado.",
+      "downloadFailed": "Algo salió mal durante la descarga. Por favor inténtalo de nuevo.",
+      "deleteForbidden": "Sólo las personas que conocen la contraseña pueden eliminar este archivo."
+    },
+    "sheetTitle": "Introduce la contraseña",
+    "showPassword": "Espectáculo",
+    "hidePassword": "Esconder",
+    "qrScan": "Escanee para obtener este archivo sin la contraseña",
+    "qrHint": "Este código QR y enlace contienen la clave de este archivo. Cualquiera que los tenga puede descargarlos sin la contraseña, así que muéstraselos sólo al destinatario. Dejan de funcionar una vez que se elimina el archivo o después de un día.",
+    "qrNeedKey": "Desbloquéelo con la contraseña una vez para crear un código QR.",
+    "qrFailed": "No se pudo crear el código QR. Por favor inténtalo de nuevo.",
+    "qrPreparing": "Creando QR…",
+    "link": {
+      "title": "archivo bloqueado",
+      "loading": "Comprobando el archivo…",
+      "done": "Guardado",
+      "again": "Descargar de nuevo",
+      "openApp": "Abrir portapapeles Compartir",
+      "invalid": "Este enlace no es válido. Escanee el código QR nuevamente.",
+      "expired": "Archivo no encontrado. Es posible que haya caducado después de un día o que haya sido eliminado."
+    }
   },
   "roster": {
     "findTitle": "Buscar un dispositivo",
@@ -632,5 +747,16 @@
     "message": "Esta página está en coreano.",
     "link": "Ver en {language} →",
     "dismiss": "Cerrar"
+  },
+  "pwa": {
+    "installLabel": "Instalar aplicación",
+    "installAria": "Instalar como una aplicación",
+    "guideTitle": "Agregar a la pantalla de inicio",
+    "guideBenefit": "Ábrelo directamente desde tu pantalla de inicio, en pantalla completa",
+    "step1Phone": "Toca el botón Compartir en la parte inferior de Safari.",
+    "step1Tablet": "Toca el botón Compartir en la parte superior de Safari.",
+    "step2": "Elija \"Agregar a la pantalla de inicio\"",
+    "step3": "Toca \"Agregar\" en la parte superior derecha.",
+    "close": "Cerca"
   }
 }

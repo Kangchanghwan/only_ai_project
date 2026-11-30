@@ -294,8 +294,8 @@
     "more3": "Kısayollar: Ctrl+V yapıştırıp gönder · Ctrl+Enter yazılan metni gönder · Ctrl+C seçili bir dosyayı kopyala (Mac’te Ctrl yerine ⌘)"
   },
   "seo": {
-    "title": "Online Pano – Telefon ve PC Arasında Metin/Dosya Paylaşımı",
-    "description": "Ücretsiz online pano, kayıt ve uygulama yok. Aynı Wi-Fi'daki cihazlar otomatik bağlanır; metin, ekran görüntüsü ve dosyaları anında paylaşın. Ayrılınca silinir."
+    "title": "Çevrimiçi pano - telefondan bilgisayara dosya aktarımı",
+    "description": "Ücretsiz çevrimiçi pano, üyelik ve uygulama yok. Aynı Wi-Fi'daki telefon ile bilgisayar arasında dosya, fotoğraf ve metin gönderin. Çıkınca her şey silinir."
   },
   "landing": {
     "headline": "Telefonunuz ve PC'niz arasında online pano",
@@ -410,7 +410,11 @@
     "selectAllHint": "Tüm dosyaları seç",
     "deselectAllHint": "Tüm dosyaların seçimini kaldır",
     "downloadHint": "Seçili dosyaları tek ZIP olarak indir (200 MB üstü ayrı)",
-    "qrCodeHint": "Seçili dosyalar için QR kod oluştur"
+    "qrCodeHint": "Seçili dosyalar için QR kod oluştur",
+    "error": "Hata Oluştu",
+    "invalidLink": "Geçersiz bağlantı. Lütfen URL'yi kontrol edin.",
+    "pageLoadError": "Sayfa yüklenirken bir hata oluştu",
+    "backToMain": "Ana Sayfaya Geri Dön"
   },
   "pair": {
     "button": "Odada bağlan",
@@ -424,11 +428,73 @@
     "checking": "Kontrol ediliyor",
     "peerChecking": "Karşı taraf bekleniyor",
     "request": {
-      "title": "Oda bağlantı isteği"
+      "title": "Oda bağlantı isteği",
+      "body": "Kabul ederseniz, ikiniz de fotoğraf eşleşmesini kontrol edeceksiniz, ardından yalnızca ikinize ait bir oda açılacak.",
+      "sameNetwork": "Aynı ağ",
+      "otherNetwork": "Farklı ağ",
+      "decline": "Reddetmek",
+      "accept": "Kabul etmek",
+      "block": "Bu ziyarette bu cihazdan gelen istekleri kabul etme",
+      "announce": "{name} bir odaya bağlanmak istiyor",
+      "compare": "Eşleşiyorsa kabul et, uymuyorsa reddet"
     },
     "otherNetworkLine": "Diğer ağlarda {n} cihaz daha var",
     "otherNetworkShow": "Göster",
-    "otherNetworkHide": "Gizle"
+    "otherNetworkHide": "Gizle",
+    "pending": "Kabul etmelerini bekliyorum",
+    "unknownDevice": "Bilinmeyen cihaz",
+    "confirm": {
+      "title": "Her iki ekranın da aynı resimleri gösterip göstermediğini kontrol edin",
+      "preparing": "Hazırlanıyor…",
+      "waiting": "Diğer cihazı bekliyorum",
+      "different": "Farklı",
+      "same": "Aynı",
+      "sameInline": "Resimler {name} ile eşleşiyor",
+      "askSame": "Ekranlarıyla aynı resimler mi?",
+      "doneWaitingAccept": "Onaylandı · kabul etmeleri bekleniyor",
+      "doneWaitingPeer": "Onaylandı · onaylamaları bekleniyor"
+    },
+    "connected": "{name} ile bağlantılı",
+    "ended": {
+      "mismatch": "Resimler eşleşmediğinden bağlantı iptal edildi. Lütfen tekrar deneyin.",
+      "declined": "Talebi reddettiler",
+      "cancelled": "Talebi iptal ettiler",
+      "expired": "İstek zaman aşımına uğradı",
+      "peerLeft": "Ayrıldılar, bu yüzden bağlantı iptal edildi",
+      "failed": "Bağlantı kurulamadı. Lütfen tekrar deneyin."
+    },
+    "errors": {
+      "COOLDOWN": "Sadece reddettiler. Birazdan tekrar deneyin",
+      "TOO_MANY": "Çok fazla istek devam ediyor",
+      "BLOCKED": "Bu cihaz istekleri kabul etmiyor",
+      "TARGET_NOT_FOUND": "Bu cihaz artık listede yok",
+      "ALREADY_PAIRED": "Bu cihaza zaten bağlıyım",
+      "RATE_LIMITED": "Çok fazla istek var. Birazdan tekrar deneyin",
+      "TIMEOUT": "Sunucu yanıt vermedi. Lütfen tekrar deneyin",
+      "generic": "İstek gönderilemedi",
+      "leaveFailed": "Bağlantı kesilemedi. Lütfen tekrar deneyin",
+      "noRoom": "Bu oda müsait değil"
+    },
+    "tabTitle": "{name}'li oda",
+    "stripTitle": "{name}'li oda",
+    "stripNote": "Buradaki dosyalar ve metinler yalnızca ikiniz tarafından görülür ve otomatik olarak şifrelenir",
+    "statusOnline": "Çevrimiçi",
+    "statusLeft": "Sol",
+    "leave": "Odadan ayrıl",
+    "leaveConfirmTitle": "Bu odadan ayrılmak mı?",
+    "leaveConfirmBody": "Bu odadaki dosyalar ve metinler bu ekrandan kayboluyor. Bunları görmek için tekrar bağlanmanız gerekecek.",
+    "uploadHint": "Sürükle ve bırak da çalışır ve otomatik olarak şifrelenir",
+    "peerLeftNotice": "Bağlantıyı sonlandırdılar",
+    "reconnect": "Yeniden bağlan",
+    "peerLeftToast": "Odayı terk ettiler",
+    "unreadableText": "Okunamayan metin",
+    "otherNetworkGroup": "Diğer ağlardaki {n} cihazları",
+    "statusOffline": "Çevrimdışı",
+    "statusConnecting": "Bağlanıyor…",
+    "offlineUploadNote": "Çevrimiçi olduklarında alabilirler (dosyalar 1 güne kadar saklanır)",
+    "offlineTextNote": "Çevrimiçi olduklarında mesaj gönderebilirsiniz",
+    "expired": "Oda geçiş kartınızın süresi doldu. Lütfen tekrar bağlanın",
+    "acceptNote": "Kabul ettiklerinde bağlanacaksınız"
   },
   "group": {
     "create": "Grup odası oluştur",
@@ -586,7 +652,56 @@
     "offConfirmYes": "Kaldır",
     "reloadOff": "Sayfa yenilenince kilit kalktı. Şimdi göndereceğiniz kilitlenmez.",
     "reloadRelock": "Tekrar kilitle",
-    "tag": "Kilitli"
+    "tag": "Kilitli",
+    "chipStart": "Şifreyle kilitle",
+    "chipHint": "En az 4 karakter. Bu oturumda, bu alana gönderdiğiniz dosyalar ve metinler gönderilmeden önce bu cihazda kilitlenir. Alıcıya şifreyi ayrıca söyleyin.",
+    "apply": "Kilidi aç",
+    "settingUp": "Kuruluyor…",
+    "passwordPlaceholder": "Şifre",
+    "passwordTooShort": "Şifre en az {min} karakterden oluşmalıdır.",
+    "confirmLabel": "Şifre (isteğe bağlı)",
+    "confirmPlaceholder": "Kilitsiz göndermek için boş bırakın",
+    "confirmHint": "Bir şifre girerseniz, dosyalar ve metinler gönderilmeden önce bu cihazda kilitlenir ve bunları yalnızca şifreyi bilen kişiler açabilir. Boş bırakın ve metin 10 dakika boyunca düz metin olarak tutulur.",
+    "confirmAlreadyLocked": "Kilit Herkes için açıktır. Gönderdiğiniz dosyalar şifreniz ile kilitlenir.",
+    "lockedFile": "Kilitli dosya",
+    "hiddenName": "Dosya adı yalnızca şifreyi bilen kişiler tarafından görülebilir",
+    "unlockedHere": "Yalnızca bu cihazda kilit açıldı",
+    "unlock": "Kilidi aç",
+    "checking": "Şifre kontrol ediliyor…",
+    "decrypting": "{percent}%'yi indirme ve kilidini açma",
+    "wrongPassword": "Yanlış şifre · {count} sola doğru dener",
+    "wrongPasswordNoCount": "Yanlış şifre.",
+    "lockedOut": "Çok fazla yanlış deneme. Bu dosya artık indirilemez.",
+    "tooLargeForDevice": "Bu cihaz {size}'den büyük kilitli dosyaları alamaz. Lütfen bir PC'ye veya Android için Chrome'a ​​indirin.",
+    "progress": {
+      "encrypting": "Kilitleme",
+      "uploading": "Yükleniyor"
+    },
+    "errors": {
+      "metaFailed": "Kilitli dosya bilgileri yüklenemedi ({status})",
+      "unlockFailed": "Kilitli dosya açılamadı ({status})",
+      "setFailed": "Kilit açılamadı. Lütfen tekrar deneyin.",
+      "notFound": "Dosya bulunamadı. Silinmiş olabilir.",
+      "downloadFailed": "İndirirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+      "deleteForbidden": "Bu dosyayı yalnızca şifreyi bilen kişiler silebilir."
+    },
+    "sheetTitle": "Şifreyi girin",
+    "showPassword": "Göstermek",
+    "hidePassword": "Saklamak",
+    "qrScan": "Bu dosyayı şifre olmadan almak için tarayın",
+    "qrHint": "Bu QR kodu ve bağlantı, bu dosyanın anahtarını içerir. Bunlara sahip olan herkes şifre olmadan indirebilir, bu nedenle bunları yalnızca alıcıya gösterin. Dosya silindiğinde veya bir gün sonra çalışmayı bırakırlar.",
+    "qrNeedKey": "QR kodu oluşturmak için şifreyle kilidini bir kez açın.",
+    "qrFailed": "QR kodu oluşturulamadı. Lütfen tekrar deneyin.",
+    "qrPreparing": "QR oluşturuluyor…",
+    "link": {
+      "title": "Kilitli dosya",
+      "loading": "Dosya kontrol ediliyor…",
+      "done": "Kaydedildi",
+      "again": "Tekrar indir",
+      "openApp": "Pano Paylaşımını Aç",
+      "invalid": "Bu bağlantı geçerli değil. Lütfen QR kodunu tekrar tarayın.",
+      "expired": "Dosya bulunamadı. Bir gün sonra süresi dolmuş veya silinmiş olabilir."
+    }
   },
   "roster": {
     "findTitle": "Cihaz bul",
@@ -632,5 +747,16 @@
     "message": "Bu sayfa Korece.",
     "link": "{language} olarak görüntüle →",
     "dismiss": "Kapat"
+  },
+  "pwa": {
+    "installLabel": "Uygulamayı yükle",
+    "installAria": "Uygulama olarak yükle",
+    "guideTitle": "Ana Ekrana Ekle",
+    "guideBenefit": "Doğrudan ana ekranınızdan tam ekran açın",
+    "step1Phone": "Safari'nin altındaki Paylaş düğmesine dokunun",
+    "step1Tablet": "Safari'nin üst kısmındaki Paylaş düğmesine dokunun",
+    "step2": "\"Ana Ekrana Ekle\"yi seçin",
+    "step3": "Sağ üstteki \"Ekle\"ye dokunun",
+    "close": "Kapalı"
   }
 }

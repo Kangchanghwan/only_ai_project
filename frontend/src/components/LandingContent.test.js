@@ -8,6 +8,8 @@ import ko from '../i18n/locales/ko.json'
 import en from '../i18n/locales/en.json'
 import ja from '../i18n/locales/ja.json'
 import ru from '../i18n/locales/ru.json'
+import zh from '../i18n/locales/zh.json'
+import vi from '../i18n/locales/vi.json'
 
 const KO_HREFS = [
   '/how-to-use.html',
@@ -148,8 +150,8 @@ describe('LandingContent.vue', () => {
       expect(alt.text()).toBe('このページを日本語で見る')
     })
 
-    it('경로 페이지가 없는 언어(독일어 UI)는 영어 페이지로 안내한다', () => {
-      const { w } = mountWith('de', { messages: { ko, en, de: { app: { title: 'x' } } } })
+    it('경로 페이지가 없는 언어(폴란드어 UI)는 영어 페이지로 안내한다', () => {
+      const { w } = mountWith('pl', { messages: { ko, en, pl: { app: { title: 'x' } } } })
       expect(w.find('[data-testid="landing-alt-link"]').attributes('href')).toBe('/en/')
     })
 
@@ -205,5 +207,14 @@ describe('LandingContent.vue', () => {
     const b = mountWith('ru', { messages: { ko, en, ru } }).w
     expect(hrefs(b).every((h) => h.startsWith('/ru/guide/'))).toBe(true)
     expect(hrefs(b)).toHaveLength(3)
+  })
+
+  it('/zh/ 와 /vi/ 는 가이드 폴더가 없어 가이드 링크를 숨긴다', () => {
+    window.history.replaceState({}, '', '/zh/')
+    const a = mountWith('zh', { messages: { ko, en, zh } }).w
+    expect(hrefs(a)).toHaveLength(0)
+    window.history.replaceState({}, '', '/vi/')
+    const b = mountWith('vi', { messages: { ko, en, vi } }).w
+    expect(hrefs(b)).toHaveLength(0)
   })
 })

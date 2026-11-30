@@ -56,6 +56,96 @@ const RU_KEYWORDS = [
   'без регистрации',
   'аналог Snapdrop'
 ].join(', ')
+const ZH_KEYWORDS = [
+  '在线剪贴板',
+  '剪贴板共享',
+  '手机传文件到电脑',
+  '手机电脑文件传输',
+  '同一Wi-Fi文件传输',
+  '免注册',
+  '无需安装'
+].join(', ')
+const VI_KEYWORDS = [
+  'clipboard online',
+  'chia sẻ clipboard',
+  'chuyển file điện thoại sang máy tính',
+  'gửi file từ điện thoại sang máy tính qua wifi',
+  'chuyển ảnh iPhone sang máy tính',
+  'không cần đăng ký',
+  'không cần cài app'
+].join(', ')
+const ES_KEYWORDS = [
+  'portapapeles online',
+  'compartir portapapeles',
+  'pasar archivos del móvil al PC',
+  'transferir archivos por Wi-Fi',
+  'sin registro',
+  'sin instalar'
+].join(', ')
+const PT_KEYWORDS = [
+  'área de transferência online',
+  'compartilhar área de transferência',
+  'enviar arquivos do celular para o PC',
+  'transferir arquivos por Wi-Fi',
+  'sem cadastro',
+  'sem instalar'
+].join(', ')
+const IT_KEYWORDS = [
+  'appunti online',
+  'condividere appunti',
+  'trasferire file dal telefono al PC',
+  'trasferimento file Wi-Fi',
+  'senza registrazione',
+  'senza app'
+].join(', ')
+const ID_KEYWORDS = [
+  'clipboard online',
+  'berbagi clipboard',
+  'kirim file HP ke laptop',
+  'transfer file lewat Wi-Fi',
+  'tanpa daftar',
+  'tanpa aplikasi'
+].join(', ')
+const DE_KEYWORDS = [
+  'Online-Zwischenablage',
+  'Zwischenablage teilen',
+  'Dateien vom Handy auf den PC',
+  'Dateien per WLAN übertragen',
+  'ohne Anmeldung',
+  'ohne App'
+].join(', ')
+const FR_KEYWORDS = [
+  'presse-papiers en ligne',
+  'partager le presse-papiers',
+  'transférer des fichiers du téléphone au PC',
+  'transfert de fichiers Wi-Fi',
+  'sans inscription',
+  'sans appli'
+].join(', ')
+const TR_KEYWORDS = [
+  'çevrimiçi pano',
+  'pano paylaşımı',
+  'telefondan bilgisayara dosya aktarma',
+  'Wi-Fi ile dosya aktarımı',
+  'üyeliksiz',
+  'uygulamasız'
+].join(', ')
+const HI_KEYWORDS = [
+  'ऑनलाइन क्लिपबोर्ड',
+  'क्लिपबोर्ड शेयर',
+  'फोन से PC में फाइल ट्रांसफर',
+  'Wi-Fi फाइल ट्रांसफर',
+  'बिना साइन-अप',
+  'बिना ऐप'
+].join(', ')
+const TH_KEYWORDS = [
+  'คลิปบอร์ดออนไลน์',
+  'แชร์คลิปบอร์ด',
+  'ส่งไฟล์มือถือไปคอม',
+  'โอนไฟล์ผ่าน Wi-Fi',
+  'ไม่ต้องสมัคร',
+  'ไม่ต้องติดตั้งแอป'
+].join(', ')
 
 const routes = [
   {
@@ -104,6 +194,138 @@ const routes = [
       canonical: 'https://www.clipboardapp.org/ru/',
       headline: 'Онлайн-буфер обмена между вашим телефоном и PC',
       faqFirstQuestion: 'Это правда бесплатно?'
+    }
+  },
+  {
+    path: '/zh/',
+    locale: 'zh',
+    language: 'zh-CN',
+    keywords: ZH_KEYWORDS,
+    expect: {
+      lang: '<html lang="zh"',
+      canonical: 'https://www.clipboardapp.org/zh/',
+      headline: '手机与PC之间的在线剪贴板',
+      faqFirstQuestion: '真的免费吗？'
+    }
+  },
+  {
+    path: '/vi/',
+    locale: 'vi',
+    language: 'vi-VN',
+    keywords: VI_KEYWORDS,
+    expect: {
+      lang: '<html lang="vi"',
+      canonical: 'https://www.clipboardapp.org/vi/',
+      headline: 'Clipboard trực tuyến giữa điện thoại và PC của bạn',
+      faqFirstQuestion: 'Có thực sự miễn phí không?'
+    }
+  },
+  {
+    path: '/es/',
+    locale: 'es',
+    language: 'es-ES',
+    keywords: ES_KEYWORDS,
+    expect: {
+      lang: '<html lang="es"',
+      canonical: 'https://www.clipboardapp.org/es/',
+      headline: "El portapapeles online entre tu móvil y tu PC",
+      faqFirstQuestion: "¿Es realmente gratis?"
+    }
+  },
+  {
+    path: '/pt/',
+    locale: 'pt',
+    language: 'pt-BR',
+    keywords: PT_KEYWORDS,
+    expect: {
+      lang: '<html lang="pt"',
+      canonical: 'https://www.clipboardapp.org/pt/',
+      headline: "A área de transferência online entre seu celular e seu PC",
+      faqFirstQuestion: "É mesmo gratuito?"
+    }
+  },
+  {
+    path: '/it/',
+    locale: 'it',
+    language: 'it-IT',
+    keywords: IT_KEYWORDS,
+    expect: {
+      lang: '<html lang="it"',
+      canonical: 'https://www.clipboardapp.org/it/',
+      headline: "Gli appunti online tra il telefono e il PC",
+      faqFirstQuestion: "È davvero gratuito?"
+    }
+  },
+  {
+    path: '/id/',
+    locale: 'id',
+    language: 'id-ID',
+    keywords: ID_KEYWORDS,
+    expect: {
+      lang: '<html lang="id"',
+      canonical: 'https://www.clipboardapp.org/id/',
+      headline: "Clipboard online antara HP dan PC kamu",
+      faqFirstQuestion: "Apakah benar-benar gratis?"
+    }
+  },
+  {
+    path: '/de/',
+    locale: 'de',
+    language: 'de-DE',
+    keywords: DE_KEYWORDS,
+    expect: {
+      lang: '<html lang="de"',
+      canonical: 'https://www.clipboardapp.org/de/',
+      headline: "Die Online-Zwischenablage zwischen deinem Handy und deinem PC",
+      faqFirstQuestion: "Ist es wirklich kostenlos?"
+    }
+  },
+  {
+    path: '/fr/',
+    locale: 'fr',
+    language: 'fr-FR',
+    keywords: FR_KEYWORDS,
+    expect: {
+      lang: '<html lang="fr"',
+      canonical: 'https://www.clipboardapp.org/fr/',
+      headline: "Le presse-papiers en ligne entre votre mobile et votre PC",
+      faqFirstQuestion: "Est-ce vraiment gratuit?"
+    }
+  },
+  {
+    path: '/tr/',
+    locale: 'tr',
+    language: 'tr-TR',
+    keywords: TR_KEYWORDS,
+    expect: {
+      lang: '<html lang="tr"',
+      canonical: 'https://www.clipboardapp.org/tr/',
+      headline: "Telefonunuz ve PC'niz arasında online pano",
+      faqFirstQuestion: "Gerçekten ücretsiz mi?"
+    }
+  },
+  {
+    path: '/hi/',
+    locale: 'hi',
+    language: 'hi-IN',
+    keywords: HI_KEYWORDS,
+    expect: {
+      lang: '<html lang="hi"',
+      canonical: 'https://www.clipboardapp.org/hi/',
+      headline: "आपके फ़ोन और पीसी के बीच ऑनलाइन क्लिपबोर्ड",
+      faqFirstQuestion: "क्या यह सचमुच मुफ़्त है?"
+    }
+  },
+  {
+    path: '/th/',
+    locale: 'th',
+    language: 'th-TH',
+    keywords: TH_KEYWORDS,
+    expect: {
+      lang: '<html lang="th"',
+      canonical: 'https://www.clipboardapp.org/th/',
+      headline: "คลิปบอร์ดออนไลน์ระหว่างโทรศัพท์และพีซีของคุณ",
+      faqFirstQuestion: "มันฟรีจริงๆเหรอ?"
     }
   }
 ]

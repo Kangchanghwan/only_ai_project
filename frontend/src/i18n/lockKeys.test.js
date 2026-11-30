@@ -9,7 +9,7 @@ const files = readdirSync(dir).filter((f) => f.endsWith('.json'))
 
 describe('잠금 UI 번역 키', () => {
   it('21개 언어 파일이 있다', () => {
-    expect(files).toHaveLength(21)
+    expect(files).toHaveLength(24)
   })
   it.each(files)('%s에 잠금 UI 문구 10개가 비어 있지 않은 문자열로 있다', (f) => {
     const lock = JSON.parse(readFileSync(join(dir, f), 'utf8')).lock
