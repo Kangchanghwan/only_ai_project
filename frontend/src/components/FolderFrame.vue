@@ -16,7 +16,7 @@ const { t } = useI18n()
 const expanded = ref(false)
 
 const lastName = computed(() => props.frame.path[props.frame.path.length - 1])
-const prefix = computed(() => (props.frame.path.length > 1 ? props.frame.path.slice(0, -1).join(' › ') + ' › ' : ''))
+const prefix = computed(() => (props.frame.path.length > 1 ? props.frame.path.slice(0, -1).join(' › ') + ' ›' : ''))
 const visibleItems = computed(() =>
   expanded.value ? props.frame.items : props.frame.items.slice(0, FOLDER_PREVIEW_LIMIT)
 )
@@ -36,18 +36,18 @@ const owner = computed(() => props.frame.folder?.owner || null)
     <div class="absolute left-0 right-0 -top-3 -translate-y-1/2 flex items-center justify-between gap-2 min-w-0 z-[1]" data-testid="folder-frame-title-row">
       <button
         type="button"
-        class="min-w-0 flex items-center bg-surface px-1.5 text-xs text-text-secondary hover:text-ink"
+        class="min-w-0 flex items-center bg-background sm:bg-surface px-1.5 text-xs text-text-secondary hover:text-ink"
         :aria-pressed="allSelected"
         :aria-label="t('folderShare.selectAria', { name: frame.path.join(' › ') })"
         data-testid="folder-frame-title"
         @click="emit('toggle-select', frame)"
       >
-        <span v-if="prefix" class="min-w-0 truncate" data-testid="folder-frame-prefix">{{ prefix }}</span>
-        <span class="shrink-0 max-w-[60%] truncate font-bold text-ink" data-testid="folder-frame-name">{{ lastName }}</span>
+        <span v-if="prefix" class="min-w-0 truncate pr-1" data-testid="folder-frame-prefix">{{ prefix }}</span>
+        <span class="shrink-0 max-w-full truncate font-bold text-ink" data-testid="folder-frame-name">{{ lastName }}</span>
       </button>
       <span
         v-if="frame.showStatus"
-        class="shrink min-w-0 flex items-center gap-1 bg-surface px-1.5 text-xs text-text-secondary"
+        class="shrink min-w-0 flex items-center gap-1 bg-background sm:bg-surface px-1.5 text-xs text-text-secondary"
         :data-status="live ? 'live' : 'offline'"
         data-testid="folder-frame-status"
       >
