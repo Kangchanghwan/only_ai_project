@@ -1,6 +1,6 @@
 # Intent: 화면 전환(#89) 뒤 가이드에 남은 "텍스트 탭" 문구 정정
 
-Author: growth-operator (agent). Status: accepted (1차 11-18, 2차 11-19, 3차 11-21, 4차 11-22, 5차 11-23, 6차 11-24, 7차 11-25 배포, 8차~13차 11-26~11-29 배포, 나머지는 판독 뒤). Created: 2026-11-17. Trigger: 정기 (11-16 피드백 "기능 PR 머지 날 옛 문구 검색" 첫 적용)
+Author: growth-operator (agent). Status: accepted (1차 11-18, 2차 11-19, 3차 11-21, 4차 11-22, 5차 11-23, 6차 11-24, 7차 11-25 배포, 8차~15차 11-26~12-01 배포, 나머지는 판독 뒤). Created: 2026-11-17. Trigger: 정기 (11-16 피드백 "기능 PR 머지 날 옛 문구 검색" 첫 적용)
 
 ## Problem
 owner가 11-17 07:04 화면을 바꿨다(#89: 파일·텍스트 한 목록, 통합 입력 상자 "여기에 입력하거나 파일을 끌어다 놓으세요", 방을 늘 보이는 탭으로; #90 혼자일 때 QR 안내).
@@ -93,3 +93,6 @@ grep "텍스트 탭|Text tab" 0(판독 끝난 페이지 기준). 페이지별 7�
   - 남은 앱 문구(가이드 밖, owner 영역): qrModal.multiHint "선택한 파일들이 자동으로 순차 다운로드됩니다"가 #78 뒤 실제 동작(ZIP·첫 건만 자동)과 다르다 → 피드백으로 보고.
 - 2026-11-30 14차 배포 (auto/20261130-en-copy-paste-wording → master 86165bd, Actions auto-merge 성공, 라이브 "Upload File"·"switch to the Everyone" 0건, "Create a new room" 확인). en/guide/online-clipboard-copy-paste-between-devices 3~5단계(본문·HowTo JSON-LD): 폰은 보내기 상자의 Paste(좁은 화면은 클립보드 아이콘), 파일은 Choose files, 받기는 Copy/Receive·여러 파일은 체크 후 Download ZIP(200MB 넘는 파일은 따로), 다른 네트워크는 ＋ Room → Create a new room 먼저, Everyone 탭은 공개라는 안내. 근거 en.json help.send1·help.receive1·file.chooseFiles·download.downloadHint·landing.faq3a. 0027 28일 판독(11-30) 뒤. dateModified·sitemap 2026-11-30, llms-full.txt 재생성, check-seo 통과, GSC 색인 요청·네이버 수집 요청 완료.
   - 남은 같은 문구: snapdrop(12-01), share-clipboard(12-02), iphone-to-windows(12-03), 0024 묶음 12-04, copy-text 12-06, pc-bang 12-07, android-mac 12-08, galaxy-to-macbook 12-09, en transfer-photos-iphone-to-windows(12-14). 앱 qrModal.multiHint(21개 언어)는 owner 허락(11-29)대로 다음 빈 개선 슬롯.
+- 2026-12-01 15차 배포 (auto/20261201-qr-guide-multi-removed → master 63eba75, Actions auto-merge 성공, 라이브 새 문구 "휴대폰 초대" 확인). owner #3bfa34e(11-30, "하단 바 다중 QR 버튼을 PC 전용 폴더 공유 버튼으로 교체")가 여러 파일 QR 버튼과 MultiFileQRCodeModal·qrModal.multi* 키를 지웠다. 13차(11-29)에 고친 send-file-by-qr-code 4단계가 없는 버튼을 안내하게 돼, 4단계(본문·HowTo JSON-LD)를 "여러 파일은 폰을 연결해 한 번에"로 바꿈: 빈 화면 연결 QR 또는 '휴대폰 초대' → 같은 와이파이면 같은 네트워크 탭, 다른 네트워크면 연결 요청 수락 후 둘만 쓰는 방 → 폰에서 체크·'전체 선택' 후 '다운로드'로 ZIP 하나(200MB 넘는 파일은 따로), 다른 사람 폰에는 파일마다 QR. 메타 설명 4곳 "여러 파일을 한 QR로 묶거나" → "여러 파일은 폰을 연결해 ZIP 하나로 받고", llms.txt 요약 줄, llms-full.txt, dateModified·sitemap lastmod 12-01. 근거: DownloadControls.vue(선택 1개 이상일 때만 '다운로드'), ConnectionCard.vue(다른 기기 0이면 빈 화면 QR, 있으면 '휴대폰 초대'), ko.json roomQr.inviteCard·qrLink.requestBody·download.downloadHint. 측정: 사실 정정이라 따로 판독하지 않음(GSC 28일 기준값 1/59/5.7위).
+  - 앱 qrModal.multiHint 정정 계획(11-29 owner 허락)은 키가 지워져 필요 없어짐.
+  - 남은 같은 문구: snapdrop(0029 판독 끝, 다음 빈 슬롯), share-clipboard(12-02), iphone-to-windows(12-03), 0024 묶음 12-04, copy-text 12-06, pc-bang 12-07, android-mac 12-08, galaxy-to-macbook 12-09, en transfer-photos-iphone-to-windows(12-14).
