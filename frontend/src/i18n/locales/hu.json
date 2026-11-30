@@ -635,6 +635,7 @@
     "dismiss": "Bezárás"
   },
   "folderShare": {
+    "skippedDup": "{n} kihagyva (már a szobában van)",
     "live": "Élő",
     "offline": "Offline",
     "more": "További {n} fájl megjelenítése: {name}",

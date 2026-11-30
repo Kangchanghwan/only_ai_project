@@ -761,6 +761,7 @@
     "close": "Fermer"
   },
   "folderShare": {
+    "skippedDup": "{n} ignoré(s) (déjà dans la salle)",
     "live": "En direct",
     "offline": "Hors ligne",
     "more": "Afficher {n} fichiers de plus dans {name}",

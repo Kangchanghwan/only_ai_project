@@ -2,6 +2,7 @@ import type { Express, RequestHandler, Response } from 'express';
 import { getR2Service } from '../services/r2Service';
 import logger from '../utils/logger';
 import { deleteUploader } from '../utils/uploaderStore';
+import { deleteContentHash } from '../utils/contentHashStore';
 import { quotaKeyFromRequest } from '../utils/dailyQuota';
 import { LOCK_RECORD_SIZE, LOCK_VERSION, isLockId, isVerifier, isDeleteKey } from '../utils/lockFormat';
 import { unlockRemaining } from '../utils/unlockLimiter';
@@ -142,6 +143,7 @@ export function registerLockedRoutes(app: Express, roomAuthFromBody: RequestHand
 
             await r2.deleteLockedFile(roomId, id);
             deleteUploader(roomId, id);
+            deleteContentHash(roomId, id);
             removeFolderFile(roomId, id);
             res.json({ success: true });
         } catch (error) {

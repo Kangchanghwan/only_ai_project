@@ -24,19 +24,20 @@ export function applyFileMessage(message, fileManager) {
         return results.includes('added') ? 'added' : 'updated'
       }
       const { fileName, url, roomId, size, created, sender, folder } = message
+      const hPart = typeof message.h === 'string' && /^[0-9a-f]{64}$/.test(message.h) ? { h: message.h } : {}
       // 폴더 공유로 올라온 파일이면 폴더 정보를 보존한다(없으면 필드 자체를 붙이지 않는다)
       const folderPart = folder && typeof folder === 'object' ? { folder } : {}
       if (message.locked === true) {
         // 잠긴 파일: 공개 URL 없음, fileName은 서버 id, size는 평문 크기
         if (!fileName || !roomId || typeof size !== 'number' || !created) return 'reload'
-        const added = fileManager.addFile({ name: fileName, locked: true, size, created, roomId, ...(sender ? { uploader: sender } : {}), ...folderPart })
+        const added = fileManager.addFile({ name: fileName, locked: true, size, created, roomId, ...(sender ? { uploader: sender } : {}), ...hPart, ...folderPart })
         return added ? 'added' : 'updated'
       }
       if (!fileName || !url || !roomId || typeof size !== 'number' || !created) {
         return 'reload'
       }
       // sender는 서버가 붙인 보낸 사람 (구버전 백엔드는 없음)
-      const added = fileManager.addFile({ name: fileName, url, size, created, roomId, ...(sender ? { uploader: sender } : {}), ...folderPart })
+      const added = fileManager.addFile({ name: fileName, url, size, created, roomId, ...(sender ? { uploader: sender } : {}), ...hPart, ...folderPart })
       return added ? 'added' : 'updated'
     }
 

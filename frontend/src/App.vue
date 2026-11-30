@@ -46,6 +46,7 @@ import { formatSizeMB } from './utils/fileUtils'
 import { socketService } from './services/socketService'
 import { r2Service } from './services/r2Service'
 import { useFolderShare } from './composables/useFolderShare'
+import { roomHashOf } from './utils/contentFingerprint'
 import { FOLDER_SHARE_KEY } from './utils/folderShareContext'
 import { RECEIVE_FOLDER_KEY } from './utils/receiveFolderContext'
 import { useReceiveFolder } from './composables/useReceiveFolder'
@@ -723,6 +724,19 @@ const folderShare = useFolderShare({
     return !!r && r.status !== 'left'
   },
   upload: (files, opts) => uploadFiles(files, opts.scope || 'ip', undefined, { folder: opts.folder, onResult: opts.onResult }),
+  // 내용 지문 (ip 방: 평문 지문, 그룹·1:1 방: 방 열쇠 HMAC). 올릴 때 같은 값을 재사용한다(파일별 메모)
+  contentHash: (file, { scope, roomId }) => roomHashOf(file, contentHashCtx(scope, roomId)),
+  // 방의 현재 파일 중 지문이 있는 것: Map<h, [{fileName, folderId|null}]>
+  roomHashes: (roomId) => {
+    const map = new Map()
+    for (const f of fileManager.files.value) {
+      if (f.roomId !== roomId || !f.h) continue
+      const list = map.get(f.h) || []
+      list.push({ fileName: f.name, folderId: f.folder?.id || null })
+      map.set(f.h, list)
+    }
+    return map
+  },
   deleteFile: async (roomId, name) => {
     await fileManager.deleteFile(roomId, name)
     publishFileDeleted({ name, roomId })
@@ -802,6 +816,13 @@ async function handleUploadFiles(files) {
   await uploadFiles(files)
 }
 
+/** 내용 지문 문맥: global 은 보내지 않고, 비밀번호 잠금이 켜진 ip 방 파일은 평문 지문을 서버에 남기지 않는다 */
+function contentHashCtx(scope, roomId, lock = null) {
+  if (scope === 'global') return { kind: 'global' }
+  if (isPrivateScope(scope)) return { kind: 'prv', hashKey: privateRooms.lockFor(roomId)?.hashKey || null }
+  return lock ? { kind: 'global' } : { kind: 'ip' }
+}
+
 async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
   if (roomManager.roomIds.value.length === 0) return false
 
@@ -856,8 +877,10 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
   const uploadedForMeta = [] // 측정용: 이름·크기만 잠깐 들고 있다가 범주로만 바꿔 보낸다
   const folderBatch = [] // 폴더 공유: 올라간 파일 알림 묶음
 
+  const hashCtx = contentHashCtx(targetScope, targetRoomId, isPrv ? null : lock)
   const summary = await fileManager.uploadFiles(targetRoomId, files, {
     lock,
+    ...(hashCtx.kind === 'global' ? {} : { hashOf: (file) => roomHashOf(file, hashCtx) }),
     ...(folderMode ? { folder: extra.folder } : {}),
     onQueue: (file, handle) => progress.queue(file, handle),
     onStart: (file) => progress.start(file),
@@ -879,12 +902,13 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
             locked: true,
             size: result.size,
             created: result.created,
+            ...(result.h ? { h: result.h } : {}),
             ...(result.ep ? { folder: { id: f.id, ep: result.ep, status: 'live' } } : {})
           })
-          if (uploader) fileManager.addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.ep ? { folder: plainFolder } : {}) })
+          if (uploader) fileManager.addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}), ...(result.ep ? { folder: plainFolder } : {}) })
         } else {
-          folderBatch.push({ fileName: result.fileName, url: result.url, size: result.size, created: result.created, folder: plainFolder })
-          if (uploader) fileManager.addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader })
+          folderBatch.push({ fileName: result.fileName, url: result.url, size: result.size, created: result.created, ...(result.h ? { h: result.h } : {}), folder: plainFolder })
+          if (uploader) fileManager.addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}) })
         }
         progress.complete(file)
         return
@@ -900,6 +924,7 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
               fileName: result.fileName,
               size: result.size,
               created: result.created,
+              ...(result.h ? { h: result.h } : {}),
               roomId: targetRoomId
             }
           : {
@@ -908,6 +933,7 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
               url: result.url,
               size: result.size,
               created: result.created,
+              ...(result.h ? { h: result.h } : {}),
               roomId: targetRoomId
             }, target)
       } catch (error) {
@@ -922,8 +948,8 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
       const uploader = socket.getSelfSender()
       if (uploader) {
         fileManager.addFile(result.locked
-          ? { name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, uploader }
-          : { name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader })
+          ? { name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}) }
+          : { name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}) })
       }
 
       progress.complete(file)

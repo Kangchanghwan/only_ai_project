@@ -1,6 +1,6 @@
 import { reactive } from 'vue'
 import { useLockState } from './useLockState.js'
-import { deriveRoomLock, importRoomSecretKey } from '../utils/pairCrypto.js'
+import { deriveRoomLock, deriveRoomHashKey, importRoomSecretKey } from '../utils/pairCrypto.js'
 import { encryptText, decryptText } from '../utils/privateText.js'
 import { createPrivateRoomStore, createMemoryPrivateRoomStore, ROOM_TTL_MS } from '../utils/privateRoomDb.js'
 import { isGroupRoomId } from '../utils/groupRoom.js'
@@ -42,10 +42,11 @@ function put(rec) {
 async function addRoom({ roomId, peer = null, roomSecret, ticket = null, name = '' }) {
   const secretKey = await importRoomSecretKey(roomSecret)
   const { salt, encKey, verifier, vh } = await deriveRoomLock(secretKey, roomId)
+  const hashKey = await deriveRoomHashKey(secretKey, roomId)
   useLockState().rememberKey(salt, encKey, verifier)
   const group = isGroupRoomId(roomId)
   const roomName = group ? sanitizeRoomName(name) : ''
-  const rec = { roomId, peer, ...(group ? { name: roomName } : {}), ticket, status: 'online', lock: { salt, encKey, vh } }
+  const rec = { roomId, peer, ...(group ? { name: roomName } : {}), ticket, status: 'online', lock: { salt, encKey, vh, hashKey } }
   put(rec)
   const now = Date.now()
   await safe(() => privateRoomStore.save({
@@ -68,6 +69,7 @@ function hydrate(force = false) {
         if (find(r.roomId)) continue
         try {
           const { salt, encKey, verifier, vh } = await deriveRoomLock(r.secretKey, r.roomId)
+          const hashKey = await deriveRoomHashKey(r.secretKey, r.roomId)
           useLockState().rememberKey(salt, encKey, verifier)
           const group = isGroupRoomId(r.roomId)
           const rec = {
@@ -76,7 +78,7 @@ function hydrate(force = false) {
             ...(group ? { name: typeof r.name === 'string' ? r.name : '' } : {}),
             ticket: r.ticket || null,
             status: 'connecting',
-            lock: { salt, encKey, vh }
+            lock: { salt, encKey, vh, hashKey }
           }
           put(rec)
           out.push(rec)

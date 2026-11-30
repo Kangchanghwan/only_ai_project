@@ -339,7 +339,9 @@ export function useFileManager() {
       // 비밀번호 잠금 (useLockState.getLock). 있으면 크기와 상관없이 모든 파일을 잠금 업로드로 보낸다
       lock = null,
       // 폴더 공유: { id, path, root? } 또는 파일별로 그 값을 돌려주는 함수. 없으면 일반 업로드
-      folder: folderOption = null
+      folder: folderOption = null,
+      // 내용 지문: (file) => Promise<64hex|null>. 실패(null)해도 업로드는 진행한다. 없으면 지문 없이 올린다
+      hashOf = null
     } = options
     const folderOf = (file) => {
       const f = typeof folderOption === 'function' ? folderOption(file) : folderOption
@@ -352,6 +354,17 @@ export function useFileManager() {
       const raw = typeof folderOption === 'function' ? folderOption(file) : folderOption
       return { folder: { ...f, root: raw.root || f.path[0], status: 'live' } }
     }
+
+    // 내용 지문은 업로드 시작 전에 계산한다(더 단순한 쪽). 실패는 업로드를 막지 않는다
+    const hashes = new Map()
+    if (hashOf) {
+      for (const file of files) {
+        if (validateFile(file)) continue
+        try { const h = await hashOf(file); if (h) hashes.set(file, h) } catch { /* h 없이 진행 */ }
+      }
+    }
+    const hOf = (file) => hashes.get(file) || null
+    const hPart = (file) => (hOf(file) ? { h: hOf(file) } : {})
 
     pruneStaleUploads() // 24시간 지난 이어올리기 항목 정리
 
@@ -422,7 +435,7 @@ export function useFileManager() {
       try {
         targets = await r2Service.getUploadUrls(
           roomId,
-          small.map(file => ({ fileName: file.name, contentType: file.type || 'application/octet-stream', size: file.size, ...(folderOf(file) ? { folder: folderOf(file) } : {}) }))
+          small.map(file => ({ fileName: file.name, contentType: file.type || 'application/octet-stream', size: file.size, ...(folderOf(file) ? { folder: folderOf(file) } : {}), ...hPart(file) }))
         )
       } catch (err) {
         console.error('[useFileManager] 배치 presign 실패:', err)
@@ -444,6 +457,7 @@ export function useFileManager() {
         const res = await multipartUpload(roomId, file, {
           api: r2Service.multipartApi,
           folder: folderOf(file) || undefined,
+          ...hPart(file),
           signal: handle.controller.signal,
           onCommit: () => { handle.state = 'committed' },
           onProgress: percent => onProgress?.(file, percent),
@@ -463,9 +477,10 @@ export function useFileManager() {
           fileName: res.fileName,
           url: res.fileUrl,
           size: res.size,
-          created: new Date().toISOString()
+          created: new Date().toISOString(),
+          ...hPart(file)
         }
-        addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId, ...folderForList(file) })
+        addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId, ...hPart(file), ...folderForList(file) })
         outcomes.set(file, { result })
         onComplete?.(file, result)
         return result
@@ -538,10 +553,11 @@ export function useFileManager() {
         fileName: target.fileName,
         url: target.fileUrl,
         size: file.size,
-        created: new Date().toISOString()
+        created: new Date().toISOString(),
+        ...hPart(file)
       }
 
-      addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId, ...folderForList(file) })
+      addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId, ...hPart(file), ...folderForList(file) })
       outcomes.set(file, { result })
       onComplete?.(file, result)
       return result
@@ -574,6 +590,7 @@ export function useFileManager() {
         }
         const res = await lockedUpload(roomId, file, lock, {
           ...(ep ? { folder: { id: fo.id, ep } } : {}),
+          ...hPart(file),
           signal: handle.controller.signal,
           onCommit: () => { handle.state = 'committed' },
           onProgress: ({ encPercent, upPercent }) => onProgress?.(file, upPercent, { locked: true, encPercent })
@@ -591,9 +608,10 @@ export function useFileManager() {
           deleteKey: res.deleteKey,
           size: res.size,
           created: new Date().toISOString(),
+          ...hPart(file),
           ...(ep ? { ep } : {})
         }
-        addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId, ...(ep ? folderForList(file) : {}) })
+        addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId, ...hPart(file), ...(ep ? folderForList(file) : {}) })
         outcomes.set(file, { result })
         onComplete?.(file, result)
         return result

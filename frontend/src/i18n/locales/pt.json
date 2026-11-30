@@ -761,6 +761,7 @@
     "close": "Fechar"
   },
   "folderShare": {
+    "skippedDup": "{n} ignorados (já estão na sala)",
     "live": "Ao vivo",
     "offline": "Offline",
     "more": "Mostrar mais {n} arquivos em {name}",

@@ -24,6 +24,8 @@
  *   canStart()                  시작할 수 없는 이유 키(예: 잠금 켜짐) 또는 null
  *   getDailyRemaining()         오늘 남은 업로드 한도(바이트) 또는 null(모름)
  *   fetchFeatures()             백엔드 /health 의 features 배열 (실패하면 빈 배열). 'folder-share' 가 없으면 메뉴를 숨긴다
+ *   contentHash(file, {scope, roomId})  내용 지문 h (64 hex) 또는 null. 계산 실패·global 이면 null → 거르지 않고 올린다
+ *   roomHashes(roomId)          방의 현재 파일 지문 Map<h, Array<{fileName, folderId|null}>>. 같은 h 가 다른 출처에 있으면 올리지 않는다
  *   track(name, params)         GA4 (파일명 같은 개인정보는 넣지 않는다)
  *   pick / scan / watch / genId 테스트용 교체 지점
  */
@@ -87,6 +89,8 @@ export function useFolderShare(deps = {}) {
   /** 공유를 시작한 범위 ('ip' | 'prv:...') */
   const shareScope = ref('')
   const count = ref(0)
+  /** 방에 이미 같은 내용이 있어(다른 출처) 올리지 않고 건너뛴 파일 수 */
+  const skippedDup = ref(0)
   const busy = ref(false)
   const uploadedCount = computed(() => count.value)
 
@@ -127,7 +131,31 @@ export function useFolderShare(deps = {}) {
 
   const sigOf = (file) => `${file.size}:${file.lastModified}`
   const setError = (code) => { error.value = code; if (code) track('folder_share_error', { code }) }
-  const syncCount = () => { count.value = Object.keys(entries).length }
+  const syncCount = () => {
+    count.value = Object.values(entries).filter((e) => !e.skipped).length
+    skippedDup.value = Object.values(entries).filter((e) => e.skipped).length
+  }
+
+  /**
+   * 올리기 전에 방에 같은 내용(지문)이 이미 있고 그 중 하나라도 내 폴더가 올린 게 아니면 건너뛸 항목으로 가른다.
+   * 백엔드가 'content-hash' 를 모르거나 지문을 못 구하면 거르지 않는다(기존 동작).
+   */
+  async function splitDuplicates(items) {
+    if (!features.value.includes('content-hash') || !deps.contentHash || !deps.roomHashes) return { send: items, dup: [] }
+    let room
+    try { room = deps.roomHashes(roomId.value) } catch { return { send: items, dup: [] } }
+    if (!room || room.size === 0) return { send: items, dup: [] }
+    const send = []
+    const dup = []
+    for (const it of items) {
+      let h = null
+      try { h = await deps.contentHash(it.file, { scope: shareScope.value || 'ip', roomId: roomId.value }) } catch { h = null }
+      const hit = h ? room.get(h) : null
+      if (hit && hit.some((x) => x.folderId !== folderId.value)) dup.push(it)
+      else send.push(it)
+    }
+    return { send, dup }
+  }
 
   /** 이 방(ip)에서 쓸 수 있는 범위인지: 'ok' | 'global' | 'private' | 'off' */
   function scopeAvailability(scope) {
@@ -142,8 +170,15 @@ export function useFolderShare(deps = {}) {
   async function persist() {}
 
   /** 파일 목록을 50개씩 올린다. 올라간 것은 매니페스트에 기록. 올라간 파일 수를 돌려준다 */
-  async function uploadItems(items) {
+  async function uploadItems(allItems) {
     let ok = 0
+    const { send: items, dup } = await splitDuplicates(allItems)
+    for (const it of dup) {
+      // 다시 계산하지 않도록 기록한다. 그 파일이 바뀌면(size/lastModified) diffFolder 가 다시 판단하게 한다
+      entries[it.relPath] = { size: it.file.size, lastModified: it.file.lastModified, skipped: true }
+      failures.delete(it.relPath)
+    }
+    if (dup.length) syncCount()
     for (let i = 0; i < items.length; i += PRESIGN_BATCH) {
       const chunk = items.slice(i, i + PRESIGN_BATCH)
       const byFile = new Map()
@@ -382,7 +417,7 @@ export function useFolderShare(deps = {}) {
       for (const item of result.entries) lastSeen.set(item.relPath, sigOf(item.file))
 
       if (stable.length) {
-        const oldNames = stable.filter((it) => entries[it.relPath]).map((it) => ({ relPath: it.relPath, fileName: entries[it.relPath].fileName }))
+        const oldNames = stable.filter((it) => entries[it.relPath]?.fileName).map((it) => ({ relPath: it.relPath, fileName: entries[it.relPath].fileName }))
         await uploadItems(stable)
         // 새 파일이 올라간 뒤 이전 버전을 지운다
         const stale = oldNames.filter((o) => entries[o.relPath] && entries[o.relPath].fileName !== o.fileName).map((o) => o.fileName)
@@ -390,7 +425,7 @@ export function useFolderShare(deps = {}) {
       }
       // 폴더가 한도를 넘어 일부만 읽었으면 지우지 않는다(안 읽은 파일을 사라진 것으로 오해하지 않게)
       if (remove.length && !result.overLimit) {
-        await deleteMany(remove.map((r) => r.fileName))
+        await deleteMany(remove.filter((r) => r.fileName).map((r) => r.fileName))
         for (const r of remove) delete entries[r.relPath]
         syncCount()
         await persist()
@@ -420,6 +455,7 @@ export function useFolderShare(deps = {}) {
       const names = await deps.listServerNames(roomId.value)
       let lost = 0
       for (const [rel, e] of Object.entries(entries)) {
+        if (e.skipped) continue
         if (!names.has(e.fileName)) { delete entries[rel]; lost += 1 }
       }
       if (lost) {
@@ -469,6 +505,7 @@ export function useFolderShare(deps = {}) {
     root,
     features,
     count: uploadedCount,
+    skippedDup,
     busy,
     // 동작
     scopeAvailability,

@@ -635,6 +635,7 @@
     "dismiss": "Zavřít"
   },
   "folderShare": {
+    "skippedDup": "Přeskočeno {n} (už jsou v místnosti)",
     "live": "Živě",
     "offline": "Offline",
     "more": "Zobrazit dalších {n} souborů ve složce {name}",

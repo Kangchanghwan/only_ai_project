@@ -26,6 +26,7 @@ import { r2TextQueueStore } from './services/textQueueStore';
 import { reservedBytesForRoom } from './utils/multipartStore';
 import { parseFolderInput, recordFolderFile, getFolderOf, removeFolderFile, clearRoomFolders, FolderInput } from './utils/folderStore';
 import { extractClientIp, deriveIpRoomId } from './utils/clientIp';
+import { recordContentHash, getContentHash, deleteContentHash, deleteContentHashesForRoom } from './utils/contentHashStore';
 import { recordUploader, getUploader, deleteUploader, deleteUploadersForRoom, toSender, Sender } from './utils/uploaderStore';
 import { quotaKeyFromRequest, reserveDailyQuota, releaseDailyQuota, dailyQuotaFailureBody } from './utils/dailyQuota';
 
@@ -123,7 +124,7 @@ setupSocketHandlers(io, roomManager);
 app.get('/health', (_req, res) => {
     res.json({
         status: 'ok',
-        features: ['folder-share', 'folder-share-private'],
+        features: ['folder-share', 'folder-share-private', 'content-hash'],
         timestamp: new Date().toISOString(),
         totalRooms: roomManager.getTotalRooms(),
         totalUsers: roomManager.getConnectedUserCount()
@@ -297,6 +298,7 @@ app.post('/api/r2/presigned-url', rejectPrivateRoom, roomIdFromBody, async (req,
 
         const uploader = resolveUploader(roomId, req.body.socketId);
         if (uploader) recordUploader(roomId, result.fileName, uploader);
+        recordContentHash(roomId, result.fileName, req.body.h);
         if (folderCheck.folders[0]) recordFolderFile(roomId, result.fileName, folderCheck.folders[0]);
 
         res.json(result);
@@ -360,6 +362,7 @@ app.post('/api/r2/presigned-urls', rejectPrivateRoom, roomIdFromBody, async (req
 
         const uploader = resolveUploader(roomId, req.body.socketId);
         if (uploader) targets.forEach((t) => recordUploader(roomId, t.fileName, uploader));
+        targets.forEach((t, i) => { recordContentHash(roomId, t.fileName, (files[i] as { h?: unknown })?.h); });
         targets.forEach((t, i) => { const fo = folderCheck.folders[i]; if (fo) recordFolderFile(roomId, t.fileName, fo); });
 
         logger.info(`[API] 배치 Presigned URL 생성: ${roomId}, ${targets.length}개`);
@@ -478,6 +481,7 @@ app.post('/api/r2/upload', upload.single('file'), rejectPrivateRoom, roomIdFromB
 
         const uploader = resolveUploader(roomId, req.body.socketId);
         if (uploader) recordUploader(roomId, result.fileName, uploader);
+        recordContentHash(roomId, result.fileName, req.body.h);
         if (folderCheck.folders[0]) recordFolderFile(roomId, result.fileName, folderCheck.folders[0]);
 
         logger.info(`[API] 직접 업로드 성공: ${roomId}/${generatedFileName}`);
@@ -521,7 +525,8 @@ app.get('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
             files: merged.map((f) => {
                 const uploader = getUploader(roomId, f.name);
                 const fo = getFolderOf(roomId, f.name);
-                const withUploader = uploader ? { ...f, uploader } : f;
+                const h = getContentHash(roomId, f.name);
+                const withUploader = { ...f, ...(uploader ? { uploader } : {}), ...(h ? { h } : {}) };
                 if (!fo) return withUploader;
                 // prv 방은 암호화된 경로(ep)·루트(er)만 있다
                 const folder = fo.ep !== undefined
@@ -559,6 +564,7 @@ app.delete('/api/r2/files/:roomId/:fileName', roomIdFromParams, async (req, res)
         const r2Service = getR2Service();
         await r2Service.deleteFile(roomId, fileName);
         deleteUploader(roomId, fileName);
+        deleteContentHash(roomId, fileName);
         removeFolderFile(roomId, fileName);
 
         res.json({ success: true });
@@ -579,6 +585,7 @@ app.delete('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
         const lockedIds = new Set((await r2Service.listLockedFiles(roomId).catch(() => [])).map((l) => l.id));
         const deletedCount = await r2Service.deleteAllFiles(roomId, { includeLocked: false });
         deleteUploadersForRoom(roomId, lockedIds);
+        deleteContentHashesForRoom(roomId, lockedIds);
         clearRoomFolders(roomId, lockedIds);
 
         res.json({ success: true, deletedCount });

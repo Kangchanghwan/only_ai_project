@@ -761,6 +761,7 @@
     "dismiss": "닫기"
   },
   "folderShare": {
+    "skippedDup": "방에 이미 있어 건너뜀 {n}개",
     "live": "실시간",
     "offline": "오프라인",
     "more": "{name}의 파일 {n}개 더 보기",

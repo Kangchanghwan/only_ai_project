@@ -18,6 +18,7 @@
  *   track(name, params)
  */
 import { ref, computed, watch } from 'vue'
+import { computeFingerprint } from '../utils/contentFingerprintCore.js'
 
 export const RECEIVE_CONCURRENCY = 3
 export const RECEIVE_MAX_TRY = 3
@@ -110,6 +111,15 @@ export function useReceiveFolder(deps = {}) {
     }
   }
 
+  /** dir 안 name 파일이 blob 과 내용까지 같은지 (읽을 수 없으면 false) */
+  async function sameFileExists(dir, name, blob) {
+    try {
+      const existing = await (await dir.getFileHandle(name)).getFile()
+      if (existing.size !== blob.size) return false
+      return (await computeFingerprint(existing)) === (await computeFingerprint(blob))
+    } catch { return false }
+  }
+
   async function chooseName(dir, dirParts, name, key) {
     const prev = written.get(key)
     const base = [...dirParts, name].join('/')
@@ -139,6 +149,13 @@ export function useReceiveFolder(deps = {}) {
     const parts = Array.isArray(f.folder?.path) ? f.folder.path.map(sanitizeSegment) : []
     const safeName = sanitizeSegment(name)
     const dir = await dirOf(parts)
+    // 같은 이름에 내용이 똑같은 파일이 이미 있으면(내 폴더를 공유하면서 받는 경우 등) 복사본 "(1)" 을 만들지 않는다
+    if (await sameFileExists(dir, safeName, blob)) {
+      const same = [...parts, safeName].join('/')
+      written.set(key, same)
+      usedPaths.add(same)
+      return
+    }
     const finalName = await chooseName(dir, parts, safeName, key)
     if (myEpoch !== epoch) return
     const handle = await dir.getFileHandle(finalName, { create: true })
