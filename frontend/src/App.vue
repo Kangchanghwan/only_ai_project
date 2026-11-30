@@ -1042,7 +1042,8 @@ async function handleEditFile(file) {
   const { createEditRoomHooks } = await import('./services/editRoom.js')
   editSheet.value = {
     file,
-    scope: scopeForRoom(file.roomId),
+    // 공유 범위('prv:<roomId>')를 넘긴다. App 의 scopeForRoom 은 알림 대상(roomId 그대로)이라 그룹·1:1 방 저장이 실패했다
+    scope: roomManager.scopeForRoom(file.roomId),
     nameHint: file.locked ? (lockState.nameFor(file.roomId, file.name) || '') : file.name,
     hooks: createEditRoomHooks({
       lockState,
