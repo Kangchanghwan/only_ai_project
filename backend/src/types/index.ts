@@ -93,6 +93,7 @@ export interface ClientToServerEvents {
     ) => void;
     /** 폴더 공유자 등록 (ip 방 전용). 성공하면 방에 { type: 'folder-status', folderId, status: 'live' }가 message로 나간다 */
     'folder-register': (payload: { roomId: string; folderId: string; root: string }, callback?: (res: { success: boolean }) => void) => void;
+    'folder-unregister': (payload: { roomId: string; folderId: string }, callback?: (res: { success: boolean }) => void) => void;
     /** 도착 알림 기기 ID 묶기 (접속 중인 기기에는 푸시를 보내지 않는다) */
     'push:bind': (payload: { pid: string }) => void;
 }

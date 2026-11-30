@@ -779,19 +779,7 @@
     "tooMany": "Esta pasta tem mais de {limit} arquivos, então o compartilhamento não pode começar. Divida-a em pastas menores.",
     "empty": "Não há arquivos para compartilhar.",
     "scanning": "Verificando a pasta…",
-    "tabWarn": "O compartilhamento para se você fechar esta aba",
-    "reconnect": "Reconectar",
-    "paused": "Pausado",
-    "ownerMenuAria": "Menu de compartilhamento de pasta",
-    "pause": "Pausar",
-    "resume": "Retomar",
-    "stop": "Parar de compartilhar",
-    "confirmStop": "Os {n} arquivos enviados também serão removidos da sala. Parar de compartilhar?",
-    "otherNetwork": "Este compartilhamento foi iniciado em outra rede",
-    "discard": "Limpar registro de compartilhamento",
     "lockOn": "Não é possível compartilhar pastas com o bloqueio por senha ativado.",
-    "already": "Já há uma pasta sendo compartilhada. Pare-a primeiro.",
-    "failed": "Algo deu errado no compartilhamento da pasta. Tente de novo daqui a pouco.",
-    "otherTab": "Compartilhando em outra aba"
+    "failed": "Algo deu errado no compartilhamento da pasta. Tente de novo daqui a pouco."
   }
 }

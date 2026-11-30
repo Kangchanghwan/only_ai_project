@@ -779,19 +779,7 @@
     "tooMany": "Thư mục có hơn {limit} tệp nên không thể bắt đầu chia sẻ. Hãy chia nhỏ thư mục.",
     "empty": "Không có tệp nào để chia sẻ.",
     "scanning": "Đang kiểm tra thư mục…",
-    "tabWarn": "Đóng tab này thì việc chia sẻ sẽ dừng",
-    "reconnect": "Kết nối lại",
-    "paused": "Đã tạm dừng",
-    "ownerMenuAria": "Menu chia sẻ thư mục",
-    "pause": "Tạm dừng",
-    "resume": "Tiếp tục",
-    "stop": "Dừng chia sẻ",
-    "confirmStop": "{n} tệp đã tải lên cũng sẽ bị xóa khỏi phòng. Dừng chia sẻ?",
-    "otherNetwork": "Lượt chia sẻ này được bắt đầu ở mạng khác",
-    "discard": "Xóa bản ghi chia sẻ",
     "lockOn": "Không thể chia sẻ thư mục khi đang bật khóa mật khẩu.",
-    "already": "Đã có một thư mục đang được chia sẻ. Hãy dừng nó trước.",
-    "failed": "Chia sẻ thư mục gặp sự cố. Vui lòng thử lại sau ít phút.",
-    "otherTab": "Đang chia sẻ ở tab khác"
+    "failed": "Chia sẻ thư mục gặp sự cố. Vui lòng thử lại sau ít phút."
   }
 }

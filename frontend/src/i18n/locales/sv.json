@@ -653,19 +653,7 @@
     "tooMany": "Mappen har fler än {limit} filer, så delningen kan inte starta. Dela upp den.",
     "empty": "Det finns inga filer att dela.",
     "scanning": "Kontrollerar mappen…",
-    "tabWarn": "Delningen stoppar om du stänger den här fliken",
-    "reconnect": "Anslut igen",
-    "paused": "Pausad",
-    "ownerMenuAria": "Meny för mappdelning",
-    "pause": "Pausa",
-    "resume": "Fortsätt",
-    "stop": "Sluta dela",
-    "confirmStop": "De {n} uppladdade filerna tas också bort från rummet. Vill du sluta dela?",
-    "otherNetwork": "Den här delningen startades på ett annat nätverk",
-    "discard": "Rensa delningspost",
     "lockOn": "Mappdelning går inte att använda när lösenordslåset är på.",
-    "already": "En mapp delas redan. Stoppa den först.",
-    "failed": "Något gick fel med mappdelningen. Försök igen om en stund.",
-    "otherTab": "Delas i en annan flik"
+    "failed": "Något gick fel med mappdelningen. Försök igen om en stund."
   }
 }

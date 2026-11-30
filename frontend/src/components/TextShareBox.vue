@@ -50,18 +50,17 @@ const folderMenuOn = computed(() => !!folderShare && !!folderShare.enabled?.valu
 const folderMenuOpen = ref(false)
 const folderMenuRef = ref(null)
 const folderAvail = computed(() => (folderShare ? folderShare.scopeAvailability(props.scope) : 'off'))
-const folderBusy = computed(() => !!folderShare && folderShare.state.value !== 'idle')
+// 고르는 중·확인 중일 때만 막는다. 공유 중이면 다른 폴더를 고를 수 있고, 시작하면 이전 공유는 끝난다
+const folderBusy = computed(() => !!folderShare && (folderShare.state.value === 'scanning' || folderShare.state.value === 'pending'))
 const folderReason = computed(() => {
   if (folderAvail.value === 'global') return t('folderShare.reasonGlobal')
   if (folderAvail.value === 'private') return t('folderShare.reasonPrivate')
-  if (folderBusy.value) return t('folderShare.already')
   return ''
 })
 const folderErrorText = computed(() => {
   const code = folderShare?.error.value
   if (!code || code === 'TOO_MANY') return '' // 개수 초과는 확인 묶음 안에서 알린다
   if (code === 'LOCK_ON') return t('folderShare.lockOn')
-  if (code === 'ALREADY') return t('folderShare.already')
   return t('folderShare.failed')
 })
 function onDocClick(e) {

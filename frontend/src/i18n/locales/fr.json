@@ -779,19 +779,7 @@
     "tooMany": "Ce dossier contient plus de {limit} fichiers, le partage ne peut pas démarrer. Veuillez le diviser.",
     "empty": "Aucun fichier à partager.",
     "scanning": "Vérification du dossier…",
-    "tabWarn": "Le partage s’arrête si vous fermez cet onglet",
-    "reconnect": "Reconnecter",
-    "paused": "En pause",
-    "ownerMenuAria": "Menu du partage de dossier",
-    "pause": "Mettre en pause",
-    "resume": "Reprendre",
-    "stop": "Arrêter le partage",
-    "confirmStop": "Les {n} fichiers envoyés seront aussi supprimés de la salle. Arrêter le partage ?",
-    "otherNetwork": "Ce partage a été lancé depuis un autre réseau",
-    "discard": "Effacer l’historique du partage",
     "lockOn": "Le partage de dossier est indisponible quand le verrouillage par mot de passe est activé.",
-    "already": "Un dossier est déjà partagé. Arrêtez-le d’abord.",
-    "failed": "Un problème est survenu pendant le partage du dossier. Réessayez dans un instant.",
-    "otherTab": "Partage en cours dans un autre onglet"
+    "failed": "Un problème est survenu pendant le partage du dossier. Réessayez dans un instant."
   }
 }

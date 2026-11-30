@@ -653,19 +653,7 @@
     "tooMany": "Folderul are peste {limit} fișiere, deci partajarea nu poate începe. Împarte-l în mai multe foldere.",
     "empty": "Nu există fișiere de partajat.",
     "scanning": "Se verifică folderul…",
-    "tabWarn": "Partajarea se oprește dacă închizi această filă",
-    "reconnect": "Reconectează",
-    "paused": "În pauză",
-    "ownerMenuAria": "Meniul partajării de folder",
-    "pause": "Pauză",
-    "resume": "Reia",
-    "stop": "Oprește partajarea",
-    "confirmStop": "Cele {n} fișiere încărcate vor fi șterse și din cameră. Oprești partajarea?",
-    "otherNetwork": "Această partajare a fost începută pe altă rețea",
-    "discard": "Șterge înregistrarea partajării",
     "lockOn": "Partajarea de foldere nu poate fi folosită cât timp blocarea cu parolă este activă.",
-    "already": "Un folder este deja partajat. Oprește-l mai întâi.",
-    "failed": "A apărut o problemă la partajarea folderului. Încearcă din nou peste puțin timp.",
-    "otherTab": "Se partajează în altă filă"
+    "failed": "A apărut o problemă la partajarea folderului. Încearcă din nou peste puțin timp."
   }
 }

@@ -779,19 +779,7 @@
     "tooMany": "Folder ini berisi lebih dari {limit} file, jadi berbagi tidak bisa dimulai. Pecah dulu foldernya.",
     "empty": "Tidak ada file untuk dibagikan.",
     "scanning": "Memeriksa folder…",
-    "tabWarn": "Berbagi berhenti jika tab ini ditutup",
-    "reconnect": "Hubungkan lagi",
-    "paused": "Dijeda",
-    "ownerMenuAria": "Menu berbagi folder",
-    "pause": "Jeda",
-    "resume": "Lanjutkan",
-    "stop": "Hentikan berbagi",
-    "confirmStop": "{n} file yang sudah diunggah juga akan dihapus dari ruang. Hentikan berbagi?",
-    "otherNetwork": "Berbagi ini dimulai di jaringan lain",
-    "discard": "Hapus catatan berbagi",
     "lockOn": "Berbagi folder tidak bisa dipakai saat kunci sandi aktif.",
-    "already": "Sudah ada folder yang sedang dibagikan. Hentikan dulu.",
-    "failed": "Terjadi masalah saat berbagi folder. Coba lagi sebentar lagi.",
-    "otherTab": "Sedang dibagikan di tab lain"
+    "failed": "Terjadi masalah saat berbagi folder. Coba lagi sebentar lagi."
   }
 }

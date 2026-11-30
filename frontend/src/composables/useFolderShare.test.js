@@ -22,6 +22,7 @@ function makeEnv(over = {}) {
     uploaded: [],
     deleted: [],
     registered: [],
+    unregistered: [],
     serverNames: new Set(),
     counter: 0,
     overLimit: false,
@@ -40,8 +41,9 @@ function makeEnv(over = {}) {
     },
     getScope: () => env.scope,
     getIpRoomId: () => env.ipRoom,
-    pick: vi.fn(async () => handle),
+    pick: vi.fn(async () => { if (env.pickMode === 'null') return null; if (env.pickMode === 'throw') throw new Error('x'); return handle }),
     scan: vi.fn(async () => {
+      if (env.scanError) { const e = new Error('x'); e.name = env.scanError; throw e }
       const entries = toEntries()
       return { entries, excluded: 2, excludedNames: ['.env', '~$a'], overLimit: env.overLimit, totalBytes: entries.reduce((s, e) => s + e.file.size, 0) }
     }),
@@ -59,6 +61,7 @@ function makeEnv(over = {}) {
     deleteFile: vi.fn(async (roomId, name) => { env.deleted.push(name); env.serverNames.delete(name) }),
     listServerNames: vi.fn(async () => new Set(env.serverNames)),
     register: vi.fn(async (p) => { env.registered.push(p) }),
+    unregister: vi.fn((p) => { env.unregistered.push(p) }),
     canStart: () => null,
     getDailyRemaining: () => null,
     track: vi.fn()
@@ -106,7 +109,6 @@ describe('useFolderShare 시작', () => {
     expect(env.uploaded.every((u) => u.roomId === ROOM)).toBe(true)
     expect(fs.state.value).toBe('live')
     expect(fs.count.value).toBe(2)
-    expect(env.stored.entries['sub/b.txt'].fileName).toBe('stored-2')
     expect(env.deps.track).toHaveBeenCalledWith('folder_share_start', { files: 2, bytes: 30 })
   })
 
@@ -157,12 +159,63 @@ describe('useFolderShare 시작', () => {
     expect(fs.state.value).toBe('idle')
   })
 
-  it('이미 공유 중이면 두 번째는 시작하지 않는다', async () => {
+  it('공유 중에도 begin 으로 새 폴더를 고를 수 있다(고르는 동안 이전 감시는 멈춘다)', async () => {
     const env = makeEnv()
     const fs = useFolderShare(env.deps)
     await startShare(fs)
+    expect(await fs.begin()).toBe(true)
+    expect(fs.state.value).toBe('pending')
+    expect(env.stopWatch).toHaveBeenCalled()
+    expect(env.unregistered).toEqual([])
+  })
+
+  it('공유 중 새 폴더 선택 → confirm 하면 이전 공유는 unregister 로 끝나고 파일은 지우지 않는다', async () => {
+    const env = makeEnv()
+    const ids = ['FirstId000001', 'SecondId00002']
+    env.deps.genId = () => ids.shift()
+    const fs = useFolderShare(env.deps)
+    await startShare(fs)
+    expect(await fs.begin()).toBe(true)
+    expect(await fs.confirm()).toBe(true)
+    expect(env.unregistered).toEqual([{ roomId: ROOM, folderId: 'FirstId000001' }])
+    expect(env.deps.track).toHaveBeenCalledWith('folder_share_stop', {})
+    expect(env.deps.deleteFile).not.toHaveBeenCalled()
+    expect(fs.state.value).toBe('live')
+    expect(fs.folderId.value).toBe('SecondId00002')
+  })
+
+  it('공유 중 새 폴더 선택 → cancel 하면 이전 공유가 live 로 이어진다', async () => {
+    const env = makeEnv()
+    const fs = useFolderShare(env.deps)
+    await startShare(fs)
+    await fs.begin()
+    fs.cancel()
+    expect(fs.state.value).toBe('live')
+    expect(fs.folderId.value).toBe('AbCdEfGhIj12')
+    expect(env.unregistered).toEqual([])
+    expect(env.deps.watch).toHaveBeenCalledTimes(2)
+  })
+
+  it('공유 중 폴더 선택창을 취소하거나 실패해도 이전 공유가 live 로 이어진다', async () => {
+    const env = makeEnv()
+    const fs = useFolderShare(env.deps)
+    await startShare(fs)
+    env.pickMode = 'null'
     expect(await fs.begin()).toBe(false)
-    expect(fs.error.value).toBe('ALREADY')
+    expect(fs.state.value).toBe('live')
+    env.pickMode = 'throw'
+    expect(await fs.begin()).toBe(false)
+    expect(fs.error.value).toBe('PICK_FAILED')
+    expect(fs.state.value).toBe('live')
+    expect(env.unregistered).toEqual([])
+  })
+
+  it('고르는 중(pending)에는 begin 을 다시 시작하지 않는다', async () => {
+    const env = makeEnv()
+    const fs = useFolderShare(env.deps)
+    await fs.begin()
+    expect(await fs.begin()).toBe(false)
+    expect(env.deps.pick).toHaveBeenCalledTimes(1)
   })
 })
 
@@ -235,7 +288,6 @@ describe('useFolderShare 변경 반영', () => {
     expect(env.uploaded).toHaveLength(1)
     expect(env.uploaded[0].file.size).toBe(99)
     expect(env.deleted).toEqual(['stored-1'])
-    expect(env.stored.entries['a.txt']).toMatchObject({ size: 99, fileName: 'stored-2' })
   })
 
   it('쓰는 중이라 크기가 계속 바뀌면 올리지 않는다', async () => {
@@ -272,22 +324,6 @@ describe('useFolderShare 변경 반영', () => {
     await env.watchCb()
     expect(env.deps.deleteFile).toHaveBeenCalledWith(ROOM, 'stored-1')
     expect(fs.count.value).toBe(0)
-    expect(env.stored.entries).toEqual({})
-  })
-
-  it('일시정지 중에는 변경을 무시하고, 다시 시작하면 반영한다', async () => {
-    const env = makeEnv()
-    const fs = useFolderShare(env.deps)
-    await startShare(fs)
-    fs.pause()
-    expect(fs.state.value).toBe('paused')
-    expect(env.stopWatch).toHaveBeenCalled()
-    env.files.length = 0
-    await fs.tick()
-    expect(env.deps.deleteFile).not.toHaveBeenCalled()
-    await fs.resume()
-    expect(fs.state.value).toBe('live')
-    expect(env.deps.deleteFile).toHaveBeenCalledWith(ROOM, 'stored-1')
   })
 
   it('10분마다 서버에 없는 파일을 다시 올린다', async () => {
@@ -298,7 +334,7 @@ describe('useFolderShare 변경 반영', () => {
     env.serverNames.clear() // 1일 수명 만료 등
     await vi.advanceTimersByTimeAsync(10 * 60 * 1000)
     expect(env.uploaded).toHaveLength(1)
-    expect(env.stored.entries['a.txt'].fileName).toBe('stored-2')
+    expect(env.deleted).toEqual([])
   })
 
   it('한도를 넘는 폴더를 일부만 읽은 스캔에서는 지우지 않는다', async () => {
@@ -312,19 +348,10 @@ describe('useFolderShare 변경 반영', () => {
   })
 })
 
-describe('useFolderShare 중지·재연결·다시 열기', () => {
-  it('공유 중지: 올린 파일 전부 삭제 + 매니페스트 삭제', async () => {
-    const env = makeEnv({ files: [
-      { relPath: 'a.txt', parts: ['docs'], size: 1, lastModified: 1 },
-      { relPath: 'b.txt', parts: ['docs'], size: 1, lastModified: 1 }
-    ] })
-    const fs = useFolderShare(env.deps)
-    await startShare(fs)
-    await fs.stop()
-    expect(env.deleted.sort()).toEqual(['stored-1', 'stored-2'])
-    expect(env.stored).toBeNull()
-    expect(fs.state.value).toBe('idle')
-    expect(env.deps.track).toHaveBeenCalledWith('folder_share_stop', { files: 2 })
+describe('useFolderShare 공유 끝내기·재연결·다시 열기', () => {
+  it('일시정지·공유 중지·다시 연결·기록 지우기 함수는 없다', async () => {
+    const fs = useFolderShare(makeEnv().deps)
+    for (const k of ['pause', 'resume', 'stop', 'reconnectPermission', 'discardForeign']) expect(fs[k]).toBeUndefined()
   })
 
   it('소켓 재연결하면 folder-register 를 다시 보낸다', async () => {
@@ -336,69 +363,64 @@ describe('useFolderShare 중지·재연결·다시 열기', () => {
     expect(env.registered[1]).toEqual(env.registered[0])
   })
 
-  it('재연결했는데 같은 네트워크 방이 아니면 멈추고 foreign 으로', async () => {
+  it('재연결했는데 같은 네트워크 방이 아니면 공유를 끝낸다(idle, unregister)', async () => {
     const env = makeEnv()
     const fs = useFolderShare(env.deps)
     await startShare(fs)
     env.ipRoom = 'ip-room-2'
     await fs.onReconnected()
-    expect(fs.state.value).toBe('foreign')
+    expect(fs.state.value).toBe('idle')
+    expect(env.unregistered).toEqual([{ roomId: ROOM, folderId: 'AbCdEfGhIj12' }])
     expect(env.registered).toHaveLength(1)
+    expect(env.stopWatch).toHaveBeenCalled()
   })
 
-  it('다시 열면 권한이 granted 일 때 자동 재개한다', async () => {
+  it('폴더 접근을 잃으면(NotAllowedError) 공유를 끝낸다', async () => {
     const env = makeEnv()
-    env.stored = { folderId: 'AbCdEfGhIj12', roomId: ROOM, root: 'docs', entries: { 'a.txt': { size: 10, lastModified: 1, fileName: 'stored-1' } }, handle: env.handle }
     const fs = useFolderShare(env.deps)
-    await fs.restore()
-    expect(fs.state.value).toBe('live')
-    expect(env.registered).toEqual([{ roomId: ROOM, folderId: 'AbCdEfGhIj12', root: 'docs' }])
-    expect(env.deps.watch).toHaveBeenCalled()
-    expect(env.deps.upload).not.toHaveBeenCalled() // 안 바뀐 파일은 다시 올리지 않는다
+    await startShare(fs)
+    env.scanError = 'NotAllowedError'
+    await fs.tick()
+    expect(fs.state.value).toBe('idle')
+    expect(env.unregistered).toEqual([{ roomId: ROOM, folderId: 'AbCdEfGhIj12' }])
+    expect(env.deps.track).toHaveBeenCalledWith('folder_share_stop', {})
   })
 
-  it('권한이 없으면 needsPermission, "다시 연결"이 성공하면 재개', async () => {
+  it('다시 열면 예전 기록을 지우기만 하고 공유를 재개하지 않는다', async () => {
     const env = makeEnv()
-    env.handle.queryPermission = vi.fn(async () => 'prompt')
     env.stored = { folderId: 'AbCdEfGhIj12', roomId: ROOM, root: 'docs', entries: {}, handle: env.handle }
     const fs = useFolderShare(env.deps)
     await fs.restore()
-    expect(fs.state.value).toBe('needsPermission')
-    expect(env.registered).toHaveLength(0)
-    expect(await fs.reconnectPermission()).toBe(true)
-    expect(env.handle.requestPermission).toHaveBeenCalledWith({ mode: 'read' })
-    expect(fs.state.value).toBe('live')
-  })
-
-  it('다시 연결을 거절하면 상태가 그대로', async () => {
-    const env = makeEnv()
-    env.handle.queryPermission = vi.fn(async () => 'prompt')
-    env.handle.requestPermission = vi.fn(async () => 'denied')
-    env.stored = { folderId: 'AbCdEfGhIj12', roomId: ROOM, root: 'docs', entries: {}, handle: env.handle }
-    const fs = useFolderShare(env.deps)
-    await fs.restore()
-    expect(await fs.reconnectPermission()).toBe(false)
-    expect(fs.state.value).toBe('needsPermission')
-  })
-
-  it('다른 네트워크 방이면 재개하지 않고 foreign, 폐기하면 기록 삭제', async () => {
-    const env = makeEnv({ ipRoom: 'ip-room-OTHER' })
-    env.stored = { folderId: 'AbCdEfGhIj12', roomId: ROOM, root: 'docs', entries: {}, handle: env.handle }
-    const fs = useFolderShare(env.deps)
-    await fs.restore()
-    expect(fs.state.value).toBe('foreign')
+    expect(env.deps.idb.clear).toHaveBeenCalled()
+    expect(env.stored).toBeNull()
+    expect(fs.state.value).toBe('idle')
     expect(env.registered).toHaveLength(0)
     expect(env.deps.watch).not.toHaveBeenCalled()
-    await fs.discardForeign()
-    expect(fs.state.value).toBe('idle')
-    expect(env.stored).toBeNull()
   })
 
-  it('백엔드가 폴더 공유를 모르면 저장된 공유도 이어 가지 않는다', async () => {
-    const env = makeEnv({ features: [] })
-    env.stored = { folderId: 'AbCdEfGhIj12', roomId: ROOM, root: 'docs', entries: {}, handle: env.handle }
+  it('공유 중에도 IndexedDB 에 기록을 저장하지 않는다', async () => {
+    const env = makeEnv()
     const fs = useFolderShare(env.deps)
-    await fs.restore()
-    expect(fs.state.value).toBe('idle')
+    await startShare(fs)
+    expect(env.deps.idb.save).not.toHaveBeenCalled()
+  })
+
+  it('다른 탭이 잠금을 빼앗으면 이 탭 공유가 끝난다', async () => {
+    let stolen
+    const fakeLocks = { request: vi.fn((name, opts, cb) => { const held = cb(); return new Promise((_, rej) => { stolen = rej; held }) }) }
+    const orig = Object.getOwnPropertyDescriptor(globalThis.navigator, 'locks')
+    Object.defineProperty(globalThis.navigator, 'locks', { value: fakeLocks, configurable: true })
+    try {
+      const env = makeEnv()
+      const fs = useFolderShare(env.deps)
+      await startShare(fs)
+      stolen(new DOMException('stolen', 'AbortError'))
+      await vi.advanceTimersByTimeAsync(0)
+      expect(fs.state.value).toBe('idle')
+      expect(env.unregistered).toHaveLength(1)
+    } finally {
+      if (orig) Object.defineProperty(globalThis.navigator, 'locks', orig)
+      else delete globalThis.navigator.locks
+    }
   })
 })

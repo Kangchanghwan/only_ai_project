@@ -54,6 +54,20 @@ describe('Socket.IO - 폴더 공유 등록/상태', () => {
         expect(statuses[1]).toEqual({ type: 'folder-status', folderId: 'folder-xyz9', status: 'offline' });
     });
 
+    test('folder-unregister: 주인만 offline으로 바꿀 수 있고 같은 방이 offline을 받는다', async () => {
+        const a = await connect('198.51.100.83');
+        const b = await connect('198.51.100.83');
+        const statuses: Array<{ status: string }> = [];
+        b.c.on('message', (m: { type?: string }) => { if (m?.type === 'folder-status') statuses.push(m as never); });
+        await register(a.c, { roomId: a.ipRoomId, folderId: 'folder-old1', root: 'Old' });
+        const unreg = (c: Client, payload: unknown) => new Promise<{ success: boolean }>((resolve) => c.emit('folder-unregister', payload, resolve));
+        expect(await unreg(b.c, { roomId: a.ipRoomId, folderId: 'folder-old1' })).toEqual({ success: false });
+        expect(await unreg(a.c, { roomId: a.ipRoomId, folderId: 'folder-old1' })).toEqual({ success: true });
+        await wait();
+        expect(statuses.map((x) => x.status)).toEqual(['live', 'offline']);
+        expect(await unreg(a.c, { roomId: a.ipRoomId, folderId: 'folder-old1' })).toEqual({ success: false });
+    });
+
     test('global 방·남의 방·잘못된 입력은 거부된다', async () => {
         const a = await connect('198.51.100.82');
         expect(await register(a.c, { roomId: a.globalRoomId, folderId: 'folder-xyz9', root: 'x' })).toEqual({ success: false });

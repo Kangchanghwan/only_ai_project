@@ -779,19 +779,7 @@
     "tooMany": "Questa cartella ha più di {limit} file, quindi la condivisione non può iniziare. Dividila in più cartelle.",
     "empty": "Non ci sono file da condividere.",
     "scanning": "Controllo della cartella…",
-    "tabWarn": "La condivisione si ferma se chiudi questa scheda",
-    "reconnect": "Riconnetti",
-    "paused": "In pausa",
-    "ownerMenuAria": "Menu condivisione cartella",
-    "pause": "Pausa",
-    "resume": "Riprendi",
-    "stop": "Interrompi condivisione",
-    "confirmStop": "Anche i {n} file caricati verranno rimossi dalla stanza. Interrompere la condivisione?",
-    "otherNetwork": "Questa condivisione è stata avviata su un'altra rete",
-    "discard": "Cancella registro di condivisione",
     "lockOn": "La condivisione cartella non è disponibile con il blocco password attivo.",
-    "already": "Una cartella è già condivisa. Interrompila prima.",
-    "failed": "Qualcosa è andato storto con la condivisione della cartella. Riprova tra poco.",
-    "otherTab": "Condivisione in un'altra scheda"
+    "failed": "Qualcosa è andato storto con la condivisione della cartella. Riprova tra poco."
   }
 }

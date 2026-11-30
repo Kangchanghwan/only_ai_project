@@ -653,19 +653,7 @@
     "tooMany": "A mappában több mint {limit} fájl van, ezért nem indítható a megosztás. Oszd fel a mappát.",
     "empty": "Nincs megosztható fájl.",
     "scanning": "Mappa ellenőrzése…",
-    "tabWarn": "Ha bezárod ezt a fület, a megosztás leáll",
-    "reconnect": "Újracsatlakozás",
-    "paused": "Szüneteltetve",
-    "ownerMenuAria": "Mappamegosztás menü",
-    "pause": "Szünet",
-    "resume": "Folytatás",
-    "stop": "Megosztás leállítása",
-    "confirmStop": "A feltöltött {n} fájl a szobából is törlődik. Leállítod a megosztást?",
-    "otherNetwork": "Ezt a megosztást másik hálózaton indították",
-    "discard": "Megosztási adat törlése",
     "lockOn": "Bekapcsolt jelszavas zár mellett nem használható a mappamegosztás.",
-    "already": "Már van megosztott mappa. Előbb állítsd le.",
-    "failed": "Hiba történt a mappamegosztás közben. Próbáld újra egy kis idő múlva.",
-    "otherTab": "Másik fülön van megosztva"
+    "failed": "Hiba történt a mappamegosztás közben. Próbáld újra egy kis idő múlva."
   }
 }

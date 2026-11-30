@@ -779,19 +779,7 @@
     "tooMany": "Dieser Ordner enthält mehr als {limit} Dateien, daher kann das Teilen nicht starten. Bitte teile ihn auf.",
     "empty": "Es gibt keine Dateien zum Teilen.",
     "scanning": "Ordner wird geprüft…",
-    "tabWarn": "Das Teilen endet, wenn du diesen Tab schließt",
-    "reconnect": "Neu verbinden",
-    "paused": "Pausiert",
-    "ownerMenuAria": "Menü für Ordnerfreigabe",
-    "pause": "Pausieren",
-    "resume": "Fortsetzen",
-    "stop": "Teilen beenden",
-    "confirmStop": "Die {n} hochgeladenen Dateien werden auch aus dem Raum entfernt. Teilen beenden?",
-    "otherNetwork": "Diese Freigabe wurde in einem anderen Netzwerk gestartet",
-    "discard": "Freigabeeintrag löschen",
     "lockOn": "Bei aktivierter Passwortsperre kann die Ordnerfreigabe nicht genutzt werden.",
-    "already": "Es wird bereits ein Ordner geteilt. Beende das zuerst.",
-    "failed": "Bei der Ordnerfreigabe ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal.",
-    "otherTab": "Wird in einem anderen Tab geteilt"
+    "failed": "Bei der Ordnerfreigabe ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal."
   }
 }
