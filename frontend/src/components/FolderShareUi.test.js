@@ -67,37 +67,28 @@ describe('보내기 상자 ▾ 메뉴 노출 조건', () => {
   })
 })
 
-describe('FileGallery 공유 전 확인 묶음과 내 폴더 테두리', () => {
+describe('보내기 상자 폴더 오류 줄', () => {
+  it('TOO_MANY 는 1000개 안내, EMPTY 는 공유할 파일 없음 안내', () => {
+    const w1 = mountBox(fakeShare({ error: ref('TOO_MANY') }))
+    expect(w1.find('[data-testid="folder-error"]').text()).toBe('파일이 1000개를 넘어 공유를 시작할 수 없어요. 폴더를 나눠 주세요.')
+    const w2 = mountBox(fakeShare({ error: ref('EMPTY') }))
+    expect(w2.find('[data-testid="folder-error"]').text()).toBe('공유할 파일이 없어요.')
+    expect(mountBox(fakeShare()).find('[data-testid="folder-error"]').exists()).toBe(false)
+  })
+})
+
+describe('FileGallery 내 폴더 테두리', () => {
   const pending = { name: 'docs', count: 12, bytes: 3 * 1024 * 1024, excluded: 3, excludedNames: ['.env', 'a.tmp'], overLimit: false, empty: false, quotaExceeded: false, quotaLeft: null,
     recent: [{ relPath: 'a.txt', name: 'a.txt', size: 10 }, { relPath: 'b.txt', name: 'b.txt', size: 20 }] }
   const mountGallery = (share, files = []) =>
     mount(FileGallery, { props: { files, roomId: 'r' }, global: { plugins: [i18n], stubs, provide: { [FOLDER_SHARE_KEY]: share } } })
 
-  it('pending 이면 목록 맨 위에 점선 묶음이 나오고 [공유 시작]/[취소]가 동작한다', async () => {
+  it('공유 전 확인 묶음이 없다 (pending 이어도 화면에 나오지 않는다)', () => {
     const share = fakeShare({ state: ref('pending'), pending: ref(pending) })
-    const w = mountGallery(share, [{ name: 'x', roomId: 'r', url: 'u', size: 1, created: '2026-01-01T00:00:00.000Z' }])
-    const list = w.find('[data-testid="unified-list"]')
-    expect(list.element.firstElementChild.getAttribute('data-testid')).toBe('folder-pending')
-    expect(w.find('[data-testid="folder-pending-title"]').text()).toBe('docs · 공유 전 확인')
-    expect(w.find('[data-testid="folder-pending-summary"]').text()).toContain('12개 · 3.0 MB')
-    expect(w.find('[data-testid="folder-pending-summary"]').text()).toContain('자동 제외 3개 (.env, a.tmp)')
-    expect(w.findAll('[data-testid="folder-pending-row"]')).toHaveLength(2)
-    await w.find('[data-testid="folder-pending-start"]').trigger('click')
-    expect(share.confirm).toHaveBeenCalled()
-    await w.find('[data-testid="folder-pending-cancel"]').trigger('click')
-    expect(share.cancel).toHaveBeenCalled()
-  })
-
-  it('1,000개 초과면 시작 버튼이 비활성이고 안내가 나온다', () => {
-    const share = fakeShare({ state: ref('pending'), pending: ref({ ...pending, overLimit: true }) })
     const w = mountGallery(share)
-    expect(w.find('[data-testid="folder-pending-start"]').attributes('disabled')).toBeDefined()
-    expect(w.find('[data-testid="folder-pending-toomany"]').exists()).toBe(true)
-  })
-
-  it('공유 시작 전에는 묶음이 없다', () => {
-    const w = mountGallery(fakeShare())
     expect(w.find('[data-testid="folder-pending"]').exists()).toBe(false)
+    expect(w.find('[data-testid="folder-pending-start"]').exists()).toBe(false)
+    expect(w.find('[data-testid="folder-pending-cancel"]').exists()).toBe(false)
   })
 
   const mineFiles = [{ name: 's1', roomId: 'r', url: 'u', size: 1, created: '2026-01-02T00:00:00.000Z', folder: { id: 'F1', path: ['docs'], root: 'docs', status: 'live' } }]

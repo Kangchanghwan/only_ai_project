@@ -5,7 +5,6 @@ import FileCard from './FileCard.vue'
 import LockedFileCard from './LockedFileCard.vue'
 import TextItemRow from './TextItemRow.vue'
 import FolderFrame from './FolderFrame.vue'
-import FolderPendingBox from './FolderPendingBox.vue'
 import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
 import { groupFolderItems } from '../utils/groupFolderItems'
 import { useI18n } from 'vue-i18n'
@@ -304,14 +303,6 @@ onUnmounted(() => {
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
     <div v-else class="flex flex-col gap-2" :class="{ 'mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
-      <!-- 폴더 공유 시작 전 확인: 정렬과 상관없이 맨 위 -->
-      <FolderPendingBox
-        v-if="folderShare && (folderTopState === 'pending' || folderTopState === 'scanning') && (folderShare.pending.value || folderTopState === 'scanning')"
-        :pending="folderShare.pending.value || { name: '', count: 0, bytes: 0, excluded: 0, excludedNames: [], recent: [] }"
-        :scanning="folderTopState === 'scanning'"
-        @cancel="folderShare.cancel()"
-        @start="folderShare.confirm()"
-      />
       <div v-if="texts.length > 0" class="flex justify-end -mb-1">
         <button
           type="button"

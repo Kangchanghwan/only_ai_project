@@ -226,9 +226,17 @@ export function useFolderShare(deps = {}) {
         quotaLeft: typeof left === 'number' ? left : null,
         quotaExceeded: typeof left === 'number' && result.totalBytes > left
       }
-      if (result.overLimit) setError('TOO_MANY')
+      // 확인 단계 없이 바로 시작한다 (owner 요청). 너무 많거나 비어 있으면 시작하지 않고 알린다
+      if (result.overLimit || result.entries.length === 0) {
+        pendingScan = null
+        pending.value = null
+        state.value = 'idle'
+        resumePrev()
+        setError(result.overLimit ? 'TOO_MANY' : 'EMPTY')
+        return false
+      }
       state.value = 'pending'
-      return true
+      return await confirm()
     } catch (e) {
       pendingScan = null
       state.value = 'idle'
