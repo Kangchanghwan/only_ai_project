@@ -4,6 +4,7 @@ import { getR2Service } from '../services/r2Service';
 import { rejectPrivateRoom } from '../middleware/rejectPrivateRoom';
 import logger from '../utils/logger';
 import { recordUploader, Sender } from '../utils/uploaderStore';
+import { recordContentHash } from '../utils/contentHashStore';
 import { recordFolderFile, FolderInput } from '../utils/folderStore';
 import { getMaxFileSizeBytes, checkRoomSize } from '../utils/uploadLimits';
 import {
@@ -216,6 +217,7 @@ export function registerMultipartRoutes(
 
             const uploader = resolveUploader?.(roomId, req.body?.socketId);
             if (uploader && key.startsWith(`${roomId}/`)) recordUploader(roomId, key.slice(roomId.length + 1), uploader);
+            if (key.startsWith(`${roomId}/`)) recordContentHash(roomId, key.slice(roomId.length + 1), req.body?.h);
             if (folder && key.startsWith(`${roomId}/`)) recordFolderFile(roomId, key.slice(roomId.length + 1), folder);
 
             res.json({

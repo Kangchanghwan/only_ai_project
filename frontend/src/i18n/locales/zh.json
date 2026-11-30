@@ -761,6 +761,7 @@
     "close": "关闭"
   },
   "folderShare": {
+    "skippedDup": "房间中已有，已跳过 {n} 个",
     "live": "实时",
     "offline": "离线",
     "more": "再显示 {name} 中的 {n} 个文件",

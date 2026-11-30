@@ -397,3 +397,75 @@ describe('useFolderShare 공유 끝내기·재연결·다시 열기', () => {
     }
   })
 })
+
+describe('useFolderShare 받기 사본 구분 (경로 모양)', () => {
+  /** 내용은 file.content 로 정하고, 지문은 그 문자열을 그대로 쓴다 */
+  function setup(extra) {
+    const env = makeEnv({ features: ['folder-share', 'content-hash'], files: [] })
+    const room = [] // { fileName, h, folderId }
+    env.list = [{ relPath: 'a.txt', parts: [], content: 'AAA' }]
+    env.deps.scan = vi.fn(async () => {
+      const entries = env.list.map((f) => ({
+        relPath: f.relPath,
+        pathParts: f.relPath.split('/').slice(0, -1),
+        file: { name: f.relPath.split('/').pop(), size: f.content.length, lastModified: 1, content: f.content }
+      }))
+      return { entries, excluded: 0, excludedNames: [], overLimit: false, totalBytes: 1 }
+    })
+    env.deps.contentHash = async (file) => `h:${file.content}`
+    env.deps.roomHashes = () => {
+      const m = new Map()
+      for (const r of room) { const l = m.get(r.h) || []; l.push({ fileName: r.fileName, folderId: r.folderId }); m.set(r.h, l) }
+      return m
+    }
+    const baseUpload = env.deps.upload
+    env.deps.upload = vi.fn(async (files, opts) => {
+      await baseUpload(files, opts)
+      for (const u of env.uploaded.slice(room.length)) room.push({ fileName: u.fileName, h: `h:${u.file.content}`, folderId: u.folder.id })
+    })
+    return env
+  }
+  const settle = async () => { for (let i = 0; i < 4; i++) { await vi.advanceTimersByTimeAsync(STABLE_MS + 50) } }
+
+  it('내 폴더 파일과 같은 내용이 <root>/원래경로 모양이면 사본으로 보고 올리지 않는다', async () => {
+    const env = setup()
+    const fs = useFolderShare(env.deps)
+    await startShare(fs)
+    expect(env.uploaded.length).toBe(1)
+    env.list = [
+      { relPath: 'a.txt', parts: [], content: 'AAA' },
+      { relPath: 'docs/a.txt', content: 'AAA' }
+    ]
+    await fs.tick(); await settle()
+    expect(env.uploaded.length).toBe(1)
+    expect(fs.skippedDup.value).toBe(1)
+  })
+
+  it('하위 경로도 <root>/하위/b.txt 모양이면 건너뛴다', async () => {
+    const env = setup()
+    env.list = [{ relPath: '하위/b.txt', content: 'BBB' }]
+    const fs = useFolderShare(env.deps)
+    await startShare(fs)
+    expect(env.uploaded.length).toBe(1)
+    env.list = [
+      { relPath: '하위/b.txt', content: 'BBB' },
+      { relPath: 'docs/하위/b.txt', content: 'BBB' }
+    ]
+    await fs.tick(); await settle()
+    expect(env.uploaded.length).toBe(1)
+    expect(fs.skippedDup.value).toBe(1)
+  })
+
+  it('받기 모양이 아닌 같은 내용(다른곳/a.txt)은 올린다', async () => {
+    const env = setup()
+    const fs = useFolderShare(env.deps)
+    await startShare(fs)
+    env.list = [
+      { relPath: 'a.txt', parts: [], content: 'AAA' },
+      { relPath: '다른곳/a.txt', content: 'AAA' }
+    ]
+    await fs.tick(); await settle()
+    expect(env.uploaded.length).toBe(2)
+    expect(fs.skippedDup.value).toBe(0)
+  })
+})

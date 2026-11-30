@@ -635,6 +635,7 @@
     "dismiss": "بستن"
   },
   "folderShare": {
+    "skippedDup": "{n} مورد رد شد (از قبل در اتاق هست)",
     "live": "زنده",
     "offline": "آفلاین",
     "more": "نمایش {n} فایل دیگر در {name}",

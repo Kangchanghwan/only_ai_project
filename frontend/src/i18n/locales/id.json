@@ -761,6 +761,7 @@
     "close": "Menutup"
   },
   "folderShare": {
+    "skippedDup": "{n} dilewati (sudah ada di ruangan)",
     "live": "Langsung",
     "offline": "Offline",
     "more": "Tampilkan {n} file lagi di {name}",

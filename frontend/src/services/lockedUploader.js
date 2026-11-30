@@ -17,6 +17,7 @@ import { ctSize, CT_PART_SIZE, encryptPart, prepareLockedFile } from '../utils/l
  * @param {{salt:string, encKey:CryptoKey, vh:string}} lock useLockState.getLock(scope)
  * @param {object} [opts]
  * @param {{id:string, ep:string}} [opts.folder] 그룹·1:1 방 폴더 공유: 방 열쇠로 잠근 경로(ep)
+ * @param {string} [opts.h] 내용 지문(그룹·1:1 방: 방 열쇠 HMAC, 서버는 내용을 알 수 없다)
  * @param {AbortSignal} [opts.signal]
  * @param {()=>void} [opts.onCommit]
  * @param {(p:{encPercent:number, upPercent:number})=>void} [opts.onProgress]
@@ -36,7 +37,7 @@ export async function lockedUpload(roomId, file, lock, opts = {}) {
     create: async (rid, p) => {
       // 서버에는 평문 크기와 잠금 메타데이터(감싼 키·암호화된 파일명·vh)만 보낸다 (multipartUpload가 넘기는 원래 이름은 버린다)
       void p
-      const created = await baseApi.create(rid, { size: pt, lock: meta, ...(opts.folder ? { folder: opts.folder } : {}) })
+      const created = await baseApi.create(rid, { size: pt, lock: meta, ...(opts.folder ? { folder: opts.folder } : {}), ...(opts.h ? { h: opts.h } : {}) })
       if (created.partSize !== CT_PART_SIZE) {
         // 파트 경계가 다르면 레코드가 파트 사이에 걸쳐 풀 수 없게 된다 → 시작하지 않는다
         try { await baseApi.abort(rid, { uploadId: created.uploadId, key: created.key, size: total }) } catch { /* ignore */ }

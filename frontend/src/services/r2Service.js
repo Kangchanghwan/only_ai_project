@@ -125,7 +125,7 @@ class R2Service {
 
     if (response.status === 404) {
       console.warn('[R2Service] 배치 presign 엔드포인트 없음(404) - 파일별 단일 presign으로 폴백')
-      return Promise.all(files.map(file => this.getUploadUrl(roomId, file.fileName, file.contentType, file.size, file.folder)))
+      return Promise.all(files.map(file => this.getUploadUrl(roomId, file.fileName, file.contentType, file.size, file.folder, file.h)))
     }
 
     if (!response.ok) {
@@ -146,11 +146,11 @@ class R2Service {
    * @param {{id: string, path: string[]}} [folder] - 폴더 공유 파일이면 폴더 정보
    * @returns {Promise<{uploadUrl: string, fileUrl: string, fileName: string}>}
    */
-  async getUploadUrl(roomId, fileName, contentType, size, folder) {
+  async getUploadUrl(roomId, fileName, contentType, size, folder, h) {
     const response = await this.fetchWithRoomAuth(roomId, `${this.apiUrl}/api/r2/presigned-url`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ roomId, fileName, contentType, size, ...(folder ? { folder } : {}), ...socketIdField() }),
+      body: JSON.stringify({ roomId, fileName, contentType, size, ...(folder ? { folder } : {}), ...(h ? { h } : {}), ...socketIdField() }),
     })
 
     if (!response.ok) {
@@ -262,7 +262,7 @@ class R2Service {
   /** 잠금 업로드용 multipartUploader API 어댑터. create 본문은 { size: 평문 크기, lock: 잠금 메타데이터 } */
   get lockedMultipartApi() {
     return {
-      create: (roomId, p) => this.lockedMultipartCall(roomId, 'create', { size: p.size, lock: p.lock, ...(p.folder ? { folder: p.folder } : {}) }),
+      create: (roomId, p) => this.lockedMultipartCall(roomId, 'create', { size: p.size, lock: p.lock, ...(p.folder ? { folder: p.folder } : {}), ...(p.h ? { h: p.h } : {}) }),
       sign: (roomId, p) => this.lockedMultipartCall(roomId, 'sign', p),
       parts: (roomId, p) => this.lockedMultipartCall(roomId, 'parts', p),
       complete: (roomId, p) => this.lockedMultipartCall(roomId, 'complete', p),
@@ -415,6 +415,7 @@ class R2Service {
           size: file.size,
           type: 'application/octet-stream',
           ...(file.uploader ? { uploader: file.uploader } : {}),
+          ...(file.h ? { h: file.h } : {}),
           // 그룹·1:1 방 폴더 공유: 암호화된 경로(ep). 받는 쪽이 방 열쇠로 푼다
           ...(file.folder ? { folder: file.folder } : {})
         }) : ({
@@ -425,6 +426,8 @@ class R2Service {
           type: this.getMimeTypeFromFileName(file.name),
           // 서버가 기록해 둔 업로더 (없으면 생략)
           ...(file.uploader ? { uploader: file.uploader } : {}),
+          // 내용 지문 (서버가 기록해 둔 경우만)
+          ...(file.h ? { h: file.h } : {}),
           // 폴더 공유로 올라온 파일의 폴더 경로 (없으면 생략). 새로고침·늦게 들어온 기기도 테두리로 묶어 보이게 한다
           ...(file.folder ? { folder: file.folder } : {})
         })),
@@ -512,7 +515,7 @@ class R2Service {
    * @param {File} file - 업로드할 파일
    * @returns {Promise<Object>} 업로드 결과
    */
-  async uploadDirect(roomId, file, folder) {
+  async uploadDirect(roomId, file, folder, h) {
     console.log('[R2Service] 직접 업로드 방식 사용')
 
     try {
@@ -521,6 +524,7 @@ class R2Service {
       const { socketId } = socketIdField()
       if (socketId) formData.append('socketId', socketId)
       if (folder) formData.append('folder', JSON.stringify(folder))
+      if (h) formData.append('h', h)
       formData.append('file', file)
 
       const response = await this.fetchWithRoomAuth(roomId, `${this.apiUrl}/api/r2/upload`, {
@@ -562,7 +566,7 @@ class R2Service {
   async uploadWithPresignedUrl(roomId, file, options = {}) {
     console.log('[R2Service] Presigned URL 방식 사용')
 
-    const { onProgress, folder } = options
+    const { onProgress, folder, h } = options
 
     try {
       // 1. 백엔드에서 Presigned URL 받기
@@ -577,6 +581,7 @@ class R2Service {
           contentType: file.type || 'application/octet-stream',
           size: file.size,
           ...(folder ? { folder } : {}),
+          ...(h ? { h } : {}),
         }),
       })
 

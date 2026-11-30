@@ -635,6 +635,7 @@
     "dismiss": "Sluiten"
   },
   "folderShare": {
+    "skippedDup": "{n} overgeslagen (al in de ruimte)",
     "live": "Live",
     "offline": "Offline",
     "more": "Nog {n} bestanden in {name} tonen",

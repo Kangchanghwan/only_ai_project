@@ -635,6 +635,7 @@
     "dismiss": "Zamknij"
   },
   "folderShare": {
+    "skippedDup": "Pominięto {n} (już są w pokoju)",
     "live": "Na żywo",
     "offline": "Offline",
     "more": "Pokaż jeszcze {n} plików w {name}",

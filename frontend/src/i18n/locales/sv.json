@@ -635,6 +635,7 @@
     "dismiss": "Stäng"
   },
   "folderShare": {
+    "skippedDup": "{n} hoppades över (finns redan i rummet)",
     "live": "Live",
     "offline": "Offline",
     "more": "Visa {n} filer till i {name}",

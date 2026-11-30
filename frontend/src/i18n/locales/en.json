@@ -761,6 +761,7 @@
     "dismiss": "Dismiss"
   },
   "folderShare": {
+    "skippedDup": "{n} skipped (already in the room)",
     "live": "Live",
     "offline": "Offline",
     "more": "Show {n} more files in {name}",

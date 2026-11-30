@@ -635,6 +635,7 @@
     "dismiss": "Închide"
   },
   "folderShare": {
+    "skippedDup": "{n} omise (există deja în cameră)",
     "live": "Live",
     "offline": "Offline",
     "more": "Arată încă {n} fișiere din {name}",

@@ -339,6 +339,7 @@ onUnmounted(() => {
             :all-selected="isFrameAllSelected(item)"
             :mine="!!folderShare && folderShare.isMine(item.folderId)"
             :share-state="folderShare ? folderTopState : ''"
+            :skipped-dup="folderShare ? (folderShare.skippedDup?.value || 0) : 0"
             @toggle-select="toggleFrameSelection"
           >
             <template #card="{ item: fi }">

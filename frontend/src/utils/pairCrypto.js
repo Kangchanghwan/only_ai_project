@@ -89,6 +89,17 @@ export async function deriveRoomLock(roomSecret, roomId) {
   return deriveLockFromMaster(master, b64u(salt16))
 }
 
+/**
+ * 방 비밀 → 내용 지문용 HMAC 키 (방 구성원 모두 같은 키). info `cs-content-hash-v1`, salt=roomId.
+ * @param {Uint8Array|CryptoKey} roomSecret
+ * @param {string} roomId
+ * @returns {Promise<CryptoKey>} 서명 전용·비추출
+ */
+export async function deriveRoomHashKey(roomSecret, roomId) {
+  const bits = await hkdfBits(roomSecret, enc.encode(roomId), 'cs-content-hash-v1', 256)
+  return subtle().importKey('raw', bits, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+}
+
 /** 방 비밀 바이트 → 저장용 비추출 HKDF 키 (IndexedDB에 구조화 복제로 저장 가능) */
 export function importRoomSecretKey(roomSecretBytes) {
   return subtle().importKey('raw', roomSecretBytes, 'HKDF', false, ['deriveBits'])
