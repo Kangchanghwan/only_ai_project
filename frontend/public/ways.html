@@ -171,9 +171,10 @@
             <li><a href="#folder-share">2. 폴더 공유</a></li>
             <li><a href="#auto-save">3. 자동 저장</a></li>
             <li><a href="#linux-terminal">4. 리눅스 터미널</a></li>
-            <li><a href="#phone-app">5. 휴대폰에 앱으로 설치</a></li>
-            <li><a href="#iphone-share">6. 아이폰 공유 메뉴</a></li>
-            <li><a href="#ask-ai">7. AI에게 '폰으로 보내 줘'</a></li>
+            <li><a href="#mcp">5. AI 앱에서 쓰기 (MCP)</a></li>
+            <li><a href="#phone-app">6. 휴대폰에 앱으로 설치</a></li>
+            <li><a href="#iphone-share">7. 아이폰 공유 메뉴</a></li>
+            <li><a href="#ask-ai">8. AI에게 '폰으로 보내 줘'</a></li>
           </ol>
         </nav>
 
@@ -222,7 +223,27 @@
             <li>보이는 명령을 복사해서 터미널에 붙여넣어요.</li>
             <li>웹에서 '들이기'를 눌러 승인해요.</li>
           </ol>
-          <p>명령은 이렇게 생겼어요. 코드는 약 5분 동안만 쓸 수 있어요.</p><pre><code>curl -fsSL clipboardapp.org/c | sh -s 1234-5678</code></pre><p>설치한 뒤에는 이런 명령을 쓸 수 있어요.</p><table><thead><tr><th>명령</th><th>하는 일</th></tr></thead><tbody><tr><td><code>clipshare send 파일</code></td><td>파일을 방에 보내요.</td></tr><tr><td><code>clipshare get</code></td><td>방의 파일을 받아요. 이름이나 번호를 적거나 <code>--all</code>을 붙여요.</td></tr><tr><td><code>clipshare sync 폴더</code></td><td>폴더를 방과 양쪽으로 맞춰요.</td></tr><tr><td><code>clipshare service install --room 방이름 --sync 폴더</code></td><td>systemd 사용자 서비스로 등록해서 계속 켜 둬요.</td></tr></tbody></table><p>전체 명령은 <code>clipshare --help</code>에서 볼 수 있어요.</p>
+          <p>명령은 이렇게 생겼어요. 코드는 약 5분 동안만 쓸 수 있어요.</p><pre><code>curl -fsSL clipboardapp.org/c | sh -s 1234-5678</code></pre><p>설치한 뒤에는 이런 명령을 쓸 수 있어요.</p><table><thead><tr><th>명령</th><th>하는 일</th></tr></thead><tbody><tr><td><code>clipshare send 파일</code></td><td>파일을 방에 보내요.</td></tr><tr><td><code>clipshare get</code></td><td>방의 파일을 받아요. 이름이나 번호를 적거나 <code>--all</code>을 붙여요.</td></tr><tr><td><code>clipshare sync 폴더</code></td><td>폴더를 방과 양쪽으로 맞춰요.</td></tr><tr><td><code>clipshare service install --room 방이름 --sync 폴더</code></td><td>systemd 사용자 서비스로 등록해서 계속 켜 둬요.</td></tr></tbody></table><p>설치 없이 <code>npx -y clipboardapp</code>으로 실행할 수도 있어요.</p>
+          <p>전체 명령은 <code>clipshare --help</code>에서 볼 수 있어요.</p>
+        </section>
+
+        <section id="mcp">
+          <h2>AI 앱에서 쓰기 (MCP)</h2>
+          <p>Claude Desktop, Claude Code, Cursor 같은 MCP 지원 앱에서 "이 파일 내 폰으로 보내 줘"라고 하면 방으로 보내요.</p>
+          <p class="meta"><strong>쓸 수 있는 곳</strong>: Node.js 18 이상이 있는 PC. Linux에서 확인했고, Windows·Mac은 아직 확인하지 못했어요.</p>
+          <ol>
+            <li>웹에서 방의 '초대'를 누르고 '터미널' 탭의 코드로 아래 명령을 실행해 방을 연결해요. 웹에서 '들이기'를 눌러 승인해요.</li>
+            <li>AI 앱 설정에 MCP 서버를 추가해요.</li>
+            <li>AI에게 보내 달라고 요청해요.</li>
+          </ol>
+          <pre><code>npx -y clipboardapp join-code 1234-5678</code></pre>
+          <p>Claude Desktop은 설정 파일에 이렇게 넣어요.</p>
+          <pre><code>{"mcpServers":{"clipshare":{"command":"npx","args":["-y","clipboardapp","mcp"]}}}</code></pre>
+          <p>Claude Code는 이 명령 한 줄이면 돼요.</p>
+          <pre><code>claude mcp add clipshare -- npx -y clipboardapp mcp</code></pre>
+          <p>할 수 있는 일: 파일·텍스트 보내기, 방 파일 목록 보기, 파일 받기.</p>
+          <p>연결한 방이 없으면 보내지 않고 연결 방법을 알려 줘요.</p>
+          <p><a href="https://www.npmjs.com/package/clipboardapp" rel="noopener">npm 패키지 보기</a></p>
         </section>
 
         <section id="phone-app">
