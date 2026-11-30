@@ -62,7 +62,7 @@ function onKeydown(event) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="group-invite-title"
-        class="w-full sm:max-w-sm max-h-[92vh] overflow-y-auto bg-surface text-text-primary rounded-none border-2 border-ink border-t-4 border-t-scope-private p-5"
+        class="w-full sm:max-w-md max-h-[92vh] overflow-y-auto bg-surface text-text-primary rounded-none border-2 border-ink border-t-4 border-t-scope-private p-5"
         @keydown="onKeydown"
       >
         <h2 id="group-invite-title" class="text-base font-semibold m-0">{{ t('group.inviteTitle', { name: sheet.name }) }}</h2>

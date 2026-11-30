@@ -273,7 +273,7 @@
     "send3": "Text napsaný do pole se odešle tlačítkem „Sdílet“ nebo klávesami Ctrl+Enter (⌘+Enter na Macu).",
     "send4": "Každý soubor může mít až 5GB a při přerušení připojení se nahrávání obnoví tam, kde skončilo.",
     "send5": "Na iPhonu a iPadu přidejte zkratku, abyste mohli odesílat přímo z tlačítka Sdílet v aplikaci Fotky.",
-    "send6": "Sdílení celé složky (experimentální): v Chrome nebo Edge na počítači zvolte ▾ vedle „Vybrat soubory“ → „Sdílet složku“ a soubory, které do složky vložíte, se automaticky nahrají pro zařízení v místnosti stejné sítě i ve skupinových místnostech a místnostech 1:1. Podsložky se zobrazí seskupené podle cesty a po zavření této karty se sdílení zastaví. Už nahrané soubory lze přijmout i po zavření karty.",
+    "send6": "Sdílení celé složky: v Chrome nebo Edge na počítači zvolte ▾ vedle „Vybrat soubory“ → „Sdílet složku“ a soubory, které do složky vložíte, se automaticky nahrají pro zařízení v místnosti stejné sítě i ve skupinových místnostech a místnostech 1:1. Podsložky se zobrazí seskupené podle cesty a po zavření této karty se sdílení zastaví. Už nahrané soubory lze přijmout i po zavření karty.",
     "receiveTitle": "Příjem",
     "receive1": "Klepnutím na „Přijmout“ stáhnete soubor a klepnutím na „Kopírovat“ zkopírujete text do schránky.",
     "receive2": "U více souborů je zaškrtněte a klepnutím na „Stáhnout“ získáte jeden ZIP. Soubory větší než 200MB se stahují zvlášť.",
@@ -513,7 +513,9 @@
     "terminalTitle": "Zadejte tento jeden řádek v terminálu Linuxu",
     "terminalNote": "Nainstaluje aplikaci a připojí se do místnosti naráz. Po připojení tady klepněte na „Pustit dál“. Kód platí 5 minut.",
     "terminalCopy": "Kopírovat příkaz",
-    "terminalCopied": "Příkaz zkopírován"
+    "terminalCopied": "Příkaz zkopírován",
+    "terminalCopyHint": "Klikněte pro kopírování",
+    "terminalCopiedShort": "Zkopírováno"
   },
   "arrival": {
     "notifyPrompt": "Chcete dostávat upozornění, když něco dorazí a karta je na pozadí?",
@@ -635,7 +637,7 @@
     "collapse": "Sbalit",
     "selectAria": "Vybrat všechny soubory ve složce {name}",
     "menuAria": "Další způsoby odeslání",
-    "menuFolder": "Sdílet složku (experimentální)",
+    "menuFolder": "Sdílet složku",
     "reasonGlobal": "Tuto místnost vidí i cizí lidé, takže se zde nedá použít. Použijte kartu „Stejná síť“.",
     "reasonPrivate": "K dispozici na kartě „Stejná síť“",
     "pendingTitle": "{name} · Kontrola před sdílením",
@@ -655,5 +657,8 @@
     "saving": "Ukládání",
     "savingHint": "Uloženo: {n} · selhalo: {m} · klepnutím zastavíte",
     "startHint": "Klepnutím začnete automaticky ukládat soubory do vybrané složky"
+  },
+  "common": {
+    "newFeature": "Nové"
   }
 }

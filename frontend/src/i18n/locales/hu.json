@@ -273,7 +273,7 @@
     "send3": "A mezőbe írt szöveget a „Megosztás” gombbal vagy a Ctrl+Enter (Macen ⌘+Enter) billentyűvel küldheted el.",
     "send4": "Egy fájl legfeljebb 5GB lehet, és ha megszakad a kapcsolat, a feltöltés ott folytatódik, ahol abbamaradt.",
     "send5": "iPhone-on és iPaden add hozzá a parancsikont, hogy közvetlenül a Fotók app Megosztás gombjáról küldhess.",
-    "send6": "Teljes mappa megosztása (kísérleti): a számítógépen Chrome-ban vagy Edge-ben válaszd a „Fájlok kiválasztása” melletti ▾ → „Mappa megosztása” lehetőséget, és a mappába tett fájlok automatikusan feltöltődnek az azonos hálózati szoba, a csoportos szobák és az 1:1 szobák eszközeinek. Az almappák útvonal szerint csoportosítva jelennek meg, és a megosztás leáll, ha bezárod ezt a fület. A már feltöltött fájlok a fül bezárása után is letölthetők.",
+    "send6": "Teljes mappa megosztása: a számítógépen Chrome-ban vagy Edge-ben válaszd a „Fájlok kiválasztása” melletti ▾ → „Mappa megosztása” lehetőséget, és a mappába tett fájlok automatikusan feltöltődnek az azonos hálózati szoba, a csoportos szobák és az 1:1 szobák eszközeinek. Az almappák útvonal szerint csoportosítva jelennek meg, és a megosztás leáll, ha bezárod ezt a fület. A már feltöltött fájlok a fül bezárása után is letölthetők.",
     "receiveTitle": "Fogadás",
     "receive1": "Koppints a „Fogadás” gombra egy fájl letöltéséhez, és a „Másolás” gombra a szöveg vágólapra másolásához.",
     "receive2": "Több fájlnál jelöld be őket, és koppints a „Letöltés” gombra, így egyetlen ZIP-et kapsz. A 200MB-nál nagyobb fájlok külön töltődnek le.",
@@ -513,7 +513,9 @@
     "terminalTitle": "Írd be ezt az egy sort egy Linux terminálban",
     "terminalNote": "Egy lépésben telepíti az appot és belép a szobába. Amint csatlakozott, itt koppints a „Beengedés” gombra. A kód 5 percig érvényes.",
     "terminalCopy": "Parancs másolása",
-    "terminalCopied": "Parancs másolva"
+    "terminalCopied": "Parancs másolva",
+    "terminalCopyHint": "Kattints a másoláshoz",
+    "terminalCopiedShort": "Másolva"
   },
   "arrival": {
     "notifyPrompt": "Értesítést kér, ha valami megérkezik, miközben a lap a háttérben van?",
@@ -635,7 +637,7 @@
     "collapse": "Összecsukás",
     "selectAria": "A(z) {name} mappa összes fájljának kijelölése",
     "menuAria": "További küldési módok",
-    "menuFolder": "Mappa megosztása (kísérleti)",
+    "menuFolder": "Mappa megosztása",
     "reasonGlobal": "Ezt a szobát idegenek is látják, ezért itt nem használható. Használd az „Azonos hálózat” fülön.",
     "reasonPrivate": "Az „Azonos hálózat” fülön érhető el",
     "pendingTitle": "{name} · Ellenőrzés megosztás előtt",
@@ -655,5 +657,8 @@
     "saving": "Mentés",
     "savingHint": "Mentve: {n} · sikertelen: {m} · koppintson a leállításhoz",
     "startHint": "Koppintson a fájlok automatikus mentéséhez a kiválasztott mappába"
+  },
+  "common": {
+    "newFeature": "Új"
   }
 }

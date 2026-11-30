@@ -1,3 +1,4 @@
+import { nextTick } from 'vue'
 import { describe, it, expect, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import GroupInviteSheet from './GroupInviteSheet.vue'
@@ -42,14 +43,17 @@ describe('GroupInviteSheet 탭', () => {
     expect(w.emitted('code-decide')).toEqual([[false]])
   })
 
-  it('터미널 탭: 같은 코드를 숫자 명령 한 줄로 보여 주고, 복사는 이벤트로 올라간다(그림 타일은 없다)', () => {
+  it('터미널 탭: 같은 코드를 숫자 명령 한 줄로 보여 주고, 상자를 누르면 복사 이벤트가 올라가고 표시가 바뀐다(그림 타일은 없다)', async () => {
     mountSheet({ tab: 'terminal', codeState: { code: [17, 4, 23, 11], expiresAt: Date.now() + 60000, request: null, requestCount: 0 } })
-    expect(q('terminal-code-command').textContent).toBe('curl -fsSL clipboardapp.org/c | sh -s 1704-2311')
+    expect(q('terminal-code-text').textContent).toBe('curl -fsSL clipboardapp.org/c | sh -s 1704-2311')
     expect(q('picture-code-tile')).toBeNull()
     expect(q('group-invite-qr')).toBeNull()
     expect(q('group-invite-copy')).toBeNull()
-    q('terminal-code-copy').click()
+    const hintBefore = q('terminal-code-copy').textContent.trim()
+    q('terminal-code-command').click()
     expect(w.emitted('copy-command')).toEqual([['curl -fsSL clipboardapp.org/c | sh -s 1704-2311']])
+    await nextTick()
+    expect(q('terminal-code-copy').textContent.trim()).not.toBe(hintBefore)
   })
 
   it('터미널 탭에서도 승인 요청 카드가 뜨고 들이기가 올라간다', () => {

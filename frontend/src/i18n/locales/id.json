@@ -292,7 +292,7 @@
     "more1": "Pasang aplikasi: buka langsung dari layar utama, dan pilih dari tombol Bagikan aplikasi lain untuk mengirim file. Di Android dan PC (Chrome, Edge), pakai ikon pasang di bilah alamat; di iPhone (Safari), ketuk tombol Bagikan lalu pilih “Tambah ke Layar Utama”.",
     "more2": "Notifikasi kedatangan: aktifkan di menu ⋯ untuk mendapat pemberitahuan file dan teks baru, bahkan saat tab berada di latar belakang.",
     "more3": "Pintasan: Ctrl+V tempel untuk mengirim · Ctrl+Enter kirim teks yang diketik · Ctrl+C salin satu file terpilih (⌘ sebagai ganti Ctrl di Mac)",
-    "send6": "Bagikan satu folder sekaligus (eksperimen): di Chrome atau Edge pada PC, pilih ▾ di samping ‘Pilih file’ → ‘Bagikan folder’, lalu file yang kamu taruh di folder itu akan otomatis terunggah untuk perangkat di ruang jaringan yang sama, ruang grup, dan ruang 1:1. Subfolder tampil dikelompokkan menurut path, dan berbagi berhenti jika tab ini ditutup. File yang sudah terunggah tetap bisa diterima meski tab ditutup."
+    "send6": "Bagikan satu folder sekaligus: di Chrome atau Edge pada PC, pilih ▾ di samping ‘Pilih file’ → ‘Bagikan folder’, lalu file yang kamu taruh di folder itu akan otomatis terunggah untuk perangkat di ruang jaringan yang sama, ruang grup, dan ruang 1:1. Subfolder tampil dikelompokkan menurut path, dan berbagi berhenti jika tab ini ditutup. File yang sudah terunggah tetap bisa diterima meski tab ditutup."
   },
   "seo": {
     "title": "Clipboard online - kirim file HP ke laptop tanpa daftar",
@@ -579,7 +579,9 @@
     "terminalTitle": "Ketik satu baris ini di terminal Linux",
     "terminalNote": "Memasang aplikasi dan masuk ke ruangan sekaligus. Setelah tersambung, ketuk “Izinkan masuk” di sini. Kode berlaku 5 menit.",
     "terminalCopy": "Salin perintah",
-    "terminalCopied": "Perintah disalin"
+    "terminalCopied": "Perintah disalin",
+    "terminalCopyHint": "Klik untuk menyalin",
+    "terminalCopiedShort": "Tersalin"
   },
   "arrival": {
     "notifyPrompt": "Dapatkan pemberitahuan saat ada yang masuk ketika tab di latar belakang?",
@@ -761,7 +763,7 @@
     "collapse": "Ciutkan",
     "selectAria": "Pilih semua file di folder {name}",
     "menuAria": "Cara kirim lainnya",
-    "menuFolder": "Bagikan folder (eksperimen)",
+    "menuFolder": "Bagikan folder",
     "reasonGlobal": "Ruang ini bisa dilihat orang asing, jadi tidak bisa dipakai di sini. Gunakan di tab jaringan yang sama.",
     "reasonPrivate": "Tersedia di tab jaringan yang sama",
     "pendingTitle": "{name} · Periksa sebelum berbagi",
@@ -781,5 +783,8 @@
     "saving": "Menyimpan",
     "savingHint": "{n} tersimpan · {m} gagal · ketuk untuk berhenti",
     "startHint": "Ketuk untuk menyimpan file otomatis ke folder pilihan"
+  },
+  "common": {
+    "newFeature": "Baru"
   }
 }

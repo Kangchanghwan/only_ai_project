@@ -293,7 +293,7 @@
     "more1": "Installa l'app: aprila direttamente dalla schermata iniziale e selezionala dal pulsante Condividi di altre app per inviare file. Su Android e PC (Chrome, Edge), utilizza l'icona di installazione nella barra degli indirizzi; su iPhone (Safari), tocca il pulsante Condividi e scegli \"Aggiungi alla schermata principale\".",
     "more2": "Avvisi di arrivo: attivali nel menu ⋯ per ricevere notifiche su nuovi file e testi anche quando la scheda è in background.",
     "more3": "Scorciatoie: Ctrl+V incolla per inviare · Ctrl+Invio invia testo digitato · Ctrl+C copia un file selezionato (⌘ invece di Ctrl su Mac)",
-    "send6": "Condividere un'intera cartella (sperimentale): in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi della stanza della stessa rete, delle stanze di gruppo e delle stanze 1:1. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda."
+    "send6": "Condividere un'intera cartella: in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi della stanza della stessa rete, delle stanze di gruppo e delle stanze 1:1. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda."
   },
   "footer": {
     "privacyPolicy": "politica sulla riservatezza",
@@ -637,7 +637,9 @@
     "terminalTitle": "Scrivi questa riga in un terminale Linux",
     "terminalNote": "Installa l'app ed entra nella stanza in un colpo solo. Quando si collega, tocca «Fai entrare» qui. Il codice vale 5 minuti.",
     "terminalCopy": "Copia comando",
-    "terminalCopied": "Comando copiato"
+    "terminalCopied": "Comando copiato",
+    "terminalCopyHint": "Clicca per copiare",
+    "terminalCopiedShort": "Copiato"
   },
   "pwa": {
     "installLabel": "Installa l'app",
@@ -761,7 +763,7 @@
     "collapse": "Comprimi",
     "selectAria": "Seleziona tutti i file della cartella {name}",
     "menuAria": "Altri modi per inviare",
-    "menuFolder": "Condividi cartella (sperimentale)",
+    "menuFolder": "Condividi cartella",
     "reasonGlobal": "Anche gli sconosciuti vedono questa stanza, quindi qui non si può usare. Usalo nella scheda Stessa rete.",
     "reasonPrivate": "Disponibile nella scheda Stessa rete",
     "pendingTitle": "{name} · Controlla prima di condividere",
@@ -781,5 +783,8 @@
     "saving": "Salvataggio",
     "savingHint": "{n} salvati · {m} falliti · tocca per fermare",
     "startHint": "Tocca per salvare automaticamente in una cartella scelta"
+  },
+  "common": {
+    "newFeature": "Nuovo"
   }
 }

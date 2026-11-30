@@ -292,7 +292,7 @@
     "more1": "Installer l’app : ouvrez-la directement depuis l’écran d’accueil et choisissez-la dans le bouton Partager d’autres apps pour envoyer des fichiers. Sur Android et PC (Chrome, Edge), utilisez l’icône d’installation de la barre d’adresse ; sur iPhone (Safari), touchez le bouton Partager et choisissez « Sur l’écran d’accueil ».",
     "more2": "Alertes d’arrivée : activez-les dans le menu ⋯ pour être prévenu des nouveaux fichiers et textes même quand l’onglet est en arrière-plan.",
     "more3": "Raccourcis : Ctrl+V coller pour envoyer · Ctrl+Entrée envoyer le texte saisi · Ctrl+C copier un fichier sélectionné (⌘ au lieu de Ctrl sur Mac)",
-    "send6": "Partager un dossier entier (expérimental) : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils de la salle du même réseau, des salles de groupe et des salles 1:1. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture."
+    "send6": "Partager un dossier entier : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils de la salle du même réseau, des salles de groupe et des salles 1:1. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture."
   },
   "seo": {
     "title": "Presse-papiers en ligne - fichiers du téléphone au PC",
@@ -579,7 +579,9 @@
     "terminalTitle": "Tapez cette ligne dans un terminal Linux",
     "terminalNote": "Elle installe l'appli et rejoint la salle d'un coup. Une fois connecté, appuyez ici sur « Laisser entrer ». Le code est valable 5 minutes.",
     "terminalCopy": "Copier la commande",
-    "terminalCopied": "Commande copiée"
+    "terminalCopied": "Commande copiée",
+    "terminalCopyHint": "Cliquer pour copier",
+    "terminalCopiedShort": "Copié"
   },
   "arrival": {
     "notifyPrompt": "Être averti quand quelque chose arrive alors que l'onglet est en arrière-plan ?",
@@ -761,7 +763,7 @@
     "collapse": "Réduire",
     "selectAria": "Sélectionner tous les fichiers du dossier {name}",
     "menuAria": "Autres façons d’envoyer",
-    "menuFolder": "Partager un dossier (expérimental)",
+    "menuFolder": "Partager un dossier",
     "reasonGlobal": "Cette salle est visible par des inconnus, elle ne peut donc pas être utilisée ici. Utilisez l’onglet « Même réseau ».",
     "reasonPrivate": "Disponible dans l’onglet « Même réseau »",
     "pendingTitle": "{name} · À vérifier avant le partage",
@@ -781,5 +783,8 @@
     "saving": "Enregistrement",
     "savingHint": "{n} enregistrés · {m} échecs · appuyez pour arrêter",
     "startHint": "Appuyez pour enregistrer automatiquement dans un dossier choisi"
+  },
+  "common": {
+    "newFeature": "Nouveau"
   }
 }
