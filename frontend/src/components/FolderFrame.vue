@@ -113,7 +113,6 @@ const owner = computed(() => props.frame.folder?.owner || null)
         data-testid="folder-frame-more"
         @click="expanded = !expanded"
       >{{ expanded ? t('folderShare.collapse') : t('folderShare.more', { name: lastName, n: hiddenCount }) }}</button>
-      <p v-if="mineHere" class="m-0 text-xs text-primary" data-testid="folder-frame-tabwarn">{{ t('folderShare.tabWarn') }}</p>
     </div>
   </section>
 </template>
