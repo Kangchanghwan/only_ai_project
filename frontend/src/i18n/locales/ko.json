@@ -644,7 +644,12 @@
     "addCreateTitle": "새 방 만들기",
     "addCreateDesc": "방을 만들고 QR이나 그림으로 다른 기기를 불러요",
     "addEnterDesc": "방에 있는 기기에 보이는 그림 4개로 들어가요",
-    "showNote": "그림을 맞게 눌러도 이 기기에서 '들이기'를 눌러야 들어올 수 있어요"
+    "showNote": "그림을 맞게 눌러도 이 기기에서 '들이기'를 눌러야 들어올 수 있어요",
+    "tabTerminal": "리눅스 터미널",
+    "terminalTitle": "리눅스 터미널에 이 한 줄을 치세요",
+    "terminalNote": "설치와 방 입장이 한 번에 됩니다. 연결되면 여기서 '들이기'를 눌러야 들어올 수 있어요. 코드는 5분 동안만 유효해요.",
+    "terminalCopy": "명령 복사",
+    "terminalCopied": "명령을 복사했어요"
   },
   "pwa": {
     "installLabel": "앱 설치",

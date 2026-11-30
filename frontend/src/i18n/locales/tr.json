@@ -586,7 +586,12 @@
     "addCreateTitle": "Yeni oda oluştur",
     "addCreateDesc": "Bir oda oluşturun ve diğer cihazları QR ya da resimlerle davet edin",
     "addEnterDesc": "Odadaki bir cihazda görünen 4 resimle odaya katılın",
-    "showNote": "Resimler doğru olsa bile cihaz ancak burada 'İçeri al'a dokunduğunuzda girebilir"
+    "showNote": "Resimler doğru olsa bile cihaz ancak burada 'İçeri al'a dokunduğunuzda girebilir",
+    "tabTerminal": "Linux terminali",
+    "terminalTitle": "Bu tek satırı Linux terminaline yazın",
+    "terminalNote": "Uygulamayı kurar ve odaya tek seferde katılır. Bağlanınca burada “İçeri al”a dokunun. Kod 5 dakika geçerlidir.",
+    "terminalCopy": "Komutu kopyala",
+    "terminalCopied": "Komut kopyalandı"
   },
   "arrival": {
     "notifyPrompt": "Sekme arka plandayken bir şey geldiğinde bildirim almak ister misiniz?",

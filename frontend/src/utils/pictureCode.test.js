@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { PICTURE_IDS, PICTURE_COUNT, CODE_LENGTH, randomCode, routeOf, codeBytes, isValidCode, pictureOf, pictureKey, allPictures } from './pictureCode.js'
+import { PICTURE_IDS, PICTURE_COUNT, CODE_LENGTH, randomCode, routeOf, codeBytes, codeToDigits, digitsToCode, isValidCode, pictureOf, pictureKey, allPictures } from './pictureCode.js'
 import manifest from '../assets/sas/manifest.json'
 
 describe('pictureCode', () => {
@@ -58,5 +58,33 @@ describe('pictureCode', () => {
     expect(isValidCode([0, 0, 0, -1])).toBe(false)
     expect(isValidCode([0, 0, 0, 1.5])).toBe(false)
     expect(isValidCode('1234')).toBe(false)
+  })
+})
+
+describe('pictureCode 숫자 표기 (리눅스 터미널용)', () => {
+  it('두 자리씩 00~23, 4개를 이어 8자리, 보여 줄 때는 4자리-4자리', () => {
+    expect(codeToDigits([17, 4, 23, 11])).toBe('1704-2311')
+    expect(codeToDigits([0, 0, 0, 0])).toBe('0000-0000')
+    expect(() => codeToDigits([1, 2, 3, 24])).toThrow()
+  })
+  it('왕복: 모든 경로 값이 숫자로 적었다 되돌려도 같다(24^4 전부)', () => {
+    for (let a = 0; a < 24; a++) for (let b = 0; b < 24; b++) for (let c = 0; c < 24; c += 5) for (let d = 0; d < 24; d += 7) {
+      expect(digitsToCode(codeToDigits([a, b, c, d]))).toEqual([a, b, c, d])
+    }
+    for (let i = 0; i < 200; i++) { const c = randomCode(); expect(digitsToCode(codeToDigits(c))).toEqual(c) }
+  })
+  it('하이픈·공백은 무시하고, 8자리가 아니거나 23을 넘는 쌍은 거절한다', () => {
+    expect(digitsToCode('17042311')).toEqual([17, 4, 23, 11])
+    expect(digitsToCode(' 1704 2311 ')).toEqual([17, 4, 23, 11])
+    expect(digitsToCode('4829-1376')).toBeNull()
+    expect(digitsToCode('1704-231')).toBeNull()
+    expect(digitsToCode('1704-23111')).toBeNull()
+    expect(digitsToCode('17a4-2311')).toBeNull()
+    expect(digitsToCode(null)).toBeNull()
+  })
+  it('서버로 가는 경로(routeOf)와 SPAKE2 입력(codeBytes)은 그림 코드와 같다', () => {
+    const c = digitsToCode('1704-2311')
+    expect(routeOf(c)).toEqual([17, 4])
+    expect(Array.from(codeBytes(c))).toEqual([17, 4, 23, 11])
   })
 })

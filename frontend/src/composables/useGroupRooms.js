@@ -196,7 +196,7 @@ export function useGroupRooms({
     let mod
     try { mod = await loadCodeJoin() } catch { notify.showError(t('code.openFailed')); return }
     // 모듈을 받는 사이 시트가 닫혔거나 탭이 바뀐 경우
-    if (inviteSheet.value?.roomId !== roomId || inviteTab.value !== 'picture') return
+    if (inviteSheet.value?.roomId !== roomId || !['picture', 'terminal'].includes(inviteTab.value)) return
     const host = mod.createCodeHost({
       socket: adapter,
       roomId,
@@ -223,9 +223,12 @@ export function useGroupRooms({
 
   /** 초대 시트 탭 바꾸기. 그림 탭이 보일 때만 코드를 연다 */
   function selectInviteTab(tab) {
-    if (!['picture', 'qr', 'link'].includes(tab) || !inviteSheet.value) return
+    if (!['picture', 'qr', 'link', 'terminal'].includes(tab) || !inviteSheet.value) return
+    const was = inviteTab.value
     inviteTab.value = tab
-    if (tab === 'picture') startCode(inviteSheet.value.roomId)
+    const isCode = (k) => k === 'picture' || k === 'terminal'
+    // 그림 탭과 터미널 탭은 같은 코드(같은 호스트)를 쓴다: 둘 사이를 오갈 때는 코드를 다시 열지 않는다
+    if (isCode(tab)) { if (!isCode(was) || !codeHost.value) startCode(inviteSheet.value.roomId) }
     else stopCode()
   }
 
@@ -286,6 +289,18 @@ export function useGroupRooms({
     const result = await runJoin({ roomId, ticket, secret: secretBytes, name: sanitizeRoomName(name), joined })
     closeEnter()
     if (result === 'joined') await onRoomReady?.(roomId)
+  }
+
+  /** 터미널 탭의 명령 복사 (코드는 일회용·5분) */
+  async function copyTerminalCommand(text) {
+    if (typeof text !== 'string' || !text) return
+    try {
+      await navigator.clipboard.writeText(text)
+      safeTrack('group_invite_copy', { via: 'terminal' })
+      notify.showSuccess(t('code.terminalCopied'))
+    } catch {
+      notify.showError(t('group.failed'))
+    }
   }
 
   async function copyInviteLink() {
@@ -395,5 +410,5 @@ export function useGroupRooms({
   return {
     choiceSheet, enterSheet, inviteTab, codeState, enterState, selectInviteTab, renewCode, decideCode,
     openChoice, closeChoice, createFromChoice, openEnter, closeEnter, cancelEnter, submitCode,
-    inviteSheet, joinSheet, legacySheet, creating, createRoom, openInvite, closeInvite, closeLegacy, legacyArrived, trackRoomQrOpen, createFromLegacy, copyInviteLink, handleRoomDevices, recentlyAnnounced, acceptInvite, cancelJoin, confirmJoin, defaultName }
+    inviteSheet, joinSheet, legacySheet, creating, createRoom, openInvite, closeInvite, closeLegacy, legacyArrived, trackRoomQrOpen, createFromLegacy, copyInviteLink, copyTerminalCommand, handleRoomDevices, recentlyAnnounced, acceptInvite, cancelJoin, confirmJoin, defaultName }
 }

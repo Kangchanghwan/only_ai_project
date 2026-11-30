@@ -25,6 +25,10 @@ await build({
   format: 'esm',
   minify: false,
   legalComments: 'none',
+  // codeJoin.js 가 vue 의 ref 만 쓴다: vue 전체(템플릿 컴파일러 포함, 번들 2MB) 대신 반응성 모듈만 쓴다
+  alias: { vue: path.join(cli, 'src', 'vue-shim.js') },
+  mainFields: ['module', 'main'],
+  define: { 'process.env.NODE_ENV': '"production"' },
   nodePaths: [path.join(frontend, 'node_modules')],
   external: ['bufferutil', 'utf-8-validate'],
   banner: {

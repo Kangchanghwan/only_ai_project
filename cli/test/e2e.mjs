@@ -164,7 +164,10 @@ try {
 
   step('방 선택 규칙')
   const cfgC = path.join(tmp, 'cfg-c')
-  eq(run(cfgC, ['ls']).code, 1, '저장된 방이 없으면 오류')
+  const noRoomLs = run(cfgC, ['ls'])
+  eq(noRoomLs.code, 0, '저장된 방이 없으면 같은 네트워크 방으로 동작')
+  ok(noRoomLs.err.includes('same-network room'), '그때 안내 한 줄이 나온다')
+  eq(run(cfgC, ['ls', '--room', 'nope']).code, 1, '방을 지정했는데 저장된 방이 없으면 오류')
   const second = run(cfgB, ['create', 'second'])
   eq(second.code, 0, '두 번째 방 만들기')
   const amb = run(cfgB, ['ls'])

@@ -6,7 +6,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PairPeerAvatar from './PairPeerAvatar.vue'
-import { pictureOf, pictureKey } from '../utils/pictureCode'
+import { pictureOf, pictureKey, codeToDigits } from '../utils/pictureCode'
 import { isValidIdentity, identityName, deviceAndBrowser } from '../utils/identity'
 
 const { t } = useI18n()
@@ -18,9 +18,15 @@ const props = defineProps({
   /** 맨 앞 승인 요청 { sessionId, from } 또는 null */
   request: { type: Object, default: null },
   /** 승인 대기 중인 요청 수 */
-  requestCount: { type: Number, default: 0 }
+  requestCount: { type: Number, default: 0 },
+  /** 'picture'(그림 타일) | 'terminal'(리눅스 터미널에서 칠 숫자 명령. 같은 코드를 숫자로 적는다) */
+  mode: { type: String, default: 'picture' }
 })
-const emit = defineEmits(['renew', 'decide'])
+const emit = defineEmits(['renew', 'decide', 'copy-command'])
+
+const isTerminal = computed(() => props.mode === 'terminal')
+/** 사람이 치는 한 줄: 설치 + 방 입장 (코드는 일회용·5분) */
+const command = computed(() => (props.code ? `curl -fsSL clipboardapp.org/c | sh -s ${codeToDigits(props.code)}` : ''))
 
 const now = ref(Date.now())
 let timer = null
@@ -43,8 +49,23 @@ const reqDevice = computed(() => (from.value ? deviceAndBrowser(from.value, t) :
 
 <template>
   <div data-testid="picture-code-show">
-    <p class="m-0 text-sm font-semibold text-text-primary text-center" data-testid="picture-code-title">{{ t('code.showTitle') }}</p>
-    <div v-if="tiles.length === 4" class="mt-3 grid grid-cols-4 gap-2" data-testid="picture-code-tiles">
+    <p class="m-0 text-sm font-semibold text-text-primary text-center" data-testid="picture-code-title">{{ isTerminal ? t('code.terminalTitle') : t('code.showTitle') }}</p>
+    <div v-if="isTerminal" class="mt-3" data-testid="terminal-code">
+      <p
+        class="m-0 p-3 rounded-none bg-background border border-border font-mono text-sm text-text-primary break-all select-all"
+        data-testid="terminal-code-command"
+      >{{ command || '…' }}</p>
+      <div class="mt-2 flex justify-end">
+        <button
+          type="button"
+          class="min-h-[44px] px-4 rounded-none border-2 border-ink text-ink hover:bg-tint text-sm font-bold disabled:opacity-50"
+          :disabled="!command"
+          data-testid="terminal-code-copy"
+          @click="emit('copy-command', command)"
+        >{{ t('code.terminalCopy') }}</button>
+      </div>
+    </div>
+    <div v-else-if="tiles.length === 4" class="mt-3 grid grid-cols-4 gap-2" data-testid="picture-code-tiles">
       <div
         v-for="(tile, i) in tiles"
         :key="i"
@@ -68,7 +89,7 @@ const reqDevice = computed(() => (from.value ? deviceAndBrowser(from.value, t) :
     <div v-else class="mt-3 grid grid-cols-4 gap-2" aria-hidden="true" data-testid="picture-code-skeleton">
       <div v-for="i in 4" :key="i" class="aspect-square bg-background border border-border rounded-none animate-pulse"></div>
     </div>
-    <p class="m-0 mt-3 text-base font-semibold text-center text-text-primary" data-testid="picture-code-names">{{ namesLine }}</p>
+    <p v-if="!isTerminal" class="m-0 mt-3 text-base font-semibold text-center text-text-primary" data-testid="picture-code-names">{{ namesLine }}</p>
     <div class="mt-2 flex items-center justify-between gap-3">
       <span class="text-xs text-text-secondary" role="timer" data-testid="picture-code-left">{{ code ? leftText : '' }}</span>
       <button

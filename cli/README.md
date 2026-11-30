@@ -9,18 +9,29 @@
 curl -fsSL https://www.clipboardapp.org/cli/install.sh | sh
 ```
 
+웹 그룹 방의 초대 화면 `리눅스 터미널` 탭이 보여 주는 한 줄을 치면 설치와 방 입장이 한 번에 된다 (코드는 일회용, 5분). 웹에서 `들이기`를 눌러야 들어간다:
+
+```sh
+curl -fsSL clipboardapp.org/c | sh -s 1704-2311
+```
+
+코드는 그림 코드와 같은 코드를 숫자(그림 하나당 00~23)로 적은 것이고, 방 비밀은 PAKE(SPAKE2)로만 오가 서버는 보지 못한다. 설치만 하려면 `| sh`, 이미 설치했다면 `clipshare join-code 1704-2311`.
+
 Node.js 18 이상이 필요하다. `~/.local/bin/clipshare` 에 단일 파일(`clipshare.mjs`)을 받는다. 서버 기본값은 `https://api.clipboardapp.org`, 바꾸려면 `--server` 또는 `CLIPSHARE_SERVER`.
 
 ## 쓰기
 
 ```sh
 clipshare join "https://www.clipboardapp.org/#/pv?r=…"   # 웹의 초대 링크(10분 유효)로 들어가기
+clipshare join-code 1704-2311                             # 웹 초대 화면의 숫자 코드로 들어가기 (웹에서 들이기)
+clipshare                                                 # 인자 없이: 방 상태와 다음에 칠 명령
 clipshare create 우리방                                   # 새 그룹 방 + 초대 링크 + 터미널 QR
 clipshare invite                                          # 새 초대 링크·QR
 clipshare rooms | leave <방>
 
 clipshare send a.pdf b.zip        clipshare send - --name log.txt < log.txt
 clipshare text "붙여넣을 글"
+# 저장된 방이 없으면 send/text/ls/get 은 같은 네트워크 방(--net)으로 자동 동작한다
 clipshare ls                      clipshare get 1 report.pdf -o ~/받은파일    clipshare get --all
 
 clipshare share ~/docs            # 폴더를 방에 공유(2초마다 변경 반영)

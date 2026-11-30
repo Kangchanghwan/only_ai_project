@@ -586,7 +586,12 @@
     "addCreateTitle": "Tạo phòng mới",
     "addCreateDesc": "Tạo phòng rồi mời thiết bị khác bằng QR hoặc hình",
     "addEnterDesc": "Vào phòng bằng 4 hình hiển thị trên một thiết bị trong phòng",
-    "showNote": "Dù chọn đúng hình, thiết bị chỉ vào được sau khi bạn nhấn 'Cho vào' ở đây"
+    "showNote": "Dù chọn đúng hình, thiết bị chỉ vào được sau khi bạn nhấn 'Cho vào' ở đây",
+    "tabTerminal": "Terminal Linux",
+    "terminalTitle": "Gõ một dòng này trong terminal Linux",
+    "terminalNote": "Cài ứng dụng và vào phòng chỉ trong một bước. Khi kết nối xong, hãy nhấn “Cho vào” ở đây. Mã chỉ có hiệu lực trong 5 phút.",
+    "terminalCopy": "Sao chép lệnh",
+    "terminalCopied": "Đã sao chép lệnh"
   },
   "arrival": {
     "notifyPrompt": "Nhận thông báo khi có nội dung đến lúc tab đang chạy nền?",

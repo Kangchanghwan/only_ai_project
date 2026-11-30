@@ -520,7 +520,12 @@
     "addCreateTitle": "Új szoba létrehozása",
     "addCreateDesc": "Hozz létre egy szobát, és hívj meg más eszközöket QR-kóddal vagy képekkel",
     "addEnterDesc": "Csatlakozz egy szobához a benne lévő egyik eszközön látható 4 képpel",
-    "showNote": "Helyes képekkel is csak akkor jut be egy eszköz, ha itt megérinted a „Beengedés” gombot"
+    "showNote": "Helyes képekkel is csak akkor jut be egy eszköz, ha itt megérinted a „Beengedés” gombot",
+    "tabTerminal": "Linux terminál",
+    "terminalTitle": "Írd be ezt az egy sort egy Linux terminálban",
+    "terminalNote": "Egy lépésben telepíti az appot és belép a szobába. Amint csatlakozott, itt koppints a „Beengedés” gombra. A kód 5 percig érvényes.",
+    "terminalCopy": "Parancs másolása",
+    "terminalCopied": "Parancs másolva"
   },
   "arrival": {
     "notifyPrompt": "Értesítést kér, ha valami megérkezik, miközben a lap a háttérben van?",

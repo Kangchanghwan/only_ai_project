@@ -8,6 +8,7 @@ const ko = {
 
 방
   join "<초대 링크>"           웹에서 만든 그룹 방 초대 링크로 들어갑니다
+  join-code <코드>             웹 초대 화면의 '리눅스 터미널' 숫자 코드로 들어갑니다 (웹에서 허용)
   create [이름]                새 그룹 방을 만들고 초대 링크·QR 을 보여 줍니다
   invite [방]                  새 초대 링크·QR
   rooms                        저장된 그룹 방 목록
@@ -30,14 +31,14 @@ const ko = {
 
 옵션
   --room, -r <이름|ID>   쓸 방 (저장된 방이 하나면 생략)
-  --net                  같은 네트워크 방 (보내기·목록·받기만)
+  --net                  같은 네트워크 방 (보내기·목록·받기만, 저장된 방이 없으면 자동)
   --server <주소>        서버 (기본 https://api.clipboardapp.org, 환경변수 CLIPSHARE_SERVER)
   --json                 JSON 으로 출력 (ls, send, get, rooms)
   --output, -o <폴더>    get 저장 폴더
   --help, --version`,
   unknownCommand: '알 수 없는 명령: {cmd}. clipshare --help 를 보세요.',
   usageError: '인자 오류: {msg}',
-  noRooms: '저장된 그룹 방이 없습니다. clipshare join "<초대 링크>" 또는 clipshare create 로 시작하세요.',
+  noRooms: '저장된 그룹 방이 없습니다. clipshare join-code <코드> (웹 초대 화면), clipshare join "<초대 링크>" 또는 clipshare create 로 시작하세요.',
   needRoom: '방이 여러 개입니다. --room 으로 지정하세요:',
   roomNotFound: '그 방을 찾을 수 없습니다: {q}. 저장된 방:',
   roomAmbiguous: '여러 방에 맞습니다: {q}. 더 길게 쓰거나 ID 를 쓰세요:',
@@ -105,7 +106,30 @@ const ko = {
   serviceFail: '명령이 실패했습니다: {cmd}',
   apiError: '서버 오류 ({status}): {msg}',
   fileChanged: '보내는 동안 파일이 바뀌었습니다.',
-  progress: '{name} {pct}%'
+  progress: '{name} {pct}%',
+  codeInvalid: '코드는 웹이 보여 주는 숫자 8자리입니다 (예: 1704-2311). 두 자리씩 00~23 입니다.',
+  codeWaiting: '코드가 맞습니다. 웹 화면에서 "들이기"를 눌러 주세요 (60초 안에)…',
+  codeWrong: '코드가 맞지 않습니다. 웹 화면의 코드를 다시 확인하세요.',
+  codeWrongWarn: '코드가 맞지 않습니다. 여러 번 틀리면 잠시 막힙니다. 웹 화면의 코드를 다시 확인하세요.',
+  codeNotFound: '그 코드를 가진 방을 찾지 못했습니다. 만료됐을 수 있습니다. 웹 초대 화면에서 새 코드로 다시 하세요.',
+  codeNotFoundWarn: '그 코드를 가진 방을 찾지 못했습니다. 여러 번 틀리면 잠시 막힙니다. 웹 초대 화면의 코드를 확인하세요.',
+  codeWait: '시도가 너무 많습니다. {sec}초 뒤에 다시 하세요.',
+  codeDeclined: '웹에서 거절했습니다.',
+  codeTimeout: '시간이 지났습니다. 웹 초대 화면에서 새 코드로 다시 하세요.',
+  codeBusy: '지금은 연결하지 못했습니다. 잠시 뒤에 다시 하세요.',
+  codeBad: '받은 방 정보가 올바르지 않습니다. 웹 초대 화면에서 새 코드로 다시 하세요.',
+  netAuto: '저장된 방이 없어 같은 네트워크 방을 씁니다. 다른 네트워크면 웹 초대 화면의 명령으로 연결하세요 (clipshare join-code <코드>).',
+  startNoRoom: '방: 저장된 방이 없습니다 (같은 네트워크 방으로 보내고 받을 수 있습니다).',
+  startRooms: '방: {n}개 저장됨',
+  startNext: '다음에 칠 명령:',
+  startCodePlaceholder: '코드',
+  startFilePlaceholder: '파일',
+  startDirPlaceholder: '폴더',
+  startJoinCode: '웹 초대 화면의 코드로 방에 들어갑니다',
+  startSend: '파일 보내기',
+  startLs: '받을 파일 목록 보기',
+  startSync: '폴더를 방과 맞추기',
+  startHelp: '전체 명령: clipshare --help'
 }
 
 const en = {
@@ -113,6 +137,7 @@ const en = {
 
 Rooms
   join "<invite link>"         Join a group room from a web invite link
+  join-code <code>             Join with the number code on the web invite screen's Linux terminal tab (approve on the web)
   create [name]                Create a group room and show the invite link and QR
   invite [room]                New invite link and QR
   rooms                        List saved group rooms
@@ -135,14 +160,14 @@ Always on (systemd user service)
 
 Options
   --room, -r <name|id>   Room to use (optional when only one is saved)
-  --net                  Same-network room (send, text, ls, get only)
+  --net                  Same-network room (send, text, ls, get only; automatic when no room is saved)
   --server <url>         Server (default https://api.clipboardapp.org, env CLIPSHARE_SERVER)
   --json                 JSON output (ls, send, get, rooms)
   --output, -o <dir>     Folder for get
   --help, --version`,
   unknownCommand: 'Unknown command: {cmd}. See clipshare --help.',
   usageError: 'Bad arguments: {msg}',
-  noRooms: 'No saved group rooms. Start with clipshare join "<invite link>" or clipshare create.',
+  noRooms: 'No saved group rooms. Start with clipshare join-code <code> (web invite screen), clipshare join "<invite link>" or clipshare create.',
   needRoom: 'More than one room is saved. Pick one with --room:',
   roomNotFound: 'No such room: {q}. Saved rooms:',
   roomAmbiguous: 'More than one room matches: {q}. Use a longer prefix or the ID:',
@@ -210,7 +235,30 @@ Options
   serviceFail: 'Command failed: {cmd}',
   apiError: 'Server error ({status}): {msg}',
   fileChanged: 'The file changed while it was being sent.',
-  progress: '{name} {pct}%'
+  progress: '{name} {pct}%',
+  codeInvalid: 'The code is the 8 digits the web shows (for example 1704-2311). Each pair is 00 to 23.',
+  codeWaiting: 'The code is right. Press "Let in" on the web screen (within 60 seconds)…',
+  codeWrong: 'That code is not right. Check the code on the web screen.',
+  codeWrongWarn: 'That code is not right. Too many wrong tries will block you for a while. Check the code on the web screen.',
+  codeNotFound: 'No room has that code. It may have expired. Try again with a new code on the web invite screen.',
+  codeNotFoundWarn: 'No room has that code. Too many wrong tries will block you for a while. Check the code on the web invite screen.',
+  codeWait: 'Too many tries. Try again in {sec} seconds.',
+  codeDeclined: 'It was declined on the web.',
+  codeTimeout: 'Time ran out. Try again with a new code on the web invite screen.',
+  codeBusy: 'Could not connect right now. Try again in a moment.',
+  codeBad: 'The room information received is not valid. Try again with a new code on the web invite screen.',
+  netAuto: 'No saved room, so using the same-network room. For another network, connect with the command on the web invite screen (clipshare join-code <code>).',
+  startNoRoom: 'Rooms: none saved (you can still send and receive in the same-network room).',
+  startRooms: 'Rooms: {n} saved',
+  startNext: 'Commands to try next:',
+  startCodePlaceholder: 'code',
+  startFilePlaceholder: 'file',
+  startDirPlaceholder: 'folder',
+  startJoinCode: 'join a room with the code on the web invite screen',
+  startSend: 'send a file',
+  startLs: 'list files to receive',
+  startSync: 'keep a folder in sync with the room',
+  startHelp: 'All commands: clipshare --help'
 }
 
 export const DICTS = { ko, en }

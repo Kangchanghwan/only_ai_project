@@ -27,6 +27,8 @@ import { newRoomSecret } from '../../frontend/src/utils/pairCrypto.js'
 import { b64u, fromB64u } from '../../frontend/src/utils/lockCrypto.js'
 import { resolveFolder } from '../../frontend/src/utils/privateFolder.js'
 import { isGroupRoomId } from '../../frontend/src/utils/groupRoom.js'
+import { joinWithCode } from './codejoin.js'
+import { digitsToCode } from '../../frontend/src/utils/codeCore.js'
 import * as svc from './service.js'
 
 class Ctx {
@@ -92,6 +94,18 @@ async function open(ctx, { room = true, net = false } = {}) {
   return { ...base, net: false, roomId: picked.roomId, target: picked.roomId, ctx: await roomCrypto(picked) }
 }
 
+/**
+ * 보내기·목록·받기: --net 이거나, 저장된 방이 없고 방도 지정하지 않았으면 같은 네트워크 방으로 동작한다.
+ * 자동으로 그렇게 될 때는 안내 한 줄을 stderr 로 낸다 (--json 출력을 해치지 않는다).
+ */
+function wantsNet(ctx) {
+  if (ctx.flags.net) return true
+  if (ctx.flags.room) return false
+  if (new Config(configDirOf(ctx.env)).rooms.length > 0) return false
+  if (!ctx.quietNet) ctx.err(ctx.t('netAuto'))
+  return true
+}
+
 const errText = (e) => (e instanceof ApiError ? `${e.message}${e.status ? ` (${e.status})` : ''}` : e?.message || String(e))
 
 // === 방 ===
@@ -123,6 +137,37 @@ async function cmdJoin(ctx) {
     if (!entry) throw new CliError(ctx.t('joinExpired'), 'EXPIRED')
     o.config.upsertRoom({ roomId: parsed.roomId, name: parsed.name, secret: b64u(parsed.secret), ticket: entry.ticket, joinedAt: Date.now() })
     ctx.out(ctx.t('joinOk', { name: parsed.name || ctx.t('unnamedRoom') }))
+  } finally { await o.session.close() }
+}
+
+async function cmdJoinCode(ctx) {
+  const code = digitsToCode(ctx.args.join(' '))
+  if (!code) throw new CliError(ctx.t('codeInvalid'), 'CODE_INVALID')
+  const config = new Config(configDirOf(ctx.env))
+  if (config.rooms.length >= MAX_ROOMS) throw new CliError(ctx.t('tooManyRooms'), 'TOO_MANY')
+  const o = await open(ctx, { room: false })
+  try {
+    const timeoutMs = Number(ctx.env.CLIPSHARE_CODE_TIMEOUT_MS) || undefined
+    const res = await joinWithCode({ session: o.session, code, timeoutMs, onWaiting: () => ctx.out(ctx.t('codeWaiting')) })
+    if (res.status !== 'joined') {
+      const key = { wrong: res.warn ? 'codeWrongWarn' : 'codeWrong', declined: 'codeDeclined', timeout: 'codeTimeout', notFound: res.warn ? 'codeNotFoundWarn' : 'codeNotFound', wait: 'codeWait', busy: 'codeBusy', cancel: 'codeBusy' }[res.status] || 'codeBusy'
+      throw new CliError(ctx.t(key, { sec: res.retryAfterSec || 0 }), `CODE_${String(res.status).toUpperCase()}`)
+    }
+    const { secret, ticket, name } = res.payload
+    const roomId = typeof ticket === 'string' ? ticket.split('.')[1] : ''
+    let secretBytes = null
+    try { secretBytes = fromB64u(secret) } catch { /* 아래에서 실패 처리 */ }
+    if (!isGroupRoomId(roomId) || !secretBytes || secretBytes.length !== 32) throw new CliError(ctx.t('codeBad'), 'CODE_BAD')
+    const clean = sanitizeRoomName(name)
+    const have = o.config.findRoom(roomId)
+    if (have) { ctx.out(ctx.t('joinAlready', { name: have.name || roomId })); return }
+    const joined = await o.session.joinTickets([ticket])
+    if (!joined.ok) throw new CliError(ctx.t('joinExpired'), 'JOIN')
+    if (joined.full.includes(roomId)) throw new CliError(ctx.t('joinFull'), 'FULL')
+    const entry = joined.rooms.find((r) => r.roomId === roomId)
+    if (!entry) throw new CliError(ctx.t('joinExpired'), 'EXPIRED')
+    o.config.upsertRoom({ roomId, name: clean, secret: b64u(secretBytes), ticket: entry.ticket, joinedAt: Date.now() })
+    ctx.out(ctx.t('joinOk', { name: clean || ctx.t('unnamedRoom') }))
   } finally { await o.session.close() }
 }
 
@@ -185,7 +230,7 @@ async function spoolStdin(name) {
 }
 
 async function cmdSend(ctx) {
-  const o = await open(ctx, { net: !!ctx.flags.net })
+  const o = await open(ctx, { net: wantsNet(ctx) })
   const progress = makeProgress()
   const results = []
   let failed = false
@@ -241,7 +286,7 @@ async function cmdText(ctx) {
   let text = ctx.args.join(' ')
   if (!text && !process.stdin.isTTY) text = (await readStdin()).toString('utf8')
   if (!text.trim()) throw new CliError(ctx.t('textEmpty'), 'EMPTY')
-  const o = await open(ctx, { net: !!ctx.flags.net })
+  const o = await open(ctx, { net: wantsNet(ctx) })
   try {
     const res = o.net
       ? await o.session.publish({ type: 'text-shared', textId: newTextId(), timestamp: Date.now(), roomId: o.roomId, content: text.trim() }, 'ip')
@@ -269,7 +314,7 @@ async function listRows(ctx, o) {
 }
 
 async function cmdLs(ctx) {
-  const o = await open(ctx, { net: !!ctx.flags.net })
+  const o = await open(ctx, { net: wantsNet(ctx) })
   try {
     const rows = await listRows(ctx, o)
     if (ctx.json) {
@@ -284,7 +329,7 @@ async function cmdLs(ctx) {
 
 async function cmdGet(ctx) {
   if (!ctx.flags.all && !ctx.args.length) throw new CliError(ctx.t('getNothing'), 'USAGE')
-  const o = await open(ctx, { net: !!ctx.flags.net })
+  const o = await open(ctx, { net: wantsNet(ctx) })
   const progress = makeProgress()
   const results = []
   let failed = false
@@ -408,15 +453,35 @@ async function cmdService(ctx) {
 
 // === 진입 ===
 
+/** 인자 없이 실행했을 때: 방 상태와 다음에 칠 명령 3개 */
+function startGuide(ctx) {
+  const rooms = new Config(configDirOf(ctx.env)).rooms
+  const t = ctx.t
+  const lines = [`clipshare ${VERSION}`, '']
+  const cmds = [
+    `  clipshare send <${t('startFilePlaceholder')}>   ${t('startSend')}`,
+    `  clipshare ls   ${t('startLs')}`
+  ]
+  if (rooms.length === 0) {
+    lines.push(t('startNoRoom'), '', t('startNext'), `  clipshare join-code <${t('startCodePlaceholder')}>   ${t('startJoinCode')}`, ...cmds)
+  } else {
+    lines.push(t('startRooms', { n: rooms.length }), roomLines(ctx, rooms), '', t('startNext'), ...cmds, `  clipshare sync <${t('startDirPlaceholder')}>   ${t('startSync')}`)
+  }
+  lines.push('', t('startHelp'))
+  return lines.join('\n')
+}
+
+
 /** @returns {Promise<number>} 종료 코드 */
 export async function main(argv, env = process.env, io = { out: (s) => console.log(s), err: (s) => console.error(s) }) {
   let ctx
   try {
     ctx = new Ctx(argv, env, io)
     if (ctx.flags.version) { ctx.out(`clipshare ${VERSION}`); return 0 }
-    if (ctx.flags.help || !ctx.cmd) { ctx.out(ctx.t('usage')); return ctx.cmd || ctx.flags.help ? 0 : 1 }
+    if (ctx.flags.help) { ctx.out(ctx.t('usage')); return 0 }
+    if (!ctx.cmd) { ctx.out(startGuide(ctx)); return 0 }
     const table = {
-      join: cmdJoin, create: cmdCreate, invite: cmdInvite, rooms: cmdRooms, leave: cmdLeave,
+      join: cmdJoin, 'join-code': cmdJoinCode, create: cmdCreate, invite: cmdInvite, rooms: cmdRooms, leave: cmdLeave,
       send: cmdSend, text: cmdText, ls: cmdLs, get: cmdGet,
       share: (c) => runLong(c, 'share'), receive: (c) => runLong(c, 'receive'), sync: (c) => runLong(c, 'sync'),
       service: cmdService

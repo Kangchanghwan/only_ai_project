@@ -586,7 +586,12 @@
     "addCreateTitle": "Buat ruangan baru",
     "addCreateDesc": "Buat ruangan lalu undang perangkat lain dengan QR atau gambar",
     "addEnterDesc": "Masuk ke ruangan dengan 4 gambar yang tampil di salah satu perangkatnya",
-    "showNote": "Meski gambarnya benar, perangkat baru bisa masuk setelah Anda mengetuk 'Izinkan' di sini"
+    "showNote": "Meski gambarnya benar, perangkat baru bisa masuk setelah Anda mengetuk 'Izinkan' di sini",
+    "tabTerminal": "Terminal Linux",
+    "terminalTitle": "Ketik satu baris ini di terminal Linux",
+    "terminalNote": "Memasang aplikasi dan masuk ke ruangan sekaligus. Setelah tersambung, ketuk “Izinkan masuk” di sini. Kode berlaku 5 menit.",
+    "terminalCopy": "Salin perintah",
+    "terminalCopied": "Perintah disalin"
   },
   "arrival": {
     "notifyPrompt": "Dapatkan pemberitahuan saat ada yang masuk ketika tab di latar belakang?",

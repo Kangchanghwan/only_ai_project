@@ -9,7 +9,8 @@ const KEYS = [
   'tabPicture', 'tabQr', 'tabLink', 'showTitle', 'expiresIn', 'renew', 'enter', 'enterTitle', 'clear', 'confirm',
   'waiting', 'wrong', 'warn', 'wait', 'declined', 'timeout', 'busy', 'requestTitle', 'requestDevice', 'approve',
   'reject', 'slotLabel', 'slotEmpty', 'pickerLabel', 'openFailed',
-  'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote'
+  'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote',
+  'tabTerminal', 'terminalTitle', 'terminalNote', 'terminalCopy', 'terminalCopied'
 ].map((k) => `code.${k}`)
 const PIC_KEYS = PICTURE_IDS.map((id) => `code.pic.${id}`)
 /** 로케일과 무관하게 같을 수 있는 키(약어 QR, 외래어 Link, 자리표시자만 있는 키) */
@@ -68,10 +69,10 @@ describe('i18n 그림 코드(code) 블록', () => {
     }
   })
 
-  it('code 블록의 마지막 키는 pic 뒤에 추가한 방 추가 시트 문구다(append 위치)', () => {
+  it('code 블록의 마지막 키는 pic 뒤에 추가한 방 추가 시트 문구와 리눅스 터미널 탭 문구다(append 위치)', () => {
     for (const [lang, json] of entries) {
       const keys = Object.keys(json.code)
-      expect(keys.slice(-6), `${lang}`).toEqual(['pic', 'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote'])
+      expect(keys.slice(-11), `${lang}`).toEqual(['pic', 'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote', 'tabTerminal', 'terminalTitle', 'terminalNote', 'terminalCopy', 'terminalCopied'])
     }
   })
 
