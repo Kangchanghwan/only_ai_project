@@ -377,17 +377,7 @@
     "download": "QR kodunu indir",
     "fileTitle": "Dosya indirme QR kodu",
     "scanFile": "Dosyayı indirmek için telefonunuzla QR kodu tarayın",
-    "fileHint": "QR kodu telefonla taradığınızda dosya otomatik olarak indirilir.",
-    "multiTitle": "Çoklu dosya indirme QR'ı",
-    "multiScan": "{count} dosyayı indirmek için telefonunuzla QR kodu tarayın",
-    "filesCount": "{count} dosya",
-    "included": "Dahil edilen dosyalar:",
-    "moreFiles": "ve {count} dosya daha...",
-    "tooLong": "Çok fazla dosya seçildiği için QR kodu taramak zor olabilir (URL: {length} karakter). Dosyaları bölmeniz önerilir.",
-    "urlDetail": "URL ayrıntıları",
-    "lengthDetail": "Uzunluk: {length} / {max} karakter",
-    "multiHint": "QR kodu telefonla taradığınızda seçilen dosyalar otomatik olarak sırayla indirilir.",
-    "singleTitle": "Dosya indirme QR kodu"
+    "fileHint": "QR kodu telefonla taradığınızda dosya otomatik olarak indirilir."
   },
   "fileGallery": {
     "loadMore": "Daha fazla yükle"
@@ -407,11 +397,9 @@
     "selectAll": "Tümünü seç",
     "deselectAll": "Seçimi kaldır",
     "downloadSelected": "İndir",
-    "qrCode": "QR kod",
     "selectAllHint": "Tüm dosyaları seç",
     "deselectAllHint": "Tüm dosyaların seçimini kaldır",
     "downloadHint": "Seçili dosyaları tek ZIP olarak indir (200 MB üstü ayrı)",
-    "qrCodeHint": "Seçili dosyalar için QR kod oluştur",
     "error": "Hata Oluştu",
     "invalidLink": "Geçersiz bağlantı. Lütfen URL'yi kontrol edin.",
     "pageLoadError": "Sayfa yüklenirken bir hata oluştu",
@@ -784,11 +772,9 @@
     "failed": "Klasör paylaşımında bir sorun oluştu. Lütfen biraz sonra tekrar deneyin."
   },
   "receiveFolder": {
-    "start": "Klasöre al",
-    "progress": "Alınıyor · {done}/{total}",
-    "saved": "Alınıyor · {n} kaydedildi",
-    "stop": "Almayı durdur",
-    "skipped": "{n} kilitli atlandı",
-    "failed": "{n} başarısız"
+    "autoSave": "Otomatik kaydet",
+    "saving": "Kaydediliyor",
+    "savingHint": "{n} kaydedildi · {m} başarısız · durdurmak için dokunun",
+    "startHint": "Dosyaları seçtiğiniz klasöre otomatik kaydetmek için dokunun"
   }
 }

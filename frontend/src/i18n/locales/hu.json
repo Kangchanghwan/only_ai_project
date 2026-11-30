@@ -377,17 +377,7 @@
     "download": "QR-kód letöltése",
     "fileTitle": "Fájlletöltő QR-kód",
     "scanFile": "Olvasd be a QR-kódot a telefonoddal a fájl letöltéséhez",
-    "fileHint": "Olvasd be a QR-kódot telefonnal, és a fájl automatikusan letöltődik.",
-    "multiTitle": "Több fájl letöltésére szolgáló QR",
-    "multiScan": "Olvasd be a QR-kódot a telefonoddal {count} fájl letöltéséhez",
-    "filesCount": "{count} fájl",
-    "included": "Tartalmazott fájlok:",
-    "moreFiles": "és még {count} fájl...",
-    "tooLong": "Túl sok fájl van kijelölve, ezért a QR-kódot nehéz lehet beolvasni (URL: {length} karakter). Érdemes több részre osztani a fájlokat.",
-    "urlDetail": "URL részletei",
-    "lengthDetail": "Hossz: {length} / {max} karakter",
-    "multiHint": "Olvasd be a QR-kódot telefonnal, és a kijelölt fájlok automatikusan, egymás után letöltődnek.",
-    "singleTitle": "Fájlletöltési QR-kód"
+    "fileHint": "Olvasd be a QR-kódot telefonnal, és a fájl automatikusan letöltődik."
   },
   "fileGallery": {
     "loadMore": "Továbbiak betöltése"
@@ -407,11 +397,9 @@
     "selectAll": "Összes kijelölése",
     "deselectAll": "Kijelölés törlése",
     "downloadSelected": "Letöltés",
-    "qrCode": "QR-kód",
     "selectAllHint": "Összes fájl kijelölése",
     "deselectAllHint": "Összes fájl kijelölésének törlése",
-    "downloadHint": "A kijelölt fájlok letöltése egy ZIP-ben (200 MB felett külön)",
-    "qrCodeHint": "QR-kódok létrehozása a kijelölt fájlokhoz"
+    "downloadHint": "A kijelölt fájlok letöltése egy ZIP-ben (200 MB felett külön)"
   },
   "pair": {
     "button": "Csatlakozás szobában",
@@ -658,11 +646,9 @@
     "failed": "Hiba történt a mappamegosztás közben. Próbáld újra egy kis idő múlva."
   },
   "receiveFolder": {
-    "start": "Fogadás mappába",
-    "progress": "Fogadás · {done}/{total}",
-    "saved": "Fogadás · {n} mentve",
-    "stop": "Fogadás leállítása",
-    "skipped": "{n} zárolt kihagyva",
-    "failed": "{n} sikertelen"
+    "autoSave": "Automatikus mentés",
+    "saving": "Mentés",
+    "savingHint": "Mentve: {n} · sikertelen: {m} · koppintson a leállításhoz",
+    "startHint": "Koppintson a fájlok automatikus mentéséhez a kiválasztott mappába"
   }
 }

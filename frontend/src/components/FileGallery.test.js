@@ -30,7 +30,7 @@ const stubs = {
   DownloadControls: {
     name: 'DownloadControls',
     props: ['selectedCount', 'totalCount', 'allSelected'],
-    emits: ['download-parallel', 'toggle-select-all', 'show-multi-qr', 'delete-selected', 'clear-storage'],
+    emits: ['download-parallel', 'toggle-select-all', 'delete-selected', 'clear-storage'],
     template: `
       <div class="download-controls-stub">
         <button class="toggle-select-all-btn" @click="$emit('toggle-select-all')">toggle-all</button>
@@ -38,11 +38,6 @@ const stubs = {
         <span class="selected-count">{{ selectedCount }}</span>
       </div>
     `
-  },
-  MultiFileQRCodeModal: {
-    name: 'MultiFileQRCodeModal',
-    props: ['files', 'roomId', 'isOpen'],
-    template: '<div class="multi-qr-modal-stub"></div>'
   },
   // @vue/test-utils는 기본적으로 transition-group을 자동 stub 처리하여 실제 TransitionGroup을
   // 렌더링하지 않는다 (config.global.stubs['transition-group'] === true가 기본값). 이 기본 stub은

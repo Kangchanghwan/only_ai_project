@@ -20,7 +20,6 @@ const stubs = {
       <input v-if="selectable" type="checkbox" class="locked-check" :checked="isSelected" @change="$emit('toggle-selection', file)" />
     </div>`
   },
-  MultiFileQRCodeModal: { name: 'MultiFileQRCodeModal', props: ['files', 'roomId', 'isOpen'], template: '<div></div>' }
 }
 
 const mountGallery = (props) => mount(FileGallery, {

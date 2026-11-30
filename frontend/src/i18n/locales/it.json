@@ -251,11 +251,9 @@
     "selectAll": "Seleziona tutto",
     "deselectAll": "Deseleziona tutto",
     "downloadSelected": "Scaricamento",
-    "qrCode": "Codice QR",
     "selectAllHint": "Seleziona tutti i file",
     "deselectAllHint": "Deseleziona tutti i file",
-    "downloadHint": "Scarica i file selezionati come un unico ZIP (file superiori a 200 MB separatamente)",
-    "qrCodeHint": "Genera codici QR per i file selezionati"
+    "downloadHint": "Scarica i file selezionati come un unico ZIP (file superiori a 200 MB separatamente)"
   },
   "help": {
     "close": "Vicino",
@@ -391,17 +389,7 @@
     "download": "Scarica il codice QR",
     "fileTitle": "Codice QR per scaricare il file",
     "scanFile": "Scansiona il codice QR sul tuo dispositivo mobile per scaricare il file",
-    "fileHint": "Scansiona il codice QR su un dispositivo mobile e il file verrà scaricato automaticamente.",
-    "multiTitle": "QR per il download di più file",
-    "multiScan": "Scansiona il codice QR sul tuo dispositivo mobile per scaricare i file {count}",
-    "filesCount": "File {count}",
-    "included": "File inclusi:",
-    "moreFiles": "e {count} altri file...",
-    "tooLong": "Sono stati selezionati troppi file, quindi il codice QR potrebbe essere difficile da scansionare (URL: caratteri {length}). Valuta la possibilità di dividere i file.",
-    "urlDetail": "Dettagli dell'URL",
-    "lengthDetail": "Lunghezza: caratteri {length} / {max}",
-    "multiHint": "Scansiona il codice QR su un dispositivo mobile e i file selezionati verranno scaricati uno dopo l'altro automaticamente.",
-    "singleTitle": "Scarica file QR"
+    "fileHint": "Scansiona il codice QR su un dispositivo mobile e il file verrà scaricato automaticamente."
   },
   "fileGallery": {
     "loadMore": "Carica di più"
@@ -784,11 +772,9 @@
     "failed": "Qualcosa è andato storto con la condivisione della cartella. Riprova tra poco."
   },
   "receiveFolder": {
-    "start": "Ricevi in una cartella",
-    "progress": "Ricezione · {done}/{total}",
-    "saved": "Ricezione · {n} salvati",
-    "stop": "Smetti di ricevere",
-    "skipped": "{n} bloccati saltati",
-    "failed": "{n} non riusciti"
+    "autoSave": "Salva auto",
+    "saving": "Salvataggio",
+    "savingHint": "{n} salvati · {m} falliti · tocca per fermare",
+    "startHint": "Tocca per salvare automaticamente in una cartella scelta"
   }
 }
