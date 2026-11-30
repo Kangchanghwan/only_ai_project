@@ -17,6 +17,8 @@ import { formatSizeMB } from '../utils/fileUtils'
 import PasteSection from './PasteSection.vue'
 import LockChip from './LockChip.vue'
 import LockBar from './LockBar.vue'
+import NewMark from './NewMark.vue'
+import { useNewMarks } from '../composables/useNewMarks'
 import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
 
 const { t } = useI18n()
@@ -49,6 +51,13 @@ const maxFileSizeMB = computed(() => import.meta.env.VITE_MAX_FILE_SIZE_MB || 51
 const folderShare = inject(FOLDER_SHARE_KEY, null)
 const folderMenuOn = computed(() => !!folderShare && !!folderShare.enabled?.value)
 const folderMenuOpen = ref(false)
+const newMarks = useNewMarks()
+const showFolderNew = computed(() => folderMenuOn.value && newMarks.isNew('folderMenu'))
+watch(showFolderNew, (v) => { if (v) newMarks.noteShown('folderMenu') }, { immediate: true })
+function toggleFolderMenu() {
+  folderMenuOpen.value = !folderMenuOpen.value
+  if (folderMenuOpen.value) newMarks.markSeen('folderMenu')
+}
 const folderMenuRef = ref(null)
 const folderAvail = computed(() => (folderShare ? folderShare.scopeAvailability(props.scope) : 'off'))
 // 고르는 중·확인 중일 때만 막는다. 공유 중이면 다른 폴더를 고를 수 있고, 시작하면 이전 공유는 끝난다
@@ -250,14 +259,14 @@ function onKeydown(event) {
             <span class="order-2 flex items-center" :class="accentBg" aria-hidden="true"><span class="block w-px h-5 bg-on-accent/35"></span></span>
             <button
               type="button"
-              class="order-2 min-w-[44px] min-h-[44px] rounded-none text-on-accent font-extrabold text-sm inline-flex items-center justify-center shadow-[inset_0_0_0_999px_rgba(0,0,0,0.08)] hover:shadow-[inset_0_0_0_999px_rgba(0,0,0,0.14)]"
+              class="relative order-2 min-w-[44px] min-h-[44px] rounded-none text-on-accent font-extrabold text-sm inline-flex items-center justify-center shadow-[inset_0_0_0_999px_rgba(0,0,0,0.08)] hover:shadow-[inset_0_0_0_999px_rgba(0,0,0,0.14)]"
               :class="accentBg"
               :aria-label="t('folderShare.menuAria')"
               aria-haspopup="menu"
               :aria-expanded="folderMenuOpen"
               data-testid="folder-menu-toggle"
-              @click.stop="folderMenuOpen = !folderMenuOpen"
-            ><svg class="w-4 h-4 transition-transform" :class="folderMenuOpen ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              @click.stop="toggleFolderMenu"
+            ><svg class="w-4 h-4 transition-transform" :class="folderMenuOpen ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><NewMark v-if="showFolderNew" /><span v-if="showFolderNew" class="sr-only">{{ t('common.newFeature') }}</span></button>
             <div v-if="folderMenuOpen" class="absolute left-0 top-full mt-1 z-20 w-64 max-w-[80vw] border border-border bg-surface flex flex-col" role="menu" data-testid="folder-menu">
               <button type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint" data-testid="folder-menu-files" @click="chooseFilesFromMenu">{{ t('file.chooseFiles') }}</button>
               <button

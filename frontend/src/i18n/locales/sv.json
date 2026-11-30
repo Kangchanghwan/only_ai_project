@@ -657,5 +657,8 @@
     "saving": "Sparar",
     "savingHint": "{n} sparade · {m} misslyckades · tryck för att stoppa",
     "startHint": "Tryck för att automatiskt spara filer i en vald mapp"
+  },
+  "common": {
+    "newFeature": "Ny"
   }
 }

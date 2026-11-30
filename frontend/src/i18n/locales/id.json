@@ -783,5 +783,8 @@
     "saving": "Menyimpan",
     "savingHint": "{n} tersimpan · {m} gagal · ketuk untuk berhenti",
     "startHint": "Ketuk untuk menyimpan file otomatis ke folder pilihan"
+  },
+  "common": {
+    "newFeature": "Baru"
   }
 }

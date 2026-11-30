@@ -657,5 +657,8 @@
     "saving": "Zapisywanie",
     "savingHint": "Zapisano: {n} · błędy: {m} · dotknij, aby zatrzymać",
     "startHint": "Dotknij, aby automatycznie zapisywać pliki w wybranym folderze"
+  },
+  "common": {
+    "newFeature": "Nowość"
   }
 }

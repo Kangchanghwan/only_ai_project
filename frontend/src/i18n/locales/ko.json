@@ -783,5 +783,8 @@
     "saving": "저장 중",
     "savingHint": "저장 {n}개 · 실패 {m}개 · 누르면 그만 받아요",
     "startHint": "누르면 고른 폴더에 자동으로 저장해요"
+  },
+  "common": {
+    "newFeature": "새 기능"
   }
 }

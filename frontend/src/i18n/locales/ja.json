@@ -661,5 +661,8 @@
     "saving": "保存中",
     "savingHint": "保存 {n}件 · 失敗 {m}件 · タップで停止",
     "startHint": "タップすると選んだフォルダに自動で保存します"
+  },
+  "common": {
+    "newFeature": "新機能"
   }
 }

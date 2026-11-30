@@ -657,5 +657,8 @@
     "saving": "Mentés",
     "savingHint": "Mentve: {n} · sikertelen: {m} · koppintson a leállításhoz",
     "startHint": "Koppintson a fájlok automatikus mentéséhez a kiválasztott mappába"
+  },
+  "common": {
+    "newFeature": "Új"
   }
 }

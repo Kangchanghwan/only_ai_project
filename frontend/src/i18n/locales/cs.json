@@ -657,5 +657,8 @@
     "saving": "Ukládání",
     "savingHint": "Uloženo: {n} · selhalo: {m} · klepnutím zastavíte",
     "startHint": "Klepnutím začnete automaticky ukládat soubory do vybrané složky"
+  },
+  "common": {
+    "newFeature": "Nové"
   }
 }

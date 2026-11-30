@@ -783,5 +783,8 @@
     "saving": "Speichert",
     "savingHint": "{n} gespeichert · {m} fehlgeschlagen · Tippen zum Stoppen",
     "startHint": "Tippen, um Dateien automatisch in einem gewählten Ordner zu speichern"
+  },
+  "common": {
+    "newFeature": "Neu"
   }
 }

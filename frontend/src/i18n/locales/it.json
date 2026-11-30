@@ -783,5 +783,8 @@
     "saving": "Salvataggio",
     "savingHint": "{n} salvati · {m} falliti · tocca per fermare",
     "startHint": "Tocca per salvare automaticamente in una cartella scelta"
+  },
+  "common": {
+    "newFeature": "Nuovo"
   }
 }

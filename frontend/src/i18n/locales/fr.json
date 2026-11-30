@@ -783,5 +783,8 @@
     "saving": "Enregistrement",
     "savingHint": "{n} enregistrés · {m} échecs · appuyez pour arrêter",
     "startHint": "Appuyez pour enregistrer automatiquement dans un dossier choisi"
+  },
+  "common": {
+    "newFeature": "Nouveau"
   }
 }

@@ -783,5 +783,8 @@
     "saving": "Kaydediliyor",
     "savingHint": "{n} kaydedildi · {m} başarısız · durdurmak için dokunun",
     "startHint": "Dosyaları seçtiğiniz klasöre otomatik kaydetmek için dokunun"
+  },
+  "common": {
+    "newFeature": "Yeni"
   }
 }

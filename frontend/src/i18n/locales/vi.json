@@ -783,5 +783,8 @@
     "saving": "Đang lưu",
     "savingHint": "Đã lưu {n} · lỗi {m} · chạm để dừng",
     "startHint": "Chạm để tự động lưu tệp vào thư mục bạn chọn"
+  },
+  "common": {
+    "newFeature": "Mới"
   }
 }

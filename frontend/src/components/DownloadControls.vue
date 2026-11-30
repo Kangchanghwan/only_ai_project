@@ -1,7 +1,9 @@
 <script setup>
-import { computed, inject } from 'vue'
+import { computed, inject, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScopeAccent } from '../composables/useScopeAccent'
+import NewMark from './NewMark.vue'
+import { useNewMarks } from '../composables/useNewMarks'
 import { RECEIVE_FOLDER_KEY } from '../utils/receiveFolderContext'
 
 const { t } = useI18n()
@@ -49,10 +51,16 @@ const autoTitle = computed(() => {
   if (autoDisabled.value) return props.scope === 'global' ? t('folderShare.reasonGlobal') : ''
   return t('receiveFolder.startHint')
 })
+const newMarks = useNewMarks()
+const showAutoNew = computed(() => autoOn.value && !autoRunning.value && newMarks.isNew('autoSave'))
+watch(showAutoNew, (v) => { if (v) newMarks.noteShown('autoSave') }, { immediate: true })
 function onAutoSave() {
   if (!receiveFolder) return
   if (autoRunning.value) receiveFolder.stop()
-  else if (!autoDisabled.value) receiveFolder.start()
+  else if (!autoDisabled.value) {
+    newMarks.markSeen('autoSave')
+    receiveFolder.start()
+  }
 }
 
 // 버튼 개수만큼 열을 나눈다 (Tailwind 가 읽도록 클래스는 통째로 적는다)
@@ -105,7 +113,7 @@ const colsClass = computed(() => {
       <span class="dc-label text-[11px] leading-tight text-center">{{ t('download.downloadSelected') }}<span class="sr-only"> ({{ selectedCount }})</span></span>
     </button>
     <button
-      class="dc-btn flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 disabled:text-text-secondary disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-black/5 transition-colors text-ink"
+      class="dc-btn relative flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 disabled:text-text-secondary disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-black/5 transition-colors text-ink"
       v-if="autoOn"
       :disabled="autoDisabled"
       data-testid="dc-auto-save"
@@ -120,6 +128,7 @@ const colsClass = computed(() => {
         </svg>
         <span v-if="autoRunning && (autoSaved > 0 || autoFailed > 0)" class="dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface" :class="autoFailed > 0 ? 'bg-danger text-on-accent' : 'bg-ink text-on-ink'" aria-hidden="true" data-testid="dc-badge">{{ fmt(autoSaved) }}</span>
       </span>
+      <NewMark v-if="showAutoNew" /><span v-if="showAutoNew" class="sr-only">{{ t('common.newFeature') }}</span>
       <span class="dc-label text-[11px] leading-tight text-center">{{ autoRunning ? t('receiveFolder.saving') : t('receiveFolder.autoSave') }}<span v-if="autoRunning" class="sr-only"> ({{ t('receiveFolder.savingHint', { n: autoSaved, m: autoFailed }) }})</span></span>
     </button>
     <button

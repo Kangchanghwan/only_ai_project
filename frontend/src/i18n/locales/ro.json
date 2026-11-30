@@ -657,5 +657,8 @@
     "saving": "Se salvează",
     "savingHint": "{n} salvate · {m} eșuate · atinge pentru a opri",
     "startHint": "Atinge pentru a salva automat fișierele într-un folder ales"
+  },
+  "common": {
+    "newFeature": "Nou"
   }
 }

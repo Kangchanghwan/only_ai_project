@@ -783,5 +783,8 @@
     "saving": "Guardando",
     "savingHint": "{n} guardados · {m} fallidos · toca para detener",
     "startHint": "Toca para guardar automáticamente en una carpeta que elijas"
+  },
+  "common": {
+    "newFeature": "Nuevo"
   }
 }

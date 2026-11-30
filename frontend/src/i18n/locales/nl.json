@@ -657,5 +657,8 @@
     "saving": "Opslaan",
     "savingHint": "{n} opgeslagen · {m} mislukt · tik om te stoppen",
     "startHint": "Tik om bestanden automatisch op te slaan in een gekozen map"
+  },
+  "common": {
+    "newFeature": "Nieuw"
   }
 }

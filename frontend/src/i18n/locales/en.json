@@ -783,5 +783,8 @@
     "saving": "Saving",
     "savingHint": "{n} saved · {m} failed · tap to stop",
     "startHint": "Tap to save files automatically to a folder you choose"
+  },
+  "common": {
+    "newFeature": "New"
   }
 }
