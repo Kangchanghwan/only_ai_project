@@ -3,8 +3,9 @@
  * @description 폴더 공유 엔진 . 같은 네트워크(ip) 방에서 내 폴더를 방에 올려 두고,
  *   폴더가 바뀌면 바뀐 파일만 다시 올리거나 지운다. 이 탭이 열려 있는 동안만 동작한다.
  *
- *   상태: idle(없음) → scanning(폴더 훑는 중) → pending(공유 전 확인) → live ⇄ paused
- *         needsPermission(다시 연결 필요) · foreign(다른 네트워크에서 시작한 공유)
+ *   상태: idle(없음) → scanning(폴더 훑는 중) → pending(공유 전 확인) → live
+ *   공유는 탭을 나가거나, 다른 폴더를 공유하거나(같은 브라우저의 다른 탭 포함), 네트워크가 바뀌면 끝난다.
+ *   일시정지·공유 중지 버튼은 없다. 끝난 공유의 이미 올라간 파일은 방에 남는다.
  *
  *   업로드·삭제·소켓 등은 모두 deps 로 받는다(App.vue 가 기존 함수를 넘긴다). 그래서 테스트에서 가짜로 바꿀 수 있다.
  *
@@ -85,18 +86,28 @@ export function useFolderShare(deps = {}) {
   let stopWatch = null
   let verifyTimer = null
   let stableTimer = null
-  /** 같은 브라우저의 여러 탭이 한 폴더를 동시에 올리지 않게 하는 Web Locks 잠금 (없는 브라우저는 그냥 통과) */
+  let suspendedPrev = false
+  /**
+   * 한 브라우저에서 폴더 공유는 하나만: 새로 공유를 시작하는 탭이 잠금을 빼앗고(steal),
+   * 빼앗긴 탭은 그 자리에서 공유를 끝낸다 (Web Locks 가 없는 브라우저는 그냥 통과)
+   */
   let releaseLock = null
-  function acquireLock(wait) {
+  function acquireLock() {
     const locks = typeof navigator !== 'undefined' ? navigator.locks : null
     if (!locks?.request) return Promise.resolve(true)
     if (releaseLock) return Promise.resolve(true)
     return new Promise((resolve) => {
-      locks.request('cs-folder-share', wait ? {} : { ifAvailable: true }, (lock) => {
-        if (!lock) { resolve(false); return undefined }
+      let held = false
+      locks.request('cs-folder-share', { steal: true }, () => {
+        held = true
         resolve(true)
         return new Promise((r) => { releaseLock = () => { releaseLock = null; r() } })
-      }).catch(() => resolve(false))
+      }).catch(() => {
+        if (!held) { resolve(false); return }
+        // 다른 탭이 새 폴더 공유를 시작하며 잠금을 가져감 → 이 탭의 공유는 끝
+        releaseLock = null
+        endShare()
+      })
     })
   }
   let ticking = false
@@ -116,10 +127,8 @@ export function useFolderShare(deps = {}) {
     return 'private'
   }
 
-  async function persist() {
-    if (!folderId.value) return
-    await idb.save({ folderId: folderId.value, roomId: roomId.value, root: root.value, entries: { ...entries }, handle })
-  }
+  /** 탭을 나가면 공유가 끝나므로 기록을 남기지 않는다 (예전 버전이 남긴 기록은 restore 가 지운다) */
+  async function persist() {}
 
   /** 파일 목록을 50개씩 올린다. 올라간 것은 매니페스트에 기록. 올라간 파일 수를 돌려준다 */
   async function uploadItems(items) {
@@ -180,7 +189,9 @@ export function useFolderShare(deps = {}) {
     await ready
     if (!enabled.value) return false
     if (deps.getScope?.() !== 'ip') return false
-    if (state.value !== 'idle') { setError('ALREADY'); return false }
+    if (state.value === 'scanning' || state.value === 'pending') return false
+    // 이미 공유 중이면 새 폴더를 고르는 동안 잠시 멈춰 둔다. [공유 시작]을 누르면 이전 공유는 끝나고, 취소하면 이어 간다
+    if (state.value === 'live') { stopWatching(); suspendedPrev = true }
     const rid = deps.getIpRoomId?.()
     if (!rid) { setError('NO_ROOM'); return false }
     const blocked = deps.canStart?.()
@@ -190,9 +201,10 @@ export function useFolderShare(deps = {}) {
       picked = await pick()
     } catch (e) {
       setError('PICK_FAILED')
+      resumePrev()
       return false
     }
-    if (!picked) return false
+    if (!picked) { resumePrev(); return false }
     state.value = 'scanning'
     try {
       const result = await scan(picked)
@@ -220,6 +232,7 @@ export function useFolderShare(deps = {}) {
     } catch (e) {
       pendingScan = null
       state.value = 'idle'
+      resumePrev()
       setError('SCAN_FAILED')
       return false
     }
@@ -230,13 +243,43 @@ export function useFolderShare(deps = {}) {
     pending.value = null
     if (state.value === 'pending' || state.value === 'scanning') state.value = 'idle'
     if (error.value === 'TOO_MANY') error.value = ''
+    resumePrev()
+  }
+
+  /** 새 폴더 고르기를 그만두면 멈춰 둔 이전 공유를 이어 간다 */
+  function resumePrev() {
+    if (!suspendedPrev) return
+    suspendedPrev = false
+    if (!folderId.value) return
+    state.value = 'live'
+    startWatching()
+    tick()
+  }
+
+  /** 지금 공유를 끝낸다: 감시 중단 + 서버에 offline 알림. 이미 올라간 파일은 방에 남는다(늦게 들어온 기기도 받게) */
+  function endShare() {
+    const prev = { roomId: roomId.value, folderId: folderId.value }
+    stopWatching()
+    if (prev.folderId) { try { deps.unregister?.(prev) } catch { /* 소켓이 끊겨 있으면 서버가 끊김으로 처리 */ } }
+    handle = null
+    entries = {}
+    lastSeen.clear()
+    failures.clear()
+    folderId.value = ''
+    root.value = ''
+    roomId.value = ''
+    syncCount()
+    if (state.value === 'live') state.value = 'idle'
+    if (prev.folderId) track('folder_share_stop', {})
   }
 
   /** [공유 시작] */
   async function confirm() {
     if (state.value !== 'pending' || !pendingScan || pending.value?.overLimit || pending.value?.empty) return false
-    if (!(await acquireLock(false))) { setError('ALREADY'); return false }
     const { handle: h, result, roomId: rid } = pendingScan
+    // 이전 공유(이 탭)가 있으면 끝내고, 다른 탭의 공유는 잠금을 빼앗아 끝낸다
+    if (suspendedPrev) { suspendedPrev = false; endShare() }
+    await acquireLock()
     handle = h
     roomId.value = rid
     root.value = h.name
@@ -320,10 +363,9 @@ export function useFolderShare(deps = {}) {
         await persist()
       }
     } catch (e) {
-      // 폴더 접근을 잃었으면(권한 취소, 폴더 삭제 등) 다시 연결을 요청한다
+      // 폴더 접근을 잃었으면(권한 취소, 폴더 삭제 등) 공유를 끝낸다
       if (e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError' || e.name === 'SecurityError')) {
-        stopWatching()
-        state.value = 'needsPermission'
+        endShare()
       } else {
         setError('SYNC_FAILED')
       }
@@ -358,119 +400,19 @@ export function useFolderShare(deps = {}) {
     } catch { /* 다음 주기에 다시 */ }
   }
 
-  // ===== 일시정지 · 중지 =====
-
-  function pause() {
-    if (state.value !== 'live') return
-    stopWatching()
-    state.value = 'paused'
-  }
-
-  async function resume() {
-    if (state.value !== 'paused') return
-    state.value = 'live'
-    startWatching()
-    await register()
-    await tick()
-  }
-
-  /** 공유 중지: 감시 중단 + 매니페스트 삭제 + 올린 파일 모두 삭제 (확인은 부르는 쪽에서) */
-  async function stop() {
-    if (!folderId.value) return
-    stopWatching()
-    const names = Object.values(entries).map((e) => e.fileName)
-    state.value = 'idle'
-    busy.value = true
-    try { await deleteMany(names) } finally { busy.value = false }
-    await idb.clear()
-    releaseLock?.()
-    handle = null
-    entries = {}
-    lastSeen.clear()
-    failures.clear()
-    folderId.value = ''
-    root.value = ''
-    roomId.value = ''
-    syncCount()
-    track('folder_share_stop', { files: names.length })
-  }
-
   // ===== 다시 열기 · 재연결 =====
 
-  /** 페이지를 다시 열었을 때(ip 방 ID를 안 뒤): 저장된 공유가 있으면 이어 간다 */
+  /** 페이지를 다시 열었을 때: 탭을 나가면 공유가 끝나므로 이어 가지 않는다. 예전 버전이 남긴 기록만 지운다 */
   async function restore() {
-    await ready
-    if (!enabled.value || state.value !== 'idle') return
-    const rec = await idb.load()
-    if (!rec || !rec.folderId || !rec.handle) return
-    const ipRoom = deps.getIpRoomId?.()
-    if (!ipRoom) return
-    folderId.value = rec.folderId
-    root.value = rec.root
-    roomId.value = rec.roomId
-    entries = rec.entries || {}
-    handle = rec.handle
-    syncCount()
-    if (rec.roomId !== ipRoom) {
-      state.value = 'foreign'
-      return
-    }
-    let perm = 'prompt'
-    try { perm = await handle.queryPermission({ mode: 'read' }) } catch { /* 모르면 다시 연결로 */ }
-    if (perm !== 'granted') { state.value = 'needsPermission'; return }
-    if (await acquireLock(false)) { await goLive(); return }
-    // 다른 탭이 이미 이 폴더를 공유 중: 그 탭이 닫히면 이어받는다 (그 사이 바뀐 기록은 IndexedDB에서 다시 읽음)
-    state.value = 'otherTab'
-    acquireLock(true).then(async () => {
-      if (state.value !== 'otherTab') { releaseLock?.(); return }
-      const fresh = await idb.load()
-      if (!fresh || fresh.folderId !== folderId.value) { releaseLock?.(); state.value = 'idle'; folderId.value = ''; return }
-      entries = fresh.entries || {}
-      syncCount()
-      await goLive()
-    })
-  }
-
-  async function goLive() {
-    state.value = 'live'
-    await register()
-    startWatching()
-    await tick()
-  }
-
-  /** "다시 연결" 버튼 (사용자 클릭 안에서 불러야 한다) */
-  async function reconnectPermission() {
-    if (state.value !== 'needsPermission' || !handle) return false
-    let perm = 'denied'
-    try { perm = await handle.requestPermission({ mode: 'read' }) } catch { /* 거절 */ }
-    if (perm !== 'granted') return false
-    if (!(await acquireLock(false))) { state.value = 'otherTab'; return false }
-    await goLive()
-    return true
-  }
-
-  /** 다른 네트워크에서 시작한 공유의 기록 지우기 (올린 파일은 그 방에서 하루 뒤 사라진다) */
-  async function discardForeign() {
-    if (state.value !== 'foreign') return
-    await idb.clear()
-    handle = null
-    entries = {}
-    folderId.value = ''
-    root.value = ''
-    roomId.value = ''
-    syncCount()
-    state.value = 'idle'
+    try { await idb.clear() } catch { /* 없으면 그만 */ }
   }
 
   /** 소켓 재연결: 공유자 등록을 다시 보낸다. 같은 네트워크 방이 아니게 되었으면 멈춘다 */
   async function onReconnected() {
-    if (state.value !== 'live' && state.value !== 'paused') return
+    if (state.value !== 'live') return
     const ipRoom = deps.getIpRoomId?.()
-    if (ipRoom && ipRoom !== roomId.value) {
-      stopWatching()
-      state.value = 'foreign'
-      return
-    }
+    // 네트워크가 바뀌면 이전 방의 공유는 끝낸다
+    if (ipRoom && ipRoom !== roomId.value) { endShare(); return }
     await register()
   }
 
@@ -493,12 +435,7 @@ export function useFolderShare(deps = {}) {
     begin,
     cancel,
     confirm,
-    pause,
-    resume,
-    stop,
     restore,
-    reconnectPermission,
-    discardForeign,
     onReconnected,
     verify,
     tick,

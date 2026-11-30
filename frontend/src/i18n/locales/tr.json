@@ -779,19 +779,7 @@
     "tooMany": "Bu klasörde {limit} dosyadan fazlası var, bu yüzden paylaşım başlatılamıyor. Lütfen klasörü bölün.",
     "empty": "Paylaşılacak dosya yok.",
     "scanning": "Klasör kontrol ediliyor…",
-    "tabWarn": "Bu sekmeyi kapatırsanız paylaşım durur",
-    "reconnect": "Yeniden bağlan",
-    "paused": "Duraklatıldı",
-    "ownerMenuAria": "Klasör paylaşımı menüsü",
-    "pause": "Duraklat",
-    "resume": "Devam et",
-    "stop": "Paylaşımı durdur",
-    "confirmStop": "Yüklenen {n} dosya da odadan silinecek. Paylaşım durdurulsun mu?",
-    "otherNetwork": "Bu paylaşım başka bir ağda başlatılmış",
-    "discard": "Paylaşım kaydını sil",
     "lockOn": "Parola kilidi açıkken klasör paylaşımı kullanılamaz.",
-    "already": "Zaten paylaşılan bir klasör var. Önce onu durdurun.",
-    "failed": "Klasör paylaşımında bir sorun oluştu. Lütfen biraz sonra tekrar deneyin.",
-    "otherTab": "Başka bir sekmede paylaşılıyor"
+    "failed": "Klasör paylaşımında bir sorun oluştu. Lütfen biraz sonra tekrar deneyin."
   }
 }

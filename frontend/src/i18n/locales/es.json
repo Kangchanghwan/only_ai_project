@@ -779,19 +779,7 @@
     "tooMany": "Esta carpeta tiene más de {limit} archivos, así que no se puede empezar a compartir. Divídela en carpetas más pequeñas.",
     "empty": "No hay archivos para compartir.",
     "scanning": "Revisando la carpeta…",
-    "tabWarn": "Si cierras esta pestaña, se detiene el uso compartido",
-    "reconnect": "Volver a conectar",
-    "paused": "En pausa",
-    "ownerMenuAria": "Menú de carpeta compartida",
-    "pause": "Pausar",
-    "resume": "Reanudar",
-    "stop": "Dejar de compartir",
-    "confirmStop": "Los {n} archivos subidos también se borrarán de la sala. ¿Dejar de compartir?",
-    "otherNetwork": "Este uso compartido se inició en otra red",
-    "discard": "Borrar registro de uso compartido",
     "lockOn": "No se puede compartir carpetas mientras el bloqueo con contraseña esté activado.",
-    "already": "Ya se está compartiendo una carpeta. Detenla primero.",
-    "failed": "Algo salió mal al compartir la carpeta. Inténtalo de nuevo en un momento.",
-    "otherTab": "Compartiendo en otra pestaña"
+    "failed": "Algo salió mal al compartir la carpeta. Inténtalo de nuevo en un momento."
   }
 }

@@ -718,6 +718,7 @@ const folderShare = useFolderShare({
     return names
   },
   register: (p) => socketService.emitWithAck('folder-register', p),
+  unregister: (p) => socketService.emitWithAck('folder-unregister', p),
   canStart: () => (lockState.getLock('ip') ? 'LOCK_ON' : null),
   getDailyRemaining: () => null, // 서버에 남은 한도를 묻는 API가 아직 없다
   track: trackEvent

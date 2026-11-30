@@ -779,19 +779,7 @@
     "tooMany": "This folder has more than {limit} files, so sharing can't start. Please split it up.",
     "empty": "There are no files to share.",
     "scanning": "Checking the folder…",
-    "tabWarn": "Sharing stops if you close this tab",
-    "reconnect": "Reconnect",
-    "paused": "Paused",
-    "ownerMenuAria": "Folder sharing menu",
-    "pause": "Pause",
-    "resume": "Resume",
-    "stop": "Stop sharing",
-    "confirmStop": "The {n} uploaded files will also be removed from the room. Stop sharing?",
-    "otherNetwork": "This share was started on a different network",
-    "discard": "Clear share record",
     "lockOn": "Folder sharing can't be used while a password lock is on.",
-    "already": "A folder is already being shared. Stop it first.",
-    "failed": "Something went wrong with folder sharing. Please try again in a moment.",
-    "otherTab": "Sharing in another tab"
+    "failed": "Something went wrong with folder sharing. Please try again in a moment."
   }
 }

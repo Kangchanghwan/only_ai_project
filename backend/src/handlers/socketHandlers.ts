@@ -5,7 +5,7 @@ import { extractClientIp, deriveIpRoomId } from '../utils/clientIp';
 import { parseDeviceInfo, sanitizeHints, DeviceInfo } from '../utils/deviceInfo';
 import { assignIdentity, collectUsed, sanitizeIdentity, REROLL_COOLDOWN_MS } from '../utils/identity';
 import { toSender } from '../utils/uploaderStore';
-import { isValidFolderId, registerFolderOwner, markOwnerOffline } from '../utils/folderStore';
+import { isValidFolderId, registerFolderOwner, markFolderOffline, markOwnerOffline } from '../utils/folderStore';
 import { issueRoomTokens, getRoomTokenTtlSec } from '../utils/roomToken';
 import { PairSessionManager, PairSession } from '../managers/PairSessionManager';
 import { newGroupRoomId, isPrivateRoomId, isGroupRoomId } from '../utils/privateRoom';
@@ -632,6 +632,15 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
             registerFolderOwner(p.roomId as string, p.folderId as string, root, socket.id);
             io.to(p.roomId as string).emit('message', { type: 'folder-status', folderId: p.folderId, status: 'live' });
             if (typeof ack === 'function') ack({ success: true });
+        });
+
+        // 폴더 공유 끝내기: 다른 폴더를 공유하거나 다른 탭이 공유를 가져가면 이전 폴더를 offline으로 알린다 (주인 소켓만)
+        socket.on('folder-unregister', (payload: unknown, ack?: (res: { success: boolean }) => void) => {
+            const p = (payload && typeof payload === 'object' ? payload : {}) as { roomId?: unknown; folderId?: unknown };
+            const ok = typeof p.roomId === 'string' && isValidFolderId(p.folderId)
+                && markFolderOffline(p.roomId, p.folderId as string, socket.id);
+            if (ok) io.to(p.roomId as string).emit('message', { type: 'folder-status', folderId: p.folderId, status: 'offline' });
+            if (typeof ack === 'function') ack({ success: !!ok });
         });
 
         // 이름표 다시 뽑기 (소켓당 3초 쿨다운)

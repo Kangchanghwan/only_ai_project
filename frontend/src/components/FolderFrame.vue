@@ -9,12 +9,12 @@ const props = defineProps({
   frame: { type: Object, required: true },
   /** 테두리 안 파일이 전부 선택되어 있는지 (제목 aria-pressed) */
   allSelected: { type: Boolean, default: false },
-  /** 내가 공유 중인 폴더인지 (⋯ 메뉴, 다시 연결, 탭 경고 줄을 보인다) */
+  /** 내가 공유 중인 폴더인지 (상태 옆 보낸 사람 이름을 생략) */
   mine: { type: Boolean, default: false },
   /** 내 공유 상태: live | paused | needsPermission | otherTab */
   shareState: { type: String, default: '' }
 })
-const emit = defineEmits(['toggle-select', 'pause', 'resume', 'stop', 'reconnect'])
+const emit = defineEmits(['toggle-select'])
 
 const { t } = useI18n()
 const expanded = ref(false)
@@ -25,16 +25,7 @@ const visibleItems = computed(() =>
   expanded.value ? props.frame.items : props.frame.items.slice(0, FOLDER_PREVIEW_LIMIT)
 )
 const hiddenCount = computed(() => Math.max(0, props.frame.items.length - FOLDER_PREVIEW_LIMIT))
-const menuOpen = ref(false)
-const mineHere = computed(() => props.mine && props.frame.showStatus)
-const needsReconnect = computed(() => mineHere.value && props.shareState === 'needsPermission')
-const paused = computed(() => mineHere.value && props.shareState === 'paused')
-const otherTab = computed(() => mineHere.value && props.shareState === 'otherTab')
-const live = computed(() => !needsReconnect.value && !paused.value && !otherTab.value && props.frame.folder?.status === 'live')
-function pick(name) {
-  menuOpen.value = false
-  emit(name)
-}
+const live = computed(() => props.frame.folder?.status === 'live')
 const owner = computed(() => props.frame.folder?.owner || null)
 </script>
 
@@ -65,40 +56,11 @@ const owner = computed(() => props.frame.folder?.owner || null)
         data-testid="folder-frame-status"
       >
         <span class="w-1.5 h-1.5 shrink-0 rounded-full" :class="live ? 'bg-scope-global' : 'bg-text-secondary/60'" aria-hidden="true"></span>
-        <button
-          v-if="needsReconnect"
-          type="button"
-          class="truncate font-bold text-ink underline"
-          data-testid="folder-frame-reconnect"
-          @click="emit('reconnect')"
-        >{{ t('folderShare.reconnect') }}</button>
-        <template v-else-if="live">
+        <template v-if="live">
           <span class="truncate">{{ t('folderShare.live') }}<template v-if="owner && !mine"> · </template></span>
           <SenderLabel v-if="owner && !mine" :sender="owner" />
         </template>
-        <span v-else-if="paused" class="truncate" data-testid="folder-frame-paused">{{ t('folderShare.paused') }}</span>
-        <span v-else-if="otherTab" class="truncate" data-testid="folder-frame-other-tab">{{ t('folderShare.otherTab') }}</span>
         <span v-else class="truncate">{{ t('folderShare.offline') }}</span>
-        <span v-if="mineHere" class="relative shrink-0">
-          <button
-            type="button"
-            class="min-w-[24px] h-5 inline-flex items-center justify-center text-ink font-bold leading-none"
-            :aria-label="t('folderShare.ownerMenuAria')"
-            :aria-expanded="menuOpen"
-            data-testid="folder-frame-more-menu"
-            @click="menuOpen = !menuOpen"
-          >&#8943;</button>
-          <div
-            v-if="menuOpen"
-            class="absolute right-0 top-full mt-1 z-10 min-w-[9rem] border border-border bg-surface flex flex-col"
-            role="menu"
-            data-testid="folder-frame-menu"
-          >
-            <button v-if="shareState === 'live'" type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint" data-testid="folder-menu-pause" @click="pick('pause')">{{ t('folderShare.pause') }}</button>
-            <button v-else-if="shareState === 'paused'" type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint" data-testid="folder-menu-resume" @click="pick('resume')">{{ t('folderShare.resume') }}</button>
-            <button type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-danger hover:bg-tint" data-testid="folder-menu-stop" @click="pick('stop')">{{ t('folderShare.stop') }}</button>
-          </div>
-        </span>
       </span>
     </div>
 

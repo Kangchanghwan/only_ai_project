@@ -19,11 +19,6 @@ import { isPrivateScope } from '../composables/useShareScope'
 // 폴더 공유 엔진 (App 이 provide. 없으면 폴더 공유 UI 는 전혀 나오지 않는다)
 const folderShare = inject(FOLDER_SHARE_KEY, null)
 const folderTopState = computed(() => folderShare?.state.value || 'idle')
-// 공유 중지는 확인창 없이 바로 멈춘다 (owner 요청: 폴더 공유 흐름에 확인 알림을 두지 않음)
-function confirmStopFolder() {
-  if (!folderShare) return
-  folderShare.stop()
-}
 
 const props = defineProps({
   /** 받은 텍스트: 파일과 한 목록에 시간순(최신 먼저)으로 섞어 보여 준다. 선택·일괄 작업 대상은 아니다 */
@@ -317,11 +312,6 @@ onUnmounted(() => {
         @cancel="folderShare.cancel()"
         @start="folderShare.confirm()"
       />
-      <!-- 다른 네트워크에서 시작한 공유: 재개하지 않고 안내만 -->
-      <div v-if="folderShare && folderTopState === 'foreign'" class="flex items-center justify-between gap-2 text-xs text-text-secondary" role="status" data-testid="folder-foreign">
-        <span class="min-w-0">{{ t('folderShare.otherNetwork') }}</span>
-        <button type="button" class="min-h-[44px] px-3 shrink-0 font-bold text-ink underline" data-testid="folder-foreign-discard" @click="folderShare.discardForeign()">{{ t('folderShare.discard') }}</button>
-      </div>
       <div v-if="texts.length > 0" class="flex justify-end -mb-1">
         <button
           type="button"
@@ -350,10 +340,6 @@ onUnmounted(() => {
             :mine="!!folderShare && folderShare.isMine(item.folderId)"
             :share-state="folderShare ? folderTopState : ''"
             @toggle-select="toggleFrameSelection"
-            @pause="folderShare.pause()"
-            @resume="folderShare.resume()"
-            @stop="confirmStopFolder"
-            @reconnect="folderShare.reconnectPermission()"
           >
             <template #card="{ item: fi }">
               <LockedFileCard

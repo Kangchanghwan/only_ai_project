@@ -115,6 +115,15 @@ export function markOwnerOffline(socketId: string, now: number = Date.now()): Ar
     return changed;
 }
 
+/** 공유자가 이 폴더 공유를 끝냈을 때(다른 폴더로 바꿈·다른 탭이 가져감). 그 소켓이 주인이고 live였으면 offline으로 바꾸고 true */
+export function markFolderOffline(roomId: string, folderId: string, socketId: string, now: number = Date.now()): boolean {
+    const f = folders.get(keyOf(roomId, folderId));
+    if (!f || f.ownerSocketId !== socketId || f.status === 'offline') return false;
+    f.status = 'offline';
+    f.updatedAt = now;
+    return true;
+}
+
 /** 폴더를 다시 live로 (공유자가 같은 소켓으로 돌아왔을 때). 바뀌었으면 true */
 export function markOwnerLive(roomId: string, folderId: string, socketId: string, now: number = Date.now()): boolean {
     const f = folders.get(keyOf(roomId, folderId));

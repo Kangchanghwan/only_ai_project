@@ -653,19 +653,7 @@
     "tooMany": "Deze map bevat meer dan {limit} bestanden, dus delen kan niet starten. Splits de map op.",
     "empty": "Er zijn geen bestanden om te delen.",
     "scanning": "Map controleren…",
-    "tabWarn": "Het delen stopt als je dit tabblad sluit",
-    "reconnect": "Opnieuw verbinden",
-    "paused": "Gepauzeerd",
-    "ownerMenuAria": "Menu voor mapdeling",
-    "pause": "Pauzeren",
-    "resume": "Hervatten",
-    "stop": "Delen stoppen",
-    "confirmStop": "De {n} geüploade bestanden worden ook uit de ruimte verwijderd. Delen stoppen?",
-    "otherNetwork": "Dit delen is gestart op een ander netwerk",
-    "discard": "Deelgegevens wissen",
     "lockOn": "Mapdeling is niet beschikbaar zolang de wachtwoordvergrendeling aanstaat.",
-    "already": "Er wordt al een map gedeeld. Stop die eerst.",
-    "failed": "Er ging iets mis bij het delen van de map. Probeer het zo nog eens.",
-    "otherTab": "Wordt gedeeld in een ander tabblad"
+    "failed": "Er ging iets mis bij het delen van de map. Probeer het zo nog eens."
   }
 }

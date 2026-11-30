@@ -653,19 +653,7 @@
     "tooMany": "Složka obsahuje více než {limit} souborů, takže sdílení nelze zahájit. Rozdělte ji.",
     "empty": "Nejsou žádné soubory ke sdílení.",
     "scanning": "Kontroluji složku…",
-    "tabWarn": "Po zavření této karty sdílení skončí",
-    "reconnect": "Připojit znovu",
-    "paused": "Pozastaveno",
-    "ownerMenuAria": "Nabídka sdílení složky",
-    "pause": "Pozastavit",
-    "resume": "Pokračovat",
-    "stop": "Ukončit sdílení",
-    "confirmStop": "Nahraných souborů ({n}) se zbavíte i v místnosti. Ukončit sdílení?",
-    "otherNetwork": "Toto sdílení bylo zahájeno v jiné síti",
-    "discard": "Smazat záznam o sdílení",
     "lockOn": "Při zapnutém zámku heslem nelze sdílení složky použít.",
-    "already": "Jedna složka už se sdílí. Nejprve ji zastavte.",
-    "failed": "Při sdílení složky se něco pokazilo. Zkuste to za chvíli znovu.",
-    "otherTab": "Sdílí se v jiné kartě"
+    "failed": "Při sdílení složky se něco pokazilo. Zkuste to za chvíli znovu."
   }
 }

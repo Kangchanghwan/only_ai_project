@@ -19,12 +19,7 @@ const fakeShare = (over = {}) => ({
   begin: vi.fn(),
   cancel: vi.fn(),
   confirm: vi.fn(),
-  pause: vi.fn(),
-  resume: vi.fn(),
-  stop: vi.fn(),
   isMine: () => false,
-  reconnectPermission: vi.fn(),
-  discardForeign: vi.fn(),
   ...over
 })
 const mountBox = (share, scope = 'ip') =>
@@ -107,19 +102,13 @@ describe('FileGallery 공유 전 확인 묶음과 내 폴더 테두리', () => {
 
   const mineFiles = [{ name: 's1', roomId: 'r', url: 'u', size: 1, created: '2026-01-02T00:00:00.000Z', folder: { id: 'F1', path: ['docs'], root: 'docs', status: 'live' } }]
 
-  it('내 폴더 테두리: ⋯ 메뉴(일시정지·공유 중지)와 탭 경고 줄', async () => {
+  it('내 폴더 테두리에는 ⋯ 메뉴·탭 경고 줄이 없다', () => {
     const share = fakeShare({ state: ref('live'), isMine: (id) => id === 'F1', count: ref(1) })
     const w = mountGallery(share, mineFiles)
-    // owner 요청으로 탭 경고 줄은 두지 않는다
+    expect(w.find('[data-testid="folder-frame-more-menu"]').exists()).toBe(false)
     expect(w.find('[data-testid="folder-frame-tabwarn"]').exists()).toBe(false)
-    await w.find('[data-testid="folder-frame-more-menu"]').trigger('click')
-    await w.find('[data-testid="folder-menu-pause"]').trigger('click')
-    expect(share.pause).toHaveBeenCalled()
-    await w.find('[data-testid="folder-frame-more-menu"]').trigger('click')
-    window.confirm = vi.fn(() => true)
-    await w.find('[data-testid="folder-menu-stop"]').trigger('click')
-    expect(window.confirm).not.toHaveBeenCalled()
-    expect(share.stop).toHaveBeenCalled()
+    expect(w.find('[data-testid="folder-menu-pause"]').exists()).toBe(false)
+    expect(w.find('[data-testid="folder-menu-stop"]').exists()).toBe(false)
   })
 
   it('다른 사람의 폴더에는 ⋯ 메뉴와 경고 줄이 없다', () => {
@@ -128,19 +117,20 @@ describe('FileGallery 공유 전 확인 묶음과 내 폴더 테두리', () => {
     expect(w.find('[data-testid="folder-frame-tabwarn"]').exists()).toBe(false)
   })
 
-  it('다시 연결이 필요하면 상태 자리에 버튼이 나온다', async () => {
-    const share = fakeShare({ state: ref('needsPermission'), isMine: () => true })
-    const w = mountGallery(share, mineFiles)
-    await w.find('[data-testid="folder-frame-reconnect"]').trigger('click')
-    expect(share.reconnectPermission).toHaveBeenCalled()
+  it('다시 연결 버튼과 다른 네트워크 안내가 없다', () => {
+    const w = mountGallery(fakeShare({ state: ref('live'), isMine: () => true }), mineFiles)
+    expect(w.find('[data-testid="folder-frame-reconnect"]').exists()).toBe(false)
+    expect(w.find('[data-testid="folder-foreign"]').exists()).toBe(false)
+    expect(w.find('[data-testid="folder-foreign-discard"]').exists()).toBe(false)
   })
 
-  it('다른 네트워크에서 시작한 공유는 안내와 기록 지우기 버튼', async () => {
-    const share = fakeShare({ state: ref('foreign') })
-    const w = mountGallery(share)
-    expect(w.find('[data-testid="folder-foreign"]').text()).toContain('다른 네트워크에서 시작한 공유예요')
-    await w.find('[data-testid="folder-foreign-discard"]').trigger('click')
-    expect(share.discardForeign).toHaveBeenCalled()
+  it('공유 중(live)에도 ▾ 메뉴의 폴더 공유는 활성이고, 고르는 중·확인 중만 비활성', async () => {
+    for (const [st, disabled] of [['live', false], ['scanning', true], ['pending', true]]) {
+      const w = mountBox(fakeShare({ state: ref(st) }))
+      await w.find('[data-testid="folder-menu-toggle"]').trigger('click')
+      const attr = w.find('[data-testid="folder-menu-folder"]').attributes('disabled')
+      expect(attr !== undefined, st).toBe(disabled)
+    }
   })
 })
 

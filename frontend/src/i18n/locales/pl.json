@@ -653,19 +653,7 @@
     "tooMany": "W tym folderze jest więcej niż {limit} plików, więc nie można zacząć udostępniania. Podziel go.",
     "empty": "Brak plików do udostępnienia.",
     "scanning": "Sprawdzanie folderu…",
-    "tabWarn": "Zamknięcie tej karty zatrzyma udostępnianie",
-    "reconnect": "Połącz ponownie",
-    "paused": "Wstrzymano",
-    "ownerMenuAria": "Menu udostępniania folderu",
-    "pause": "Wstrzymaj",
-    "resume": "Wznów",
-    "stop": "Zatrzymaj udostępnianie",
-    "confirmStop": "Przesłane pliki ({n}) też znikną z pokoju. Zatrzymać udostępnianie?",
-    "otherNetwork": "To udostępnianie zaczęto w innej sieci",
-    "discard": "Wyczyść zapis udostępniania",
     "lockOn": "Przy włączonej blokadzie hasłem nie można udostępniać folderów.",
-    "already": "Jeden folder jest już udostępniany. Najpierw go zatrzymaj.",
-    "failed": "Coś poszło nie tak przy udostępnianiu folderu. Spróbuj ponownie za chwilę.",
-    "otherTab": "Udostępnianie w innej karcie"
+    "failed": "Coś poszło nie tak przy udostępnianiu folderu. Spróbuj ponownie za chwilę."
   }
 }
