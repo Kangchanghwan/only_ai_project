@@ -377,17 +377,7 @@
     "download": "Télécharger le code QR",
     "fileTitle": "Code QR de téléchargement du fichier",
     "scanFile": "Scannez le code QR avec votre mobile pour télécharger le fichier",
-    "fileHint": "Scannez le code QR avec un mobile et le fichier se télécharge automatiquement.",
-    "multiTitle": "QR de téléchargement de plusieurs fichiers",
-    "multiScan": "Scannez le code QR avec votre mobile pour télécharger {count} fichiers",
-    "filesCount": "{count} fichiers",
-    "included": "Fichiers inclus :",
-    "moreFiles": "et {count} autres fichiers...",
-    "tooLong": "Trop de fichiers sont sélectionnés et le code QR risque d'être difficile à scanner (URL : {length} caractères). Il est conseillé de répartir les fichiers.",
-    "urlDetail": "Détails de l'URL",
-    "lengthDetail": "Longueur : {length} / {max} caractères",
-    "multiHint": "Scannez le code QR avec un mobile et les fichiers sélectionnés se téléchargent automatiquement l'un après l'autre.",
-    "singleTitle": "QR de téléchargement du fichier"
+    "fileHint": "Scannez le code QR avec un mobile et le fichier se télécharge automatiquement."
   },
   "fileGallery": {
     "loadMore": "Charger plus"
@@ -407,11 +397,9 @@
     "selectAll": "Tout sélectionner",
     "deselectAll": "Tout désélectionner",
     "downloadSelected": "Télécharger",
-    "qrCode": "Code QR",
     "selectAllHint": "Sélectionner tous les fichiers",
     "deselectAllHint": "Désélectionner tous les fichiers",
     "downloadHint": "Télécharger les fichiers sélectionnés dans un ZIP (plus de 200 Mo à part)",
-    "qrCodeHint": "Générer des codes QR pour les fichiers sélectionnés",
     "error": "Une erreur s'est produite",
     "invalidLink": "Lien invalide. Veuillez vérifier l'URL.",
     "pageLoadError": "Une erreur s'est produite lors du chargement de la page",
@@ -789,11 +777,9 @@
     "failed": "Un problème est survenu pendant le partage du dossier. Réessayez dans un instant."
   },
   "receiveFolder": {
-    "start": "Recevoir dans un dossier",
-    "progress": "Réception · {done}/{total}",
-    "saved": "Réception · {n} enregistrés",
-    "stop": "Arrêter la réception",
-    "skipped": "{n} verrouillés ignorés",
-    "failed": "{n} échoués"
+    "autoSave": "Enreg. auto",
+    "saving": "Enregistrement",
+    "savingHint": "{n} enregistrés · {m} échecs · appuyez pour arrêter",
+    "startHint": "Appuyez pour enregistrer automatiquement dans un dossier choisi"
   }
 }

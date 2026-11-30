@@ -377,17 +377,7 @@
     "download": "Descarcă codul QR",
     "fileTitle": "Cod QR pentru descărcarea fișierului",
     "scanFile": "Scanează codul QR cu telefonul pentru a descărca fișierul",
-    "fileHint": "Scanează codul QR cu un telefon și fișierul se descarcă automat.",
-    "multiTitle": "QR pentru descărcarea mai multor fișiere",
-    "multiScan": "Scanează codul QR cu telefonul pentru a descărca {count} fișiere",
-    "filesCount": "{count} fișiere",
-    "included": "Fișiere incluse:",
-    "moreFiles": "și încă {count} fișiere...",
-    "tooLong": "Sunt selectate prea multe fișiere și codul QR poate fi greu de scanat (URL: {length} caractere). Se recomandă împărțirea fișierelor.",
-    "urlDetail": "Detalii URL",
-    "lengthDetail": "Lungime: {length} / {max} caractere",
-    "multiHint": "Scanează codul QR cu un telefon și fișierele selectate se descarcă automat, unul după altul.",
-    "singleTitle": "Cod QR pentru descărcarea fișierului"
+    "fileHint": "Scanează codul QR cu un telefon și fișierul se descarcă automat."
   },
   "fileGallery": {
     "loadMore": "Încarcă mai multe"
@@ -407,11 +397,9 @@
     "selectAll": "Selectează tot",
     "deselectAll": "Deselectează tot",
     "downloadSelected": "Descarcă",
-    "qrCode": "Cod QR",
     "selectAllHint": "Selectează toate fișierele",
     "deselectAllHint": "Deselectează toate fișierele",
-    "downloadHint": "Descarcă fișierele selectate într-un ZIP (peste 200 MB separat)",
-    "qrCodeHint": "Generează coduri QR pentru fișierele selectate"
+    "downloadHint": "Descarcă fișierele selectate într-un ZIP (peste 200 MB separat)"
   },
   "pair": {
     "button": "Conectează într-o cameră",
@@ -663,11 +651,9 @@
     "failed": "A apărut o problemă la partajarea folderului. Încearcă din nou peste puțin timp."
   },
   "receiveFolder": {
-    "start": "Primește în folder",
-    "progress": "Se primesc · {done}/{total}",
-    "saved": "Se primesc · {n} salvate",
-    "stop": "Oprește primirea",
-    "skipped": "{n} blocate omise",
-    "failed": "{n} eșuate"
+    "autoSave": "Salvare automată",
+    "saving": "Se salvează",
+    "savingHint": "{n} salvate · {m} eșuate · atinge pentru a opri",
+    "startHint": "Atinge pentru a salva automat fișierele într-un folder ales"
   }
 }

@@ -377,17 +377,7 @@
     "download": "Baixar código QR",
     "fileTitle": "Código QR de download do arquivo",
     "scanFile": "Escaneie o código QR com o celular para baixar o arquivo",
-    "fileHint": "Escaneie o código QR com um celular e o arquivo será baixado automaticamente.",
-    "multiTitle": "QR de download de vários arquivos",
-    "multiScan": "Escaneie o código QR com o celular para baixar {count} arquivos",
-    "filesCount": "{count} arquivos",
-    "included": "Arquivos incluídos:",
-    "moreFiles": "e mais {count} arquivos...",
-    "tooLong": "Há arquivos demais selecionados e o código QR pode ficar difícil de escanear (URL: {length} caracteres). Recomendamos dividir os arquivos.",
-    "urlDetail": "Detalhes da URL",
-    "lengthDetail": "Tamanho: {length} / {max} caracteres",
-    "multiHint": "Escaneie o código QR com um celular e os arquivos selecionados serão baixados automaticamente, um após o outro.",
-    "singleTitle": "QR de download do arquivo"
+    "fileHint": "Escaneie o código QR com um celular e o arquivo será baixado automaticamente."
   },
   "fileGallery": {
     "loadMore": "Carregar mais"
@@ -407,11 +397,9 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "downloadSelected": "Baixar",
-    "qrCode": "Código QR",
     "selectAllHint": "Selecionar todos os arquivos",
     "deselectAllHint": "Desmarcar todos os arquivos",
     "downloadHint": "Baixar os arquivos selecionados em um ZIP (acima de 200 MB separadamente)",
-    "qrCodeHint": "Gerar códigos QR dos arquivos selecionados",
     "error": "Ocorreu um erro",
     "invalidLink": "Link inválido. Por favor, verifique o URL.",
     "pageLoadError": "Ocorreu um erro ao carregar a página",
@@ -789,11 +777,9 @@
     "failed": "Algo deu errado no compartilhamento da pasta. Tente de novo daqui a pouco."
   },
   "receiveFolder": {
-    "start": "Receber em pasta",
-    "progress": "Recebendo · {done}/{total}",
-    "saved": "Recebendo · {n} salvos",
-    "stop": "Parar de receber",
-    "skipped": "{n} bloqueados ignorados",
-    "failed": "{n} com falha"
+    "autoSave": "Salvar auto",
+    "saving": "Salvando",
+    "savingHint": "{n} salvos · {m} com falha · toque para parar",
+    "startHint": "Toque para salvar automaticamente em uma pasta escolhida"
   }
 }

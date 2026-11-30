@@ -377,17 +377,7 @@
     "download": "QR-Code herunterladen",
     "fileTitle": "QR-Code zum Datei-Download",
     "scanFile": "Scanne den QR-Code mit deinem Smartphone, um die Datei herunterzuladen",
-    "fileHint": "Scanne den QR-Code mit einem Smartphone, dann wird die Datei automatisch heruntergeladen.",
-    "multiTitle": "QR für Download mehrerer Dateien",
-    "multiScan": "Scanne den QR-Code mit deinem Smartphone, um {count} Dateien herunterzuladen",
-    "filesCount": "{count} Dateien",
-    "included": "Enthaltene Dateien:",
-    "moreFiles": "und {count} weitere Dateien...",
-    "tooLong": "Es sind so viele Dateien ausgewählt, dass der QR-Code schwer lesbar sein kann (URL: {length} Zeichen). Teile die Dateien am besten auf.",
-    "urlDetail": "URL-Details",
-    "lengthDetail": "Länge: {length} / {max} Zeichen",
-    "multiHint": "Scanne den QR-Code mit einem Smartphone, dann werden die ausgewählten Dateien nacheinander automatisch heruntergeladen.",
-    "singleTitle": "QR-Code zum Datei-Download"
+    "fileHint": "Scanne den QR-Code mit einem Smartphone, dann wird die Datei automatisch heruntergeladen."
   },
   "fileGallery": {
     "loadMore": "Mehr laden"
@@ -407,11 +397,9 @@
     "selectAll": "Alle auswählen",
     "deselectAll": "Auswahl aufheben",
     "downloadSelected": "Herunterladen",
-    "qrCode": "QR-Code",
     "selectAllHint": "Alle Dateien auswählen",
     "deselectAllHint": "Auswahl aller Dateien aufheben",
     "downloadHint": "Ausgewählte Dateien als ein ZIP herunterladen (über 200 MB einzeln)",
-    "qrCodeHint": "QR-Codes für ausgewählte Dateien erstellen",
     "error": "Es ist ein Fehler aufgetreten",
     "invalidLink": "Ungültiger Link. Bitte überprüfen Sie die URL.",
     "pageLoadError": "Beim Laden der Seite ist ein Fehler aufgetreten",
@@ -789,11 +777,9 @@
     "failed": "Bei der Ordnerfreigabe ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal."
   },
   "receiveFolder": {
-    "start": "In Ordner empfangen",
-    "progress": "Empfange · {done}/{total}",
-    "saved": "Empfange · {n} gespeichert",
-    "stop": "Empfang beenden",
-    "skipped": "{n} gesperrte übersprungen",
-    "failed": "{n} fehlgeschlagen"
+    "autoSave": "Auto-Speichern",
+    "saving": "Speichert",
+    "savingHint": "{n} gespeichert · {m} fehlgeschlagen · Tippen zum Stoppen",
+    "startHint": "Tippen, um Dateien automatisch in einem gewählten Ordner zu speichern"
   }
 }

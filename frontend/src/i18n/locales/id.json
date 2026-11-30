@@ -377,17 +377,7 @@
     "download": "Unduh kode QR",
     "fileTitle": "Kode QR unduhan file",
     "scanFile": "Pindai kode QR dengan ponsel Anda untuk mengunduh file",
-    "fileHint": "Pindai kode QR dengan ponsel dan file akan terunduh otomatis.",
-    "multiTitle": "QR unduhan banyak file",
-    "multiScan": "Pindai kode QR dengan ponsel Anda untuk mengunduh {count} file",
-    "filesCount": "{count} file",
-    "included": "File yang disertakan:",
-    "moreFiles": "dan {count} file lainnya...",
-    "tooLong": "File yang dipilih terlalu banyak sehingga kode QR bisa sulit dipindai (URL: {length} karakter). Sebaiknya bagi file menjadi beberapa bagian.",
-    "urlDetail": "Detail URL",
-    "lengthDetail": "Panjang: {length} / {max} karakter",
-    "multiHint": "Pindai kode QR dengan ponsel dan file yang dipilih akan terunduh satu per satu secara otomatis.",
-    "singleTitle": "QR unduh file"
+    "fileHint": "Pindai kode QR dengan ponsel dan file akan terunduh otomatis."
   },
   "fileGallery": {
     "loadMore": "Muat lebih banyak"
@@ -407,11 +397,9 @@
     "selectAll": "Pilih semua",
     "deselectAll": "Batalkan semua",
     "downloadSelected": "Unduh",
-    "qrCode": "Kode QR",
     "selectAllHint": "Pilih semua file",
     "deselectAllHint": "Batalkan pilihan semua file",
     "downloadHint": "Unduh file terpilih dalam satu ZIP (di atas 200MB terpisah)",
-    "qrCodeHint": "Buat kode QR untuk file yang dipilih",
     "error": "Terjadi Kesalahan",
     "invalidLink": "Tautan tidak valid. Silakan periksa URL-nya.",
     "pageLoadError": "Terjadi kesalahan saat memuat halaman",
@@ -789,11 +777,9 @@
     "failed": "Terjadi masalah saat berbagi folder. Coba lagi sebentar lagi."
   },
   "receiveFolder": {
-    "start": "Terima ke folder",
-    "progress": "Menerima · {done}/{total}",
-    "saved": "Menerima · {n} tersimpan",
-    "stop": "Berhenti menerima",
-    "skipped": "{n} file terkunci dilewati",
-    "failed": "{n} gagal"
+    "autoSave": "Simpan otomatis",
+    "saving": "Menyimpan",
+    "savingHint": "{n} tersimpan · {m} gagal · ketuk untuk berhenti",
+    "startHint": "Ketuk untuk menyimpan file otomatis ke folder pilihan"
   }
 }

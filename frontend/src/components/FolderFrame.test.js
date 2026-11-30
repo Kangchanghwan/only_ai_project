@@ -12,8 +12,7 @@ const stubs = {
     template: '<div class="file-card-stub" :data-name="file.name" :data-selected="isSelected"></div>'
   },
   DownloadControls: true,
-  TransferProgress: true,
-  MultiFileQRCodeModal: true
+  TransferProgress: true
 }
 const folder = (path, status = 'live') => ({ id: 'f1', path, root: path[0], status })
 const file = (name, day, f) => ({

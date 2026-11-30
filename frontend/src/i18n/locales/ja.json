@@ -251,11 +251,9 @@
     "selectAll": "すべて選択",
     "deselectAll": "すべて解除",
     "downloadSelected": "ダウンロード",
-    "qrCode": "QRコード",
     "selectAllHint": "すべてのファイルを選択",
     "deselectAllHint": "すべてのファイルの選択を解除",
-    "downloadHint": "選択したファイルをZIPひとつでダウンロード(200MB超は個別)",
-    "qrCodeHint": "選択したファイルのQRコードを生成します"
+    "downloadHint": "選択したファイルをZIPひとつでダウンロード(200MB超は個別)"
   },
   "help": {
     "close": "閉じる",
@@ -391,17 +389,7 @@
     "download": "QRコードをダウンロード",
     "fileTitle": "ファイルダウンロード用QRコード",
     "scanFile": "スマートフォンでQRコードをスキャンするとファイルをダウンロードできます",
-    "fileHint": "スマートフォンでQRコードをスキャンすると、ファイルが自動でダウンロードされます。",
-    "multiTitle": "複数ファイルのダウンロード用QR",
-    "multiScan": "スマートフォンでQRコードをスキャンすると{count}個のファイルをダウンロードできます",
-    "filesCount": "{count}個のファイル",
-    "included": "含まれるファイル：",
-    "moreFiles": "ほか{count}個のファイル...",
-    "tooLong": "選択したファイルが多すぎて、QRコードが複雑になる可能性があります（URL：{length}文字）。ファイルを分けて作成することをおすすめします。",
-    "urlDetail": "URLの詳細",
-    "lengthDetail": "長さ：{length}文字 / {max}文字",
-    "multiHint": "スマートフォンでQRコードをスキャンすると、選択したファイルが順番に自動でダウンロードされます。",
-    "singleTitle": "ファイルダウンロードQR"
+    "fileHint": "スマートフォンでQRコードをスキャンすると、ファイルが自動でダウンロードされます。"
   },
   "fileGallery": {
     "loadMore": "もっと見る"
@@ -667,11 +655,9 @@
     "failed": "フォルダ共有で問題が起きました。しばらくしてからもう一度お試しください。"
   },
   "receiveFolder": {
-    "start": "フォルダに受け取る",
-    "progress": "受信中 · {done}/{total}",
-    "saved": "受信中 · {n}件保存済み",
-    "stop": "受信をやめる",
-    "skipped": "ロック中 {n}件をスキップ",
-    "failed": "{n}件失敗"
+    "autoSave": "自動保存",
+    "saving": "保存中",
+    "savingHint": "保存 {n}件 · 失敗 {m}件 · タップで停止",
+    "startHint": "タップすると選んだフォルダに自動で保存します"
   }
 }

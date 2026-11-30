@@ -377,17 +377,7 @@
     "download": "QR-code downloaden",
     "fileTitle": "QR-code voor bestandsdownload",
     "scanFile": "Scan de QR-code met je telefoon om het bestand te downloaden",
-    "fileHint": "Scan de QR-code met een telefoon en het bestand wordt automatisch gedownload.",
-    "multiTitle": "QR voor download van meerdere bestanden",
-    "multiScan": "Scan de QR-code met je telefoon om {count} bestanden te downloaden",
-    "filesCount": "{count} bestanden",
-    "included": "Bijgevoegde bestanden:",
-    "moreFiles": "en nog {count} bestanden...",
-    "tooLong": "Er zijn zoveel bestanden geselecteerd dat de QR-code moeilijk te scannen kan zijn (URL: {length} tekens). Splits de bestanden bij voorkeur op.",
-    "urlDetail": "URL-details",
-    "lengthDetail": "Lengte: {length} / {max} tekens",
-    "multiHint": "Scan de QR-code met een telefoon en de geselecteerde bestanden worden automatisch na elkaar gedownload.",
-    "singleTitle": "QR-code voor bestandsdownload"
+    "fileHint": "Scan de QR-code met een telefoon en het bestand wordt automatisch gedownload."
   },
   "fileGallery": {
     "loadMore": "Meer laden"
@@ -407,11 +397,9 @@
     "selectAll": "Alles selecteren",
     "deselectAll": "Selectie opheffen",
     "downloadSelected": "Downloaden",
-    "qrCode": "QR-code",
     "selectAllHint": "Alle bestanden selecteren",
     "deselectAllHint": "Selectie van alle bestanden opheffen",
-    "downloadHint": "Geselecteerde bestanden als één ZIP downloaden (boven 200 MB apart)",
-    "qrCodeHint": "QR-codes maken voor geselecteerde bestanden"
+    "downloadHint": "Geselecteerde bestanden als één ZIP downloaden (boven 200 MB apart)"
   },
   "pair": {
     "button": "Verbinden in een kamer",
@@ -663,11 +651,9 @@
     "failed": "Er ging iets mis bij het delen van de map. Probeer het zo nog eens."
   },
   "receiveFolder": {
-    "start": "Ontvangen in map",
-    "progress": "Ontvangen · {done}/{total}",
-    "saved": "Ontvangen · {n} opgeslagen",
-    "stop": "Stop met ontvangen",
-    "skipped": "{n} vergrendeld overgeslagen",
-    "failed": "{n} mislukt"
+    "autoSave": "Automatisch opslaan",
+    "saving": "Opslaan",
+    "savingHint": "{n} opgeslagen · {m} mislukt · tik om te stoppen",
+    "startHint": "Tik om bestanden automatisch op te slaan in een gekozen map"
   }
 }
