@@ -135,6 +135,9 @@ function detectDeviceLabel(ua: string, deviceType: DeviceType, os: string, ipad:
     return 'unknown';
 }
 
+/** 터미널 앱(clipshare)이 리눅스에서 보내는 기기 이름 */
+const TERMINAL_MODELS = new Set(['Linux 터미널', 'Linux terminal']);
+
 /** 실제 User-Agent는 길어야 수백 자이므로, 비정상적으로 긴 입력에서 정규식이 느려지는 것을 막기 위해 앞부분만 사용한다 */
 const MAX_UA_LENGTH = 512;
 
@@ -148,7 +151,10 @@ export function parseDeviceInfo(userAgent: string | undefined, socketId: string,
     const ipad = isIpadOsDesktopUa(userAgent, hints);
     const os = ipad ? 'iOS' : detectOs(userAgent);
     const deviceType = detectDeviceType(userAgent, ipad);
-    const model = os === 'Android' ? hints?.model ?? modelFromUa(userAgent) : undefined;
+    // 리눅스는 터미널 앱(clipshare)이 보내는 두 이름만 받는다 (일반 브라우저가 아무 이름이나 붙이지 못하게)
+    const model = os === 'Android'
+        ? hints?.model ?? modelFromUa(userAgent)
+        : os === 'Linux' && hints?.model && TERMINAL_MODELS.has(hints.model) ? hints.model : undefined;
     const info: DeviceInfo = {
         socketId,
         deviceType,

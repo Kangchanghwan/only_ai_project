@@ -185,3 +185,15 @@ describe('힌트 sanitize', () => {
         expect(sanitizeHints({ maxTouchPoints: NaN })).toEqual({});
     });
 });
+
+describe('리눅스 터미널 앱(clipshare) 기기 이름', () => {
+    const UA = 'clipshare/1.0 (X11; Linux x86_64)';
+    it('터미널 앱이 보낸 두 이름만 model 로 받는다', () => {
+        expect(parseDeviceInfo(UA, 's1', { model: 'Linux 터미널' }).model).toBe('Linux 터미널');
+        expect(parseDeviceInfo(UA, 's1', { model: 'Linux terminal' }).model).toBe('Linux terminal');
+    });
+    it('리눅스에서 다른 이름은 무시한다', () => {
+        expect(parseDeviceInfo(UA, 's1', { model: 'iPhone 99' }).model).toBeUndefined();
+        expect(parseDeviceInfo('Mozilla/5.0 (X11; Linux x86_64) Chrome/130', 's1').model).toBeUndefined();
+    });
+});
