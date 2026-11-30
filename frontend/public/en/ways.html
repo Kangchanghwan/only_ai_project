@@ -171,9 +171,10 @@
             <li><a href="#folder-share">2. Folder sharing</a></li>
             <li><a href="#auto-save">3. Auto-save</a></li>
             <li><a href="#linux-terminal">4. Linux terminal</a></li>
-            <li><a href="#phone-app">5. Install on your phone as an app</a></li>
-            <li><a href="#iphone-share">6. iPhone share sheet</a></li>
-            <li><a href="#ask-ai">7. Ask an AI assistant to send it to your phone</a></li>
+            <li><a href="#mcp">5. Use it from AI apps (MCP)</a></li>
+            <li><a href="#phone-app">6. Install on your phone as an app</a></li>
+            <li><a href="#iphone-share">7. iPhone share sheet</a></li>
+            <li><a href="#ask-ai">8. Ask an AI assistant to send it to your phone</a></li>
           </ol>
         </nav>
 
@@ -222,7 +223,27 @@
             <li>Copy the command shown and paste it into your terminal.</li>
             <li>Approve it on the web with "Let in".</li>
           </ol>
-          <p>The command looks like this. The code is valid for about 5 minutes.</p><pre><code>curl -fsSL clipboardapp.org/c | sh -s 1234-5678</code></pre><p>After installing, you can use these commands.</p><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>clipshare send FILE</code></td><td>Sends a file to the room.</td></tr><tr><td><code>clipshare get</code></td><td>Downloads files from the room. Give a name or number, or add <code>--all</code>.</td></tr><tr><td><code>clipshare sync FOLDER</code></td><td>Keeps a folder and the room in step both ways.</td></tr><tr><td><code>clipshare service install --room ROOM --sync FOLDER</code></td><td>Registers it as a systemd user service that keeps running.</td></tr></tbody></table><p>See <code>clipshare --help</code> for all commands.</p>
+          <p>The command looks like this. The code is valid for about 5 minutes.</p><pre><code>curl -fsSL clipboardapp.org/c | sh -s 1234-5678</code></pre><p>After installing, you can use these commands.</p><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>clipshare send FILE</code></td><td>Sends a file to the room.</td></tr><tr><td><code>clipshare get</code></td><td>Downloads files from the room. Give a name or number, or add <code>--all</code>.</td></tr><tr><td><code>clipshare sync FOLDER</code></td><td>Keeps a folder and the room in step both ways.</td></tr><tr><td><code>clipshare service install --room ROOM --sync FOLDER</code></td><td>Registers it as a systemd user service that keeps running.</td></tr></tbody></table><p>You can also run it without installing, with <code>npx -y clipboardapp</code>.</p>
+          <p>See <code>clipshare --help</code> for all commands.</p>
+        </section>
+
+        <section id="mcp">
+          <h2>Use it from AI apps (MCP)</h2>
+          <p>In an MCP-capable app such as Claude Desktop, Claude Code or Cursor, say "send this file to my phone" and it goes to your room.</p>
+          <p class="meta"><strong>Works on</strong>: A PC with Node.js 18 or newer. Checked on Linux. Windows and Mac are not checked yet.</p>
+          <ol>
+            <li>On the web, press "Invite" in the room, open the "Terminal" tab, and run the command below with its code to connect the room. Approve it on the web with "Let in".</li>
+            <li>Add the MCP server in your AI app's settings.</li>
+            <li>Ask the AI to send what you want.</li>
+          </ol>
+          <pre><code>npx -y clipboardapp join-code 1234-5678</code></pre>
+          <p>For Claude Desktop, put this in the config file.</p>
+          <pre><code>{"mcpServers":{"clipshare":{"command":"npx","args":["-y","clipboardapp","mcp"]}}}</code></pre>
+          <p>For Claude Code, one command is enough.</p>
+          <pre><code>claude mcp add clipshare -- npx -y clipboardapp mcp</code></pre>
+          <p>What it can do: send files and text, list the files in the room, and download files.</p>
+          <p>If no room is connected, it sends nothing and tells you how to connect one.</p>
+          <p><a href="https://www.npmjs.com/package/clipboardapp" rel="noopener">View the npm package</a></p>
         </section>
 
         <section id="phone-app">
