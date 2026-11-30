@@ -24,6 +24,41 @@ export async function computeFingerprint(file) {
 }
 
 /**
+ * 조각 단위로 먹이는 지문 계산기 (computeFingerprint 와 같은 값). 메모리에는 최대 FP_CHUNK 만 둔다.
+ * @returns {{push:(bytes:Uint8Array)=>Promise<void>, digest:()=>Promise<string>}}
+ */
+export function createFingerprinter() {
+  const subtle = globalThis.crypto.subtle
+  const hashes = []
+  let buf = new Uint8Array(FP_CHUNK)
+  let fill = 0
+  let size = 0
+  const flush = async () => {
+    hashes.push(new Uint8Array(await subtle.digest('SHA-256', buf.subarray(0, fill))))
+    fill = 0
+  }
+  return {
+    async push(bytes) {
+      let off = 0
+      size += bytes.length
+      while (off < bytes.length) {
+        const n = Math.min(FP_CHUNK - fill, bytes.length - off)
+        buf.set(bytes.subarray(off, off + n), fill)
+        fill += n; off += n
+        if (fill === FP_CHUNK) await flush()
+      }
+    },
+    async digest() {
+      if (fill > 0) await flush()
+      const all = new Uint8Array(8 + hashes.length * 32)
+      new DataView(all.buffer).setBigUint64(0, BigInt(size), false)
+      hashes.forEach((h, i) => all.set(h, 8 + i * 32))
+      return toHex(await subtle.digest('SHA-256', all))
+    }
+  }
+}
+
+/**
  * 방 안에서만 쓰는 지문: HMAC-SHA256(roomHashKey, fp) hex. 서버는 열쇠를 모르므로 내용을 추측할 수 없다.
  * @param {CryptoKey} hashKey HMAC 서명 키
  * @param {string} fp computeFingerprint 결과

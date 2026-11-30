@@ -75,24 +75,37 @@ async function streamViaServiceWorker({ url, size, ctSize, dkRaw, np, name, onPr
   })
 }
 
-/** 메모리 복호화 (서비스워커를 못 쓸 때) */
-export async function decryptInMemory({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl = fetch }) {
-  if (size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
+/**
+ * 받으면서 풀어 평문 조각을 write 로 바로 넘긴다 (전체를 메모리에 모으지 않는다. 크기 제한 없음).
+ * write(Uint8Array) 가 던지면 중단하고 그대로 던진다. 인증 실패·잘림은 finish 에서 던진다.
+ */
+export async function decryptToWriter({ url, size, ctSize, dkRaw, np, write, onProgress, fetchImpl = fetch }) {
   const dk = await importRawKey(dkRaw)
   const response = await fetchImpl(url)
   if (!response.ok || !response.body) throw lockError('LOCK_DOWNLOAD_FAILED', { status: response.status })
   const reader = response.body.getReader()
   const decryptor = createDecryptor(dk, np, size)
-  const parts = []
   let loaded = 0
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    loaded += value.length
-    parts.push(...(await decryptor.push(value)))
-    onProgress?.(ctSize ? Math.min(100, Math.floor((loaded / ctSize) * 100)) : 0)
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      loaded += value.length
+      for (const plain of await decryptor.push(value)) await write(plain)
+      onProgress?.(ctSize ? Math.min(100, Math.floor((loaded / ctSize) * 100)) : 0)
+    }
+    decryptor.finish()
+  } catch (e) {
+    try { await reader.cancel?.() } catch { /* ignore */ }
+    throw e
   }
-  decryptor.finish()
+}
+
+/** 메모리 복호화 (서비스워커를 못 쓸 때) */
+export async function decryptInMemory({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl = fetch }) {
+  if (size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
+  const parts = []
+  await decryptToWriter({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl, write: (p) => { parts.push(p) } })
   return new Blob(parts, { type: 'application/octet-stream' })
 }
 

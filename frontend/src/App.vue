@@ -13,7 +13,7 @@ import { useSocket } from './composables/useSocket'
 import { useNotification } from './composables/useNotification'
 import { useDownload } from './composables/useDownload'
 import { useMultiDownload } from './composables/useMultiDownload'
-import { prepareLockedEntry, lockedNameOf, openLockedFile, decryptInMemory } from './services/lockedDownloader.js'
+import { prepareLockedEntry, lockedNameOf, openLockedFile, decryptToWriter } from './services/lockedDownloader.js'
 import { useTextShare } from './composables/useTextShare'
 import { useTextQueue, textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from './composables/useTextQueue'
 import { roomDisplayName } from './utils/roomDisplayName'
@@ -775,13 +775,23 @@ const receiveFolder = useReceiveFolder({
       throw e
     }
   },
-  fetchBlob: async (url) => {
+  fetchToWriter: async (url, write) => {
     const res = await fetch(url)
-    if (!res.ok) throw new Error('DOWNLOAD_FAILED')
-    return res.blob()
+    if (!res.ok || !res.body) throw new Error('DOWNLOAD_FAILED')
+    const reader = res.body.getReader()
+    try {
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        await write(value)
+      }
+    } catch (e) {
+      try { await reader.cancel() } catch { /* ignore */ }
+      throw e
+    }
   },
   prepareLocked: (f) => prepareLockedEntry({ roomId: f.roomId, id: f.name, lockState }),
-  decrypt: (entry) => decryptInMemory(entry),
+  decryptToWriter: (entry, write) => decryptToWriter({ ...entry, write }),
   track: trackEvent
 })
 provide(RECEIVE_FOLDER_KEY, receiveFolder)

@@ -9,15 +9,21 @@ function makeDir(existing = []) {
   const dir = {
     files, dirs,
     async getDirectoryHandle(name) { if (!dirs.has(name)) dirs.set(name, makeDir()); return dirs.get(name) },
+    async removeEntry(name) { files.delete(name) },
     async getFileHandle(name, opt) {
       if (!files.has(name)) {
         if (!opt?.create) throw Object.assign(new Error('nf'), { name: 'NotFoundError' })
         files.set(name, '')
       }
       return {
+        async getFile() { return new Blob([files.get(name)]) },
         async createWritable() {
-          let buf = ''
-          return { async write(b) { buf = b }, async close() { files.set(name, buf) }, async abort() {} }
+          const parts = []
+          return {
+            async write(b) { parts.push(typeof b === 'string' ? b : new TextDecoder().decode(b, { stream: true })) },
+            async close() { files.set(name, parts.join('')) },
+            async abort() { dir.aborted = (dir.aborted || 0) + 1 }
+          }
         }
       }
     }
@@ -36,9 +42,9 @@ function setup(over = {}) {
     win, isMobile: false,
     getScope: () => scope.value, getRoomId: () => room.value, getFiles: () => files.value,
     pick: async () => root,
-    fetchBlob: vi.fn(async (u) => 'blob:' + u),
+    fetchToWriter: vi.fn(async (u, write) => { await write(new TextEncoder().encode('blob:' + u)) }),
     prepareLocked: vi.fn(async (f) => ({ name: 'sec-' + f.name })),
-    decrypt: vi.fn(async (e) => 'dec:' + e.name),
+    decryptToWriter: vi.fn(async (e, write) => { await write(new TextEncoder().encode('dec:' + e.name)) }),
     ...over.deps
   }
   const rf = useReceiveFolder(deps)
@@ -111,10 +117,10 @@ describe('useReceiveFolder', () => {
     expect(root.files.get('secret.txt')).toBe('dec:secret.txt')
   })
   it('실패는 3번 재시도 후 개수 표시', async () => {
-    const fetchBlob = vi.fn(async () => { throw new Error('x') })
-    const { rf } = setup({ files: [F('a.txt')], deps: { fetchBlob } })
+    const fetchToWriter = vi.fn(async () => { throw new Error('x') })
+    const { rf } = setup({ files: [F('a.txt')], deps: { fetchToWriter } })
     await rf.start(); await flush()
-    expect(fetchBlob).toHaveBeenCalledTimes(3)
+    expect(fetchToWriter).toHaveBeenCalledTimes(3)
     expect(rf.failed.value).toBe(1)
   })
   it('버튼 노출 조건', () => {
@@ -122,5 +128,61 @@ describe('useReceiveFolder', () => {
     const g = setup(); g.scope.value = 'global'; expect(g.rf.available.value).toBe(false)
     expect(setup({ deps: { isMobile: true } }).rf.available.value).toBe(false)
     expect(setup({ deps: { win: {} } }).rf.available.value).toBe(false)
+  })
+})
+
+describe('useReceiveFolder 스트리밍 쓰기', () => {
+  it('600MB 상당을 흘려도 Blob 없이 조각마다 쓰고 전체 버퍼를 만들지 않는다', async () => {
+    const CH = 8 * 1024 * 1024
+    const N = 75 // 600MB
+    let total = 0, maxChunk = 0
+    const dir = makeDir()
+    const origGet = dir.getFileHandle.bind(dir)
+    dir.getFileHandle = async (n, o) => {
+      const h = await origGet(n, o)
+      return { ...h, async createWritable() { return { async write(b) { total += b.length; maxChunk = Math.max(maxChunk, b.length) }, async close() {}, async abort() {} } } }
+    }
+    const chunk = new Uint8Array(CH)
+    const fetchToWriter = vi.fn(async (u, write) => { for (let i = 0; i < N; i++) await write(chunk) })
+    const OrigBlob = globalThis.Blob
+    let blobs = 0
+    globalThis.Blob = class extends OrigBlob { constructor(...a) { super(...a); blobs++ } }
+    try {
+      const { rf } = setup({ files: [F('big.bin', { size: N * CH })], root: dir, deps: { fetchToWriter } })
+      await rf.start(); await flush()
+      expect(rf.done.value).toBe(1)
+    } finally { globalThis.Blob = OrigBlob }
+    expect(total).toBe(N * CH)
+    expect(maxChunk).toBe(CH)
+    expect(blobs).toBe(0)
+  })
+  it('잠긴 파일도 조각을 이어 써 원본과 같다', async () => {
+    const decryptToWriter = vi.fn(async (e, write) => { await write(new TextEncoder().encode('AB')); await write(new TextEncoder().encode('CD')) })
+    const { rf, root } = setup({ files: [F('L', { locked: true })], deps: { decryptToWriter, prepareLocked: vi.fn(async () => ({ name: 's.txt', size: 4 })) } })
+    await rf.start(); await flush()
+    expect(root.files.get('s.txt')).toBe('ABCD')
+  })
+  it('중간 실패면 abort 하고 파일이 남지 않는다 (재시도 3번 뒤 실패 1)', async () => {
+    const fetchToWriter = vi.fn(async (u, write) => { await write(new TextEncoder().encode('half')); throw new Error('net') })
+    const { rf, root } = setup({ files: [F('a.txt')], deps: { fetchToWriter } })
+    await rf.start(); await flush()
+    expect(root.aborted).toBe(3)
+    expect(root.files.has('a.txt')).toBe(false)
+    expect(rf.failed.value).toBe(1)
+  })
+  it('같은 이름·같은 내용이면 복사본을 남기지 않는다', async () => {
+    const root = makeDir()
+    root.files.set('a.txt', 'blob:u/a.txt')
+    const { rf } = setup({ files: [F('a.txt', { size: 'blob:u/a.txt'.length })], root })
+    await rf.start(); await flush()
+    expect([...root.files.keys()]).toEqual(['a.txt'])
+    expect(rf.done.value).toBe(1)
+  })
+  it('같은 이름·다른 내용이면 (1) 로 저장', async () => {
+    const root = makeDir()
+    root.files.set('a.txt', 'XXXXXXXXXXXX')
+    const { rf } = setup({ files: [F('a.txt', { size: 12 })], root })
+    await rf.start(); await flush()
+    expect(root.files.get('a (1).txt')).toBe('blob:u/a.txt')
   })
 })
