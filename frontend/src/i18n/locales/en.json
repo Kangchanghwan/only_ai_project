@@ -790,6 +790,7 @@
     "discard": "Clear share record",
     "lockOn": "Folder sharing can't be used while a password lock is on.",
     "already": "A folder is already being shared. Stop it first.",
-    "failed": "Something went wrong with folder sharing. Please try again in a moment."
+    "failed": "Something went wrong with folder sharing. Please try again in a moment.",
+    "otherTab": "Sharing in another tab"
   }
 }

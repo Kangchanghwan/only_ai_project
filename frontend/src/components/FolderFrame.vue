@@ -11,7 +11,7 @@ const props = defineProps({
   allSelected: { type: Boolean, default: false },
   /** 내가 공유 중인 폴더인지 (⋯ 메뉴, 다시 연결, 탭 경고 줄을 보인다) */
   mine: { type: Boolean, default: false },
-  /** 내 공유 상태: live | paused | needsPermission */
+  /** 내 공유 상태: live | paused | needsPermission | otherTab */
   shareState: { type: String, default: '' }
 })
 const emit = defineEmits(['toggle-select', 'pause', 'resume', 'stop', 'reconnect'])
@@ -29,7 +29,8 @@ const menuOpen = ref(false)
 const mineHere = computed(() => props.mine && props.frame.showStatus)
 const needsReconnect = computed(() => mineHere.value && props.shareState === 'needsPermission')
 const paused = computed(() => mineHere.value && props.shareState === 'paused')
-const live = computed(() => !needsReconnect.value && !paused.value && props.frame.folder?.status === 'live')
+const otherTab = computed(() => mineHere.value && props.shareState === 'otherTab')
+const live = computed(() => !needsReconnect.value && !paused.value && !otherTab.value && props.frame.folder?.status === 'live')
 function pick(name) {
   menuOpen.value = false
   emit(name)
@@ -76,6 +77,7 @@ const owner = computed(() => props.frame.folder?.owner || null)
           <SenderLabel v-if="owner && !mine" :sender="owner" />
         </template>
         <span v-else-if="paused" class="truncate" data-testid="folder-frame-paused">{{ t('folderShare.paused') }}</span>
+        <span v-else-if="otherTab" class="truncate" data-testid="folder-frame-other-tab">{{ t('folderShare.otherTab') }}</span>
         <span v-else class="truncate">{{ t('folderShare.offline') }}</span>
         <span v-if="mineHere" class="relative shrink-0">
           <button

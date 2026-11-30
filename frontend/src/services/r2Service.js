@@ -422,7 +422,9 @@ class R2Service {
           size: file.size,
           type: this.getMimeTypeFromFileName(file.name),
           // 서버가 기록해 둔 업로더 (없으면 생략)
-          ...(file.uploader ? { uploader: file.uploader } : {})
+          ...(file.uploader ? { uploader: file.uploader } : {}),
+          // 폴더 공유로 올라온 파일의 폴더 경로 (없으면 생략). 새로고침·늦게 들어온 기기도 테두리로 묶어 보이게 한다
+          ...(file.folder ? { folder: file.folder } : {})
         })),
         nextToken
       }

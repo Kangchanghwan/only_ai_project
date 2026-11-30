@@ -36,7 +36,7 @@ import { createFolderIdb } from '../utils/folderIdb'
 
 export const PRESIGN_BATCH = 50
 export const VERIFY_MS = 10 * 60 * 1000
-export const STABLE_MS = 3000
+export const STABLE_MS = 1000
 const MAX_RETRY = 3
 const ID_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'
 
@@ -76,6 +76,20 @@ export function useFolderShare(deps = {}) {
   let stopWatch = null
   let verifyTimer = null
   let stableTimer = null
+  /** 같은 브라우저의 여러 탭이 한 폴더를 동시에 올리지 않게 하는 Web Locks 잠금 (없는 브라우저는 그냥 통과) */
+  let releaseLock = null
+  function acquireLock(wait) {
+    const locks = typeof navigator !== 'undefined' ? navigator.locks : null
+    if (!locks?.request) return Promise.resolve(true)
+    if (releaseLock) return Promise.resolve(true)
+    return new Promise((resolve) => {
+      locks.request('cs-folder-share', wait ? {} : { ifAvailable: true }, (lock) => {
+        if (!lock) { resolve(false); return undefined }
+        resolve(true)
+        return new Promise((r) => { releaseLock = () => { releaseLock = null; r() } })
+      }).catch(() => resolve(false))
+    })
+  }
   let ticking = false
   let rerun = false
   const lastSeen = new Map() // relPath → "size:lastModified" (직전 스캔)
@@ -211,6 +225,7 @@ export function useFolderShare(deps = {}) {
   /** [공유 시작] */
   async function confirm() {
     if (state.value !== 'pending' || !pendingScan || pending.value?.overLimit || pending.value?.empty) return false
+    if (!(await acquireLock(false))) { setError('ALREADY'); return false }
     const { handle: h, result, roomId: rid } = pendingScan
     handle = h
     roomId.value = rid
@@ -358,6 +373,7 @@ export function useFolderShare(deps = {}) {
     busy.value = true
     try { await deleteMany(names) } finally { busy.value = false }
     await idb.clear()
+    releaseLock?.()
     handle = null
     entries = {}
     lastSeen.clear()
@@ -390,8 +406,18 @@ export function useFolderShare(deps = {}) {
     }
     let perm = 'prompt'
     try { perm = await handle.queryPermission({ mode: 'read' }) } catch { /* 모르면 다시 연결로 */ }
-    if (perm === 'granted') await goLive()
-    else state.value = 'needsPermission'
+    if (perm !== 'granted') { state.value = 'needsPermission'; return }
+    if (await acquireLock(false)) { await goLive(); return }
+    // 다른 탭이 이미 이 폴더를 공유 중: 그 탭이 닫히면 이어받는다 (그 사이 바뀐 기록은 IndexedDB에서 다시 읽음)
+    state.value = 'otherTab'
+    acquireLock(true).then(async () => {
+      if (state.value !== 'otherTab') { releaseLock?.(); return }
+      const fresh = await idb.load()
+      if (!fresh || fresh.folderId !== folderId.value) { releaseLock?.(); state.value = 'idle'; folderId.value = ''; return }
+      entries = fresh.entries || {}
+      syncCount()
+      await goLive()
+    })
   }
 
   async function goLive() {
@@ -407,6 +433,7 @@ export function useFolderShare(deps = {}) {
     let perm = 'denied'
     try { perm = await handle.requestPermission({ mode: 'read' }) } catch { /* 거절 */ }
     if (perm !== 'granted') return false
+    if (!(await acquireLock(false))) { state.value = 'otherTab'; return false }
     await goLive()
     return true
   }
