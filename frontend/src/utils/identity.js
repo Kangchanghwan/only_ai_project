@@ -96,6 +96,8 @@ export function deviceName(source, t) {
 
 /** "Mac 크롬" 처럼 기기+브라우저 */
 export function deviceAndBrowser(source, t) {
+  // 터미널 앱(clipshare)은 브라우저가 아니므로 "Linux 터미널"만 보여 준다
+  if (source?.deviceLabel === 'linux' && source.model) return deviceName(source, t)
   return `${deviceName(source, t)} ${browserName(source.browser, t)}`
 }
 

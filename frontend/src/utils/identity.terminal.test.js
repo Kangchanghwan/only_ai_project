@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { deviceName, identityName, isValidIdentity } from './identity.js'
+import { deviceName, deviceAndBrowser, identityName, isValidIdentity } from './identity.js'
 import * as pure from './identityName.js'
 
 const t = (key) => ({ 'identity.device.linux': 'Linux', 'identity.device.android_phone': 'Android', 'identity.device.mac': 'Mac' }[key] ?? key)
@@ -13,6 +13,14 @@ describe('터미널(clipshare) 기기 표시', () => {
     expect(deviceName({ deviceLabel: 'linux' }, t)).toBe('Linux')
     expect(deviceName({ deviceLabel: 'mac', model: 'x' }, t)).toBe('Mac')
     expect(deviceName({ deviceLabel: 'android_phone', model: 'Pixel 8' }, t)).toBe('Pixel 8')
+  })
+})
+
+describe('터미널 기기+브라우저 표기', () => {
+  it('터미널은 브라우저 이름을 붙이지 않는다', () => {
+    const tb = (k) => ({ 'identity.browser.Unknown': '브라우저', 'identity.browser.Chrome': '크롬', 'identity.device.linux': 'Linux' }[k] ?? k)
+    expect(deviceAndBrowser({ deviceLabel: 'linux', model: 'Linux 터미널', browser: 'Unknown' }, tb)).toBe('Linux 터미널')
+    expect(deviceAndBrowser({ deviceLabel: 'linux', browser: 'Chrome' }, tb)).toBe('Linux 크롬')
   })
 })
 
