@@ -645,7 +645,7 @@
     "addCreateDesc": "Crea una stanza e invita altri dispositivi con un QR o immagini",
     "addEnterDesc": "Unisciti a una stanza utilizzando le 4 immagini mostrate su uno dei suoi dispositivi",
     "showNote": "Anche con le immagini giuste, un dispositivo viene inserito solo dopo aver toccato \"Lascia entrare\" qui",
-    "tabTerminal": "Terminale Linux",
+    "tabTerminal": "Terminale",
     "terminalTitle": "Scrivi questa riga in un terminale Linux",
     "terminalNote": "Installa l'app ed entra nella stanza in un colpo solo. Quando si collega, tocca «Fai entrare» qui. Il codice vale 5 minuti.",
     "terminalCopy": "Copia comando",

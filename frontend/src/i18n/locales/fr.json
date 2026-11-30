@@ -587,7 +587,7 @@
     "addCreateDesc": "Créez une salle et invitez d'autres appareils avec un QR ou des images",
     "addEnterDesc": "Rejoignez une salle avec les 4 images affichées sur l'un de ses appareils",
     "showNote": "Même avec les bonnes images, un appareil n'entre qu'après avoir appuyé sur « Laisser entrer » ici",
-    "tabTerminal": "Terminal Linux",
+    "tabTerminal": "Terminal",
     "terminalTitle": "Tapez cette ligne dans un terminal Linux",
     "terminalNote": "Elle installe l'appli et rejoint la salle d'un coup. Une fois connecté, appuyez ici sur « Laisser entrer ». Le code est valable 5 minutes.",
     "terminalCopy": "Copier la commande",

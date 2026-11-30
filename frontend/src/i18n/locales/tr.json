@@ -587,7 +587,7 @@
     "addCreateDesc": "Bir oda oluşturun ve diğer cihazları QR ya da resimlerle davet edin",
     "addEnterDesc": "Odadaki bir cihazda görünen 4 resimle odaya katılın",
     "showNote": "Resimler doğru olsa bile cihaz ancak burada 'İçeri al'a dokunduğunuzda girebilir",
-    "tabTerminal": "Linux terminali",
+    "tabTerminal": "Terminal",
     "terminalTitle": "Bu tek satırı Linux terminaline yazın",
     "terminalNote": "Uygulamayı kurar ve odaya tek seferde katılır. Bağlanınca burada “İçeri al”a dokunun. Kod 5 dakika geçerlidir.",
     "terminalCopy": "Komutu kopyala",

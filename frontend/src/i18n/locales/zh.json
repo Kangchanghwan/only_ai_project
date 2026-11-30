@@ -587,7 +587,7 @@
     "addCreateDesc": "新建房间，用二维码或图片邀请其他设备",
     "addEnterDesc": "用房间内某台设备上显示的 4 张图片加入",
     "showNote": "即使图片输对了，也要在这台设备上点“放行”才能进来",
-    "tabTerminal": "Linux 终端",
+    "tabTerminal": "终端",
     "terminalTitle": "请在 Linux 终端输入这一行",
     "terminalNote": "一次完成安装并加入房间。连上后，在这里点“放行”才能进入。代码仅 5 分钟内有效。",
     "terminalCopy": "复制命令",

@@ -521,7 +521,7 @@
     "addCreateDesc": "Maak een ruimte en nodig andere apparaten uit met een QR of plaatjes",
     "addEnterDesc": "Doe mee met een ruimte via de 4 plaatjes op een van de apparaten daarin",
     "showNote": "Ook met de juiste afbeeldingen komt een apparaat pas binnen als je hier op 'Toelaten' tikt",
-    "tabTerminal": "Linux-terminal",
+    "tabTerminal": "Terminal",
     "terminalTitle": "Typ deze ene regel in een Linux-terminal",
     "terminalNote": "Dit installeert de app en neemt deel aan de ruimte in één keer. Zodra het verbonden is, tik je hier op 'Toelaten'. De code is 5 minuten geldig.",
     "terminalCopy": "Opdracht kopiëren",
