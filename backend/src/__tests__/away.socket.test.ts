@@ -69,6 +69,9 @@ describe('Socket.IO - 연결이 끊긴 기기를 잠시 자리 비움으로 남�
     const deltas: Array<{ op: string; device?: { socketId: string; away?: boolean }; socketId?: string }> = [];
     a.on('room-delta', (d: any) => deltas.push(d));
     const bId = b.id;
+    // 자동 재연결을 꺼 둔다. 켜져 있으면 0.5~1.5초 뒤 같은 소켓 ID로 복구돼(connectionStateRecovery)
+    // 유예(1초) 안에 퇴장이 취소되는 일이 절반쯤 생겨 이 테스트가 무작위로 실패했다
+    (b as any).io.reconnection(false);
     // 클라이언트가 인사 없이 전송 계층만 닫는 상황 (iPad가 백그라운드로 가서 연결이 끊긴 것과 같다)
     (b as any).io.engine.close();
     await wait(300);
