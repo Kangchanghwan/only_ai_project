@@ -781,5 +781,13 @@
     "scanning": "Verificando a pasta…",
     "lockOn": "Não é possível compartilhar pastas com o bloqueio por senha ativado.",
     "failed": "Algo deu errado no compartilhamento da pasta. Tente de novo daqui a pouco."
+  },
+  "receiveFolder": {
+    "start": "Receber em pasta",
+    "progress": "Recebendo · {done}/{total}",
+    "saved": "Recebendo · {n} salvos",
+    "stop": "Parar de receber",
+    "skipped": "{n} bloqueados ignorados",
+    "failed": "{n} com falha"
   }
 }

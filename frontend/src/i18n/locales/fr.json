@@ -781,5 +781,13 @@
     "scanning": "Vérification du dossier…",
     "lockOn": "Le partage de dossier est indisponible quand le verrouillage par mot de passe est activé.",
     "failed": "Un problème est survenu pendant le partage du dossier. Réessayez dans un instant."
+  },
+  "receiveFolder": {
+    "start": "Recevoir dans un dossier",
+    "progress": "Réception · {done}/{total}",
+    "saved": "Réception · {n} enregistrés",
+    "stop": "Arrêter la réception",
+    "skipped": "{n} verrouillés ignorés",
+    "failed": "{n} échoués"
   }
 }

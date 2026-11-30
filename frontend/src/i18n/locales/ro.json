@@ -655,5 +655,13 @@
     "scanning": "Se verifică folderul…",
     "lockOn": "Partajarea de foldere nu poate fi folosită cât timp blocarea cu parolă este activă.",
     "failed": "A apărut o problemă la partajarea folderului. Încearcă din nou peste puțin timp."
+  },
+  "receiveFolder": {
+    "start": "Primește în folder",
+    "progress": "Se primesc · {done}/{total}",
+    "saved": "Se primesc · {n} salvate",
+    "stop": "Oprește primirea",
+    "skipped": "{n} blocate omise",
+    "failed": "{n} eșuate"
   }
 }

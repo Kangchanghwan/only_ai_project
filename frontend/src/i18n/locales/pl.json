@@ -655,5 +655,13 @@
     "scanning": "Sprawdzanie folderu…",
     "lockOn": "Przy włączonej blokadzie hasłem nie można udostępniać folderów.",
     "failed": "Coś poszło nie tak przy udostępnianiu folderu. Spróbuj ponownie za chwilę."
+  },
+  "receiveFolder": {
+    "start": "Odbieraj do folderu",
+    "progress": "Odbieranie · {done}/{total}",
+    "saved": "Odbieranie · zapisano {n}",
+    "stop": "Przestań odbierać",
+    "skipped": "Pominięto zablokowane: {n}",
+    "failed": "Niepowodzeń: {n}"
   }
 }

@@ -655,5 +655,13 @@
     "scanning": "Map controleren…",
     "lockOn": "Mapdeling is niet beschikbaar zolang de wachtwoordvergrendeling aanstaat.",
     "failed": "Er ging iets mis bij het delen van de map. Probeer het zo nog eens."
+  },
+  "receiveFolder": {
+    "start": "Ontvangen in map",
+    "progress": "Ontvangen · {done}/{total}",
+    "saved": "Ontvangen · {n} opgeslagen",
+    "stop": "Stop met ontvangen",
+    "skipped": "{n} vergrendeld overgeslagen",
+    "failed": "{n} mislukt"
   }
 }

@@ -655,5 +655,13 @@
     "scanning": "Kontroluji složku…",
     "lockOn": "Při zapnutém zámku heslem nelze sdílení složky použít.",
     "failed": "Při sdílení složky se něco pokazilo. Zkuste to za chvíli znovu."
+  },
+  "receiveFolder": {
+    "start": "Přijímat do složky",
+    "progress": "Přijímání · {done}/{total}",
+    "saved": "Přijímání · uloženo {n}",
+    "stop": "Přestat přijímat",
+    "skipped": "Přeskočeno zamčených: {n}",
+    "failed": "Selhalo: {n}"
   }
 }

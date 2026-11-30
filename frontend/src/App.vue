@@ -13,7 +13,7 @@ import { useSocket } from './composables/useSocket'
 import { useNotification } from './composables/useNotification'
 import { useDownload } from './composables/useDownload'
 import { useMultiDownload } from './composables/useMultiDownload'
-import { prepareLockedEntry, lockedNameOf, openLockedFile } from './services/lockedDownloader.js'
+import { prepareLockedEntry, lockedNameOf, openLockedFile, decryptInMemory } from './services/lockedDownloader.js'
 import { useTextShare } from './composables/useTextShare'
 import { useTextQueue, textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from './composables/useTextQueue'
 import { roomDisplayName } from './utils/roomDisplayName'
@@ -47,6 +47,8 @@ import { socketService } from './services/socketService'
 import { r2Service } from './services/r2Service'
 import { useFolderShare } from './composables/useFolderShare'
 import { FOLDER_SHARE_KEY } from './utils/folderShareContext'
+import { RECEIVE_FOLDER_KEY } from './utils/receiveFolderContext'
+import { useReceiveFolder } from './composables/useReceiveFolder'
 import { startP2pProbe } from './services/p2pProbe'
 import { openFileInNewTab } from './utils/openFile'
 import { createUploadProgress, cancelUpload, cancelAllUploads } from './utils/uploadProgress'
@@ -747,6 +749,28 @@ const folderShare = useFolderShare({
   track: trackEvent
 })
 provide(FOLDER_SHARE_KEY, folderShare)
+// 받기 폴더: 이 방의 파일을 내 폴더에 같은 구조로 저장 (탭이 열려 있는 동안만)
+const receiveFolder = useReceiveFolder({
+  isMobile,
+  getScope: () => shareScope.scope.value,
+  getRoomId: () => activeRoomId.value,
+  getFiles: () => fileManager.files.value,
+  pick: async () => {
+    try { return await window.showDirectoryPicker({ mode: 'readwrite' }) } catch (e) {
+      if (e?.name === 'AbortError') return null
+      throw e
+    }
+  },
+  fetchBlob: async (url) => {
+    const res = await fetch(url)
+    if (!res.ok) throw new Error('DOWNLOAD_FAILED')
+    return res.blob()
+  },
+  prepareLocked: (f) => prepareLockedEntry({ roomId: f.roomId, id: f.name, lockState }),
+  decrypt: (entry) => decryptInMemory(entry),
+  track: trackEvent
+})
+provide(RECEIVE_FOLDER_KEY, receiveFolder)
 // 같은 네트워크 방을 알게 되면 지난번 공유를 이어 간다 (플래그가 꺼져 있으면 아무 일도 없다)
 watch(() => roomManager.ipRoomId.value, (id) => { if (id) folderShare.restore() }, { immediate: true })
 

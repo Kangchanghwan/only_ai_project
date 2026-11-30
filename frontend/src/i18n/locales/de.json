@@ -781,5 +781,13 @@
     "scanning": "Ordner wird geprüft…",
     "lockOn": "Bei aktivierter Passwortsperre kann die Ordnerfreigabe nicht genutzt werden.",
     "failed": "Bei der Ordnerfreigabe ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal."
+  },
+  "receiveFolder": {
+    "start": "In Ordner empfangen",
+    "progress": "Empfange · {done}/{total}",
+    "saved": "Empfange · {n} gespeichert",
+    "stop": "Empfang beenden",
+    "skipped": "{n} gesperrte übersprungen",
+    "failed": "{n} fehlgeschlagen"
   }
 }
