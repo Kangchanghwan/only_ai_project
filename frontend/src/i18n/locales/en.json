@@ -251,11 +251,10 @@
     "selectAll": "Select All",
     "deselectAll": "Deselect All",
     "downloadSelected": "Download",
-    "qrCode": "QR Code",
     "selectAllHint": "Select all files",
     "deselectAllHint": "Deselect all files",
     "downloadHint": "Download the selected files as one ZIP (files over 200MB separately)",
-    "qrCodeHint": "Generate QR codes for selected files"
+    "folderShare": "Share folder"
   },
   "help": {
     "close": "Close",
@@ -391,17 +390,7 @@
     "download": "Download QR code",
     "fileTitle": "File download QR code",
     "scanFile": "Scan the QR code on your mobile device to download the file",
-    "fileHint": "Scan the QR code on a mobile device and the file downloads automatically.",
-    "multiTitle": "Multi-file download QR",
-    "multiScan": "Scan the QR code on your mobile device to download {count} files",
-    "filesCount": "{count} files",
-    "included": "Included files:",
-    "moreFiles": "and {count} more files...",
-    "tooLong": "Too many files are selected, so the QR code may be hard to scan (URL: {length} characters). Consider splitting the files.",
-    "urlDetail": "URL details",
-    "lengthDetail": "Length: {length} / {max} characters",
-    "multiHint": "Scan the QR code on a mobile device and the selected files download one after another automatically.",
-    "singleTitle": "File download QR"
+    "fileHint": "Scan the QR code on a mobile device and the file downloads automatically."
   },
   "fileGallery": {
     "loadMore": "Load more"

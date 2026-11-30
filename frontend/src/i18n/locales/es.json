@@ -377,17 +377,7 @@
     "download": "Descargar código QR",
     "fileTitle": "Código QR de descarga del archivo",
     "scanFile": "Escanea el código QR con tu móvil para descargar el archivo",
-    "fileHint": "Escanea el código QR con un móvil y el archivo se descargará automáticamente.",
-    "multiTitle": "QR de descarga de varios archivos",
-    "multiScan": "Escanea el código QR con tu móvil para descargar {count} archivos",
-    "filesCount": "{count} archivos",
-    "included": "Archivos incluidos:",
-    "moreFiles": "y {count} archivos más...",
-    "tooLong": "Hay demasiados archivos seleccionados y el código QR puede ser difícil de escanear (URL: {length} caracteres). Conviene dividir los archivos.",
-    "urlDetail": "Detalles de la URL",
-    "lengthDetail": "Longitud: {length} / {max} caracteres",
-    "multiHint": "Escanea el código QR con un móvil y los archivos seleccionados se descargarán uno tras otro automáticamente.",
-    "singleTitle": "QR de descarga de archivo"
+    "fileHint": "Escanea el código QR con un móvil y el archivo se descargará automáticamente."
   },
   "fileGallery": {
     "loadMore": "Cargar más"
@@ -407,15 +397,14 @@
     "selectAll": "Seleccionar todo",
     "deselectAll": "Deseleccionar todo",
     "downloadSelected": "Descargar",
-    "qrCode": "Código QR",
     "selectAllHint": "Seleccionar todos los archivos",
     "deselectAllHint": "Deseleccionar todos los archivos",
     "downloadHint": "Descargar los archivos seleccionados en un ZIP (los de más de 200 MB por separado)",
-    "qrCodeHint": "Generar códigos QR de los archivos seleccionados",
     "error": "Se produjo un error",
     "invalidLink": "Enlace no válido. Por favor verifique la URL.",
     "pageLoadError": "Se produjo un error al cargar la página.",
-    "backToMain": "Volver a principal"
+    "backToMain": "Volver a principal",
+    "folderShare": "Compartir carpeta"
   },
   "pair": {
     "button": "Conectar en una sala",

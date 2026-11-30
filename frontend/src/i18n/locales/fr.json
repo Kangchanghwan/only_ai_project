@@ -377,17 +377,7 @@
     "download": "Télécharger le code QR",
     "fileTitle": "Code QR de téléchargement du fichier",
     "scanFile": "Scannez le code QR avec votre mobile pour télécharger le fichier",
-    "fileHint": "Scannez le code QR avec un mobile et le fichier se télécharge automatiquement.",
-    "multiTitle": "QR de téléchargement de plusieurs fichiers",
-    "multiScan": "Scannez le code QR avec votre mobile pour télécharger {count} fichiers",
-    "filesCount": "{count} fichiers",
-    "included": "Fichiers inclus :",
-    "moreFiles": "et {count} autres fichiers...",
-    "tooLong": "Trop de fichiers sont sélectionnés et le code QR risque d'être difficile à scanner (URL : {length} caractères). Il est conseillé de répartir les fichiers.",
-    "urlDetail": "Détails de l'URL",
-    "lengthDetail": "Longueur : {length} / {max} caractères",
-    "multiHint": "Scannez le code QR avec un mobile et les fichiers sélectionnés se téléchargent automatiquement l'un après l'autre.",
-    "singleTitle": "QR de téléchargement du fichier"
+    "fileHint": "Scannez le code QR avec un mobile et le fichier se télécharge automatiquement."
   },
   "fileGallery": {
     "loadMore": "Charger plus"
@@ -407,15 +397,14 @@
     "selectAll": "Tout sélectionner",
     "deselectAll": "Tout désélectionner",
     "downloadSelected": "Télécharger",
-    "qrCode": "Code QR",
     "selectAllHint": "Sélectionner tous les fichiers",
     "deselectAllHint": "Désélectionner tous les fichiers",
     "downloadHint": "Télécharger les fichiers sélectionnés dans un ZIP (plus de 200 Mo à part)",
-    "qrCodeHint": "Générer des codes QR pour les fichiers sélectionnés",
     "error": "Une erreur s'est produite",
     "invalidLink": "Lien invalide. Veuillez vérifier l'URL.",
     "pageLoadError": "Une erreur s'est produite lors du chargement de la page",
-    "backToMain": "Retour à la page principale"
+    "backToMain": "Retour à la page principale",
+    "folderShare": "Partager un dossier"
   },
   "pair": {
     "button": "Connecter dans un salon",

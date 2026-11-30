@@ -377,17 +377,7 @@
     "download": "Tải mã QR",
     "fileTitle": "Mã QR tải xuống tệp",
     "scanFile": "Quét mã QR bằng điện thoại để tải tệp xuống",
-    "fileHint": "Quét mã QR bằng điện thoại, tệp sẽ được tải xuống tự động.",
-    "multiTitle": "QR tải xuống nhiều tệp",
-    "multiScan": "Quét mã QR bằng điện thoại để tải xuống {count} tệp",
-    "filesCount": "{count} tệp",
-    "included": "Các tệp đi kèm:",
-    "moreFiles": "và {count} tệp khác...",
-    "tooLong": "Đã chọn quá nhiều tệp nên mã QR có thể khó quét (URL: {length} ký tự). Nên chia nhỏ các tệp.",
-    "urlDetail": "Chi tiết URL",
-    "lengthDetail": "Độ dài: {length} / {max} ký tự",
-    "multiHint": "Quét mã QR bằng điện thoại, các tệp đã chọn sẽ tự động được tải xuống lần lượt.",
-    "singleTitle": "Mã QR tải tệp"
+    "fileHint": "Quét mã QR bằng điện thoại, tệp sẽ được tải xuống tự động."
   },
   "fileGallery": {
     "loadMore": "Tải thêm"
@@ -407,15 +397,14 @@
     "selectAll": "Chọn tất cả",
     "deselectAll": "Bỏ chọn tất cả",
     "downloadSelected": "Tải xuống",
-    "qrCode": "Mã QR",
     "selectAllHint": "Chọn tất cả tệp",
     "deselectAllHint": "Bỏ chọn tất cả tệp",
     "downloadHint": "Tải các tệp đã chọn trong một ZIP (trên 200MB tải riêng)",
-    "qrCodeHint": "Tạo mã QR cho các tệp đã chọn",
     "error": "Đã xảy ra lỗi",
     "invalidLink": "Liên kết không hợp lệ. Vui lòng kiểm tra lại URL.",
     "pageLoadError": "Đã xảy ra lỗi khi tải trang",
-    "backToMain": "Về trang chính"
+    "backToMain": "Về trang chính",
+    "folderShare": "Chia sẻ thư mục"
   },
   "pair": {
     "button": "Kết nối trong phòng",

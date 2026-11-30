@@ -11,7 +11,7 @@ const badges = (w) => w.findAll('[data-testid="dc-badge"]').map((b) => b.text())
 describe('DownloadControls 숫자 배지', () => {
   it('숫자는 아이콘 위 배지로, 라벨 글자에는 이름만 보인다(숫자는 스크린리더용)', () => {
     const w = build({ selectedCount: 1, totalCount: 3 })
-    expect(badges(w)).toEqual(['1/3', '1', '1', '1'])
+    expect(badges(w)).toEqual(['1/3', '1', '1'])
     const label = w.find('[data-testid="select-all"] .dc-label')
     expect(label.find('.sr-only').text()).toBe('(1/3)')
     expect(label.text().replace(label.find('.sr-only').text(), '').trim()).toBe('전체 선택')

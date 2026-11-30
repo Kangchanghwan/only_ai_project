@@ -377,17 +377,7 @@
     "download": "下载二维码",
     "fileTitle": "文件下载二维码",
     "scanFile": "用手机扫描二维码即可下载该文件",
-    "fileHint": "用手机扫描二维码，文件会自动下载。",
-    "multiTitle": "多文件下载二维码",
-    "multiScan": "用手机扫描二维码即可下载 {count} 个文件",
-    "filesCount": "{count} 个文件",
-    "included": "包含的文件：",
-    "moreFiles": "另外还有 {count} 个文件...",
-    "tooLong": "所选文件过多，二维码可能过于复杂（URL：{length} 个字符）。建议分批生成。",
-    "urlDetail": "URL 详情",
-    "lengthDetail": "长度：{length} / {max} 个字符",
-    "multiHint": "用手机扫描二维码，所选文件会自动依次下载。",
-    "singleTitle": "文件下载二维码"
+    "fileHint": "用手机扫描二维码，文件会自动下载。"
   },
   "fileGallery": {
     "loadMore": "加载更多"
@@ -407,15 +397,14 @@
     "selectAll": "全选",
     "deselectAll": "取消全选",
     "downloadSelected": "下载",
-    "qrCode": "二维码",
     "selectAllHint": "选择所有文件",
     "deselectAllHint": "取消选择所有文件",
     "downloadHint": "将所选文件打包为一个 ZIP 下载(超过 200MB 的文件单独下载)",
-    "qrCodeHint": "为所选文件生成二维码",
     "error": "出错了",
     "invalidLink": "链接无效，请检查网址。",
     "pageLoadError": "加载页面时出错",
-    "backToMain": "返回首页"
+    "backToMain": "返回首页",
+    "folderShare": "共享文件夹"
   },
   "pair": {
     "button": "在房间中连接",

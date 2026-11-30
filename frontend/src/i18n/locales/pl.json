@@ -377,17 +377,7 @@
     "download": "Pobierz kod QR",
     "fileTitle": "Kod QR do pobrania pliku",
     "scanFile": "Zeskanuj kod QR telefonem, aby pobrać plik",
-    "fileHint": "Zeskanuj kod QR telefonem, a plik zostanie pobrany automatycznie.",
-    "multiTitle": "Kod QR do pobrania wielu plików",
-    "multiScan": "Zeskanuj kod QR telefonem, aby pobrać pliki: {count}",
-    "filesCount": "Plików: {count}",
-    "included": "Dołączone pliki:",
-    "moreFiles": "i jeszcze plików: {count}...",
-    "tooLong": "Wybrano zbyt wiele plików, więc kod QR może być trudny do zeskanowania (URL: {length} znaków). Warto podzielić pliki.",
-    "urlDetail": "Szczegóły URL",
-    "lengthDetail": "Długość: {length} / {max} znaków",
-    "multiHint": "Zeskanuj kod QR telefonem, a wybrane pliki zostaną pobrane automatycznie jeden po drugim.",
-    "singleTitle": "Kod QR do pobrania pliku"
+    "fileHint": "Zeskanuj kod QR telefonem, a plik zostanie pobrany automatycznie."
   },
   "fileGallery": {
     "loadMore": "Wczytaj więcej"
@@ -407,11 +397,10 @@
     "selectAll": "Zaznacz wszystko",
     "deselectAll": "Odznacz wszystko",
     "downloadSelected": "Pobierz",
-    "qrCode": "Kod QR",
     "selectAllHint": "Zaznacz wszystkie pliki",
     "deselectAllHint": "Odznacz wszystkie pliki",
     "downloadHint": "Pobierz wybrane pliki w jednym ZIP (powyżej 200 MB osobno)",
-    "qrCodeHint": "Utwórz kody QR dla zaznaczonych plików"
+    "folderShare": "Udostępnij folder"
   },
   "pair": {
     "button": "Połącz w pokoju",

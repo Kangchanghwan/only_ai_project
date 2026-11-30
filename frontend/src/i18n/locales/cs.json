@@ -377,17 +377,7 @@
     "download": "Stáhnout QR kód",
     "fileTitle": "QR kód pro stažení souboru",
     "scanFile": "Naskenujte QR kód telefonem a stáhněte soubor",
-    "fileHint": "Naskenujte QR kód telefonem a soubor se automaticky stáhne.",
-    "multiTitle": "QR pro stažení více souborů",
-    "multiScan": "Naskenujte QR kód telefonem a stáhněte soubory: {count}",
-    "filesCount": "Souborů: {count}",
-    "included": "Zahrnuté soubory:",
-    "moreFiles": "a další soubory: {count}...",
-    "tooLong": "Je vybráno příliš mnoho souborů a QR kód může být obtížné naskenovat (URL: {length} znaků). Doporučujeme soubory rozdělit.",
-    "urlDetail": "Podrobnosti URL",
-    "lengthDetail": "Délka: {length} / {max} znaků",
-    "multiHint": "Naskenujte QR kód telefonem a vybrané soubory se automaticky stáhnou jeden po druhém.",
-    "singleTitle": "QR kód ke stažení souboru"
+    "fileHint": "Naskenujte QR kód telefonem a soubor se automaticky stáhne."
   },
   "fileGallery": {
     "loadMore": "Načíst další"
@@ -407,11 +397,10 @@
     "selectAll": "Vybrat vše",
     "deselectAll": "Zrušit výběr",
     "downloadSelected": "Stáhnout",
-    "qrCode": "QR kód",
     "selectAllHint": "Vybrat všechny soubory",
     "deselectAllHint": "Zrušit výběr všech souborů",
     "downloadHint": "Stáhnout vybrané soubory v jednom ZIP (nad 200 MB zvlášť)",
-    "qrCodeHint": "Vytvořit QR kódy pro vybrané soubory"
+    "folderShare": "Sdílet složku"
   },
   "pair": {
     "button": "Připojit v místnosti",

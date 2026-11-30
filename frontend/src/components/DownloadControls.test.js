@@ -1,4 +1,6 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { ref } from 'vue'
+import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
 import { mount } from '@vue/test-utils'
 import DownloadControls from './DownloadControls.vue'
 import i18n from '../i18n/index.js'
@@ -12,32 +14,28 @@ function mountControls(props = {}) {
   })
 }
 
-describe('DownloadControls.vue - 하단 고정 5열 레이아웃', () => {
-  it('루트 엘리먼트는 화면 하단에 떠 있는 5열 카드형 그리드다', () => {
-    const wrapper = mountControls()
-    const root = wrapper.element
+describe('DownloadControls.vue - 하단 고정 레이아웃 (폴더 공유 불가 환경)', () => {
+  it('루트는 화면 하단에 떠 있는 4열 카드형 그리드다', () => {
+    const root = mountControls().element
     expect(root.className).toContain('fixed')
     expect(root.className).toContain('rounded-none')
     expect(root.className).toContain('z-40')
-    expect(root.className).toContain('grid-cols-5')
+    expect(root.className).toContain('grid-cols-4')
   })
 
-  it('버튼 5개(전체선택/다운로드/QR/선택삭제/초기화)를 렌더링한다', () => {
+  it('버튼 4개(전체선택/다운로드/선택삭제/초기화)를 렌더링하고 다중 QR 버튼은 없다', () => {
     const wrapper = mountControls()
-    expect(wrapper.findAll('button')).toHaveLength(5)
+    expect(wrapper.findAll('button')).toHaveLength(4)
+    expect(wrapper.find('[data-testid="multi-qr"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="dc-folder-share"]').exists()).toBe(false)
   })
 
   it('선택이 없으면 전체 선택과 저장소 초기화 2개만 그린다', () => {
     const wrapper = mountControls({ selectedCount: 0 })
     expect(wrapper.findAll('button')).toHaveLength(2)
     expect(wrapper.find('[data-testid="select-all"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="multi-qr"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="delete-selected"]').exists()).toBe(false)
     expect(wrapper.element.className).toContain('grid-cols-2')
-  })
-
-  it('선택이 1개 이상이면 5개를 모두 그린다', () => {
-    expect(mountControls({ selectedCount: 1 }).findAll('button')).toHaveLength(5)
   })
 
   it('select-all의 aria-pressed는 전부 선택됐을 때만 true다', () => {
@@ -51,41 +49,95 @@ describe('DownloadControls.vue - 하단 고정 5열 레이아웃', () => {
     expect(wrapper.emitted('toggle-select-all')).toBeTruthy()
   })
 
-  it('선택된 파일이 있으면 다운로드/QR/선택삭제 버튼 클릭 시 각각의 이벤트를 emit한다', async () => {
+  it('선택된 파일이 있으면 다운로드/선택삭제 버튼 클릭 시 각각의 이벤트를 emit한다', async () => {
     const wrapper = mountControls({ selectedCount: 2 })
     const buttons = wrapper.findAll('button')
     await buttons[1].trigger('click')
     expect(wrapper.emitted('download-parallel')).toBeTruthy()
     await buttons[2].trigger('click')
-    expect(wrapper.emitted('show-multi-qr')).toBeTruthy()
-    await buttons[3].trigger('click')
     expect(wrapper.emitted('delete-selected')).toBeTruthy()
   })
 
   it('저장소 초기화 버튼 클릭 시 clear-storage를 emit한다', async () => {
     const wrapper = mountControls()
-    await wrapper.findAll('button')[4].trigger('click')
+    await wrapper.findAll('button')[3].trigger('click')
     expect(wrapper.emitted('clear-storage')).toBeTruthy()
+  })
+
+  it('모든 버튼은 dc-btn, 라벨은 dc-label이다', () => {
+    const wrapper = mountControls()
+    expect(wrapper.findAll('button').every((b) => b.classes().includes('dc-btn'))).toBe(true)
+    expect(wrapper.findAll('.dc-label')).toHaveLength(4)
   })
 })
 
-describe('DownloadControls.vue - 좁은 폭 줄바꿈', () => {
-  it('루트는 좁은 폭에서 4열(QR 숨김) 한 줄, md 이상에서 5열 grid다', () => {
-    const wrapper = mountControls()
-    const root = wrapper.element
-    expect(root.className).not.toContain('flex-wrap')
-    expect(root.className).toContain('grid-cols-4')
-    expect(root.className).toContain('md:grid-cols-5')
-    const qr = wrapper.find('[data-testid="multi-qr"]')
-    expect(qr.classes()).toContain('hidden')
-    expect(qr.classes()).toContain('md:flex')
+describe('DownloadControls.vue - PC 폴더 공유 버튼', () => {
+  const orig = window.showDirectoryPicker
+  afterEach(() => {
+    if (orig === undefined) delete window.showDirectoryPicker
+    else window.showDirectoryPicker = orig
+  })
+  const fakeShare = (over = {}) => ({
+    enabled: ref(true),
+    state: ref('idle'),
+    scopeAvailability: vi.fn(() => 'ok'),
+    begin: vi.fn(),
+    ...over
+  })
+  const mountWith = (share, props = {}) =>
+    mount(DownloadControls, {
+      props: { selectedCount: 0, totalCount: 3, ...props },
+      global: { plugins: [i18n], provide: share ? { [FOLDER_SHARE_KEY]: share } : {} }
+    })
+
+  it('사용 가능하면 선택이 없어도 보이고 누르면 begin 을 부른다', async () => {
+    window.showDirectoryPicker = () => {}
+    const share = fakeShare()
+    const w = mountWith(share)
+    const btn = w.find('[data-testid="dc-folder-share"]')
+    expect(btn.exists()).toBe(true)
+    expect(btn.text()).toContain('폴더 공유')
+    expect(btn.attributes('disabled')).toBeUndefined()
+    expect(w.element.className).toContain('grid-cols-3')
+    await btn.trigger('click')
+    expect(share.begin).toHaveBeenCalledTimes(1)
   })
 
-  it('모든 버튼은 dc-btn, 라벨은 dc-label(nowrap/keep-all 스타일 대상)이다', () => {
-    const wrapper = mountControls()
-    const btns = wrapper.findAll('button')
-    expect(btns.every((b) => b.classes().includes('dc-btn'))).toBe(true)
-    expect(wrapper.findAll('.dc-label')).toHaveLength(5)
+  it('선택이 있으면 받기 다음, 선택 삭제 앞에 놓인다', () => {
+    window.showDirectoryPicker = () => {}
+    const w = mountWith(fakeShare(), { selectedCount: 2 })
+    const ids = w.findAll('button').map((b) => b.attributes('data-testid') || '')
+    expect(ids.indexOf('dc-folder-share')).toBe(2)
+    expect(ids.indexOf('delete-selected')).toBe(3)
+    expect(w.find('[data-testid="multi-qr"]').exists()).toBe(false)
+  })
+
+  it('showDirectoryPicker 가 없으면 보이지 않는다', () => {
+    delete window.showDirectoryPicker
+    expect(mountWith(fakeShare()).find('[data-testid="dc-folder-share"]').exists()).toBe(false)
+  })
+
+  it('폴더 공유 기능이 꺼져 있거나 provide 가 없으면 보이지 않는다', () => {
+    window.showDirectoryPicker = () => {}
+    expect(mountWith(fakeShare({ enabled: ref(false) })).find('[data-testid="dc-folder-share"]').exists()).toBe(false)
+    expect(mountWith(null).find('[data-testid="dc-folder-share"]').exists()).toBe(false)
+  })
+
+  it('전체 공유 방(global)이면 disabled 이고 이유가 title 에 나온다', async () => {
+    window.showDirectoryPicker = () => {}
+    const share = fakeShare({ scopeAvailability: vi.fn(() => 'global') })
+    const w = mountWith(share, { scope: 'global' })
+    const btn = w.find('[data-testid="dc-folder-share"]')
+    expect(btn.attributes('disabled')).toBeDefined()
+    expect(btn.attributes('title')).toBe('모르는 사람도 보는 방이라 쓸 수 없어요. 같은 네트워크에서 써 주세요.')
+    await btn.trigger('click')
+    expect(share.begin).not.toHaveBeenCalled()
+  })
+
+  it('고르는 중(scanning)이면 disabled 다', () => {
+    window.showDirectoryPicker = () => {}
+    const w = mountWith(fakeShare({ state: ref('scanning') }))
+    expect(w.find('[data-testid="dc-folder-share"]').attributes('disabled')).toBeDefined()
   })
 })
 

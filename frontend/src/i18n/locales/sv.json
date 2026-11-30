@@ -377,17 +377,7 @@
     "download": "Ladda ned QR-kod",
     "fileTitle": "QR-kod för filnedladdning",
     "scanFile": "Skanna QR-koden med mobilen för att ladda ned filen",
-    "fileHint": "Skanna QR-koden med en mobil så laddas filen ned automatiskt.",
-    "multiTitle": "QR för nedladdning av flera filer",
-    "multiScan": "Skanna QR-koden med mobilen för att ladda ned {count} filer",
-    "filesCount": "{count} filer",
-    "included": "Inkluderade filer:",
-    "moreFiles": "och {count} filer till...",
-    "tooLong": "För många filer är valda och QR-koden kan bli svår att skanna (URL: {length} tecken). Dela gärna upp filerna.",
-    "urlDetail": "URL-detaljer",
-    "lengthDetail": "Längd: {length} / {max} tecken",
-    "multiHint": "Skanna QR-koden med en mobil så laddas de valda filerna ned automatiskt, en i taget.",
-    "singleTitle": "QR-kod för filnedladdning"
+    "fileHint": "Skanna QR-koden med en mobil så laddas filen ned automatiskt."
   },
   "fileGallery": {
     "loadMore": "Visa fler"
@@ -407,11 +397,10 @@
     "selectAll": "Markera alla",
     "deselectAll": "Avmarkera alla",
     "downloadSelected": "Ladda ner",
-    "qrCode": "QR-kod",
     "selectAllHint": "Markera alla filer",
     "deselectAllHint": "Avmarkera alla filer",
     "downloadHint": "Ladda ner valda filer som en ZIP (över 200 MB separat)",
-    "qrCodeHint": "Skapa QR-koder för markerade filer"
+    "folderShare": "Dela mapp"
   },
   "pair": {
     "button": "Anslut i ett rum",

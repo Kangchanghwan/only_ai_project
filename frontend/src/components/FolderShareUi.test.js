@@ -7,7 +7,7 @@ import i18n from '../i18n/index.js'
 import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
 import ko from '../i18n/locales/ko.json'
 
-const stubs = { FileCard: true, LockedFileCard: true, DownloadControls: true, TransferProgress: true, MultiFileQRCodeModal: true, LockChip: true, PasteSection: true, LockBar: true }
+const stubs = { FileCard: true, LockedFileCard: true, DownloadControls: true, TransferProgress: true, LockChip: true, PasteSection: true, LockBar: true }
 
 const fakeShare = (over = {}) => ({
   enabled: ref(true),

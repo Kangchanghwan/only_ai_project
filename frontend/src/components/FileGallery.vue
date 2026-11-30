@@ -11,9 +11,7 @@ import { groupFolderItems } from '../utils/groupFolderItems'
 import { useI18n } from 'vue-i18n'
 import TransferProgress from './TransferProgress.vue'
 import DownloadControls from './DownloadControls.vue'
-import MultiFileQRCodeModal from './MultiFileQRCodeModal.vue'
 import { createEnterStagger } from '../utils/enterStagger'
-import { trackEvent } from '../utils/analytics'
 import { isPrivateScope } from '../composables/useShareScope'
 
 // 폴더 공유 엔진 (App 이 provide. 없으면 폴더 공유 UI 는 전혀 나오지 않는다)
@@ -112,7 +110,6 @@ const hasItems = computed(() => props.files.length > 0 || props.texts.length > 0
 const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : 2))
 
 const selectedFiles = ref(new Set())
-const showMultiQRModal = ref(false)
 
 const nextEnterDelay = createEnterStagger()
 
@@ -207,26 +204,10 @@ function toggleSelectAll() {
   }
 }
 
-// 다중 QR 공유는 한 룸의 파일만 포함할 수 있다 (?r={roomId} 단일 룸 기준 다운로드 링크이므로).
-// 선택이 여러 룸에 걸쳐 있으면 첫 번째 선택 파일의 룸으로 좁혀서 깨진 링크를 방지한다.
-const multiQRRoomId = computed(() => selectedFilesArray.value[0]?.roomId || props.roomId)
-const multiQRFiles = computed(() =>
-  selectedFilesArray.value.filter(file => file.roomId === multiQRRoomId.value)
-)
-
 // 병렬 다운로드
 function downloadParallel() {
   if (selectedCount.value > 0) {
     emit('download-parallel', selectedFilesArray.value)
-  }
-}
-
-// QR 코드 모달 열기
-function showQRModal() {
-  if (isPrivate.value) return
-  if (selectedCount.value > 0) {
-    showMultiQRModal.value = true
-    trackEvent('qr_open', { qr_type: 'multi_file', file_count: selectedCount.value })
   }
 }
 
@@ -265,7 +246,6 @@ onUnmounted(() => {
       :private-mode="isPrivate"
       @download-parallel="downloadParallel"
       @toggle-select-all="toggleSelectAll"
-      @show-multi-qr="showQRModal"
       @delete-selected="$emit('delete-selected', selectedFilesArray)"
       @clear-storage="$emit('clear-storage')"
     />
@@ -405,13 +385,6 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <!-- 다중 파일 QR 코드 모달 -->
-    <MultiFileQRCodeModal
-      :files="multiQRFiles"
-      :room-id="multiQRRoomId"
-      :is-open="showMultiQRModal"
-      @close="showMultiQRModal = false"
-    />
   </div>
 </template>
 
