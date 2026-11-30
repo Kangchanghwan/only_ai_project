@@ -44,7 +44,7 @@ describe('systemd 유닛', () => {
   })
 
   it('파일 위치와 이름 규칙', () => {
-    expect(unitDir({ XDG_CONFIG_HOME: '/x' }, '/h')).toBe('/x/systemd/user')
+    expect(unitDir({ XDG_CONFIG_HOME: '/x' }, '/h')).toBe('/h/.config/systemd/user')
     expect(unitDir({}, '/h')).toBe('/h/.config/systemd/user')
     expect(unitName('docs')).toBe('clipshare-docs.service')
     expect(NAME_RE.test('docs-1_a.b')).toBe(true)

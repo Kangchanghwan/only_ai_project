@@ -20,7 +20,8 @@ export function quoteArg(s) {
 }
 
 export function unitDir(env = process.env, home = os.homedir()) {
-  return path.join(env.XDG_CONFIG_HOME || path.join(home, '.config'), 'systemd', 'user')
+  // systemd 사용자 관리자는 로그인 환경의 설정 폴더를 읽는다. 셸에서만 XDG_CONFIG_HOME 을 바꾼 경우 그 아래에 쓰면 systemctl 이 찾지 못하므로 ~/.config 로 고정한다
+  return path.join(home, '.config', 'systemd', 'user')
 }
 export const unitName = (name) => `${UNIT_PREFIX}${name}.service`
 

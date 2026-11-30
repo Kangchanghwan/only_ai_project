@@ -327,7 +327,7 @@ export async function runLong(ctx, mode, { onSignal } = {}) {
   const dir = ctx.args[0]
   if (!dir) throw new UsageError(`${mode} <dir>`)
   const o = await open(ctx)
-  const stamp = (line) => ctx.out(`${new Date().toISOString().slice(11, 19)} ${line}`)
+  const stamp = (line) => ctx.out(`${new Date().toTimeString().slice(0, 8)} ${line}`)
   const features = await o.api.features()
   const roomName = o.room.name || o.room.roomId
   let sharer = null
