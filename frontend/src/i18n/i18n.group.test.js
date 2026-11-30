@@ -11,9 +11,9 @@ describe('i18n 그룹 방 문구', () => {
   ]
   const en = locales['./locales/en.json'].default || locales['./locales/en.json']
 
-  it('21개 로케일 모두 group 블록의 키가 있고, en이 아닌 로케일은 영어 원문과 다르다', () => {
+  it('24개 로케일 모두 group 블록의 키가 있고, en이 아닌 로케일은 영어 원문과 다르다', () => {
     const entries = Object.entries(locales)
-    expect(entries.length).toBeGreaterThanOrEqual(21)
+    expect(entries.length).toBeGreaterThanOrEqual(24)
     for (const [path, mod] of entries) {
       const json = mod.default || mod
       for (const key of keys) {

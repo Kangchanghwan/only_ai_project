@@ -6,8 +6,8 @@ const entries = Object.entries(locales).map(([path, mod]) => [path.match(/([a-z]
 const KEYS = { joinedIp: ['{who}'], leftIp: ['{who}'], joinedRoom: ['{room}', '{who}'], leftRoom: ['{room}', '{who}'] }
 
 describe('i18n 입장·퇴장 토스트(presence)', () => {
-  it('21개 로케일 모두 키와 자리표시자가 있다 (방 토스트는 방 이름 포함)', () => {
-    expect(entries.length).toBe(21)
+  it('24개 로케일 모두 키와 자리표시자가 있다 (방 토스트는 방 이름 포함)', () => {
+    expect(entries.length).toBe(24)
     for (const [lang, json] of entries) {
       for (const [key, ph] of Object.entries(KEYS)) {
         const v = json.presence?.[key]
@@ -26,7 +26,7 @@ describe('i18n 입장·퇴장 토스트(presence)', () => {
 })
 
 describe('i18n 도착 알림(inRoom)', () => {
-  it('21개 로케일 모두 {where}가 들어간 세 문구가 있다', () => {
+  it('24개 로케일 모두 {where}가 들어간 세 문구가 있다', () => {
     for (const [lang, json] of entries) {
       for (const key of ['textArrived', 'fileArrived', 'textsCleared']) {
         const v = json.inRoom?.[key]

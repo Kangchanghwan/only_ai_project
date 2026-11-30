@@ -273,7 +273,6 @@
     "send3": "Text, den du in das Feld tippst, wird mit „Teilen“ oder Ctrl+Enter (⌘+Enter am Mac) gesendet.",
     "send4": "Jede Datei darf bis zu 5GB groß sein, und Uploads werden nach einem Verbindungsabbruch dort fortgesetzt, wo sie aufgehört haben.",
     "send5": "Füge auf iPhone und iPad den Kurzbefehl hinzu, um direkt über die Teilen-Taste in der Fotos-App zu senden.",
-    "send6": "Ganze Ordner teilen (experimentell): Wähle in Chrome oder Edge am PC das ▾ neben „Dateien auswählen“ → „Ordner teilen“. Dateien, die du in diesen Ordner legst, werden dann automatisch für Geräte im selben Netzwerk hochgeladen. Unterordner erscheinen nach Pfad gruppiert, und das Teilen endet, wenn du diesen Tab schließt. Bereits hochgeladene Dateien kann man auch nach dem Schließen noch empfangen.",
     "receiveTitle": "Empfangen",
     "receive1": "Tippe auf „Empfangen“, um eine Datei herunterzuladen, und auf „Kopieren“, um Text in die Zwischenablage zu kopieren.",
     "receive2": "Bei mehreren Dateien hakst du sie an und tippst auf „Herunterladen“, um ein ZIP zu erhalten. Dateien über 200MB werden einzeln heruntergeladen.",
@@ -292,11 +291,12 @@
     "moreTitle": "Praktische Extras",
     "more1": "App installieren: Öffne sie direkt vom Home-Bildschirm und wähle sie in der Teilen-Taste anderer Apps aus, um Dateien zu senden. Auf Android und am PC (Chrome, Edge) nutzt du das Installationssymbol in der Adressleiste, auf dem iPhone (Safari) tippst du auf die Teilen-Taste und wählst „Zum Home-Bildschirm“.",
     "more2": "Ankunftsbenachrichtigungen: Schalte sie im ⋯-Menü ein, um über neue Dateien und Texte benachrichtigt zu werden, auch wenn der Tab im Hintergrund ist.",
-    "more3": "Tastenkürzel: Ctrl+V einfügen zum Senden · Ctrl+Enter getippten Text senden · Ctrl+C eine ausgewählte Datei kopieren (am Mac ⌘ statt Ctrl)"
+    "more3": "Tastenkürzel: Ctrl+V einfügen zum Senden · Ctrl+Enter getippten Text senden · Ctrl+C eine ausgewählte Datei kopieren (am Mac ⌘ statt Ctrl)",
+    "send6": "Ganze Ordner teilen (experimentell): Wähle in Chrome oder Edge am PC das ▾ neben „Dateien auswählen“ → „Ordner teilen“. Dateien, die du in diesen Ordner legst, werden dann automatisch für Geräte im selben Netzwerk hochgeladen. Unterordner erscheinen nach Pfad gruppiert, und das Teilen endet, wenn du diesen Tab schließt. Bereits hochgeladene Dateien kann man auch nach dem Schließen noch empfangen."
   },
   "seo": {
-    "title": "Zwischenablage online: Text, Bilder & Dateien – Handy zu PC",
-    "description": "Kostenlose Online-Zwischenablage ohne Anmeldung und App. Teile Text, Screenshots und Dateien sofort im selben Wi-Fi. Gelöscht, sobald du gehst."
+    "title": "Online-Zwischenablage - Dateien vom Handy auf den PC",
+    "description": "Kostenlose Online-Zwischenablage ohne Anmeldung und App. Dateien, Fotos, Text vom Handy auf den PC im selben WLAN senden, im Browser. Beim Verlassen gelöscht."
   },
   "landing": {
     "headline": "Die Online-Zwischenablage zwischen deinem Handy und deinem PC",
@@ -411,7 +411,11 @@
     "selectAllHint": "Alle Dateien auswählen",
     "deselectAllHint": "Auswahl aller Dateien aufheben",
     "downloadHint": "Ausgewählte Dateien als ein ZIP herunterladen (über 200 MB einzeln)",
-    "qrCodeHint": "QR-Codes für ausgewählte Dateien erstellen"
+    "qrCodeHint": "QR-Codes für ausgewählte Dateien erstellen",
+    "error": "Es ist ein Fehler aufgetreten",
+    "invalidLink": "Ungültiger Link. Bitte überprüfen Sie die URL.",
+    "pageLoadError": "Beim Laden der Seite ist ein Fehler aufgetreten",
+    "backToMain": "Zurück zum Main"
   },
   "pair": {
     "button": "In einem Raum verbinden",
@@ -425,11 +429,73 @@
     "checking": "Prüfung",
     "peerChecking": "Warten auf Gegenseite",
     "request": {
-      "title": "Raumverbindungsanfrage"
+      "title": "Raumverbindungsanfrage",
+      "body": "Wenn Sie zustimmen, prüfen Sie beide, ob die Bilder übereinstimmen, und dann öffnet sich ein Raum nur für Sie beide.",
+      "sameNetwork": "Gleiches Netzwerk",
+      "otherNetwork": "Anderes Netzwerk",
+      "decline": "Abfall",
+      "accept": "Akzeptieren",
+      "block": "Akzeptieren Sie bei diesem Besuch keine Anfragen von diesem Gerät",
+      "announce": "{name} möchte sich in einem Raum verbinden",
+      "compare": "Akzeptieren Sie, wenn sie übereinstimmen, und lehnen Sie ab, wenn nicht"
     },
     "otherNetworkLine": "{n} weitere in anderen Netzwerken",
     "otherNetworkShow": "Anzeigen",
-    "otherNetworkHide": "Ausblenden"
+    "otherNetworkHide": "Ausblenden",
+    "pending": "Ich warte darauf, dass sie es akzeptieren",
+    "unknownDevice": "Unbekanntes Gerät",
+    "confirm": {
+      "title": "Überprüfen Sie, ob auf beiden Bildschirmen die gleichen Bilder angezeigt werden",
+      "preparing": "Wir machen uns bereit…",
+      "waiting": "Warten auf das andere Gerät",
+      "different": "Anders",
+      "same": "Dasselbe",
+      "sameInline": "Bilder stimmen mit {name} überein",
+      "askSame": "Gleiche Bilder wie auf ihrem Bildschirm?",
+      "doneWaitingAccept": "Bestätigt · Warten auf die Annahme",
+      "doneWaitingPeer": "Bestätigt · Warten auf Bestätigung"
+    },
+    "connected": "Verbunden mit {name}",
+    "ended": {
+      "mismatch": "Da die Bilder nicht übereinstimmten, wurde die Verbindung abgebrochen. Bitte versuchen Sie es erneut.",
+      "declined": "Sie lehnten den Antrag ab",
+      "cancelled": "Sie haben die Anfrage storniert",
+      "expired": "Bei der Anfrage ist eine Zeitüberschreitung aufgetreten",
+      "peerLeft": "Sie gingen, also wurde die Verbindung abgebrochen",
+      "failed": "Es konnte keine Verbindung hergestellt werden. Bitte versuchen Sie es erneut."
+    },
+    "errors": {
+      "COOLDOWN": "Sie lehnten einfach ab. Versuchen Sie es gleich noch einmal",
+      "TOO_MANY": "Es sind zu viele Anfragen in Bearbeitung",
+      "BLOCKED": "Dieses Gerät akzeptiert keine Anfragen",
+      "TARGET_NOT_FOUND": "Dieses Gerät ist nicht mehr in der Liste",
+      "ALREADY_PAIRED": "Bereits mit diesem Gerät verbunden",
+      "RATE_LIMITED": "Zu viele Anfragen. Versuchen Sie es gleich noch einmal",
+      "TIMEOUT": "Der Server hat nicht geantwortet. Bitte versuchen Sie es erneut",
+      "generic": "Die Anfrage konnte nicht gesendet werden",
+      "leaveFailed": "Die Verbindung konnte nicht getrennt werden. Bitte versuchen Sie es erneut",
+      "noRoom": "Dieses Zimmer ist nicht verfügbar"
+    },
+    "tabTitle": "Raum mit {name}",
+    "stripTitle": "Raum mit {name}",
+    "stripNote": "Dateien und Text sind hier nur für Sie beide sichtbar und werden automatisch verschlüsselt",
+    "statusOnline": "Online",
+    "statusLeft": "Links",
+    "leave": "Raum verlassen",
+    "leaveConfirmTitle": "Dieses Zimmer verlassen?",
+    "leaveConfirmBody": "Dateien und Text in diesem Raum verschwinden von diesem Bildschirm. Sie müssen erneut eine Verbindung herstellen, um sie anzuzeigen.",
+    "uploadHint": "Drag-and-Drop funktioniert ebenfalls und die Verschlüsselung erfolgt automatisch",
+    "peerLeftNotice": "Sie beendeten die Verbindung",
+    "reconnect": "Wieder verbinden",
+    "peerLeftToast": "Sie verließen den Raum",
+    "unreadableText": "Unleserlicher Text",
+    "otherNetworkGroup": "{n}-Geräte in anderen Netzwerken",
+    "statusOffline": "Offline",
+    "statusConnecting": "Verbinden…",
+    "offlineUploadNote": "Sie können es erhalten, wenn sie online sind (Dateien werden bis zu einem Tag aufbewahrt).",
+    "offlineTextNote": "Sie können SMS senden, wenn sie online sind",
+    "expired": "Ihr Zimmerpass ist abgelaufen. Bitte verbinden Sie sich erneut",
+    "acceptNote": "Sie werden eine Verbindung herstellen, sobald sie zustimmen"
   },
   "group": {
     "create": "Gruppenraum erstellen",
@@ -587,7 +653,56 @@
     "offConfirmYes": "Aufheben",
     "reloadOff": "Die Sperre wurde beim Neuladen der Seite aufgehoben. Was Sie jetzt senden, ist nicht gesperrt.",
     "reloadRelock": "Erneut sperren",
-    "tag": "Gesperrt"
+    "tag": "Gesperrt",
+    "chipStart": "Mit Passwort sperren",
+    "chipHint": "Mindestens 4 Zeichen. Für diese Sitzung werden Dateien und Texte, die Sie an diesen Bereich senden, vor dem Senden auf diesem Gerät gesperrt. Teilen Sie dem Empfänger das Passwort separat mit.",
+    "apply": "Sperre einschalten",
+    "settingUp": "Einrichten…",
+    "passwordPlaceholder": "Passwort",
+    "passwordTooShort": "Das Passwort muss mindestens {min} Zeichen lang sein.",
+    "confirmLabel": "Passwort (optional)",
+    "confirmPlaceholder": "Zum Versenden ohne Sperre leer lassen",
+    "confirmHint": "Wenn Sie eines eingeben, werden Dateien und Text vor dem Senden auf diesem Gerät gesperrt und nur Personen mit dem Passwort können sie öffnen. Lassen Sie es leer und der Text bleibt 10 Minuten lang als Klartext erhalten.",
+    "confirmAlreadyLocked": "Die Sperre ist für alle aktiviert. Von Ihnen gesendete Dateien werden mit Ihrem Passwort gesperrt.",
+    "lockedFile": "Gesperrte Datei",
+    "hiddenName": "Der Dateiname ist nur für Personen sichtbar, die das Passwort kennen",
+    "unlockedHere": "Nur auf diesem Gerät entsperrt",
+    "unlock": "Entsperren",
+    "checking": "Passwort wird überprüft…",
+    "decrypting": "{percent}% herunterladen und freischalten",
+    "wrongPassword": "Falsches Passwort · {count} versucht links",
+    "wrongPasswordNoCount": "Falsches Passwort.",
+    "lockedOut": "Zu viele falsche Versuche. Diese Datei kann nicht mehr heruntergeladen werden.",
+    "tooLargeForDevice": "Dieses Gerät kann keine gesperrten Dateien empfangen, die größer als {size} sind. Bitte laden Sie es auf einen PC oder Chrome für Android herunter.",
+    "progress": {
+      "encrypting": "Sperren",
+      "uploading": "Hochladen"
+    },
+    "errors": {
+      "metaFailed": "Die Informationen zur gesperrten Datei konnten nicht geladen werden ({status})",
+      "unlockFailed": "Die gesperrte Datei ({status}) konnte nicht geöffnet werden.",
+      "setFailed": "Die Sperre konnte nicht aktiviert werden. Bitte versuchen Sie es erneut.",
+      "notFound": "Datei nicht gefunden. Möglicherweise wurde es gelöscht.",
+      "downloadFailed": "Beim Herunterladen ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+      "deleteForbidden": "Nur Personen, die das Passwort kennen, können diese Datei löschen."
+    },
+    "sheetTitle": "Geben Sie das Passwort ein",
+    "showPassword": "Zeigen",
+    "hidePassword": "Verstecken",
+    "qrScan": "Scannen Sie, um diese Datei ohne Passwort zu erhalten",
+    "qrHint": "Dieser QR-Code und Link enthalten den Schlüssel zu dieser Datei. Jeder, der sie hat, kann sie ohne Passwort herunterladen, zeigen Sie sie also nur dem Empfänger. Sie funktionieren nicht mehr, sobald die Datei gelöscht wird oder nach einem Tag.",
+    "qrNeedKey": "Entsperren Sie es einmal mit dem Passwort, um einen QR-Code zu erstellen.",
+    "qrFailed": "Der QR-Code konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+    "qrPreparing": "QR erstellen…",
+    "link": {
+      "title": "Gesperrte Datei",
+      "loading": "Datei wird überprüft...",
+      "done": "Gespeichert",
+      "again": "Nochmals herunterladen",
+      "openApp": "Öffnen Sie die Zwischenablagefreigabe",
+      "invalid": "Dieser Link ist ungültig. Bitte scannen Sie den QR-Code erneut.",
+      "expired": "Datei nicht gefunden. Möglicherweise ist es nach einem Tag abgelaufen oder wurde gelöscht."
+    }
   },
   "roster": {
     "findTitle": "Gerät finden",
@@ -633,6 +748,17 @@
     "message": "Diese Seite ist auf Koreanisch.",
     "link": "Auf {language} ansehen →",
     "dismiss": "Schließen"
+  },
+  "pwa": {
+    "installLabel": "App installieren",
+    "installAria": "Als App installieren",
+    "guideTitle": "Zum Startbildschirm hinzufügen",
+    "guideBenefit": "Öffnen Sie es direkt von Ihrem Startbildschirm aus im Vollbildmodus",
+    "step1Phone": "Tippen Sie unten in Safari auf die Schaltfläche „Teilen“.",
+    "step1Tablet": "Tippen Sie oben in Safari auf die Schaltfläche „Teilen“.",
+    "step2": "Wählen Sie „Zum Startbildschirm hinzufügen“",
+    "step3": "Tippen Sie oben rechts auf „Hinzufügen“.",
+    "close": "Schließen"
   },
   "folderShare": {
     "live": "Live",

@@ -15,12 +15,12 @@
       "permanent": true
     },
     {
-      "source": "/:page((?!(?:api|assets|vendor)/)(?:[^/.]+/)*(?!(?:en|ja|ru|guide)/?$)[^/.]+)/",
+      "source": "/:page((?!(?:api|assets|vendor)/)(?:[^/.]+/)*(?!(?:en|ja|ru|zh|vi|es|pt|it|id|de|fr|tr|hi|th|guide)/?$)[^/.]+)/",
       "destination": "/:page.html",
       "permanent": true
     },
     {
-      "source": "/:page((?!(?:api|assets|vendor)/)(?:[^/.]+/)*(?!(?:en|ja|ru|guide)/?$)[^/.]+)",
+      "source": "/:page((?!(?:api|assets|vendor)/)(?:[^/.]+/)*(?!(?:en|ja|ru|zh|vi|es|pt|it|id|de|fr|tr|hi|th|guide)/?$)[^/.]+)",
       "destination": "/:page.html",
       "permanent": true
     }

@@ -12,7 +12,7 @@ describe('i18n 방 합치기: 예전 방 초대 안내 문구', () => {
 
   it('21개 로케일 모두 새 키가 있고, 영어와 다르다(en 제외)', () => {
     const entries = Object.entries(locales)
-    expect(entries).toHaveLength(21)
+    expect(entries).toHaveLength(24)
     const en = mod('en')
     for (const [path, m] of entries) {
       const json = m.default || m

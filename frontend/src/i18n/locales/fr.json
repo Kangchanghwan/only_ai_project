@@ -273,7 +273,6 @@
     "send3": "Le texte saisi dans la zone est envoyé avec « Partager » ou Ctrl+Entrée (⌘+Entrée sur Mac).",
     "send4": "Chaque fichier peut peser jusqu’à 5GB, et les envois reprennent là où ils s’étaient arrêtés si la connexion est coupée.",
     "send5": "Sur iPhone et iPad, ajoutez le raccourci pour envoyer directement depuis le bouton Partager de l’app Photos.",
-    "send6": "Partager un dossier entier (expérimental) : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils du même réseau. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture.",
     "receiveTitle": "Réception",
     "receive1": "Touchez « Recevoir » pour télécharger un fichier et « Copier » pour copier du texte dans le presse-papiers.",
     "receive2": "Pour plusieurs fichiers, cochez-les et touchez « Télécharger » pour obtenir un seul ZIP. Les fichiers de plus de 200MB sont téléchargés séparément.",
@@ -292,11 +291,12 @@
     "moreTitle": "Petits plus pratiques",
     "more1": "Installer l’app : ouvrez-la directement depuis l’écran d’accueil et choisissez-la dans le bouton Partager d’autres apps pour envoyer des fichiers. Sur Android et PC (Chrome, Edge), utilisez l’icône d’installation de la barre d’adresse ; sur iPhone (Safari), touchez le bouton Partager et choisissez « Sur l’écran d’accueil ».",
     "more2": "Alertes d’arrivée : activez-les dans le menu ⋯ pour être prévenu des nouveaux fichiers et textes même quand l’onglet est en arrière-plan.",
-    "more3": "Raccourcis : Ctrl+V coller pour envoyer · Ctrl+Entrée envoyer le texte saisi · Ctrl+C copier un fichier sélectionné (⌘ au lieu de Ctrl sur Mac)"
+    "more3": "Raccourcis : Ctrl+V coller pour envoyer · Ctrl+Entrée envoyer le texte saisi · Ctrl+C copier un fichier sélectionné (⌘ au lieu de Ctrl sur Mac)",
+    "send6": "Partager un dossier entier (expérimental) : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils du même réseau. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture."
   },
   "seo": {
-    "title": "Presse-papiers en ligne: texte, images et fichiers",
-    "description": "Presse-papiers en ligne gratuit, sans compte ni appli. Partagez texte, captures et fichiers aussitôt entre appareils sur le même Wi-Fi. Supprimé au départ."
+    "title": "Presse-papiers en ligne - fichiers du téléphone au PC",
+    "description": "Presse-papiers en ligne gratuit, sans inscription ni appli. Envoyez fichiers, photos et texte du téléphone au PC en Wi-Fi, via le navigateur. Effacé en sortant."
   },
   "landing": {
     "headline": "Le presse-papiers en ligne entre votre mobile et votre PC",
@@ -411,7 +411,11 @@
     "selectAllHint": "Sélectionner tous les fichiers",
     "deselectAllHint": "Désélectionner tous les fichiers",
     "downloadHint": "Télécharger les fichiers sélectionnés dans un ZIP (plus de 200 Mo à part)",
-    "qrCodeHint": "Générer des codes QR pour les fichiers sélectionnés"
+    "qrCodeHint": "Générer des codes QR pour les fichiers sélectionnés",
+    "error": "Une erreur s'est produite",
+    "invalidLink": "Lien invalide. Veuillez vérifier l'URL.",
+    "pageLoadError": "Une erreur s'est produite lors du chargement de la page",
+    "backToMain": "Retour à la page principale"
   },
   "pair": {
     "button": "Connecter dans un salon",
@@ -425,11 +429,73 @@
     "checking": "Vérification",
     "peerChecking": "En attente de l’autre",
     "request": {
-      "title": "Demande de connexion au salon"
+      "title": "Demande de connexion au salon",
+      "body": "Si vous acceptez, vous vérifierez tous les deux une correspondance d'image, puis une pièce rien que pour vous deux s'ouvrira.",
+      "sameNetwork": "Même réseau",
+      "otherNetwork": "Réseau différent",
+      "decline": "Déclin",
+      "accept": "Accepter",
+      "block": "Ne pas accepter les demandes de cet appareil lors de cette visite",
+      "announce": "{name} veut se connecter dans une pièce",
+      "compare": "Acceptez s'ils correspondent, refusez sinon"
     },
     "otherNetworkLine": "{n} autres sur d'autres réseaux",
     "otherNetworkShow": "Afficher",
-    "otherNetworkHide": "Masquer"
+    "otherNetworkHide": "Masquer",
+    "pending": "En attendant qu'ils acceptent",
+    "unknownDevice": "Appareil inconnu",
+    "confirm": {
+      "title": "Vérifiez que les deux écrans affichent les mêmes images",
+      "preparing": "Se préparer…",
+      "waiting": "En attente de l'autre appareil",
+      "different": "Différent",
+      "same": "Même",
+      "sameInline": "Les images correspondent à {name}",
+      "askSame": "Les mêmes images que leur écran ?",
+      "doneWaitingAccept": "Confirmé · en attendant qu'ils acceptent",
+      "doneWaitingPeer": "Confirmé · j'attends qu'ils confirment"
+    },
+    "connected": "Connecté avec {name}",
+    "ended": {
+      "mismatch": "Les images ne correspondaient pas, la connexion a donc été annulée. Veuillez réessayer.",
+      "declined": "Ils ont décliné la demande",
+      "cancelled": "Ils ont annulé la demande",
+      "expired": "La demande a expiré",
+      "peerLeft": "Ils sont partis, donc la connexion a été annulée",
+      "failed": "Impossible de se connecter. Veuillez réessayer."
+    },
+    "errors": {
+      "COOLDOWN": "Ils ont simplement refusé. Réessayez dans un instant",
+      "TOO_MANY": "Trop de demandes en cours",
+      "BLOCKED": "Cet appareil n'accepte pas les demandes",
+      "TARGET_NOT_FOUND": "Cet appareil n'est plus dans la liste",
+      "ALREADY_PAIRED": "Déjà connecté à cet appareil",
+      "RATE_LIMITED": "Trop de demandes. Réessayez dans un instant",
+      "TIMEOUT": "Le serveur n'a pas répondu. Veuillez réessayer",
+      "generic": "Impossible d'envoyer la demande",
+      "leaveFailed": "Impossible de se déconnecter. Veuillez réessayer",
+      "noRoom": "Cette salle n'est pas disponible"
+    },
+    "tabTitle": "Chambre avec {name}",
+    "stripTitle": "Chambre avec {name}",
+    "stripNote": "Les fichiers et le texte ici ne sont visibles que par vous deux et sont automatiquement cryptés",
+    "statusOnline": "En ligne",
+    "statusLeft": "Gauche",
+    "leave": "Quitter la place",
+    "leaveConfirmTitle": "Quitter cette pièce ?",
+    "leaveConfirmBody": "Les fichiers et le texte de cette pièce disparaissent de cet écran. Vous devrez vous reconnecter pour les voir.",
+    "uploadHint": "Le glisser-déposer fonctionne également et il est automatiquement crypté",
+    "peerLeftNotice": "Ils ont mis fin à la connexion",
+    "reconnect": "Reconnecter",
+    "peerLeftToast": "Ils ont quitté la pièce",
+    "unreadableText": "Texte illisible",
+    "otherNetworkGroup": "Appareils {n} sur d'autres réseaux",
+    "statusOffline": "Hors ligne",
+    "statusConnecting": "De liaison…",
+    "offlineUploadNote": "Ils peuvent le recevoir lorsqu'ils sont en ligne (les fichiers sont conservés jusqu'à 1 jour)",
+    "offlineTextNote": "Vous pouvez envoyer des SMS lorsqu'ils sont en ligne",
+    "expired": "Votre pass de chambre a expiré. Veuillez vous reconnecter",
+    "acceptNote": "Vous vous connecterez une fois qu'ils auront accepté"
   },
   "group": {
     "create": "Créer une salle de groupe",
@@ -587,7 +653,56 @@
     "offConfirmYes": "Retirer",
     "reloadOff": "Le verrou s'est désactivé au rechargement de la page. Ce que vous envoyez maintenant n'est pas verrouillé.",
     "reloadRelock": "Reverrouiller",
-    "tag": "Verrouillé"
+    "tag": "Verrouillé",
+    "chipStart": "Verrouiller avec un mot de passe",
+    "chipHint": "Au moins 4 caractères. Pour cette session, les fichiers et les textes que vous envoyez à cet espace sont verrouillés sur cet appareil avant l'envoi. Indiquez le mot de passe au destinataire séparément.",
+    "apply": "Activer le verrouillage",
+    "settingUp": "Mise en place…",
+    "passwordPlaceholder": "Mot de passe",
+    "passwordTooShort": "Le mot de passe doit contenir au moins des caractères {min}.",
+    "confirmLabel": "Mot de passe (facultatif)",
+    "confirmPlaceholder": "Laisser vide pour envoyer sans cadenas",
+    "confirmHint": "Si vous en saisissez un, les fichiers et le texte sont verrouillés sur cet appareil avant l'envoi, et seules les personnes disposant du mot de passe peuvent les ouvrir. Laissez-le vide et le texte est conservé sous forme de texte brut pendant 10 minutes.",
+    "confirmAlreadyLocked": "Le verrouillage est activé pour tout le monde. Les fichiers que vous envoyez sont verrouillés avec votre mot de passe.",
+    "lockedFile": "Fichier verrouillé",
+    "hiddenName": "Le nom du fichier n'est visible que par les personnes connaissant le mot de passe",
+    "unlockedHere": "Débloqué sur cet appareil uniquement",
+    "unlock": "Ouvrir",
+    "checking": "Vérification du mot de passe…",
+    "decrypting": "Téléchargement et déverrouillage de {percent}%",
+    "wrongPassword": "Mauvais mot de passe · {count} essaie de gauche",
+    "wrongPasswordNoCount": "Mauvais mot de passe.",
+    "lockedOut": "Trop de mauvais essais. Ce fichier ne peut plus être téléchargé.",
+    "tooLargeForDevice": "Cet appareil ne peut pas recevoir de fichiers verrouillés d'une taille supérieure à {size}. Veuillez le télécharger sur un PC ou Chrome pour Android.",
+    "progress": {
+      "encrypting": "Verrouillage",
+      "uploading": "Téléchargement"
+    },
+    "errors": {
+      "metaFailed": "Impossible de charger les informations sur le fichier verrouillé ({status})",
+      "unlockFailed": "Impossible d'ouvrir le fichier verrouillé ({status})",
+      "setFailed": "Impossible d'activer la serrure. Veuillez réessayer.",
+      "notFound": "Fichier introuvable. Il a peut-être été supprimé.",
+      "downloadFailed": "Une erreur s'est produite lors du téléchargement. Veuillez réessayer.",
+      "deleteForbidden": "Seules les personnes connaissant le mot de passe peuvent supprimer ce fichier."
+    },
+    "sheetTitle": "Entrez le mot de passe",
+    "showPassword": "Montrer",
+    "hidePassword": "Cacher",
+    "qrScan": "Scannez pour obtenir ce fichier sans le mot de passe",
+    "qrHint": "Ce code QR et ce lien contiennent la clé de ce fichier. Quiconque les possède peut les télécharger sans mot de passe, donc ne les montrer qu'au destinataire. Ils cessent de fonctionner une fois le fichier supprimé ou après une journée.",
+    "qrNeedKey": "Déverrouillez-le une fois avec le mot de passe pour créer un code QR.",
+    "qrFailed": "Impossible de créer le code QR. Veuillez réessayer.",
+    "qrPreparing": "Création de QR…",
+    "link": {
+      "title": "Fichier verrouillé",
+      "loading": "Vérification du fichier…",
+      "done": "Enregistré",
+      "again": "Télécharger à nouveau",
+      "openApp": "Ouvrir le partage du Presse-papiers",
+      "invalid": "Ce lien n'est pas valide. Veuillez scanner à nouveau le code QR.",
+      "expired": "Fichier introuvable. Il peut avoir expiré après un jour ou avoir été supprimé."
+    }
   },
   "roster": {
     "findTitle": "Trouver un appareil",
@@ -633,6 +748,17 @@
     "message": "Cette page est en coréen.",
     "link": "Voir en {language} →",
     "dismiss": "Fermer"
+  },
+  "pwa": {
+    "installLabel": "Installer l'application",
+    "installAria": "Installer en tant qu'application",
+    "guideTitle": "Ajouter à l'écran d'accueil",
+    "guideBenefit": "Ouvrez-le directement depuis votre écran d'accueil, en plein écran",
+    "step1Phone": "Appuyez sur le bouton Partager en bas de Safari",
+    "step1Tablet": "Appuyez sur le bouton Partager en haut de Safari",
+    "step2": "Choisissez \"Ajouter à l'écran d'accueil\"",
+    "step3": "Appuyez sur \"Ajouter\" en haut à droite",
+    "close": "Fermer"
   },
   "folderShare": {
     "live": "En direct",

@@ -273,7 +273,6 @@
     "send3": "在输入框中输入的文字，可通过“分享”或 Ctrl+Enter（Mac 上为 ⌘+Enter）发送。",
     "send4": "每个文件最大 5GB，连接中断后上传会从中断处继续。",
     "send5": "在 iPhone 和 iPad 上，添加快捷指令后，可直接从“照片”App 的分享按钮发送。",
-    "send6": "整个文件夹共享（实验）：在电脑的 Chrome 或 Edge 中，点击“选择文件”旁的 ▾ → “共享文件夹”，放进该文件夹的文件会自动上传给同一网络中的设备。子文件夹会按路径归类显示，关闭此标签页后共享会停止。已经上传的文件，即使关闭标签页也仍可接收。",
     "receiveTitle": "接收",
     "receive1": "点按“接收”下载文件，点按“复制”将文字复制到剪贴板。",
     "receive2": "对于多个文件，勾选后点按“下载”即可获得一个 ZIP。超过 200MB 的文件会分别下载。",
@@ -292,11 +291,12 @@
     "moreTitle": "实用小功能",
     "more1": "安装应用：可直接从主屏幕打开，并在其他应用的分享按钮中选择它来发送文件。在 Android 和电脑（Chrome、Edge）上，使用地址栏中的安装图标；在 iPhone（Safari）上，点按分享按钮并选择“添加到主屏幕”。",
     "more2": "到达通知：在 ⋯ 菜单中开启，即使标签页在后台，也能收到新文件和文字的通知。",
-    "more3": "快捷键：Ctrl+V 粘贴并发送 · Ctrl+Enter 发送输入的文字 · Ctrl+C 复制选中的一个文件（Mac 上用 ⌘ 代替 Ctrl）"
+    "more3": "快捷键：Ctrl+V 粘贴并发送 · Ctrl+Enter 发送输入的文字 · Ctrl+C 复制选中的一个文件（Mac 上用 ⌘ 代替 Ctrl）",
+    "send6": "整个文件夹共享（实验）：在电脑的 Chrome 或 Edge 中，点击“选择文件”旁的 ▾ → “共享文件夹”，放进该文件夹的文件会自动上传给同一网络中的设备。子文件夹会按路径归类显示，关闭此标签页后共享会停止。已经上传的文件，即使关闭标签页也仍可接收。"
   },
   "seo": {
-    "title": "在线剪贴板：手机与PC共享文本、图片、文件",
-    "description": "免费在线剪贴板，无需注册，无需安装应用。同一Wi-Fi下的设备会在浏览器中自动连接，即时共享复制的文本、截图和文件。所有人离开后自动删除。"
+    "title": "在线剪贴板 - 手机电脑文件传输，免注册",
+    "description": "免费在线剪贴板，免注册、免安装。同一Wi-Fi下手机与电脑自动连接，在浏览器中即时传输文件、图片、截图和文本。所有人离开后自动删除。"
   },
   "landing": {
     "headline": "手机与PC之间的在线剪贴板",
@@ -411,7 +411,11 @@
     "selectAllHint": "选择所有文件",
     "deselectAllHint": "取消选择所有文件",
     "downloadHint": "将所选文件打包为一个 ZIP 下载(超过 200MB 的文件单独下载)",
-    "qrCodeHint": "为所选文件生成二维码"
+    "qrCodeHint": "为所选文件生成二维码",
+    "error": "出错了",
+    "invalidLink": "链接无效，请检查网址。",
+    "pageLoadError": "加载页面时出错",
+    "backToMain": "返回首页"
   },
   "pair": {
     "button": "在房间中连接",
@@ -425,11 +429,73 @@
     "checking": "检查中",
     "peerChecking": "等待对方",
     "request": {
-      "title": "房间连接请求"
+      "title": "房间连接请求",
+      "body": "接受后，你们会先核对图片是否一致，然后打开只属于你们两人的房间。",
+      "sameNetwork": "同一网络",
+      "otherNetwork": "不同网络",
+      "decline": "拒绝",
+      "accept": "接受",
+      "block": "本次访问不再接受此设备的请求",
+      "announce": "{name} 想在房间里连接",
+      "compare": "一致就接受，不一致就拒绝"
     },
     "otherNetworkLine": "其他网络中还有 {n} 台设备",
     "otherNetworkShow": "查看",
-    "otherNetworkHide": "收起"
+    "otherNetworkHide": "收起",
+    "pending": "等待对方接受",
+    "unknownDevice": "未知设备",
+    "confirm": {
+      "title": "请确认两个屏幕上的图片相同",
+      "preparing": "准备中…",
+      "waiting": "等待对方设备",
+      "different": "不一致",
+      "same": "一致",
+      "sameInline": "与 {name} 的图片一致",
+      "askSame": "和对方屏幕上的图片相同吗？",
+      "doneWaitingAccept": "已确认 · 等待对方接受",
+      "doneWaitingPeer": "已确认 · 等待对方确认"
+    },
+    "connected": "已与 {name} 连接",
+    "ended": {
+      "mismatch": "图片不一致，连接已取消。请重试。",
+      "declined": "对方拒绝了请求",
+      "cancelled": "对方取消了请求",
+      "expired": "请求已超时",
+      "peerLeft": "对方已离开，连接已取消",
+      "failed": "无法连接，请重试。"
+    },
+    "errors": {
+      "COOLDOWN": "对方刚刚拒绝了，请稍后再试",
+      "TOO_MANY": "正在处理的请求太多",
+      "BLOCKED": "此设备不接受请求",
+      "TARGET_NOT_FOUND": "该设备已不在列表中",
+      "ALREADY_PAIRED": "已与此设备连接",
+      "RATE_LIMITED": "请求太频繁，请稍后再试",
+      "TIMEOUT": "服务器没有响应，请重试",
+      "generic": "无法发送请求",
+      "leaveFailed": "无法断开连接，请重试",
+      "noRoom": "此房间不可用"
+    },
+    "tabTitle": "与 {name} 的房间",
+    "stripTitle": "与 {name} 的房间",
+    "stripNote": "这里的文件和文本只有你们两人能看到，并会自动加密",
+    "statusOnline": "在线",
+    "statusLeft": "已离开",
+    "leave": "离开房间",
+    "leaveConfirmTitle": "要离开此房间吗？",
+    "leaveConfirmBody": "此房间里的文件和文本会从这个屏幕上消失。要再次查看，需要重新连接。",
+    "uploadHint": "也可以拖放，并且会自动加密",
+    "peerLeftNotice": "对方已结束连接",
+    "reconnect": "重新连接",
+    "peerLeftToast": "对方已离开房间",
+    "unreadableText": "无法读取的文本",
+    "otherNetworkGroup": "其他网络上的 {n} 台设备",
+    "statusOffline": "离线",
+    "statusConnecting": "连接中…",
+    "offlineUploadNote": "对方上线后即可接收（文件最多保存 1 天）",
+    "offlineTextNote": "对方上线后你才能发送文本",
+    "expired": "房间通行证已过期，请重新连接",
+    "acceptNote": "对方接受后即可连接"
   },
   "group": {
     "create": "创建群组房间",
@@ -587,7 +653,56 @@
     "offConfirmYes": "关闭",
     "reloadOff": "页面刷新后锁定已关闭。现在发送的内容不会被锁定。",
     "reloadRelock": "重新锁定",
-    "tag": "已锁定"
+    "tag": "已锁定",
+    "chipStart": "用密码上锁",
+    "chipHint": "至少 4 个字符。本次使用期间，发送到此空间的文件和文本会在发送前于本设备上锁。请另外把密码告诉接收方。",
+    "apply": "开启上锁",
+    "settingUp": "正在设置…",
+    "passwordPlaceholder": "密码",
+    "passwordTooShort": "密码至少需要 {min} 个字符。",
+    "confirmLabel": "密码（可选）",
+    "confirmPlaceholder": "留空则不上锁直接发送",
+    "confirmHint": "如果填写，文件和文本会在发送前于本设备上锁，只有知道密码的人才能打开。留空的话，文本会以明文保留 10 分钟。",
+    "confirmAlreadyLocked": "「所有人」已开启上锁。你发送的文件会用你的密码上锁。",
+    "lockedFile": "已上锁的文件",
+    "hiddenName": "只有知道密码的人才能看到文件名",
+    "unlockedHere": "仅在本设备解锁",
+    "unlock": "解锁",
+    "checking": "正在验证密码…",
+    "decrypting": "正在下载并解锁 {percent}%",
+    "wrongPassword": "密码错误 · 还可尝试 {count} 次",
+    "wrongPasswordNoCount": "密码错误。",
+    "lockedOut": "错误次数过多，此文件无法再下载。",
+    "tooLargeForDevice": "此设备无法接收大于 {size} 的已上锁文件。请在电脑或安卓版 Chrome 上下载。",
+    "progress": {
+      "encrypting": "正在上锁",
+      "uploading": "正在上传"
+    },
+    "errors": {
+      "metaFailed": "无法加载已上锁文件的信息（{status}）",
+      "unlockFailed": "无法打开已上锁的文件（{status}）",
+      "setFailed": "无法开启上锁，请重试。",
+      "notFound": "找不到文件，可能已被删除。",
+      "downloadFailed": "下载时出错，请重试。",
+      "deleteForbidden": "只有知道密码的人才能删除此文件。"
+    },
+    "sheetTitle": "输入密码",
+    "showPassword": "显示",
+    "hidePassword": "隐藏",
+    "qrScan": "扫码即可免密码获取此文件",
+    "qrHint": "此二维码和链接包含该文件的密钥。拿到的人无需密码就能下载，所以只给接收方看。文件被删除或一天后，它们就会失效。",
+    "qrNeedKey": "先用密码解锁一次，才能生成二维码。",
+    "qrFailed": "无法生成二维码，请重试。",
+    "qrPreparing": "正在生成二维码…",
+    "link": {
+      "title": "已上锁的文件",
+      "loading": "正在检查文件…",
+      "done": "已保存",
+      "again": "再次下载",
+      "openApp": "打开剪贴板共享",
+      "invalid": "此链接无效，请重新扫描二维码。",
+      "expired": "找不到文件，可能已超过一天或已被删除。"
+    }
   },
   "roster": {
     "findTitle": "查找设备",
@@ -633,6 +748,17 @@
     "message": "此页面为韩语。",
     "link": "查看{language}版 →",
     "dismiss": "关闭"
+  },
+  "pwa": {
+    "installLabel": "安装应用",
+    "installAria": "安装为应用",
+    "guideTitle": "添加到主屏幕",
+    "guideBenefit": "直接从主屏幕打开，全屏使用",
+    "step1Phone": "点按 Safari 底部的分享按钮",
+    "step1Tablet": "点按 Safari 顶部的分享按钮",
+    "step2": "选择「添加到主屏幕」",
+    "step3": "点按右上角的「添加」",
+    "close": "关闭"
   },
   "folderShare": {
     "live": "实时",

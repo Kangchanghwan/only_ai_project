@@ -8,8 +8,8 @@ const KEYS = ['title', 'intro', 'note', 'pageIntro', 'zipOne', 'zipMany', 'get',
 const placeholders = (s) => (s.match(/\{[a-z]+\}/g) || []).sort().join(',')
 
 describe('i18n 여러 파일 받기(multiDownload) 블록', () => {
-  it('21개 로케일 모두 키가 있고 자리표시자가 영어와 같다', () => {
-    expect(entries.length).toBe(21)
+  it('24개 로케일 모두 키가 있고 자리표시자가 영어와 같다', () => {
+    expect(entries.length).toBe(24)
     for (const [lang, json] of entries) {
       for (const key of KEYS) {
         const v = json.multiDownload?.[key]

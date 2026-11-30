@@ -36,14 +36,26 @@ const RU_LINKS = [
   { key: 'landing.guide2', href: '/ru/guide/foto-s-iphone-na-kompyuter-bez-provoda.html' },
   { key: 'landing.guide3', href: '/ru/guide/analog-snapdrop.html' }
 ]
-const LINKS = { ko: KO_LINKS, ja: JA_LINKS, ru: RU_LINKS }
+// zh·vi는 홈 페이지만 있고 가이드 폴더가 없다. 영어 가이드로 잘못 이어지지 않도록 링크를 숨긴다.
+const LINKS = { ko: KO_LINKS, ja: JA_LINKS, ru: RU_LINKS, zh: [], vi: [], es: [], pt: [], it: [], id: [], de: [], fr: [], tr: [], hi: [], th: [] }
 
 // 언어별 페이지와, 그 언어로 고정한 '이 언어로 보기' 문구 (보는 사람이 읽을 수 있어야 해서 i18n 키를 쓰지 않는다)
 const LANG_PAGES = {
   ko: { href: '/', label: '이 페이지를 한국어로 보기' },
   en: { href: '/en/', label: 'Read this page in English' },
   ja: { href: '/ja/', label: 'このページを日本語で見る' },
-  ru: { href: '/ru/', label: 'Открыть эту страницу на русском' }
+  ru: { href: '/ru/', label: 'Открыть эту страницу на русском' },
+  zh: { href: '/zh/', label: '查看此页面的中文版' },
+  vi: { href: '/vi/', label: 'Xem trang này bằng tiếng Việt' },
+  es: { href: '/es/', label: 'Ver esta página en español' },
+  pt: { href: '/pt/', label: 'Ver esta página em português' },
+  it: { href: '/it/', label: 'Vedi questa pagina in italiano' },
+  id: { href: '/id/', label: 'Lihat halaman ini dalam bahasa Indonesia' },
+  de: { href: '/de/', label: 'Diese Seite auf Deutsch ansehen' },
+  fr: { href: '/fr/', label: 'Voir cette page en français' },
+  tr: { href: '/tr/', label: 'Bu sayfayı Türkçe görüntüle' },
+  hi: { href: '/hi/', label: 'यह पेज हिन्दी में देखें' },
+  th: { href: '/th/', label: 'ดูหน้านี้เป็นภาษาไทย' }
 }
 
 // locale과 savedLocale 모두 반응형이라, 언어를 고르면 새로고침 없이 카피가 따라온다.
@@ -76,7 +88,7 @@ const useCases = ['landing.useCase1', 'landing.useCase2', 'landing.useCase3', 'l
 const safety = ['landing.safety1', 'landing.safety2', 'landing.safety3']
 const faqs = [1, 2, 3, 4, 5].map((n) => ({ q: `landing.faq${n}q`, a: `landing.faq${n}a` }))
 const links = computed(() =>
-  (LINKS[copyLocale.value] || EN_LINKS).filter(
+  (LINKS[copyLocale.value] ?? EN_LINKS).filter(
     (l) => te(l.key, copyLocale.value) && tc(l.key).trim().length > 0
   )
 )
