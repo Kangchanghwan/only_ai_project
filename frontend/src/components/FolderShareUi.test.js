@@ -117,7 +117,7 @@ describe('FileGallery 공유 전 확인 묶음과 내 폴더 테두리', () => {
     await w.find('[data-testid="folder-frame-more-menu"]').trigger('click')
     window.confirm = vi.fn(() => true)
     await w.find('[data-testid="folder-menu-stop"]').trigger('click')
-    expect(window.confirm).toHaveBeenCalledWith('올린 파일 1개도 방에서 지워져요. 공유를 중지할까요?')
+    expect(window.confirm).not.toHaveBeenCalled()
     expect(share.stop).toHaveBeenCalled()
   })
 
