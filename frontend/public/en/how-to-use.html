@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>How to use Clipboard Share: send files and text between phone and PC</title>
+  <meta name="description" content="Step-by-step guide to moving files, photos and text between your phone and PC. Devices on the same Wi-Fi connect automatically in a browser tab. Paste, drag and drop, download and rooms need no app and no account." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.clipboardapp.org/en/how-to-use.html" />
+  <link rel="alternate" hreflang="ko" href="https://www.clipboardapp.org/how-to-use.html" />
+  <link rel="alternate" hreflang="en" href="https://www.clipboardapp.org/en/how-to-use.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.clipboardapp.org/en/how-to-use.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.clipboardapp.org/en/how-to-use.html" />
+  <meta property="og:title" content="How to use Clipboard Share: send files and text between phone and PC" />
+  <meta property="og:description" content="Step-by-step guide to moving files, photos and text between your phone and PC. Devices on the same Wi-Fi connect automatically in a browser tab. Paste, drag and drop, download and rooms need no app and no account." />
+  <meta property="og:image" content="https://www.clipboardapp.org/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Clipboard Share" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.clipboardapp.org/en/" },
+      { "@type": "ListItem", "position": 2, "name": "How to use", "item": "https://www.clipboardapp.org/en/how-to-use.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --border: #E9E3DA;
+      --text: #2A2622;
+      --muted: #8A8178;
+      --accent: #FF6B4A;
+      --accent-text: #C8432A;
+      --cta-text: #2A2622;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1C1917;
+        --surface: #262220;
+        --border: #3A3430;
+        --text: #F2EDE7;
+        --muted: #A69A8D;
+        --accent: #FF7A5C;
+        --accent-text: #FF7A5C;
+        --cta-text: #1C1917;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 8px 16px 64px; }
+
+    header.site { display: flex; align-items: center; gap: 16px; padding: 16px 0 32px; }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .brand em { font-style: normal; color: var(--accent-text); }
+
+    h1 { font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin: 0 0 16px; }
+    h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 40px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p { margin: 0 0 16px; }
+    .lead { color: var(--text); }
+
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    ol, ul { margin: 0 0 16px; padding-left: 24px; }
+    li { margin: 0 0 8px; }
+    li:last-child { margin-bottom: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .card > :last-child { margin-bottom: 0; }
+    .card h3:first-child { margin-top: 0; }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--cta-text);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 8px 0 0;
+    }
+    .cta:hover { opacity: 0.88; text-decoration: none; }
+    .cta-secondary { background: transparent; color: var(--accent-text); border: 1px solid var(--accent-text); margin-left: 8px; }
+
+    .related ul { list-style: none; padding: 0; }
+
+    footer.site {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+    }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/en/">Clipboard <em>Share</em></a>
+    </header>
+
+    <main>
+      <article>
+        <h1>How to use Clipboard Share</h1>
+        <p class="lead">All you need to pass photos and text between devices on the same Wi-Fi is one browser tab. This page walks through it in order, so you can finish in about a minute.</p>
+        <p>For the Windows app, folder sharing and the terminal client, see <a href="/en/ways.html">More ways to use Clipboard Share</a>.</p>
+
+        <h2>Get ready</h2>
+        <p>Connect both devices to the same Wi-Fi. Then open <a href="/en/">https://www.clipboardapp.org/</a> in a browser on each one. Devices on the same network are grouped in the <strong>Same network</strong> tab automatically. There is no sign-up, no login and no code to type.</p>
+
+        <h2>Watch the 46-second video first</h2>
+        <p>If you would rather see it than read it, watch the video. It has no narration. Each scene has a one-line title, so it works with the sound off.</p>
+        <p><a href="https://youtu.be/tQPI6wA79OA" rel="noopener">Watch the video on YouTube</a></p>
+
+        <h2>Send files</h2>
+        <ul>
+          <li>On a PC, drag files onto the page. Or press <strong>Choose files</strong> in the toolbar under the input box and pick them.</li>
+          <li>On a phone, press <strong>Choose files</strong> and pick your photos. On Android, add the site to your home screen first. Then Clipboard Share shows up in the share button of your gallery. On iPhone and iPad, add the <a href="#ios-shortcut">Shortcut</a> to send the same way.</li>
+          <li>You can pick many files at once. One file can be up to 5GB. If the connection drops, the upload resumes.</li>
+        </ul>
+
+        <h2>Send text</h2>
+        <p>Copy it, then paste it. On a phone, press the paste button in the toolbar under the input box (a clipboard icon on small screens) once. Allow clipboard access, and the text or image you copied is shared. On a PC, press Ctrl+V or Cmd+V anywhere on the page. To write something new, type it in the input box and press Share.</p>
+        <p>On the receiving device it appears in the list right away. Press <strong>Copy</strong> next to it to put it on that device's clipboard. Press a text row to expand a long text. It works well for links, verification codes and code snippets. Line breaks arrive as you wrote them.</p>
+
+        <h2>Receive on another device</h2>
+        <ul>
+          <li>Items you add show up on the other devices right away. You do not need to refresh.</li>
+          <li>Press Copy for text and Download for files. For an image, you can also open the ⋯ menu on the file and choose Copy image.</li>
+          <li>Tick several files and press Download to get them as one ZIP. Files over 200MB are downloaded separately.</li>
+          <li>To hand a file to someone else's phone, open the ⋯ menu on the file and choose Share by QR code. They scan it with the camera and land on the page that downloads that file. They do not type an address.</li>
+          <li>To remove text you sent, open the ⋯ menu next to it. For the 10 minutes it is stored, texts you sent show <strong>Cancel storage</strong>. It removes the text from the server and from the other devices' lists. <strong>Delete</strong> in the same menu removes one text. <strong>Delete all texts</strong> above the list removes all texts in the current tab. You can undo these two for 5 seconds.</li>
+        </ul>
+
+        <h2>Same network and Everyone tabs</h2>
+        <p>There are two tabs. <strong>Same network</strong> shows only devices that share your public IP. It is the default. <strong>Everyone</strong> shows what you share to anyone who has this service open, whatever their network. You have to switch to it yourself.</p>
+        <div class="card">
+          <p>Do not send personal files or verification codes in Everyone. To exchange with a device on another network, make a <a href="#room">room</a> and invite it. In a place like an internet cafe or a coffee shop, many people share the same Wi-Fi. People next to you may also see the Same network tab.</p>
+        </div>
+
+        <h2 id="qr-connect">Connect a phone with a QR code</h2>
+        <p>You can connect a phone without typing an address. Scan the QR code on the PC screen with the phone camera. The button that shows the QR code depends on the tab you are viewing on the PC.</p>
+        <ul>
+          <li><strong>Same network tab</strong>: press the <strong>Invite phone</strong> button (the dashed card) in the row of device cards. A QR window opens. On a wide screen, the button is at the right end of the title row above the cards. On a narrow screen, it is the second dashed card in the row.</li>
+          <li><strong>Everyone tab</strong>: the same spot has an <strong>Open on phone</strong> button. The QR window says that scanning it opens Everyone, and that everyone can see what is shared there.</li>
+          <li><strong>Room tab</strong>: press <strong>Invite</strong> in the room name row. You can choose pictures, a QR code or a link. See <a href="#room">Rooms</a> below.</li>
+        </ul>
+        <p>The QR code in the Same network tab changes every 5 minutes. It works for 10 minutes at most. If more than 3 connection requests are waiting, new ones are refused. Show the screen only to people you trust.</p>
+
+        <h2>Lock sensitive files with a password</h2>
+        <p>Lock files that others should not see, such as an ID photo, a contract or a certificate, before you send them. In the Same network or Everyone tab, press <strong>Lock with password</strong> and set a password of 4 or more characters. Then upload the file. You have to turn the lock on yourself. It applies only to files you send from that tab while it is on.</p>
+        <ul>
+          <li>The file name and contents are encrypted in the sending browser before they upload. The password is not sent to the server. Tell the receiver the password separately.</li>
+          <li>The receiver sees a <strong>locked file</strong> with its name hidden. They press <strong>Unlock</strong> and enter the same password. The file is decrypted on their device and saved. The number of wrong tries is limited.</li>
+          <li>On a locked file, choose <strong>Share by QR code</strong> in the ⋯ menu. Whoever scans it gets that one file without the password. Show the QR screen only to the person who should receive it.</li>
+          <li>Device names and file sizes are not locked. Text is encrypted only if you sent it while the lock was on. Text you did not lock is stored in plain form for 10 minutes. If you forget the password, there is no way to recover it.</li>
+        </ul>
+        <p>The steps with screens are in <a href="/guide/send-file-with-password.html">Send a file with a password</a> (Korean).</p>
+
+        <h2 id="room">Rooms: exchange with devices on other networks, encrypted</h2>
+        <p>A room is a space that only the devices inside it can see. It works even when devices are not on the same Wi-Fi. Files and text exchanged in a room are encrypted on your device automatically. You do not set a password for this. This is end-to-end encryption inside a room. Rooms you have joined appear in the tab row with the room name. In a room tab, the toolbar under the input box shows "Drag and drop is encrypted automatically" (a lock icon on small screens) instead of "Lock with password". You do not need to lock anything.</p>
+
+        <h3>Make a room</h3>
+        <ul>
+          <li>If the other device is in your device list, press <strong>Connect to room</strong> on its card. The other device accepts. Then both of you check that the 4 pictures on the two screens are the same. A room for the two of you opens. If the pictures differ, decline.</li>
+          <li>If the other device is not in the list, for example a phone on mobile data or on another Wi-Fi, press <strong>＋ Room</strong> in the tab row and choose <strong>Create new room</strong>. Then invite the other device as described below.</li>
+        </ul>
+
+        <h3>Invite another device</h3>
+        <p>Press <strong>Invite</strong> in the room. You can choose pictures, a QR code or a link.</p>
+        <ul>
+          <li><strong>QR code or link</strong>: on the new device, scan the QR code or open the link. A confirmation window appears. Confirm it to enter the room. The invite works for 10 minutes. During that time anyone with the QR code or link can join, so show it only to people you trust.</li>
+          <li><strong>Pictures</strong>: on the new device, press <strong>＋ Room</strong> then <strong>Join with pictures</strong>. Tap the 4 pictures shown on a device in the room, in order. Even when the pictures are right, someone in the room has to press <strong>Let in</strong>. This is handy for PCs, where scanning a QR code is hard.</li>
+        </ul>
+        <p>If the other person is away for a while, files you put in the room are kept for about 1 day at most. They can download them when they come back. Text is kept for 10 minutes.</p>
+
+        <h3 id="room-edit">Edit files in a room</h3>
+        <p>You can edit Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) in a room without downloading them. The editor opens over the room.</p>
+        <ul>
+          <li>Press <strong>Edit</strong> in the ⋯ menu on the file row, or press the file name. The editor opens. It works on a PC screen only. It is not shown on a phone screen.</li>
+          <li>Press <strong>Save ▾</strong> at the top right of the editor, then <strong>Save (overwrite original)</strong>. The file in the room is replaced with your edited version. Ctrl+S or Cmd+S saves right away without the menu. To get a copy on your computer, use <strong>Download</strong> in the same menu. For Hangul files you can choose <strong>Download as HWPX</strong> or <strong>Download as HWP</strong>. Close the editor with ✕ at the top right.</li>
+          <li>A file locked with a password stays locked when you save it. An unlocked file is not locked for you. Old formats such as doc and ppt may be saved in the new format (docx, pptx). In that case the original in the room is deleted.</li>
+        </ul>
+        <p>The editor rebuilds the document when it saves. Fonts, tables and line spacing may change a little. Saving overwrites only the copy in the room. The original stays on the device that first uploaded it. Keep the original of important documents separately.</p>
+
+        <h3>What is encrypted, and what the server sees</h3>
+        <ul>
+          <li>Files in a room have their name and contents encrypted on your device with the room key before they upload. Text in a room is also sent encrypted. The server keeps only the encrypted text, for 10 minutes.</li>
+          <li>The room key does not go to the server. When you connect from a device card, the key is passed over a connection you checked by the pictures on both screens. For a QR code or link, the key sits after the # in the address, which is not sent in server requests. For a picture invite, the 4 pictures work like a password.</li>
+          <li>The server can see: file sizes, upload times, device names, which device is in which room, and IP addresses.</li>
+          <li>The <strong>Same network</strong> and <strong>Everyone</strong> tabs are not rooms. In those two tabs, files are encrypted only when you turn on <strong>Lock with password</strong>.</li>
+          <li>This is a web app, so you trust the code the site serves. That code is public on <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a>. If you clear your browser data, the room key is lost and you cannot rejoin that room. There is no way yet to remove a device that has joined.</li>
+        </ul>
+
+        <h2 id="app-install">Install as an app</h2>
+        <p>Choose Add to Home Screen in your browser menu. Then it opens like an app. On iPhone, use Safari's share button. On Android, use the Chrome menu. On Android, Clipboard Share then appears in the share list of your gallery and files apps. On iPhone and iPad, adding it to the home screen does not add it to the share list. Use the Shortcut below.</p>
+        <p>On a Windows PC, you can <a href="https://apps.microsoft.com/detail/9N2BTKVCPCC5" rel="noopener">get the app from the Microsoft Store</a>. For other ways, see <a href="/en/ways.html">More ways to use Clipboard Share</a>.</p>
+
+        <h2 id="ios-shortcut">iPhone and iPad: send from the share menu</h2>
+        <p>In Photos or Files, press the share button and pick a Shortcut. It sends straight to a PC on the same Wi-Fi without opening the site. Shortcuts is built into iPhone and iPad. Press <strong>Add Shortcut</strong> once on a link below to install it.</p>
+        <ul>
+          <li><a href="https://www.icloud.com/shortcuts/feee389a0a124572bbdf641802930de1" rel="noopener">Send files with Clipboard Share</a>: photos, videos, files and PDFs. You can pick several and send them at once. The shortcut's name is in Korean.</li>
+          <li><a href="https://www.icloud.com/shortcuts/3e561d8b724c460bae6f9f35e53cac59" rel="noopener">Send text with Clipboard Share</a>: sends the text or link you share. If you run it without sharing anything, it sends what you have copied.</li>
+        </ul>
+        <ol>
+          <li>In Photos or Files, pick what to send and press the share button.</li>
+          <li>Tap the Clipboard Share shortcut in the actions at the bottom of the list. If you use it often, add it to your favorites in Edit Actions.</li>
+          <li>The first time, it asks whether it may send to api.clipboardapp.org. Press <strong>Always Allow</strong>. It will not ask again.</li>
+          <li>When it finishes, a notification says the files were sent. They appear on a PC that has clipboardapp.org open on the same Wi-Fi. If the PC was closed when you sent, open it within the storage time and they show up.</li>
+        </ol>
+        <div class="card">
+          <p>Items sent by Shortcut go to the <strong>Same network</strong> tab only. If the phone is on mobile data, the PC looks like it is on another network and will not see them. Keep Wi-Fi on. A file can be up to 95MB. For bigger videos, upload from the site. Files and text sent by Shortcut are not locked with a password. Files are kept for 1 day at most and text for 10 minutes. During that time, other people on the same network may see them.</p>
+        </div>
+
+        <h2>FAQ</h2>
+        <div class="card">
+          <h3>Can the server see my files?</h3>
+          <p>Files and text sent in a room are encrypted on your device, so the server holds only encrypted data. In the Same network and Everyone tabs, data is encrypted only when you turn on Lock with password. The server can see file sizes and device names.</p>
+        </div>
+        <div class="card">
+          <h3>How do I exchange with a device on another Wi-Fi or on mobile data?</h3>
+          <p>Make a room and invite it. Create a new room from ＋ Room in the tab row. Then open the QR code or link from Invite on the other device, and it joins the same room. Everyone is visible to anyone who has this service open, so do not use it for personal files.</p>
+        </div>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>When every device has left the page, the files and text you uploaded are deleted soon after. Save what you need right away.</li>
+          <li>If devices cannot see each other, check whether the phone is on mobile data. That is the most common cause.</li>
+          <li>All traffic is encrypted with HTTPS. The source code is public on <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a>.</li>
+          <li>The screen language follows your browser settings. 21 languages are supported.</li>
+        </ul>
+
+        <p><a class="cta" href="/en/">Try it now</a></p>
+
+        <section class="related">
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/en/ways.html">More ways to use Clipboard Share</a></li>
+            <li><a href="/en/guide/">Guides</a></li>
+            <li><a href="/faq.html">FAQ (Korean)</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site">
+      <nav>
+      <a href="/en/">Home</a>
+      <a href="/en/how-to-use.html">How to use</a>
+      <a href="/en/ways.html">More ways to use</a>
+      <a href="/faq.html">FAQ (Korean)</a>
+      <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a>
+      </nav>
+      <p>A clipboard you share by opening a browser tab. No app, no account.</p>
+    </footer>
+  </div>
+</body>
+</html>
