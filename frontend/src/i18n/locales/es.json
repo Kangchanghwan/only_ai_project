@@ -574,7 +574,12 @@
     "addCreateTitle": "Crear una sala nueva",
     "addCreateDesc": "Crea una sala e invita a otros dispositivos con un QR o con imágenes",
     "addEnterDesc": "Entra en una sala con las 4 imágenes que se ven en uno de sus dispositivos",
-    "showNote": "Aunque elija las imágenes correctas, el dispositivo solo entra cuando toques «Dejar entrar» aquí"
+    "showNote": "Aunque elija las imágenes correctas, el dispositivo solo entra cuando toques «Dejar entrar» aquí",
+    "tabTerminal": "Terminal",
+    "terminalTitle": "Escribe esta línea en una terminal de Linux",
+    "terminalNote": "Instala la app y entra en la sala de una vez. Cuando se conecte, pulsa «Dejar entrar» aquí. El código vale 5 minutos.",
+    "terminalCopy": "Copiar comando",
+    "terminalCopied": "Comando copiado"
   },
   "arrival": {
     "notifyPrompt": "¿Quieres recibir un aviso cuando llegue algo con la pestaña en segundo plano?",

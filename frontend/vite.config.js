@@ -13,6 +13,8 @@ export default defineConfig(({ command, mode }) => {
     },
     test: {
       globals: true,
+      // 터미널 클라이언트(cli) 시험도 같이 돌린다. cli 시험은 각 파일 머리의 @vitest-environment node 로 Node 환경에서 실행된다
+      include: ['src/**/*.{test,spec}.?(c|m)[jt]s?(x)', '../cli/test/**/*.test.js'],
       environment: 'happy-dom',
       setupFiles: ['./src/test/setup.js'],
     },

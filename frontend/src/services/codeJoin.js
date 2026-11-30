@@ -14,7 +14,7 @@
  */
 import { ref } from 'vue'
 import { b64u, fromB64u } from '../utils/lockCrypto.js'
-import { randomCode, routeOf, isValidCode, CODE_LENGTH } from '../utils/pictureCode.js'
+import { randomCode, routeOf, isValidCode, CODE_LENGTH } from '../utils/codeCore.js'
 import { trackEvent } from '../utils/analytics.js'
 
 const loadSpake2 = () => import('../utils/spake2.js')

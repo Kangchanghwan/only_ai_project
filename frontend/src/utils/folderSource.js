@@ -24,7 +24,7 @@ export function isExcludedName(name) {
 
 // eslint-disable-next-line no-control-regex
 const BAD_SEGMENT = /[\/\\\u0000-\u001f\u007f]/
-function badSegment(name) {
+export function badSegment(name) {
   const t = String(name).trim()
   return !t || t.length > FOLDER_MAX_SEGMENT || BAD_SEGMENT.test(name) || t === '.' || t === '..'
 }

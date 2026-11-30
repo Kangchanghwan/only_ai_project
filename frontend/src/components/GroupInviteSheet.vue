@@ -12,14 +12,15 @@ const { t } = useI18n()
 const props = defineProps({
   /** { roomId, name, url, qrDataUrl, loading } 또는 null */
   sheet: { type: Object, default: null },
-  /** 'picture' | 'qr' | 'link' (폰은 그림, PC는 QR이 기본: 부모가 정한다) */
+  /** 'picture' | 'qr' | 'link' | 'terminal'(리눅스 터미널 명령, 그림 코드와 같은 코드를 숫자로) (폰은 그림, PC는 QR이 기본: 부모가 정한다) */
   tab: { type: String, default: 'qr' },
   /** 그림 탭 상태 { code, expiresAt, request, requestCount } 또는 null */
   codeState: { type: Object, default: null }
 })
-const emit = defineEmits(['close', 'copy', 'tab', 'code-renew', 'code-decide'])
-const TABS = ['picture', 'qr', 'link']
-const tabLabel = (k) => (k === 'picture' ? t('code.tabPicture') : k === 'qr' ? t('code.tabQr') : t('code.tabLink'))
+const emit = defineEmits(['close', 'copy', 'tab', 'code-renew', 'code-decide', 'copy-command'])
+const TABS = ['picture', 'qr', 'link', 'terminal']
+const tabLabel = (k) => (k === 'picture' ? t('code.tabPicture') : k === 'qr' ? t('code.tabQr') : k === 'link' ? t('code.tabLink') : t('code.tabTerminal'))
+const isCodeTab = (k) => k === 'picture' || k === 'terminal'
 
 /** 탭 목록에서 좌우 화살표로 이동 */
 function onTabKey(event, i) {
@@ -81,16 +82,18 @@ function onKeydown(event) {
           >{{ tabLabel(k) }}</button>
         </div>
         <PictureCodeShow
-          v-if="tab === 'picture'"
+          v-if="isCodeTab(tab)"
           class="mt-4"
           :code="codeState?.code ?? null"
           :expires-at="codeState?.expiresAt ?? 0"
           :request="codeState?.request ?? null"
           :request-count="codeState?.requestCount ?? 0"
+          :mode="tab"
+          @copy-command="emit('copy-command', $event)"
           @renew="emit('code-renew')"
           @decide="emit('code-decide', $event)"
         />
-        <p v-if="tab === 'picture'" class="m-0 mt-3 text-xs text-text-secondary leading-relaxed" data-testid="group-invite-picture-warning">{{ t('code.showNote') }}</p>
+        <p v-if="isCodeTab(tab)" class="m-0 mt-3 text-xs text-text-secondary leading-relaxed" data-testid="group-invite-picture-warning">{{ tab === 'terminal' ? t('code.terminalNote') : t('code.showNote') }}</p>
         <template v-else>
         <div v-if="tab === 'qr'" class="mt-4 flex justify-center">
           <img
@@ -121,7 +124,7 @@ function onKeydown(event) {
             @click="emit('close')"
           >{{ t('group.close') }}</button>
           <button
-            v-if="tab !== 'picture'"
+            v-if="!isCodeTab(tab)"
             type="button"
             class="min-h-[44px] px-4 rounded-none bg-scope-private text-on-accent text-sm font-semibold disabled:opacity-50"
             :disabled="!sheet.url"

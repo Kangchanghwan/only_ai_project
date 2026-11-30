@@ -1856,6 +1856,7 @@ onUnmounted(() => {
         :code-state="groupRooms.codeState.value"
         @close="groupRooms.closeInvite"
         @copy="groupRooms.copyInviteLink"
+        @copy-command="groupRooms.copyTerminalCommand"
         @tab="groupRooms.selectInviteTab"
         @code-renew="groupRooms.renewCode"
         @code-decide="groupRooms.decideCode"

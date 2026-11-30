@@ -31,6 +31,7 @@
  */
 import { ref, computed } from 'vue'
 import { diffFolder } from '../utils/folderDiff'
+import { isCopyOfOther } from '../utils/folderDedupe'
 import {
   FOLDER_MAX_FILES,
   isFolderPickerSupported,
@@ -153,14 +154,7 @@ export function useFolderShare(deps = {}) {
       let h = null
       try { h = await deps.contentHash(it.file, { scope: shareScope.value || 'ip', roomId: roomId.value }) } catch { h = null }
       const hit = h ? room.get(h) : null
-      const isCopy = (x) => {
-        // 다른 출처(남의 폴더·낱개 파일)와 내용이 같으면 받기가 저장한 사본
-        if (x.folderId !== folderId.value) return true
-        // 내 폴더 파일과 내용이 같아도, 받기가 쓰는 경로 모양(<폴더 이름>/<원래 경로>)으로 끝나면 사본.
-        // 같은 폴더 안 다른 곳에 둔 진짜 중복은 이 모양이 아니라 그대로 올린다
-        const orig = relOf.get(x.fileName)
-        return !!orig && orig !== it.relPath && it.relPath.endsWith(`${root.value}/${orig}`)
-      }
+      const isCopy = (x) => isCopyOfOther(x, { folderId: folderId.value, root: root.value, relPath: it.relPath, relOf })
       if (hit && hit.some(isCopy)) dup.push(it)
       else send.push(it)
     }

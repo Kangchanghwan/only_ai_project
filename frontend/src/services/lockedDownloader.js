@@ -9,9 +9,12 @@
 import { r2Service } from './r2Service.js'
 import { t } from '../i18n/translate.js'
 import {
-  LOCK_VERSION, RECORD_SIZE, deriveLock, unwrapFileKeyRaw, importRawKey, decryptName, fromB64u, b64u, createDecryptor
+  LOCK_VERSION, RECORD_SIZE, deriveLock, unwrapFileKeyRaw, importRawKey, decryptName, fromB64u, b64u
 } from '../utils/lockCrypto.js'
 import { buildLockedLink } from '../utils/lockedLink.js'
+import { decryptToWriter } from './lockedStream.js'
+
+export { decryptToWriter }
 
 const MB = 1024 * 1024
 /** 메모리 복호화 상한 (평문). 넘으면 다른 기기에서 받도록 안내한다 */
@@ -73,32 +76,6 @@ async function streamViaServiceWorker({ url, size, ctSize, dkRaw, np, name, onPr
     frame.src = `/__locked/${token}`
     document.body.appendChild(frame)
   })
-}
-
-/**
- * 받으면서 풀어 평문 조각을 write 로 바로 넘긴다 (전체를 메모리에 모으지 않는다. 크기 제한 없음).
- * write(Uint8Array) 가 던지면 중단하고 그대로 던진다. 인증 실패·잘림은 finish 에서 던진다.
- */
-export async function decryptToWriter({ url, size, ctSize, dkRaw, np, write, onProgress, fetchImpl = fetch }) {
-  const dk = await importRawKey(dkRaw)
-  const response = await fetchImpl(url)
-  if (!response.ok || !response.body) throw lockError('LOCK_DOWNLOAD_FAILED', { status: response.status })
-  const reader = response.body.getReader()
-  const decryptor = createDecryptor(dk, np, size)
-  let loaded = 0
-  try {
-    for (;;) {
-      const { done, value } = await reader.read()
-      if (done) break
-      loaded += value.length
-      for (const plain of await decryptor.push(value)) await write(plain)
-      onProgress?.(ctSize ? Math.min(100, Math.floor((loaded / ctSize) * 100)) : 0)
-    }
-    decryptor.finish()
-  } catch (e) {
-    try { await reader.cancel?.() } catch { /* ignore */ }
-    throw e
-  }
 }
 
 /** 메모리 복호화 (서비스워커를 못 쓸 때) */

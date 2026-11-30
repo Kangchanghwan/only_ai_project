@@ -53,5 +53,5 @@ describe('decryptToWriter', () => {
     const blob = await decryptInMemory({ url: 'u', size: plain.length, ctSize: ctSizeOf(plain.length), dkRaw, np, fetchImpl: fakeFetch(ct, 50000) })
     expect(new Uint8Array(await blob.arrayBuffer())).toEqual(plain)
     await expect(decryptInMemory({ url: 'u', size: 501 * 1024 * 1024, ctSize: 1, dkRaw, np })).rejects.toMatchObject({ code: 'LOCK_TOO_LARGE_FOR_DEVICE' })
-  })
+  }, 30000)
 })

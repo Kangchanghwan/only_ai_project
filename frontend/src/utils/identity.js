@@ -5,8 +5,9 @@
  *              인덱스 순서는 backend/src/utils/identity.ts, i18n의 identity.adj / identity.animal 과 같아야 한다.
  */
 
-export const ADJ_COUNT = 24
-export const ANIMAL_COUNT = 24
+import { ADJ_COUNT, ANIMAL_COUNT, isValidIdentity, sameIdentity, identityName } from './identityName.js'
+
+export { ADJ_COUNT, ANIMAL_COUNT, isValidIdentity, sameIdentity, identityName }
 
 /** 동물 인덱스 → 파일명(assets/animals/{id}.svg), 이모지(토스트용), 아바타 배경색 */
 export const ANIMALS = [
@@ -54,43 +55,6 @@ export function animalBg(animal) {
   return ANIMALS[animal]?.bg ?? '#E5E7EB'
 }
 
-/** 서버가 준 identity가 표시 가능한 형태인지 */
-export function isValidIdentity(identity) {
-  return !!identity &&
-    Number.isInteger(identity.adj) && identity.adj >= 0 && identity.adj < ADJ_COUNT &&
-    Number.isInteger(identity.animal) && identity.animal >= 0 && identity.animal < ANIMAL_COUNT
-}
-
-/** 두 identity가 같은 조합인지 (방 안에서 조합은 유일하므로 같은 기기로 본다) */
-export function sameIdentity(a, b) {
-  return isValidIdentity(a) && isValidIdentity(b) &&
-    a.adj === b.adj && a.animal === b.animal && (a.suffix ?? 0) === (b.suffix ?? 0)
-}
-
-const GENDER_INDEX = { m: 0, f: 1, n: 2 }
-
-/** "Sonolento/Sonolenta" 같은 성별 활용형 중 동물 성별에 맞는 것을 고른다 */
-function pickForm(raw, genderChar) {
-  const forms = raw.split('/')
-  const idx = GENDER_INDEX[genderChar] ?? 0
-  return forms[Math.min(idx, forms.length - 1)]
-}
-
-/**
- * 보는 사람의 언어로 이름을 만든다. 예) ko "졸린 판다", en "Sleepy Panda"
- * @param {{adj:number, animal:number, suffix?:number}} identity
- * @param {(key:string, params?:object) => string} t
- */
-export function identityName(identity, t) {
-  if (!isValidIdentity(identity)) return ''
-  const gender = t('identity.gender')
-  const genderChar = /^[mfn]{24}$/.test(gender) ? gender[identity.animal] : 'm'
-  const adj = pickForm(t(`identity.adj[${identity.adj}]`), genderChar)
-  const animal = t(`identity.animal[${identity.animal}]`)
-  const name = t('identity.nameFormat', { adj, animal })
-  return identity.suffix ? `${name} ${identity.suffix}` : name
-}
-
 /** 한글 문자열 끝 글자의 받침 여부 (한글이 아니면 null) */
 function koBatchim(text) {
   const code = (text || '').trim().slice(-1).charCodeAt(0)
@@ -125,12 +89,15 @@ const DEVICE_KEYS = new Set(['mac', 'windows_pc', 'iphone', 'ipad', 'android_pho
 /** 기기 종류 표기. 안드로이드 폰은 기종명을 알면 기종명을 쓴다 (예: "Pixel 8") */
 export function deviceName(source, t) {
   const label = DEVICE_KEYS.has(source?.deviceLabel) ? source.deviceLabel : 'unknown'
-  if (label === 'android_phone' && source.model) return source.model
+  // 안드로이드 폰, 그리고 터미널 앱(clipshare)이 힌트로 보낸 이름("Linux 터미널")은 그대로 보여 준다
+  if ((label === 'android_phone' || label === 'linux') && source.model) return source.model
   return t(`identity.device.${label}`)
 }
 
 /** "Mac 크롬" 처럼 기기+브라우저 */
 export function deviceAndBrowser(source, t) {
+  // 터미널 앱(clipshare)은 브라우저가 아니므로 "Linux 터미널"만 보여 준다
+  if (source?.deviceLabel === 'linux' && source.model) return deviceName(source, t)
   return `${deviceName(source, t)} ${browserName(source.browser, t)}`
 }
 

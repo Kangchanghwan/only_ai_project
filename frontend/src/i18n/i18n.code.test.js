@@ -9,11 +9,12 @@ const KEYS = [
   'tabPicture', 'tabQr', 'tabLink', 'showTitle', 'expiresIn', 'renew', 'enter', 'enterTitle', 'clear', 'confirm',
   'waiting', 'wrong', 'warn', 'wait', 'declined', 'timeout', 'busy', 'requestTitle', 'requestDevice', 'approve',
   'reject', 'slotLabel', 'slotEmpty', 'pickerLabel', 'openFailed',
-  'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote'
+  'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote',
+  'tabTerminal', 'terminalTitle', 'terminalNote', 'terminalCopy', 'terminalCopied'
 ].map((k) => `code.${k}`)
 const PIC_KEYS = PICTURE_IDS.map((id) => `code.pic.${id}`)
 /** 로케일과 무관하게 같을 수 있는 키(약어 QR, 외래어 Link, 자리표시자만 있는 키) */
-const MAY_EQUAL_EN = new Set(['code.tabQr', 'code.tabLink', 'code.requestDevice'])
+const MAY_EQUAL_EN = new Set(['code.tabTerminal', 'code.tabQr', 'code.tabLink', 'code.requestDevice'])
 /** 영어와 같은 단어를 쓰는 언어가 흔한 라틴 문자 로케일(그림 이름 일부: Pizza, Hamburger 등)은 영어와 달라야 한다고 요구하지 않는다 */
 const NON_LATIN = ['ko', 'ja', 'zh', 'ru', 'uk', 'ar', 'fa']
 
@@ -68,10 +69,10 @@ describe('i18n 그림 코드(code) 블록', () => {
     }
   })
 
-  it('code 블록의 마지막 키는 pic 뒤에 추가한 방 추가 시트 문구다(append 위치)', () => {
+  it('code 블록의 마지막 키는 pic 뒤에 추가한 방 추가 시트 문구와 리눅스 터미널 탭 문구다(append 위치)', () => {
     for (const [lang, json] of entries) {
       const keys = Object.keys(json.code)
-      expect(keys.slice(-6), `${lang}`).toEqual(['pic', 'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote'])
+      expect(keys.slice(-11), `${lang}`).toEqual(['pic', 'addTitle', 'addCreateTitle', 'addCreateDesc', 'addEnterDesc', 'showNote', 'tabTerminal', 'terminalTitle', 'terminalNote', 'terminalCopy', 'terminalCopied'])
     }
   })
 

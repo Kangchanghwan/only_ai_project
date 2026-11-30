@@ -508,7 +508,12 @@
     "addCreateTitle": "Creează o cameră nouă",
     "addCreateDesc": "Creează o cameră și invită alte dispozitive cu un QR sau cu imagini",
     "addEnterDesc": "Intră într-o cameră cu cele 4 imagini afișate pe unul dintre dispozitivele ei",
-    "showNote": "Chiar și cu imaginile corecte, un dispozitiv intră doar după ce atingi „Lasă să intre” aici"
+    "showNote": "Chiar și cu imaginile corecte, un dispozitiv intră doar după ce atingi „Lasă să intre” aici",
+    "tabTerminal": "Terminal",
+    "terminalTitle": "Scrie această linie într-un terminal Linux",
+    "terminalNote": "Instalează aplicația și intră în cameră dintr-o dată. După ce se conectează, apasă aici „Lasă să intre”. Codul e valabil 5 minute.",
+    "terminalCopy": "Copiază comanda",
+    "terminalCopied": "Comandă copiată"
   },
   "arrival": {
     "notifyPrompt": "Vrei să fii notificat când sosește ceva cât timp fila este în fundal?",

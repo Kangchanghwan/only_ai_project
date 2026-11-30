@@ -5,14 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build ",
-    "build:prod": "vite build --mode production",
-    "build:seo": "vite build --mode production && node scripts/prerender.mjs",
+    "build": "vite build && node scripts/build-cli.mjs",
+    "build:prod": "vite build --mode production && node scripts/build-cli.mjs",
+    "build:seo": "vite build --mode production && node scripts/build-cli.mjs && node scripts/prerender.mjs",
     "preview": "vite preview",
     "prerender": "node scripts/prerender.mjs",
     "assets:brand": "node scripts/generate-brand-assets.mjs",
     "test": "vitest",
-    "test:ui": "vitest --ui"
+    "test:ui": "vitest --ui",
+    "build:cli": "node scripts/build-cli.mjs",
+    "test:cli": "vitest run ../cli",
+    "e2e:cli": "node ../cli/test/e2e.mjs"
   },
   "dependencies": {
     "@noble/curves": "^2.4.0",

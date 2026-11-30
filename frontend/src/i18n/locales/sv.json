@@ -508,7 +508,12 @@
     "addCreateTitle": "Skapa ett nytt rum",
     "addCreateDesc": "Skapa ett rum och bjud in andra enheter med QR eller bilder",
     "addEnterDesc": "Gå med i ett rum med de 4 bilder som visas på en av dess enheter",
-    "showNote": "Även med rätt bilder kommer en enhet bara in när du trycker på ”Släpp in” här"
+    "showNote": "Även med rätt bilder kommer en enhet bara in när du trycker på ”Släpp in” här",
+    "tabTerminal": "Terminal",
+    "terminalTitle": "Skriv den här raden i en Linux-terminal",
+    "terminalNote": "Den installerar appen och går med i rummet i ett steg. När den har anslutit trycker du på ”Släpp in” här. Koden gäller i 5 minuter.",
+    "terminalCopy": "Kopiera kommando",
+    "terminalCopied": "Kommandot kopierades"
   },
   "arrival": {
     "notifyPrompt": "Vill du få en avisering när något kommer medan fliken ligger i bakgrunden?",

@@ -508,7 +508,12 @@
     "addCreateTitle": "Vytvořit novou místnost",
     "addCreateDesc": "Vytvořte místnost a pozvěte další zařízení pomocí QR nebo obrázků",
     "addEnterDesc": "Připojte se k místnosti pomocí 4 obrázků zobrazených na jednom z jejích zařízení",
-    "showNote": "I se správnými obrázky se zařízení dostane dovnitř, až zde klepnete na „Pustit dovnitř“"
+    "showNote": "I se správnými obrázky se zařízení dostane dovnitř, až zde klepnete na „Pustit dovnitř“",
+    "tabTerminal": "Terminál",
+    "terminalTitle": "Zadejte tento jeden řádek v terminálu Linuxu",
+    "terminalNote": "Nainstaluje aplikaci a připojí se do místnosti naráz. Po připojení tady klepněte na „Pustit dál“. Kód platí 5 minut.",
+    "terminalCopy": "Kopírovat příkaz",
+    "terminalCopied": "Příkaz zkopírován"
   },
   "arrival": {
     "notifyPrompt": "Chcete dostávat upozornění, když něco dorazí a karta je na pozadí?",
