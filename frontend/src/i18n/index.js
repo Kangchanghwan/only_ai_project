@@ -3,28 +3,6 @@ import { createI18n } from 'vue-i18n'
 import { fixKoJosa } from '../utils/koJosa.js'
 import ko from './locales/ko.json'
 import en from './locales/en.json'
-import zh from './locales/zh.json'
-import ja from './locales/ja.json'
-import es from './locales/es.json'
-import fr from './locales/fr.json'
-import pt from './locales/pt.json'
-import ar from './locales/ar.json'
-import ru from './locales/ru.json'
-import id from './locales/id.json'
-import de from './locales/de.json'
-import fa from './locales/fa.json'
-import tr from './locales/tr.json'
-import pl from './locales/pl.json'
-import nl from './locales/nl.json'
-import cs from './locales/cs.json'
-import vi from './locales/vi.json'
-import uk from './locales/uk.json'
-import sv from './locales/sv.json'
-import hu from './locales/hu.json'
-import ro from './locales/ro.json'
-import th from './locales/th.json'
-import hi from './locales/hi.json'
-import it from './locales/it.json'
 
 // 지원하는 언어 목록
 export const languages = [
@@ -132,42 +110,53 @@ const defaultLocale = resolveLocale({
   browserLanguage: navigator.language || navigator.userLanguage
 })
 
+// en(fallback)과 ko만 정적으로 싣고, 나머지는 필요할 때 불러온다
+const EAGER = new Set(['en', 'ko'])
+const loading = new Map()
+
+/** 로케일 메시지가 로드되어 있도록 보장한다 (이미 있으면 즉시 반환) */
+export function loadLocale(code) {
+  if (!SUPPORTED.has(code) || EAGER.has(code)) return Promise.resolve()
+  if (i18n.global.availableLocales.includes(code)) return Promise.resolve()
+  if (!loading.has(code)) {
+    loading.set(code, import(`./locales/${code}.json`)
+      .then((mod) => { i18n.global.setLocaleMessage(code, mod.default || mod) })
+      .catch((err) => { loading.delete(code); throw err }))
+  }
+  return loading.get(code)
+}
+
+/** 메시지를 먼저 불러온 뒤 locale을 바꾼다. 로드에 실패하면 영어 fallback으로 전환한다 */
+export async function setLocale(code) {
+  try {
+    await loadLocale(code)
+  } catch (err) {
+    console.warn('[i18n] locale load failed:', code, err)
+  }
+  i18n.global.locale.value = code
+}
+
+/** 초기 로케일 메시지가 준비되면 resolve. 앱 마운트 전에 await */
+export function i18nReady() {
+  return loadLocale(defaultLocale).catch((err) => {
+    console.warn('[i18n] initial locale load failed:', defaultLocale, err)
+  })
+}
+
 const i18n = createI18n({
   legacy: false,
-  locale: defaultLocale,
+  // 비동기 로케일은 로드가 끝난 뒤 i18nReady()에서 적용한다. 그 전엔 en/ko만 쓴다
+  locale: EAGER.has(defaultLocale) ? defaultLocale : 'en',
   // 번역이 빠진 키는 한국어 대신 영어로 대체한다 (비한국어 UI에 한국어가 섞이지 않도록)
   fallbackLocale: 'en',
-  // 한국어 문구의 "와(과)", "이(가)" 같은 조사를 앞 글자 받침에 맞게 하나로 고른다
-  postTranslation: (str) => fixKoJosa(str),
-  messages: {
-    ko,
-    en,
-    zh,
-    ja,
-    es,
-    fr,
-    pt,
-    ar,
-    ru,
-    id,
-    de,
-    fa,
-    tr,
-    pl,
-    nl,
-    cs,
-    vi,
-    uk,
-    sv,
-    hu,
-    ro,
-    it,
-    hi,
-    th,
-    it,
-    hi,
-    th
-  }
+  // 한국어 문구의 "와(과)", "이(가)" 같은 조사를 앞 글자 받침에 맞게 하나로 고른다 (ko일 때만)
+  postTranslation: (str) => (i18n.global.locale.value === 'ko' ? fixKoJosa(str) : str),
+  messages: { ko, en }
 })
+
+if (!EAGER.has(defaultLocale)) {
+  // 모듈 평가 시점에 시작해 두고, main.js가 i18nReady()를 await한 뒤 locale을 적용한다
+  i18nReady().then(() => { i18n.global.locale.value = defaultLocale })
+}
 
 export default i18n

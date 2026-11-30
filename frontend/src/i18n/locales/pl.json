@@ -553,6 +553,7 @@
     "failed": "Błąd",
     "zipDone": "Pobrano pliki w ZIP: {count}",
     "zipFailed": "Nie udało się pobrać ZIP. Spróbuj ponownie",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Pobieranie rozpoczęte",
     "close": "Zamknij",
     "titleOne": "Odbierz plik"

@@ -619,6 +619,7 @@
     "failed": "Thất bại",
     "zipDone": "Đã tải {count} tệp dưới dạng ZIP",
     "zipFailed": "Không tải được ZIP. Vui lòng thử lại",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Đã bắt đầu tải",
     "close": "Đóng",
     "titleOne": "Nhận tệp"

@@ -5,6 +5,8 @@ vi.mock('qrcode', () => ({ default: { toDataURL: vi.fn(async (v) => `data:${v}`)
 const track = vi.hoisted(() => vi.fn())
 vi.mock('../utils/analytics', () => ({ trackEvent: track }))
 const { default: PhoneConnectSheet } = await import('./PhoneConnectSheet.vue')
+// qrcode를 필요할 때 불러오므로 import가 끝날 때까지 한 번 더 기다린다
+const flushQr = async () => { await flushPromises(); await vi.dynamicImportSettled(); await flushPromises() }
 const URL1 = 'https://www.clipboardapp.org/#/qc?s=a&g=AbCd12'
 const q = (id) => document.body.querySelector(`[data-testid="${id}"]`)
 const mk = (props) => mount(PhoneConnectSheet, { props: { open: true, qrUrl: URL1, ...props }, attachTo: document.body, global: { plugins: [i18n] } })
@@ -18,7 +20,7 @@ describe('PhoneConnectSheet', () => {
   })
   it('제목, QR 주소, 두 줄 문구를 보인다', async () => {
     const w = mk()
-    await flushPromises()
+    await flushQr()
     const sheet = q('phone-connect-sheet')
     expect(sheet.querySelector('h2').textContent).toBe('휴대폰 초대')
     expect(sheet.querySelector('[data-testid="wake-qr-img"]').getAttribute('data-qr-value')).toBe(URL1)
@@ -28,7 +30,7 @@ describe('PhoneConnectSheet', () => {
   })
   it('열면 닫기 버튼에 포커스가 가고, 닫기·Esc·배경 클릭이 close를 낸다', async () => {
     const w = mk()
-    await flushPromises()
+    await flushQr()
     expect(document.activeElement).toBe(q('phone-connect-close'))
     q('phone-connect-close').click()
     expect(w.emitted('close')).toHaveLength(1)

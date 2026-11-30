@@ -553,6 +553,7 @@
     "failed": "Sikertelen",
     "zipDone": "{count} fájl letöltve ZIP-ként",
     "zipFailed": "Nem sikerült letölteni a ZIP-et. Próbáld újra",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "A letöltés elindult",
     "close": "Bezárás",
     "titleOne": "Fájl fogadása"

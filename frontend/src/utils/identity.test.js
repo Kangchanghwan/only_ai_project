@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import i18n from '../i18n/index.js'
+import i18n, { loadLocale } from '../i18n/index.js'
 import { t } from '../i18n/translate.js'
 import {
   ANIMALS,
@@ -24,6 +24,8 @@ import {
 } from './identity.js'
 
 const setLocale = (code) => { i18n.global.locale.value = code }
+// ja/fr/de 등은 필요할 때 불러오는 로케일이라 미리 적재한다
+await Promise.all(['ja', 'fr', 'de', 'es', 'zh', 'ru'].map(loadLocale))
 
 describe('identityName (보는 사람 언어로 표시)', () => {
   afterEach(() => setLocale('ko'))

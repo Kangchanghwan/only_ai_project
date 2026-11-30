@@ -619,6 +619,7 @@
     "failed": "Gagal",
     "zipDone": "{count} file diunduh sebagai ZIP",
     "zipFailed": "Tidak dapat mengunduh ZIP. Coba lagi",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Unduhan dimulai",
     "close": "Tutup",
     "titleOne": "Terima file"

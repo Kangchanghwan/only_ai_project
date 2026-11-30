@@ -9,6 +9,8 @@ import { setupSocketHandlers } from './handlers/socketHandlers';
 import { ExtendedSocket, ClientToServerEvents, ServerToClientEvents, InterServerEvents, SocketData } from './types';
 import logger from './utils/logger';
 import requestLogger from './middleware/requestLogger';
+import { createApiRateLimiter } from './middleware/apiRateLimit';
+import { getCachedFileList, setCachedFileList, invalidateFileList } from './utils/listCache';
 import errorHandler from './middleware/errorHandler';
 import { getR2Service } from './services/r2Service';
 import { checkFileSize, checkRoomSize, SizeCheckFailure } from './utils/uploadLimits';
@@ -83,6 +85,9 @@ app.use('/api', (_req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
     next();
 });
+
+// 공통 IP별 요청 제한 (넉넉한 토큰 버킷)
+app.use('/api', createApiRateLimiter().middleware);
 
 // 요청 로깅 미들웨어
 app.use(requestLogger);
@@ -506,6 +511,13 @@ app.get('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
         const limit = parseInt(req.query.limit as string) || 100;
         const continuationToken = req.query.continuationToken as string | undefined;
 
+        const cacheKey = `${limit}|${continuationToken ?? ''}`;
+        const cached = getCachedFileList(roomId, cacheKey);
+        if (cached) {
+            res.json(cached);
+            return;
+        }
+
         const r2Service = getR2Service();
         const result = await r2Service.loadFiles(roomId, { limit, continuationToken });
 
@@ -520,7 +532,7 @@ app.get('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
         const merged = [...lockedEntries, ...result.files].sort((a, b) => b.lastModified.localeCompare(a.lastModified));
 
         // 업로더 기록이 있는 파일에만 uploader를 붙인다 (서버 재시작·24h 경과 시 생략)
-        res.json({
+        const body = {
             ...result,
             files: merged.map((f) => {
                 const uploader = getUploader(roomId, f.name);
@@ -534,7 +546,9 @@ app.get('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
                     : { id: fo.id, path: fo.path, root: fo.root, status: fo.status };
                 return { ...withUploader, folder };
             }),
-        });
+        };
+        setCachedFileList(roomId, cacheKey, body);
+        res.json(body);
     } catch (error) {
         logger.error('[API] 파일 목록 조회 오류:', error);
         res.status(500).json({ error: '파일 목록 조회 실패' });
@@ -566,6 +580,7 @@ app.delete('/api/r2/files/:roomId/:fileName', roomIdFromParams, async (req, res)
         deleteUploader(roomId, fileName);
         deleteContentHash(roomId, fileName);
         removeFolderFile(roomId, fileName);
+        invalidateFileList(roomId);
 
         res.json({ success: true });
     } catch (error) {
@@ -587,6 +602,7 @@ app.delete('/api/r2/files/:roomId', roomIdFromParams, async (req, res) => {
         deleteUploadersForRoom(roomId, lockedIds);
         deleteContentHashesForRoom(roomId, lockedIds);
         clearRoomFolders(roomId, lockedIds);
+        invalidateFileList(roomId);
 
         res.json({ success: true, deletedCount });
     } catch (error) {

@@ -86,3 +86,41 @@ describe('deriveIpRoomId', () => {
       .toBe(deriveIpRoomId('2001:db8:0:12::1', secret));
   });
 });
+
+describe('extractClientIp - 신뢰 프록시 검증', () => {
+  const { isTrustedProxy } = require('../utils/clientIp');
+  const hdr = { 'cf-connecting-ip': '203.0.113.7', 'x-forwarded-for': '198.51.100.1' };
+
+  test('Cloudflare 대역에서 온 연결의 헤더는 신뢰한다 (v4/v6)', () => {
+    expect(extractClientIp(mkHandshake(hdr, '104.16.1.1'))).toBe('203.0.113.7');
+    expect(extractClientIp(mkHandshake(hdr, '173.245.48.9'))).toBe('203.0.113.7');
+    expect(extractClientIp(mkHandshake(hdr, '2606:4700::1'))).toBe('203.0.113.7');
+  });
+
+  test('루프백/사설(cloudflared 터널·도커 게이트웨이)에서 온 헤더는 신뢰한다', () => {
+    for (const a of ['127.0.0.1', '::1', '::ffff:127.0.0.1', '172.17.0.1', '10.1.2.3', '192.168.0.5', 'fd00::2']) {
+      expect(extractClientIp(mkHandshake(hdr, a))).toBe('203.0.113.7');
+    }
+  });
+
+  test('그 밖의 공인 IP가 보낸 헤더는 무시하고 소켓 주소를 쓴다 (위조 방지)', () => {
+    expect(extractClientIp(mkHandshake(hdr, '8.8.8.8'))).toBe('8.8.8.8');
+    expect(extractClientIp(mkHandshake({ 'x-forwarded-for': '1.1.1.1' }, '2001:db8::5'))).toBe('2001:db8::5');
+    // Cloudflare 대역 바로 바깥
+    expect(extractClientIp(mkHandshake(hdr, '104.32.0.1'))).toBe('104.32.0.1');
+  });
+
+  test('isTrustedProxy는 잘못된 값에 false', () => {
+    expect(isTrustedProxy('not-an-ip')).toBe(false);
+    expect(isTrustedProxy(undefined)).toBe(false);
+    expect(isTrustedProxy('')).toBe(false);
+  });
+
+  test('TRUSTED_PROXY_CIDRS로 신뢰 대역을 추가할 수 있다', () => {
+    process.env.TRUSTED_PROXY_CIDRS = '8.8.8.0/24';
+    try {
+      expect(extractClientIp(mkHandshake(hdr, '8.8.8.8'))).toBe('203.0.113.7');
+    } finally { delete process.env.TRUSTED_PROXY_CIDRS; }
+    expect(extractClientIp(mkHandshake(hdr, '8.8.8.8'))).toBe('8.8.8.8');
+  });
+});

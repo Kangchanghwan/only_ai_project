@@ -7,6 +7,7 @@ const isInstalled = ref(false)
 let deferredPrompt = null
 let initialized = false
 let launchTracked = false
+let listenersAttached = false
 
 /** 홈 화면/설치 앱으로 실행 중인지 */
 export function isStandalone() {
@@ -41,18 +42,24 @@ function init() {
     trackEvent('pwa_launch_standalone')
   }
 
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault()
-    deferredPrompt = event
-    canInstall.value = true
-  })
+  if (listenersAttached) return
+  listenersAttached = true
 
-  window.addEventListener('appinstalled', () => {
-    isInstalled.value = true
-    canInstall.value = false
-    deferredPrompt = null
-    trackEvent('pwa_installed')
-  })
+  window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt)
+  window.addEventListener('appinstalled', onAppInstalled)
+}
+
+function onBeforeInstallPrompt(event) {
+  event.preventDefault()
+  deferredPrompt = event
+  canInstall.value = true
+}
+
+function onAppInstalled() {
+  isInstalled.value = true
+  canInstall.value = false
+  deferredPrompt = null
+  trackEvent('pwa_installed')
 }
 
 /**

@@ -183,11 +183,22 @@ const emitFull = (io: Server, roomManager: RoomManager, roomId: string, id: stri
 const splitTargets = (io: Server, roomId: string, exceptId?: string) => {
     const legacy: string[] = [];
     const v2: string[] = [];
+    // legacy 소켓이 하나도 없으면(대부분) 방 소켓을 순회·복사하지 않고 어댑터의 방 브로드캐스트에 맡긴다
+    if (legacySockets.size === 0) return { legacy, v2, all: true as const };
     for (const id of roomSocketIds(io, roomId)) {
         if (legacySockets.has(id)) legacy.push(id);
         else if (id !== exceptId) v2.push(id);
     }
-    return { legacy, v2 };
+    return { legacy, v2, all: false as const };
+};
+/** v2 대상에게 보낸다. legacy가 없으면 방 전체(본인 제외) 브로드캐스트 */
+const emitToV2 = (io: Server, roomId: string, t: { v2: string[]; all: boolean }, exceptId: string | undefined, event: 'room-delta' | 'room-users', payload: unknown) => {
+    if (t.all) {
+        const op = io.to(roomId);
+        (exceptId ? op.except(exceptId) : op).emit(event as 'room-delta', payload as never);
+    } else if (t.v2.length) {
+        io.to(t.v2).emit(event as 'room-delta', payload as never);
+    }
 };
 const emitLegacyFull = (io: Server, roomManager: RoomManager, roomId: string, ids: string[]) => {
     if (ids.length) io.to(ids).emit('room-users', { roomId, devices: roomManager.getRoomUsers(roomId) });
@@ -200,10 +211,11 @@ const rosterJoined = (io: Server, roomManager: RoomManager, roomId: string, join
     const rev = bumpRev(roomId);
     const total = roomManager.getRoomUserCount(roomId);
     const device = roomManager.getUser(roomId, joinerId);
-    const { legacy, v2 } = splitTargets(io, roomId, joinerId);
+    const t = splitTargets(io, roomId, joinerId);
+    const { legacy } = t;
     if (!legacySockets.has(joinerId)) emitFull(io, roomManager, roomId, joinerId);
     else legacy.push(joinerId);
-    if (v2.length) io.to(v2).emit('room-delta', { roomId, rev, total, truncated: isTruncated(roomId, total), op: 'add', device });
+    emitToV2(io, roomId, t, joinerId, 'room-delta', { roomId, rev, total, truncated: isTruncated(roomId, total), op: 'add', device });
     emitLegacyFull(io, roomManager, roomId, legacy);
 };
 
@@ -213,9 +225,11 @@ const rosterLeft = (io: Server, roomManager: RoomManager, roomId: string, socket
     const total = roomManager.getRoomUserCount(roomId);
     // 기준 인원 바로 위에서 기준으로 내려왔다: 최근 기기만 가진 v2에게 각자 전체 스냅샷
     const crossed = roomId === SHARED_ROOM_ID && total === getRosterFullMax();
-    const { legacy, v2 } = splitTargets(io, roomId, socketId);
-    if (crossed) for (const id of v2) emitFull(io, roomManager, roomId, id);
-    else if (v2.length) io.to(v2).emit('room-delta', { roomId, rev, total, truncated: isTruncated(roomId, total), op: 'remove', socketId });
+    const t = splitTargets(io, roomId, socketId);
+    const { legacy } = t;
+    // 기준 인원 이하로 내려오면 스냅샷이 본인과 무관한 전체 명단이다: 한 번 만들어 한 번에 보낸다 (소켓별 정렬·직렬화 없음)
+    if (crossed) emitToV2(io, roomId, t, socketId, 'room-users', buildSnapshot(roomId, roomManager.getRoomUsers(roomId)));
+    else emitToV2(io, roomId, t, socketId, 'room-delta', { roomId, rev, total, truncated: isTruncated(roomId, total), op: 'remove', socketId });
     emitLegacyFull(io, roomManager, roomId, legacy);
     if (total === 0) dropRev(roomId);
 };
@@ -225,8 +239,9 @@ const rosterUpdated = (io: Server, roomManager: RoomManager, roomId: string, soc
     const rev = bumpRev(roomId);
     const total = roomManager.getRoomUserCount(roomId);
     const device = roomManager.getUser(roomId, socketId);
-    const { legacy, v2 } = splitTargets(io, roomId);
-    if (v2.length) io.to(v2).emit('room-delta', { roomId, rev, total, truncated: isTruncated(roomId, total), op: 'update', device });
+    const t = splitTargets(io, roomId);
+    const { legacy } = t;
+    emitToV2(io, roomId, t, undefined, 'room-delta', { roomId, rev, total, truncated: isTruncated(roomId, total), op: 'update', device });
     emitLegacyFull(io, roomManager, roomId, legacy);
 };
 

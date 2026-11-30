@@ -688,6 +688,7 @@
     "failed": "Failed",
     "zipDone": "Downloaded {count} files as a ZIP",
     "zipFailed": "Couldn't download the ZIP. Please try again",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Download started",
     "close": "Close",
     "titleOne": "Get file"

@@ -24,7 +24,28 @@ export interface MultipartRecord {
     pt?: number;
 }
 
+import { startSweeper, SWEEP_INTERVAL_MS } from './sweeper';
+
+/** 진행 중 레코드 수 상한 (넘으면 가장 오래된 것부터 버린다) */
+export const MULTIPART_MAX_RECORDS = 5000;
+
 const records = new Map<string, MultipartRecord>();
+/** 룸별 예약 바이트 합 (reservedBytesForRoom이 전체를 훑지 않게) */
+const reservedByRoom = new Map<string, number>();
+
+const addReserved = (rec: MultipartRecord): void => {
+    reservedByRoom.set(rec.roomId, (reservedByRoom.get(rec.roomId) ?? 0) + rec.size);
+};
+const subReserved = (rec: MultipartRecord): void => {
+    const left = (reservedByRoom.get(rec.roomId) ?? 0) - rec.size;
+    if (left > 0) reservedByRoom.set(rec.roomId, left); else reservedByRoom.delete(rec.roomId);
+};
+const removeRecord = (id: string): void => {
+    const rec = records.get(id);
+    if (!rec) return;
+    records.delete(id);
+    subReserved(rec);
+};
 
 export const computePartCount = (size: number, partSize: number = MULTIPART_PART_SIZE): number =>
     Math.ceil(size / partSize);
@@ -36,31 +57,42 @@ export const partLength = (size: number, partSize: number, partNumber: number): 
     return size - partSize * (count - 1);
 };
 
-const prune = (now: number): void => {
+export const pruneMultipartRecords = (now: number = Date.now()): void => {
     for (const [id, rec] of records) {
-        if (now - rec.createdAt > RECORD_TTL_MS) records.delete(id);
+        if (now - rec.createdAt > RECORD_TTL_MS) removeRecord(id);
     }
 };
+const prune = pruneMultipartRecords;
+const sweep = (): void => prune(Date.now());
 
 export const putRecord = (uploadId: string, rec: MultipartRecord): void => {
+    startSweeper(sweep, SWEEP_INTERVAL_MS);
     prune(Date.now());
+    removeRecord(uploadId);
+    while (records.size >= MULTIPART_MAX_RECORDS) {
+        const oldest = records.keys().next().value;
+        if (oldest === undefined) break;
+        removeRecord(oldest);
+    }
     records.set(uploadId, rec);
+    addReserved(rec);
 };
 export const getRecord = (uploadId: string): MultipartRecord | undefined => records.get(uploadId);
 export const deleteRecord = (uploadId: string): void => {
-    records.delete(uploadId);
+    removeRecord(uploadId);
 };
 
 /** 룸의 진행 중 업로드 예약 바이트 합 */
 export const reservedBytesForRoom = (roomId: string): number => {
-    let total = 0;
-    for (const rec of records.values()) if (rec.roomId === roomId) total += rec.size;
-    return total;
+    return reservedByRoom.get(roomId) ?? 0;
 };
 
 /** 룸의 레코드를 모두 제거한다 (룸 정리 시) */
 export const deleteRecordsForRoom = (roomId: string): void => {
-    for (const [id, rec] of records) if (rec.roomId === roomId) records.delete(id);
+    if (!reservedByRoom.has(roomId)) return;
+    for (const [id, rec] of records) if (rec.roomId === roomId) removeRecord(id);
+    reservedByRoom.delete(roomId);
 };
 
-export const resetMultipartStore = (): void => records.clear();
+export const resetMultipartStore = (): void => { records.clear(); reservedByRoom.clear(); };
+export const multipartRecordCount = (): number => records.size;

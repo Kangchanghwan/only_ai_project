@@ -553,6 +553,7 @@
     "failed": "فشل",
     "zipDone": "تم تنزيل {count} ملفات كملف ZIP",
     "zipFailed": "تعذّر تنزيل ملف ZIP. حاول مرة أخرى",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "بدأ التنزيل",
     "close": "إغلاق",
     "titleOne": "استلام الملف"

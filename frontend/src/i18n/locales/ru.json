@@ -553,6 +553,7 @@
     "failed": "Ошибка",
     "zipDone": "Скачано файлов в ZIP: {count}",
     "zipFailed": "Не удалось скачать ZIP. Попробуйте ещё раз",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Загрузка началась",
     "close": "Закрыть",
     "titleOne": "Получить файл"

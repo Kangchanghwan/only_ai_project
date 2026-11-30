@@ -1,4 +1,5 @@
 import { getR2Service } from './r2Service';
+import { reservedBytesForRoom } from '../utils/multipartStore';
 import logger from '../utils/logger';
 
 /**
@@ -23,6 +24,12 @@ export class StorageService {
     async deleteRoomFiles(roomId: string): Promise<DeleteResult> {
         try {
             const r2Service = getR2Service();
+
+            // 최근 조회에서 비어 있음이 확인됐고 진행 중 멀티파트도 없으면 R2 목록·삭제 호출을 건너뛴다
+            if (r2Service.isKnownEmpty?.(roomId) && reservedBytesForRoom(roomId) === 0) {
+                logger.log(`Skip R2 cleanup for empty room ${roomId}`);
+                return { success: true, deletedCount: 0 };
+            }
 
             const deletedCount = await r2Service.deleteAllFiles(roomId);
 

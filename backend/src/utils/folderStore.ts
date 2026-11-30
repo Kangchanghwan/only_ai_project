@@ -5,6 +5,7 @@
  * 24시간 뒤 만료되며, 파일 삭제/룸 정리 시 제거한다. 서버 재시작 시 사라지는 것이 정상이다:
  * 공유자 탭이 다시 연결되면 folder-register로 폴더를 재등록하고, 그 전까지 프론트는 폴더 표시를 생략한다.
  */
+import { invalidateFileList } from './listCache';
 
 export type FolderStatus = 'live' | 'offline';
 
@@ -69,6 +70,7 @@ export function recordFolderFile(roomId: string, fileName: string, folder: Folde
     files.set(key, folder.ep !== undefined
         ? { folderId: folder.id, ep: folder.ep, at: now }
         : { folderId: folder.id, path: [...(folder.path ?? [])], at: now });
+    invalidateFileList(roomId);
 }
 
 export function getFolderOf(roomId: string, fileName: string, now: number = Date.now()): FolderInfo | undefined {
@@ -91,6 +93,7 @@ export function getFolderOf(roomId: string, fileName: string, now: number = Date
 
 export function removeFolderFile(roomId: string, fileName: string): void {
     files.delete(keyOf(roomId, fileName));
+    invalidateFileList(roomId);
 }
 
 /** 방의 폴더 기록을 모두 지운다. keep에 든 파일명은 남긴다(잠긴 파일 등) */
@@ -102,6 +105,7 @@ export function clearRoomFolders(roomId: string, keep?: Set<string>): void {
     for (const key of Array.from(folders.keys())) {
         if (key.startsWith(prefix)) folders.delete(key);
     }
+    invalidateFileList(roomId);
 }
 
 /** root는 ip 방의 평문 루트 이름, 암호화 루트(er)는 prv 방용 (서버는 풀 수 없다) */
@@ -110,6 +114,7 @@ export function registerFolderOwner(roomId: string, folderId: string, root: stri
     const key = keyOf(roomId, folderId);
     folders.delete(key);
     folders.set(key, { ...(typeof root === 'string' ? { root } : { er: root.er }), ownerSocketId: socketId, status: 'live', updatedAt: now });
+    invalidateFileList(roomId);
 }
 
 /** 소켓이 공유자인 폴더를 모두 offline으로 바꾸고, 실제로 바뀐 것만 돌려준다 */
@@ -121,6 +126,7 @@ export function markOwnerOffline(socketId: string, now: number = Date.now()): Ar
         f.updatedAt = now;
         const i = key.indexOf('/');
         changed.push({ roomId: key.slice(0, i), folderId: key.slice(i + 1) });
+        invalidateFileList(key.slice(0, i));
     }
     return changed;
 }
@@ -131,6 +137,7 @@ export function markFolderOffline(roomId: string, folderId: string, socketId: st
     if (!f || f.ownerSocketId !== socketId || f.status === 'offline') return false;
     f.status = 'offline';
     f.updatedAt = now;
+    invalidateFileList(roomId);
     return true;
 }
 
@@ -142,6 +149,7 @@ export function markOwnerLive(roomId: string, folderId: string, socketId: string
     f.status = 'live';
     f.ownerSocketId = socketId;
     f.updatedAt = now;
+    if (changed) invalidateFileList(roomId);
     return changed;
 }
 

@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { useEscapeClose } from '../composables/useEscapeClose'
 import { ref, watch, onMounted } from 'vue'
-import QRCode from 'qrcode'
+import QRCode from '../utils/lazyQrcode.js'
 import { formatFileSize, getFileIcon, getFileType } from '../utils/fileUtils'
 import { trackEvent } from '../utils/analytics'
 

@@ -553,6 +553,7 @@
     "failed": "ناموفق",
     "zipDone": "{count} فایل به‌صورت ZIP دانلود شد",
     "zipFailed": "دانلود ZIP انجام نشد. دوباره تلاش کنید",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "دانلود شروع شد",
     "close": "بستن",
     "titleOne": "دریافت فایل"

@@ -63,9 +63,12 @@ export function useMultiDownload({ download, t, notification = null, onSuccess =
     } catch (err) {
       console.error('[useMultiDownload] ZIP 받기 실패:', err?.code || err)
       item.state = 'failed'
-      notification?.failUpload(id, t('multiDownload.zipFailed'))
-      setTimeout(() => notification?.removeUpload(id), 5000)
-      notification?.showError(t('multiDownload.zipFailed'))
+      // 저장 창을 직접 닫은 건 실패 안내 없이 끝낸다
+      const cancelled = err?.code === 'ZIP_SAVE_CANCELLED'
+      const msg = err?.code === 'ZIP_TOO_LARGE_FOR_DEVICE' ? t('multiDownload.zipTooLarge') : t('multiDownload.zipFailed')
+      notification?.failUpload(id, cancelled ? '' : msg)
+      setTimeout(() => notification?.removeUpload(id), cancelled ? 0 : 5000)
+      if (!cancelled) notification?.showError(msg)
     }
   }
 

@@ -14,6 +14,7 @@
  */
 import { getR2Service, R2Service } from './r2Service';
 import logger from '../utils/logger';
+import { mapLimit, DEFAULT_CONCURRENCY } from '../utils/concurrency';
 
 /** 푸시 서비스로 인정하는 호스트 접미사 (SSRF 방지: 서버가 임의의 주소로 요청을 보내지 않게 한다) */
 export const PUSH_ENDPOINT_HOST_SUFFIXES = [
@@ -128,6 +129,9 @@ export class PushStore {
     private records = new Map<string, PushRecord>();
     private byEndpoint = new Map<string, string>();
     private lastPersistAt = new Map<string, number>();
+    /** roomId → 그 방에 묶인 pid 집합 (targetsFor가 전체를 훑지 않게) */
+    private ipIndex = new Map<string, Set<string>>();
+    private prvIndex = new Map<string, Set<string>>();
     private persistence: PushPersistence | null = null;
     private sweepTimer: ReturnType<typeof setInterval> | null = null;
     private refreshTimer: ReturnType<typeof setInterval> | null = null;
@@ -148,6 +152,31 @@ export class PushStore {
         this.records.clear();
         this.byEndpoint.clear();
         this.lastPersistAt.clear();
+        this.ipIndex.clear();
+        this.prvIndex.clear();
+    }
+
+    private indexAdd(r: PushRecord): void {
+        if (r.ipRoomId !== null) {
+            let set = this.ipIndex.get(r.ipRoomId);
+            if (!set) this.ipIndex.set(r.ipRoomId, (set = new Set()));
+            set.add(r.pid);
+        }
+        for (const p of r.prv) {
+            let set = this.prvIndex.get(p.roomId);
+            if (!set) this.prvIndex.set(p.roomId, (set = new Set()));
+            set.add(r.pid);
+        }
+    }
+    private indexRemove(r: PushRecord): void {
+        if (r.ipRoomId !== null) {
+            const set = this.ipIndex.get(r.ipRoomId);
+            if (set) { set.delete(r.pid); if (set.size === 0) this.ipIndex.delete(r.ipRoomId); }
+        }
+        for (const p of r.prv) {
+            const set = this.prvIndex.get(p.roomId);
+            if (set) { set.delete(r.pid); if (set.size === 0) this.prvIndex.delete(p.roomId); }
+        }
     }
 
     private ipValid(r: PushRecord, t: number): boolean {
@@ -173,6 +202,7 @@ export class PushStore {
     private drop(pid: string): boolean {
         const r = this.records.get(pid);
         if (!r) return false;
+        this.indexRemove(r);
         this.records.delete(pid);
         if (this.byEndpoint.get(r.endpoint) === pid) this.byEndpoint.delete(r.endpoint);
         this.lastPersistAt.delete(pid);
@@ -213,7 +243,9 @@ export class PushStore {
             createdAt: existing?.createdAt ?? t,
             updatedAt: t,
         };
+        if (existing) this.indexRemove(existing);
         this.records.set(next.pid, next);
+        this.indexAdd(next);
         this.byEndpoint.set(next.endpoint, next.pid);
 
         const changed = !existing
@@ -241,7 +273,11 @@ export class PushStore {
     targetsFor(roomId: string, scope: 'ip' | 'prv'): PushRecord[] {
         const t = this.now();
         const out: PushRecord[] = [];
-        for (const r of this.records.values()) {
+        const pids = (scope === 'ip' ? this.ipIndex : this.prvIndex).get(roomId);
+        if (!pids) return out;
+        for (const pid of pids) {
+            const r = this.records.get(pid);
+            if (!r) continue;
             const match = scope === 'ip'
                 ? r.ipRoomId === roomId && this.ipValid(r, t)
                 : r.prv.some((p) => p.roomId === roomId && p.exp > t);
@@ -262,8 +298,10 @@ export class PushStore {
                 removed++;
                 continue;
             }
+            this.indexRemove(r);
             if (!this.ipValid(r, t) && r.ipRoomId !== null) r.ipRoomId = null;
             r.prv = this.prvValid(r, t);
+            this.indexAdd(r);
         }
         return removed;
     }
@@ -274,8 +312,9 @@ export class PushStore {
         if (!p) return 0;
         const t = this.now();
         let n = 0;
-        for (const r of [...this.records.values()]) {
-            if (!this.hasAnyBinding(r, t)) continue;
+        const targets = [...this.records.values()].filter((r) => this.hasAnyBinding(r, t));
+        // 최대 DEFAULT_CONCURRENCY개씩 병렬로 다시 쓴다. 개별 실패는 로그만 남긴다
+        await mapLimit(targets, DEFAULT_CONCURRENCY, async (r) => {
             try {
                 await p.put(r);
                 this.lastPersistAt.set(r.pid, t);
@@ -283,7 +322,7 @@ export class PushStore {
             } catch (error) {
                 logger.error(`[Push] 재기록 실패 (${r.pid.slice(0, 6)}):`, error instanceof Error ? error.message : 'error');
             }
-        }
+        });
         return n;
     }
 
@@ -297,7 +336,10 @@ export class PushStore {
             if (this.records.size >= this.maxTotal) break;
             const rec = parsePushRecord(raw);
             if (!rec || !this.hasAnyBinding(rec, t)) continue;
+            const prev = this.records.get(rec.pid);
+            if (prev) this.indexRemove(prev);
             this.records.set(rec.pid, rec);
+            this.indexAdd(rec);
             this.byEndpoint.set(rec.endpoint, rec.pid);
             this.lastPersistAt.set(rec.pid, t);
             n++;
@@ -352,11 +394,7 @@ export const r2PushPersistence: PushPersistence = {
         const r2 = lockedR2();
         if (!r2) return [];
         const keys = (await r2.listLockedKeys(PUSH_PREFIX)).slice(0, PUSH_MAX_TOTAL * 2);
-        const out: unknown[] = [];
-        for (const key of keys) {
-            const value = await r2.getLockedJson(key).catch(() => null);
-            if (value) out.push(value);
-        }
-        return out;
+        const values = await mapLimit(keys, DEFAULT_CONCURRENCY, (key) => r2.getLockedJson(key).catch(() => null));
+        return values.filter((v): v is NonNullable<typeof v> => !!v);
     },
 };

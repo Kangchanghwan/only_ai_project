@@ -121,3 +121,21 @@ describe('StorageService', () => {
         });
     });
 });
+
+describe('StorageService - 빈 룸 정리 건너뛰기', () => {
+    test('빈 룸으로 확인되면 deleteAllFiles를 호출하지 않는다', async () => {
+        const deleteAll = jest.fn();
+        (getR2Service as jest.Mock).mockReturnValue({ isKnownEmpty: () => true, deleteAllFiles: deleteAll });
+        const res = await new StorageService().deleteRoomFiles('room-empty-x');
+        expect(res).toEqual({ success: true, deletedCount: 0 });
+        expect(deleteAll).not.toHaveBeenCalled();
+    });
+
+    test('빈 룸이 확인되지 않았으면 그대로 삭제한다', async () => {
+        const deleteAll = jest.fn().mockResolvedValue(2);
+        (getR2Service as jest.Mock).mockReturnValue({ isKnownEmpty: () => false, deleteAllFiles: deleteAll });
+        const res = await new StorageService().deleteRoomFiles('room-full-x');
+        expect(res.deletedCount).toBe(2);
+        expect(deleteAll).toHaveBeenCalledWith('room-full-x');
+    });
+});

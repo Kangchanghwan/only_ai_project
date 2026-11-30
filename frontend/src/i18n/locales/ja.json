@@ -557,6 +557,7 @@
     "failed": "失敗",
     "zipDone": "{count}件のファイルをZIPでダウンロードしました",
     "zipFailed": "ZIPをダウンロードできませんでした。もう一度お試しください",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "ダウンロードを開始しました",
     "close": "閉じる",
     "titleOne": "ファイルを受け取る"

@@ -1,10 +1,11 @@
 import { httpServer } from '../server';
 import ioClient from 'socket.io-client';
 import { AddressInfo } from 'net';
+import http from 'http';
 import { R2Service } from '../services/r2Service';
 import { getTextQueue } from '../utils/textQueue';
 import { resetDailyQuota } from '../utils/dailyQuota';
-import { QUICK_SEND_MAX_BYTES } from '../routes/quickSend';
+import { QUICK_SEND_MAX_BYTES, QUICK_SEND_MAX_CONCURRENT_PER_IP } from '../routes/quickSend';
 
 type Client = ReturnType<typeof ioClient>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -169,5 +170,38 @@ describe('POST /api/quick-send', () => {
         expect(res.status).toBe(413);
         expect((await readJson(res)).code).toBe('ROOM_FULL');
         expect(uploadSpy).not.toHaveBeenCalled();
+    });
+
+    /** 본문을 보내지 않고 헤더만 보내는 원시 요청 (사전 검사 확인용) */
+    const rawPost = (ip: string, contentLength: number, keepOpen = false) =>
+        new Promise<{ status: number; body: string; req: http.ClientRequest }>((resolve, reject) => {
+            const req = http.request({
+                agent: false, host: '127.0.0.1', port, path: '/api/quick-send', method: 'POST',
+                headers: { 'x-forwarded-for': ip, 'content-type': 'multipart/form-data; boundary=x', 'content-length': String(contentLength) },
+            }, (res) => {
+                let body = '';
+                res.on('data', (d) => { body += d; });
+                res.on('end', () => resolve({ status: res.statusCode ?? 0, body, req }));
+            });
+            req.on('error', reject);
+            if (keepOpen) { req.write('--x\r\n'); setTimeout(() => resolve({ status: 0, body: '', req }), 100); }
+            else { req.write('x'.repeat(10)); req.end(); }
+        });
+
+    test('Content-Length가 95MB를 크게 넘으면 본문을 받기 전에 413', async () => {
+        const r = await rawPost(freshIp(), 200 * 1024 * 1024);
+        expect(r.status).toBe(413);
+        expect(JSON.parse(r.body).code).toBe('LIMIT_FILE_SIZE');
+        expect(uploadSpy).not.toHaveBeenCalled();
+    });
+
+    test('IP당 동시 요청 상한을 넘으면 429 BUSY', async () => {
+        const ip = freshIp();
+        const open = [] as http.ClientRequest[];
+        for (let i = 0; i < QUICK_SEND_MAX_CONCURRENT_PER_IP; i++) open.push((await rawPost(ip, 1000, true)).req);
+        const r = await rawPost(ip, 10, false);
+        expect([r.status, r.body]).toEqual([429, expect.stringContaining('BUSY')]);
+        open.forEach((q) => q.destroy());
+        await wait();
     });
 });

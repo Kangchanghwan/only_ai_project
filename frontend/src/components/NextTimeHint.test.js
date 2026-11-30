@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import NextTimeHint from './NextTimeHint.vue'
-import i18n from '../i18n/index.js'
+import i18n, { loadLocale, languages } from '../i18n/index.js'
 import { IOS_SHORTCUT_GUIDE, IOS_SHORTCUT_FILE_LINK } from '../utils/iosShortcut'
 
 const global = { plugins: [i18n] }
@@ -46,7 +46,8 @@ describe('NextTimeHint', () => {
     expect(w.emitted('action')).toHaveLength(1)
   })
 
-  it('pair 문구가 21개 언어에 모두 있다', () => {
+  it('pair 문구가 21개 언어에 모두 있다', async () => {
+    await Promise.all(languages.map((l) => loadLocale(l.code)))
     const langs = i18n.global.availableLocales
     expect(langs.length).toBeGreaterThanOrEqual(21)
     for (const l of langs) {

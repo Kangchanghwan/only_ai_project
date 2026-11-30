@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import AnimalAvatar from './AnimalAvatar.vue'
 import DeviceTypeIcon from './icons/DeviceTypeIcon.vue'
 import { isValidIdentity, identityName, deviceAndBrowser, formatRelativeTime } from '../utils/identity'
+import { useSharedNow } from '../composables/useSharedNow'
 import { PAIR_CONTEXT_KEY } from '../utils/pairContext'
 import { sasImages } from '../utils/sasImages'
 import PairSasTiles from './PairSasTiles.vue'
@@ -30,17 +31,14 @@ const st = computed(() => pair?.states?.value?.[props.device.socketId] || null)
 const legacyLabel = (d) => `${d.browser} · ${d.os}`
 const pairName = computed(() => (isValidIdentity(props.device.identity) ? identityName(props.device.identity, t) : legacyLabel(props.device)))
 
-const tick = ref(Date.now())
-let timer = null
+const { now: tick, acquireNow } = useSharedNow()
+let releaseClock = null
 const pending = computed(() => !!pair && st.value?.state === 'pending')
 watch(pending, (on) => {
-  clearInterval(timer)
-  if (on) {
-    tick.value = Date.now()
-    timer = setInterval(() => { tick.value = Date.now() }, 1000)
-  }
+  releaseClock?.()
+  releaseClock = on ? acquireNow() : null
 }, { immediate: true })
-onBeforeUnmount(() => clearInterval(timer))
+onBeforeUnmount(() => { releaseClock?.(); releaseClock = null })
 const seconds = computed(() => {
   const at = st.value?.expiresAt
   return at ? Math.max(0, Math.ceil((at - tick.value) / 1000)) : null

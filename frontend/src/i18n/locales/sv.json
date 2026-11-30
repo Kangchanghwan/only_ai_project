@@ -553,6 +553,7 @@
     "failed": "Misslyckades",
     "zipDone": "{count} filer nedladdade som ZIP",
     "zipFailed": "Det gick inte att ladda ner ZIP-filen. Försök igen",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Nedladdningen har startat",
     "close": "Stäng",
     "titleOne": "Ta emot fil"

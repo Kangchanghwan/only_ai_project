@@ -281,11 +281,17 @@ class SocketService {
    */
   onReconnected(callback) {
     this._onReconnectedCallbacks.push(callback)
+    return () => {
+      this._onReconnectedCallbacks = this._onReconnectedCallbacks.filter((cb) => cb !== callback)
+    }
   }
 
   /** 복구된 연결에서 같은 네트워크 방이 바뀌었을 때의 콜백: (oldIpRoomId, newIpRoomId) => void */
   onIpRoomChanged(callback) {
     this._onIpRoomChangedCallbacks.push(callback)
+    return () => {
+      this._onIpRoomChangedCallbacks = this._onIpRoomChangedCallbacks.filter((cb) => cb !== callback)
+    }
   }
 
   _emitIpRoomChanged(oldId, newId) {

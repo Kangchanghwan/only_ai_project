@@ -4,6 +4,7 @@
  * 파일 삭제/룸 정리 시 제거한다. 잘못된 값과 global 방은 조용히 무시한다(옛 기기 호환).
  * prv 방의 h 는 방 구성원만 아는 열쇠로 만든 HMAC 이라 서버는 내용을 알 수 없다.
  */
+import { invalidateFileList } from './listCache';
 export const CONTENT_HASH_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_ENTRIES = 50000;
 const HASH_RE = /^[0-9a-f]{64}$/;
@@ -28,6 +29,7 @@ export function recordContentHash(roomId: string, fileName: string, h: unknown, 
     }
     entries.delete(keyOf(roomId, fileName));
     entries.set(keyOf(roomId, fileName), { h, at: now });
+    invalidateFileList(roomId); // 목록 캐시(2s)가 지문 변화를 가리지 않게
     return true;
 }
 
@@ -44,6 +46,7 @@ export function getContentHash(roomId: string, fileName: string, now: number = D
 
 export function deleteContentHash(roomId: string, fileName: string): void {
     entries.delete(keyOf(roomId, fileName));
+    invalidateFileList(roomId);
 }
 
 export function deleteContentHashesForRoom(roomId: string, keep?: Set<string>): void {
@@ -51,6 +54,7 @@ export function deleteContentHashesForRoom(roomId: string, keep?: Set<string>): 
     for (const key of Array.from(entries.keys())) {
         if (key.startsWith(prefix) && !keep?.has(key.slice(prefix.length))) entries.delete(key);
     }
+    invalidateFileList(roomId);
 }
 
 export function sweepExpired(now: number = Date.now()): void {

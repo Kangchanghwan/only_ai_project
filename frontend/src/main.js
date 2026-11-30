@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import i18n from './i18n'
+import i18n, { i18nReady } from './i18n'
 import { useTheme } from './composables/useTheme'
 import { initActivationMetrics } from './utils/activationMetrics'
 import { initInappMetric } from './utils/uploadMeta'
@@ -13,9 +13,13 @@ initTheme()
 initActivationMetrics()
 initInappMetric()
 
-createApp(App)
-  .use(i18n)
-  .mount('#app')
+// 초기 로케일 메시지가 준비된 뒤 마운트해 번역 키가 잠깐 노출되지 않게 한다
+i18nReady().then(() => {
+  // 로드 완료 후 locale 적용은 i18n 모듈이 하지만, 마운트 전에 확실히 맞춘다
+  createApp(App)
+    .use(i18n)
+    .mount('#app')
+})
 
 // Service Worker 등록 (Web Share Target API 지원)
 if ('serviceWorker' in navigator) {

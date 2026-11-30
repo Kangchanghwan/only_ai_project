@@ -254,15 +254,18 @@ export async function encryptPart(dk, np, file, partIndex, opts = {}) {
   const first = partIndex * RECORDS_PER_PART
   const last = Math.min(total, first + RECORDS_PER_PART)
   if (first >= total) throw new RangeError('partIndex out of range')
-  const chunks = []
+  // 레코드를 잠글 때마다 Blob에 이어 붙여 둔다. 암호문 조각 배열을 따로 들고 있다가 마지막에 한 번 더 복사하지 않아
+  // 파트당 최대 메모리가 줄고, 브라우저가 Blob을 디스크로 내릴 수 있다
+  let blob = new Blob([], { type: 'application/octet-stream' })
   for (let i = first; i < last; i++) {
     const start = i * RECORD_SIZE
     const end = Math.min(pt, start + RECORD_SIZE)
     const plain = await readSlice(file, start, end)
-    chunks.push(await encryptRecord(dk, np, i, plain, i === total - 1))
+    const ct = await encryptRecord(dk, np, i, plain, i === total - 1)
+    blob = new Blob([blob, ct], { type: 'application/octet-stream' })
     opts.onRecord?.(end - start)
   }
-  return new Blob(chunks, { type: 'application/octet-stream' })
+  return blob
 }
 
 /** 암호문 파트 하나의 바이트 수 */

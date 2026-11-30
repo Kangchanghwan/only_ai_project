@@ -202,6 +202,19 @@ describe('RoomManager - Storage Integration', () => {
         });
     });
 
+    describe('중복 퇴장 호출', () => {
+        it('빈 룸에서 removeUserFromRoom이 반복돼도 정리는 한 번만 실행된다', async () => {
+            mockStorageService.deleteRoomFiles.mockResolvedValue({ success: true, deletedCount: 0 });
+            roomManager.addUserToRoom('room-dup', 's1', device('s1'));
+            await roomManager.removeUserFromRoom('room-dup', 's1');
+            await roomManager.removeUserFromRoom('room-dup', 's1');
+            await roomManager.removeUserFromRoom('room-dup', 's1');
+            jest.advanceTimersByTime(5000);
+            await Promise.resolve();
+            expect(mockStorageService.deleteRoomFiles).toHaveBeenCalledTimes(1);
+        });
+    });
+
     describe('비공개 방 정리', () => {
         it('빈 비공개 방은 파일을 지우지 않고 메모리 방만 정리한다', async () => {
             mockStorageService.deleteRoomFiles.mockResolvedValue({ success: true, deletedCount: 0 } as any);

@@ -553,6 +553,7 @@
     "failed": "Eșuat",
     "zipDone": "{count} fișiere descărcate ca ZIP",
     "zipFailed": "Nu s-a putut descărca ZIP-ul. Încearcă din nou",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Descărcarea a început",
     "close": "Închide",
     "titleOne": "Primește fișierul"

@@ -30,7 +30,7 @@ export function useSocket() {
    * @param {Function} callback - () => void
    */
   function onReconnected(callback) {
-    socketService.onReconnected(callback)
+    return socketService.onReconnected(callback)
   }
 
   return {

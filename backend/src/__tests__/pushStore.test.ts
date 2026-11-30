@@ -112,6 +112,38 @@ describe('PushStore', () => {
         expect(store.size()).toBe(0);
     });
 
+    test('roomId 인덱스: 방 이동·정리·삭제 후에도 targetsFor가 정확하다', () => {
+        store.subscribe(sub(1, { ipRoomId: 'room-a', tickets: [{ roomId: 'prv-x', exp: now + 1000 }] }));
+        store.subscribe(sub(2, { ipRoomId: 'room-a' }));
+        expect(store.targetsFor('room-a', 'ip').map((r) => r.pid)).toEqual([pidOf(1), pidOf(2)]);
+        expect(store.targetsFor('prv-x', 'prv')).toHaveLength(1);
+        store.subscribe(sub(1, { ipRoomId: 'room-b' }));
+        expect(store.targetsFor('room-a', 'ip').map((r) => r.pid)).toEqual([pidOf(2)]);
+        expect(store.targetsFor('prv-x', 'prv')).toHaveLength(0);
+        store.unsubscribe(pidOf(2), ep(2));
+        expect(store.targetsFor('room-a', 'ip')).toHaveLength(0);
+        now += PUSH_IP_VALID_MS + 1;
+        expect(store.targetsFor('room-b', 'ip')).toHaveLength(0);
+        store.sweep();
+        expect(store.size()).toBe(0);
+    });
+
+    test('refreshAll은 동시에 최대 8개까지만 병렬로 쓴다', async () => {
+        let active = 0; let peak = 0;
+        const p: PushPersistence = {
+            put: async () => { active++; peak = Math.max(peak, active); await new Promise((r) => setTimeout(r, 5)); active--; },
+            remove: async () => undefined,
+            loadAll: async () => [],
+        };
+        store.setPersistence(p);
+        for (let i = 1; i <= 30; i++) store.subscribe(sub(i));
+        await new Promise((r) => setTimeout(r, 30));
+        peak = 0;
+        expect(await store.refreshAll()).toBe(30);
+        expect(peak).toBeGreaterThan(1);
+        expect(peak).toBeLessThanOrEqual(8);
+    });
+
     describe('영속화', () => {
         test('새 구독·변경은 저장하고, 변경 없는 재등록은 1시간 안에는 다시 쓰지 않는다', () => {
             const { p, puts } = makePersistence();

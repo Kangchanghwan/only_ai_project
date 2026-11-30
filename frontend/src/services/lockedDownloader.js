@@ -78,12 +78,44 @@ async function streamViaServiceWorker({ url, size, ctSize, dkRaw, np, name, onPr
   })
 }
 
-/** 메모리 복호화 (서비스워커를 못 쓸 때) */
-export async function decryptInMemory({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl = fetch }) {
-  if (size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
+/** 파일 저장 창(showSaveFilePicker)으로 디스크에 바로 쓸 수 있는지 */
+export const canSaveToFile = () => typeof window !== 'undefined' && typeof window.showSaveFilePicker === 'function'
+
+/** 서비스워커 스트리밍이나 저장 창 스트리밍으로 큰 파일도 메모리에 모으지 않고 받을 수 있는지 */
+const canStreamToDisk = () => canStreamViaServiceWorker() || canSaveToFile()
+
+/**
+ * 받으면서 복호화한다. sink가 있으면 평문 조각을 모으지 않고 sink로 넘기고(null 반환),
+ * 없으면 메모리에 모아 Blob으로 돌려준다 (서비스워커를 못 쓸 때).
+ */
+export async function decryptInMemory({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl = fetch, sink = null }) {
+  if (!sink && size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
+  if (sink) {
+    await decryptToWriter({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl, write: sink })
+    return null
+  }
   const parts = []
   await decryptToWriter({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl, write: (p) => { parts.push(p) } })
   return new Blob(parts, { type: 'application/octet-stream' })
+}
+
+/** 저장 창으로 고른 파일에 복호화한 내용을 바로 쓴다. 저장 창을 못 열면 false(메모리 방식으로 넘어감), 사용자가 닫으면 'cancelled' */
+async function decryptToFile(job) {
+  let handle
+  try {
+    handle = await window.showSaveFilePicker({ suggestedName: job.name })
+  } catch (err) {
+    return err?.name === 'AbortError' ? 'cancelled' : false
+  }
+  const writable = await handle.createWritable()
+  try {
+    await decryptInMemory({ ...job, sink: (chunk) => writable.write(chunk) })
+    await writable.close()
+  } catch (err) {
+    try { await writable.abort() } catch { /* 이미 닫힘 */ }
+    throw err
+  }
+  return true
 }
 
 function saveBlob(blob, name) {
@@ -107,6 +139,10 @@ export async function downloadLocked(job) {
       // 등록 단계에서 실패하면 메모리 방식으로 넘어간다. 전송 중 실패는 그대로 알린다
       if (err?.code !== 'LOCK_SW_TIMEOUT' && err?.code !== 'LOCK_SW_REJECTED') throw err
     }
+  }
+  if (canSaveToFile()) {
+    const r = await decryptToFile(job)
+    if (r === true || r === 'cancelled') return
   }
   const blob = await decryptInMemory(job)
   saveBlob(blob, job.name)
@@ -166,7 +202,7 @@ export async function openLockedFile({ roomId, id, password, lockState, onName, 
   if (meta.v !== LOCK_VERSION || (meta.rs && meta.rs !== RECORD_SIZE)) throw lockError('LOCK_UNSUPPORTED')
   if (meta.remaining === 0) throw lockError('LOCKED_OUT', { remaining: 0 })
   // 스트리밍을 못 쓰는 기기에서 너무 큰 파일은 비밀번호를 묻기 전에 안내한다
-  if (download && !canStreamViaServiceWorker() && meta.size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
+  if (download && !canStreamToDisk() && meta.size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
 
   let entry = lockState.keyFor(meta.salt)
   let derived = null
@@ -241,7 +277,7 @@ export async function openLockedLink({ roomId, id, verifier, key, download = tru
     throw lockError('LOCK_LINK_INVALID')
   }
   if (download) {
-    if (!canStreamViaServiceWorker() && res.size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
+    if (!canStreamToDisk() && res.size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
     await downloadLocked({ url: res.url, size: res.size, ctSize: res.ctSize, dkRaw, np: fromB64u(res.np), name, onProgress })
   }
   return { name, size: res.size }

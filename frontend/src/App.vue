@@ -58,22 +58,24 @@ import { isValidIdentity, sameIdentity, identityName, describeConnected, animalE
 import { t } from './i18n/translate'
 
 import RoomScreen from './components/RoomScreen.vue'
-import DownloadPage from './components/DownloadPage.vue'
-import LockedLinkPage from './components/LockedLinkPage.vue'
 import NotificationToast from './components/NotificationToast.vue'
-import ShareConfirmSheet from './components/ShareConfirmSheet.vue'
-import PublicShareConfirm from './components/PublicShareConfirm.vue'
-import PairRequestSheet from './components/PairRequestSheet.vue'
-import PairConfirmSheet from './components/PairConfirmSheet.vue'
-import GroupInviteSheet from './components/GroupInviteSheet.vue'
-import LegacyInviteSheet from './components/LegacyInviteSheet.vue'
-import MultiDownloadSheet from './components/MultiDownloadSheet.vue'
-import GroupJoinSheet from './components/GroupJoinSheet.vue'
-import RoomAddSheet from './components/RoomAddSheet.vue'
-import PictureCodeEnterSheet from './components/PictureCodeEnterSheet.vue'
 import { useQrHost } from './composables/useQrHost'
 import { useQrArrival } from './composables/useQrArrival'
 import { parseQrLink } from './utils/qrLink'
+
+// 드물게 보이는 화면·시트는 필요할 때 따로 불러온다 (첫 화면 번들에서 제외)
+const DownloadPage = defineAsyncComponent(() => import('./components/DownloadPage.vue'))
+const LockedLinkPage = defineAsyncComponent(() => import('./components/LockedLinkPage.vue'))
+const PublicShareConfirm = defineAsyncComponent(() => import('./components/PublicShareConfirm.vue'))
+const PairRequestSheet = defineAsyncComponent(() => import('./components/PairRequestSheet.vue'))
+const PairConfirmSheet = defineAsyncComponent(() => import('./components/PairConfirmSheet.vue'))
+const GroupInviteSheet = defineAsyncComponent(() => import('./components/GroupInviteSheet.vue'))
+const LegacyInviteSheet = defineAsyncComponent(() => import('./components/LegacyInviteSheet.vue'))
+const MultiDownloadSheet = defineAsyncComponent(() => import('./components/MultiDownloadSheet.vue'))
+const GroupJoinSheet = defineAsyncComponent(() => import('./components/GroupJoinSheet.vue'))
+const RoomAddSheet = defineAsyncComponent(() => import('./components/RoomAddSheet.vue'))
+const PictureCodeEnterSheet = defineAsyncComponent(() => import('./components/PictureCodeEnterSheet.vue'))
+const ShareConfirmSheet = defineAsyncComponent(() => import('./components/ShareConfirmSheet.vue'))
 
 // ========================================
 // Composables 초기화
@@ -145,8 +147,7 @@ watch(
       if (Array.isArray(byRoom[r.roomId])) presence.update(r.roomId, byRoom[r.roomId], presenceMe())
     }
     for (const roomId of Object.keys(byRoom)) if (!mine.has(roomId)) presence.forget(roomId)
-  },
-  { deep: true }
+  }
 )
 // 초대 시트가 열린 방에 새 기기가 들어오면 알리고 시트를 닫는다
 watch(
@@ -269,6 +270,11 @@ const findPeerDevice = (devs, peer) => {
   return devs.find((d) => (me ? d.socketId !== me : deviceIsPeer(d, peer))) || null
 }
 
+/** 상태가 그대로면 setStatus를 부르지 않는다 (불필요한 반응형 갱신 방지) */
+function setStatusIfChanged(room, status) {
+  if (room.status !== status) privateRooms.setStatus(room.roomId, status)
+}
+
 // 상대 접속 상태: 그 방의 room-users에 상대가 있으면 접속 중, 없으면 오프라인(나갔다고 보지 않는다).
 // 'left'는 private-left 메시지로만, 'connecting'은 입장권으로 다시 들어가기 전까지 그대로 둔다.
 function syncPrivateStatuses() {
@@ -280,12 +286,12 @@ function syncPrivateStatuses() {
     if (isGroupRoomId(r.roomId)) {
       // 그룹 방은 상대가 한 명이 아니다: 다른 기기가 하나라도 있으면 접속 중
       const me = socket.mySocketId?.value
-      privateRooms.setStatus(r.roomId, devs.some((d) => d.socketId !== me) ? 'online' : 'offline')
+      setStatusIfChanged(r, devs.some((d) => d.socketId !== me) ? 'online' : 'offline')
       continue
     }
     const peerDev = findPeerDevice(devs, r.peer)
     if (peerDev) privateRooms.setPeer(r.roomId, peerDev)
-    privateRooms.setStatus(r.roomId, peerDev ? 'online' : 'offline')
+    setStatusIfChanged(r, peerDev ? 'online' : 'offline')
   }
 }
 watch(
@@ -404,6 +410,11 @@ const visibleFiles = computed(() =>
 // 보관 남은 시간 표시·만료 정리용 시계 (15초마다)
 const nowTick = ref(Date.now())
 let nowTimer = null
+function onNowVisibility() {
+  if (document.hidden) return
+  nowTick.value = Date.now()
+  textQueue.expire(nowTick.value)
+}
 /** 삭제 되돌리기 대기 중이라 화면에서만 숨긴 글 id */
 const hiddenTextIds = ref(new Set())
 const visibleTexts = computed(() => {
@@ -451,7 +462,7 @@ let cleanupOnMessage = null
 // 재연결 콜백 등록
 // ========================================
 
-socket.onReconnected(({ recovered = false } = {}) => {
+const offReconnected = socket.onReconnected(({ recovered = false } = {}) => {
   // 재접속 후 처음 받는 목록은 초기 목록으로 취급해 토스트를 띄우지 않는다
   presence.markInitial()
   console.log('[App] 재연결 완료')
@@ -489,7 +500,7 @@ socket.onReconnected(({ recovered = false } = {}) => {
 })
 
 // 복구된 연결에서 같은 네트워크 방이 바뀌면(와이파이 전환 등) 새 방 기준으로 목록·접속 기기를 다시 맞춘다
-socket.onIpRoomChanged?.(() => {
+const offIpRoomChanged = socket.onIpRoomChanged?.(() => {
   presence.markInitial()
   roomManager.setRooms({
     globalRoomId: socket.globalRoomId.value,
@@ -1692,10 +1703,14 @@ onMounted(async () => {
   if (inviteHash) groupRooms.acceptInvite(parseInvite(inviteHash))
 
   // 보관 남은 시간 갱신 + 만료된 잠긴 텍스트 정리
+  // 탭이 숨겨져 있거나 만료 시각이 있는 글이 없으면 건너뛴다
   nowTimer = setInterval(() => {
+    if (typeof document !== 'undefined' && document.hidden) return
+    if (!textShare.sharedTexts.value.some((x) => typeof x.expiresAt === 'number')) return
     nowTick.value = Date.now()
     textQueue.expire(nowTick.value)
   }, 15000)
+  document.addEventListener('visibilitychange', onNowVisibility)
 
   // 도착 알림: 지원 여부 확인 + 구독 맞춤, 알림 클릭으로 열렸는지 확인
   navigator.serviceWorker?.addEventListener('message', onServiceWorkerMessage)
@@ -1724,6 +1739,9 @@ onMounted(async () => {
 
 onUnmounted(() => {
   clearInterval(nowTimer)
+  offReconnected?.()
+  offIpRoomChanged?.()
+  document.removeEventListener('visibilitychange', onNowVisibility)
   navigator.serviceWorker?.removeEventListener('message', onServiceWorkerMessage)
   if (cleanupUserLeft) cleanupUserLeft()
   if (cleanupOnMessage) cleanupOnMessage()

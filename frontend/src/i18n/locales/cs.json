@@ -553,6 +553,7 @@
     "failed": "Chyba",
     "zipDone": "Staženo souborů v ZIP: {count}",
     "zipFailed": "ZIP se nepodařilo stáhnout. Zkuste to znovu",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Stahování zahájeno",
     "close": "Zavřít",
     "titleOne": "Přijmout soubor"

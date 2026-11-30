@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { languages, setSavedLocale } from '../i18n'
+import { languages, setSavedLocale, setLocale } from '../i18n'
 
 const { locale } = useI18n()
 const isOpen = ref(false)
@@ -14,11 +14,11 @@ function toggleDropdown() {
   isOpen.value = !isOpen.value
 }
 
-function selectLanguage(langCode) {
+async function selectLanguage(langCode) {
   console.log('Selecting language:', langCode)
-  setSavedLocale(langCode)
-  locale.value = langCode
   isOpen.value = false
+  await setLocale(langCode)
+  setSavedLocale(langCode)
 }
 
 // 외부 클릭 시 드롭다운 닫기

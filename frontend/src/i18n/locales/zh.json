@@ -619,6 +619,7 @@
     "failed": "失败",
     "zipDone": "已将 {count} 个文件打包为 ZIP 下载",
     "zipFailed": "无法下载 ZIP,请重试",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "已开始下载",
     "close": "关闭",
     "titleOne": "接收文件"

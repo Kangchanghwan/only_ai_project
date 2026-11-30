@@ -74,6 +74,8 @@ export class RoomManager {
         if (this.rooms[roomId].users.size <= 0) {
             logger.info(`Room ${roomId} is empty. Scheduling cleanup in ${this.gracePeriodMs / 1000}s`);
 
+            // 이미 예약된 타이머가 있으면 먼저 취소한다 (중복 호출 시 타이머가 새어 중복 정리되는 것을 막는다)
+            if (this.rooms[roomId].cleanupTimer) clearTimeout(this.rooms[roomId].cleanupTimer);
             this.rooms[roomId].cleanupTimer = setTimeout(() => {
                 this._cleanupRoom(roomId);
             }, this.gracePeriodMs);

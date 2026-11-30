@@ -3,7 +3,7 @@
  * 휴대폰으로 여는 QR 패널: QR 그림(140px) + 두 줄 안내. 방 초대 창(내 휴대폰 탭·1:1 시트)과 PhoneConnectSheet가 함께 쓴다.
  */
 import { ref, watch } from 'vue'
-import QRCode from 'qrcode'
+import QRCode from '../utils/lazyQrcode.js'
 import { EMPTY_STATE_QR_URL } from '../utils/emptyState'
 
 const props = defineProps({

@@ -553,6 +553,7 @@
     "failed": "Mislukt",
     "zipDone": "{count} bestanden als ZIP gedownload",
     "zipFailed": "Kan de ZIP niet downloaden. Probeer het opnieuw",
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "fileStarted": "Download gestart",
     "close": "Sluiten",
     "titleOne": "Bestand ontvangen"

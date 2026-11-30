@@ -39,7 +39,8 @@ export function useDownload() {
     const blob = await response.blob()
     const blobUrl = URL.createObjectURL(blob)
     triggerDownload(blobUrl, file.name)
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 100)
+    // 브라우저가 저장을 시작하기 전에 주소가 사라지지 않도록 넉넉히 둔다
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000)
   }
 
   /** presigned 다운로드 URL을 받는다. 실패하면 null (폴백 유도). */

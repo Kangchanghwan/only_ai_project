@@ -40,6 +40,16 @@ export const QUICK_SEND_MAX_FILES = 20;
 const BUCKET_CAPACITY = 20;
 const BUCKET_REFILL_PER_SEC = 1 / 3;
 
+/** 동시에 처리하는 빠른 보내기 요청 수 상한(전체 / IP당). 디스크 임시 파일·메모리 보호 */
+export const QUICK_SEND_MAX_CONCURRENT = 8;
+export const QUICK_SEND_MAX_CONCURRENT_PER_IP = 3;
+/** 멀티파트 헤더·경계 오버헤드 허용치 (Content-Length 사전 검사용) */
+const MULTIPART_OVERHEAD_BYTES = 1024 * 1024;
+/** IP 버킷 맵 상한과 유휴 정리 */
+export const QUICK_SEND_MAX_BUCKETS = 10_000;
+const BUCKET_IDLE_MS = 10 * 60 * 1000;
+const SWEEP_INTERVAL_MS = 5 * 60 * 1000;
+
 const DEVICE_LABELS: Record<string, DeviceLabel> = { iphone: 'iphone', ipad: 'ipad' };
 
 export interface QuickSendDeps {
@@ -106,7 +116,16 @@ const safeOriginalName = (name: string | undefined, index: number): string => {
 export const registerQuickSendRoutes = (app: Express, deps: QuickSendDeps): void => {
     const now = deps.now ?? Date.now;
     const textQueue = deps.textQueue ?? getTextQueue();
-    const buckets = new Map<string, TokenBucket>();
+    const buckets = new Map<string, { bucket: TokenBucket; lastUsed: number }>();
+    let inFlight = 0;
+    const inFlightByRoom = new Map<string, number>();
+
+    const sweepBuckets = () => {
+        const t = now();
+        for (const [k, v] of buckets) if (t - v.lastUsed > BUCKET_IDLE_MS) buckets.delete(k);
+    };
+    const sweeper = setInterval(sweepBuckets, SWEEP_INTERVAL_MS);
+    sweeper.unref();
 
     const upload = multer({
         storage: multer.diskStorage({
@@ -118,6 +137,72 @@ export const registerQuickSendRoutes = (app: Express, deps: QuickSendDeps): void
 
     const cleanup = (files: Express.Multer.File[]) =>
         Promise.all(files.map((f) => fsp.unlink(f.path).catch(() => undefined)));
+
+    /**
+     * multer가 본문을 디스크에 쓰기 전에 IP 요청 빈도, Content-Length 총량, 동시 요청 수를 검사한다.
+     * 거절된 요청은 본문을 읽지 않고 바로 응답한다.
+     */
+    const guard = (req: Request, res: Response, next: NextFunction) => {
+        const lang = pickLang(req);
+        const M = MESSAGES[lang];
+        // 본문을 읽지 않고 거절하므로 연결을 닫아 남은 본문이 다음 요청으로 오해되지 않게 한다
+        res.setHeader('Connection', 'close');
+        const ip = extractClientIp({ headers: req.headers, address: req.socket.remoteAddress });
+        if (!ip) {
+            res.status(400).json({ ok: false, code: 'NO_IP', message: M.noIp });
+            return;
+        }
+        const secret = process.env.ROOM_ID_SECRET || 'dev-insecure-secret';
+        const roomId = deriveIpRoomId(ip, secret);
+
+        const entry = buckets.get(roomId);
+        let bucket = entry?.bucket;
+        if (!bucket) {
+            if (buckets.size >= QUICK_SEND_MAX_BUCKETS) {
+                sweepBuckets();
+                // 그래도 가득 차면 가장 오래 전에 만든 항목부터 버린다
+                while (buckets.size >= QUICK_SEND_MAX_BUCKETS) {
+                    const oldest = buckets.keys().next().value;
+                    if (oldest === undefined) break;
+                    buckets.delete(oldest);
+                }
+            }
+            bucket = new TokenBucket(BUCKET_CAPACITY, BUCKET_REFILL_PER_SEC, now);
+            buckets.set(roomId, { bucket, lastUsed: now() });
+        } else {
+            entry!.lastUsed = now();
+        }
+        if (!bucket.tryConsume()) {
+            res.status(429).json({ ok: false, code: 'RATE_LIMITED', message: M.rate });
+            return;
+        }
+
+        const declared = Number.parseInt(String(req.headers['content-length'] ?? ''), 10);
+        if (Number.isFinite(declared) && declared > QUICK_SEND_MAX_BYTES + MULTIPART_OVERHEAD_BYTES) {
+            res.status(413).json({ ok: false, code: 'LIMIT_FILE_SIZE', message: M.tooLarge });
+            return;
+        }
+
+        const perRoom = inFlightByRoom.get(roomId) ?? 0;
+        if (inFlight >= QUICK_SEND_MAX_CONCURRENT || perRoom >= QUICK_SEND_MAX_CONCURRENT_PER_IP) {
+            res.status(429).json({ ok: false, code: 'BUSY', message: M.rate });
+            return;
+        }
+        inFlight++;
+        inFlightByRoom.set(roomId, perRoom + 1);
+        let released = false;
+        const release = () => {
+            if (released) return;
+            released = true;
+            inFlight--;
+            const left = (inFlightByRoom.get(roomId) ?? 1) - 1;
+            if (left <= 0) inFlightByRoom.delete(roomId); else inFlightByRoom.set(roomId, left);
+        };
+        res.once('close', release);
+        res.removeHeader('Connection');
+        res.locals.quickSendRoomId = roomId;
+        next();
+    };
 
     /** multer 한도 오류를 단축어가 읽을 수 있는 응답으로 바꾼다 */
     const parse = (req: Request, res: Response, next: NextFunction) => {
@@ -135,7 +220,7 @@ export const registerQuickSendRoutes = (app: Express, deps: QuickSendDeps): void
         });
     };
 
-    app.post('/api/quick-send', parse, async (req: Request, res: Response) => {
+    app.post('/api/quick-send', guard, parse, async (req: Request, res: Response) => {
         const lang = pickLang(req);
         const M = MESSAGES[lang];
         const files = (Array.isArray(req.files) ? req.files : []) as Express.Multer.File[];
@@ -148,20 +233,7 @@ export const registerQuickSendRoutes = (app: Express, deps: QuickSendDeps): void
                 return;
             }
 
-            const ip = extractClientIp({ headers: req.headers, address: req.socket.remoteAddress });
-            if (!ip) {
-                res.status(400).json({ ok: false, code: 'NO_IP', message: M.noIp });
-                return;
-            }
-            const secret = process.env.ROOM_ID_SECRET || 'dev-insecure-secret';
-            const roomId = deriveIpRoomId(ip, secret);
-
-            let bucket = buckets.get(roomId);
-            if (!bucket) { bucket = new TokenBucket(BUCKET_CAPACITY, BUCKET_REFILL_PER_SEC, now); buckets.set(roomId, bucket); }
-            if (!bucket.tryConsume()) {
-                res.status(429).json({ ok: false, code: 'RATE_LIMITED', message: M.rate });
-                return;
-            }
+            const roomId = res.locals.quickSendRoomId as string;
 
             const deviceLabel = DEVICE_LABELS[String(req.body?.device ?? '').toLowerCase()] ?? 'unknown';
             // 이름표(identity)가 없으므로 받는 쪽 도착 알림은 model 이름("iPhone")으로 표시된다

@@ -15,6 +15,7 @@ import {
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import logger from '../utils/logger';
+import { invalidateFileList } from '../utils/listCache';
 import { deleteRecordsForRoom } from '../utils/multipartStore';
 import { LockObjectMetadata, readLockMeta, ptSizeOf } from '../utils/lockFormat';
 
@@ -42,6 +43,9 @@ export interface UploadTarget {
   thumbUrl?: string;
 }
 
+/** 잠금 파일 목록 항목 */
+export interface LockedFileEntry { id: string; size: number; ctSize: number; lastModified: string }
+
 /**
  * Cloudflare R2 서비스
  *
@@ -55,6 +59,60 @@ class R2Service {
   private publicUrl: string;
   /** 비밀번호 잠금 파일 전용 비공개 버킷. 설정되지 않으면 잠금 기능은 꺼진다 */
   private lockedBucketName: string | null;
+
+  /** 룸별 총 용량 캐시 (짧은 TTL). 업로드 완료·삭제·정리 시 무효화/보정한다 */
+  private sizeCache = new Map<string, { size: number; expires: number }>();
+  private sizeInflight = new Map<string, Promise<number>>();
+  /** 룸별 잠금 파일 목록 캐시 */
+  private lockedListCache = new Map<string, { files: LockedFileEntry[]; expires: number }>();
+
+  /** 비어 있음이 확인된 룸 (roomId → 확인 시각). 쓰기·presign이 일어나면 즉시 지운다 */
+  private knownEmpty = new Map<string, number>();
+  static readonly KNOWN_EMPTY_TTL_MS = 15 * 60_000;
+
+  /** 최근에 확인한 결과 룸에 공개·잠금 객체가 하나도 없고 그 뒤 쓰기도 없었다면 true */
+  isKnownEmpty(roomId: string): boolean {
+    const at = this.knownEmpty.get(roomId);
+    if (at === undefined) return false;
+    if (Date.now() - at > R2Service.KNOWN_EMPTY_TTL_MS) { this.knownEmpty.delete(roomId); return false; }
+    return true;
+  }
+
+  /** 룸 용량 캐시 TTL(ms) */
+  static readonly SIZE_CACHE_TTL_MS = 30_000;
+  static readonly LOCKED_LIST_TTL_MS = 5_000;
+  static readonly CACHE_MAX_ENTRIES = 5_000;
+
+  /** 룸 용량·잠금 목록 캐시를 버린다 (파일이 바뀌었을 때) */
+  invalidateRoomSize(roomId: string): void {
+    this.sizeCache.delete(roomId);
+    this.sizeInflight.delete(roomId);
+    this.lockedListCache.delete(roomId);
+    this.knownEmpty.delete(roomId);
+    invalidateFileList(roomId);
+  }
+
+  /** 캐시된 용량에 증감분을 더한다 (직접 업로드 승인 직후 등). 캐시가 없으면 아무것도 안 한다 */
+  adjustRoomSize(roomId: string, delta: number): void {
+    const hit = this.sizeCache.get(roomId);
+    if (hit) hit.size = Math.max(0, hit.size + delta);
+    this.knownEmpty.delete(roomId);
+    invalidateFileList(roomId);
+  }
+
+  private pruneCaches(): void {
+    const now = Date.now();
+    for (const [k, v] of this.sizeCache) if (v.expires <= now) this.sizeCache.delete(k);
+    for (const [k, v] of this.lockedListCache) if (v.expires <= now) this.lockedListCache.delete(k);
+    for (const [k, at] of this.knownEmpty) if (now - at > R2Service.KNOWN_EMPTY_TTL_MS) this.knownEmpty.delete(k);
+    for (const m of [this.sizeCache, this.lockedListCache, this.knownEmpty] as Array<Map<string, unknown>>) {
+      while (m.size > R2Service.CACHE_MAX_ENTRIES) {
+        const first = m.keys().next().value;
+        if (first === undefined) break;
+        m.delete(first);
+      }
+    }
+  }
 
   constructor() {
     const accountId = process.env.R2_ACCOUNT_ID;
@@ -157,6 +215,7 @@ class R2Service {
     files: UploadRequest[],
     expiresIn: number = 3600
   ): Promise<UploadTarget[]> {
+    this.knownEmpty.delete(roomId);
     return Promise.all(
       files.map(async ({ fileName, contentType, size }) => {
         const safeName = this.sanitizeFileName(fileName);
@@ -242,6 +301,7 @@ class R2Service {
     expiresIn: number = 3600,
     size?: number
   ): Promise<{ uploadUrl: string; fileUrl: string; fileName: string }> {
+    this.knownEmpty.delete(roomId);
     const key = `${roomId}/${fileName}`;
 
     const command = new PutObjectCommand({
@@ -354,6 +414,7 @@ class R2Service {
     });
 
     await this.client.send(command);
+    this.invalidateRoomSize(roomId);
 
     logger.info(`[R2Service] 직접 업로드 완료: ${key}`);
 
@@ -382,6 +443,7 @@ class R2Service {
       ContentLength: size,
       ContentType: contentType,
     }));
+    this.invalidateRoomSize(roomId);
     logger.info(`[R2Service] 스트림 업로드 완료: ${key} (${size} bytes)`);
     return { fileUrl: this.getFileUrl(roomId, fileName), fileName };
   }
@@ -395,6 +457,7 @@ class R2Service {
     logger.info(`[R2Service] 파일 삭제 시작: ${key}`);
 
     await this.deleteKeys([key, this.getThumbKey(roomId, fileName)]);
+    this.invalidateRoomSize(roomId);
 
     logger.info(`[R2Service] 파일 삭제 완료: ${key}`);
   }
@@ -416,6 +479,7 @@ class R2Service {
     ]);
 
     const lockedCount = includeLocked ? await this.deleteAllLockedFiles(roomId) : 0;
+    this.invalidateRoomSize(roomId);
 
     if (fileKeys.length === 0 && thumbKeys.length === 0) {
       logger.info(`[R2Service] 삭제할 파일이 없습니다 (중단한 멀티파트 ${abortedCount}개, 잠긴 파일 ${lockedCount}개)`);
@@ -437,6 +501,7 @@ class R2Service {
     fileName: string,
     contentType: string
   ): Promise<{ uploadId: string; key: string; fileName: string }> {
+    this.knownEmpty.delete(roomId);
     const safeName = this.sanitizeFileName(fileName);
     const key = `${roomId}/${safeName}`;
     const res = await this.client.send(
@@ -502,6 +567,7 @@ class R2Service {
         MultipartUpload: { Parts: parts.map(({ PartNumber, ETag }) => ({ PartNumber, ETag })) },
       })
     );
+    this.invalidateRoomSize(key.split('/')[0]);
   }
 
   async abortMultipartUpload(key: string, uploadId: string, bucket: string = this.bucketName): Promise<void> {
@@ -525,6 +591,7 @@ class R2Service {
   /** 단일 객체 삭제 (원본 키 그대로) */
   async deleteObjectKey(key: string, bucket: string = this.bucketName): Promise<void> {
     await this.deleteKeys([key], bucket);
+    this.invalidateRoomSize(key.split('/')[0]);
   }
 
   /** 프리픽스 아래 진행 중 멀티파트를 모두 Abort한다. 중단한 개수를 반환 */
@@ -560,17 +627,39 @@ class R2Service {
    * 룸의 총 파일 용량을 바이트 단위로 반환합니다
    */
   async getRoomTotalSize(roomId: string): Promise<number> {
-    logger.info(`[R2Service] 룸 총 용량 조회 시작: ${roomId}`);
+    const now = Date.now();
+    const hit = this.sizeCache.get(roomId);
+    if (hit && hit.expires > now) return hit.size;
+    const pending = this.sizeInflight.get(roomId);
+    if (pending) return pending;
 
-    const { files } = await this.loadFiles(roomId, { limit: 1000 });
-
-    const lockedSize = (await this.listLockedFiles(roomId)).reduce((sum, f) => sum + f.ctSize, 0);
-    const totalSize = files.reduce((sum, file) => sum + file.size, 0) + lockedSize;
-
-    logger.info(`[R2Service] 룸 총 용량: ${totalSize} bytes`);
-
-    return totalSize;
+    let emptyObserved = false;
+    const p = (async () => {
+      // 1000개 제한 없이 프리픽스의 모든 객체를 합산한다 (loadFiles와 같은 필터)
+      const objects = await this.listAllObjects(`${roomId}/`);
+      const publicSize = objects
+        .filter((obj) => obj.Key && !obj.Key.endsWith('/'))
+        .reduce((sum, obj) => sum + (obj.Size || 0), 0);
+      const lockedFiles = await this.listLockedFiles(roomId);
+      const lockedSize = lockedFiles.reduce((sum, f) => sum + f.ctSize, 0);
+      emptyObserved = objects.every((obj) => !obj.Key || obj.Key.endsWith('/')) && lockedFiles.length === 0;
+      return publicSize + lockedSize;
+    })();
+    this.sizeInflight.set(roomId, p);
+    try {
+      const size = await p;
+      // 조회 중 무효화됐다면(inflight가 지워짐) 오래된 값을 캐시하지 않는다
+      if (this.sizeInflight.get(roomId) === p) {
+        this.sizeCache.set(roomId, { size, expires: Date.now() + R2Service.SIZE_CACHE_TTL_MS });
+        if (emptyObserved) this.knownEmpty.set(roomId, Date.now());
+        this.pruneCaches();
+      }
+      return size;
+    } finally {
+      if (this.sizeInflight.get(roomId) === p) this.sizeInflight.delete(roomId);
+    }
   }
+
   // === 비밀번호 잠금 파일 (비공개 버킷) ===
 
   /** 잠금 기능 사용 가능 여부 (R2_LOCKED_BUCKET_NAME 설정 시) */
@@ -590,6 +679,7 @@ class R2Service {
     id: string,
     metadata: LockObjectMetadata
   ): Promise<{ uploadId: string; key: string }> {
+    this.knownEmpty.delete(roomId);
     const key = `${roomId}/${id}`;
     const res = await this.client.send(
       new CreateMultipartUploadCommand({
@@ -627,9 +717,18 @@ class R2Service {
   }
 
   /** 룸의 잠금 파일 목록 (꺼져 있으면 빈 배열). size는 평문 크기, ctSize는 저장 크기 */
-  async listLockedFiles(roomId: string): Promise<Array<{ id: string; size: number; ctSize: number; lastModified: string }>> {
+  async listLockedFiles(roomId: string): Promise<LockedFileEntry[]> {
     if (!this.lockedBucketName) return [];
-    const objects = await this.listAllObjects(`${roomId}/`, this.lockedBucketName);
+    const cached = this.lockedListCache.get(roomId);
+    if (cached && cached.expires > Date.now()) return cached.files;
+    const files = await this.listLockedFilesUncached(roomId);
+    this.lockedListCache.set(roomId, { files, expires: Date.now() + R2Service.LOCKED_LIST_TTL_MS });
+    this.pruneCaches();
+    return files;
+  }
+
+  private async listLockedFilesUncached(roomId: string): Promise<LockedFileEntry[]> {
+    const objects = await this.listAllObjects(`${roomId}/`, this.getLockedBucket());
     return objects
       .filter((obj) => obj.Key && !obj.Key.endsWith('/'))
       .map((obj) => {
@@ -647,6 +746,7 @@ class R2Service {
   /** 잠금 파일 하나 삭제 */
   async deleteLockedFile(roomId: string, id: string): Promise<void> {
     await this.deleteKeys([`${roomId}/${id}`], this.getLockedBucket());
+    this.invalidateRoomSize(roomId);
   }
 
   // === 작은 JSON 객체 (비공개 버킷, 텍스트 대기열 등) ===
@@ -690,8 +790,9 @@ class R2Service {
   async deleteAllLockedFiles(roomId: string): Promise<number> {
     if (!this.lockedBucketName) return 0;
     await this.abortRoomMultipartUploads(roomId, this.lockedBucketName);
-    const keys = await this.listAllKeys(`${roomId}/`, this.lockedBucketName);
+    const keys = await this.listAllKeys(`${roomId}/`, this.getLockedBucket());
     if (keys.length > 0) await this.deleteKeys(keys, this.lockedBucketName);
+    this.invalidateRoomSize(roomId);
     return keys.length;
   }
 }

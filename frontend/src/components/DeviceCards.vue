@@ -7,6 +7,7 @@ import { computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DeviceCard from './DeviceCard.vue'
 import { isMeDevice, sortDevices } from '../utils/devices'
+import { useSharedNow } from '../composables/useSharedNow'
 import { isPrivateScope } from '../composables/useShareScope'
 import { inject } from 'vue'
 import { PAIR_CONTEXT_KEY } from '../utils/pairContext'
@@ -38,11 +39,15 @@ const isMe = (d) => isMeDevice(d, props.mySocketId, props.myIdentity)
 const pairable = computed(() => !!pair && !isPrivateScope(props.scope))
 
 // 시각 딱지/쿨다운 갱신용 시계
-const now = ref(Date.now())
-let clock = null
+const { now, acquireNow } = useSharedNow()
+let releaseClock = null
 const cooling = computed(() => now.value < props.rerollAvailableAt)
-onMounted(() => { clock = setInterval(() => { now.value = Date.now() }, 1000) })
-onBeforeUnmount(() => { clearInterval(clock); resizeObserver?.disconnect(); resizeObserver = null })
+// 쿨다운 중일 때만 공용 시계를 쓴다
+watch(cooling, (on) => {
+  if (on && !releaseClock) releaseClock = acquireNow()
+  else if (!on && releaseClock) { releaseClock(); releaseClock = null }
+}, { immediate: true })
+onBeforeUnmount(() => { releaseClock?.(); releaseClock = null; resizeObserver?.disconnect(); resizeObserver = null })
 
 // ── 모바일 가로 넘침: 오른쪽에 온전히 안 보이는 카드 수(+N), 양쪽 페이드 ──
 const strip = ref(null)

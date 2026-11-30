@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises } from '@vue/test-utils'
 import LegacyInviteSheet from './LegacyInviteSheet.vue'
 import i18n from '../i18n/index.js'
 
@@ -32,6 +32,8 @@ describe('LegacyInviteSheet', () => {
     it('상대가 오프라인이면 보이고 제목·QR 주소를 담는다', async () => {
       const w = mk({ status: 'offline' })
       await new Promise((r) => setTimeout(r, 10))
+      // qrcode를 필요할 때 불러오므로 import가 끝날 때까지 기다린다
+      await flushPromises(); await vi.dynamicImportSettled(); await flushPromises()
       expect(q('legacy-invite-mine').textContent).toContain('내 휴대폰에서 이 방 열기')
       expect(q('wake-qr-img').getAttribute('data-qr-value')).toBe('https://x/#/qc?r=T')
       expect(w.emitted('mine-shown')).toHaveLength(1)

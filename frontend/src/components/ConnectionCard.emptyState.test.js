@@ -8,6 +8,8 @@ const track = vi.hoisted(() => vi.fn())
 const qr = vi.hoisted(() => vi.fn(async () => 'data:image/png;base64,AAAA'))
 vi.mock('../utils/analytics', () => ({ trackEvent: track }))
 vi.mock('qrcode', () => ({ default: { toDataURL: qr } }))
+// qrcode를 필요할 때 불러오므로 import가 끝날 때까지 한 번 더 기다린다
+const flushQr = async () => { await flushPromises(); await vi.dynamicImportSettled(); await flushPromises() }
 
 const fox = { adj: 1, animal: 1 }
 const other = { adj: 0, animal: 0 }
@@ -30,7 +32,7 @@ afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); i18n.global.locale.v
 describe('ConnectionCard 빈 방 안내', () => {
   it('혼자일 때 QR(상수 URL)과 안내가 보이고, 상대가 들어오면 사라진다', async () => {
     const w = mountCard(alone())
-    await flushPromises()
+    await flushQr()
     expect(w.find('[data-testid="empty-state"]').exists()).toBe(true)
     expect(qr.mock.calls[0][0]).toBe(EMPTY_STATE_QR_URL)
     expect(w.find('[data-testid="empty-state-qr"]').attributes('data-qr-value')).toBe(EMPTY_STATE_QR_URL)
@@ -44,7 +46,7 @@ describe('ConnectionCard 빈 방 안내', () => {
     const w = mountCard(alone())
     expect(w.find('[data-testid="empty-state-ping"]').text()).toContain('핑.한국/')
     i18n.global.locale.value = 'en'
-    await flushPromises()
+    await flushQr()
     expect(w.find('[data-testid="empty-state-ping"]').exists()).toBe(false)
     expect(w.find('[data-testid="empty-state-line1"]').exists()).toBe(true)
   })
@@ -52,7 +54,7 @@ describe('ConnectionCard 빈 방 안내', () => {
   it('모바일: QR과 함께 PC에서 열 주소 안내가 보인다 (폰끼리는 QR, PC는 주소)', async () => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Mobile')
     const w = mountCard(alone())
-    await flushPromises()
+    await flushQr()
     expect(qr.mock.calls[0][0]).toBe(EMPTY_STATE_QR_URL)
     expect(w.find('[data-testid="empty-state-qr"]').attributes('data-qr-value')).toBe(EMPTY_STATE_QR_URL)
     expect(w.find('[data-testid="empty-state-line1"]').exists()).toBe(true)
@@ -71,7 +73,7 @@ describe('ConnectionCard 빈 방 안내', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     const w = mountCard(alone())
     await w.find('[data-testid="empty-state-copy-ping"]').trigger('click')
-    await flushPromises()
+    await flushQr()
     expect(writeText).toHaveBeenCalledWith('핑.한국/')
     expect(w.emitted('hint-copied')).toHaveLength(1)
     expect(track).toHaveBeenCalledWith('empty_hint_copy', { target: 'ping', is_mobile: false })
@@ -128,20 +130,20 @@ describe('ConnectionCard 빈 방 안내', () => {
   it('iPhone에서만 단축어 안내가 보이고, ko는 사용법 절·en은 iCloud 링크로 간다', async () => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148 Safari/604.1')
     const w = mountCard(alone())
-    await flushPromises()
+    await flushQr()
     const a = w.find('[data-testid="empty-state-ios-shortcut"]')
     expect(a.exists()).toBe(true)
     expect(a.attributes('href')).toBe('/how-to-use.html#ios-shortcut')
     await a.trigger('click')
     expect(names()).toContain('ios_shortcut_click')
     i18n.global.locale.value = 'en'
-    await flushPromises()
+    await flushQr()
     expect(w.find('[data-testid="empty-state-ios-shortcut"]').attributes('href')).toContain('icloud.com/shortcuts/')
   })
 
   it('PC(Mac)에서는 단축어 안내가 없다', async () => {
     const w = mountCard(alone())
-    await flushPromises()
+    await flushQr()
     expect(w.find('[data-testid="empty-state-ios-shortcut"]').exists()).toBe(false)
   })
 })

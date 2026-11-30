@@ -1,6 +1,6 @@
 import { t } from '../i18n/translate.js'
 import { ref } from 'vue'
-import QRCode from 'qrcode'
+import QRCode from '../utils/lazyQrcode.js'
 
 /**
  * @composable useQRCode

@@ -1,6 +1,6 @@
 import { roomDisplayName } from '../utils/roomDisplayName.js'
 import { ref, shallowRef, computed, watch } from 'vue'
-import QRCode from 'qrcode'
+import QRCode from '../utils/lazyQrcode.js'
 import { newRoomSecret } from '../utils/pairCrypto.js'
 import { buildInviteUrl, sanitizeRoomName } from '../utils/groupInvite.js'
 import { isGroupRoomId } from '../utils/groupRoom.js'

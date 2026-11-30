@@ -673,6 +673,7 @@
     "toPair": "Inviato in questa stanza"
   },
   "multiDownload": {
+    "zipTooLarge": "This device can't bundle this many files into one ZIP. Download them separately or use a PC.",
     "title": "Scarica file",
     "intro": "I file di piccole dimensioni vengono forniti come un unico ZIP; i file superiori a 200 MB vengono scaricati separatamente. Il primo è iniziato.",
     "note": "I browser possono bloccare i download che iniziano tutti contemporaneamente, quindi tocca ogni elemento rimanente per scaricarlo.",
