@@ -118,6 +118,7 @@ describe('받기 + 공유 루프', () => {
     const dir = {
       files,
       async getDirectoryHandle() { return dir },
+      async removeEntry(name) { files.delete(name) },
       async getFileHandle(name, opts) {
         if (!files.has(name)) {
           if (!opts?.create) { const e = new Error('nf'); e.name = 'NotFoundError'; throw e }
@@ -126,7 +127,8 @@ describe('받기 + 공유 루프', () => {
         return {
           async getFile() { return files.get(name) },
           async createWritable() {
-            return { async write(b) { files.set(name, new NodeFile([b], name)) }, async close() {}, async abort() {} }
+            const parts = []
+            return { async write(b) { parts.push(b) }, async close() { files.set(name, new NodeFile(parts, name)) }, async abort() {} }
           }
         }
       }
@@ -155,7 +157,7 @@ describe('받기 + 공유 루프', () => {
       getRoomId: () => ROOM,
       getFiles: () => roomList,
       pick: async () => dir,
-      fetchBlob: async () => new NodeFile(['hello'], 'a.txt'),
+      fetchToWriter: async (u, write) => { await write(new TextEncoder().encode('hello')) },
       track: () => {}
     })
     await rf.start()

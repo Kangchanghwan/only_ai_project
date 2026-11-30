@@ -12,13 +12,13 @@
  *   getRoomId()              지금 방 ID
  *   getFiles()               방 파일 목록 (각 파일 {name, url, size, created, roomId, locked, folder})
  *   pick()                   폴더 선택창 → FileSystemDirectoryHandle (취소하면 null)
- *   fetchBlob(url)           공개 파일 내려받기 → Blob
+ *   fetchToWriter(url, write)  공개 파일을 받으면서 조각마다 write(Uint8Array) 호출 (Blob 으로 모으지 않는다)
  *   prepareLocked(file)      잠긴 파일 준비 → {url,size,ctSize,dkRaw,np,name}. 열쇠가 없으면 code 'NEED_PASSWORD' 로 던진다
- *   decrypt(entry)           준비된 잠긴 파일 → 복호화된 Blob
+ *   decryptToWriter(entry, write)  준비된 잠긴 파일을 받으면서 풀어 평문 조각마다 write 호출
  *   track(name, params)
  */
 import { ref, computed, watch } from 'vue'
-import { computeFingerprint } from '../utils/contentFingerprintCore.js'
+import { computeFingerprint, createFingerprinter } from '../utils/contentFingerprintCore.js'
 
 export const RECEIVE_CONCURRENCY = 3
 export const RECEIVE_MAX_TRY = 3
@@ -111,15 +111,6 @@ export function useReceiveFolder(deps = {}) {
     }
   }
 
-  /** dir 안 name 파일이 blob 과 내용까지 같은지 (읽을 수 없으면 false) */
-  async function sameFileExists(dir, name, blob) {
-    try {
-      const existing = await (await dir.getFileHandle(name)).getFile()
-      if (existing.size !== blob.size) return false
-      return (await computeFingerprint(existing)) === (await computeFingerprint(blob))
-    } catch { return false }
-  }
-
   async function chooseName(dir, dirParts, name, key) {
     const prev = written.get(key)
     const base = [...dirParts, name].join('/')
@@ -136,38 +127,57 @@ export function useReceiveFolder(deps = {}) {
 
   async function receiveOne(f, myEpoch) {
     const key = keyOf(f)
-    let blob
     let name = f.name
+    let entry = null
     if (f.locked) {
-      const entry = await deps.prepareLocked(f)
+      entry = await deps.prepareLocked(f)
       name = entry.name
-      blob = await deps.decrypt(entry)
-    } else {
-      blob = await deps.fetchBlob(f.url)
     }
     if (myEpoch !== epoch) return
     const parts = Array.isArray(f.folder?.path) ? f.folder.path.map(sanitizeSegment) : []
     const safeName = sanitizeSegment(name)
     const dir = await dirOf(parts)
-    // 같은 이름에 내용이 똑같은 파일이 이미 있으면(내 폴더를 공유하면서 받는 경우 등) 복사본 "(1)" 을 만들지 않는다
-    if (await sameFileExists(dir, safeName, blob)) {
-      const same = [...parts, safeName].join('/')
-      written.set(key, same)
-      usedPaths.add(same)
-      return
+    const base = [...parts, safeName].join('/')
+    // 내가 쓴 파일이 아닌 같은 이름 파일이 이미 있으면: 크기가 같을 때만 받으면서 지문을 함께 계산해 두었다가
+    // 내용까지 같으면 복사본 "(1)" 을 남기지 않는다
+    let existingFp = null
+    const expected = entry ? entry.size : f.size
+    if (written.get(key) !== base && (await exists(dir, safeName))) {
+      try {
+        const existing = await (await dir.getFileHandle(safeName)).getFile()
+        if (existing.size === expected) existingFp = await computeFingerprint(existing)
+      } catch { existingFp = null }
     }
     const finalName = await chooseName(dir, parts, safeName, key)
     if (myEpoch !== epoch) return
+    const createdNew = !(await exists(dir, finalName))
     const handle = await dir.getFileHandle(finalName, { create: true })
     const w = await handle.createWritable()
-    try {
-      await w.write(blob)
-    } catch (e) {
+    const fper = existingFp ? createFingerprinter() : null
+    const sink = async (chunk) => {
+      if (myEpoch !== epoch) throw new Error('RECEIVE_STOPPED')
+      if (fper) await fper.push(chunk)
+      await w.write(chunk)
+    }
+    const discard = async () => {
       try { await w.abort?.() } catch { /* ignore */ }
+      if (createdNew) { try { await dir.removeEntry?.(finalName) } catch { /* ignore */ } }
+    }
+    try {
+      if (entry) await deps.decryptToWriter(entry, sink)
+      else await deps.fetchToWriter(f.url, sink)
+      if (fper && (await fper.digest()) === existingFp) {
+        await discard()
+        written.set(key, base)
+        usedPaths.add(base)
+        return
+      }
+    } catch (e) {
+      await discard()
       throw e
     }
-    if (myEpoch !== epoch) { try { await w.abort?.() } catch { /* ignore */ } return }
-    await w.close()
+    if (myEpoch !== epoch) { await discard(); return }
+    try { await w.close() } catch (e) { await discard(); throw e }
     const path = [...parts, finalName].join('/')
     written.set(key, path)
     usedPaths.add(path)
