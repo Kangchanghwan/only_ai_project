@@ -273,7 +273,7 @@
     "send3": "Tekst wpisany w polu wysyłasz przyciskiem „Udostępnij” lub skrótem Ctrl+Enter (⌘+Enter na Macu).",
     "send4": "Każdy plik może mieć do 5GB, a przesyłanie po przerwaniu połączenia jest wznawiane od miejsca, w którym się zatrzymało.",
     "send5": "Na iPhonie i iPadzie dodaj skrót, aby wysyłać prosto z przycisku Udostępnij w aplikacji Zdjęcia.",
-    "send6": "Udostępnianie całego folderu (eksperymentalne): w Chrome lub Edge na komputerze wybierz ▾ obok „Wybierz pliki” → „Udostępnij folder”, a pliki wkładane do tego folderu będą automatycznie wysyłane do urządzeń w tej samej sieci. Podfoldery są pokazane pogrupowane według ścieżki, a zamknięcie tej karty zatrzyma udostępnianie. Pliki, które już wysłano, można odebrać także po zamknięciu karty.",
+    "send6": "Udostępnianie całego folderu (eksperymentalne): w Chrome lub Edge na komputerze wybierz ▾ obok „Wybierz pliki” → „Udostępnij folder”, a pliki wkładane do tego folderu będą automatycznie wysyłane do urządzeń w pokoju tej samej sieci oraz w pokojach grupowych i 1:1. Podfoldery są pokazane pogrupowane według ścieżki, a zamknięcie tej karty zatrzyma udostępnianie. Pliki, które już wysłano, można odebrać także po zamknięciu karty.",
     "receiveTitle": "Odbieranie",
     "receive1": "Stuknij „Odbierz”, aby pobrać plik, i „Kopiuj”, aby skopiować tekst do schowka.",
     "receive2": "Jeśli plików jest kilka, zaznacz je i stuknij „Pobierz”, aby dostać jeden plik ZIP. Pliki większe niż 200MB są pobierane osobno.",

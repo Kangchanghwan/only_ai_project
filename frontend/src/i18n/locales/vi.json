@@ -292,7 +292,7 @@
     "more1": "Cài ứng dụng: mở thẳng từ màn hình chính, và chọn nó trong nút Chia sẻ của các ứng dụng khác để gửi tệp. Trên Android và PC (Chrome, Edge), dùng biểu tượng cài đặt ở thanh địa chỉ; trên iPhone (Safari), chạm vào nút Chia sẻ rồi chọn “Thêm vào Màn hình chính”.",
     "more2": "Thông báo khi có tệp đến: bật trong menu ⋯ để nhận thông báo về tệp và văn bản mới, kể cả khi tab đang chạy nền.",
     "more3": "Phím tắt: Ctrl+V dán để gửi · Ctrl+Enter gửi văn bản đã gõ · Ctrl+C sao chép một tệp đã chọn (dùng ⌘ thay cho Ctrl trên Mac)",
-    "send6": "Chia sẻ cả thư mục (thử nghiệm): trong Chrome hoặc Edge trên máy tính, chọn ▾ cạnh ‘Chọn tệp’ → ‘Chia sẻ thư mục’, các tệp bạn bỏ vào thư mục đó sẽ tự động được tải lên cho các thiết bị cùng mạng. Thư mục con hiển thị gom theo đường dẫn, và việc chia sẻ sẽ dừng khi bạn đóng tab này. Các tệp đã tải lên vẫn nhận được dù đã đóng tab."
+    "send6": "Chia sẻ cả thư mục (thử nghiệm): trong Chrome hoặc Edge trên máy tính, chọn ▾ cạnh ‘Chọn tệp’ → ‘Chia sẻ thư mục’, các tệp bạn bỏ vào thư mục đó sẽ tự động được tải lên cho các thiết bị trong phòng cùng mạng, phòng nhóm và phòng 1:1. Thư mục con hiển thị gom theo đường dẫn, và việc chia sẻ sẽ dừng khi bạn đóng tab này. Các tệp đã tải lên vẫn nhận được dù đã đóng tab."
   },
   "seo": {
     "title": "Clipboard online - chuyển file điện thoại sang máy tính",

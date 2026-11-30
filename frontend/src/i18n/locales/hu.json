@@ -273,7 +273,7 @@
     "send3": "A mezőbe írt szöveget a „Megosztás” gombbal vagy a Ctrl+Enter (Macen ⌘+Enter) billentyűvel küldheted el.",
     "send4": "Egy fájl legfeljebb 5GB lehet, és ha megszakad a kapcsolat, a feltöltés ott folytatódik, ahol abbamaradt.",
     "send5": "iPhone-on és iPaden add hozzá a parancsikont, hogy közvetlenül a Fotók app Megosztás gombjáról küldhess.",
-    "send6": "Teljes mappa megosztása (kísérleti): a számítógépen Chrome-ban vagy Edge-ben válaszd a „Fájlok kiválasztása” melletti ▾ → „Mappa megosztása” lehetőséget, és a mappába tett fájlok automatikusan feltöltődnek az azonos hálózaton lévő eszközöknek. Az almappák útvonal szerint csoportosítva jelennek meg, és a megosztás leáll, ha bezárod ezt a fület. A már feltöltött fájlok a fül bezárása után is letölthetők.",
+    "send6": "Teljes mappa megosztása (kísérleti): a számítógépen Chrome-ban vagy Edge-ben válaszd a „Fájlok kiválasztása” melletti ▾ → „Mappa megosztása” lehetőséget, és a mappába tett fájlok automatikusan feltöltődnek az azonos hálózati szoba, a csoportos szobák és az 1:1 szobák eszközeinek. Az almappák útvonal szerint csoportosítva jelennek meg, és a megosztás leáll, ha bezárod ezt a fület. A már feltöltött fájlok a fül bezárása után is letölthetők.",
     "receiveTitle": "Fogadás",
     "receive1": "Koppints a „Fogadás” gombra egy fájl letöltéséhez, és a „Másolás” gombra a szöveg vágólapra másolásához.",
     "receive2": "Több fájlnál jelöld be őket, és koppints a „Letöltés” gombra, így egyetlen ZIP-et kapsz. A 200MB-nál nagyobb fájlok külön töltődnek le.",

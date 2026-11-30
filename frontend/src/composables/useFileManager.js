@@ -10,6 +10,7 @@ import { lockedUpload } from '../services/lockedUploader.js'
 import { deleteLockedWithProof } from '../services/lockedDownloader.js'
 import { useLockState } from './useLockState.js'
 import { ctPartCount } from '../utils/lockCrypto.js'
+import { makeFolderEp, resolveFileFolders } from '../utils/privateFolder.js'
 import { perfNow, trackUploadPerf, trackUploadPerfFail } from '../utils/uploadPerf.js'
 
 /** 동시에 진행하는 업로드 수 (모바일 망·메모리 보호) */
@@ -182,7 +183,7 @@ export function useFileManager() {
       settled = await Promise.allSettled(
         ids.map(async (roomId) => {
           const result = await r2Service.loadFiles(roomId, options)
-          return { roomId, result }
+          return { roomId, result: await resolveListFolders(roomId, result) }
         })
       )
     } catch (err) {
@@ -564,7 +565,15 @@ export function useFileManager() {
       const startedAt = Date.now()
       const perfStart = perfNow()
       try {
+        // 그룹·1:1 방 폴더 공유: 경로를 방 열쇠로 잠가 함께 보낸다(업로드 전에 만든다). 너무 길면 낱개로 올린다
+        let ep = null
+        const fo = folderOf(file)
+        if (fo && lock?.encKey) {
+          const raw = typeof folderOption === 'function' ? folderOption(file) : folderOption
+          ep = await makeFolderEp(lock.encKey, fo.path, raw.root || fo.path[0])
+        }
         const res = await lockedUpload(roomId, file, lock, {
+          ...(ep ? { folder: { id: fo.id, ep } } : {}),
           signal: handle.controller.signal,
           onCommit: () => { handle.state = 'committed' },
           onProgress: ({ encPercent, upPercent }) => onProgress?.(file, upPercent, { locked: true, encPercent })
@@ -581,9 +590,10 @@ export function useFileManager() {
           originalName: file.name,
           deleteKey: res.deleteKey,
           size: res.size,
-          created: new Date().toISOString()
+          created: new Date().toISOString(),
+          ...(ep ? { ep } : {})
         }
-        addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId })
+        addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId, ...(ep ? folderForList(file) : {}) })
         outcomes.set(file, { result })
         onComplete?.(file, result)
         return result
@@ -725,7 +735,7 @@ export function useFileManager() {
             ...options,
             continuationToken: roomTokens.value.get(roomId)
           })
-          return { roomId, result }
+          return { roomId, result: await resolveListFolders(roomId, result) }
         })
       )
     } catch (err) {
@@ -836,6 +846,15 @@ export function useFileManager() {
     return true
   }
 
+  /** 그룹·1:1 방의 암호화 folder 를 풀어 주는 함수 (roomId) => CryptoKey|null. App 이 방 열쇠를 넘긴다 */
+  let folderKeyOf = null
+  function setFolderKeyResolver(fn) { folderKeyOf = typeof fn === 'function' ? fn : null }
+  async function resolveListFolders(roomId, result) {
+    if (!result || !Array.isArray(result.files)) return result
+    const files = await resolveFileFolders(result.files, () => (folderKeyOf ? folderKeyOf(roomId) : null))
+    return files === result.files ? result : { ...result, files }
+  }
+
   /** 폴더 공유 상태(live/offline)를 그 folder.id 의 모든 파일에 반영. 바뀐 파일이 있으면 true */
   function setFolderStatus(folderId, status) {
     let changed = false
@@ -850,6 +869,7 @@ export function useFileManager() {
 
   return {
     setFolderStatus,
+    setFolderKeyResolver,
     /**
      * @property {import('vue').Readonly<Array>} files
      * 병합된 파일 목록 (읽기 전용). 각 파일은 roomId를 보유한다.

@@ -276,7 +276,7 @@
     "send3": "Text you type in the box is sent with 'Share' or Ctrl+Enter (⌘+Enter on Mac).",
     "send4": "Each file can be up to 5GB, and uploads continue where they left off if the connection drops.",
     "send5": "On iPhone and iPad, add the shortcut to send straight from the Share button in the Photos app.",
-    "send6": "Share a whole folder (experimental): In Chrome or Edge on a PC, choose ▾ next to 'Choose files' → 'Share folder', and files you put in that folder are uploaded automatically for devices on the same network. Subfolders appear grouped by path, and sharing stops when you close this tab. Files already uploaded can still be received after the tab is closed.",
+    "send6": "Share a whole folder (experimental): In Chrome or Edge on a PC, choose ▾ next to 'Choose files' → 'Share folder', and files you put in that folder are uploaded automatically for devices in the same-network room, group rooms, and 1:1 rooms. Subfolders appear grouped by path, and sharing stops when you close this tab. Files already uploaded can still be received after the tab is closed.",
     "receiveTitle": "Receive",
     "receive1": "Tap 'Receive' to download a file, and 'Copy' to copy text to the clipboard.",
     "receive2": "For several files, check them and tap 'Download' to get one ZIP. Files over 200MB are downloaded separately.",

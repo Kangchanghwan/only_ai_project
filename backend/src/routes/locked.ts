@@ -5,6 +5,7 @@ import { deleteUploader } from '../utils/uploaderStore';
 import { quotaKeyFromRequest } from '../utils/dailyQuota';
 import { LOCK_RECORD_SIZE, LOCK_VERSION, isLockId, isVerifier, isDeleteKey } from '../utils/lockFormat';
 import { unlockRemaining } from '../utils/unlockLimiter';
+import { removeFolderFile } from '../utils/folderStore';
 import { checkVerifier, hashMatches } from '../utils/lockProof';
 
 /** 다운로드 URL 유효 시간(초). 새어도 암호문뿐이지만 짧게 둔다 */
@@ -141,6 +142,7 @@ export function registerLockedRoutes(app: Express, roomAuthFromBody: RequestHand
 
             await r2.deleteLockedFile(roomId, id);
             deleteUploader(roomId, id);
+            removeFolderFile(roomId, id);
             res.json({ success: true });
         } catch (error) {
             logger.error('[API] 잠긴 파일 삭제 오류:', error);
