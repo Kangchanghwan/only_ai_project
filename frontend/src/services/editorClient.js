@@ -118,5 +118,11 @@ export function createEditorClient({ getWindow, origin, timeouts = {}, win = win
     markSaved: () => call('markSaved'),
     state: () => call('state'),
     setTheme: (theme) => call('setTheme', { theme }),
+    /** 편집기가 보낸 요청 이벤트(예: shareText {id})에 대한 응답: { cbEdit:1, event:'<event>Result', id, ok } */
+    reply(event, id, ok) {
+      const frameWin = destroyed ? null : getWindow()
+      if (!frameWin) return false
+      try { frameWin.postMessage({ cbEdit: 1, event: `${event}Result`, id, ok: !!ok }, targetOrigin); return true } catch { return false }
+    },
   }
 }

@@ -136,3 +136,18 @@ describe('saveAs (다른 이름으로 방에 저장)', () => {
     expect(upload.mock.calls[0][2]).toBeUndefined()
   })
 })
+
+describe('hooks.shareText', () => {
+  const mk = (shareText) => createEditRoomHooks({ lockState: { nameFor: () => null, keyFor: () => null }, files: () => [], upload: vi.fn(), remove: vi.fn(), shareText })
+  it('주입된 shareText 로 trim 한 텍스트와 scope 를 넘긴다', async () => {
+    const fn = vi.fn(async () => true)
+    expect(await mk(fn).shareText('  hi \n', 'prv:r1')).toBe(true)
+    expect(fn).toHaveBeenCalledWith('hi', 'prv:r1')
+  })
+  it('빈 텍스트·주입 없음·실패·예외는 false', async () => {
+    expect(await mk(vi.fn()).shareText('  ', 's')).toBe(false)
+    expect(await mk(undefined).shareText('a', 's')).toBe(false)
+    expect(await mk(vi.fn(async () => false)).shareText('a', 's')).toBe(false)
+    expect(await mk(vi.fn(async () => { throw new Error('x') })).shareText('a', 's')).toBe(false)
+  })
+})

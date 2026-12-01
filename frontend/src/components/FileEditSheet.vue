@@ -143,6 +143,12 @@ function setup() {
     client.on('progress', (d) => { const p = Number(d?.pct); progressPct.value = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; working.value = !busy.value || progressPct.value !== 100 ? true : working.value }),
     client.on('dirty', (d) => { dirty.value = !!d?.dirty }),
     client.on('saveRequest', () => { if (phase.value === 'ready') uploadToRoom() }), // 편집기 안 Ctrl/Cmd+S = 덮어쓰기 저장
+    client.on('shareText', async (d) => { // OCR 결과를 방에 텍스트로 보낸다. 결과를 편집기에 돌려준다
+      let ok = false
+      try { ok = !!(await props.hooks.shareText?.(String(d?.text ?? ''), props.scope)) } catch { ok = false }
+      if (ok) trackEvent('media_edit_save', { tool: 'ocr', method: 'text' })
+      client?.reply?.('shareText', d?.id, ok)
+    }),
     client.on('error', () => { fail(s.value.engineDown) }),
   )
   boot()

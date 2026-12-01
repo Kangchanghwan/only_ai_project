@@ -104,4 +104,8 @@ describe('editorClient', () => {
     await expect(p).rejects.toBeInstanceOf(EditorError)
     expect(fakeWin.removeEventListener).toHaveBeenCalled()
   })
+  it('reply 는 편집기 출처로 {cbEdit:1,event:<이름>Result,id,ok} 를 보낸다', () => {
+    expect(client.reply('shareText', 'q1', true)).toBe(true)
+    expect(frameWin.postMessage).toHaveBeenLastCalledWith({ cbEdit: 1, event: 'shareTextResult', id: 'q1', ok: true }, ORIGIN)
+  })
 })

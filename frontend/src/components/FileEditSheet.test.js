@@ -19,6 +19,7 @@ function fakeClientFactory(opts = {}) {
     open: vi.fn(async (name, buf) => { c.calls.push(['open', name, buf.byteLength]); if (opts.openFail) throw new Error('x'); return {} }),
     export: vi.fn(async (fmt) => { c.calls.push(['export', fmt]); return { bytes: new ArrayBuffer(4), ext: opts.ext || 'docx', mime: 'application/octet-stream' } }),
     markSaved: vi.fn(async () => ({})),
+    reply: vi.fn(() => true),
     setTheme: vi.fn(async () => ({})),
     destroy: vi.fn(),
   }
@@ -26,11 +27,12 @@ function fakeClientFactory(opts = {}) {
 }
 
 let wrapper, client
-async function mountSheet({ file = { name: 'a.docx', roomId: 'r1', size: 100 }, upload, replace, client: cl, getBytes, add, tool } = {}) {
+async function mountSheet({ shareText, file = { name: 'a.docx', roomId: 'r1', size: 100 }, upload, replace, client: cl, getBytes, add, tool } = {}) {
   client = cl || fakeClientFactory()
   const hooks = {
     maxBytes: 5 * 1024 ** 3,
     getBytes: getBytes || vi.fn(async () => ({ name: file.name, bytes: new ArrayBuffer(10) })),
+    ...(shareText ? { shareText } : {}),
     add: add || vi.fn(async () => ({ ok: true })),
     replace: replace || vi.fn(async (cur, f, scope) => ({ ok: await (upload || (async () => true))(f, scope), next: cur, removed: true })),
   }
@@ -40,6 +42,23 @@ async function mountSheet({ file = { name: 'a.docx', roomId: 'r1', size: 100 }, 
 }
 beforeEach(() => { if (typeof window.confirm !== 'function') window.confirm = () => true; if (typeof window.prompt !== 'function') window.prompt = () => null; if (window.happyDOM?.settings) window.happyDOM.settings.disableIframePageLoading = true }) // 시험 중 실제 편집기 주소로 요청이 나가지 않게
 afterEach(() => { wrapper?.unmount(); vi.restoreAllMocks() })
+
+describe('FileEditSheet shareText', () => {
+  it('shareText 이벤트를 hooks.shareText(text, scope) 로 넘기고 결과를 편집기에 돌려준다', async () => {
+    const shareText = vi.fn(async () => true)
+    await mountSheet({ shareText, tool: 'photo', file: { name: 'a.png', roomId: 'r1', size: 1 } })
+    client.emit('shareText', { id: 'q1', text: '안녕' })
+    await flushPromises()
+    expect(shareText).toHaveBeenCalledWith('안녕', 'ip')
+    expect(client.reply).toHaveBeenCalledWith('shareText', 'q1', true)
+  })
+  it('실패하거나 예외면 ok:false', async () => {
+    await mountSheet({ shareText: vi.fn(async () => { throw new Error('x') }), tool: 'photo', file: { name: 'a.png', roomId: 'r1', size: 1 } })
+    client.emit('shareText', { id: 'q2', text: 'a' })
+    await flushPromises()
+    expect(client.reply).toHaveBeenCalledWith('shareText', 'q2', false)
+  })
+})
 
 describe('FileEditSheet', () => {
   it('iframe 주소·allow, 로딩 문구(오피스는 처음 한 번 안내), open 뒤 ready 상태', async () => {

@@ -1061,6 +1061,7 @@ function makeEditHooks(createEditRoomHooks) {
     upload: (f, scope, lock) => uploadFiles([f], scope, lock),
     remove: async (f) => { await fileManager.deleteFile(f.roomId, f.name); publishFileDeleted(f) },
     isPrivate: (scope) => isPrivateScope(scope),
+    shareText: (text, scope) => handleAddText(text, scope),
   })
 }
 

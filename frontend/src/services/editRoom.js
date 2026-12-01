@@ -16,7 +16,7 @@ export async function lockFromKeyring(lockState, salt) {
   return { salt, encKey: entry.encKey, verifier: entry.verifier, vh }
 }
 
-export function createEditRoomHooks({ lockState, files, upload, remove, isPrivate = () => false, lockedMeta = (roomId, id) => r2Service.lockedMeta(roomId, id) }) {
+export function createEditRoomHooks({ lockState, files, upload, remove, shareText, isPrivate = () => false, lockedMeta = (roomId, id) => r2Service.lockedMeta(roomId, id) }) {
   const realName = (f) => (f.locked ? lockState.nameFor(f.roomId, f.name) : f.name)
   return {
     maxBytes: (import.meta.env.VITE_MAX_FILE_SIZE_MB || 5120) * 1024 * 1024,
@@ -93,6 +93,13 @@ export function createEditRoomHooks({ lockState, files, upload, remove, isPrivat
       }
       const ok = await upload(file, scope, lock)
       return ok ? { ok: true } : { ok: false }
+    },
+    /** 텍스트를 방에 텍스트 항목으로 공유한다 (OCR 결과). 반환: boolean */
+    async shareText(text, scope) {
+      if (typeof shareText !== 'function') return false
+      const t = String(text ?? '').trim()
+      if (!t) return false
+      try { return !!(await shareText(t, scope)) } catch { return false }
     },
     async getBytes(file) {
       if (file.locked) {
