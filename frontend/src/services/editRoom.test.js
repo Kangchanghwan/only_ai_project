@@ -113,3 +113,26 @@ describe('editRoom.add (새 파일로 올리기)', () => {
     expect(await b.hooks.add(null, mk('x.png', null), 'ip')).toEqual({ ok: false })
   })
 })
+describe('saveAs (다른 이름으로 방에 저장)', () => {
+  it('원본은 지우지 않고, 같은 이름이 있으면 번호를 붙여 새 파일로 올린다', async () => {
+    const files = [{ roomId: 'r1', name: 'a.docx' }, { roomId: 'r1', name: 'a_수정.docx' }]
+    const upload = vi.fn(async (f) => { files.push({ roomId: 'r1', name: f.name }); return true })
+    const remove = vi.fn()
+    const hooks = createEditRoomHooks({ lockState: { nameFor: () => null, keyFor: () => null }, files: () => files, upload, remove })
+    const r = await hooks.saveAs(files[0], new File(['x'], 'a_수정.docx'), 'ip')
+    expect(r.ok).toBe(true)
+    expect(r.name).toBe('a_수정_2.docx')
+    expect(upload.mock.calls[0][0].name).toBe('a_수정_2.docx')
+    expect(upload.mock.calls[0][2]).toBe(false)
+    expect(remove).not.toHaveBeenCalled()
+    expect(r.next.name).toBe('a_수정_2.docx')
+  })
+  it('1:1/그룹 방은 방 키(lock undefined)로 올린다', async () => {
+    const files = [{ roomId: 'prv-g-1', name: 'ID1', locked: true }]
+    const upload = vi.fn(async () => true)
+    const hooks = createEditRoomHooks({ lockState: { nameFor: () => 'a.hwp', keyFor: () => null }, files: () => files, upload, remove: vi.fn(), isPrivate: (s) => s.startsWith('prv:') })
+    const r = await hooks.saveAs(files[0], new File(['x'], 'b.hwp'), 'prv:prv-g-1')
+    expect(r.ok).toBe(true)
+    expect(upload.mock.calls[0][2]).toBeUndefined()
+  })
+})

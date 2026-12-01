@@ -9,7 +9,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useTheme } from '../composables/useTheme'
-import { editorKindOf, mediaToolOf, markMediaEditSeen, extOf, baseNameOf, savedName } from '../utils/editTarget'
+import { editorKindOf, mediaToolOf, markMediaEditSeen, extOf, baseNameOf, savedName, storedNameOf } from '../utils/editTarget'
 import { createEditorClient } from '../services/editorClient'
 import { isPhone } from '../utils/isPhone'
 import { trackEvent } from '../utils/analytics'
@@ -21,6 +21,7 @@ const props = defineProps({
   scope: { type: String, default: null },
   // { maxBytes, getBytes(file)=>{name,bytes},
   //   replace(current, File, scope)=>Promise<{ ok, next, removed }>  원본 자리에 덮어쓴다 (hwp·office),
+  //   saveAs(current, File, scope)=>Promise<{ ok, next, name }>  다른 이름으로 새 파일 (hwp·office),
   //   add(current|null, File, scope)=>Promise<{ ok }>  원본은 두고 새 파일로 올린다 (사진·영상·사인) } (src/services/editRoom.js)
   hooks: { type: Object, required: true },
   // 잠긴 파일은 복호화 전에는 이름을 모르므로, 방에서 알고 있는 원래 이름을 힌트로 받는다
@@ -34,8 +35,8 @@ const MAX_EDIT_BYTES = 200 * 1024 * 1024 // 브라우저 메모리 보호
 const MAX_VIDEO_BYTES = 500 * 1024 * 1024
 const MEDIA_EXPORT_TIMEOUT = 10 * 60 * 1000 // 영상 변환은 오래 걸린다
 const STR = {
-  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: '파일이 커서 이 화면에서 수정할 수 없어요', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인' },
-  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: 'This file is too large to edit on this screen', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature' },
+  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: '파일이 커서 이 화면에서 수정할 수 없어요', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', saveAs2: '다른 이름으로 방에 저장', askName: '방에 저장할 새 파일 이름', copySuffix: '_수정', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인' },
+  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: 'This file is too large to edit on this screen', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', saveAs2: 'Save to room as…', askName: 'New file name to save in the room', copySuffix: '_edited', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature' },
 }
 const i18n = useI18n()
 const s = computed(() => (String(i18n.locale?.value ?? '').startsWith('ko') ? STR.ko : STR.en))
@@ -210,6 +211,40 @@ async function addToRoom() {
   }
 }
 
+async function saveAsToRoom() {
+  if (busy.value) return
+  menuOpen.value = false
+  let out
+  busy.value = true
+  try { out = await exportDoc(undefined) } catch { setMsg(s.value.exfail); busy.value = false; return }
+  busy.value = false
+  const ext = out.ext || extOf(name.value)
+  const typed = window.prompt(s.value.askName, `${baseNameOf(name.value)}${s.value.copySuffix}.${ext}`)
+  if (typed == null || !String(typed).trim()) return
+  const typedBase = String(typed).trim().replace(new RegExp(`\\.${ext}$`, 'i'), '')
+  const up = storedNameOf(`${typedBase}.${ext}`)
+  busy.value = true
+  setMsg(s.value.upping)
+  try {
+    const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
+    if (f.size > props.hooks.maxBytes) { setMsg(s.value.upfail); return }
+    const r = await props.hooks.saveAs(current, f, props.scope)
+    if (r && r.ok) {
+      // 이후 덮어쓰기는 새로 만든 파일을 대상으로 한다
+      if (r.next) current = r.next
+      name.value = r.name || up
+      setMsg(s.value.upok + (r.name || up))
+      try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
+    } else {
+      setMsg(r && r.code === 'LOCK' ? s.value.lockOff : s.value.upfail)
+    }
+  } catch {
+    setMsg(s.value.upfail)
+  } finally {
+    busy.value = false
+  }
+}
+
 async function uploadToRoom() {
   if (isMedia) return addToRoom()
   if (busy.value) return
@@ -313,6 +348,7 @@ onBeforeUnmount(() => {
       </div>
       <div v-if="menuOpen" class="fe-menu" role="menu" data-testid="edit-menu">
         <button type="button" role="menuitem" class="fe-primary-item" data-testid="edit-upload" :disabled="busy" @click="uploadToRoom">{{ isMedia ? s.upNew : s.up }}</button>
+        <button v-if="!isMedia" type="button" role="menuitem" data-testid="edit-saveas" :disabled="busy" @click="saveAsToRoom">{{ s.saveAs2 }}</button>
         <button v-for="it in downloadItems" :key="it.key" type="button" role="menuitem" :data-testid="'edit-dl-' + it.key" :disabled="busy" @click="downloadAs(it.format)">{{ it.label }}</button>
       </div>
     </div>

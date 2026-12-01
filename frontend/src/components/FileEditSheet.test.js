@@ -38,7 +38,7 @@ async function mountSheet({ file = { name: 'a.docx', roomId: 'r1', size: 100 }, 
   await flushPromises()
   return hooks
 }
-beforeEach(() => { if (typeof window.confirm !== 'function') window.confirm = () => true; if (window.happyDOM?.settings) window.happyDOM.settings.disableIframePageLoading = true }) // 시험 중 실제 편집기 주소로 요청이 나가지 않게
+beforeEach(() => { if (typeof window.confirm !== 'function') window.confirm = () => true; if (typeof window.prompt !== 'function') window.prompt = () => null; if (window.happyDOM?.settings) window.happyDOM.settings.disableIframePageLoading = true }) // 시험 중 실제 편집기 주소로 요청이 나가지 않게
 afterEach(() => { wrapper?.unmount(); vi.restoreAllMocks() })
 
 describe('FileEditSheet', () => {
@@ -87,6 +87,24 @@ describe('FileEditSheet', () => {
     expect(wrapper.find('[data-testid=edit-dirty]').exists()).toBe(false)
     expect(wrapper.get('[data-testid=edit-msg]').text()).toContain('저장했습니다: a.docx')
   })
+  it('다른 이름으로 방에 저장: 이름을 묻고 saveAs → 이후 덮어쓰기는 새 파일 대상', async () => {
+    const file = { name: 'a.docx', roomId: 'r1', size: 100 }
+    const hooks = await mountSheet({ file })
+    const nf = { name: 'b.docx', roomId: 'r1' }
+    hooks.saveAs = vi.fn(async () => ({ ok: true, name: 'b.docx', next: nf }))
+    const ask = vi.spyOn(window, 'prompt').mockReturnValue('b.docx')
+    await wrapper.get('[data-testid=edit-save]').trigger('click')
+    await wrapper.get('[data-testid=edit-saveas]').trigger('click')
+    await flushPromises()
+    expect(ask.mock.calls[0][1]).toBe('a_수정.docx')
+    expect(hooks.saveAs.mock.calls[0][1].name).toBe('b.docx')
+    expect(hooks.replace).not.toHaveBeenCalled()
+    expect(wrapper.get('[data-testid=edit-msg]').text()).toContain('저장했습니다: b.docx')
+    await wrapper.get('[data-testid=edit-save]').trigger('click')
+    await wrapper.get('[data-testid=edit-upload]').trigger('click')
+    await flushPromises()
+    expect(hooks.replace.mock.calls[0][0]).toEqual(nf)
+  })
   it('두 번째 저장은 첫 저장이 돌려준 새 항목을 원본으로 쓴다', async () => {
     const next = { name: 'LOCKID2', roomId: 'r1', locked: true }
     const replace = vi.fn(async () => ({ ok: true, next, removed: true }))
@@ -132,7 +150,7 @@ describe('FileEditSheet', () => {
     await mountSheet({ file: { name: 'a.hwpx', roomId: 'r1', size: 1 } })
     await wrapper.get('[data-testid=edit-save]').trigger('click')
     const items = wrapper.findAll('[role=menuitem]').map((w) => w.text())
-    expect(items).toEqual(['저장 (원본 덮어쓰기)', 'HWPX로 내려받기', 'HWP로 내려받기'])
+    expect(items).toEqual(['저장 (원본 덮어쓰기)', '다른 이름으로 방에 저장', 'HWPX로 내려받기', 'HWP로 내려받기'])
     URL.createObjectURL = vi.fn(() => 'blob:x'); URL.revokeObjectURL = vi.fn()
     await wrapper.get('[data-testid=edit-dl-hwp]').trigger('click')
     await flushPromises()
@@ -141,7 +159,7 @@ describe('FileEditSheet', () => {
   it('오피스 저장 메뉴는 내려받기 하나', async () => {
     await mountSheet()
     await wrapper.get('[data-testid=edit-save]').trigger('click')
-    expect(wrapper.findAll('[role=menuitem]').map((w) => w.text())).toEqual(['저장 (원본 덮어쓰기)', '내려받기'])
+    expect(wrapper.findAll('[role=menuitem]').map((w) => w.text())).toEqual(['저장 (원본 덮어쓰기)', '다른 이름으로 방에 저장', '내려받기'])
   })
   it('편집기의 saveRequest(Ctrl+S) 가 오면 바로 덮어쓰기 저장한다', async () => {
     const replace = vi.fn(async (c) => ({ ok: true, next: c, removed: true }))

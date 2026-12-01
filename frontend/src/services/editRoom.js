@@ -53,6 +53,35 @@ export function createEditRoomHooks({ lockState, files, upload, remove, isPrivat
      * current 가 없으면(사인) 현재 범위로 올린다: 범위 규칙(1:1/그룹은 방 키 잠금, 그 외 평문)을 따른다.
      * 반환: { ok } 또는 { ok:false, code:'LOCK' }
      */
+    /**
+     * 다른 이름으로 방에 새 파일로 저장 (한글·오피스). 원본은 그대로 두고 잠금 규칙은 replace 와 같다.
+     * 같은 방에 같은 저장 이름이 있으면 덮어쓰지 않게 "이름_2.ext" 처럼 번호를 붙인다.
+     * 반환: { ok, next, name } 또는 { ok:false, code:'LOCK' }
+     */
+    async saveAs(current, file, scope) {
+      let lock = false
+      if (isPrivate(scope)) lock = undefined
+      else if (current.locked) {
+        let meta = null
+        try { meta = await lockedMeta(current.roomId, current.name) } catch { meta = null }
+        lock = await lockFromKeyring(lockState, meta && meta.salt)
+        if (!lock) return { ok: false, code: 'LOCK' }
+      }
+      const inRoom = files().filter((f) => f.roomId === current.roomId)
+      const taken = new Set(inRoom.map((f) => storedNameOf(realName(f) || '').toLowerCase()))
+      const want = storedNameOf(file.name)
+      const dot = want.lastIndexOf('.')
+      const base = dot > 0 ? want.slice(0, dot) : want
+      const ext = dot > 0 ? want.slice(dot) : ''
+      let finalName = want
+      for (let n = 2; taken.has(finalName.toLowerCase()); n++) finalName = storedNameOf(`${base}_${n}${ext}`)
+      const upFile = finalName === file.name ? file : new File([file], finalName, { type: file.type })
+      const before = new Set(inRoom.map((f) => f.name))
+      const ok = await upload(upFile, scope, lock)
+      if (!ok) return { ok: false }
+      const added = files().find((f) => f.roomId === current.roomId && !before.has(f.name) && storedNameOf(realName(f) || '') === finalName)
+      return { ok: true, name: finalName, next: added || { ...current, name: finalName, locked: !!current.locked } }
+    },
     async add(current, file, scope) {
       let lock = false
       if (isPrivate(scope)) lock = undefined
