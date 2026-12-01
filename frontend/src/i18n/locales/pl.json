@@ -295,9 +295,9 @@
     "more2": "Powiadomienia o nowych plikach: włącz je w menu ⋯, aby dostawać powiadomienia o nowych plikach i tekście, nawet gdy karta jest w tle.",
     "more3": "Skróty: Ctrl+V wklej, aby wysłać · Ctrl+Enter wyślij wpisany tekst · Ctrl+C skopiuj jeden zaznaczony plik (na Macu ⌘ zamiast Ctrl)",
     "editTitle": "Edytuj zaraz po wysłaniu",
-    "edit1": "Otwórz menu ⋯ pliku w pokoju i wybierz Edytuj. Przy zapisie możesz nadpisać oryginał albo zapisać w pokoju pod inną nazwą.",
-    "edit2": "Pliki Hangul (hwp, hwpx) i Office (docx, xlsx, pptx, doc, xls, ppt, pdf) oraz wideo (mp4, mov, webm, m4v) edytujesz tylko na komputerze. W wideo możesz zmienić format, przyciąć i zmniejszyć rozmiar.",
-    "edit3": "Zdjęcia (jpg, png, webp) możesz zmniejszyć, pozbawić lokalizacji lub zamazać mozaiką na komputerze i telefonie. Podpis działa też na telefonie przez przycisk pióra obok narzędzi wysyłania; kopiowanie tekstu ze zdjęcia (OCR) tylko na komputerze."
+    "edit1": "Otwórz menu ⋯ pliku w pokoju i wybierz Edytuj. Pliki Hangul i Office zapisujesz, nadpisując oryginał albo zapisując w pokoju pod inną nazwą. Zdjęcia i filmy zapisujesz z menu Zapisz jako nowy plik w pokoju albo pobierasz; oryginał nie jest nadpisywany.",
+    "edit2": "Pliki Hangul (hwp, hwpx) i Office (docx, xlsx, pptx, doc, xls, ppt, pdf) oraz wideo (mp4, mov, webm, m4v) edytujesz tylko na komputerze. W wideo możesz zmienić format, przyciąć i zmienić rozmiar.",
+    "edit3": "Zdjęcia (jpg, png, webp) możesz skompresować lub przekonwertować, by zajmowały mniej miejsca, pozbawić lokalizacji lub zamazać mozaiką na komputerze i telefonie. Dokument do PDF i OCR (kopiowanie tekstu ze zdjęcia) tylko na komputerze. Podpis działa też na telefonie przez przycisk pióra obok narzędzi wysyłania."
   },
   "seo": {
     "title": "Schowek online między telefonem a PC",

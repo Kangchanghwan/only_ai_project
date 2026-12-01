@@ -295,9 +295,9 @@
     "more2": "Alertes d’arrivée : activez-les dans le menu ⋯ pour être prévenu des nouveaux fichiers et textes même quand l’onglet est en arrière-plan.",
     "more3": "Raccourcis : Ctrl+V coller pour envoyer · Ctrl+Entrée envoyer le texte saisi · Ctrl+C copier un fichier sélectionné (⌘ au lieu de Ctrl sur Mac)",
     "editTitle": "Modifier juste après l'envoi",
-    "edit1": "Ouvrez le menu ⋯ d'un fichier de la salle et choisissez Modifier. À l'enregistrement, vous pouvez écraser l'original ou l'enregistrer dans la salle sous un autre nom.",
-    "edit2": "Les fichiers Hangul (hwp, hwpx) et Office (docx, xlsx, pptx, doc, xls, ppt, pdf) ainsi que les vidéos (mp4, mov, webm, m4v) ne se modifient que sur PC. Pour les vidéos : conversion de format, découpe et réduction de taille.",
-    "edit3": "Les photos (jpg, png, webp) se réduisent, perdent leur géolocalisation ou se floutent en mosaïque sur PC comme sur téléphone. La signature marche aussi sur téléphone avec le bouton stylo près des outils d'envoi ; copier le texte d'une photo (OCR) n'est possible que sur PC.",
+    "edit1": "Ouvrez le menu ⋯ d'un fichier de la salle et choisissez Modifier. Les fichiers Hangul et Office s'enregistrent en écrasant l'original ou dans la salle sous un autre nom. Les photos et vidéos s'enregistrent depuis le menu Enregistrer, en nouveau fichier dans la salle, ou se téléchargent ; l'original n'est pas écrasé.",
+    "edit2": "Les fichiers Hangul (hwp, hwpx) et Office (docx, xlsx, pptx, doc, xls, ppt, pdf) ainsi que les vidéos (mp4, mov, webm, m4v) ne se modifient que sur PC. Pour les vidéos : conversion de format, découpe et redimensionnement.",
+    "edit3": "Les photos (jpg, png, webp) peuvent être compressées ou converties pour alléger le fichier, privées de leur géolocalisation ou floutées en mosaïque sur PC comme sur téléphone. Document en PDF et OCR (copier le texte d'une photo) : PC uniquement. La signature marche aussi sur téléphone avec le bouton stylo près des outils d'envoi.",
     "send6": "Partager un dossier entier : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils de la salle du même réseau, des salles de groupe et des salles 1:1. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture."
   },
   "seo": {

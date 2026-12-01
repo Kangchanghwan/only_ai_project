@@ -650,7 +650,7 @@ Source: https://www.clipboardapp.org/guide/iphone-to-windows-photo-transfer.html
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 용량 줄이기, 위치정보 지우기, 모자이크를 바로 할 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 '압축·변환'(용량 줄이기), '위치 정보', '모자이크' 탭을 쓸 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 되고, '저장 ▾'의 '방에 새 파일로 올리기' 또는 '내려받기'로 저장합니다. 원본을 덮어쓰지는 않습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -695,7 +695,7 @@ PC방이나 회사 공용 PC에서 사진 한 장, 문서 하나를 꺼내려고
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 되고, 저장은 원본 덮어쓰기 또는 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1121,7 +1121,7 @@ Source: https://www.clipboardapp.org/guide/galaxy-photo-to-pc-transfer.html
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 용량 줄이기, 위치정보 지우기, 모자이크를 바로 할 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 '압축·변환'(용량 줄이기), '위치 정보', '모자이크' 탭을 쓸 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 되고, '저장 ▾'의 '방에 새 파일로 올리기' 또는 '내려받기'로 저장합니다. 원본을 덮어쓰지는 않습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1218,7 +1218,7 @@ Source: https://www.clipboardapp.org/guide/office-pc-file-transfer-without-messe
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 되고, 저장은 원본 덮어쓰기 또는 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1262,7 +1262,7 @@ Source: https://www.clipboardapp.org/guide/phone-video-to-pc-transfer.html
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 영상(mp4, mov, webm, m4v)은 ⋯ 메뉴의 '수정'에서 형식 변환, 자르기, 크기 줄이기를 할 수 있습니다. 영상 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 영상(mp4, mov, webm, m4v)은 ⋯ 메뉴의 '수정'에서 형식 변환, 자르기, 크기 조절을 할 수 있습니다. 영상 수정은 PC에서만 되고, '저장 ▾'의 '방에 새 파일로 올리기' 또는 '내려받기'로 저장합니다. 원본을 덮어쓰지는 않습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1309,7 +1309,7 @@ Source: https://www.clipboardapp.org/guide/iphone-video-to-pc-transfer.html
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 영상(mp4, mov, webm, m4v)은 ⋯ 메뉴의 '수정'에서 형식 변환, 자르기, 크기 줄이기를 할 수 있습니다. 영상 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 영상(mp4, mov, webm, m4v)은 ⋯ 메뉴의 '수정'에서 형식 변환, 자르기, 크기 조절을 할 수 있습니다. 영상 수정은 PC에서만 되고, '저장 ▾'의 '방에 새 파일로 올리기' 또는 '내려받기'로 저장합니다. 원본을 덮어쓰지는 않습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1445,7 +1445,7 @@ PC가 아니라 아이폰과 갤럭시 두 대 사이에서 사진과 동영상�
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 용량 줄이기, 위치정보 지우기, 모자이크를 바로 할 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 '압축·변환'(용량 줄이기), '위치 정보', '모자이크' 탭을 쓸 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 되고, '저장 ▾'의 '방에 새 파일로 올리기' 또는 '내려받기'로 저장합니다. 원본을 덮어쓰지는 않습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1695,6 +1695,174 @@ QR과 그 주소에는 그 파일 하나의 열쇠가 들어 있어서, 가진 �
 ### 잠긴 파일은 얼마나 보관되나요?
 
 일반 파일과 같습니다. 모든 기기가 페이지를 나가면 곧 삭제되고, 접속 중이어도 최대 약 1일이 지나면 정리됩니다. 받는 쪽은 미루지 말고 바로 풀어서 저장하세요.
+
+[지금 바로 써보기](https://www.clipboardapp.org/)
+
+---
+
+Source: https://www.clipboardapp.org/guide/photo-size-reduce.html
+
+# 사진 용량 줄이기, 폰 사진을 PC로 보내면서 압축·변환하는 법
+
+폰으로 찍은 사진은 한 장이 몇 MB씩 나가서, 사이트 첨부 한도나 메일 용량에 걸리는 일이 잦습니다. 줄이려고 따로 앱을 깔거나 사진을 메신저로 돌려 보내면 화질도 마음대로 정해지지 않습니다.
+
+Clipboard Share는 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 '압축·변환' 탭이 열립니다. 목표 크기와 긴 변, 파일 형식을 고르고 새 파일로 저장하는 순서라서, PC로 옮기는 김에 용량까지 줄일 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다.
+
+## 이럴 때 쓰세요
+- 사이트 첨부 용량 한도에 걸린 사진을 줄여서 올려야 할 때
+- 메일로 사진 여러 장을 보내야 해서 한 장씩 가볍게 만들고 싶을 때
+- HEIC 같은 형식을 JPG나 WEBP로 바꿔서 윈도우에서 열고 싶을 때
+
+## 방법
+- **사진 보내기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 폰에서 '파일 업로드' 카드를 눌러 용량을 줄일 사진을 고르면 PC 화면에 올라옵니다.
+- **수정 열기.** 사진 파일의 ⋯ 메뉴에서 '수정'을 누릅니다. 편집 화면이 열리면 '압축·변환' 탭을 고릅니다. 같은 방법으로 폰 화면에서도 열 수 있습니다.
+- **목표 정하기.** 목표 크기(예: 10MB, 25MB)나 긴 변 길이(예: 2048, 1280)를 고르고, 필요하면 JPG, WEBP, AVIF 같은 파일 형식을 바꿉니다. 첨부할 곳의 한도에 맞춰 고르면 됩니다.
+- **새 파일로 저장.** 저장은 화면 위쪽 '저장 ▾'에서 '방에 새 파일로 올리기'를 누르면 방에 새 파일로 올라가고, '내려받기'를 누르면 그 기기에 저장됩니다. 원본을 덮어쓰지는 않습니다.
+
+## 알아두면 좋은 것
+- '압축·변환'은 사진(jpg, png, webp)에서 쓸 수 있고, 줄이면 원본보다 화질이 조금 떨어질 수 있습니다. 원본은 그대로 남으니 결과를 보고 다시 해도 됩니다.
+- 같은 편집 화면에는 '위치 정보', '모자이크' 탭도 있습니다. '문서 PDF'와 'OCR' 탭은 PC에서만 열립니다.
+- 올린 파일은 모든 기기가 페이지를 닫으면 곧 삭제되고, 그렇지 않아도 최대 약 1일까지만 보관됩니다. 줄인 사진은 바로 내려받아 두세요.
+
+## 자주 묻는 질문
+
+### 폰에서도 사진 용량을 줄일 수 있나요?
+
+네. 사진(jpg, png, webp)은 PC와 폰 모두에서 '수정'을 열 수 있고 '압축·변환' 탭도 같습니다. 영상 수정과 '문서 PDF', 'OCR' 탭은 PC에서만 됩니다.
+
+### 원본 사진이 덮어써지나요?
+
+아닙니다. 사진 편집기의 저장은 '방에 새 파일로 올리기' 또는 '내려받기'뿐이고 원본을 덮어쓰지 않습니다.
+
+### 어떤 파일 형식으로 바꿀 수 있나요?
+
+JPG, WEBP, AVIF 같은 형식을 고를 수 있습니다. 어떤 형식이 목록에 나오는지는 편집 화면의 '압축·변환' 탭에서 확인하세요.
+
+[지금 바로 써보기](https://www.clipboardapp.org/)
+
+---
+
+Source: https://www.clipboardapp.org/guide/photo-to-pdf.html
+
+# 사진 PDF 변환, 폰으로 찍은 문서를 PC에서 PDF로 만들기
+
+계약서나 영수증, 서류를 폰 카메라로 찍어 두고 나서 PDF가 필요할 때가 있습니다. 변환 사이트에 사진을 올리고 기다리거나, 메신저로 사진을 보낸 뒤 PC에서 다시 변환 프로그램을 여는 과정이 번거롭습니다.
+
+Clipboard Share로 사진을 PC에 보내면 파일의 ⋯ 메뉴 '수정'에서 '문서 PDF' 탭을 쓸 수 있습니다. 보내고 PDF로 만들고 저장하기까지 한 화면 흐름으로 끝납니다. '문서 PDF' 탭은 PC에서만 열립니다.
+
+## 이럴 때 쓰세요
+- 폰으로 찍은 서류나 영수증을 PDF 한 파일로 제출해야 할 때
+- 사진 형식으로는 업로드가 안 되는 사이트에 문서를 올릴 때
+- PC에서 PDF로 바꿔 보관하거나 인쇄할 때
+
+## 방법
+- **사진 보내기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 폰에서 '파일 업로드' 카드를 눌러 문서를 찍은 사진(jpg, png, webp)을 고릅니다.
+- **PC에서 수정 열기.** PC 화면에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르고, 편집 화면에서 '문서 PDF' 탭을 고릅니다.
+- **PDF로 만들기.** '문서 PDF' 탭의 안내에 따라 PDF를 만듭니다. 탭 안의 세부 옵션은 화면에 나오는 설명을 따라 주세요.
+- **저장하기.** 저장은 화면 위쪽 '저장 ▾'에서 '방에 새 파일로 올리기'를 누르면 방에 새 파일로 올라가고, '내려받기'를 누르면 그 기기에 저장됩니다. 원본을 덮어쓰지는 않습니다.
+
+## 알아두면 좋은 것
+- '문서 PDF'는 PC에서만 열립니다. 폰에서는 사진 보내기까지만 하고, 변환은 PC에서 하세요.
+- 문서를 찍을 때는 글자가 선명하도록 밝은 곳에서 문서 전체가 나오게 찍으면 결과가 더 읽기 좋습니다.
+- 올린 파일은 모든 기기가 페이지를 닫으면 곧 삭제되고, 그렇지 않아도 최대 약 1일까지만 보관됩니다. 만든 PDF는 바로 내려받아 두세요.
+
+## 자주 묻는 질문
+
+### 폰에서도 사진을 PDF로 만들 수 있나요?
+
+아니요. '문서 PDF' 탭은 PC에서만 열립니다. 폰에서는 사진을 PC로 보내는 데까지만 쓰세요.
+
+### 원본 사진은 어떻게 되나요?
+
+사진 편집기의 저장은 '방에 새 파일로 올리기' 또는 '내려받기'이고 원본을 덮어쓰지 않습니다. 원본 사진은 그대로 남습니다.
+
+### 사진 속 글자를 복사할 수도 있나요?
+
+같은 편집 화면의 'OCR' 탭에서 사진 속 글자를 복사할 수 있고, 이 탭도 PC에서만 열립니다.
+
+[지금 바로 써보기](https://www.clipboardapp.org/)
+
+---
+
+Source: https://www.clipboardapp.org/guide/e-signature-maker.html
+
+# 전자서명 만들기, 폰에서 손으로 그려 PC로 바로 보내기
+
+서류에 서명을 넣어야 하는데 PC에는 서명 이미지가 없고, 종이에 쓰고 사진을 찍어 보내자니 번거롭습니다. 폰 화면에 손가락으로 그린 사인을 PC로 바로 받을 수 있으면 훨씬 빠릅니다.
+
+Clipboard Share의 보내기 도구 옆에는 펜 모양 버튼이 있고, 이름은 '사인 그리기'입니다. 누르면 사인 화면이 열려 서명을 그릴 수 있고, 폰에서도 쓸 수 있습니다. 이 기능은 공동인증서 같은 인증 서비스가 아니라 손으로 그린 사인을 만들어 보내 주는 도구입니다.
+
+## 이럴 때 쓰세요
+- 계약서나 신청서에 넣을 서명을 폰에서 그려 PC로 가져올 때
+- 종이에 쓰고 사진 찍는 과정 없이 서명을 보내고 싶을 때
+- 가족이나 동료의 폰에서 그린 서명을 내 PC로 받을 때
+
+## 방법
+- **연결하기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 같은 네트워크의 기기는 자동으로 묶입니다.
+- **사인 그리기 열기.** 폰 화면의 입력 상자 아래 보내기 도구 옆에 있는 펜 모양 '사인 그리기' 버튼을 누릅니다.
+- **서명 그리기.** 사인 화면에서 손가락이나 펜으로 서명을 그립니다.
+- **PC에서 받기.** 그린 사인은 PC 화면에도 올라옵니다. 항목의 다운로드 버튼으로 PC에 저장해 문서에 사용하세요.
+
+## 알아두면 좋은 것
+- '사인 그리기'는 손으로 그린 사인을 만드는 기능입니다. 공동인증서나 전자서명 서비스 같은 인증 절차는 포함하지 않습니다. 제출처가 요구하는 서명 방식을 먼저 확인하세요.
+- 그린 사인은 일반 파일과 같은 방식으로 올라옵니다. 모든 기기가 페이지를 닫으면 곧 삭제되고, 그렇지 않아도 최대 약 1일까지만 보관되니 필요한 사인은 바로 저장하세요.
+- 다른 사람이 볼 수 있는 '같은 네트워크'나 '전체 공유' 탭에서 보내기 전에, 어느 탭인지 한 번 확인하세요.
+
+## 자주 묻는 질문
+
+### 폰에서도 사인을 그릴 수 있나요?
+
+네. 사인 기능은 폰에서도 쓸 수 있고, 보내기 도구 옆의 펜 모양 '사인 그리기' 버튼으로 엽니다.
+
+### 법적 효력이 있는 전자서명인가요?
+
+아닙니다. 손으로 그린 사인을 만들어 보내는 기능이고, 공동인증서 같은 인증은 하지 않습니다. 법적 효력이 필요한 서류는 제출처가 정한 방식을 따르세요.
+
+### 그린 사인은 어디에 저장되나요?
+
+올라온 항목으로 PC 화면에 나타나고, 다운로드 버튼으로 PC에 저장할 수 있습니다. 올린 파일은 최대 약 1일까지만 보관됩니다.
+
+[지금 바로 써보기](https://www.clipboardapp.org/)
+
+---
+
+Source: https://www.clipboardapp.org/guide/photo-mosaic.html
+
+# 사진 모자이크, 얼굴·번호판 가리고 방에 새 파일로 올리기
+
+온라인에 올릴 사진에 다른 사람의 얼굴이나 차량 번호판이 찍혀 있으면 가려야 합니다. 이를 위해 사진 편집 앱을 따로 깔거나 가입해야 한다면 사진 한 장에 비해 일이 너무 큽니다.
+
+Clipboard Share는 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 '모자이크' 탭을 쓸 수 있습니다. 가릴 부분에 모자이크를 적용한 뒤 '방에 새 파일로 올리기'로 저장하는 순서입니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다.
+
+## 이럴 때 쓰세요
+- 지인 사진이나 길거리 사진에서 다른 사람 얼굴을 가려 올릴 때
+- 중고 거래 사진에서 차량 번호판을 가려야 할 때
+- 스크린샷이나 사진 일부를 가려서 전달해야 할 때
+
+## 방법
+- **사진 올리기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 가릴 사진을 '파일 업로드' 카드로 올립니다. 이미 올라와 있는 사진이면 이 단계는 건너뜁니다.
+- **수정 열기.** 사진 파일의 ⋯ 메뉴에서 '수정'을 누르고, 편집 화면에서 '모자이크' 탭을 고릅니다. 폰과 PC 어느 쪽에서든 됩니다.
+- **가릴 곳에 적용.** 얼굴이나 번호판처럼 가릴 부분에 모자이크를 적용합니다. 세부 조작은 '모자이크' 탭의 화면 안내를 따르세요.
+- **새 파일로 올리기.** 화면 위쪽 '저장 ▾'에서 '방에 새 파일로 올리기'를 누르면 모자이크한 사진이 새 파일로 올라옵니다. '내려받기'를 누르면 그 기기에 저장됩니다. 원본을 덮어쓰지는 않습니다.
+
+## 알아두면 좋은 것
+- 원본 사진은 덮어쓰이지 않고 그대로 남습니다. 가리기 전 원본이 방에 남아 있으니, 필요 없으면 파일의 ⋯ 메뉴에서 삭제하세요.
+- 공유하기 전에 결과 사진을 확대해서 가린 부분이 알아볼 수 없게 되었는지 직접 확인하세요.
+- 같은 편집 화면에는 '압축·변환', '위치 정보' 탭도 있습니다. '문서 PDF'와 'OCR' 탭은 PC에서만 열립니다.
+
+## 자주 묻는 질문
+
+### 폰에서도 모자이크를 할 수 있나요?
+
+네. 사진(jpg, png, webp)은 PC와 폰 모두에서 '수정'을 열 수 있고 '모자이크' 탭도 같습니다.
+
+### 원본 사진이 바뀌나요?
+
+아닙니다. 저장은 '방에 새 파일로 올리기' 또는 '내려받기'뿐이고 원본을 덮어쓰지 않습니다.
+
+### 영상 속 얼굴도 가릴 수 있나요?
+
+영상 수정은 형식 변환, 자르기, 크기 조절을 지원하고 PC에서만 열립니다. 모자이크 탭은 사진용입니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1977,7 +2145,7 @@ It is built for a handful of photos to a few hundred megabytes at a time. For a 
 
 ## Edit right after sending
 
-Photos in a room can be edited in place: open the ⋯ menu on a file and choose Edit to shrink it, remove location info or add a mosaic. Photo editing (jpg, png, webp) works on both PC and phone. When you save, you can overwrite the original or save to the room under a new name.
+Photos in a room can be edited right after they arrive: open the ⋯ menu on a file and choose Edit to compress or convert it to cut file size, clear location info or add a mosaic. Photo editing (jpg, png, webp) works on both PC and phone. Save from 'Save ▾' with 'Upload to the room as a new file' or 'Download'; the original is not overwritten.
 
 [Try it now](https://www.clipboardapp.org/en/)
 
@@ -2025,7 +2193,7 @@ No. There is no account and no app. Any current browser works, on iPhone, Androi
 
 ## Edit right after sending
 
-Files in a room can be edited after they arrive: open the ⋯ menu on a file and choose Edit. Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) open on a PC only; photos (jpg, png, webp) work on PC and phone; videos (mp4, mov, webm, m4v) open on a PC only. You can overwrite the original or save to the room under a new name.
+Files in a room can be edited after they arrive: open the ⋯ menu on a file and choose Edit. Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) open on a PC only and can be overwritten or saved to the room under a new name. Photos (jpg, png, webp) work on PC and phone, and videos (mp4, mov, webm, m4v) on a PC only; both are saved as a new file in the room or downloaded, never overwriting the original.
 
 [Try it now](https://www.clipboardapp.org/en/)
 

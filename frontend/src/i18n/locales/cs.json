@@ -295,9 +295,9 @@
     "more2": "Upozornění na příchod: zapněte je v nabídce ⋯ a dostanete oznámení o nových souborech a textu, i když je karta na pozadí.",
     "more3": "Zkratky: Ctrl+V vložení k odeslání · Ctrl+Enter odeslání napsaného textu · Ctrl+C zkopírování jednoho vybraného souboru (na Macu ⌘ místo Ctrl)",
     "editTitle": "Upravte hned po odeslání",
-    "edit1": "Otevřete nabídku ⋯ u souboru v místnosti a zvolte Upravit. Při ukládání můžete přepsat originál nebo uložit do místnosti pod jiným názvem.",
-    "edit2": "Soubory Hangul (hwp, hwpx) a Office (docx, xlsx, pptx, doc, xls, ppt, pdf) i videa (mp4, mov, webm, m4v) upravíte jen na počítači. U videa lze převést formát, ořezat a zmenšit velikost.",
-    "edit3": "Fotky (jpg, png, webp) lze na počítači i telefonu zmenšit, zbavit polohy nebo rozmazat mozaikou. Podpis funguje i v telefonu přes tlačítko pera vedle nástrojů pro odeslání; kopírování textu z fotky (OCR) jen na počítači."
+    "edit1": "Otevřete nabídku ⋯ u souboru v místnosti a zvolte Upravit. Soubory Hangul a Office uložíte přepsáním originálu nebo do místnosti pod jiným názvem. Fotky a videa uložíte z nabídky Uložit jako nový soubor v místnosti, nebo je stáhnete; originál se nepřepisuje.",
+    "edit2": "Soubory Hangul (hwp, hwpx) a Office (docx, xlsx, pptx, doc, xls, ppt, pdf) i videa (mp4, mov, webm, m4v) upravíte jen na počítači. U videa lze převést formát, ořezat a změnit velikost.",
+    "edit3": "Fotky (jpg, png, webp) lze na počítači i telefonu komprimovat nebo převést pro menší velikost, zbavit polohy nebo rozmazat mozaikou. Dokument do PDF a OCR (kopírování textu z fotky) jen na počítači. Podpis funguje i v telefonu přes tlačítko pera vedle nástrojů pro odeslání."
   },
   "seo": {
     "title": "Online schránka – sdílejte text a soubory mezi telefonem a PC",

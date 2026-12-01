@@ -295,9 +295,9 @@
     "more2": "Notificări de sosire: activează-le din meniul ⋯ ca să fii anunțat despre fișiere și texte noi chiar și când fila este în fundal.",
     "more3": "Comenzi rapide: Ctrl+V lipește pentru trimitere · Ctrl+Enter trimite textul scris · Ctrl+C copiază un fișier selectat (⌘ în loc de Ctrl pe Mac)",
     "editTitle": "Editează imediat după trimitere",
-    "edit1": "Deschide meniul ⋯ al unui fișier din cameră și alege Editare. La salvare poți suprascrie originalul sau îl poți salva în cameră cu alt nume.",
-    "edit2": "Fișierele Hangul (hwp, hwpx) și Office (docx, xlsx, pptx, doc, xls, ppt, pdf) și videoclipurile (mp4, mov, webm, m4v) se editează doar pe PC. La video poți converti formatul, tăia și micșora dimensiunea.",
-    "edit3": "Pozele (jpg, png, webp) pot fi micșorate, curățate de locație sau pixelate atât pe PC, cât și pe telefon. Semnarea merge și pe telefon cu butonul creion de lângă instrumentele de trimitere; copierea textului dintr-o poză (OCR) doar pe PC."
+    "edit1": "Deschide meniul ⋯ al unui fișier din cameră și alege Editare. Fișierele Hangul și Office se salvează suprascriind originalul sau în cameră cu alt nume. Pozele și videoclipurile se salvează din meniul Salvare, încărcate în cameră ca fișier nou, sau se descarcă; originalul nu este suprascris.",
+    "edit2": "Fișierele Hangul (hwp, hwpx) și Office (docx, xlsx, pptx, doc, xls, ppt, pdf) și videoclipurile (mp4, mov, webm, m4v) se editează doar pe PC. La video poți converti formatul, tăia și redimensiona.",
+    "edit3": "Pozele (jpg, png, webp) pot fi comprimate sau convertite pentru a ocupa mai puțin, curățate de locație sau pixelate atât pe PC, cât și pe telefon. Document în PDF și OCR (copierea textului dintr-o poză) doar pe PC. Semnarea merge și pe telefon cu butonul creion de lângă instrumentele de trimitere."
   },
   "seo": {
     "title": "Clipboard Online – Distribuie Text și Fișiere Între Telefon și PC",

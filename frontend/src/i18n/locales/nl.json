@@ -295,9 +295,9 @@
     "more2": "Aankomstmeldingen: zet ze aan in het ⋯-menu om meldingen over nieuwe bestanden en tekst te krijgen, ook als het tabblad op de achtergrond staat.",
     "more3": "Sneltoetsen: Ctrl+V plakken om te versturen · Ctrl+Enter getypte tekst versturen · Ctrl+C één geselecteerd bestand kopiëren (⌘ in plaats van Ctrl op een Mac)",
     "editTitle": "Direct na het versturen bewerken",
-    "edit1": "Open het ⋯-menu van een bestand in de kamer en kies Bewerken. Bij opslaan kun je het origineel overschrijven of onder een andere naam in de kamer opslaan.",
-    "edit2": "Hangul- (hwp, hwpx) en Office-bestanden (docx, xlsx, pptx, doc, xls, ppt, pdf) en video's (mp4, mov, webm, m4v) bewerk je alleen op een pc. Bij video kun je het formaat omzetten, knippen en de grootte verkleinen.",
-    "edit3": "Foto's (jpg, png, webp) kun je op pc en telefoon verkleinen, van locatiegegevens ontdoen of pixeleren. Ondertekenen kan ook op de telefoon met de penknop naast de verstuurtools; tekst uit een foto kopiëren (OCR) kan alleen op een pc."
+    "edit1": "Open het ⋯-menu van een bestand in de kamer en kies Bewerken. Hangul- en Office-bestanden sla je op door het origineel te overschrijven of onder een andere naam in de kamer. Foto's en video's sla je op via het menu Opslaan als nieuw bestand in de kamer, of je downloadt ze; het origineel wordt niet overschreven.",
+    "edit2": "Hangul- (hwp, hwpx) en Office-bestanden (docx, xlsx, pptx, doc, xls, ppt, pdf) en video's (mp4, mov, webm, m4v) bewerk je alleen op een pc. Bij video kun je het formaat omzetten, knippen en het formaat aanpassen.",
+    "edit3": "Foto's (jpg, png, webp) kun je op pc en telefoon comprimeren of omzetten om ze kleiner te maken, van locatiegegevens ontdoen of pixeleren. Document naar PDF en OCR (tekst uit een foto kopiëren) kan alleen op een pc. Ondertekenen kan ook op de telefoon met de penknop naast de verstuurtools."
   },
   "seo": {
     "title": "Online Klembord – Tekst & Bestanden Delen tussen Telefoon en PC",

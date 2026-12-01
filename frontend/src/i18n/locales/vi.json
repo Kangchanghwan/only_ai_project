@@ -295,9 +295,9 @@
     "more2": "Thông báo khi có tệp đến: bật trong menu ⋯ để nhận thông báo về tệp và văn bản mới, kể cả khi tab đang chạy nền.",
     "more3": "Phím tắt: Ctrl+V dán để gửi · Ctrl+Enter gửi văn bản đã gõ · Ctrl+C sao chép một tệp đã chọn (dùng ⌘ thay cho Ctrl trên Mac)",
     "editTitle": "Sửa ngay sau khi gửi",
-    "edit1": "Mở menu ⋯ của tệp trong phòng và chọn Sửa. Khi lưu, bạn có thể ghi đè bản gốc hoặc lưu vào phòng với tên khác.",
-    "edit2": "Tệp Hangul (hwp, hwpx) và Office (docx, xlsx, pptx, doc, xls, ppt, pdf) cùng video (mp4, mov, webm, m4v) chỉ sửa được trên PC. Với video, bạn có thể đổi định dạng, cắt và giảm kích thước.",
-    "edit3": "Ảnh (jpg, png, webp) có thể giảm kích thước, xóa thông tin vị trí hoặc làm mosaic trên cả PC và điện thoại. Chữ ký cũng dùng được trên điện thoại bằng nút bút cạnh công cụ gửi; sao chép chữ từ ảnh (OCR) chỉ có trên PC.",
+    "edit1": "Mở menu ⋯ của tệp trong phòng và chọn Sửa. Tệp Hangul và Office được lưu bằng cách ghi đè bản gốc hoặc lưu vào phòng với tên khác. Ảnh và video được lưu từ menu Lưu thành tệp mới trong phòng, hoặc tải xuống; bản gốc không bị ghi đè.",
+    "edit2": "Tệp Hangul (hwp, hwpx) và Office (docx, xlsx, pptx, doc, xls, ppt, pdf) cùng video (mp4, mov, webm, m4v) chỉ sửa được trên PC. Với video, bạn có thể đổi định dạng, cắt và đổi kích thước.",
+    "edit3": "Ảnh (jpg, png, webp) có thể nén hoặc chuyển đổi để nhẹ hơn, xóa thông tin vị trí hoặc làm mosaic trên cả PC và điện thoại. Chuyển tài liệu sang PDF và OCR (sao chép chữ từ ảnh) chỉ có trên PC. Chữ ký cũng dùng được trên điện thoại bằng nút bút cạnh công cụ gửi.",
     "send6": "Chia sẻ cả thư mục: trong Chrome hoặc Edge trên máy tính, chọn ▾ cạnh ‘Chọn tệp’ → ‘Chia sẻ thư mục’, các tệp bạn bỏ vào thư mục đó sẽ tự động được tải lên cho các thiết bị trong phòng cùng mạng, phòng nhóm và phòng 1:1. Thư mục con hiển thị gom theo đường dẫn, và việc chia sẻ sẽ dừng khi bạn đóng tab này. Các tệp đã tải lên vẫn nhận được dù đã đóng tab."
   },
   "seo": {

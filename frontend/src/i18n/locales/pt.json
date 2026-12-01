@@ -295,9 +295,9 @@
     "more2": "Avisos de chegada: ative-os no menu ⋯ para ser notificado sobre novos arquivos e textos mesmo com a aba em segundo plano.",
     "more3": "Atalhos: Ctrl+V colar para enviar · Ctrl+Enter enviar o texto digitado · Ctrl+C copiar um arquivo selecionado (⌘ no lugar de Ctrl no Mac)",
     "editTitle": "Edite logo depois de enviar",
-    "edit1": "Abra o menu ⋯ de um arquivo na sala e escolha Editar. Ao salvar, você pode sobrescrever o original ou salvar na sala com outro nome.",
-    "edit2": "Arquivos Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) e vídeos (mp4, mov, webm, m4v) só podem ser editados no PC. Nos vídeos dá para converter o formato, cortar e reduzir o tamanho.",
-    "edit3": "Fotos (jpg, png, webp) podem ser reduzidas, ficar sem localização ou ganhar mosaico no PC e no celular. A assinatura também funciona no celular, pelo botão de caneta ao lado das ferramentas de envio; copiar texto de uma foto (OCR) só no PC.",
+    "edit1": "Abra o menu ⋯ de um arquivo na sala e escolha Editar. Arquivos Hangul e Office são salvos sobrescrevendo o original ou na sala com outro nome. Fotos e vídeos são salvos pelo menu Salvar, enviando como novo arquivo para a sala, ou baixados; o original não é sobrescrito.",
+    "edit2": "Arquivos Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) e vídeos (mp4, mov, webm, m4v) só podem ser editados no PC. Nos vídeos dá para converter o formato, cortar e redimensionar.",
+    "edit3": "Fotos (jpg, png, webp) podem ser comprimidas ou convertidas para ocupar menos espaço, ficar sem localização ou ganhar mosaico no PC e no celular. Documento em PDF e OCR (copiar texto de uma foto) só no PC. A assinatura também funciona no celular, pelo botão de caneta ao lado das ferramentas de envio.",
     "send6": "Compartilhar uma pasta inteira: no Chrome ou Edge do PC, escolha ▾ ao lado de “Escolher arquivos” → “Compartilhar pasta”, e os arquivos que você colocar nessa pasta serão enviados automaticamente para os dispositivos da sala da mesma rede, das salas de grupo e das salas 1:1. As subpastas aparecem agrupadas por caminho, e o compartilhamento para quando você fecha esta aba. Os arquivos já enviados continuam disponíveis para receber mesmo depois de fechar a aba."
   },
   "seo": {

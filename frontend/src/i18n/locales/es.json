@@ -295,9 +295,9 @@
     "more2": "Avisos de llegada: actívalos en el menú ⋯ para recibir notificaciones de archivos y texto nuevos aunque la pestaña esté en segundo plano.",
     "more3": "Atajos: Ctrl+V pegar para enviar · Ctrl+Enter enviar el texto escrito · Ctrl+C copiar un archivo seleccionado (⌘ en lugar de Ctrl en Mac)",
     "editTitle": "Edita justo después de enviar",
-    "edit1": "Abre el menú ⋯ de un archivo de la sala y elige Editar. Al guardar puedes sobrescribir el original o guardarlo en la sala con otro nombre.",
-    "edit2": "Los archivos Hangul (hwp, hwpx) y Office (docx, xlsx, pptx, doc, xls, ppt, pdf) y los vídeos (mp4, mov, webm, m4v) solo se editan en PC. En vídeo puedes convertir el formato, recortar y reducir el tamaño.",
-    "edit3": "Las fotos (jpg, png, webp) se pueden reducir, limpiar de ubicación o pixelar en PC y en el móvil. La firma también funciona en el móvil con el botón del lápiz junto a las herramientas de envío; copiar texto de una foto (OCR) solo en PC.",
+    "edit1": "Abre el menú ⋯ de un archivo de la sala y elige Editar. Los archivos Hangul y Office se guardan sobrescribiendo el original o en la sala con otro nombre. Las fotos y los vídeos se guardan desde el menú Guardar, subiéndolos a la sala como archivo nuevo, o se descargan; no se sobrescribe el original.",
+    "edit2": "Los archivos Hangul (hwp, hwpx) y Office (docx, xlsx, pptx, doc, xls, ppt, pdf) y los vídeos (mp4, mov, webm, m4v) solo se editan en PC. En vídeo puedes convertir el formato, recortar y cambiar el tamaño.",
+    "edit3": "Las fotos (jpg, png, webp) se pueden comprimir o convertir para ocupar menos, limpiar de ubicación o pixelar en PC y en el móvil. Documento a PDF y OCR (copiar texto de una foto) solo en PC. La firma también funciona en el móvil con el botón del lápiz junto a las herramientas de envío.",
     "send6": "Compartir una carpeta entera: en Chrome o Edge en el PC, elige ▾ junto a «Elegir archivos» → «Compartir carpeta», y los archivos que pongas en esa carpeta se subirán automáticamente para los dispositivos de la sala de la misma red, de las salas de grupo y de las salas 1:1. Las subcarpetas se muestran agrupadas por ruta y, si cierras esta pestaña, el uso compartido se detiene. Los archivos que ya se subieron se pueden recibir aunque cierres la pestaña."
   },
   "seo": {

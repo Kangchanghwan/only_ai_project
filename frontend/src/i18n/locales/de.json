@@ -295,9 +295,9 @@
     "more2": "Ankunftsbenachrichtigungen: Schalte sie im ⋯-Menü ein, um über neue Dateien und Texte benachrichtigt zu werden, auch wenn der Tab im Hintergrund ist.",
     "more3": "Tastenkürzel: Ctrl+V einfügen zum Senden · Ctrl+Enter getippten Text senden · Ctrl+C eine ausgewählte Datei kopieren (am Mac ⌘ statt Ctrl)",
     "editTitle": "Direkt nach dem Senden bearbeiten",
-    "edit1": "Öffne das ⋯-Menü einer Datei im Raum und wähle Bearbeiten. Beim Speichern kannst du das Original überschreiben oder unter neuem Namen im Raum speichern.",
-    "edit2": "Hangul- (hwp, hwpx) und Office-Dateien (docx, xlsx, pptx, doc, xls, ppt, pdf) sowie Videos (mp4, mov, webm, m4v) lassen sich nur am PC bearbeiten. Bei Videos kannst du das Format umwandeln, schneiden und die Größe ändern.",
-    "edit3": "Fotos (jpg, png, webp) kannst du am PC und am Handy verkleinern, von Standortdaten befreien oder verpixeln. Unterschreiben geht auch am Handy über den Stiftknopf neben den Sendewerkzeugen; Text aus einem Foto kopieren (OCR) geht nur am PC.",
+    "edit1": "Öffne das ⋯-Menü einer Datei im Raum und wähle Bearbeiten. Hangul- und Office-Dateien speicherst du durch Überschreiben des Originals oder unter neuem Namen im Raum. Fotos und Videos speicherst du über das Menü Speichern als neue Datei im Raum oder per Download; das Original wird nicht überschrieben.",
+    "edit2": "Hangul- (hwp, hwpx) und Office-Dateien (docx, xlsx, pptx, doc, xls, ppt, pdf) sowie Videos (mp4, mov, webm, m4v) lassen sich nur am PC bearbeiten. Bei Videos kannst du das Format umwandeln, schneiden und die Größe anpassen.",
+    "edit3": "Fotos (jpg, png, webp) kannst du am PC und am Handy komprimieren oder umwandeln, um Dateigröße zu sparen, von Standortdaten befreien oder verpixeln. Dokument als PDF und OCR (Text aus einem Foto kopieren) gibt es nur am PC. Unterschreiben geht auch am Handy über den Stiftknopf neben den Sendewerkzeugen.",
     "send6": "Ganze Ordner teilen: Wähle in Chrome oder Edge am PC das ▾ neben „Dateien auswählen“ → „Ordner teilen“. Dateien, die du in diesen Ordner legst, werden dann automatisch für Geräte im Raum „Gleiches Netzwerk“ sowie in Gruppen- und 1:1-Räumen hochgeladen. Unterordner erscheinen nach Pfad gruppiert, und das Teilen endet, wenn du diesen Tab schließt. Bereits hochgeladene Dateien kann man auch nach dem Schließen noch empfangen."
   },
   "seo": {
