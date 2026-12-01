@@ -294,6 +294,10 @@
     "more1": "Pasang aplikasi: buka langsung dari layar utama, dan pilih dari tombol Bagikan aplikasi lain untuk mengirim file. Di Android dan PC (Chrome, Edge), pakai ikon pasang di bilah alamat; di iPhone (Safari), ketuk tombol Bagikan lalu pilih “Tambah ke Layar Utama”.",
     "more2": "Notifikasi kedatangan: aktifkan di menu ⋯ untuk mendapat pemberitahuan file dan teks baru, bahkan saat tab berada di latar belakang.",
     "more3": "Pintasan: Ctrl+V tempel untuk mengirim · Ctrl+Enter kirim teks yang diketik · Ctrl+C salin satu file terpilih (⌘ sebagai ganti Ctrl di Mac)",
+    "editTitle": "Edit sesaat setelah mengirim",
+    "edit1": "Buka menu ⋯ pada file di ruangan lalu pilih Edit. Saat menyimpan, Anda bisa menimpa file asli atau menyimpannya ke ruangan dengan nama lain.",
+    "edit2": "File Hangul (hwp, hwpx) dan Office (docx, xlsx, pptx, doc, xls, ppt, pdf) serta video (mp4, mov, webm, m4v) hanya bisa diedit di PC. Pada video Anda bisa mengubah format, memotong, dan memperkecil ukuran.",
+    "edit3": "Foto (jpg, png, webp) bisa diperkecil, dihapus info lokasinya, atau diberi mosaik di PC maupun ponsel. Tanda tangan juga bisa di ponsel lewat tombol pena di samping alat kirim; menyalin teks dari foto (OCR) hanya di PC.",
     "send6": "Bagikan satu folder sekaligus: di Chrome atau Edge pada PC, pilih ▾ di samping ‘Pilih file’ → ‘Bagikan folder’, lalu file yang kamu taruh di folder itu akan otomatis terunggah untuk perangkat di ruang jaringan yang sama, ruang grup, dan ruang 1:1. Subfolder tampil dikelompokkan menurut path, dan berbagi berhenti jika tab ini ditutup. File yang sudah terunggah tetap bisa diterima meski tab ditutup."
   },
   "seo": {
@@ -312,6 +316,7 @@
     "useCase2": "Mengambil file di PC bersama atau kantor tanpa masuk ke akun kamu",
     "useCase3": "Mengirim antara Android dan Mac saat AirDrop tidak bisa dipakai",
     "useCase4": "Menempelkan tautan panjang, kode sekali pakai, atau cuplikan teks dari HP ke PC",
+    "useCase5": "Saat ingin menghapus lokasi dari foto atau memperbaiki dokumen Hangul atau Office langsung di ruangan",
     "safetyTitle": "Apakah ini aman?",
     "safety1": "Secara default, berbagi hanya untuk 'Jaringan yang sama', jadi hanya perangkat dengan IP publik yang sama yang bisa melihatnya. Untuk mengirim ke semua orang, pilih tab 'Publik' atau buka situs lewat QR Berbagi Publik; Anda akan diminta konfirmasi sekali lagi saat pertama kali mengirim.",
     "safety2": "Saat semua perangkat keluar, file dan teks segera dihapus; meski masih terhubung, file dibersihkan paling lama setelah 1 hari. Tanpa akun, tanpa riwayat.",

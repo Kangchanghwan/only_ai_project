@@ -10,6 +10,7 @@ As of November 2026.
 - What it sends: text, pasted screenshots and images, and files up to 5GB each (10GB per space). Uploads over 100MB resume after an interruption when the same file is selected again.
 - Who can see it: the "Same network" tab is shared by devices behind the same public IP (at home, your own devices; on a school, office or cafe network, everyone there). The "Everyone" tab is public. A room is seen only by the devices invited to it, and its files and text are encrypted on the device.
 - Different networks: devices find each other automatically only on the same network. If the phone is on mobile data and the PC is on Wi-Fi, use a room (invite by QR code, link or picture code); rooms work across networks.
+- Editing after sending: on a file in a room, open the ⋯ menu and choose Edit. Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) are edited on a PC only; photos (jpg, png, webp) on PC and phone (shrink, remove location info, mosaic); videos (mp4, mov, webm, m4v) on a PC only (convert format, trim, resize); signing also works on a phone (pen button next to the send tools); copying text from a photo (OCR) is PC only. Save by overwriting the original or saving to the room under a new name.
 - Good fit: phone and PC on the same Wi-Fi; a shared or public PC where the user cannot log in to a messenger; handing over a link, a code or a screenshot right now.
 - Poor fit: long-term storage or permanent share links. Items are deleted (see the summary above).
 

@@ -293,7 +293,11 @@
     "moreTitle": "Przydatne dodatki",
     "more1": "Instalacja aplikacji: otwieraj ją prosto z ekranu głównego i wybieraj ją w przycisku Udostępnij innych aplikacji, aby wysyłać pliki. Na Androidzie i komputerze (Chrome, Edge) użyj ikony instalacji w pasku adresu; na iPhonie (Safari) stuknij przycisk Udostępnij i wybierz „Do ekranu głównego”.",
     "more2": "Powiadomienia o nowych plikach: włącz je w menu ⋯, aby dostawać powiadomienia o nowych plikach i tekście, nawet gdy karta jest w tle.",
-    "more3": "Skróty: Ctrl+V wklej, aby wysłać · Ctrl+Enter wyślij wpisany tekst · Ctrl+C skopiuj jeden zaznaczony plik (na Macu ⌘ zamiast Ctrl)"
+    "more3": "Skróty: Ctrl+V wklej, aby wysłać · Ctrl+Enter wyślij wpisany tekst · Ctrl+C skopiuj jeden zaznaczony plik (na Macu ⌘ zamiast Ctrl)",
+    "editTitle": "Edytuj zaraz po wysłaniu",
+    "edit1": "Otwórz menu ⋯ pliku w pokoju i wybierz Edytuj. Przy zapisie możesz nadpisać oryginał albo zapisać w pokoju pod inną nazwą.",
+    "edit2": "Pliki Hangul (hwp, hwpx) i Office (docx, xlsx, pptx, doc, xls, ppt, pdf) oraz wideo (mp4, mov, webm, m4v) edytujesz tylko na komputerze. W wideo możesz zmienić format, przyciąć i zmniejszyć rozmiar.",
+    "edit3": "Zdjęcia (jpg, png, webp) możesz zmniejszyć, pozbawić lokalizacji lub zamazać mozaiką na komputerze i telefonie. Podpis działa też na telefonie przez przycisk pióra obok narzędzi wysyłania; kopiowanie tekstu ze zdjęcia (OCR) tylko na komputerze."
   },
   "seo": {
     "title": "Schowek online między telefonem a PC",
@@ -311,6 +315,7 @@
     "useCase2": "Pobrać plik na wspólnym lub biurowym PC bez logowania się na swoje konta",
     "useCase3": "Wysłać coś między Android a Mac, gdy AirDrop nie jest dostępny",
     "useCase4": "Wkleić długi link, jednorazowy kod albo fragment tekstu z telefonu na PC",
+    "useCase5": "Gdy chcesz usunąć lokalizację ze zdjęcia albo poprawić dokument Hangul lub Office prosto w pokoju",
     "safetyTitle": "Czy to bezpieczne?",
     "safety1": "Domyślnie udostępniasz tylko w „Tej samej sieci”, więc widzą to wyłącznie urządzenia z tym samym publicznym IP. Aby wysłać do wszystkich, wybierz kartę „Publiczne” albo otwórz stronę przez kod QR udostępniania publicznego; przy pierwszym wysłaniu poprosimy jeszcze raz o potwierdzenie.",
     "safety2": "Gdy wszystkie urządzenia wyjdą, pliki i teksty są wkrótce usuwane; nawet przy połączeniu pliki są czyszczone najpóźniej po 1 dniu. Bez konta i historii.",

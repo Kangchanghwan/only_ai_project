@@ -47,6 +47,7 @@ const HELP_SECTIONS = [
   { id: 'connect', count: 7 },
   { id: 'send', count: 6 },
   { id: 'receive', count: 3 },
+  { id: 'edit', count: 3 },
   { id: 'who', count: 6 },
   { id: 'keep', count: 3 },
   { id: 'more', count: 3 }

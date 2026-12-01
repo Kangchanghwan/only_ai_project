@@ -293,7 +293,11 @@
     "moreTitle": "Smarta extrafunktioner",
     "more1": "Installera appen: öppna den direkt från hemskärmen och välj den i andra appars Dela-knapp för att skicka filer. På Android och dator (Chrome, Edge) använder du installationsikonen i adressfältet; på iPhone (Safari) trycker du på Dela-knappen och väljer ”Lägg till på hemskärmen”.",
     "more2": "Ankomstaviseringar: aktivera dem i ⋯-menyn för att få besked om nya filer och text även när fliken ligger i bakgrunden.",
-    "more3": "Kortkommandon: Ctrl+V klistra in för att skicka · Ctrl+Enter skicka skriven text · Ctrl+C kopiera en markerad fil (⌘ i stället för Ctrl på Mac)"
+    "more3": "Kortkommandon: Ctrl+V klistra in för att skicka · Ctrl+Enter skicka skriven text · Ctrl+C kopiera en markerad fil (⌘ i stället för Ctrl på Mac)",
+    "editTitle": "Redigera direkt efter att du skickat",
+    "edit1": "Öppna ⋯-menyn för en fil i rummet och välj Redigera. Vid sparning kan du skriva över originalet eller spara i rummet under ett nytt namn.",
+    "edit2": "Hangul- (hwp, hwpx) och Office-filer (docx, xlsx, pptx, doc, xls, ppt, pdf) samt videor (mp4, mov, webm, m4v) kan bara redigeras på dator. För video kan du konvertera format, klippa och ändra storlek.",
+    "edit3": "Foton (jpg, png, webp) kan förminskas, rensas från platsinfo eller mosaikmaskas på både dator och mobil. Signering fungerar även på mobilen med pennknappen bredvid sändverktygen; kopiera text ur ett foto (OCR) går bara på dator."
   },
   "seo": {
     "title": "Online-urklipp – dela text, bilder och filer mellan mobil och dator",
@@ -311,6 +315,7 @@
     "useCase2": "Hämta en fil på en delad eller kontorsdator utan att logga in på dina konton",
     "useCase3": "Skicka mellan Android och Mac när AirDrop inte är ett alternativ",
     "useCase4": "Klistra in en lång länk, engångskod eller textsnutt från mobilen till datorn",
+    "useCase5": "När du vill ta bort platsinfo från ett foto eller rätta ett Hangul- eller Office-dokument direkt i rummet",
     "safetyTitle": "Är det säkert?",
     "safety1": "Som standard delar du bara i ”Samma nätverk”, så bara enheter med samma publika IP-adress ser det. Vill du skicka till alla väljer du fliken ”Offentligt” eller öppnar webbplatsen med QR-koden för offentlig delning; vid första sändningen frågar vi en gång till.",
     "safety2": "När alla enheter lämnat raderas filer och text strax därefter; även under anslutning rensas filer efter högst 1 dag. Inget konto, ingen historik.",

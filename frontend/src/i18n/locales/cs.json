@@ -293,7 +293,11 @@
     "moreTitle": "Užitečné doplňky",
     "more1": "Instalace aplikace: otevřete ji rovnou z plochy a soubory odešlete tak, že ji vyberete v tlačítku Sdílet jiných aplikací. V Androidu a na počítači (Chrome, Edge) použijte ikonu instalace v adresním řádku, na iPhonu (Safari) klepněte na tlačítko Sdílet a zvolte „Přidat na plochu“.",
     "more2": "Upozornění na příchod: zapněte je v nabídce ⋯ a dostanete oznámení o nových souborech a textu, i když je karta na pozadí.",
-    "more3": "Zkratky: Ctrl+V vložení k odeslání · Ctrl+Enter odeslání napsaného textu · Ctrl+C zkopírování jednoho vybraného souboru (na Macu ⌘ místo Ctrl)"
+    "more3": "Zkratky: Ctrl+V vložení k odeslání · Ctrl+Enter odeslání napsaného textu · Ctrl+C zkopírování jednoho vybraného souboru (na Macu ⌘ místo Ctrl)",
+    "editTitle": "Upravte hned po odeslání",
+    "edit1": "Otevřete nabídku ⋯ u souboru v místnosti a zvolte Upravit. Při ukládání můžete přepsat originál nebo uložit do místnosti pod jiným názvem.",
+    "edit2": "Soubory Hangul (hwp, hwpx) a Office (docx, xlsx, pptx, doc, xls, ppt, pdf) i videa (mp4, mov, webm, m4v) upravíte jen na počítači. U videa lze převést formát, ořezat a zmenšit velikost.",
+    "edit3": "Fotky (jpg, png, webp) lze na počítači i telefonu zmenšit, zbavit polohy nebo rozmazat mozaikou. Podpis funguje i v telefonu přes tlačítko pera vedle nástrojů pro odeslání; kopírování textu z fotky (OCR) jen na počítači."
   },
   "seo": {
     "title": "Online schránka – sdílejte text a soubory mezi telefonem a PC",
@@ -311,6 +315,7 @@
     "useCase2": "Vyzvednutí souboru na sdíleném nebo firemním PC bez přihlašování do svých účtů",
     "useCase3": "Posílání mezi Androidem a Macem, když AirDrop není k dispozici",
     "useCase4": "Vložení dlouhého odkazu, jednorázového kódu nebo úryvku textu z telefonu do PC",
+    "useCase5": "Když chcete ze fotky smazat polohu nebo opravit dokument Hangul či Office přímo v místnosti",
     "safetyTitle": "Je to bezpečné?",
     "safety1": "Výchozí rozsah sdílení je „Stejná síť“, takže obsah uvidí jen zařízení se stejnou veřejnou IP adresou. Chcete-li posílat všem, vyberte kartu „Veřejné sdílení“ nebo web otevřete přes jeho QR kód; při prvním odeslání se vás ještě jednou zeptáme.",
     "safety2": "Když odejdou všechna zařízení, soubory a texty se brzy smažou; i při připojení se soubory uklidí nejpozději po 1 dni. Bez účtu a historie.",

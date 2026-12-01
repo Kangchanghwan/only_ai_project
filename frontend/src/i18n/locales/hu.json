@@ -293,7 +293,11 @@
     "moreTitle": "Hasznos extrák",
     "more1": "Az app telepítése: nyisd meg közvetlenül a kezdőképernyőről, és fájlküldéshez válaszd ki más appok Megosztás gombjában. Androidon és számítógépen (Chrome, Edge) használd a címsor telepítés ikonját; iPhone-on (Safari) koppints a Megosztás gombra, és válaszd a „Főképernyőhöz adás” lehetőséget.",
     "more2": "Érkezési értesítések: kapcsold be a ⋯ menüben, hogy értesítést kapj az új fájlokról és szövegekről akkor is, ha a lap a háttérben van.",
-    "more3": "Billentyűparancsok: Ctrl+V beillesztés küldéshez · Ctrl+Enter a beírt szöveg küldése · Ctrl+C egy kijelölt fájl másolása (Macen ⌘ a Ctrl helyett)"
+    "more3": "Billentyűparancsok: Ctrl+V beillesztés küldéshez · Ctrl+Enter a beírt szöveg küldése · Ctrl+C egy kijelölt fájl másolása (Macen ⌘ a Ctrl helyett)",
+    "editTitle": "Szerkessze közvetlenül küldés után",
+    "edit1": "Nyissa meg a szobában lévő fájl ⋯ menüjét, és válassza a Szerkesztés lehetőséget. Mentéskor felülírhatja az eredetit, vagy más néven mentheti a szobába.",
+    "edit2": "A Hangul (hwp, hwpx) és Office (docx, xlsx, pptx, doc, xls, ppt, pdf) fájlok, valamint a videók (mp4, mov, webm, m4v) csak számítógépen szerkeszthetők. Videónál átalakíthatja a formátumot, vághat és csökkentheti a méretet.",
+    "edit3": "A fotókat (jpg, png, webp) számítógépen és telefonon is kicsinyítheti, törölheti a helyadatot, vagy mozaikolhat. Az aláírás telefonon is működik a küldőeszközök melletti toll gombbal; a fotón lévő szöveg másolása (OCR) csak számítógépen."
   },
   "seo": {
     "title": "Online vágólap – szöveg, kép és fájl megosztása telefon és PC között",
@@ -311,6 +315,7 @@
     "useCase2": "Fájlt hoznál el egy közös vagy irodai gépről a saját fiókjaidba való bejelentkezés nélkül",
     "useCase3": "Android és Mac között küldenél, amikor az AirDrop nem elérhető",
     "useCase4": "Hosszú linket, egyszeri kódot vagy szövegrészletet illesztenél be a telefonodról a gépedre",
+    "useCase5": "Ha törölni szeretné egy fotó helyadatait, vagy a szobában javítana egy Hangul- vagy Office-dokumentumot",
     "safetyTitle": "Biztonságos?",
     "safety1": "Alapértelmezés szerint csak a „Azonos hálózat” szintjén osztasz meg, így csak az azonos nyilvános IP-címet használó eszközök látják. Ha mindenkinek küldenél, válaszd a „Nyilvános” lapot, vagy nyisd meg az oldalt a nyilvános megosztás QR-kódjával; az első küldésnél még egyszer rákérdezünk.",
     "safety2": "Ha minden eszköz kilép, a fájlok és szövegek hamarosan törlődnek; csatlakozás közben is legfeljebb 1 nap után takarítódnak. Nincs fiók, nincs előzmény.",

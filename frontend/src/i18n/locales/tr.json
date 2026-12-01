@@ -294,6 +294,10 @@
     "more1": "Uygulamayı yükleme: doğrudan ana ekrandan açın ve dosya göndermek için diğer uygulamaların Paylaş düğmesinden seçin. Android’de ve PC’de (Chrome, Edge) adres çubuğundaki yükleme simgesini kullanın; iPhone’da (Safari) Paylaş düğmesine dokunup “Ana Ekrana Ekle” seçeneğini seçin.",
     "more2": "Varış bildirimleri: sekme arka plandayken bile yeni dosya ve metinlerden haberdar olmak için ⋯ menüsünden açın.",
     "more3": "Kısayollar: Ctrl+V yapıştırıp gönder · Ctrl+Enter yazılan metni gönder · Ctrl+C seçili bir dosyayı kopyala (Mac’te Ctrl yerine ⌘)",
+    "editTitle": "Gönderdikten hemen sonra düzenleyin",
+    "edit1": "Odadaki bir dosyanın ⋯ menüsünü açıp Düzenle'yi seçin. Kaydederken orijinalin üzerine yazabilir veya odaya başka bir adla kaydedebilirsiniz.",
+    "edit2": "Hangul (hwp, hwpx) ve Office (docx, xlsx, pptx, doc, xls, ppt, pdf) dosyaları ile videolar (mp4, mov, webm, m4v) yalnızca bilgisayarda düzenlenir. Videoda biçim dönüştürme, kırpma ve boyut küçültme yapabilirsiniz.",
+    "edit3": "Fotoğrafları (jpg, png, webp) hem bilgisayarda hem telefonda küçültebilir, konum bilgisini silebilir veya mozaik uygulayabilirsiniz. İmza telefonda da gönderme araçlarının yanındaki kalem düğmesiyle çalışır; fotoğraftan yazı kopyalama (OCR) yalnızca bilgisayarda.",
     "send6": "Klasörü olduğu gibi paylaşma: Bilgisayarda Chrome veya Edge’de ‘Dosya seç’ yanındaki ▾ → ‘Klasör paylaş’ seçeneğini seçerseniz, o klasöre koyduğunuz dosyalar aynı ağ odasındaki, grup odalarındaki ve 1:1 odalarındaki cihazlar için otomatik olarak yüklenir. Alt klasörler yola göre gruplanmış görünür ve bu sekmeyi kapatırsanız paylaşım durur. Önceden yüklenmiş dosyalar sekme kapatılsa da alınabilir."
   },
   "seo": {
@@ -312,6 +316,7 @@
     "useCase2": "Ortak veya iş yerindeki bir PC'de hesaplarınıza giriş yapmadan dosya almak",
     "useCase3": "AirDrop kullanılamadığında Android ile Mac arasında gönderim yapmak",
     "useCase4": "Telefonunuzdaki uzun bir bağlantıyı, tek kullanımlık kodu veya metni PC'nize yapıştırmak",
+    "useCase5": "Bir fotoğrafın konum bilgisini silmek veya Hangul ya da Office belgesini doğrudan odada düzeltmek istediğinizde",
     "safetyTitle": "Güvenli mi?",
     "safety1": "Varsayılan paylaşım kapsamı “Aynı ağ” olduğundan yalnızca aynı genel IP’yi kullanan cihazlar görür. Herkese göndermek için “Herkese Açık” sekmesini seçin veya siteyi herkese açık paylaşım QR’ıyla açın; ilk gönderimde bir kez daha onay istenir.",
     "safety2": "Tüm cihazlar çıkınca dosya ve metinler kısa süre sonra silinir; bağlıyken bile dosyalar en geç 1 gün sonra temizlenir. Hesap yok, geçmiş yok.",

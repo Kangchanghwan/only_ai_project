@@ -79,13 +79,13 @@ describe('i18n footer install', () => {
 })
 
 describe('i18n help (사용 방법)', () => {
-  const sections = { connect: 7, send: 5, receive: 3, who: 6, keep: 3, more: 3 }
+  const sections = { connect: 7, send: 5, receive: 3, edit: 3, who: 6, keep: 3, more: 3 }
   const requiredKeys = ['title', ...Object.entries(sections).flatMap(([id, n]) => [`${id}Title`, ...Array.from({ length: n }, (_, i) => `${id}${i + 1}`)])]
   it('모든 로케일에 새 도움말 34개 키가 있고, en이 아닌 로케일은 영어를 그대로 쓰지 않는다', () => {
     const entries = Object.entries(locales)
     expect(entries.length).toBeGreaterThanOrEqual(21)
     const en = (locales['./locales/en.json'].default || locales['./locales/en.json']).help
-    expect(requiredKeys).toHaveLength(34)
+    expect(requiredKeys).toHaveLength(38)
     for (const [path, mod] of entries) {
       const help = (mod.default || mod).help
       expect(help, `${path}에 help 섹션 없음`).toBeTruthy()

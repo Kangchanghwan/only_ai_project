@@ -84,7 +84,7 @@ const tc = (key) => t(key, {}, { locale: copyLocale.value })
 
 const available = computed(() => te('landing.headline', copyLocale.value))
 const steps = ['landing.how1', 'landing.how2', 'landing.how3']
-const useCases = ['landing.useCase1', 'landing.useCase2', 'landing.useCase3', 'landing.useCase4']
+const useCases = ['landing.useCase1', 'landing.useCase2', 'landing.useCase3', 'landing.useCase4', 'landing.useCase5']
 const safety = ['landing.safety1', 'landing.safety2', 'landing.safety3']
 const faqs = [1, 2, 3, 4, 5].map((n) => ({ q: `landing.faq${n}q`, a: `landing.faq${n}a` }))
 const links = computed(() =>

@@ -295,6 +295,10 @@
     "more1": "Installa l'app: aprila direttamente dalla schermata iniziale e selezionala dal pulsante Condividi di altre app per inviare file. Su Android e PC (Chrome, Edge), utilizza l'icona di installazione nella barra degli indirizzi; su iPhone (Safari), tocca il pulsante Condividi e scegli \"Aggiungi alla schermata principale\".",
     "more2": "Avvisi di arrivo: attivali nel menu ⋯ per ricevere notifiche su nuovi file e testi anche quando la scheda è in background.",
     "more3": "Scorciatoie: Ctrl+V incolla per inviare · Ctrl+Invio invia testo digitato · Ctrl+C copia un file selezionato (⌘ invece di Ctrl su Mac)",
+    "editTitle": "Modifica subito dopo l'invio",
+    "edit1": "Apri il menu ⋯ di un file nella stanza e scegli Modifica. Al salvataggio puoi sovrascrivere l'originale o salvarlo nella stanza con un altro nome.",
+    "edit2": "I file Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) e i video (mp4, mov, webm, m4v) si modificano solo da PC. Per i video puoi convertire il formato, tagliare e ridurre le dimensioni.",
+    "edit3": "Le foto (jpg, png, webp) si possono ridurre, ripulire dalla posizione o pixelare sia da PC sia da telefono. La firma funziona anche da telefono con il pulsante penna accanto agli strumenti di invio; copiare il testo da una foto (OCR) solo da PC.",
     "send6": "Condividere un'intera cartella: in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi della stanza della stessa rete, delle stanze di gruppo e delle stanze 1:1. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda."
   },
   "footer": {
@@ -324,6 +328,7 @@
     "useCase2": "Acquisire un file su un PC condiviso o in ufficio senza accedere ai tuoi account",
     "useCase3": "Invio tra Android e Mac quando AirDrop non è un'opzione",
     "useCase4": "Incollare un collegamento lungo, un codice monouso o uno snippet dal telefono al PC",
+    "useCase5": "Per cancellare la posizione da una foto o correggere un documento Hangul o Office direttamente nella stanza",
     "safetyTitle": "È sicuro?",
     "safety1": "Per impostazione predefinita, la condivisione è limitata a \"Stessa rete\", quindi solo i dispositivi con lo stesso IP pubblico possono vederla. Per inviare a tutti, seleziona la scheda \"Pubblico\" o apri il sito con il QR pubblico; ti verrà chiesto di confermare una volta al primo invio.",
     "safety2": "Quando ogni dispositivo viene disconnesso, i file e il testo vengono eliminati poco dopo e, anche durante la connessione, i file vengono ripuliti dopo al massimo 1 giorno. Nessun account, nessuna cronologia.",

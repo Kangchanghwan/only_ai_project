@@ -295,7 +295,11 @@
     "moreTitle": "Handy extras",
     "more1": "Install the app: open it straight from your home screen, and pick it from other apps' Share button to send files. On Android and PC (Chrome, Edge), use the install icon in the address bar; on iPhone (Safari), tap the Share button and choose 'Add to Home Screen'.",
     "more2": "Arrival alerts: turn them on in the ⋯ menu to get notified about new files and text even when the tab is in the background.",
-    "more3": "Shortcuts: Ctrl+V paste to send · Ctrl+Enter send typed text · Ctrl+C copy one selected file (⌘ instead of Ctrl on Mac)"
+    "more3": "Shortcuts: Ctrl+V paste to send · Ctrl+Enter send typed text · Ctrl+C copy one selected file (⌘ instead of Ctrl on Mac)",
+    "editTitle": "Edit right after sending",
+    "edit1": "Open the ⋯ menu on a file in the room and choose Edit. When you save, you can overwrite the original or save to the room under a new name.",
+    "edit2": "Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) and videos (mp4, mov, webm, m4v) can be edited on a PC only. For videos you can convert the format, trim and resize.",
+    "edit3": "Photos (jpg, png, webp) can be shrunk, stripped of location info or mosaicked on both PC and phone. Signing also works on a phone with the pen button next to the send tools; copying text from a photo (OCR) works on a PC only."
   },
   "footer": {
     "privacyPolicy": "Privacy Policy",
@@ -310,7 +314,7 @@
   },
   "seo": {
     "title": "Online Clipboard – Share Text, Images & Files Between Phone and PC",
-    "description": "Free online clipboard, no sign-up, no app. Devices on the same Wi-Fi connect automatically in the browser to share copied text, screenshots and files instantly. Deleted when you leave."
+    "description": "Free online clipboard, no sign-up, no app. Devices on the same Wi-Fi connect automatically in the browser to share copied text, screenshots and files instantly. Deleted when you leave. Edit sent files in place."
   },
   "landing": {
     "headline": "The online clipboard between your phone and PC",
@@ -324,6 +328,7 @@
     "useCase2": "Grabbing a file on a shared or office PC without logging into your accounts",
     "useCase3": "Sending between Android and Mac when AirDrop is not an option",
     "useCase4": "Pasting a long link, one-time code or snippet from your phone into your PC",
+    "useCase5": "Removing location data from a photo or fixing a Hangul or Office file right in the room",
     "safetyTitle": "Is it safe?",
     "safety1": "By default, sharing is limited to 'Same network', so only devices with the same public IP can see it. To send to everyone, pick the 'Public' tab or open the site with the Public QR; you'll be asked to confirm once on your first send.",
     "safety2": "When every device leaves, files and text are deleted shortly after, and even while connected, files are cleaned up after at most 1 day. No account, no history.",

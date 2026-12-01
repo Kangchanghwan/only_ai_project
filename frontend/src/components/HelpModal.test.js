@@ -23,13 +23,13 @@ function findModal() {
 }
 
 describe('HelpModal.vue', () => {
-  it('열려 있을 때 6개 묶음(연결·보내기·받기·누가 보나·얼마나 남나·더 편하게)을 순서대로 그린다', () => {
+  it('열려 있을 때 7개 묶음(연결·보내기·받기·고치기·누가 보나·얼마나 남나·더 편하게)을 순서대로 그린다', () => {
     wrapper = mount(HelpModal, { props: { isOpen: true } })
     const m = findModal()
     const ids = m.findAll('[data-testid^="help-section-"]').map((e) => e.attributes('data-testid').replace('help-section-', ''))
-    expect(ids).toEqual(['connect', 'send', 'receive', 'who', 'keep', 'more'])
+    expect(ids).toEqual(['connect', 'send', 'receive', 'edit', 'who', 'keep', 'more'])
     const text = m.text()
-    for (const k of ['help.connectTitle', 'help.connect1', 'help.connect7', 'help.send5', 'help.send6', 'help.receive3', 'help.who6', 'help.keep3', 'help.more3']) {
+    for (const k of ['help.connectTitle', 'help.connect1', 'help.connect7', 'help.send5', 'help.send6', 'help.receive3', 'help.edit3', 'help.who6', 'help.keep3', 'help.more3']) {
       expect(text).toContain(k)
     }
     expect(m.findAll('[data-testid="help-section-connect"] li')).toHaveLength(7)

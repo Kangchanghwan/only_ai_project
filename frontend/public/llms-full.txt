@@ -12,6 +12,8 @@ Source: https://www.clipboardapp.org/how-to-use.html
 
 같은 와이파이에 있는 기기끼리 사진과 텍스트를 건네는 데 필요한 건 브라우저 탭 하나입니다. 처음 쓰는 사람이 1분 안에 끝낼 수 있도록 순서대로 정리했습니다.
 
+윈도우 앱, 폴더 공유, 터미널처럼 더 편하게 쓰는 방법은 [더 편하게 쓰는 방법](https://www.clipboardapp.org/ways.html)에 모았습니다.
+
 ## 준비
 
 보내는 기기와 받는 기기를 같은 와이파이에 연결한 뒤, 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 같은 네트워크의 기기는 **같은 네트워크** 탭에 자동으로 묶입니다. 가입, 로그인, 입력할 코드는 없습니다.
@@ -107,6 +109,8 @@ Source: https://www.clipboardapp.org/how-to-use.html
 
 브라우저 메뉴에서 홈 화면에 추가를 누르면 앱처럼 열립니다. 아이폰은 사파리의 공유 버튼, 안드로이드는 크롬 메뉴에서 추가합니다. 안드로이드는 이렇게 설치해 두면 갤러리나 파일 앱의 공유 버튼 목록에 Clipboard Share가 나타납니다. 아이폰·아이패드는 홈 화면에 추가해도 공유 목록에는 나타나지 않으니, 아래 단축어를 쓰세요.
 
+윈도우 PC에서는 [Microsoft Store에서 앱을 받을 수](https://apps.microsoft.com/detail/9N2BTKVCPCC5) 있습니다. 다른 방법은 [더 편하게 쓰는 방법](https://www.clipboardapp.org/ways.html)을 보세요.
+
 ## 아이폰·아이패드: 공유 메뉴에서 바로 보내기
 
 사진 앱이나 파일 앱에서 공유 버튼을 누르고 단축어를 고르면, 사이트를 열지 않고도 같은 와이파이의 PC로 바로 보냅니다. 단축어는 아이폰·아이패드에 기본으로 들어 있는 앱이고, 아래 링크에서 **단축어 추가**를 한 번 누르면 설치가 끝납니다.
@@ -136,6 +140,406 @@ Source: https://www.clipboardapp.org/how-to-use.html
 - 화면 언어는 브라우저 설정을 따라가고, 21개 언어를 지원합니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
+
+---
+
+Source: https://www.clipboardapp.org/en/how-to-use.html
+
+# How to use Clipboard Share
+
+All you need to pass photos and text between devices on the same Wi-Fi is one browser tab. This page walks through it in order, so you can finish in about a minute.
+
+For the Windows app, folder sharing and the terminal client, see [More ways to use Clipboard Share](https://www.clipboardapp.org/en/ways.html).
+
+## Get ready
+
+Connect both devices to the same Wi-Fi. Then open [https://www.clipboardapp.org/](https://www.clipboardapp.org/en/) in a browser on each one. Devices on the same network are grouped in the **Same network** tab automatically. There is no sign-up, no login and no code to type.
+
+## Watch the 46-second video first
+
+If you would rather see it than read it, watch the video. It has no narration. Each scene has a one-line title, so it works with the sound off.
+
+[Watch the video on YouTube](https://youtu.be/tQPI6wA79OA)
+
+## Send files
+- On a PC, drag files onto the page. Or press **Choose files** in the toolbar under the input box and pick them.
+- On a phone, press **Choose files** and pick your photos. On Android, add the site to your home screen first. Then Clipboard Share shows up in the share button of your gallery. On iPhone and iPad, add the [Shortcut](#ios-shortcut) to send the same way.
+- You can pick many files at once. One file can be up to 5GB. If the connection drops, the upload resumes.
+
+## Send text
+
+Copy it, then paste it. On a phone, press the paste button in the toolbar under the input box (a clipboard icon on small screens) once. Allow clipboard access, and the text or image you copied is shared. On a PC, press Ctrl+V or Cmd+V anywhere on the page. To write something new, type it in the input box and press Share.
+
+On the receiving device it appears in the list right away. Press **Copy** next to it to put it on that device's clipboard. Press a text row to expand a long text. It works well for links, verification codes and code snippets. Line breaks arrive as you wrote them.
+
+## Receive on another device
+- Items you add show up on the other devices right away. You do not need to refresh.
+- Press Copy for text and Download for files. For an image, you can also open the ⋯ menu on the file and choose Copy image.
+- Tick several files and press Download to get them as one ZIP. Files over 200MB are downloaded separately.
+- To hand a file to someone else's phone, open the ⋯ menu on the file and choose Share by QR code. They scan it with the camera and land on the page that downloads that file. They do not type an address.
+- To remove text you sent, open the ⋯ menu next to it. For the 10 minutes it is stored, texts you sent show **Cancel storage**. It removes the text from the server and from the other devices' lists. **Delete** in the same menu removes one text. **Delete all texts** above the list removes all texts in the current tab. You can undo these two for 5 seconds.
+
+## Same network and Everyone tabs
+
+There are two tabs. **Same network** shows only devices that share your public IP. It is the default. **Everyone** shows what you share to anyone who has this service open, whatever their network. You have to switch to it yourself.
+
+Do not send personal files or verification codes in Everyone. To exchange with a device on another network, make a [room](#room) and invite it. In a place like an internet cafe or a coffee shop, many people share the same Wi-Fi. People next to you may also see the Same network tab.
+
+## Connect a phone with a QR code
+
+You can connect a phone without typing an address. Scan the QR code on the PC screen with the phone camera. The button that shows the QR code depends on the tab you are viewing on the PC.
+- **Same network tab**: press the **Invite phone** button (the dashed card) in the row of device cards. A QR window opens. On a wide screen, the button is at the right end of the title row above the cards. On a narrow screen, it is the second dashed card in the row.
+- **Everyone tab**: the same spot has an **Open on phone** button. The QR window says that scanning it opens Everyone, and that everyone can see what is shared there.
+- **Room tab**: press **Invite** in the room name row. You can choose pictures, a QR code or a link. See [Rooms](#room) below.
+
+The QR code in the Same network tab changes every 5 minutes. It works for 10 minutes at most. If more than 3 connection requests are waiting, new ones are refused. Show the screen only to people you trust.
+
+## Lock sensitive files with a password
+
+Lock files that others should not see, such as an ID photo, a contract or a certificate, before you send them. In the Same network or Everyone tab, press **Lock with password** and set a password of 4 or more characters. Then upload the file. You have to turn the lock on yourself. It applies only to files you send from that tab while it is on.
+- The file name and contents are encrypted in the sending browser before they upload. The password is not sent to the server. Tell the receiver the password separately.
+- The receiver sees a **locked file** with its name hidden. They press **Unlock** and enter the same password. The file is decrypted on their device and saved. The number of wrong tries is limited.
+- On a locked file, choose **Share by QR code** in the ⋯ menu. Whoever scans it gets that one file without the password. Show the QR screen only to the person who should receive it.
+- Device names and file sizes are not locked. Text is encrypted only if you sent it while the lock was on. Text you did not lock is stored in plain form for 10 minutes. If you forget the password, there is no way to recover it.
+
+The steps with screens are in [Send a file with a password](https://www.clipboardapp.org/guide/send-file-with-password.html) (Korean).
+
+## Rooms: exchange with devices on other networks, encrypted
+
+A room is a space that only the devices inside it can see. It works even when devices are not on the same Wi-Fi. Files and text exchanged in a room are encrypted on your device automatically. You do not set a password for this. This is end-to-end encryption inside a room. Rooms you have joined appear in the tab row with the room name. In a room tab, the toolbar under the input box shows "Drag and drop is encrypted automatically" (a lock icon on small screens) instead of "Lock with password". You do not need to lock anything.
+
+### Make a room
+- If the other device is in your device list, press **Connect to room** on its card. The other device accepts. Then both of you check that the 4 pictures on the two screens are the same. A room for the two of you opens. If the pictures differ, decline.
+- If the other device is not in the list, for example a phone on mobile data or on another Wi-Fi, press **＋ Room** in the tab row and choose **Create new room**. Then invite the other device as described below.
+
+### Invite another device
+
+Press **Invite** in the room. You can choose pictures, a QR code or a link.
+- **QR code or link**: on the new device, scan the QR code or open the link. A confirmation window appears. Confirm it to enter the room. The invite works for 10 minutes. During that time anyone with the QR code or link can join, so show it only to people you trust.
+- **Pictures**: on the new device, press **＋ Room** then **Join with pictures**. Tap the 4 pictures shown on a device in the room, in order. Even when the pictures are right, someone in the room has to press **Let in**. This is handy for PCs, where scanning a QR code is hard.
+
+If the other person is away for a while, files you put in the room are kept for about 1 day at most. They can download them when they come back. Text is kept for 10 minutes.
+
+### Edit files in a room
+
+You can edit Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) in a room without downloading them. The editor opens over the room.
+- Press **Edit** in the ⋯ menu on the file row, or press the file name. The editor opens. It works on a PC screen only. It is not shown on a phone screen.
+- Press **Save ▾** at the top right of the editor, then **Save (overwrite original)**. The file in the room is replaced with your edited version. Ctrl+S or Cmd+S saves right away without the menu. To get a copy on your computer, use **Download** in the same menu. For Hangul files you can choose **Download as HWPX** or **Download as HWP**. Close the editor with ✕ at the top right.
+- A file locked with a password stays locked when you save it. An unlocked file is not locked for you. Old formats such as doc and ppt may be saved in the new format (docx, pptx). In that case the original in the room is deleted.
+
+The editor rebuilds the document when it saves. Fonts, tables and line spacing may change a little. Saving overwrites only the copy in the room. The original stays on the device that first uploaded it. Keep the original of important documents separately.
+
+### What is encrypted, and what the server sees
+- Files in a room have their name and contents encrypted on your device with the room key before they upload. Text in a room is also sent encrypted. The server keeps only the encrypted text, for 10 minutes.
+- The room key does not go to the server. When you connect from a device card, the key is passed over a connection you checked by the pictures on both screens. For a QR code or link, the key sits after the # in the address, which is not sent in server requests. For a picture invite, the 4 pictures work like a password.
+- The server can see: file sizes, upload times, device names, which device is in which room, and IP addresses.
+- The **Same network** and **Everyone** tabs are not rooms. In those two tabs, files are encrypted only when you turn on **Lock with password**.
+- This is a web app, so you trust the code the site serves. That code is public on [GitHub](https://github.com/Kangchanghwan/only_ai_project). If you clear your browser data, the room key is lost and you cannot rejoin that room. There is no way yet to remove a device that has joined.
+
+## Install as an app
+
+Choose Add to Home Screen in your browser menu. Then it opens like an app. On iPhone, use Safari's share button. On Android, use the Chrome menu. On Android, Clipboard Share then appears in the share list of your gallery and files apps. On iPhone and iPad, adding it to the home screen does not add it to the share list. Use the Shortcut below.
+
+On a Windows PC, you can [get the app from the Microsoft Store](https://apps.microsoft.com/detail/9N2BTKVCPCC5). For other ways, see [More ways to use Clipboard Share](https://www.clipboardapp.org/en/ways.html).
+
+## iPhone and iPad: send from the share menu
+
+In Photos or Files, press the share button and pick a Shortcut. It sends straight to a PC on the same Wi-Fi without opening the site. Shortcuts is built into iPhone and iPad. Press **Add Shortcut** once on a link below to install it.
+- [Send files with Clipboard Share](https://www.icloud.com/shortcuts/feee389a0a124572bbdf641802930de1): photos, videos, files and PDFs. You can pick several and send them at once. The shortcut's name is in Korean.
+- [Send text with Clipboard Share](https://www.icloud.com/shortcuts/3e561d8b724c460bae6f9f35e53cac59): sends the text or link you share. If you run it without sharing anything, it sends what you have copied.
+- In Photos or Files, pick what to send and press the share button.
+- Tap the Clipboard Share shortcut in the actions at the bottom of the list. If you use it often, add it to your favorites in Edit Actions.
+- The first time, it asks whether it may send to api.clipboardapp.org. Press **Always Allow**. It will not ask again.
+- When it finishes, a notification says the files were sent. They appear on a PC that has clipboardapp.org open on the same Wi-Fi. If the PC was closed when you sent, open it within the storage time and they show up.
+
+Items sent by Shortcut go to the **Same network** tab only. If the phone is on mobile data, the PC looks like it is on another network and will not see them. Keep Wi-Fi on. A file can be up to 95MB. For bigger videos, upload from the site. Files and text sent by Shortcut are not locked with a password. Files are kept for 1 day at most and text for 10 minutes. During that time, other people on the same network may see them.
+
+## FAQ
+
+### Can the server see my files?
+
+Files and text sent in a room are encrypted on your device, so the server holds only encrypted data. In the Same network and Everyone tabs, data is encrypted only when you turn on Lock with password. The server can see file sizes and device names.
+
+### How do I exchange with a device on another Wi-Fi or on mobile data?
+
+Make a room and invite it. Create a new room from ＋ Room in the tab row. Then open the QR code or link from Invite on the other device, and it joins the same room. Everyone is visible to anyone who has this service open, so do not use it for personal files.
+
+## Tips
+- When every device has left the page, the files and text you uploaded are deleted soon after. Save what you need right away.
+- If devices cannot see each other, check whether the phone is on mobile data. That is the most common cause.
+- All traffic is encrypted with HTTPS. The source code is public on [GitHub](https://github.com/Kangchanghwan/only_ai_project).
+- The screen language follows your browser settings. 21 languages are supported.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/ways.html
+
+# Clipboard Share 더 편하게 쓰는 방법
+
+브라우저 탭 하나면 바로 쓸 수 있어요. 이 페이지는 더 편하게 쓰는 방법을 모았어요. 기본 사용법은 [사용법](https://www.clipboardapp.org/how-to-use.html)에서 볼 수 있어요.
+
+## 윈도우 앱
+
+Microsoft Store에서 Clipboard Share 앱을 설치해서 쓸 수 있어요.
+
+**쓸 수 있는 곳**: Windows 10·11
+- Microsoft Store에서 설치해요.
+- 시작 메뉴에서 Clipboard Share를 열어요.
+- 웹과 똑같이 보내고 받아요.
+
+[Microsoft Store 에서 받기](https://apps.microsoft.com/detail/9N2BTKVCPCC5)
+
+Store 이름은 "Clipboard Share - 온라인 클립보드"예요.
+
+## 폴더 공유
+
+폴더 하나를 방과 이어 두면 그 폴더에 넣는 파일이 자동으로 올라가요.
+
+**쓸 수 있는 곳**: PC의 Chrome·Edge. 같은 네트워크 방, 그룹 방, 1:1 방에서 쓸 수 있어요. 전체 공유 탭에서는 쓸 수 없어요.
+- '파일 선택' 옆 ▾를 누르고 '폴더 공유'를 골라요.
+- 공유할 폴더를 골라요.
+- 그 폴더에 넣는 파일이 방에 있는 기기에 자동으로 올라가요.
+- 하위 폴더는 경로로 묶여 보여요.
+- 탭을 닫으면 공유가 멈춰요. 이미 올라간 파일은 그대로 남아요.
+- 파일은 1000개까지 올릴 수 있어요.
+
+## 자동 저장
+
+방에 올라오는 파일을 내 PC 폴더에 알아서 저장해요.
+
+**쓸 수 있는 곳**: PC의 Chrome·Edge
+- 아래 막대의 '자동 저장'을 눌러요.
+- 저장할 폴더를 골라요.
+- 방에 올라오는 파일이 폴더 구조 그대로 저장돼요.
+- '자동 저장'을 다시 누르면 멈춰요.
+- 같은 내용의 파일은 다시 저장하지 않아요.
+
+## 리눅스 터미널
+
+터미널에서 명령으로 파일을 보내고 받을 수 있어요.
+
+**쓸 수 있는 곳**: Linux, Node.js 18 이상
+- 웹에서 방의 '초대'를 누르고 '터미널' 탭을 열어요.
+- 보이는 명령을 복사해서 터미널에 붙여넣어요.
+- 웹에서 '들이기'를 눌러 승인해요.
+
+명령은 이렇게 생겼어요. 코드는 약 5분 동안만 쓸 수 있어요.
+
+`curl -fsSL clipboardapp.org/c | sh -s 1234-5678`설치한 뒤에는 이런 명령을 쓸 수 있어요.
+
+명령 | 하는 일 |
+
+`clipshare send 파일` | 파일을 방에 보내요. |
+
+`clipshare get` | 방의 파일을 받아요. 이름이나 번호를 적거나 `--all`을 붙여요. |
+
+`clipshare sync 폴더` | 폴더를 방과 양쪽으로 맞춰요. |
+
+`clipshare service install --room 방이름 --sync 폴더` | systemd 사용자 서비스로 등록해서 계속 켜 둬요. |
+
+설치 없이 `npx -y clipboardapp`으로 실행할 수도 있어요.
+
+전체 명령은 `clipshare --help`에서 볼 수 있어요.
+
+## AI 앱에서 쓰기 (MCP)
+
+Claude Desktop, Claude Code, Cursor 같은 MCP 지원 앱에서 "이 파일 내 폰으로 보내 줘"라고 하면 방으로 보내요.
+
+**쓸 수 있는 곳**: Node.js 18 이상이 있는 PC. Linux에서 확인했고, Windows·Mac은 아직 확인하지 못했어요.
+- 웹에서 방의 '초대'를 누르고 '터미널' 탭의 코드로 아래 명령을 실행해 방을 연결해요. 웹에서 '들이기'를 눌러 승인해요.
+- AI 앱 설정에 MCP 서버를 추가해요.
+- AI에게 보내 달라고 요청해요.
+
+`npx -y clipboardapp join-code 1234-5678`
+Claude Desktop은 설정 파일에 이렇게 넣어요.
+
+`{"mcpServers":{"clipshare":{"command":"npx","args":["-y","clipboardapp","mcp"]}}}`
+Claude Code는 이 명령 한 줄이면 돼요.
+
+`claude mcp add clipshare -- npx -y clipboardapp mcp`
+할 수 있는 일: 파일·텍스트 보내기, 방 파일 목록 보기, 파일 받기.
+
+연결한 방이 없으면 보내지 않고 연결 방법을 알려 줘요.
+
+[npm 패키지 보기](https://www.npmjs.com/package/clipboardapp)
+
+## 휴대폰에 앱으로 설치
+
+홈 화면에 추가하면 앱처럼 열려요.
+
+**쓸 수 있는 곳**: 아이폰(사파리), 안드로이드(크롬)
+- 브라우저 메뉴에서 홈 화면에 추가를 눌러요. 아이폰은 사파리의 공유 버튼, 안드로이드는 크롬 메뉴에 있어요.
+- 홈 화면에 생긴 아이콘으로 열어요.
+- 안드로이드는 갤러리나 파일 앱의 공유 버튼 목록에 Clipboard Share가 나타나요.
+
+아이폰·아이패드는 홈 화면에 추가해도 공유 목록에는 나타나지 않아요. 아래 아이폰 공유 메뉴 방법을 써 주세요.
+
+[사용법의 앱으로 설치](https://www.clipboardapp.org/how-to-use.html#app-install)
+
+## 아이폰 공유 메뉴
+
+단축어를 추가하면 사이트를 열지 않고 공유 버튼에서 바로 보내요.
+
+**쓸 수 있는 곳**: 아이폰·아이패드. 같은 와이파이의 PC로 보내요.
+- 아래 단축어를 한 번 추가해요.
+- 사진 앱이나 파일 앱에서 보낼 항목을 고르고 공유 버튼을 눌러요.
+- 목록에서 'Clipboard Share로 파일 보내기'를 눌러요.
+
+[파일 보내기 단축어](https://www.icloud.com/shortcuts/feee389a0a124572bbdf641802930de1) [텍스트 보내기 단축어](https://www.icloud.com/shortcuts/3e561d8b724c460bae6f9f35e53cac59)
+- 보낸 항목은 같은 네트워크 탭으로만 가요.
+- 파일은 하나에 95MB까지 보낼 수 있어요.
+
+[사용법의 자세한 설명](https://www.clipboardapp.org/how-to-use.html#ios-shortcut)
+
+## AI에게 '폰으로 보내 줘'
+
+ChatGPT나 Claude 같은 AI에게 링크를 만들어 달라고 할 수 있어요.
+
+**쓸 수 있는 곳**: 링크를 열 수 있는 모든 브라우저
+- AI에게 보낼 글과 함께 '폰으로 보내 줘'라고 말해요.
+- AI가 알려 준 링크를 폰에서 열어요.
+- 공유 버튼을 눌러요.
+
+[자세한 방법 보기](https://www.clipboardapp.org/guide/ask-ai-to-send-to-phone.html)
+
+[지금 바로 써보기](https://www.clipboardapp.org/)
+
+---
+
+Source: https://www.clipboardapp.org/en/ways.html
+
+# More ways to use Clipboard Share
+
+A browser tab is all you need for basic use. This page collects other ways to use Clipboard Share. The basic steps are on the [How to use](https://www.clipboardapp.org/en/how-to-use.html) page.
+
+## Windows app
+
+You can install the Clipboard Share app from the Microsoft Store.
+
+**Works on**: Windows 10 and 11
+- Install it from the Microsoft Store.
+- Open Clipboard Share from the Start menu.
+- Send and receive just like on the web.
+
+[Get it from Microsoft Store](https://apps.microsoft.com/detail/9N2BTKVCPCC5)
+
+In the Store it is listed as "Clipboard Share - 온라인 클립보드".
+
+## Folder sharing
+
+Link one folder to a room, and files you put in it upload automatically.
+
+**Works on**: Chrome and Edge on a PC. Works in same-network rooms, group rooms and 1:1 rooms, not on the Everyone tab.
+- Press ▾ next to "Choose files" and pick "Share folder".
+- Pick the folder to share.
+- Files you put in that folder upload to the devices in the room automatically.
+- Subfolders show up grouped by their path.
+- Closing the tab stops sharing. Files already uploaded stay in the room.
+- Up to 1000 files.
+
+## Auto-save
+
+Save files that arrive in a room to a folder on your PC automatically.
+
+**Works on**: Chrome and Edge on a PC
+- Press "Auto-save" in the bar at the bottom.
+- Pick the folder to save into.
+- Files that arrive in the room are saved there, keeping their folder structure.
+- Press "Auto-save" again to stop.
+- Files with the same content are not saved twice.
+
+## Linux terminal
+
+Send and receive files with commands in a terminal.
+
+**Works on**: Linux with Node.js 18 or newer
+- On the web, press "Invite" in the room and open the "Terminal" tab.
+- Copy the command shown and paste it into your terminal.
+- Approve it on the web with "Let in".
+
+The command looks like this. The code is valid for about 5 minutes.
+
+`curl -fsSL clipboardapp.org/c | sh -s 1234-5678`After installing, you can use these commands.
+
+Command | What it does |
+
+`clipshare send FILE` | Sends a file to the room. |
+
+`clipshare get` | Downloads files from the room. Give a name or number, or add `--all`. |
+
+`clipshare sync FOLDER` | Keeps a folder and the room in step both ways. |
+
+`clipshare service install --room ROOM --sync FOLDER` | Registers it as a systemd user service that keeps running. |
+
+You can also run it without installing, with `npx -y clipboardapp`.
+
+See `clipshare --help` for all commands.
+
+## Use it from AI apps (MCP)
+
+In an MCP-capable app such as Claude Desktop, Claude Code or Cursor, say "send this file to my phone" and it goes to your room.
+
+**Works on**: A PC with Node.js 18 or newer. Checked on Linux. Windows and Mac are not checked yet.
+- On the web, press "Invite" in the room, open the "Terminal" tab, and run the command below with its code to connect the room. Approve it on the web with "Let in".
+- Add the MCP server in your AI app's settings.
+- Ask the AI to send what you want.
+
+`npx -y clipboardapp join-code 1234-5678`
+For Claude Desktop, put this in the config file.
+
+`{"mcpServers":{"clipshare":{"command":"npx","args":["-y","clipboardapp","mcp"]}}}`
+For Claude Code, one command is enough.
+
+`claude mcp add clipshare -- npx -y clipboardapp mcp`
+What it can do: send files and text, list the files in the room, and download files.
+
+If no room is connected, it sends nothing and tells you how to connect one.
+
+[View the npm package](https://www.npmjs.com/package/clipboardapp)
+
+## Install on your phone as an app
+
+Add it to your home screen and it opens like an app.
+
+**Works on**: iPhone (Safari), Android (Chrome)
+- Use "Add to Home Screen" in the browser menu. On iPhone it is under Safari's share button, on Android in the Chrome menu.
+- Open it from the new icon on your home screen.
+- On Android, Clipboard Share then appears in the share list of the Gallery and Files apps.
+
+On iPhone and iPad, adding it to the home screen does not add it to the share list. Use the iPhone share sheet method below.
+
+The full steps are in the [How to use](https://www.clipboardapp.org/en/how-to-use.html#app-install) page.
+
+## iPhone share sheet
+
+Add a Shortcut and send straight from the share button without opening the site.
+
+**Works on**: iPhone and iPad. Sends to PCs on the same Wi-Fi.
+- Add a shortcut below, once.
+- In Photos or Files, pick what to send and press the share button.
+- Tap "Clipboard Share로 파일 보내기" in the list.
+
+[Send files shortcut](https://www.icloud.com/shortcuts/feee389a0a124572bbdf641802930de1) [Send text shortcut](https://www.icloud.com/shortcuts/3e561d8b724c460bae6f9f35e53cac59)
+- Items go to the same-network tab only.
+- A file can be up to 95MB.
+- The shortcut names are in Korean.
+
+More detail is in the [How to use](https://www.clipboardapp.org/en/how-to-use.html#ios-shortcut) page.
+
+## Ask an AI assistant to send it to your phone
+
+Ask ChatGPT or Claude for a link that carries your text.
+
+**Works on**: Any browser that can open a link
+- Tell the AI your text and ask it to send it to your phone.
+- Open the link it gives you on your phone.
+- Press Share.
+
+[Read the full guide](https://www.clipboardapp.org/en/guide/ask-ai-to-send-text-to-your-phone.html)
+
+[Try it now](https://www.clipboardapp.org/en/)
 
 ---
 
@@ -244,6 +648,10 @@ Source: https://www.clipboardapp.org/guide/iphone-to-windows-photo-transfer.html
 
 파일 하나는 5GB까지 올릴 수 있고, 올린 파일은 최대 약 1일 보관됩니다. 모든 기기가 페이지를 닫으면 그보다 일찍 삭제되니 받을 파일은 바로 저장하세요.
 
+## 보낸 뒤 바로 고치기
+
+방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 용량 줄이기, 위치정보 지우기, 모자이크를 바로 할 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
 ---
@@ -284,6 +692,10 @@ PC방이나 회사 공용 PC에서 사진 한 장, 문서 하나를 꺼내려고
 ### 자리를 뜬 뒤에도 내가 보낸 내용이 남나요?
 
 파일은 모든 기기가 나가면 잠시 뒤 삭제되고, 접속 중이어도 최대 약 1일까지만 보관됩니다. 잠그지 않은 텍스트는 10분 동안 보관돼 그사이 같은 와이파이로 들어온 사람의 목록에도 나타나니, 다 옮겼으면 '⋯' 버튼에서 직접 지우는 편이 안전합니다.
+
+## 보낸 뒤 바로 고치기
+
+방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -707,6 +1119,10 @@ Source: https://www.clipboardapp.org/guide/galaxy-photo-to-pc-transfer.html
 
 됩니다. 블루투스를 쓰지 않고 인터넷으로 전달하기 때문에, 갤럭시와 같은 공유기에 연결된 컴퓨터면 블루투스가 없어도 받을 수 있습니다.
 
+## 보낸 뒤 바로 고치기
+
+방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 용량 줄이기, 위치정보 지우기, 모자이크를 바로 할 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
 ---
@@ -800,6 +1216,10 @@ Source: https://www.clipboardapp.org/guide/office-pc-file-transfer-without-messe
 
 방에서 보낸 파일과 텍스트는 이 기기에서 암호화되어 서버에는 암호문만 있습니다. 같은 네트워크·전체 공유 탭은 '비밀번호로 잠그기'를 켰을 때만 암호화됩니다. 파일 크기와 기기 이름표는 서버가 봅니다.
 
+## 보낸 뒤 바로 고치기
+
+방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
 ---
@@ -839,6 +1259,10 @@ Source: https://www.clipboardapp.org/guide/phone-video-to-pc-transfer.html
 ### 동영상이 많을 때는 어떻게 하나요?
 
 한 번에 여러 개를 골라 올릴 수 있고, PC에서 하나씩 저장하면 됩니다. 수십 GB 단위의 백업이라면 케이블이나 외장 저장장치가 더 적합합니다.
+
+## 보낸 뒤 바로 고치기
+
+방에 올라온 영상(mp4, mov, webm, m4v)은 ⋯ 메뉴의 '수정'에서 형식 변환, 자르기, 크기 줄이기를 할 수 있습니다. 영상 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -882,6 +1306,10 @@ Source: https://www.clipboardapp.org/guide/iphone-video-to-pc-transfer.html
 ### 파일 용량 제한은 얼마인가요?
 
 한 파일에 5GB, 한 룸에 10GB까지입니다. 100MB가 넘는 영상은 조각으로 나눠 올리기 때문에 중간에 연결이 끊겨도 같은 영상을 다시 고르면 이어서 올라갑니다.
+
+## 보낸 뒤 바로 고치기
+
+방에 올라온 영상(mp4, mov, webm, m4v)은 ⋯ 메뉴의 '수정'에서 형식 변환, 자르기, 크기 줄이기를 할 수 있습니다. 영상 수정은 PC에서만 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1014,6 +1442,10 @@ PC가 아니라 아이폰과 갤럭시 두 대 사이에서 사진과 동영상�
 ### 보낸 사진은 서버에 계속 남나요?
 
 모든 기기가 페이지를 닫으면 잠시 후 삭제되고, 접속 중이어도 최대 1일 안에 자동으로 정리됩니다. 받을 사진은 바로 저장해 두세요.
+
+## 보낸 뒤 바로 고치기
+
+방에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 용량 줄이기, 위치정보 지우기, 모자이크를 바로 할 수 있습니다. 사진(jpg, png, webp) 수정은 PC와 폰 모두에서 됩니다. 저장은 원본에 덮어쓰거나 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1543,6 +1975,10 @@ No. Files are transferred without compression, so photos keep their full resolut
 
 It is built for a handful of photos to a few hundred megabytes at a time. For a full backup of thousands of photos, a cable or iCloud for Windows is still the better tool.
 
+## Edit right after sending
+
+Photos in a room can be edited in place: open the ⋯ menu on a file and choose Edit to shrink it, remove location info or add a mosaic. Photo editing (jpg, png, webp) works on both PC and phone. When you save, you can overwrite the original or save to the room under a new name.
+
 [Try it now](https://www.clipboardapp.org/en/)
 
 ---
@@ -1586,6 +2022,10 @@ Switch to the Everyone tab on both devices. Items there can be seen by anyone wh
 ### Do I need to sign up or install anything?
 
 No. There is no account and no app. Any current browser works, on iPhone, Android, Windows, Mac, iPad or a Chromebook.
+
+## Edit right after sending
+
+Files in a room can be edited after they arrive: open the ⋯ menu on a file and choose Edit. Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) open on a PC only; photos (jpg, png, webp) work on PC and phone; videos (mp4, mov, webm, m4v) open on a PC only. You can overwrite the original or save to the room under a new name.
 
 [Try it now](https://www.clipboardapp.org/en/)
 

@@ -294,6 +294,10 @@
     "more1": "Instalar la app: ábrela directamente desde la pantalla de inicio y elígela en el botón Compartir de otras apps para enviar archivos. En Android y PC (Chrome, Edge), usa el icono de instalación de la barra de direcciones; en iPhone (Safari), toca el botón Compartir y elige «Añadir a pantalla de inicio».",
     "more2": "Avisos de llegada: actívalos en el menú ⋯ para recibir notificaciones de archivos y texto nuevos aunque la pestaña esté en segundo plano.",
     "more3": "Atajos: Ctrl+V pegar para enviar · Ctrl+Enter enviar el texto escrito · Ctrl+C copiar un archivo seleccionado (⌘ en lugar de Ctrl en Mac)",
+    "editTitle": "Edita justo después de enviar",
+    "edit1": "Abre el menú ⋯ de un archivo de la sala y elige Editar. Al guardar puedes sobrescribir el original o guardarlo en la sala con otro nombre.",
+    "edit2": "Los archivos Hangul (hwp, hwpx) y Office (docx, xlsx, pptx, doc, xls, ppt, pdf) y los vídeos (mp4, mov, webm, m4v) solo se editan en PC. En vídeo puedes convertir el formato, recortar y reducir el tamaño.",
+    "edit3": "Las fotos (jpg, png, webp) se pueden reducir, limpiar de ubicación o pixelar en PC y en el móvil. La firma también funciona en el móvil con el botón del lápiz junto a las herramientas de envío; copiar texto de una foto (OCR) solo en PC.",
     "send6": "Compartir una carpeta entera: en Chrome o Edge en el PC, elige ▾ junto a «Elegir archivos» → «Compartir carpeta», y los archivos que pongas en esa carpeta se subirán automáticamente para los dispositivos de la sala de la misma red, de las salas de grupo y de las salas 1:1. Las subcarpetas se muestran agrupadas por ruta y, si cierras esta pestaña, el uso compartido se detiene. Los archivos que ya se subieron se pueden recibir aunque cierres la pestaña."
   },
   "seo": {
@@ -312,6 +316,7 @@
     "useCase2": "Coger un archivo en un PC compartido o de la oficina sin iniciar sesión en tus cuentas",
     "useCase3": "Enviar archivos entre Android y Mac cuando AirDrop no es una opción",
     "useCase4": "Pegar en tu PC un enlace largo, un código de un solo uso o un fragmento copiado desde tu móvil",
+    "useCase5": "Cuando quieres quitar la ubicación de una foto o corregir un documento Hangul u Office en la propia sala",
     "safetyTitle": "¿Es seguro?",
     "safety1": "Por defecto se comparte solo en la «Misma red», así que lo ven únicamente los dispositivos con la misma IP pública. Para enviarlo a todos, elige la pestaña «Todos» o abre el sitio con el QR de Compartir con todos; la primera vez te pediremos confirmar una vez más.",
     "safety2": "Cuando todos los dispositivos salen, los archivos y textos se eliminan poco después; aunque sigas conectado, los archivos se limpian tras 1 día como máximo. Sin cuenta ni historial.",

@@ -293,7 +293,11 @@
     "moreTitle": "Extra utile",
     "more1": "Instalarea aplicației: deschide-o direct de pe ecranul principal și alege-o din butonul Partajare al altor aplicații ca să trimiți fișiere. Pe Android și PC (Chrome, Edge) folosește pictograma de instalare din bara de adrese; pe iPhone (Safari) atinge butonul Partajare și alege „Adaugă pe ecranul principal”.",
     "more2": "Notificări de sosire: activează-le din meniul ⋯ ca să fii anunțat despre fișiere și texte noi chiar și când fila este în fundal.",
-    "more3": "Comenzi rapide: Ctrl+V lipește pentru trimitere · Ctrl+Enter trimite textul scris · Ctrl+C copiază un fișier selectat (⌘ în loc de Ctrl pe Mac)"
+    "more3": "Comenzi rapide: Ctrl+V lipește pentru trimitere · Ctrl+Enter trimite textul scris · Ctrl+C copiază un fișier selectat (⌘ în loc de Ctrl pe Mac)",
+    "editTitle": "Editează imediat după trimitere",
+    "edit1": "Deschide meniul ⋯ al unui fișier din cameră și alege Editare. La salvare poți suprascrie originalul sau îl poți salva în cameră cu alt nume.",
+    "edit2": "Fișierele Hangul (hwp, hwpx) și Office (docx, xlsx, pptx, doc, xls, ppt, pdf) și videoclipurile (mp4, mov, webm, m4v) se editează doar pe PC. La video poți converti formatul, tăia și micșora dimensiunea.",
+    "edit3": "Pozele (jpg, png, webp) pot fi micșorate, curățate de locație sau pixelate atât pe PC, cât și pe telefon. Semnarea merge și pe telefon cu butonul creion de lângă instrumentele de trimitere; copierea textului dintr-o poză (OCR) doar pe PC."
   },
   "seo": {
     "title": "Clipboard Online – Distribuie Text și Fișiere Între Telefon și PC",
@@ -311,6 +315,7 @@
     "useCase2": "Preluarea unui fișier de pe un PC comun sau de birou fără să te autentifici în conturile tale",
     "useCase3": "Trimiterea între Android și Mac atunci când AirDrop nu este o opțiune",
     "useCase4": "Lipirea unui link lung, a unui cod de unică folosință sau a unui fragment de text de pe telefon pe PC",
+    "useCase5": "Când vrei să ștergi locația dintr-o poză sau să corectezi un document Hangul ori Office direct în cameră",
     "safetyTitle": "Este sigur?",
     "safety1": "Implicit, partajarea se face doar în „Aceeași rețea”, deci o văd doar dispozitivele cu aceeași adresă IP publică. Ca să trimiți către toți, alege fila „Public” sau deschide site-ul cu codul QR pentru partajarea publică; la prima trimitere îți cerem încă o confirmare.",
     "safety2": "Când pleacă toate dispozitivele, fișierele și textele sunt șterse la scurt timp; chiar și conectat, fișierele sunt curățate după cel mult 1 zi. Fără cont, fără istoric.",

@@ -294,6 +294,10 @@
     "more1": "App installieren: Öffne sie direkt vom Home-Bildschirm und wähle sie in der Teilen-Taste anderer Apps aus, um Dateien zu senden. Auf Android und am PC (Chrome, Edge) nutzt du das Installationssymbol in der Adressleiste, auf dem iPhone (Safari) tippst du auf die Teilen-Taste und wählst „Zum Home-Bildschirm“.",
     "more2": "Ankunftsbenachrichtigungen: Schalte sie im ⋯-Menü ein, um über neue Dateien und Texte benachrichtigt zu werden, auch wenn der Tab im Hintergrund ist.",
     "more3": "Tastenkürzel: Ctrl+V einfügen zum Senden · Ctrl+Enter getippten Text senden · Ctrl+C eine ausgewählte Datei kopieren (am Mac ⌘ statt Ctrl)",
+    "editTitle": "Direkt nach dem Senden bearbeiten",
+    "edit1": "Öffne das ⋯-Menü einer Datei im Raum und wähle Bearbeiten. Beim Speichern kannst du das Original überschreiben oder unter neuem Namen im Raum speichern.",
+    "edit2": "Hangul- (hwp, hwpx) und Office-Dateien (docx, xlsx, pptx, doc, xls, ppt, pdf) sowie Videos (mp4, mov, webm, m4v) lassen sich nur am PC bearbeiten. Bei Videos kannst du das Format umwandeln, schneiden und die Größe ändern.",
+    "edit3": "Fotos (jpg, png, webp) kannst du am PC und am Handy verkleinern, von Standortdaten befreien oder verpixeln. Unterschreiben geht auch am Handy über den Stiftknopf neben den Sendewerkzeugen; Text aus einem Foto kopieren (OCR) geht nur am PC.",
     "send6": "Ganze Ordner teilen: Wähle in Chrome oder Edge am PC das ▾ neben „Dateien auswählen“ → „Ordner teilen“. Dateien, die du in diesen Ordner legst, werden dann automatisch für Geräte im Raum „Gleiches Netzwerk“ sowie in Gruppen- und 1:1-Räumen hochgeladen. Unterordner erscheinen nach Pfad gruppiert, und das Teilen endet, wenn du diesen Tab schließt. Bereits hochgeladene Dateien kann man auch nach dem Schließen noch empfangen."
   },
   "seo": {
@@ -312,6 +316,7 @@
     "useCase2": "Eine Datei an einem gemeinsam genutzten oder Büro-PC holen, ohne dich in deine Konten einzuloggen",
     "useCase3": "Zwischen Android und Mac senden, wenn AirDrop keine Option ist",
     "useCase4": "Einen langen Link, einmaligen Code oder Textausschnitt vom Handy auf den PC einfügen",
+    "useCase5": "Wenn du Standortdaten aus einem Foto entfernen oder ein Hangul- oder Office-Dokument gleich im Raum korrigieren willst",
     "safetyTitle": "Ist es sicher?",
     "safety1": "Standardmäßig wird nur im „Gleichen Netzwerk“ geteilt, daher sehen es nur Geräte mit derselben öffentlichen IP. Um an alle zu senden, wähle den Tab „Alle“ oder öffne die Seite über den QR-Code für „Alle“; beim ersten Senden wirst du noch einmal um Bestätigung gebeten.",
     "safety2": "Wenn alle Geräte weg sind, werden Dateien und Texte kurz darauf gelöscht; auch bei bestehender Verbindung werden Dateien nach spätestens 1 Tag bereinigt. Kein Konto, kein Verlauf.",
