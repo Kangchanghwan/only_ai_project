@@ -513,8 +513,10 @@ async function prerender() {
 
       // 네트워크 요청 대기 설정
       await page.goto(`http://localhost:${port}${route.path}`, {
-        waitUntil: 'networkidle0',
-        timeout: 30000
+        // networkidle0 은 외부 연결 하나가 늦게 끝나도 30초를 넘겨 빌드가 실패했다(2026-12-01 /ja/ /ru/).
+        // 완성 여부는 아래 landing-content 대기와 HTML 검증이 판단하므로 networkidle2 로 완화한다.
+        waitUntil: 'networkidle2',
+        timeout: 60000
       })
 
       // Vue가 랜딩 섹션을 실제로 렌더링할 때까지 대기 (ko/en 모두 렌더링된다)
