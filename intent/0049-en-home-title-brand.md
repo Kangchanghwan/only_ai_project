@@ -1,0 +1,25 @@
+# Intent: 영어 첫 화면(/en/) 제목을 A안으로 바꾸기 (제목 실험 2번)
+
+Author: growth-operator (agent). Status: shipped (2026-12-02). Created: 2026-12-02.
+Trigger: owner 승인 (2026-12-01 대화 세션 "추천안대로"). intent 0047 14일 판독(12-01)에서 순위 이탈이 없어 /en/ 제목 A안을 다시 제안했고 승인받았다.
+
+## Problem
+- GSC: "online clipboard"는 11-23 기준 28.5위에서 9.3위로 올랐고 /en/ 노출이 하루 약 3천(인도·파키스탄)인데 CTR은 0.2%였다(11-23 주간 리포트).
+- 기존 제목 "Online Clipboard – Share Text, Images & Files Between Phone and PC"에는 서비스 이름이 없다. 검색 결과에서 어떤 서비스인지 보이지 않는다.
+
+## Proposed outcome
+- 제목에 서비스 이름을 붙여 /en/ CTR을 올린다. 기대치: 14일 뒤 /en/ CTR이 적용 전 7일 값보다 높다.
+- 순위가 떨어지면 바로 되돌린다(아래 기준).
+
+## Change
+- `frontend/src/i18n/locales/en.json` seo.title 한 줄:
+  "Online Clipboard – Share Text, Images & Files Between Phone and PC" → "Online Clipboard – Share Text, Images & Files – Clipboard Share"
+- owner가 승인한 A안은 구분자가 `|`였다. vue-i18n이 `|`를 복수형 구분자로 읽어 앞부분만 돌려주기 때문에 i18n 테스트(i18n.test.js "seo.title에 '|' 포함")가 막는다. 같은 뜻으로 `–`를 썼다. title·og:title·twitter:title은 useSeoMeta가 같은 값으로 채운다.
+- 섞인 변경: owner 커밋 f1403b4(12-01 09:45)가 같은 /en/ seo.description 끝에 "Edit sent files in place."를 붙였다. 제목과 설명이 하루 차이로 바뀌었으니 CTR 변화는 둘을 합친 결과로 읽는다.
+
+## 되돌리는 기준 (owner 승인 조건)
+- 적용 뒤 3일 안에 "online clipboard" 평균 순위가 적용 전 7일 평균보다 2계단 넘게 나빠지면 원래 제목으로 즉시 되돌린다.
+- 3일째(12-05) 순위 확인 필수. GSC는 2~3일 늦으므로 12-05에 볼 수 있는 날짜별 값(12-02 이후)으로 판단하고, 데이터가 모자라면 12-06·12-07에 다시 본다.
+- 기준값(적용 전 7일): 아래 Result 첫 줄.
+
+## Result
