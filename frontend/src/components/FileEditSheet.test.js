@@ -64,7 +64,7 @@ describe('FileEditSheet', () => {
   it('iframe 주소·allow, 로딩 문구(오피스는 처음 한 번 안내), open 뒤 ready 상태', async () => {
     await mountSheet({ client: fakeClientFactory({ neverReady: true }) })
     const fr = wrapper.get('[data-testid=edit-frame]')
-    expect(fr.attributes('src')).toMatch(/^https:\/\/office\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)$/)
+    expect(fr.attributes('src')).toMatch(/^https:\/\/office\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&lang=ko$/)
     expect(fr.attributes('allow')).toBe('clipboard-read; clipboard-write; fullscreen')
     expect(wrapper.get('[data-testid=edit-loading]').text()).toContain('편집기를 불러오는 중…')
     expect(wrapper.get('[data-testid=edit-loading]').text()).toContain('처음 한 번은 시간이 걸려요')

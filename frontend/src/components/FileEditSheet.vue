@@ -14,6 +14,7 @@ import { createEditorClient } from '../services/editorClient'
 import { isPhone } from '../utils/isPhone'
 import { trackEvent } from '../utils/analytics'
 import { createEditMetrics, codeOf, safeExt } from '../utils/editMetrics'
+import { editorLangOf } from '../utils/editorLang'
 
 const props = defineProps({
   // 사인(tool='sign')은 파일 없이 새로 만든다 (file=null)
@@ -67,8 +68,9 @@ const ORIGINS = {
 const origin = String(ORIGINS[kind]).replace(/\/+$/, '')
 const { currentTheme } = useTheme()
 const initialTheme = currentTheme.value === 'light' ? 'light' : 'dark'
-const langParam = String(i18n.locale?.value ?? '').startsWith('ko') ? 'ko' : 'en'
-const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}` : '')
+// 편집기 화면 언어는 브라우저 언어가 아니라 사이트 화면 언어를 따른다 (office 는 전체 언어, hwp/media 는 ko/en)
+const langParam = editorLangOf(kind, i18n.locale?.value)
+const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}` : `&lang=${langParam}`)
 
 const name = ref(fileName0 || (isMedia && mediaTool === 'sign' ? s.value.signTitle : ''))
 // 덮어쓴 뒤의 "지금 파일" (잠긴 파일·확장자 변환은 저장할 때 새 항목이 생기고 원본은 지운다)
