@@ -65,10 +65,10 @@ export function inappOf(userAgent) {
 }
 
 /** 업로드에 성공한 파일마다 upload_file_info (배치당 최대 20개). 측정이 업로드를 막지 않는다 */
-export function trackUploadFileInfo(files, scope, track = trackEvent) {
+export function trackUploadFileInfo(files, scope, track = trackEvent, extra = {}) {
   try {
     for (const f of (files || []).slice(0, MAX_FILE_INFO_PER_BATCH)) {
-      track('upload_file_info', { ext: extOf(f?.name), size_bucket: sizeBucket(f?.size), scope })
+      track('upload_file_info', { ext: extOf(f?.name), size_bucket: sizeBucket(f?.size), scope, ...extra })
     }
   } catch { /* 측정 실패는 무시 */ }
 }

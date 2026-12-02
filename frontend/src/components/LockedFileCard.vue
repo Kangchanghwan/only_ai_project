@@ -314,11 +314,11 @@ const editLabel = computed(() => (String(locale?.value ?? '').startsWith('ko') ?
 function onNameClick(event) {
   if (!canEdit.value) return
   event.stopPropagation()
-  emit('edit-file', props.file)
+  emit('edit-file', props.file, 'name')
 }
 function handleSheetEdit() {
   closeActionsSheet()
-  emit('edit-file', props.file)
+  emit('edit-file', props.file, 'menu')
 }
 
 function handleSheetDelete() {

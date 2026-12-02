@@ -13,6 +13,7 @@ import { editorKindOf, mediaToolOf, markMediaEditSeen, extOf, baseNameOf, savedN
 import { createEditorClient } from '../services/editorClient'
 import { isPhone } from '../utils/isPhone'
 import { trackEvent } from '../utils/analytics'
+import { createEditMetrics, codeOf, safeExt } from '../utils/editMetrics'
 
 const props = defineProps({
   // 사인(tool='sign')은 파일 없이 새로 만든다 (file=null)
@@ -28,6 +29,8 @@ const props = defineProps({
   nameHint: { type: String, default: '' },
   // 시험용: 가짜 편집기 창구를 끼워 넣는다 ({ getWindow, origin }) => client
   clientFactory: { type: Function, default: null },
+  // 측정용 값 (파일 이름은 담지 않는다): { trigger: 'menu'|'name'|'sign_button', roomKind }
+  editMeta: { type: Object, default: () => ({}) },
 })
 const emit = defineEmits(['close'])
 
@@ -45,6 +48,15 @@ const fileName0 = props.nameHint || props.file?.name || ''
 const mediaTool = props.tool === 'sign' || !props.file ? 'sign' : mediaToolOf(fileName0) // 'photo' | 'video' | 'sign' | null
 const kind = mediaTool ? 'media' : editorKindOf(fileName0) // 'hwp' | 'office' | 'media'
 const isMedia = kind === 'media'
+// 수정 기능 측정 (edit_*). media_edit_open / media_edit_save 는 2026-12-17 이후 지운다 (edit_open / edit_save 로 대체)
+const metrics = createEditMetrics({
+  kind: mediaTool || kind,
+  fileName: fileName0,
+  size: props.file?.size,
+  locked: !!props.file?.locked,
+  roomKind: props.editMeta?.roomKind,
+  trigger: props.editMeta?.trigger || (mediaTool === 'sign' ? 'sign_button' : 'menu'),
+})
 const phoneDevice = isPhone()
 const maxBytes = mediaTool === 'video' ? MAX_VIDEO_BYTES : MAX_EDIT_BYTES
 const ORIGINS = {
@@ -79,7 +91,7 @@ let skipConfirm = false
 let unsubs = []
 
 const setMsg = (m) => { barMsg.value = m; clearTimeout(msgTimer); if (m && !/…$/.test(m)) msgTimer = setTimeout(() => { barMsg.value = '' }, 6000) }
-const fail = (text) => { phase.value = 'error'; errorText.value = text }
+const fail = (text, stage, code) => { phase.value = 'error'; errorText.value = text; metrics.fail(stage || 'load', code) }
 const shownError = computed(() => (tooBig ? s.value.tooBig : errorText.value))
 
 const barStyle = computed(() => {
@@ -105,9 +117,10 @@ const downloadItems = computed(() => {
 async function boot() {
   try {
     if (mediaTool === 'sign') { // 파일 없이 새로 만들기: ready 만 기다린다
-      try { await client.whenReady() } catch { return fail(s.value.fail) }
+      try { await client.whenReady() } catch (e) { return fail(s.value.fail, 'load', codeOf(e)) }
       dirty.value = false
       phase.value = 'ready'
+      metrics.ready()
       return
     }
     const f = props.hooks.getBytes(props.file)
@@ -116,20 +129,21 @@ async function boot() {
     ready.catch(() => {}) // 아래 await 에서 처리한다
     f.catch(() => {})
     let got
-    try { got = await f } catch { return fail(s.value.failFile) }
-    if (got.bytes.byteLength > maxBytes) { return fail(s.value.tooBig) }
+    try { got = await f } catch (e) { return fail(s.value.failFile, 'fetch', codeOf(e)) }
+    if (got.bytes.byteLength > maxBytes) { return fail(s.value.tooBig, 'too_large', 'SIZE') }
     name.value = got.name || name.value
     stepText.value = ''
-    try { await ready } catch { return fail(s.value.fail) }
+    try { await ready } catch (e) { return fail(s.value.fail, 'load', codeOf(e)) }
     try {
       const buf = got.bytes
       got.bytes = null // 편집기에 넘긴 뒤에는 쥐고 있지 않는다
       await client.open(name.value, buf)
-    } catch { return fail(s.value.fail) }
+    } catch (e) { return fail(s.value.fail, 'open', codeOf(e)) }
     dirty.value = false
     phase.value = 'ready'
-  } catch {
-    fail(s.value.fail)
+    metrics.ready()
+  } catch (e) {
+    fail(s.value.fail, 'load', codeOf(e))
   }
 }
 
@@ -141,15 +155,16 @@ function setup() {
     client.on('ready', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('chrome', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('progress', (d) => { const p = Number(d?.pct); progressPct.value = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; working.value = !busy.value || progressPct.value !== 100 ? true : working.value }),
-    client.on('dirty', (d) => { dirty.value = !!d?.dirty }),
-    client.on('saveRequest', () => { if (phase.value === 'ready') uploadToRoom() }), // 편집기 안 Ctrl/Cmd+S = 덮어쓰기 저장
+    client.on('dirty', (d) => { dirty.value = !!d?.dirty; if (d?.dirty && phase.value === 'ready') metrics.change() }),
+    client.on('saveRequest', () => { if (phase.value === 'ready') uploadToRoom('shortcut') }), // 편집기 안 Ctrl/Cmd+S = 덮어쓰기 저장
     client.on('shareText', async (d) => { // OCR 결과를 방에 텍스트로 보낸다. 결과를 편집기에 돌려준다
       let ok = false
       try { ok = !!(await props.hooks.shareText?.(String(d?.text ?? ''), props.scope)) } catch { ok = false }
       if (ok) trackEvent('media_edit_save', { tool: 'ocr', method: 'text' })
+      else metrics.fail('share_text', 'FAILED')
       client?.reply?.('shareText', d?.id, ok)
     }),
-    client.on('error', () => { fail(s.value.engineDown) }),
+    client.on('error', (d) => { fail(s.value.engineDown, 'engine', codeOf(d)) }),
   )
   boot()
 }
@@ -175,6 +190,11 @@ async function exportDoc(format) {
   const ext = String(r.ext || '').replace(/^\./, '').toLowerCase()
   return { bytes: r.bytes, ext: ext || origExt, mime: r.mime }
 }
+// 저장 실패 측정: 잠금 키를 모르면 lock, 그 밖의 실패는 upload (코드만)
+function failUpload(r) {
+  if (r && r.code === 'LOCK') metrics.fail('lock', 'LOCK')
+  else metrics.fail('upload', codeOf(r, 'FAILED'))
+}
 const converted = (ext) => (kind === 'office' && ext && ext !== origExt ? s.value.saveAs(ext) + ' · ' : '')
 
 const pad2 = (n) => String(n).padStart(2, '0')
@@ -187,7 +207,7 @@ function mediaOutName(ext) {
 }
 
 // 사진·영상·사인: 원본은 두고 방에 새 파일로 올린다
-async function addToRoom() {
+async function addToRoom(how) {
   if (busy.value) return
   menuOpen.value = false
   busy.value = true
@@ -196,20 +216,23 @@ async function addToRoom() {
   setMsg(s.value.working(null))
   try {
     let out
-    try { out = await exportDoc(undefined) } catch { setMsg(s.value.exfail); return }
+    try { out = await exportDoc(undefined) } catch (e) { metrics.fail('export', codeOf(e)); setMsg(s.value.exfail); return }
     const up = mediaOutName(out.ext)
     const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
-    if (f.size > props.hooks.maxBytes) { setMsg(s.value.upfail); return }
+    if (f.size > props.hooks.maxBytes) { metrics.fail('upload', 'TOO_LARGE'); setMsg(s.value.upfail); return }
     setMsg(s.value.upping)
     const r = await props.hooks.add(current, f, props.scope)
     if (r && r.ok) {
       setMsg(s.value.upNewOk + up)
       trackEvent('media_edit_save', { tool: mediaTool, method: 'room' })
+      metrics.save('add', how, false)
       try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
     } else {
+      failUpload(r)
       setMsg(r && r.code === 'LOCK' ? s.value.lockOff : s.value.upfail)
     }
-  } catch {
+  } catch (e) {
+    metrics.fail('upload', codeOf(e))
     setMsg(s.value.upfail)
   } finally {
     busy.value = false
@@ -222,7 +245,7 @@ async function saveAsToRoom() {
   menuOpen.value = false
   let out
   busy.value = true
-  try { out = await exportDoc(undefined) } catch { setMsg(s.value.exfail); busy.value = false; return }
+  try { out = await exportDoc(undefined) } catch (e) { metrics.fail('export', codeOf(e)); setMsg(s.value.exfail); busy.value = false; return }
   busy.value = false
   const ext = out.ext || extOf(name.value)
   const typed = window.prompt(s.value.askName, `${baseNameOf(name.value)}${s.value.copySuffix}.${ext}`)
@@ -233,47 +256,55 @@ async function saveAsToRoom() {
   setMsg(s.value.upping)
   try {
     const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
-    if (f.size > props.hooks.maxBytes) { setMsg(s.value.upfail); return }
+    if (f.size > props.hooks.maxBytes) { metrics.fail('upload', 'TOO_LARGE'); setMsg(s.value.upfail); return }
     const r = await props.hooks.saveAs(current, f, props.scope)
     if (r && r.ok) {
+      metrics.save('save_as', 'menu', !!ext && safeExt(ext) !== safeExt(origExt))
       // 이후 덮어쓰기는 새로 만든 파일을 대상으로 한다
       if (r.next) current = r.next
       name.value = r.name || up
       setMsg(s.value.upok + (r.name || up))
       try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
     } else {
+      failUpload(r)
       setMsg(r && r.code === 'LOCK' ? s.value.lockOff : s.value.upfail)
     }
-  } catch {
+  } catch (e) {
+    metrics.fail('upload', codeOf(e))
     setMsg(s.value.upfail)
   } finally {
     busy.value = false
   }
 }
 
-async function uploadToRoom() {
-  if (isMedia) return addToRoom()
+// 덮어쓰기 저장. how: 'shortcut'(편집기 안 Ctrl/Cmd+S) | 그 외(메뉴 클릭, 클릭 이벤트가 넘어올 수 있다)는 menu
+async function uploadToRoom(how) {
+  how = how === 'shortcut' ? 'shortcut' : 'menu'
+  if (isMedia) return addToRoom(how)
   if (busy.value) return
   menuOpen.value = false
   busy.value = true
   setMsg(s.value.upping)
   try {
     let out
-    try { out = await exportDoc(undefined) } catch { setMsg(s.value.exfail); return }
+    try { out = await exportDoc(undefined) } catch (e) { metrics.fail('export', codeOf(e)); setMsg(s.value.exfail); return }
     const note = converted(out.ext)
     if (note) setMsg(note + s.value.upping)
     const up = savedName(name.value, out.ext)
     const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
-    if (f.size > props.hooks.maxBytes) { setMsg(s.value.upfail); return }
+    if (f.size > props.hooks.maxBytes) { metrics.fail('upload', 'TOO_LARGE'); setMsg(s.value.upfail); return }
     const r = await props.hooks.replace(current, f, props.scope)
     if (r && r.ok) {
+      metrics.save('overwrite', how, !!out.ext && safeExt(out.ext) !== safeExt(origExt))
       if (r.next) current = r.next
       setMsg(note + (r.removed === false ? s.value.keep : s.value.upok) + up)
       try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
     } else {
+      failUpload(r)
       setMsg(r && r.code === 'LOCK' ? s.value.lockOff : s.value.upfail)
     }
-  } catch {
+  } catch (e) {
+    metrics.fail('upload', codeOf(e))
     setMsg(s.value.upfail)
   } finally {
     busy.value = false
@@ -287,12 +318,14 @@ async function downloadAs(format) {
   if (isMedia) { working.value = true; progressPct.value = null; setMsg(s.value.working(null)) }
   try {
     const out = await exportDoc(format || undefined)
+    metrics.exported(origExt, out.ext)
     triggerDownload(out.bytes, isMedia ? mediaOutName(out.ext) : `${baseNameOf(name.value) || 'document'}.${out.ext}`, out.mime)
     if (isMedia) { setMsg(''); trackEvent('media_edit_save', { tool: mediaTool, method: 'download' }) }
     const note = converted(out.ext)
     if (note) setMsg(note.replace(/ · $/, ''))
     try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
-  } catch {
+  } catch (e) {
+    metrics.fail('export', codeOf(e))
     setMsg(s.value.exfail)
   } finally {
     busy.value = false
@@ -318,6 +351,7 @@ function onPop() {
 }
 function finish() {
   skipConfirm = false
+  metrics.close(dirty.value)
   emit('close')
 }
 function onKey(e) {
@@ -331,7 +365,9 @@ onMounted(() => {
   pushed = true
   window.addEventListener('popstate', onPop)
   document.addEventListener('keydown', onKey)
-  if (!tooBig) setup()
+  metrics.open()
+  if (tooBig) metrics.fail('too_large', 'SIZE')
+  else setup()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('popstate', onPop)

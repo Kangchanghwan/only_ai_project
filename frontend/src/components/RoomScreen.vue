@@ -372,7 +372,7 @@ watch(
                 @copy-text="$emit('copy-text', $event)"
                 @copy-image="$emit('copy-image', $event)"
                 @download-file="$emit('download-file', $event)"
-                @edit-file="$emit('edit-file', $event)"
+                @edit-file="(f, how) => $emit('edit-file', f, how)"
                 @download-parallel="$emit('download-parallel', $event)"
                 @copy-selected-to-clipboard="$emit('copy-selected-to-clipboard', $event)"
                 @delete-file="$emit('delete-file', $event)"

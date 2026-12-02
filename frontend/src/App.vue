@@ -993,9 +993,10 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
 
   if (summary.successCount > 0) {
     // GA4 주요 이벤트: 실제로 업로드에 성공한 파일 수만 집계한다
-    if (isPrv) trackEvent('private_upload', { file_count: summary.successCount })
-    else trackEvent('file_upload', { file_count: summary.successCount, scope: targetScope })
-    trackUploadFileInfo(uploadedForMeta, isPrv ? 'prv' : targetScope)
+    const viaParam = extra.via === 'edit' ? { via: 'edit' } : {}
+    if (isPrv) trackEvent('private_upload', { file_count: summary.successCount, ...viaParam })
+    else trackEvent('file_upload', { file_count: summary.successCount, scope: targetScope, ...viaParam })
+    trackUploadFileInfo(uploadedForMeta, isPrv ? 'prv' : targetScope, trackEvent, viaParam)
     notification.showSuccess(t('notification.uploadComplete', { count: summary.successCount }))
     nextTime.markSuccess('upload', isPrv ? 'prv' : targetScope)
   }
@@ -1040,10 +1041,17 @@ const editSheet = ref(null)
 
 async function handleOpenSign() {
   const { createEditRoomHooks } = await import('./services/editRoom.js')
-  editSheet.value = { file: null, tool: 'sign', scope: shareScope.scope.value, nameHint: '', hooks: makeEditHooks(createEditRoomHooks) }
+  editSheet.value = { file: null, tool: 'sign', scope: shareScope.scope.value, nameHint: '', hooks: makeEditHooks(createEditRoomHooks), meta: { trigger: 'sign_button', roomKind: editRoomKind(shareScope.scope.value) } }
 }
 
-async function handleEditFile(file) {
+// 수정 측정용 방 종류 (global | ip | private | group)
+function editRoomKind(scope) {
+  if (isPrivateScope(scope)) return isGroupRoomId(privateRoomIdOfScope(scope)) ? 'group' : 'private'
+  return scope === 'global' || scope === 'ip' ? scope : 'other'
+}
+
+// trigger: 'name'(파일 이름 클릭) | 'menu'(카드 메뉴의 수정)
+async function handleEditFile(file, trigger) {
   const { createEditRoomHooks } = await import('./services/editRoom.js')
   editSheet.value = {
     file,
@@ -1051,6 +1059,7 @@ async function handleEditFile(file) {
     scope: roomManager.scopeForRoom(file.roomId),
     nameHint: file.locked ? (lockState.nameFor(file.roomId, file.name) || '') : file.name,
     hooks: makeEditHooks(createEditRoomHooks),
+    meta: { trigger: trigger === 'name' ? 'name' : 'menu', roomKind: editRoomKind(roomManager.scopeForRoom(file.roomId)) },
   }
 }
 
@@ -1058,7 +1067,7 @@ function makeEditHooks(createEditRoomHooks) {
   return createEditRoomHooks({
     lockState,
     files: () => fileManager.files.value,
-    upload: (f, scope, lock) => uploadFiles([f], scope, lock),
+    upload: (f, scope, lock) => uploadFiles([f], scope, lock, { via: 'edit' }), // 수정 저장은 file_upload 에 via:'edit' 를 붙여 일반 업로드와 구분한다
     remove: async (f) => { await fileManager.deleteFile(f.roomId, f.name); publishFileDeleted(f) },
     isPrivate: (scope) => isPrivateScope(scope),
     shareText: (text, scope) => handleAddText(text, scope),
@@ -1912,7 +1921,7 @@ onUnmounted(() => {
         @close="groupRooms.closeLegacy" @create="groupRooms.createFromLegacy" />
       <GroupJoinSheet :sheet="groupRooms.joinSheet.value" @confirm="groupRooms.confirmJoin" @cancel="groupRooms.cancelJoin" />
 
-      <FileEditSheet v-if="editSheet" :file="editSheet.file" :tool="editSheet.tool" :scope="editSheet.scope" :hooks="editSheet.hooks" :name-hint="editSheet.nameHint" @close="editSheet = null" />
+      <FileEditSheet v-if="editSheet" :file="editSheet.file" :tool="editSheet.tool" :scope="editSheet.scope" :hooks="editSheet.hooks" :name-hint="editSheet.nameHint" :edit-meta="editSheet.meta" @close="editSheet = null" />
 
       <!-- 모바일 Share Sheet 공유 확인 시트 -->
       <ShareConfirmSheet
