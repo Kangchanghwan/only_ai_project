@@ -27,6 +27,8 @@
  *   contentHash(file, {scope, roomId})  내용 지문 h (64 hex) 또는 null. 계산 실패·global 이면 null → 거르지 않고 올린다
  *   roomHashes(roomId)          방의 현재 파일 지문 Map<h, Array<{fileName, folderId|null}>>. 같은 h 가 다른 출처에 있으면 올리지 않는다
  *   track(name, params)         GA4 (파일명 같은 개인정보는 넣지 않는다)
+ *   roomKindOf(scope)           측정용 방 종류 ('ip'|'global'|'private'|'group'|'other'). 없으면 범위 문자열로 짐작한다
+ *   now()                       측정용 현재 시각(ms). 테스트에서 바꾼다
  *   pick / scan / watch / genId 테스트용 교체 지점
  */
 import { ref, computed } from 'vue'
@@ -40,6 +42,7 @@ import {
   watchDirectory
 } from '../utils/folderSource'
 import { createFolderIdb } from '../utils/folderIdb'
+import { countBucket, bytesBucket, durationBucket, roomKindOfScope, safeRoomKind, safeTrack, createSyncReporter } from '../utils/folderMetrics'
 
 export const PRESIGN_BATCH = 50
 export const VERIFY_MS = 10 * 60 * 1000
@@ -61,6 +64,11 @@ export function useFolderShare(deps = {}) {
   const watch = deps.watch || ((handle, cb) => watchDirectory(handle, cb, { win }))
   const genId = deps.genId || defaultGenId
   const track = deps.track || (() => {})
+  const now = deps.now || (() => Date.now())
+  const mx = (name, params) => safeTrack(track, name, params)
+  const kindOf = (scope) => {
+    try { return safeRoomKind(deps.roomKindOf ? deps.roomKindOf(scope) : roomKindOfScope(scope)) } catch { return 'other' }
+  }
 
   const supported = isFolderPickerSupported(win)
   /** 메뉴를 보여 줄지: 지원 브라우저 + 백엔드가 폴더 공유를 지원(/health features). 백엔드가 늦게 배포돼도 안전하게 숨는다 */
@@ -121,12 +129,31 @@ export function useFolderShare(deps = {}) {
         if (!held) { resolve(false); return }
         // 다른 탭이 새 폴더 공유를 시작하며 잠금을 가져감 → 이 탭의 공유는 끝
         releaseLock = null
-        endShare()
+        endShare('other_tab')
       })
     })
   }
   let ticking = false
   let rerun = false
+  /** 측정용: 지금 공유 한 번의 정보 { startedAt, roomKind, reporter, ended } */
+  let session = null
+  function onPageHide(e) {
+    if (e && e.persisted) return
+    reportEnd('page_leave', { transport_type: 'beacon' })
+  }
+  function beginSession(roomKind) {
+    session = { startedAt: now(), roomKind, reporter: createSyncReporter({ track, now }), ended: false }
+    win?.addEventListener?.('pagehide', onPageHide)
+  }
+  /** 공유 종료 측정 (한 번만). 남은 변경 수도 함께 보낸다 */
+  function reportEnd(reason, extra = {}) {
+    const s = session
+    if (!s || s.ended) return
+    s.ended = true
+    win?.removeEventListener?.('pagehide', onPageHide)
+    s.reporter.flush(extra)
+    mx('folder_share_end', { reason, duration_bucket: durationBucket(now() - s.startedAt), ...extra })
+  }
   const lastSeen = new Map() // relPath → "size:lastModified" (직전 스캔)
   const failures = new Map() // relPath → { sig, n }
 
@@ -241,6 +268,7 @@ export function useFolderShare(deps = {}) {
     await ready
     if (!enabled.value) return false
     const scope = deps.getScope?.()
+    mx('folder_share_click', { room_kind: kindOf(scope) })
     if (scopeAvailability(scope) !== 'ok') return false
     if (state.value === 'scanning' || state.value === 'pending') return false
     // 이미 공유 중이면 새 폴더를 고르는 동안 잠시 멈춰 둔다. [공유 시작]을 누르면 이전 공유는 끝나고, 취소하면 이어 간다
@@ -253,12 +281,15 @@ export function useFolderShare(deps = {}) {
     try {
       picked = await pick()
     } catch (e) {
+      mx('folder_share_pick', { result: 'fail' })
       setError('PICK_FAILED')
       resumePrev()
       return false
     }
-    if (!picked) { resumePrev(); return false }
+    if (!picked) { mx('folder_share_pick', { result: 'cancel' }); resumePrev(); return false }
+    mx('folder_share_pick', { result: 'picked' })
     state.value = 'scanning'
+    let scanReported = false
     try {
       const result = await scan(picked)
       const recent = [...result.entries]
@@ -280,6 +311,13 @@ export function useFolderShare(deps = {}) {
         quotaExceeded: typeof left === 'number' && result.totalBytes > left
       }
       // 확인 단계 없이 바로 시작한다 (owner 요청). 너무 많거나 비어 있으면 시작하지 않고 알린다
+      const scanBase = {
+        files_bucket: countBucket(result.entries.length),
+        bytes_bucket: bytesBucket(result.totalBytes),
+        quota_exceeded: pending.value.quotaExceeded ? 'yes' : 'no'
+      }
+      scanReported = true
+      mx('folder_share_scan', { result: result.overLimit ? 'too_many' : (result.entries.length === 0 ? 'empty' : 'ok'), ...scanBase })
       if (result.overLimit || result.entries.length === 0) {
         pendingScan = null
         pending.value = null
@@ -291,6 +329,7 @@ export function useFolderShare(deps = {}) {
       state.value = 'pending'
       return await confirm()
     } catch (e) {
+      if (!scanReported) mx('folder_share_scan', { result: 'fail', files_bucket: '0', bytes_bucket: 'lt10m', quota_exceeded: 'no' })
       pendingScan = null
       state.value = 'idle'
       resumePrev()
@@ -318,7 +357,9 @@ export function useFolderShare(deps = {}) {
   }
 
   /** 지금 공유를 끝낸다: 감시 중단 + 서버에 offline 알림. 이미 올라간 파일은 방에 남는다(늦게 들어온 기기도 받게) */
-  function endShare() {
+  function endShare(reason = 'other') {
+    reportEnd(reason)
+    session = null
     const prev = { roomId: roomId.value, folderId: folderId.value }
     stopWatching()
     if (prev.folderId) { try { deps.unregister?.(prev) } catch { /* 소켓이 끊겨 있으면 서버가 끊김으로 처리 */ } }
@@ -332,6 +373,7 @@ export function useFolderShare(deps = {}) {
     shareScope.value = ''
     syncCount()
     if (state.value === 'live') state.value = 'idle'
+    // 2026-12-17 이후 삭제: folder_share_end 로 대체됨 (비교 기간 동안 같이 보낸다)
     if (prev.folderId) track('folder_share_stop', {})
   }
 
@@ -340,7 +382,7 @@ export function useFolderShare(deps = {}) {
     if (state.value !== 'pending' || !pendingScan || pending.value?.overLimit || pending.value?.empty) return false
     const { handle: h, result, roomId: rid, scope } = pendingScan
     // 이전 공유(이 탭)가 있으면 끝내고, 다른 탭의 공유는 잠금을 빼앗아 끝낸다
-    if (suspendedPrev) { suspendedPrev = false; endShare() }
+    if (suspendedPrev) { suspendedPrev = false; endShare('replaced') }
     await acquireLock()
     handle = h
     roomId.value = rid
@@ -354,12 +396,32 @@ export function useFolderShare(deps = {}) {
     pendingScan = null
     pending.value = null
     state.value = 'live'
+    const roomKind = kindOf(scope)
+    beginSession(roomKind)
     await register()
     busy.value = true
     try {
       const ok = await uploadItems(result.entries)
-      track('folder_share_start', { files: ok, bytes: result.totalBytes })
+      const expected = result.entries.length - skippedDup.value
+      mx('folder_share_start', {
+        files: ok,
+        bytes: result.totalBytes,
+        files_bucket: countBucket(ok),
+        bytes_bucket: bytesBucket(result.totalBytes),
+        room_kind: roomKind,
+        result: ok >= expected ? 'ok' : (ok === 0 ? 'fail' : 'partial'),
+        skipped_dup: skippedDup.value > 0 ? 'yes' : 'no'
+      })
     } catch (e) {
+      mx('folder_share_start', {
+        files: 0,
+        bytes: result.totalBytes,
+        files_bucket: countBucket(result.entries.length),
+        bytes_bucket: bytesBucket(result.totalBytes),
+        room_kind: roomKind,
+        result: 'fail',
+        skipped_dup: 'no'
+      })
       setError('UPLOAD_FAILED')
     } finally {
       busy.value = false
@@ -433,18 +495,22 @@ export function useFolderShare(deps = {}) {
         for (const r of remove) delete entries[r.relPath]
         syncCount()
         await persist()
+        session?.reporter.add(remove.length)
       }
+      session?.reporter.add(stable.length)
     } catch (e) {
       // 폴더 접근을 잃었으면(권한 취소, 폴더 삭제 등) 공유를 끝낸다
       if (e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError' || e.name === 'SecurityError')) {
-        endShare()
+        endShare('access_lost')
       } else {
+        session?.reporter.fail()
         setError('SYNC_FAILED')
       }
     } finally {
       ticking = false
       busy.value = false
     }
+    session?.reporter.maybe()
     if (state.value !== 'live') return
     if (rerun) { rerun = false; tick(); return }
     if (waitForStable && !stableTimer) {
@@ -485,13 +551,13 @@ export function useFolderShare(deps = {}) {
     if (state.value !== 'live') return
     if (shareScope.value && shareScope.value !== 'ip') {
       // 그룹·1:1 방: 그 방에 더 이상 들어 있지 않으면 끝낸다
-      if (deps.isJoined?.(roomId.value) === false) { endShare(); return }
+      if (deps.isJoined?.(roomId.value) === false) { endShare('left_room'); return }
       await register()
       return
     }
     const ipRoom = deps.getIpRoomId?.()
     // 네트워크가 바뀌면 이전 방의 공유는 끝낸다
-    if (ipRoom && ipRoom !== roomId.value) { endShare(); return }
+    if (ipRoom && ipRoom !== roomId.value) { endShare('network_changed'); return }
     await register()
   }
 
