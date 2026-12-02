@@ -94,7 +94,7 @@ describe('useFolderShare 시작', () => {
     expect(env.uploaded.every((u) => u.roomId === ROOM)).toBe(true)
     expect(fs.state.value).toBe('live')
     expect(fs.count.value).toBe(2)
-    expect(env.deps.track).toHaveBeenCalledWith('folder_share_start', { files: 2, bytes: 30 })
+    expect(env.deps.track).toHaveBeenCalledWith('folder_share_start', expect.objectContaining({ files: 2, bytes: 30 }))
   })
 
   it('50개씩 나눠 올린다', async () => {

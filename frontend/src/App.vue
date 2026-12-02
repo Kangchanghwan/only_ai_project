@@ -29,6 +29,7 @@ import { isEditableTarget } from './utils/editable'
 import { parseRoute } from './utils/router'
 import { parseInvite } from './utils/groupInvite'
 import { isGroupRoomId } from './utils/groupRoom'
+import { roomKindOfScope, withVia } from './utils/folderMetrics'
 import { applyFileMessage } from './utils/applyFileMessage'
 import { makeFolderEr, hasEncFolder, resolveFolderMessage } from './utils/privateFolder'
 import { trackEvent } from './utils/analytics'
@@ -725,7 +726,10 @@ function setupSocketListeners() {
 // ========================================
 // 그룹·1:1 방 파일 목록의 암호화된 폴더 경로를 방 열쇠로 풀 수 있게 한다
 fileManager.setFolderKeyResolver?.((rid) => privateRooms.lockFor(rid)?.encKey || null)
+// 측정용 방 종류 (그룹·1:1 방은 group | private)
+const folderRoomKind = (scope) => roomKindOfScope(scope, (sc) => isGroupRoomId(privateRoomIdOfScope(sc)))
 const folderShare = useFolderShare({
+  roomKindOf: folderRoomKind,
   getScope: () => shareScope.getScope(),
   getIpRoomId: () => roomManager.roomIdForScope('ip'),
   getRoomId: (scope) => roomManager.roomIdForScope(scope),
@@ -776,6 +780,7 @@ const folderShare = useFolderShare({
 provide(FOLDER_SHARE_KEY, folderShare)
 // 받기 폴더: 이 방의 파일을 내 폴더에 같은 구조로 저장 (탭이 열려 있는 동안만)
 const receiveFolder = useReceiveFolder({
+  roomKindOf: folderRoomKind,
   isMobile,
   getScope: () => shareScope.scope.value,
   getRoomId: () => activeRoomId.value,
@@ -1076,7 +1081,7 @@ async function handleDownloadFile(file) {
     setTimeout(() => {
       notification.removeUpload(downloadId)
     }, 1500)
-    trackEvent('file_download', { file_count: 1 })
+    trackEvent('file_download', withVia({ file_count: 1 }, [file]))
     notification.showSuccess(t('file.downloadComplete'))
     nextTime.markSuccess('download', scopeForRoom(file.roomId))
   } else {
@@ -1090,6 +1095,8 @@ async function handleDownloadFile(file) {
 }
 
 // 여러 파일 받기: 작은 파일은 ZIP 하나로, 200MB 넘는 파일은 하나씩 (2건 이상이면 목록 시트)
+// 측정용: 지금 받는 묶음 (폴더 공유에서 온 파일인지 via 로 구분한다)
+let multiFiles = []
 const multiDownload = useMultiDownload({
   download,
   t,
@@ -1110,7 +1117,7 @@ const multiDownload = useMultiDownload({
   },
   onSuccess: (count, method) => {
     // GA4 주요 이벤트: ZIP은 다 받은 파일 수, 하나씩 받기는 브라우저에 넘긴 파일 수
-    trackEvent('file_download', { file_count: count, method })
+    trackEvent('file_download', withVia({ file_count: count, method }, multiFiles))
     nextTime.markSuccess('download', shareScope.scope.value)
   },
 })
@@ -1120,6 +1127,7 @@ watch(() => multiDownload.sheet.value, (sheet) => { if (sheet) nextTime.hide() }
 
 async function handleDownloadParallel(files) {
   if (!files || files.length === 0) return
+  multiFiles = files
   await multiDownload.start(files)
 }
 

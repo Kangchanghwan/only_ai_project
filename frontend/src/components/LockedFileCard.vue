@@ -25,6 +25,7 @@ import { r2Service } from '../services/r2Service.js'
 import { trackEvent } from '../utils/analytics'
 import { canEditOn, mediaBadgeFor } from '../utils/editTarget'
 import { isPhone } from '../utils/isPhone'
+import { withVia } from '../utils/folderMetrics'
 import { useNotification } from '../composables/useNotification'
 
 const { t, locale } = useI18n()
@@ -235,7 +236,7 @@ async function open(pw) {
     phase.value = 'done'
     percent.value = 0
     markSaved()
-    trackEvent('locked_download_complete', { size_mb: Math.round((props.file.size || 0) / 1024 / 1024) })
+    trackEvent('locked_download_complete', withVia({ size_mb: Math.round((props.file.size || 0) / 1024 / 1024) }, [props.file]))
   } catch (err) {
     phase.value = 'idle'
     percent.value = 0

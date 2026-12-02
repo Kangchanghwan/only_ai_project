@@ -16,10 +16,13 @@
  *   prepareLocked(file)      잠긴 파일 준비 → {url,size,ctSize,dkRaw,np,name}. 열쇠가 없으면 code 'NEED_PASSWORD' 로 던진다
  *   decryptToWriter(entry, write)  준비된 잠긴 파일을 받으면서 풀어 평문 조각마다 write 호출
  *   track(name, params)
+ *   roomKindOf(scope)        측정용 방 종류 ('ip'|'global'|'private'|'group'|'other'). 없으면 범위 문자열로 짐작한다
+ *   now()                    측정용 현재 시각(ms)
  */
 import { ref, computed, watch } from 'vue'
 import { computeFingerprint, createFingerprinter } from '../utils/contentFingerprintCore.js'
 import { sanitizeSegment, numberedName } from '../utils/receivePath.js'
+import { countBucket, durationBucket, roomKindOfScope, safeRoomKind, safeTrack, receiveErrorCode } from '../utils/folderMetrics.js'
 
 export { sanitizeSegment, numberedName }
 
@@ -29,6 +32,14 @@ export const RECEIVE_MAX_TRY = 3
 export function useReceiveFolder(deps = {}) {
   const win = deps.win || (typeof window !== 'undefined' ? window : undefined)
   const track = deps.track || (() => {})
+  const now = deps.now || (() => Date.now())
+  const mx = (name, params) => safeTrack(track, name, params)
+  const kindOf = (sc) => {
+    try { return safeRoomKind(deps.roomKindOf ? deps.roomKindOf(sc) : roomKindOfScope(sc)) } catch { return 'other' }
+  }
+  /** 측정용: 이번 실행의 집계 (파일 이름, 경로는 담지 않는다) */
+  let run0 = null
+  const initialKeys = new Set()
   const isMobile = deps.isMobile ?? false
   const supported = !!win && typeof win.showDirectoryPicker === 'function'
 
@@ -71,18 +82,40 @@ export function useReceiveFolder(deps = {}) {
       }).catch(() => {
         if (!held) { resolve(false); return }
         releaseLock = null
-        stop()
+        finish('other_tab')
       })
     })
   }
 
-  function stop() {
+  /** 사용자가 [자동 저장] 을 끈다 (화면 버튼) */
+  function stop() { finish('user_stop') }
+
+  function onPageHide() { finish('page_leave', { transport_type: 'beacon' }) }
+
+  function reportEnd(reason, extra = {}) {
+    const r = run0
+    if (!r) return
+    run0 = null
+    mx('receive_folder_end', {
+      reason,
+      duration_bucket: durationBucket(now() - r.startedAt),
+      saved_bucket: countBucket(r.saved),
+      live_saved_bucket: countBucket(r.liveSaved),
+      skipped_locked: countBucket(skipped.value),
+      identical_skipped: r.identical > 0 ? 'yes' : 'no',
+      renamed: r.renamed > 0 ? 'yes' : 'no',
+      ...extra
+    })
+  }
+
+  function finish(reason, extra) {
     if (state.value === 'idle' && !root) return
+    reportEnd(reason, extra)
     epoch++
     root = null
     queue.length = 0
     stopWatch?.(); stopWatch = null
-    win?.removeEventListener?.('pagehide', stop)
+    win?.removeEventListener?.('pagehide', onPageHide)
     releaseLock?.()
     state.value = 'idle'
   }
@@ -122,7 +155,7 @@ export function useReceiveFolder(deps = {}) {
       entry = await deps.prepareLocked(f)
       name = entry.name
     }
-    if (myEpoch !== epoch) return
+    if (myEpoch !== epoch) return 'stopped'
     const parts = Array.isArray(f.folder?.path) ? f.folder.path.map(sanitizeSegment) : []
     const safeName = sanitizeSegment(name)
     const dir = await dirOf(parts)
@@ -138,7 +171,7 @@ export function useReceiveFolder(deps = {}) {
       } catch { existingFp = null }
     }
     const finalName = await chooseName(dir, parts, safeName, key)
-    if (myEpoch !== epoch) return
+    if (myEpoch !== epoch) return 'stopped'
     const createdNew = !(await exists(dir, finalName))
     const handle = await dir.getFileHandle(finalName, { create: true })
     const w = await handle.createWritable()
@@ -159,32 +192,57 @@ export function useReceiveFolder(deps = {}) {
         await discard()
         written.set(key, base)
         usedPaths.add(base)
-        return
+        return 'identical'
       }
     } catch (e) {
       await discard()
       throw e
     }
-    if (myEpoch !== epoch) { await discard(); return }
+    if (myEpoch !== epoch) { await discard(); return 'stopped' }
     try { await w.close() } catch (e) { await discard(); throw e }
     const path = [...parts, finalName].join('/')
     written.set(key, path)
     usedPaths.add(path)
+    return finalName !== safeName ? 'renamed' : 'saved'
   }
 
   async function run(f, myEpoch) {
+    let lastErr = null
     for (let i = 0; i < RECEIVE_MAX_TRY; i++) {
       if (myEpoch !== epoch) return
       try {
-        await receiveOne(f, myEpoch)
-        if (myEpoch === epoch) done.value++
+        const status = await receiveOne(f, myEpoch)
+        if (myEpoch === epoch) {
+          done.value++
+          noteResult(f, status)
+        }
         return
       } catch (e) {
         if (myEpoch !== epoch) return
         if (e?.code === 'NEED_PASSWORD') { skipped.value++; return }
+        lastErr = e
       }
     }
-    if (myEpoch === epoch) { failed.value++; track('receive_folder_error', {}) }
+    if (myEpoch === epoch) {
+      failed.value++
+      const code = receiveErrorCode(lastErr)
+      if (run0 && !run0.errorCodes.has(code)) {
+        run0.errorCodes.add(code)
+        mx('receive_folder_error', { code, locked: f.locked ? 'yes' : 'no' })
+      }
+    }
+  }
+
+  /** 측정: 파일 하나를 처리한 결과 (saved|renamed|identical) */
+  function noteResult(f, status) {
+    const r = run0
+    if (!r) return
+    if (status === 'identical') { r.identical++; return }
+    if (status !== 'saved' && status !== 'renamed') return
+    if (status === 'renamed') r.renamed++
+    r.saved++
+    if (!initialKeys.has(keyOf(f))) r.liveSaved++
+    if (!r.firstSaved) { r.firstSaved = true; mx('receive_folder_first_save', {}) }
   }
 
   function pump() {
@@ -213,10 +271,11 @@ export function useReceiveFolder(deps = {}) {
 
   async function start() {
     if (!available.value || !deps.pick) return false
+    mx('receive_folder_click', { room_kind: kindOf(deps.getScope?.()) })
     let handle
     try { handle = await deps.pick() } catch { return false }
     if (!handle) return false
-    stop()
+    finish('other')
     if (!(await acquireLock())) return false
     epoch++
     root = handle
@@ -225,16 +284,20 @@ export function useReceiveFolder(deps = {}) {
     total.value = 0; done.value = 0; skipped.value = 0; failed.value = 0
     seen.clear(); counted.clear(); written.clear(); usedPaths.clear(); queue.length = 0
     state.value = 'running'
-    win?.addEventListener?.('pagehide', stop)
+    win?.addEventListener?.('pagehide', onPageHide)
     stopWatch = watch(
       () => [deps.getScope(), deps.getRoomId(), (deps.getFiles() || []).map((f) => `${keyOf(f)}|${sigOf(f)}`).join('\n')],
       ([s, r]) => {
-        if (s !== scope || r !== roomId) { stop(); return }
+        if (s !== scope || r !== roomId) { finish('room_changed'); return }
         sync()
       },
       { flush: 'sync' }
     )
-    track('receive_folder_start', {})
+    initialKeys.clear()
+    const inRoom = (deps.getFiles() || []).filter((f) => f.roomId === roomId)
+    for (const f of inRoom) initialKeys.add(keyOf(f))
+    run0 = { startedAt: now(), saved: 0, liveSaved: 0, identical: 0, renamed: 0, firstSaved: false, errorCodes: new Set() }
+    mx('receive_folder_start', { room_kind: kindOf(scope), files_bucket: countBucket(inRoom.length) })
     sync()
     return true
   }
