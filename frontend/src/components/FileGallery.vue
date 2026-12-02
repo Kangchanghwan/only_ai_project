@@ -323,7 +323,7 @@ onUnmounted(() => {
                 :is-selected="isPrivate && selectedFiles.has(fileKey(fi.file))"
                 @toggle-selection="toggleFileSelection(fi.file)"
                 @delete-file="$emit('delete-file', fi.file)"
-                @edit-file="$emit('edit-file', fi.file)"
+                @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
               />
               <FileCard
                 v-else
@@ -334,7 +334,7 @@ onUnmounted(() => {
                 @copy-image="$emit('copy-image', fi.file.url)"
                 @toggle-selection="toggleFileSelection(fi.file)"
                 @download-file="$emit('download-file', fi.file)"
-                @edit-file="$emit('edit-file', fi.file)"
+                @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
                 @delete-file="$emit('delete-file', fi.file)"
               />
             </template>
@@ -348,7 +348,7 @@ onUnmounted(() => {
             :is-selected="isPrivate && selectedFiles.has(fileKey(item.file))"
             @toggle-selection="toggleFileSelection(item.file)"
             @delete-file="$emit('delete-file', item.file)"
-            @edit-file="$emit('edit-file', item.file)"
+            @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
           />
           <FileCard
             v-else
@@ -359,7 +359,7 @@ onUnmounted(() => {
             @copy-image="$emit('copy-image', item.file.url)"
             @toggle-selection="toggleFileSelection(item.file)"
             @download-file="$emit('download-file', item.file)"
-            @edit-file="$emit('edit-file', item.file)"
+            @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
             @delete-file="$emit('delete-file', item.file)"
           />
         </template>
