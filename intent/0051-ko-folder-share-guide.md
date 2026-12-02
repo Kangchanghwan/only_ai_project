@@ -34,4 +34,4 @@ Created: 2026-12-03. Trigger: owner 12-02 결정(12월 목표 2,000, 새 기능 
 12-04 네이버 14번(폴더 공유) 글에서 이 페이지로 링크한다.
 
 ## Result
-- 2026-12-03 배포. GSC 색인 요청·네이버 수집 요청 예정(같은 날).
+- 2026-12-03 배포 (master 5a77f89, auto/20261203-folder-share-guide, Actions auto-merge 성공). 라이브 title·허브 링크 확인.
