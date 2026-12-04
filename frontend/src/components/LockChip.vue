@@ -61,10 +61,7 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
 </script>
 
 <template>
-  <button v-if="locked" type="button" class="min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-scope-global bg-scope-global text-on-accent hover:opacity-90" data-testid="lock-chip-on" :aria-label="t('lock.chipLocked')" :title="t('lock.chipLocked')" @click="lockState.requestOff(scope)">
-    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>{{ t('lock.chipLocked') }}</span>
-  </button>
-  <div v-else class="lock-chip-wrap" :class="{ 'is-editing': editing && !locked }" data-testid="lock-chip" @click.stop>
+  <div v-if="!locked" class="lock-chip-wrap" :class="{ 'is-editing': editing && !locked }" data-testid="lock-chip" @click.stop>
     <form v-if="editing" class="lock-form" @submit.prevent="apply">
       <input
         ref="inputRef"

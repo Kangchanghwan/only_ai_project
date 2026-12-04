@@ -662,7 +662,6 @@
     "chipShort": "Lock",
     "helperOff": "Only people with the password can open it",
     "privateHelper": "Only devices in this room can open it. No password needed",
-    "chipLocked": "Locked",
     "autoBadgeShort": "Auto-encrypted",
     "chipStart": "Verrouiller avec un mot de passe",
     "chipHint": "Au moins 4 caractères. Pour cette session, les fichiers et les textes que vous envoyez à cet espace sont verrouillés sur cet appareil avant l'envoi. Indiquez le mot de passe au destinataire séparément.",
