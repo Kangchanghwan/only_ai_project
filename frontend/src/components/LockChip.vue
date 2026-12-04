@@ -61,7 +61,8 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
 </script>
 
 <template>
-  <div v-if="!locked" class="lock-chip-wrap" :class="{ 'is-editing': editing && !locked }" data-testid="lock-chip" @click.stop>
+  <span v-if="locked" class="lock-chip lock-chip-on" data-testid="lock-chip-on" role="img" :aria-label="t('lock.chipLocked')"><span aria-hidden="true">{{ t('lock.chipLocked') }}</span></span>
+  <div v-else class="lock-chip-wrap" :class="{ 'is-editing': editing && !locked }" data-testid="lock-chip" @click.stop>
     <form v-if="editing" class="lock-form" @submit.prevent="apply">
       <input
         ref="inputRef"
@@ -82,7 +83,7 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
     </form>
     <button v-else type="button" class="lock-chip" data-testid="lock-start" :aria-label="t('lock.chipStart')" :title="t('lock.chipStart')" @click="startEdit">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 7.5-2" /></svg>
-      <span class="lc-label">{{ t('lock.chipShort') }}</span>
+      <span class="lc-label"><span class="hidden sm:inline">🔓 {{ t('lock.chipStart') }}</span><span class="sm:hidden">{{ t('lock.chipShort') }}</span></span>
     </button>
   </div>
 </template>
@@ -122,6 +123,14 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.lock-chip-on {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-ink);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: default;
 }
 .lock-link {
   min-height: 32px;
@@ -178,7 +187,6 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
 }
 /* 좁은 화면: 도구 줄을 한 줄로 두려고 글자는 숨기고 아이콘만 (이름은 aria-label·title로) */
 @media (max-width: 639px) {
-  .lc-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .lock-chip { min-width: 44px; min-height: 44px; justify-content: center; padding: 0 0.5rem; }
   .lock-chip svg { width: 16px; height: 16px; }
 }

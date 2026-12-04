@@ -15,6 +15,7 @@ import { isPrivateScope } from '../composables/useShareScope'
 import { useScopeAccent } from '../composables/useScopeAccent'
 import { formatSizeMB } from '../utils/fileUtils'
 import PasteSection from './PasteSection.vue'
+import { useLockState } from '../composables/useLockState'
 import LockChip from './LockChip.vue'
 import LockBar from './LockBar.vue'
 import NewMark from './NewMark.vue'
@@ -45,6 +46,8 @@ const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
 
 const { bg: accentBg } = useScopeAccent(() => props.scope)
 const isPrivate = computed(() => isPrivateScope(props.scope))
+const lockStateRef = useLockState()
+const lockHelperKey = computed(() => (isPrivate.value ? 'lock.privateHelper' : lockStateRef.isLocked(props.scope) ? 'lock.helperOn' : 'lock.helperOff'))
 const maxFileSizeMB = computed(() => import.meta.env.VITE_MAX_FILE_SIZE_MB || 5120)
 
 // 폴더 공유(실험): 플래그가 켜지고 지원 브라우저일 때만 "파일 선택" 옆에 ▾ 메뉴가 붙는다. 아니면 버튼은 그대로
@@ -296,8 +299,10 @@ function onKeydown(event) {
         <!-- 모바일 줄바꿈: 첫 줄은 파일 선택 + 공유 -->
         <PasteSection class="order-2 shrink-0" :scope="scope" @paste-content="emit('paste-content')" />
         <LockChip v-if="!isPrivate" :scope="scope" class="order-3 shrink-0" @editing="lockEditing = $event" />
-        <p v-else class="order-3 shrink-0 text-xs text-scope-private m-0 min-h-[28px] inline-flex items-center whitespace-nowrap" :title="t('pair.uploadHint')" data-testid="private-lock-badge">{{ t('lock.autoBadge') }}</p>
+        <p v-else class="order-3 shrink-0 text-xs text-scope-private m-0 min-h-[28px] inline-flex items-center whitespace-nowrap" :title="t('lock.privateHelper')" data-testid="private-lock-badge">{{ t('lock.autoBadge') }}</p>
       </div>
+
+      <p class="m-0 px-3 pb-2 text-[11px] text-text-secondary" data-testid="lock-helper" :title="isPrivate ? t('lock.privateHelper') : undefined">{{ t(lockHelperKey) }}</p>
 
       <!-- 파일을 끌어 올려 둘 때 -->
       <div

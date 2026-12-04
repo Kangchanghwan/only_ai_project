@@ -412,7 +412,11 @@
   },
   "lock": {
     "autoBadge": "🔒 Auto-encrypted room",
-    "chipShort": "Lock",
+    "chipShort": "🔓 Lock",
+    "chipLocked": "🔒 Locked",
+    "helperOff": "Only people with the password can open it",
+    "helperOn": "Files and text you send are encrypted with the password · turn off in the bar above",
+    "privateHelper": "Only devices in this room can open it. No password needed",
     "chipStart": "पासवर्ड से लॉक करें",
     "chipOn": "ताले पर",
     "chipOff": "बंद करें",
