@@ -30,3 +30,4 @@ Created: 2026-12-05. Trigger: owner 12-02 결정(새 기능 한국어 가이드 
 
 ## Result
 - 2026-12-05 배포 (auto/20261205-hwp-edit-guide).
+- 2026-12-05 Actions auto-merge 성공(master 7b3a708), 라이브 200·title·허브·sitemap 확인. GSC URL 검사 '알려지지 않은 URL' → 색인 생성 요청됨, 네이버 웹 페이지 수집 요청 등록(12-05).
