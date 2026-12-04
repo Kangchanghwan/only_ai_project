@@ -42,6 +42,8 @@ for (const dir of ['guide', 'en/guide', 'ja/guide', 'ru/guide']) {
     if (sitemapUrls.includes(url)) continue
     // 합친 페이지(canonical이 sitemap의 다른 URL을 가리킴)는 sitemap에서 빼도 된다 (intent 0024 2단계)
     const html = readFileSync(join(PUB, dir, f), 'utf8')
+    // noindex 페이지(내린 가이드)는 sitemap에 없어도 된다
+    if (/<meta name="robots" content="[^"]*noindex/i.test(html)) continue
     const canon = html.match(/<link rel="canonical" href="([^"]*)"/)
     if (canon && canon[1] !== url && sitemapUrls.includes(canon[1])) continue
     err(`sitemap에 없는 가이드 페이지: ${url}`)
