@@ -415,6 +415,8 @@
     "chipShort": "잠그기",
     "helperOff": "켜면 비밀번호를 아는 사람만 열 수 있어요",
     "privateHelper": "방에 들어온 기기만 열 수 있어요. 비밀번호 필요 없음",
+    "chipLocked": "잠금 켜짐",
+    "autoBadgeShort": "자동 암호화",
     "chipStart": "비밀번호로 잠그기",
     "chipOn": "잠금 켜짐",
     "chipOff": "끄기",

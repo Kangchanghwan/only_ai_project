@@ -31,6 +31,9 @@ const state = computed(() => {
 })
 
 watch(() => props.scope, () => { confirming.value = false })
+watch(() => lockState.offRequest[props.scope], (n, o) => {
+  if (n !== o && locked.value && !confirming.value) askOff()
+})
 watch(locked, (v) => { if (!v) confirming.value = false })
 
 async function askOff() {

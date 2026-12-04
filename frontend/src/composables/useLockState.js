@@ -36,6 +36,8 @@ function markRemove(scope) {
 const lapsed = reactive({ ip: markGet('ip'), global: markGet('global') })
 // 칩의 비밀번호 입력창을 다른 곳(막대)에서 열어 달라는 신호
 const editRequest = reactive({ ip: 0, global: 0 })
+// 켜진 잠금의 해제 확인 줄을 다른 곳(도구 줄 버튼)에서 열어 달라는 신호
+const offRequest = reactive({ ip: 0, global: 0 })
 
 const nameKey = (roomId, id) => `${roomId}::${id}`
 
@@ -75,6 +77,11 @@ function dismissLapsed(scope) {
 /** 비밀번호 입력창 열기 요청 (LockChip이 지켜본다) */
 function requestEdit(scope) {
   if (scope in editRequest) editRequest[scope]++
+}
+
+/** 해제 확인 줄 열기 요청 (LockBar가 지켜본다) */
+function requestOff(scope) {
+  if (scope in offRequest) offRequest[scope]++
 }
 
 /** 업로드에 쓸 잠금 (없으면 null) */
@@ -130,6 +137,8 @@ export function useLockState() {
     lapsed,
     dismissLapsed,
     editRequest,
-    requestEdit
+    requestEdit,
+    offRequest,
+    requestOff
   }
 }

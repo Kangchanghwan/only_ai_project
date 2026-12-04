@@ -662,6 +662,8 @@
     "chipShort": "Lock",
     "helperOff": "Only people with the password can open it",
     "privateHelper": "Only devices in this room can open it. No password needed",
+    "chipLocked": "Locked",
+    "autoBadgeShort": "Auto-encrypted",
     "chipStart": "用密码上锁",
     "chipHint": "至少 4 个字符。本次使用期间，发送到此空间的文件和文本会在发送前于本设备上锁。请另外把密码告诉接收方。",
     "apply": "开启上锁",

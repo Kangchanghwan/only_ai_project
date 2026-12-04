@@ -662,6 +662,8 @@
     "chipShort": "Lock",
     "helperOff": "Only people with the password can open it",
     "privateHelper": "Only devices in this room can open it. No password needed",
+    "chipLocked": "Locked",
+    "autoBadgeShort": "Auto-encrypted",
     "chipStart": "Kunci dengan kata sandi",
     "chipHint": "Setidaknya 4 karakter. Untuk sesi ini, file dan teks yang Anda kirim ke ruang ini dikunci di perangkat ini sebelum dikirim. Beri tahukan kata sandinya kepada penerima secara terpisah.",
     "apply": "Aktifkan kunci",

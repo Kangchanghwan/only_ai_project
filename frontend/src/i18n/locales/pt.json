@@ -662,6 +662,8 @@
     "chipShort": "Lock",
     "helperOff": "Only people with the password can open it",
     "privateHelper": "Only devices in this room can open it. No password needed",
+    "chipLocked": "Locked",
+    "autoBadgeShort": "Auto-encrypted",
     "chipStart": "Bloquear com senha",
     "chipHint": "Pelo menos 4 caracteres. Para esta sessão, os arquivos e textos enviados para este espaço são bloqueados neste dispositivo antes do envio. Informe a senha ao destinatário separadamente.",
     "apply": "Ativar bloqueio",

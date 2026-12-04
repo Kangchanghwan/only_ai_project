@@ -662,6 +662,8 @@
     "chipShort": "Lock",
     "helperOff": "Only people with the password can open it",
     "privateHelper": "Only devices in this room can open it. No password needed",
+    "chipLocked": "Locked",
+    "autoBadgeShort": "Auto-encrypted",
     "chipStart": "Khóa bằng mật khẩu",
     "chipHint": "Tối thiểu 4 ký tự. Trong phiên này, tệp và văn bản bạn gửi vào không gian này sẽ được khóa ngay trên thiết bị của bạn trước khi gửi. Hãy báo mật khẩu cho người nhận qua kênh khác.",
     "apply": "Bật khóa",

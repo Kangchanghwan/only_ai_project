@@ -61,7 +61,10 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
 </script>
 
 <template>
-  <div v-if="!locked" class="lock-chip-wrap" :class="{ 'is-editing': editing && !locked }" data-testid="lock-chip" @click.stop>
+  <button v-if="locked" type="button" class="min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-scope-global bg-scope-global text-on-accent hover:opacity-90" data-testid="lock-chip-on" :aria-label="t('lock.chipLocked')" :title="t('lock.chipLocked')" @click="lockState.requestOff(scope)">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>{{ t('lock.chipLocked') }}</span>
+  </button>
+  <div v-else class="lock-chip-wrap" :class="{ 'is-editing': editing && !locked }" data-testid="lock-chip" @click.stop>
     <form v-if="editing" class="lock-form" @submit.prevent="apply">
       <input
         ref="inputRef"
@@ -80,9 +83,9 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
       <button type="button" class="lock-link" @click="cancelEdit">{{ t('notification.cancel') }}</button>
       <p class="lock-hint" :class="{ err: !!error }">{{ error || t('lock.chipHint') }}</p>
     </form>
-    <button v-else type="button" class="lock-chip" data-testid="lock-start" :aria-label="t('lock.chipStart')" :title="t('lock.chipStart')" @click="startEdit">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 7.5-2" /></svg>
-      <span class="lc-label"><span class="hidden sm:inline">{{ t('lock.chipStart') }}</span><span class="sm:hidden">{{ t('lock.chipShort') }}</span></span>
+    <button v-else type="button" class="min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-scope-global bg-transparent text-scope-global hover:bg-scope-global-tint" data-testid="lock-start" :aria-label="t('lock.chipStart')" :title="t('lock.chipStart')" @click="startEdit">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="hidden sm:inline">{{ t('lock.chipStart') }}</span><span class="sm:hidden">{{ t('lock.chipShort') }}</span>
     </button>
   </div>
 </template>
@@ -100,28 +103,6 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
 .lock-chip-wrap.is-editing {
   flex-basis: 100%;
   order: 99;
-}
-.lock-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 32px;
-  padding: 0 0.5rem;
-  border-radius: 0;
-  border: 1px solid var(--color-border);
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.lock-chip svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .lock-link {
   min-height: 32px;
@@ -175,10 +156,5 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
 }
 .lock-hint.err {
   color: var(--color-danger);
-}
-/* 좁은 화면: 도구 줄을 한 줄로 두려고 글자는 숨기고 아이콘만 (이름은 aria-label·title로) */
-@media (max-width: 639px) {
-  .lock-chip { min-width: 44px; min-height: 44px; justify-content: center; padding: 0 0.5rem; }
-  .lock-chip svg { width: 16px; height: 16px; }
 }
 </style>
