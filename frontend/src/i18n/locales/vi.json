@@ -12,6 +12,7 @@
     "otherDevices": "Thiết bị khác: {count}",
     "waiting": "Đang chờ thiết bị",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "Quét bằng camera điện thoại để kết nối ngay",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "Mở {site} trên máy tính của bạn",
@@ -657,6 +658,8 @@
     "reloadOff": "Khóa đã tắt khi tải lại trang. Nội dung gửi bây giờ sẽ không được khóa.",
     "reloadRelock": "Khóa lại",
     "tag": "Đã khóa",
+    "autoBadge": "🔒 Auto-encrypted room",
+    "chipShort": "Lock",
     "chipStart": "Khóa bằng mật khẩu",
     "chipHint": "Tối thiểu 4 ký tự. Trong phiên này, tệp và văn bản bạn gửi vào không gian này sẽ được khóa ngay trên thiết bị của bạn trước khi gửi. Hãy báo mật khẩu cho người nhận qua kênh khác.",
     "apply": "Bật khóa",

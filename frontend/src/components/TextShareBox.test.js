@@ -139,16 +139,9 @@ describe('TextShareBox 연결 전 받을 기기 줄', () => {
 })
 
 describe('TextShareBox 사인 버튼', () => {
-  it('파일 선택 뒤에 펜 아이콘 버튼이 있고 누르면 open-sign 을 emit 한다', async () => {
+  it('사인 버튼은 더 이상 보내기 도구에 없다', () => {
     const w = mountBox()
-    const btn = w.find('[data-testid="open-sign"]')
-    expect(btn.exists()).toBe(true)
-    expect(btn.attributes('aria-label')).toBeTruthy()
-    expect(btn.attributes('aria-label')).not.toBe('sign.open')
-    expect(btn.classes()).toContain('shrink-0')
-    await btn.trigger('click')
-    expect(w.emitted('open-sign')).toHaveLength(1)
-    expect(w.emitted('share-text')).toBeFalsy()
+    expect(w.find('[data-testid="open-sign"]').exists()).toBe(false)
   })
 })
 

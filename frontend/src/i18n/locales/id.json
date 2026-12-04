@@ -12,6 +12,7 @@
     "otherDevices": "Perangkat lain: {count}",
     "waiting": "Menunggu perangkat",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "Pindai dengan kamera ponsel untuk langsung terhubung",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "Buka {site} di PC kamu",
@@ -657,6 +658,8 @@
     "reloadOff": "Kunci mati saat halaman dimuat ulang. Yang Anda kirim sekarang tidak terkunci.",
     "reloadRelock": "Kunci lagi",
     "tag": "Terkunci",
+    "autoBadge": "🔒 Auto-encrypted room",
+    "chipShort": "Lock",
     "chipStart": "Kunci dengan kata sandi",
     "chipHint": "Setidaknya 4 karakter. Untuk sesi ini, file dan teks yang Anda kirim ke ruang ini dikunci di perangkat ini sebelum dikirim. Beri tahukan kata sandinya kepada penerima secara terpisah.",
     "apply": "Aktifkan kunci",

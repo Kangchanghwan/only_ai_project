@@ -29,7 +29,7 @@ describe('통합 보내기 상자: 잠금 칩은 도구 줄에 하나', () => {
   it('1:1·그룹 방: 칩 없이 같은 도구 줄에 자동 암호화 안내', () => {
     const w = mountScreen({ scope: 'prv:' + G, privateRooms: [{ roomId: G, name: '우리 방', peer: null, status: 'online' }], privateDevices: { [G]: [me] } })
     expect(w.find('[data-testid="lock-chip"]').exists()).toBe(false)
-    expect(w.find('[data-testid="send-toolbar"] [data-testid="private-upload-hint"]').exists()).toBe(true)
+    expect(w.find('[data-testid="send-toolbar"] [data-testid="private-lock-badge"]').exists()).toBe(true)
   })
 
   it('칩 하나로 켠 잠금을 파일 업로드와 텍스트 전송이 같은 범위 상태로 읽는다', async () => {

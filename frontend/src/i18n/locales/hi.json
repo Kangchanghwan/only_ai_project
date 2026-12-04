@@ -12,6 +12,7 @@
     "otherDevices": "अन्य उपकरण: {count}",
     "waiting": "उपकरणों की प्रतीक्षा की जा रही है",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "तुरंत कनेक्ट करने के लिए अपने फ़ोन कैमरे से स्कैन करें",
       "pingLine": "और पढ़ें {ping}",
       "mobile": "अपने पीसी पर {site} खोलें",
@@ -410,6 +411,8 @@
     "confirm": "सार्वजनिक रूप से भेजें"
   },
   "lock": {
+    "autoBadge": "🔒 Auto-encrypted room",
+    "chipShort": "Lock",
     "chipStart": "पासवर्ड से लॉक करें",
     "chipOn": "ताले पर",
     "chipOff": "बंद करें",

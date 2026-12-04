@@ -5,6 +5,7 @@
  */
 import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { trackEvent } from '../utils/analytics'
 import { useLockState, MIN_LOCK_PASSWORD } from '../composables/useLockState'
 
 const { t } = useI18n()
@@ -43,6 +44,7 @@ async function apply() {
   }
   try {
     await lockState.setLock(props.scope, password.value)
+    trackEvent('lock_toggle', { on: true, scope: props.scope })
     cancelEdit()
   } catch {
     error.value = t('lock.errors.setFailed')
@@ -80,7 +82,7 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
     </form>
     <button v-else type="button" class="lock-chip" data-testid="lock-start" :aria-label="t('lock.chipStart')" :title="t('lock.chipStart')" @click="startEdit">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 7.5-2" /></svg>
-      <span class="lc-label">{{ t('lock.chipStart') }}</span>
+      <span class="lc-label">{{ t('lock.chipShort') }}</span>
     </button>
   </div>
 </template>
@@ -103,8 +105,8 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  min-height: 44px;
-  padding: 0 0.75rem;
+  min-height: 32px;
+  padding: 0 0.5rem;
   border-radius: 0;
   border: 1px solid var(--color-border);
   background: transparent;
@@ -177,7 +179,7 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
 /* 좁은 화면: 도구 줄을 한 줄로 두려고 글자는 숨기고 아이콘만 (이름은 aria-label·title로) */
 @media (max-width: 639px) {
   .lc-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .lock-chip { min-width: 44px; justify-content: center; padding: 0 0.5rem; }
+  .lock-chip { min-width: 44px; min-height: 44px; justify-content: center; padding: 0 0.5rem; }
   .lock-chip svg { width: 16px; height: 16px; }
 }
 </style>

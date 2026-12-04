@@ -12,6 +12,7 @@
     "otherDevices": "他の端末 {count} 台",
     "waiting": "接続待ち",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "スマホのカメラで読み取るとすぐつながります",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "PCで{site}を開いてください",

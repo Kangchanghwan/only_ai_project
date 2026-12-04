@@ -12,6 +12,7 @@
     "otherDevices": "Other devices: {count}",
     "waiting": "Waiting for devices",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "Scan with your phone camera to connect instantly",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "Open {site} on your PC",
@@ -299,7 +300,7 @@
     "editTitle": "Edit right after sending",
     "edit1": "Open the ⋯ menu on a file in the room and choose Edit. Hangul and Office files are saved by overwriting the original or with 'Save to room as…'. Photos and videos are saved from 'Save ▾' with 'Upload to the room as a new file' or 'Download'; the original is not overwritten.",
     "edit2": "Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) and videos (mp4, mov, webm, m4v) can be edited on a PC only. For videos you can convert the format, trim and resize.",
-    "edit3": "Photos (jpg, png, webp) can be compressed or converted to cut file size, cleared of location info or mosaicked on both PC and phone. Document-to-PDF and OCR (copying text from a photo) are PC only. Signing also works on a phone with the pen button next to the send tools."
+    "edit3": "Photos (jpg, png, webp) can be compressed or converted to cut file size, cleared of location info or mosaicked on both PC and phone. Document-to-PDF and OCR (copying text from a photo) are PC only."
   },
   "footer": {
     "privacyPolicy": "Privacy Policy",
@@ -410,6 +411,8 @@
     "confirm": "Send publicly"
   },
   "lock": {
+    "autoBadge": "🔒 Auto-encrypted room",
+    "chipShort": "Lock",
     "chipStart": "Lock with a password",
     "chipOn": "Lock on",
     "chipOff": "Turn off",

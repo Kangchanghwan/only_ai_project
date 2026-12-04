@@ -12,6 +12,7 @@
     "otherDevices": "Outros dispositivos: {count}",
     "waiting": "Aguardando dispositivos",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "Escaneie com a câmera do celular para conectar na hora",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "Abra {site} no seu PC",
@@ -657,6 +658,8 @@
     "reloadOff": "O bloqueio foi desativado ao recarregar a página. O que você enviar agora não ficará bloqueado.",
     "reloadRelock": "Bloquear de novo",
     "tag": "Bloqueado",
+    "autoBadge": "🔒 Auto-encrypted room",
+    "chipShort": "Lock",
     "chipStart": "Bloquear com senha",
     "chipHint": "Pelo menos 4 caracteres. Para esta sessão, os arquivos e textos enviados para este espaço são bloqueados neste dispositivo antes do envio. Informe a senha ao destinatário separadamente.",
     "apply": "Ativar bloqueio",

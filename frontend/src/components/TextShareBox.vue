@@ -41,7 +41,7 @@ const props = defineProps({
   hasItems: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['share-text', 'upload-files', 'paste-content', 'open-sign'])
+const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
 
 const { bg: accentBg } = useScopeAccent(() => props.scope)
 const isPrivate = computed(() => isPrivateScope(props.scope))
@@ -283,16 +283,6 @@ function onKeydown(event) {
           </template>
         </div>
         <button
-          type="button"
-          class="order-1 shrink-0 min-w-[44px] min-h-[44px] rounded-none border-2 border-ink bg-surface text-text-primary inline-flex items-center justify-center"
-          data-testid="open-sign"
-          :aria-label="t('sign.open')"
-          :title="t('sign.open')"
-          @click="emit('open-sign')"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        </button>
-        <button
           type="submit"
           form="text-compose-form"
           class="order-4 shrink-0 sm:ml-auto min-h-[44px] px-3 sm:px-6 rounded-none bg-ink text-on-ink font-extrabold text-sm whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
@@ -306,7 +296,7 @@ function onKeydown(event) {
         <!-- 모바일 줄바꿈: 첫 줄은 파일 선택 + 공유 -->
         <PasteSection class="order-2 shrink-0" :scope="scope" @paste-content="emit('paste-content')" />
         <LockChip v-if="!isPrivate" :scope="scope" class="order-3 shrink-0" @editing="lockEditing = $event" />
-        <p v-else class="order-3 shrink-0 text-xs text-scope-private m-0 min-w-[44px] min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start" :title="t('pair.uploadHint')" data-testid="private-upload-hint"><svg class="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="sr-only sm:not-sr-only">{{ t('pair.uploadHint') }}</span></p>
+        <p v-else class="order-3 shrink-0 text-xs text-scope-private m-0 min-h-[28px] inline-flex items-center whitespace-nowrap" :title="t('pair.uploadHint')" data-testid="private-lock-badge">{{ t('lock.autoBadge') }}</p>
       </div>
 
       <!-- 파일을 끌어 올려 둘 때 -->
