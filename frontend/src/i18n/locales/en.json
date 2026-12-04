@@ -411,11 +411,9 @@
     "confirm": "Send publicly"
   },
   "lock": {
-    "autoBadge": "🔒 Auto-encrypted room",
-    "chipShort": "🔓 Lock",
-    "chipLocked": "🔒 Locked",
+    "autoBadge": "Auto-encrypted room",
+    "chipShort": "Lock",
     "helperOff": "Only people with the password can open it",
-    "helperOn": "Files and text you send are encrypted with the password · turn off in the bar above",
     "privateHelper": "Only devices in this room can open it. No password needed",
     "chipStart": "Lock with a password",
     "chipOn": "Lock on",

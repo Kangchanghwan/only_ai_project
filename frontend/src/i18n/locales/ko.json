@@ -411,11 +411,9 @@
     "confirm": "공개로 보내기"
   },
   "lock": {
-    "autoBadge": "🔒 이 방은 자동 암호화",
-    "chipShort": "🔓 잠그기",
-    "chipLocked": "🔒 잠금 켜짐",
+    "autoBadge": "이 방은 자동 암호화",
+    "chipShort": "잠그기",
     "helperOff": "켜면 비밀번호를 아는 사람만 열 수 있어요",
-    "helperOn": "보내는 파일·텍스트를 비밀번호로 암호화해요 · 끄기는 위 줄에서",
     "privateHelper": "방에 들어온 기기만 열 수 있어요. 비밀번호 필요 없음",
     "chipStart": "비밀번호로 잠그기",
     "chipOn": "잠금 켜짐",
