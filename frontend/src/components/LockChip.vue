@@ -80,7 +80,7 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
       <button type="button" class="lock-link" @click="cancelEdit">{{ t('notification.cancel') }}</button>
       <p class="lock-hint" :class="{ err: !!error }">{{ error || t('lock.chipHint') }}</p>
     </form>
-    <button v-else type="button" class="min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-scope-global bg-transparent text-scope-global hover:bg-scope-global-tint" data-testid="lock-start" :aria-label="t('lock.chipStart')" :title="t('lock.chipStart')" @click="startEdit">
+    <button v-else type="button" class="min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-lock bg-transparent text-lock hover:bg-lock-tint" data-testid="lock-start" :aria-label="t('lock.chipStart')" :title="t('lock.chipStart')" @click="startEdit">
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       <span class="hidden sm:inline">{{ t('lock.chipStart') }}</span><span class="sm:hidden">{{ t('lock.chipShort') }}</span>
     </button>
