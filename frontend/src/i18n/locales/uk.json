@@ -12,6 +12,7 @@
     "otherDevices": "Інші пристрої: {count}",
     "waiting": "Очікування пристроїв",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "Наведіть камеру телефона, і пристрої одразу з'єднаються",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "Відкрийте {site} на комп'ютері",

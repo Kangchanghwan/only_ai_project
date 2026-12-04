@@ -147,6 +147,12 @@ const pendingDevices = computed(() => (narrowPair.value ? others.value.filter((d
 
 // 다른 네트워크 기기: 카드 아래 접힌 묶음 (같은 네트워크 방에서만, 1:1 연결이 가능할 때만)
 const otherOpenManual = ref(false)
+function toggleOtherNetwork() {
+  otherOpenManual.value = !otherOpenManual.value
+  if (otherOpenManual.value) safeTrack('other_network_open', { scope: props.scope })
+}
+// 빈 화면의 '다른 방법' 접이식 (그림으로 들어가기·주소 안내)
+const moreWaysOpen = ref(false)
 const otherList = computed(() => {
   if (props.wide || props.scope !== 'ip' || !pair) return []
   const list = sortDevices(props.otherNetworkDevices, props.mySocketId, props.myIdentity).filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity))
@@ -234,6 +240,31 @@ watch(
       <!-- QR을 만드는 동안에도 같은 크기의 자리를 잡아 둔다 (QR이 뒤늦게 끼어들어 아래가 밀리지 않게) -->
       <div v-else class="mb-1 w-[140px] h-[140px] rounded-none bg-tint border border-border" aria-hidden="true" data-testid="empty-state-qr-placeholder"></div>
       <p class="m-0 text-sm font-bold text-ink" data-testid="empty-state-line1">{{ t('room.emptyState.qrLine') }}</p>
+      <div class="mt-1.5 flex flex-wrap justify-center gap-1.5" data-testid="empty-state-actions">
+        <button
+          v-if="pair"
+          type="button"
+          class="h-8 px-3 rounded-none border border-ink bg-surface text-ink hover:bg-tint text-xs font-bold whitespace-nowrap"
+          :title="t('group.emptyCta')"
+          data-testid="empty-state-group-create"
+          @click="emit('group-create')"
+        >{{ t('code.addCreateTitle') }}</button>
+        <button
+          type="button"
+          class="h-8 px-3 rounded-none border border-border bg-surface text-ink hover:bg-tint text-xs font-bold whitespace-nowrap"
+          :aria-expanded="moreWaysOpen"
+          data-testid="empty-state-more-ways"
+          @click="moreWaysOpen = !moreWaysOpen"
+        >{{ t('room.emptyState.moreWays') }} {{ moreWaysOpen ? '▴' : '▾' }}</button>
+      </div>
+      <div v-if="moreWaysOpen" class="flex flex-col items-center gap-1.5" data-testid="empty-state-more-ways-panel">
+        <button
+          v-if="pair"
+          type="button"
+          class="h-8 px-3 rounded-none border border-border bg-surface text-ink hover:bg-tint text-xs font-bold whitespace-nowrap"
+          data-testid="empty-state-code-enter"
+          @click="emit('code-enter')"
+        >{{ t('code.enter') }}</button>
       <i18n-t v-if="!isMobile && isKo" keypath="room.emptyState.pingLine" tag="p" class="m-0 text-xs text-text-secondary" data-testid="empty-state-ping">
         <template #ping>
           <button type="button" class="font-bold text-ink bg-transparent border-0 p-0 cursor-pointer" data-testid="empty-state-copy-ping" @click="copyHint('ping')">{{ PING_ADDRESS }}</button>
@@ -255,21 +286,6 @@ watch(
         data-testid="empty-state-ios-shortcut"
         @click="onIosShortcutClick"
       >{{ t('room.emptyState.iosShortcut') }}</a>
-      <!-- 그룹 방 기능이 켜져 있을 때만: 다른 네트워크 기기는 방으로, 방에 있는 기기의 그림 4개로 들어오기 -->
-      <div v-if="pair" class="mt-1.5 flex flex-wrap justify-center gap-1.5" data-testid="empty-state-actions">
-        <button
-          type="button"
-          class="h-8 px-3 rounded-none border border-ink bg-surface text-ink hover:bg-tint text-xs font-bold whitespace-nowrap"
-          :title="t('group.emptyCta')"
-          data-testid="empty-state-group-create"
-          @click="emit('group-create')"
-        >{{ t('code.addCreateTitle') }}</button>
-        <button
-          type="button"
-          class="h-8 px-3 rounded-none border border-border bg-surface text-ink hover:bg-tint text-xs font-bold whitespace-nowrap"
-          data-testid="empty-state-code-enter"
-          @click="emit('code-enter')"
-        >{{ t('code.enter') }}</button>
       </div>
     </div>
     <ul v-if="pendingDevices.length > 0" class="mt-3 pt-3 border-t border-border flex flex-col gap-2 list-none p-0 m-0" data-testid="pair-pending-rows">
@@ -285,7 +301,7 @@ watch(
             class="min-h-[44px] -my-3 p-0 text-[11px] sm:text-xs text-text-secondary underline underline-offset-2 bg-transparent border-0 cursor-pointer"
             :aria-expanded="otherOpen"
             data-testid="other-network-toggle"
-            @click="otherOpenManual = !otherOpenManual"
+            @click="toggleOtherNetwork"
           >{{ otherOpen ? t('pair.otherNetworkHide') : t('pair.otherNetworkShow') }}</button>
         </template>
         <template v-if="showOtherMore">

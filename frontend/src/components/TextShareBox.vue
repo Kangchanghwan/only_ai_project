@@ -15,6 +15,7 @@ import { isPrivateScope } from '../composables/useShareScope'
 import { useScopeAccent } from '../composables/useScopeAccent'
 import { formatSizeMB } from '../utils/fileUtils'
 import PasteSection from './PasteSection.vue'
+import { useLockState } from '../composables/useLockState'
 import LockChip from './LockChip.vue'
 import LockBar from './LockBar.vue'
 import NewMark from './NewMark.vue'
@@ -41,10 +42,13 @@ const props = defineProps({
   hasItems: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['share-text', 'upload-files', 'paste-content', 'open-sign'])
+const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
 
 const { bg: accentBg } = useScopeAccent(() => props.scope)
 const isPrivate = computed(() => isPrivateScope(props.scope))
+const lockStateRef = useLockState()
+const lockHelperKey = computed(() => (isPrivate.value ? 'lock.privateHelper' : 'lock.helperOff'))
+const showLockHelper = computed(() => isPrivate.value || !lockStateRef.isLocked(props.scope))
 const maxFileSizeMB = computed(() => import.meta.env.VITE_MAX_FILE_SIZE_MB || 5120)
 
 // 폴더 공유(실험): 플래그가 켜지고 지원 브라우저일 때만 "파일 선택" 옆에 ▾ 메뉴가 붙는다. 아니면 버튼은 그대로
@@ -283,31 +287,22 @@ function onKeydown(event) {
           </template>
         </div>
         <button
-          type="button"
-          class="order-1 shrink-0 min-w-[44px] min-h-[44px] rounded-none border-2 border-ink bg-surface text-text-primary inline-flex items-center justify-center"
-          data-testid="open-sign"
-          :aria-label="t('sign.open')"
-          :title="t('sign.open')"
-          @click="emit('open-sign')"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        </button>
-        <button
           type="submit"
           form="text-compose-form"
           class="order-4 shrink-0 sm:ml-auto min-h-[44px] px-3 sm:px-6 rounded-none bg-ink text-on-ink font-extrabold text-sm whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
-          :class="{ 'inline-flex items-center gap-1.5': storageMode === 'locked' }"
           :disabled="composeDisabled || !draft.trim() || sending"
           :title="t('send.shortcutHint')"
           aria-keyshortcuts="Control+Enter Meta+Enter"
           :data-locked="storageMode === 'locked' ? 'true' : undefined"
           data-testid="text-share-button"
-        ><template v-if="storageMode === 'locked'"><svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span class="max-[359px]:hidden" data-testid="share-label-full">{{ t('lock.confirmLockedSend') }}</span><span class="hidden max-[359px]:inline" data-testid="share-label-short">{{ t('file.share') }}</span></template><template v-else>{{ t('file.share') }}</template></button>
+        >{{ t('file.share') }}</button>
         <!-- 모바일 줄바꿈: 첫 줄은 파일 선택 + 공유 -->
         <PasteSection class="order-2 shrink-0" :scope="scope" @paste-content="emit('paste-content')" />
         <LockChip v-if="!isPrivate" :scope="scope" class="order-3 shrink-0" @editing="lockEditing = $event" />
-        <p v-else class="order-3 shrink-0 text-xs text-scope-private m-0 min-w-[44px] min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start" :title="t('pair.uploadHint')" data-testid="private-upload-hint"><svg class="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="sr-only sm:not-sr-only">{{ t('pair.uploadHint') }}</span></p>
+        <span v-else class="order-3 shrink-0 min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-scope-private bg-transparent text-scope-private cursor-default select-none" role="note" aria-disabled="true" :title="t('lock.privateHelper')" data-testid="private-lock-badge"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="hidden sm:inline">{{ t('lock.autoBadge') }}</span><span class="sm:hidden">{{ t('lock.autoBadgeShort') }}</span></span>
       </div>
+
+      <p v-if="showLockHelper" class="m-0 px-3 pb-2 text-[11px] text-text-secondary" data-testid="lock-helper" :title="isPrivate ? t('lock.privateHelper') : undefined">{{ t(lockHelperKey) }}</p>
 
       <!-- 파일을 끌어 올려 둘 때 -->
       <div

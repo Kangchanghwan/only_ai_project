@@ -12,6 +12,7 @@
     "otherDevices": "أجهزة أخرى: {count}",
     "waiting": "بانتظار الأجهزة",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "امسح الرمز بكاميرا هاتفك للاتصال فورًا",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "افتح {site} على جهاز الكمبيوتر",

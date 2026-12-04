@@ -12,6 +12,7 @@
     "otherDevices": "อุปกรณ์อื่นๆ: {count}",
     "waiting": "กำลังรออุปกรณ์",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "สแกนด้วยกล้องโทรศัพท์ของคุณเพื่อเชื่อมต่อทันที",
       "pingLine": "또는 폰 수창서 {ping}",
       "mobile": "เปิด {site} บนพีซีของคุณ",
@@ -410,6 +411,11 @@
     "confirm": "ส่งแบบสาธารณะ"
   },
   "lock": {
+    "autoBadge": "Auto-encrypted room",
+    "chipShort": "Lock",
+    "helperOff": "Only people with the password can open it",
+    "privateHelper": "Only devices in this room can open it. No password needed",
+    "autoBadgeShort": "Auto-encrypted",
     "chipStart": "ล็อคด้วยรหัสผ่าน",
     "chipOn": "ล็อคออน",
     "chipOff": "ปิดเครื่อง",

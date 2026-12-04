@@ -44,6 +44,7 @@ describe('ConnectionCard 빈 방 안내', () => {
 
   it('ko에서만 핑.한국 줄, en에서는 없다', async () => {
     const w = mountCard(alone())
+    await w.find('[data-testid="empty-state-more-ways"]').trigger('click')
     expect(w.find('[data-testid="empty-state-ping"]').text()).toContain('핑.한국/')
     i18n.global.locale.value = 'en'
     await flushQr()
@@ -58,6 +59,7 @@ describe('ConnectionCard 빈 방 안내', () => {
     expect(qr.mock.calls[0][0]).toBe(EMPTY_STATE_QR_URL)
     expect(w.find('[data-testid="empty-state-qr"]').attributes('data-qr-value')).toBe(EMPTY_STATE_QR_URL)
     expect(w.find('[data-testid="empty-state-line1"]').exists()).toBe(true)
+    await w.find('[data-testid="empty-state-more-ways"]').trigger('click')
     expect(w.find('[data-testid="empty-state-ping"]').exists()).toBe(false)
     expect(w.find('[data-testid="empty-state-mobile"]').text()).toContain('clipboardapp.org')
     expect(w.find('[data-testid="empty-state-mobile"]').text()).toContain('핑.한국/')
@@ -72,6 +74,7 @@ describe('ConnectionCard 빈 방 안내', () => {
     const writeText = vi.fn(async () => {})
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     const w = mountCard(alone())
+    await w.find('[data-testid="empty-state-more-ways"]').trigger('click')
     await w.find('[data-testid="empty-state-copy-ping"]').trigger('click')
     await flushQr()
     expect(writeText).toHaveBeenCalledWith('핑.한국/')
@@ -131,6 +134,7 @@ describe('ConnectionCard 빈 방 안내', () => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148 Safari/604.1')
     const w = mountCard(alone())
     await flushQr()
+    await w.find('[data-testid="empty-state-more-ways"]').trigger('click')
     const a = w.find('[data-testid="empty-state-ios-shortcut"]')
     expect(a.exists()).toBe(true)
     expect(a.attributes('href')).toBe('/how-to-use.html#ios-shortcut')

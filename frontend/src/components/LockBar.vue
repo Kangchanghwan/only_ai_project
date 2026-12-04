@@ -7,6 +7,7 @@
  */
 import { ref, computed, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { trackEvent } from '../utils/analytics'
 import { useLockState } from '../composables/useLockState'
 
 const { t } = useI18n()
@@ -45,6 +46,7 @@ async function cancelOff() {
 async function confirmOff() {
   confirming.value = false
   lockState.clearLock(props.scope)
+  trackEvent('lock_toggle', { on: false, scope: props.scope })
   // 줄이 사라지므로 초점을 도구 줄의 '비밀번호로 잠그기' 버튼으로 옮긴다
   await nextTick()
   rootRef.value?.closest('[data-testid="send-box"]')?.querySelector('[data-testid="lock-start"]')?.focus()

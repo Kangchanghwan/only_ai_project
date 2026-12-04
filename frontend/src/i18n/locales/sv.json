@@ -12,6 +12,7 @@
     "otherDevices": "Andra enheter: {count}",
     "waiting": "Väntar på enheter",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "Skanna med mobilkameran för att ansluta direkt",
       "pingLine": "또는 폰 주소창에 {ping}",
       "mobile": "Öppna {site} på din dator",

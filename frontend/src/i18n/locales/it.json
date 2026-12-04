@@ -12,6 +12,7 @@
     "otherDevices": "Altri dispositivi: {count}",
     "waiting": "In attesa dei dispositivi",
     "emptyState": {
+      "moreWays": "Other ways",
       "qrLine": "Scansiona con la fotocamera del tuo telefono per connetterti immediatamente",
       "pingLine": "Supporto per {ping}",
       "mobile": "Apri {site} sul tuo PC",
@@ -410,6 +411,11 @@
     "confirm": "Invia pubblicamente"
   },
   "lock": {
+    "autoBadge": "Auto-encrypted room",
+    "chipShort": "Lock",
+    "helperOff": "Only people with the password can open it",
+    "privateHelper": "Only devices in this room can open it. No password needed",
+    "autoBadgeShort": "Auto-encrypted",
     "chipStart": "Blocca con una password",
     "chipOn": "Blocca",
     "chipOff": "Spegnere",

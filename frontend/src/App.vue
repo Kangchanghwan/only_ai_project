@@ -37,8 +37,6 @@ import { trackUploadFileInfo, textMetaParams } from './utils/uploadMeta'
 import { reportError } from './utils/userErrors.js'
 import { useArrivalBadge } from './composables/useArrivalBadge'
 import { usePush } from './composables/usePush'
-import NextTimeHint from './components/NextTimeHint.vue'
-import LocaleNotice from './components/LocaleNotice.vue'
 import { useNextTimeHint, pickPairTarget } from './composables/useNextTimeHint'
 import { shouldSkipPresenceToast, trackPresenceSkipped } from './utils/crowdedPresence'
 import WindowDropOverlay from './components/WindowDropOverlay.vue'
@@ -1044,9 +1042,9 @@ async function handleCopyImage(imageUrl) {
 const FileEditSheet = defineAsyncComponent(() => import('./components/FileEditSheet.vue'))
 const editSheet = ref(null)
 
-async function handleOpenSign() {
-  const { createEditRoomHooks } = await import('./services/editRoom.js')
-  editSheet.value = { file: null, tool: 'sign', scope: shareScope.scope.value, nameHint: '', hooks: makeEditHooks(createEditRoomHooks), meta: { trigger: 'sign_button', roomKind: editRoomKind(shareScope.scope.value) } }
+function onSelectScope(scope) {
+  if (scope !== shareScope.scope.value) trackEvent('room_switch', { to: editRoomKind(scope) })
+  shareScope.setScope(scope)
 }
 
 // 수정 측정용 방 종류 (global | ip | private | group)
@@ -1785,7 +1783,6 @@ onUnmounted(() => {
 
 <template>
   <div id="app">
-    <LocaleNotice />
     <div class="app-frame" :class="{ 'app-frame--narrow': currentRoute.type === 'download' }">
       <!-- 잠긴 파일 QR·링크 받기 -->
       <LockedLinkPage
@@ -1838,7 +1835,7 @@ onUnmounted(() => {
         :has-more="fileManager.hasMoreForRoom(activeRoomId)"
         @copy-image="handleCopyImage"
         @upload-files="handleUploadFiles"
-        @select-scope="shareScope.setScope"
+        @select-scope="onSelectScope"
         @download-file="handleDownloadFile"
         @edit-file="handleEditFile"
         @download-parallel="handleDownloadParallel"
@@ -1853,7 +1850,6 @@ onUnmounted(() => {
         @clear-all-texts="handleClearAllTexts"
         @copy-text="handleCopyText"
         @paste-content="handlePasteContent"
-        @open-sign="handleOpenSign"
         :prefill-text="prefillText"
         @share-text="handleShareText"
         :uploads="notification.uploads.value"
@@ -1861,8 +1857,6 @@ onUnmounted(() => {
         @cancel-all="cancelAllUploads"
         @load-more="handleLoadMore"
       />
-
-      <NextTimeHint :visible="nextTime.visible.value" :variant="nextTime.variant.value" :peer-name="nextTimePeerName" @action="nextTime.act" @dismiss="nextTime.dismiss" />
 
       <!-- 창 전체 드롭 -->
       <WindowDropOverlay

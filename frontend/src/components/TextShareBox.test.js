@@ -62,16 +62,10 @@ describe('TextShareBox 직접 입력', () => {
 })
 
 describe('TextShareBox 잠금 보내기 버튼', () => {
-  it('잠금이면 자물쇠 아이콘과 "잠그고 보내기", 아니면 기존 "공유"', () => {
+  it('잠금이어도 보내기 버튼은 기존 "공유" 글자와 아이콘 없음 그대로다', () => {
     const on = mountBox({ storageMode: 'locked' }).find('[data-testid="text-share-button"]')
-    expect(on.attributes('data-locked')).toBe('true')
-    expect(on.find('svg').exists()).toBe(true)
-    expect(on.find('[data-testid="share-label-full"]').text()).toBe(i18n.global.t('lock.confirmLockedSend'))
-    // 360px 미만에서는 자물쇠 + 짧은 글자만 (긴 언어에서 상자를 넘치지 않게)
-    expect(on.find('[data-testid="share-label-full"]').classes()).toContain('max-[359px]:hidden')
-    expect(on.find('[data-testid="share-label-short"]').text()).toBe(i18n.global.t('file.share'))
-    expect(on.find('[data-testid="share-label-short"]').classes()).toEqual(expect.arrayContaining(['hidden', 'max-[359px]:inline']))
-    expect(on.classes()).toContain('inline-flex')
+    expect(on.text()).toBe('공유')
+    expect(on.find('svg').exists()).toBe(false)
     const off = mountBox({ storageMode: 'plain' }).find('[data-testid="text-share-button"]')
     expect(off.attributes('data-locked')).toBeUndefined()
     expect(off.find('svg').exists()).toBe(false)
@@ -139,16 +133,9 @@ describe('TextShareBox 연결 전 받을 기기 줄', () => {
 })
 
 describe('TextShareBox 사인 버튼', () => {
-  it('파일 선택 뒤에 펜 아이콘 버튼이 있고 누르면 open-sign 을 emit 한다', async () => {
+  it('사인 버튼은 더 이상 보내기 도구에 없다', () => {
     const w = mountBox()
-    const btn = w.find('[data-testid="open-sign"]')
-    expect(btn.exists()).toBe(true)
-    expect(btn.attributes('aria-label')).toBeTruthy()
-    expect(btn.attributes('aria-label')).not.toBe('sign.open')
-    expect(btn.classes()).toContain('shrink-0')
-    await btn.trigger('click')
-    expect(w.emitted('open-sign')).toHaveLength(1)
-    expect(w.emitted('share-text')).toBeFalsy()
+    expect(w.find('[data-testid="open-sign"]').exists()).toBe(false)
   })
 })
 
