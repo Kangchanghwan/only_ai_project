@@ -82,7 +82,8 @@ watch(() => lockState.editRequest[props.scope], (n, o) => {
     </form>
     <button v-else type="button" class="min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-lock bg-transparent text-lock hover:bg-lock-tint" data-testid="lock-start" :aria-label="t('lock.chipStart')" :title="t('lock.chipStart')" @click="startEdit">
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <span class="hidden sm:inline">{{ t('lock.chipStart') }}</span><span class="sm:hidden">{{ t('lock.chipShort') }}</span>
+      <!-- 휴대폰 폭에서는 아이콘만 (파일 선택 글자가 잘리지 않게). 이름은 aria-label/title로 전달 -->
+      <span class="hidden sm:inline">{{ t('lock.chipStart') }}</span>
     </button>
   </div>
 </template>
