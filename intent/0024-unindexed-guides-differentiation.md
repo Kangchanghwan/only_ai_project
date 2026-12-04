@@ -1,6 +1,6 @@
 # Intent: 색인 안 되는 가이드 4개의 차별점 점검 (합치기 또는 첫 문단 다시 쓰기)
 
-Author: growth-operator (agent). Status: accepted (owner 2026-10-25). Created: 2026-10-24.
+Author: growth-operator (agent). Status: closed (2026-12-04 28일 판독, 부분 효과; accepted owner 2026-10-25). Created: 2026-10-24.
 Trigger: intent 0009 14일 판독, intent 0017 7일 판독
 
 ## Problem
@@ -42,3 +42,4 @@ Trigger: intent 0009 14일 판독, intent 0017 7일 판독
 - 2026-11-04 URL 검사(상태만, 재요청 없음): large-file, airdrop-not-working, video, best-online-clipboards 4개 모두 "발견됨 - 현재 색인이 생성되지 않음"(마지막 크롤링 없음). 11-03의 "알려지지 않은 URL" 표시에서 다시 "발견됨"으로. 11-06 2단계 판단은 그대로.
 - 2026-11-06 2단계 실행: URL 검사 결과 large-file "발견됨 - 현재 색인이 생성되지 않음"(크롤링 없음), video 같은 상태, **airdrop-not-working 은 "URL이 Google에 등록되어 있음 · 페이지 색인이 생성됨"**(메인이 직접 재확인) → 규칙대로 airdrop-not-working·android-mac 은 건드리지 않음. (1) ko large-file ↔ en send-large-files hreflang(ko, en, x-default=en), self-canonical 유지, sitemap lastmod 11-06 → auto 배포 master 68cf78a, 라이브 확인. (2) video → how-to-use canonical·sitemap/llms 제거는 check-seo 2번 규칙(가이드 html은 모두 sitemap에 있어야 함)에 걸려 게이트 파일 수정이 필요 → PR #70(check-seo에 "canonical이 sitemap 안 다른 URL이면 예외" 추가 포함), owner 머지 대기. 4개 중 색인 2개(iphone-galaxy 10-30, airdrop-not-working 11-06 확인). 판독: 28일 뒤(12-04) large-file·en send-large-files·how-to-use 노출. 0025 best-online-clipboards 는 "알려지지 않은 URL"(0024 대상 아님).
 - 2026-11-07: PR #70 owner 머지(11-06 c384059). 머지 후 첫 URL 검사(상태만): video "발견됨 - 현재 색인이 생성되지 않음"(크롤링 기록 없음), large-file 같은 상태. **canonical 대상인 how-to-use 자체도 "발견됨 - 현재 색인이 생성되지 않음"**(크롤링 기록 없음) → intent 0032에서 how-to-use 색인 요청. 판독 12-04 그대로.
+- 2026-12-04 28일 판독 → 종료(부분 효과): GSC 10-09~11-05 → 11-06~12-01 클릭/노출/순위. en send-large-files 0/50/28 → 5/400/24(대표 페이지 노출 8배), ko large-file 0/0 → 0/1/1, how-to-use 0/0 → 0/3/6.7(intent 0050 진단 중). '2개 이상 색인 + 노출 1' 기준은 ko 쪽 미달. 페이지는 그대로 둔다.
