@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>워드·엑셀 없는 PC에서 docx·xlsx 파일 수정하기 (설치·가입 없이)</title>
+  <meta name="description" content="워드·엑셀이 없는 맥이나 학교·공용 PC에서 docx·xlsx·pptx 파일을 브라우저로 열어 고치고 다시 저장하는 방법입니다. Clipboard Share 방에 올린 파일의 ⋯ 메뉴 '수정'을 쓰며 가입·설치가 없습니다. 폰으로 받은 파일을 PC에서 고쳐 폰으로 돌려받을 수도 있습니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.clipboardapp.org/guide/edit-office-files-without-office.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.clipboardapp.org/guide/edit-office-files-without-office.html" />
+  <meta property="og:title" content="워드·엑셀 없는 PC에서 docx·xlsx 파일 수정하기 (설치·가입 없이)" />
+  <meta property="og:description" content="워드·엑셀이 없는 맥이나 학교·공용 PC에서 docx·xlsx·pptx 파일을 브라우저로 열어 고치고 다시 저장하는 방법입니다. Clipboard Share 방에 올린 파일의 ⋯ 메뉴 '수정'을 쓰며 가입·설치가 없습니다. 폰으로 받은 파일을 PC에서 고쳐 폰으로 돌려받을 수도 있습니다." />
+  <meta property="og:image" content="https://www.clipboardapp.org/og-image.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Clipboard Share" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "워드·엑셀 없는 PC에서 docx·xlsx 파일 수정하기 (설치·가입 없이)",
+    "description": "워드·엑셀이 없는 맥이나 학교·공용 PC에서 docx·xlsx·pptx 파일을 브라우저로 열어 고치고 다시 저장하는 방법입니다. Clipboard Share 방에 올린 파일의 ⋯ 메뉴 '수정'을 쓰며 가입·설치가 없습니다. 폰으로 받은 파일을 PC에서 고쳐 폰으로 돌려받을 수도 있습니다.",
+    "inLanguage": "ko-KR",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "author": {
+      "@type": "Organization",
+      "name": "Clipboard Share",
+      "url": "https://www.clipboardapp.org"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clipboard Share",
+      "url": "https://www.clipboardapp.org"
+    },
+    "mainEntityOfPage": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html",
+    "image": "https://www.clipboardapp.org/og-image.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "홈",
+        "item": "https://www.clipboardapp.org/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "가이드",
+        "item": "https://www.clipboardapp.org/guide/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "워드·엑셀 없이 오피스 파일 수정",
+        "item": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "워드·엑셀이 없는 컴퓨터에서 docx·xlsx 파일 고치기",
+    "description": "워드·엑셀이 없는 맥이나 학교·공용 PC에서 docx·xlsx·pptx 파일을 브라우저로 열어 고치고 다시 저장하는 방법입니다. Clipboard Share 방에 올린 파일의 ⋯ 메뉴 '수정'을 쓰며 가입·설치가 없습니다. 폰으로 받은 파일을 PC에서 고쳐 폰으로 돌려받을 수도 있습니다.",
+    "totalTime": "PT3M",
+    "inLanguage": "ko-KR",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "PC 브라우저 (윈도우·맥)"
+      },
+      {
+        "@type": "HowToTool",
+        "name": "오피스 파일(docx, xlsx, pptx)"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "PC에서 방 만들기",
+        "text": "PC 브라우저에서 https://www.clipboardapp.org/ 를 열고 '새 방 만들기'를 누릅니다. 혼자 쓸 때는 초대 창을 닫으면 됩니다. 폰에 있는 파일을 고칠 때는 폰 카메라로 초대 QR을 찍어 폰도 같은 방에 들어오게 합니다.",
+        "url": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html#step-1"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "파일 올리기",
+        "text": "PC에 있는 파일이면 '파일 선택'으로 고르거나 입력 상자에 끌어다 놓습니다. 카톡이나 메일로 폰에 받은 파일이면 폰에서 '파일 선택'으로 올립니다. 방 목록에 파일이 나타납니다.",
+        "url": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html#step-2"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "수정 열기",
+        "text": "PC 화면에서 파일 줄의 ⋯ 메뉴를 열면 '수정', 'QR 코드로 공유', '삭제'가 보입니다. '수정'을 누르면 방 위에 편집기가 열립니다. 이 방에서 docx를 열었을 때는 몇 초 안에 편집기가 떴고, 처음 한 번은 시간이 더 걸릴 수 있다는 안내가 나옵니다. docx는 파일, 홈, 삽입, 그리기, 레이아웃, 참조, 협업, 보기 탭이 보이고, xlsx는 수식과 데이터 탭, pptx는 디자인, 전환, 애니메이션 탭이 보입니다.",
+        "url": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html#step-3"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "고치기",
+        "text": "문서를 눌러 글자를 고치거나 셀에 값을 입력합니다. 고치면 파일 이름 옆에 '변경됨'이 표시됩니다.",
+        "url": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html#step-4"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "저장하기",
+        "text": "오른쪽 위 '저장 ▾'를 누르면 '저장 (원본 덮어쓰기)', '다른 이름으로 방에 저장', '내려받기'가 나옵니다. '저장 (원본 덮어쓰기)'는 방에 있는 그 파일을 고친 내용으로 바꾸고, '다른 이름으로 방에 저장'은 새 파일로 하나 더 올립니다. 내 PC에 바로 받으려면 '내려받기'를 누릅니다. 원본 덮어쓰기를 누르면 \"저장했습니다: 파일이름\" 알림이 뜹니다.",
+        "url": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html#step-5"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 6,
+        "name": "폰에서 받기",
+        "text": "폰도 방에 들어와 있으면 고친 파일이 폰 목록에도 바뀌어 보입니다. 폰에서 '받기'를 눌러 저장하거나 그대로 카톡·메일로 다시 보내면 됩니다.",
+        "url": "https://www.clipboardapp.org/guide/edit-office-files-without-office.html#step-6"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "맥에서도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 맥 Chrome에서 같은 방법으로 열고 저장할 수 있습니다. 맥에 워드나 엑셀이 없어도 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "폰에서 바로 고칠 수는 없나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "오피스 파일 수정은 PC 화면에서만 됩니다. 폰에 있는 파일은 PC와 같은 방에 올린 뒤 PC에서 고치세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "고친 파일이 원래 파일을 덮어쓰나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "'저장 (원본 덮어쓰기)'는 방에 올린 복사본만 바꿉니다. 폰이나 PC에 원래 있던 파일은 그대로입니다. 새 파일로 따로 두려면 '다른 이름으로 방에 저장'을 쓰세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "엑셀 수식이나 매크로도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "편집기에 수식 탭이 있어 셀에 값을 입력하고 저장하는 것은 확인했습니다. 복잡한 수식, 매크로, 서식이 많은 문서는 달라질 수 있으니 저장한 뒤 다시 열어 확인하세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "가입이나 결제가 필요한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 가입·로그인·설치 없이 쓰는 무료 웹사이트입니다."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --border: #E9E3DA;
+      --text: #2A2622;
+      --muted: #8A8178;
+      --accent: #FF6B4A;
+      --accent-text: #C8432A;
+      --cta-text: #2A2622;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1C1917;
+        --surface: #262220;
+        --border: #3A3430;
+        --text: #F2EDE7;
+        --muted: #A69A8D;
+        --accent: #FF7A5C;
+        --accent-text: #FF7A5C;
+        --cta-text: #1C1917;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 8px 16px 64px; }
+
+    header.site { display: flex; align-items: center; gap: 16px; padding: 16px 0 32px; }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .brand em { font-style: normal; color: var(--accent-text); }
+
+    h1 { font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin: 0 0 16px; }
+    h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 40px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p { margin: 0 0 16px; }
+    .lead { color: var(--text); }
+
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    ol, ul { margin: 0 0 16px; padding-left: 24px; }
+    li { margin: 0 0 8px; }
+    li:last-child { margin-bottom: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .card > :last-child { margin-bottom: 0; }
+    .card h3:first-child { margin-top: 0; }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--cta-text);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 8px 0 0;
+    }
+    .cta:hover { opacity: 0.88; text-decoration: none; }
+    .cta-secondary { background: transparent; color: var(--accent-text); border: 1px solid var(--accent-text); margin-left: 8px; }
+
+    .related ul { list-style: none; padding: 0; }
+
+    footer.site {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+    }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/">Clipboard <em>Share</em></a>
+    </header>
+    <main>
+      <article>
+        <h1>워드·엑셀이 없는 컴퓨터에서 docx·xlsx 파일 고치기</h1>
+        <p class="lead">워드나 엑셀이 없는 맥이나 학교·공용 PC에서 docx, xlsx 파일을 받으면, 몇 칸만 고치면 되는데도 열 방법부터 찾아야 합니다. Clipboard Share의 방에 올린 오피스 파일은 ⋯ 메뉴의 '수정'으로 브라우저 안에서 바로 열어 고치고 다시 저장할 수 있습니다.</p>
+        <p>가입도 설치도 없습니다. 폰과 PC가 같은 방에 있으면 카톡으로 폰에 받은 파일을 PC에서 고쳐 폰으로 바로 돌려받을 수도 있습니다.</p>
+        <h2>이럴 때 쓰세요</h2>
+        <ul>
+          <li>맥에서 받은 docx 서식이나 xlsx 표를 몇 칸만 채워야 할 때</li>
+          <li>학교·회사·PC방처럼 오피스가 깔려 있지 않은 컴퓨터에서 pptx나 docx를 고쳐야 할 때</li>
+          <li>카톡으로 폰에 받은 문서를 PC 큰 화면에서 고쳐 다시 보내고 싶을 때</li>
+        </ul>
+        <h2>docx·xlsx 파일 고치는 방법</h2>
+        <ol>
+          <li id="step-1"><strong>PC에서 방 만들기.</strong> PC 브라우저에서 <a href="/">https://www.clipboardapp.org/</a> 를 열고 '새 방 만들기'를 누릅니다. 혼자 쓸 때는 초대 창을 닫으면 됩니다. 폰에 있는 파일을 고칠 때는 폰 카메라로 초대 QR을 찍어 폰도 같은 방에 들어오게 합니다.</li>
+          <li id="step-2"><strong>파일 올리기.</strong> PC에 있는 파일이면 '파일 선택'으로 고르거나 입력 상자에 끌어다 놓습니다. 카톡이나 메일로 폰에 받은 파일이면 폰에서 '파일 선택'으로 올립니다. 방 목록에 파일이 나타납니다.</li>
+          <li id="step-3"><strong>수정 열기.</strong> PC 화면에서 파일 줄의 ⋯ 메뉴를 열면 '수정', 'QR 코드로 공유', '삭제'가 보입니다. '수정'을 누르면 방 위에 편집기가 열립니다. 이 방에서 docx를 열었을 때는 몇 초 안에 편집기가 떴고, 처음 한 번은 시간이 더 걸릴 수 있다는 안내가 나옵니다. docx는 파일, 홈, 삽입, 그리기, 레이아웃, 참조, 협업, 보기 탭이 보이고, xlsx는 수식과 데이터 탭, pptx는 디자인, 전환, 애니메이션 탭이 보입니다.</li>
+          <li id="step-4"><strong>고치기.</strong> 문서를 눌러 글자를 고치거나 셀에 값을 입력합니다. 고치면 파일 이름 옆에 '변경됨'이 표시됩니다.</li>
+          <li id="step-5"><strong>저장하기.</strong> 오른쪽 위 '저장 ▾'를 누르면 '저장 (원본 덮어쓰기)', '다른 이름으로 방에 저장', '내려받기'가 나옵니다. '저장 (원본 덮어쓰기)'는 방에 있는 그 파일을 고친 내용으로 바꾸고, '다른 이름으로 방에 저장'은 새 파일로 하나 더 올립니다. 내 PC에 바로 받으려면 '내려받기'를 누릅니다. 원본 덮어쓰기를 누르면 &quot;저장했습니다: 파일이름&quot; 알림이 뜹니다.</li>
+          <li id="step-6"><strong>폰에서 받기.</strong> 폰도 방에 들어와 있으면 고친 파일이 폰 목록에도 바뀌어 보입니다. 폰에서 '받기'를 눌러 저장하거나 그대로 카톡·메일로 다시 보내면 됩니다.</li>
+        </ol>
+        <h2>알아두면 좋은 것</h2>
+        <div class="card">
+          <ul>
+            <li>수정은 PC 화면에서만 쓸 수 있습니다. 폰 화면에서는 ⋯ 메뉴에 '수정'이 보이지 않습니다.</li>
+            <li>편집기는 문서를 다시 만들어 저장하기 때문에 글꼴, 표, 줄 간격 같은 서식이 일부 달라질 수 있습니다. 제출할 문서는 저장한 뒤 한 번 더 열어 확인하세요.</li>
+            <li>'저장 (원본 덮어쓰기)'는 방에 있는 복사본만 바꿉니다. 처음 올린 기기에 있던 원래 파일은 그대로 남습니다. 시험해 보니 저장 뒤 방 목록의 파일 크기가 바뀌었습니다(docx 35.8KB에서 38.9KB로, 간단한 xlsx 4.7KB에서 8.1KB로).</li>
+            <li>docx, xlsx, pptx 말고 doc, xls, ppt, pdf도 '수정'으로 열 수 있습니다.</li>
+            <li>200MB가 넘는 파일은 이 화면에서 수정할 수 없습니다.</li>
+            <li>방에 올린 파일은 이 기기에서 방 열쇠로 암호화된 뒤 올라갑니다. 모든 기기가 방을 나가면 잠시 뒤 지워지고, 접속 중이어도 최대 약 1일 안에 정리됩니다.</li>
+          </ul>
+        </div>
+        <h2>다른 방법과 비교</h2>
+        <p>Microsoft 계정으로 로그인해 쓰는 오피스 웹 버전이나 구글 문서는 설치 없이 쓸 수 있지만 계정이 필요합니다. LibreOffice나 ONLYOFFICE 같은 무료 오피스, 국내 무료 편집 프로그램은 설치해야 합니다. 자주 쓰거나 서식이 정확해야 하는 문서를 다룬다면 오피스를 설치해 두는 편이 확실합니다. 이 방법은 가입·설치 없이 브라우저 탭 하나로 열고 고칠 수 있고, 폰과 같은 방에 있으면 폰으로 받은 파일을 PC에서 고쳐 바로 폰으로 돌려받을 수 있다는 점이 다릅니다. 대신 서식이 원본과 조금 달라질 수 있습니다.</p>
+        <h2>자주 묻는 질문</h2>
+        <h3>맥에서도 되나요?</h3>
+        <p>네. 맥 Chrome에서 같은 방법으로 열고 저장할 수 있습니다. 맥에 워드나 엑셀이 없어도 됩니다.</p>
+        <h3>폰에서 바로 고칠 수는 없나요?</h3>
+        <p>오피스 파일 수정은 PC 화면에서만 됩니다. 폰에 있는 파일은 PC와 같은 방에 올린 뒤 PC에서 고치세요.</p>
+        <h3>고친 파일이 원래 파일을 덮어쓰나요?</h3>
+        <p>'저장 (원본 덮어쓰기)'는 방에 올린 복사본만 바꿉니다. 폰이나 PC에 원래 있던 파일은 그대로입니다. 새 파일로 따로 두려면 '다른 이름으로 방에 저장'을 쓰세요.</p>
+        <h3>엑셀 수식이나 매크로도 되나요?</h3>
+        <p>편집기에 수식 탭이 있어 셀에 값을 입력하고 저장하는 것은 확인했습니다. 복잡한 수식, 매크로, 서식이 많은 문서는 달라질 수 있으니 저장한 뒤 다시 열어 확인하세요.</p>
+        <h3>가입이나 결제가 필요한가요?</h3>
+        <p>아니요. 가입·로그인·설치 없이 쓰는 무료 웹사이트입니다.</p>
+        <p><a class="cta" href="/">지금 바로 써보기</a></p>
+        <section class="related">
+          <h2>관련 글</h2>
+          <ul>
+            <li><a href="/guide/edit-hwp-without-hangul.html">한글 없는 PC에서 hwp 파일 수정</a></li>
+            <li><a href="/guide/office-pc-file-transfer-without-messenger.html">회사 컴퓨터에서 카톡 안 될 때 파일 옮기기</a></li>
+            <li><a href="/guide/pc-bang-file-transfer.html">PC방·공용 PC에서 파일 주고받기</a></li>
+            <li><a href="/guide/photo-to-pdf.html">사진 PDF 변환</a></li>
+            <li><a href="/guide/mac-to-windows-file-transfer.html">맥에서 윈도우로 파일 옮기기</a></li>
+            <li><a href="/how-to-use.html">사용법: 처음부터 끝까지</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="site">
+      <nav>
+      <a href="/">홈</a>
+      <a href="/how-to-use.html">사용법</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a>
+      </nav>
+      <p>설치도 가입도 없이, 브라우저만 열면 되는 클립보드.</p>
+    </footer>
+  </div>
+</body>
+</html>
