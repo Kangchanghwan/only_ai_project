@@ -97,3 +97,4 @@ grep "텍스트 탭|Text tab" 0(판독 끝난 페이지 기준). 페이지별 7�
   - 앱 qrModal.multiHint 정정 계획(11-29 owner 허락)은 키가 지워져 필요 없어짐.
   - 남은 같은 문구: snapdrop(0029 판독 끝, 다음 빈 슬롯), share-clipboard(12-02), iphone-to-windows(12-03), 0024 묶음 12-04, copy-text 12-06, pc-bang 12-07, android-mac 12-08, galaxy-to-macbook 12-09, en transfer-photos-iphone-to-windows(12-14).
 - 2026-12-02 7차 측정(11-25 how-to-use 글 지우기·방 암호화 안내, GSC 정확일치 11-18–11-24 → 11-25–12-01): 0/0 → 0/0. URL 검사 여전히 "크롤링됨 - 현재 색인이 생성되지 않음"(마지막 크롤링 12-01 10:42, owner 12-01 색인 요청 직후). 정정 효과는 잴 수 없다. 원인 진단은 intent 0050으로 따로 진행하고, 0050이 끝날 때까지 how-to-use 문구 수정은 하지 않는다.
+- 2026-12-06 16차 배포: copy-text-phone-to-pc(0034 28일 판독 끝) 받는 쪽 "항목을 클릭하면 복사" → 텍스트 옆 '복사' 버튼(ko.json 기준), "다른 네트워크면 전체 공유 대신 새 방 + QR·링크 초대" 1줄 추가, llms-full.txt·sitemap lastmod 같이. 남은 같은 문구: snapdrop, share-clipboard, iphone-to-windows, pc-bang(12-07), android-mac(12-08), galaxy-to-macbook(12-09), en transfer-photos-iphone-to-windows(12-14).
