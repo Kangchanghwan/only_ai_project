@@ -32,3 +32,4 @@ Created: 2026-12-07. Trigger: owner 12-02 결정(새 기능 한국어 가이드 
 
 ## Result
 - 2026-12-07 배포 (auto/20261207-office-edit-guide).
+- 2026-12-07 Actions auto-merge 성공(master 93b2e4e), 라이브 200. GSC URL 검사 '알려지지 않은 URL' → 색인 생성 요청됨(우선순위 크롤링 대기열), 네이버 웹 페이지 수집 요청 등록(12-07 08:23). 다음 실행부터 URL 검사 → 색인 확인일 기록.
