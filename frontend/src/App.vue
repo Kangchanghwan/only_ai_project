@@ -1607,6 +1607,9 @@ async function handleShareTargetData() {
       return
     }
 
+    // 고른 곳(방·전체 공유 등)으로 화면도 옮긴다. 안 그러면 파일은 방에 올라가는데 화면은 같은 네트워크 탭에 남는다
+    if (shareScope.scope.value !== scope) shareScope.setScope(scope)
+
     if (fileList.length > 0) {
       await uploadFiles(fileList, scope)
     }
