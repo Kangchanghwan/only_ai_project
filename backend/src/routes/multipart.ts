@@ -1,5 +1,6 @@
 import type { Express, Request, RequestHandler, Response } from 'express';
 import { randomBytes } from 'crypto';
+import { Transform } from 'stream';
 import { getR2Service } from '../services/r2Service';
 import { rejectPrivateRoom } from '../middleware/rejectPrivateRoom';
 import { hasPrivateRoomPrefix } from '../utils/privateRoom';
@@ -438,12 +439,18 @@ export function registerMultipartRoutes(
             counted = ip;
 
             // 받은 바이트가 선언 길이를 넘으면 끊는다 (Node가 이미 Content-Length로 제한하지만 방어적으로 한 번 더)
+            // req에 'data' 리스너를 직접 달면 SDK가 읽기 전에 흘러가 버리므로 Transform으로 세면서 넘긴다
             let received = 0;
-            req.on('data', (chunk: Buffer) => {
-                received += chunk.length;
-                if (received > expected) req.destroy(new Error('파트 본문이 선언 길이를 초과했습니다'));
+            const counter = new Transform({
+                transform(chunk: Buffer, _enc, cb) {
+                    received += chunk.length;
+                    if (received > expected) { cb(new Error('파트 본문이 선언 길이를 초과했습니다')); return; }
+                    cb(null, chunk);
+                },
             });
-            const etag = await getR2Service().uploadPartStream(ctx.key, ctx.uploadId, partNumber, req, expected, ...bucketArg(variant));
+            req.on('error', (e) => counter.destroy(e));
+            req.pipe(counter);
+            const etag = await getR2Service().uploadPartStream(ctx.key, ctx.uploadId, partNumber, counter, expected, ...bucketArg(variant));
             res.json({ etag, partNumber });
         } catch (error) {
             if (isNoSuchUpload(error)) {

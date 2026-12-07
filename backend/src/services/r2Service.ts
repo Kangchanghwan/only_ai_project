@@ -55,6 +55,8 @@ export interface LockedFileEntry { id: string; size: number; ctSize: number; las
  */
 class R2Service {
   private client: S3Client;
+  /** 프록시 스트림 업로드 전용: 길이를 모르는 스트림에 체크섬을 계산하려다 실패하지 않도록 필요할 때만 계산 */
+  private streamClient: S3Client;
   private bucketName: string;
   private publicUrl: string;
   /** 비밀번호 잠금 파일 전용 비공개 버킷. 설정되지 않으면 잠금 기능은 꺼진다 */
@@ -132,6 +134,14 @@ class R2Service {
         accessKeyId,
         secretAccessKey,
       },
+    });
+
+    this.streamClient = new S3Client({
+      region: 'auto',
+      endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+      credentials: { accessKeyId, secretAccessKey },
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+      responseChecksumValidation: 'WHEN_REQUIRED',
     });
 
     this.bucketName = bucketName;
@@ -543,7 +553,7 @@ class R2Service {
     contentLength: number,
     bucket: string = this.bucketName
   ): Promise<string> {
-    const res = await this.client.send(new UploadPartCommand({
+    const res = await this.streamClient.send(new UploadPartCommand({
       Bucket: bucket,
       Key: key,
       UploadId: uploadId,
