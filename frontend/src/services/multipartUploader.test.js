@@ -360,3 +360,25 @@ describe('취소 (UI 취소 버튼 경로)', () => {
     expect(api.abort).not.toHaveBeenCalled()
   })
 })
+
+describe('multipartUpload: R2 직접 PUT 차단 시 프록시 재서명', () => {
+  it('blocked 오류는 재시도 횟수·대기 없이 서명 캐시를 비우고 다시 sign 받아 보낸다', async () => {
+    const api = makeApi()
+    let proxyMode = false
+    api.sign = vi.fn(async (_r, { partNumbers }) => ({ urls: partNumbers.map((n) => ({ partNumber: n, url: proxyMode ? `https://app/api/r2/multipart/part?p=${n}` : `https://r2/u?p=${n}` })) }))
+    const sleep = vi.fn(async () => {})
+    const putPart = vi.fn(async (url) => {
+      if (!url.includes('/multipart/part?')) {
+        proxyMode = true
+        throw Object.assign(new Error('Network error'), { network: true, blocked: true })
+      }
+      return '"etag"'
+    })
+    const res = await multipartUpload('room', fakeFile(P), { api, concurrency: 1, deps: { putPart, sleep, storage: null } })
+    expect(res.retries).toBe(0)
+    expect(sleep).not.toHaveBeenCalled()
+    expect(api.sign).toHaveBeenCalledTimes(2)
+    expect(putPart.mock.calls.map((c) => c[0])).toEqual(['https://r2/u?p=1', 'https://app/api/r2/multipart/part?p=1'])
+    expect(api.complete).toHaveBeenCalledTimes(1)
+  })
+})

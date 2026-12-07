@@ -531,6 +531,31 @@ class R2Service {
     return getSignedUrl(this.client, command, { expiresIn });
   }
 
+  /**
+   * 파트를 서버 경유 스트림으로 업로드한다 (R2 직접 접속이 막힌 망용 프록시). 길이를 알아야 한다.
+   * 스트림을 그대로 R2로 흘려보내므로 서버 메모리에 파트를 쌓지 않는다. ETag를 돌려준다.
+   */
+  async uploadPartStream(
+    key: string,
+    uploadId: string,
+    partNumber: number,
+    body: NodeJS.ReadableStream,
+    contentLength: number,
+    bucket: string = this.bucketName
+  ): Promise<string> {
+    const res = await this.client.send(new UploadPartCommand({
+      Bucket: bucket,
+      Key: key,
+      UploadId: uploadId,
+      PartNumber: partNumber,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      Body: body as any,
+      ContentLength: contentLength,
+    }));
+    if (!res.ETag) throw new Error('파트 ETag를 받지 못했습니다');
+    return res.ETag;
+  }
+
   /** 업로드된 파트 목록 (페이지네이션 전체) */
   async listParts(
     key: string,

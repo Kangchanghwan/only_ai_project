@@ -1,5 +1,6 @@
 import { r2Service } from '../services/r2Service.js'
 import { trackEvent } from './analytics.js'
+import { isR2DirectBlocked } from './r2Reachability.js'
 
 /** store(공개 커스텀 도메인) 원본으로 폴백할 때 GA4 store_fallback 이벤트를 보낸다. */
 export function trackStoreFallback(path, sizeBytes, reason) {
@@ -20,7 +21,10 @@ export function trackStoreFallback(path, sizeBytes, reason) {
  */
 export async function fetchOriginal(file, path) {
   let reason = 'no_room'
-  if (file.roomId) {
+  if (isR2DirectBlocked()) {
+    // R2 직접 접속 불가 세션: presigned는 건너뛰고 공개 store 도메인으로 받는다
+    reason = 'r2_blocked'
+  } else if (file.roomId) {
     let presigned = null
     try {
       presigned = await r2Service.getDownloadUrl(file.roomId, file.name)

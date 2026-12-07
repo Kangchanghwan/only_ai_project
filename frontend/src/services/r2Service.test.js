@@ -1,11 +1,13 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
 import { r2Service } from './r2Service'
+import { resetR2DirectBlocked } from '../utils/r2Reachability.js'
 
 describe('R2Service', () => {
   let mockXHR
   let mockFetch
 
   beforeEach(() => {
+    resetR2DirectBlocked() // 네트워크 오류 테스트가 세션 플래그를 남기지 않도록
     // XMLHttpRequest 모킹
     mockXHR = {
       open: vi.fn(),
