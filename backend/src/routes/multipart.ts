@@ -2,6 +2,8 @@ import type { Express, Request, RequestHandler, Response } from 'express';
 import { randomBytes } from 'crypto';
 import { getR2Service } from '../services/r2Service';
 import { rejectPrivateRoom } from '../middleware/rejectPrivateRoom';
+import { hasPrivateRoomPrefix } from '../utils/privateRoom';
+import { requireRoomToken } from '../middleware/roomAuth';
 import logger from '../utils/logger';
 import { recordUploader, Sender } from '../utils/uploaderStore';
 import { recordContentHash } from '../utils/contentHashStore';
@@ -49,6 +51,16 @@ const bucketArg = (variant: MultipartVariant): [] | [string] =>
     variant.locked ? [getR2Service().getLockedBucket()] : [];
 
 const SIGN_EXPIRES_SEC = 3600;
+
+/**
+ * 프록시 파트 업로드 동시 처리 상한. 파트는 스트림으로 R2에 흘려보내 메모리에 쌓이지 않지만,
+ * 소켓·R2 연결 고갈을 막기 위해 서버 전체와 IP(룸 토큰 사용자 묶음)별로 제한한다. 넘으면 429(클라이언트가 재시도).
+ */
+export const PROXY_PART_MAX_CONCURRENT = 16;
+export const PROXY_PART_MAX_CONCURRENT_PER_IP = 6;
+let proxyInFlight = 0;
+const proxyInFlightByIp = new Map<string, number>();
+export const resetProxyPartLimiter = (): void => { proxyInFlight = 0; proxyInFlightByIp.clear(); };
 
 const isNonEmptyString = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
 
@@ -368,6 +380,84 @@ export function registerMultipartRoutes(
         } catch (error) {
             logger.error('[API] 멀티파트 완료 오류:', error);
             res.status(500).json({ error: '멀티파트 업로드 완료 실패' });
+        }
+    });
+
+    /**
+     * 파트 프록시 업로드. 일부 학교 망이 *.r2.cloudflarestorage.com(SNI)을 막아 presigned PUT이 실패할 때,
+     * 같은 도메인을 거쳐 R2에 파트를 쓴다. 인증·룸 검증·크기 검증은 presign 경로와 같은 레코드(create가 용량·일일 한도를 예약)를 쓴다.
+     * 본문은 octet-stream(Content-Length 필수, 파트 길이와 정확히 일치), 파라미터는 쿼리: roomId, uploadId, key, partNumber, size(레코드 복구용).
+     * 파트 하나는 MULTIPART_PART_SIZE(64MiB) 이하라 Cloudflare 프록시 본문 한도(100MB)를 넘지 않는다.
+     */
+    const partAuth = requireRoomToken((req) => req.query?.roomId);
+    app.put(`${base}/part`, enabled, (req: Request, res: Response, next) => {
+        const q = req.query ?? {};
+        const sizeNum = q.size === undefined ? undefined : Number(q.size);
+        req.body = {
+            roomId: q.roomId,
+            uploadId: q.uploadId,
+            key: q.key,
+            ...(sizeNum !== undefined ? { size: sizeNum } : {}),
+        };
+        if (!variant.locked && hasPrivateRoomPrefix(q.roomId)) {
+            res.status(400).json({ error: '1:1 방에는 잠금 업로드만 사용할 수 있습니다', code: 'PRIVATE_ROOM_LOCKED_ONLY' });
+            return;
+        }
+        next();
+    }, partAuth, async (req: Request, res: Response) => {
+        let counted: string | null = null;
+        try {
+            const ctx = resolveRecord(req, res, { requireSize: true }, variant);
+            if (!ctx || !ctx.record) return;
+            const { record } = ctx;
+            const partNumber = Number(req.query.partNumber);
+            if (!Number.isInteger(partNumber) || partNumber < 1 || partNumber > record.partCount) {
+                fail(res, 400, `partNumber는 1~${record.partCount} 범위의 정수여야 합니다`, 'INVALID_PART_NUMBERS');
+                return;
+            }
+            const expected = partLength(record.size, record.partSize, partNumber);
+            const header = req.headers['content-length'];
+            const declared = typeof header === 'string' && /^\d+$/.test(header) ? Number(header) : NaN;
+            if (!Number.isFinite(declared) || req.headers['transfer-encoding']) {
+                fail(res, 411, 'Content-Length가 필요합니다', 'LENGTH_REQUIRED');
+                return;
+            }
+            if (declared !== expected) {
+                fail(res, 400, `파트 크기가 맞지 않습니다 (필요 ${expected} bytes)`, 'INVALID_PART_SIZE');
+                return;
+            }
+            const ip = record.ipKey;
+            const perIp = proxyInFlightByIp.get(ip) ?? 0;
+            if (proxyInFlight >= PROXY_PART_MAX_CONCURRENT || perIp >= PROXY_PART_MAX_CONCURRENT_PER_IP) {
+                res.setHeader('Retry-After', '2');
+                fail(res, 429, '업로드가 몰렸습니다. 잠시 뒤 다시 시도합니다', 'PROXY_BUSY');
+                return;
+            }
+            proxyInFlight++;
+            proxyInFlightByIp.set(ip, perIp + 1);
+            counted = ip;
+
+            // 받은 바이트가 선언 길이를 넘으면 끊는다 (Node가 이미 Content-Length로 제한하지만 방어적으로 한 번 더)
+            let received = 0;
+            req.on('data', (chunk: Buffer) => {
+                received += chunk.length;
+                if (received > expected) req.destroy(new Error('파트 본문이 선언 길이를 초과했습니다'));
+            });
+            const etag = await getR2Service().uploadPartStream(ctx.key, ctx.uploadId, partNumber, req, expected, ...bucketArg(variant));
+            res.json({ etag, partNumber });
+        } catch (error) {
+            if (isNoSuchUpload(error)) {
+                if (!res.headersSent) fail(res, 404, '업로드 정보를 찾을 수 없습니다', 'UPLOAD_NOT_FOUND');
+                return;
+            }
+            logger.error('[API] 파트 프록시 업로드 오류:', error);
+            if (!res.headersSent) res.status(502).json({ error: '파트 업로드 실패', code: 'PROXY_PART_FAILED' });
+        } finally {
+            if (counted !== null) {
+                proxyInFlight--;
+                const left = (proxyInFlightByIp.get(counted) ?? 1) - 1;
+                if (left <= 0) proxyInFlightByIp.delete(counted); else proxyInFlightByIp.set(counted, left);
+            }
         }
     });
 

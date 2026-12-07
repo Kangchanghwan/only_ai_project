@@ -93,6 +93,8 @@ function waitForOnline() {
 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+import { isProxyPartUrl, headersForProxyUrl, markR2DirectBlocked, looksBlocked } from '../utils/r2Reachability.js'
+
 const cancelError = () => Object.assign(new Error('Upload canceled'), { code: 'UPLOAD_CANCELED' })
 
 /**
@@ -100,6 +102,7 @@ const cancelError = () => Object.assign(new Error('Upload canceled'), { code: 'U
  * ETag를 못 읽으면(CORS expose 누락) NO_ETAG 에러.
  */
 export function putPartXhr(url, blob, { onProgress, signal, timeoutMs = 10 * 60 * 1000 } = {}) {
+  const proxy = isProxyPartUrl(url)
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     xhr.upload.addEventListener('progress', (e) => {
@@ -107,20 +110,42 @@ export function putPartXhr(url, blob, { onProgress, signal, timeoutMs = 10 * 60 
     })
     xhr.addEventListener('load', () => {
       if (xhr.status >= 200 && xhr.status < 300) {
-        const etag = xhr.getResponseHeader('ETag')
+        let etag = null
+        if (proxy) {
+          // 프록시는 CORS expose 설정 없이 읽도록 ETag를 JSON 본문으로 준다
+          try { etag = JSON.parse(xhr.responseText)?.etag } catch { /* NO_ETAG 처리 */ }
+        } else {
+          etag = xhr.getResponseHeader('ETag')
+        }
         if (!etag) reject(Object.assign(new Error('ETag header missing'), { code: 'NO_ETAG', retryable: false }))
         else resolve(etag)
       } else {
         reject(Object.assign(new Error(`Part upload failed: ${xhr.status}`), { status: xhr.status }))
       }
     })
-    xhr.addEventListener('error', () => reject(Object.assign(new Error('Network error'), { network: true })))
+    xhr.addEventListener('error', () => {
+      // R2 직접 접속 차단망(SNI 차단) 의심: 프록시가 아닌 직접 PUT이 오프라인이 아닌데 네트워크 오류로 끝남
+      if (!proxy && looksBlocked()) {
+        markR2DirectBlocked()
+        reject(Object.assign(new Error('Network error'), { network: true, blocked: true }))
+        return
+      }
+      reject(Object.assign(new Error('Network error'), { network: true }))
+    })
     xhr.addEventListener('timeout', () => reject(Object.assign(new Error('Timeout'), { network: true })))
     xhr.addEventListener('abort', () => reject(cancelError()))
     signal?.addEventListener('abort', () => xhr.abort(), { once: true })
-    xhr.open('PUT', url)
-    xhr.timeout = timeoutMs
-    xhr.send(blob)
+    const start = (headers) => {
+      xhr.open('PUT', url)
+      if (proxy) {
+        xhr.setRequestHeader('Content-Type', 'application/octet-stream')
+        for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v)
+      }
+      xhr.timeout = timeoutMs
+      xhr.send(blob)
+    }
+    if (proxy) headersForProxyUrl(url).then(start, () => start({}))
+    else start({})
   })
 }
 
@@ -271,6 +296,8 @@ export async function multipartUpload(roomId, file, opts) {
         report()
         if (err?.code === 'UPLOAD_CANCELED' || signal?.aborted) throw cancelError()
         if (err?.retryable === false) throw err
+        // 직접 PUT이 막힌 망: 캐시된 직접 URL을 버리고 프록시 URL로 같은 파트를 바로 다시 보낸다 (재시도 횟수·대기 없음)
+        if (err?.blocked) { urls.clear(); continue }
         // 서명 만료/거절은 재서명
         if (err?.status === 403 || err?.status === 400) urls.delete(partNumber)
         // 오프라인 중 발생한 실패는 재시도 횟수를 소모하지 않고 online 대기

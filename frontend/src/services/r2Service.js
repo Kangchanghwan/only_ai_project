@@ -7,6 +7,7 @@ import { t } from '../i18n/translate.js'
  * 다운로드는 퍼블릭 URL을 통해 직접 접근합니다.
  */
 import { roomAuthHeaders, invalidateRoomToken } from './roomTokenStore'
+import { isR2DirectBlocked, markR2DirectBlocked, looksBlocked, setProxyHeadersProvider } from '../utils/r2Reachability.js'
 import { trackEvent } from '../utils/analytics.js'
 import { SERVER_ERROR_MESSAGES } from '../utils/apiErrors.js'
 import { multipartUpload, isMultipartFile } from './multipartUploader.js'
@@ -14,6 +15,9 @@ import { socketService } from './socketService.js'
 import { UPLOAD_PERF_MIN_BYTES, perfNow, shouldMeasureUpload, trackUploadPerf, trackUploadPerfFail } from '../utils/uploadPerf.js'
 
 export { UPLOAD_PERF_MIN_BYTES }
+
+// 프록시 파트 업로드 요청에 룸 토큰을 붙인다 (multipartUploader.putPartXhr가 사용)
+setProxyHeadersProvider((roomId) => roomAuthHeaders(roomId))
 
 /** 업로더 표시용: 연결된 소켓 ID가 있으면 요청 본문에 실어 보낸다 (서버가 룸 소속 확인 후 기록, 없으면 생략) */
 const socketIdField = () => {
@@ -228,11 +232,24 @@ class R2Service {
     return response.json()
   }
 
+  /**
+   * R2 직접 접속이 막힌 망용: presigned URL 대신 우리 도메인의 파트 프록시 URL을 돌려준다 (서버 호출 없음).
+   * 서버는 create가 만든 레코드로 룸·크기·파트 번호를 검증하고 룸 토큰(X-Room-Token)을 요구한다.
+   * @returns {{urls: Array<{partNumber:number,url:string}>}}
+   */
+  proxyPartUrls(path, roomId, { uploadId, key, size, partNumbers }) {
+    const urls = partNumbers.map((partNumber) => {
+      const q = new URLSearchParams({ roomId, uploadId, key, partNumber: String(partNumber), size: String(size) })
+      return { partNumber, url: `${this.apiUrl}${path}?${q}` }
+    })
+    return { urls }
+  }
+
   /** multipartUploader에 주입하는 API 어댑터 */
   get multipartApi() {
     return {
       create: (roomId, p) => this.multipartCall(roomId, 'create', p),
-      sign: (roomId, p) => this.multipartCall(roomId, 'sign', p),
+      sign: (roomId, p) => (isR2DirectBlocked() ? this.proxyPartUrls('/api/r2/multipart/part', roomId, p) : this.multipartCall(roomId, 'sign', p)),
       parts: (roomId, p) => this.multipartCall(roomId, 'parts', p),
       complete: (roomId, p) => this.multipartCall(roomId, 'complete', p),
       abort: (roomId, p) => this.multipartCall(roomId, 'abort', p),
@@ -263,7 +280,7 @@ class R2Service {
   get lockedMultipartApi() {
     return {
       create: (roomId, p) => this.lockedMultipartCall(roomId, 'create', { size: p.size, lock: p.lock, ...(p.folder ? { folder: p.folder } : {}), ...(p.h ? { h: p.h } : {}) }),
-      sign: (roomId, p) => this.lockedMultipartCall(roomId, 'sign', p),
+      sign: (roomId, p) => (isR2DirectBlocked() ? this.proxyPartUrls('/api/r2/locked/multipart/part', roomId, p) : this.lockedMultipartCall(roomId, 'sign', p)),
       parts: (roomId, p) => this.lockedMultipartCall(roomId, 'parts', p),
       complete: (roomId, p) => this.lockedMultipartCall(roomId, 'complete', p),
       abort: (roomId, p) => this.lockedMultipartCall(roomId, 'abort', p),
@@ -333,6 +350,8 @@ class R2Service {
    * @returns {Promise<string>} Presigned GET URL
    */
   async getDownloadUrl(roomId, fileName) {
+    // R2 직접 접속이 막힌 망: presigned(r2.cloudflarestorage.com) 대신 공개 store 도메인 URL
+    if (isR2DirectBlocked()) return this.getFileUrl(roomId, fileName)
     const response = await fetch(
       `${this.apiUrl}/api/r2/download-url/${roomId}/${encodeURIComponent(fileName)}`
     )
@@ -353,6 +372,7 @@ class R2Service {
    * @returns {Promise<Record<string, string>>} 파일명 → Presigned GET URL
    */
   async getDownloadUrls(roomId, fileNames) {
+    if (isR2DirectBlocked()) return Object.fromEntries(fileNames.map((n) => [n, this.getFileUrl(roomId, n)]))
     const response = await fetch(`${this.apiUrl}/api/r2/download-urls`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -505,7 +525,27 @@ class R2Service {
       }
     }
 
+    // 직접 접속 불가가 이미 확인된 세션이면 presign 없이 바로 프록시(멀티파트 1~2파트)로 보낸다
+    if (isR2DirectBlocked()) return this.uploadViaProxy(roomId, file, options)
     return this.uploadWithPresignedUrl(roomId, file, options)
+  }
+
+  /**
+   * 우리 도메인을 거쳐 올린다 (R2 직접 접속이 막힌 망). 멀티파트 create(용량·일일 한도·룸 검증) → 파트 프록시 PUT → complete.
+   * 100MB 이하 파일도 64MiB 파트로 나뉘어 프록시 본문 한도 아래로 유지된다.
+   */
+  async uploadViaProxy(roomId, file, options = {}) {
+    const result = await multipartUpload(roomId, file, { api: this.multipartApi, ...options })
+    return {
+      _retries: result.retries,
+      _resumed: result.resumed,
+      success: true,
+      path: `${roomId}/${result.fileName}`,
+      fileName: result.fileName,
+      url: result.fileUrl,
+      size: result.size,
+      created: new Date().toISOString()
+    }
   }
 
   /**
@@ -592,7 +632,17 @@ class R2Service {
       const { uploadUrl, fileUrl, fileName } = await presignedResponse.json()
 
       // 2. R2에 직접 PUT (진행률 추적)
-      await this.putToPresignedUrl(uploadUrl, file, file.type || 'application/octet-stream', { onProgress })
+      try {
+        await this.putToPresignedUrl(uploadUrl, file, file.type || 'application/octet-stream', { onProgress })
+      } catch (putError) {
+        // 네트워크 오류(XHR status 0): 오프라인이 아니면 R2 직접 접속 차단망으로 보고 프록시로 자동 재시도한다
+        if (putError?.code === 'NETWORK' && looksBlocked() && !options.signal?.aborted) {
+          console.warn('[R2Service] R2 직접 PUT 실패 → 서버 프록시 경로로 재시도')
+          markR2DirectBlocked()
+          return await this.uploadViaProxy(roomId, file, options)
+        }
+        throw putError
+      }
 
       console.log('[R2Service] Presigned URL 업로드 성공:', fileName)
       return {

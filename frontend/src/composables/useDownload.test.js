@@ -231,4 +231,18 @@ describe('useDownload', () => {
     })
 
   })
+
+  describe('R2 직접 접속 불가 세션', () => {
+    it('presigned 발급 없이 공개 store(Blob) 경로로 받는다', async () => {
+      const { markR2DirectBlocked, resetR2DirectBlocked } = await import('../utils/r2Reachability.js')
+      markR2DirectBlocked()
+      global.URL.createObjectURL = vi.fn(() => 'blob:x')
+      global.fetch = vi.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(['a']) })
+      const res = await download.downloadFile({ name: 'a.png', url: 'https://store.test/r/a.png', roomId: 'r', size: 1 })
+      expect(res.success).toBe(true)
+      expect(r2Service.getDownloadUrl).not.toHaveBeenCalled()
+      expect(global.fetch).toHaveBeenCalledWith('https://store.test/r/a.png')
+      resetR2DirectBlocked()
+    })
+  })
 })

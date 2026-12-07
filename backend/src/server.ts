@@ -66,7 +66,7 @@ app.use((_req, res, next) => {
     if (origin && allowedOrigins.includes(origin)) {
         res.setHeader('Access-Control-Allow-Origin', origin);
     }
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     // X-Room-Token: 룸 토큰 인증 헤더 (middleware/roomAuth.ts)
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Room-Token');
     res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -93,6 +93,8 @@ app.use('/api', createApiRateLimiter().middleware);
 app.use(requestLogger);
 
 const httpServer = createServer(app);
+// 프록시 파트 업로드(최대 64MiB)가 느린 망에서도 끝나도록 요청 수신 제한을 5분(기본)에서 15분으로 늘린다
+httpServer.requestTimeout = 15 * 60 * 1000;
 
 // === Socket.IO 서버 초기화 ===
 
