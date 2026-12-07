@@ -59,6 +59,8 @@ const SIGN_EXPIRES_SEC = 3600;
  */
 export const PROXY_PART_MAX_CONCURRENT = 16;
 export const PROXY_PART_MAX_CONCURRENT_PER_IP = 6;
+/** 파트 본문이 이 시간 동안 한 바이트도 안 오면 끊는다 */
+export const PROXY_PART_IDLE_MS = 30_000;
 let proxyInFlight = 0;
 const proxyInFlightByIp = new Map<string, number>();
 export const resetProxyPartLimiter = (): void => { proxyInFlight = 0; proxyInFlightByIp.clear(); };
@@ -448,7 +450,20 @@ export function registerMultipartRoutes(
                     cb(null, chunk);
                 },
             });
+            // 느린 연결이 프록시 슬롯을 오래 붙잡지 못하게: 데이터가 PROXY_PART_IDLE_MS 동안 안 오면 끊는다
+            let idle: NodeJS.Timeout | undefined;
+            const kick = () => {
+                if (idle) clearTimeout(idle);
+                idle = setTimeout(() => {
+                    const e = new Error('파트 본문 수신이 멈췄습니다');
+                    req.destroy(e); counter.destroy(e);
+                }, PROXY_PART_IDLE_MS);
+            };
+            kick();
+            req.on('data', kick);
             req.on('error', (e) => counter.destroy(e));
+            // 클라이언트가 중간에 끊으면(에러 없이 close) 업로드도 멈춘다
+            req.on('close', () => { if (idle) clearTimeout(idle); if (!req.complete) counter.destroy(new Error('클라이언트 연결 종료')); });
             req.pipe(counter);
             const etag = await getR2Service().uploadPartStream(ctx.key, ctx.uploadId, partNumber, counter, expected, ...bucketArg(variant));
             res.json({ etag, partNumber });
