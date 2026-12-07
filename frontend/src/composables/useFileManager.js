@@ -12,6 +12,7 @@ import { useLockState } from './useLockState.js'
 import { ctPartCount } from '../utils/lockCrypto.js'
 import { makeFolderEp, resolveFileFolders } from '../utils/privateFolder.js'
 import { perfNow, trackUploadPerf, trackUploadPerfFail } from '../utils/uploadPerf.js'
+import { isR2DirectBlocked, markR2DirectBlocked, looksBlocked } from '../utils/r2Reachability.js'
 
 /** 동시에 진행하는 업로드 수 (모바일 망·메모리 보호) */
 const DEFAULT_UPLOAD_CONCURRENCY = 3
@@ -529,11 +530,30 @@ export function useFileManager() {
         : Promise.resolve(null)
 
       const perfStart = perfNow()
+      let proxied = null
+      const viaProxy = () => r2Service.uploadViaProxy(roomId, file, {
+        folder: folderOf(file) || undefined,
+        ...hPart(file),
+        signal: handle.controller.signal,
+        onProgress: percent => onProgress?.(file, percent)
+      })
       try {
-        await r2Service.putToPresignedUrl(target.uploadUrl, file, contentType, {
-          onProgress: percent => onProgress?.(file, percent),
-          signal: handle.controller.signal
-        })
+        if (isR2DirectBlocked()) {
+          proxied = await viaProxy()
+        } else {
+          try {
+            await r2Service.putToPresignedUrl(target.uploadUrl, file, contentType, {
+              onProgress: percent => onProgress?.(file, percent),
+              signal: handle.controller.signal
+            })
+          } catch (putErr) {
+            // R2 직접 접속 차단망(학교 등): 네트워크 오류면 서버 프록시 경로로 자동 재시도
+            if (putErr?.code !== 'NETWORK' || !looksBlocked() || handle.controller.signal.aborted) throw putErr
+            console.warn('[useFileManager] R2 직접 PUT 실패 → 서버 프록시 경로로 재시도:', file.name)
+            markR2DirectBlocked()
+            proxied = await viaProxy()
+          }
+        }
       } catch (err) {
         if (endedByCancel(handle, err)) {
           cancelFile(file, 'single')
@@ -549,9 +569,9 @@ export function useFileManager() {
 
       const result = {
         success: true,
-        path: `${roomId}/${target.fileName}`,
-        fileName: target.fileName,
-        url: target.fileUrl,
+        path: `${roomId}/${proxied?.fileName || target.fileName}`,
+        fileName: proxied?.fileName || target.fileName,
+        url: proxied?.url || target.fileUrl,
         size: file.size,
         created: new Date().toISOString(),
         ...hPart(file)
