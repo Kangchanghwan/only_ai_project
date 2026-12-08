@@ -10,7 +10,7 @@ import { t } from '../i18n/translate.js'
  */
 import { r2Service } from '../services/r2Service'
 import { fetchOriginal, trackStoreFallback } from '../utils/storeFallback.js'
-import { isR2DirectBlocked } from '../utils/r2Reachability.js'
+import { isR2DirectBlocked, ensureR2DirectReachable } from '../utils/r2Reachability.js'
 
 // 여러 파일 받기는 useMultiDownload.js (ZIP 묶음 + 하나씩 받기). 연달아 트리거하면 브라우저가 막는다.
 
@@ -61,7 +61,10 @@ export function useDownload() {
       // 공개 store 도메인은 presigned보다 느리므로, presigned 발급에 실패했으면 한 번 더 시도하고
       // 그래도 안 될 때만 store(Blob) 방식을 최후 폴백으로 쓴다.
       const url = presignedUrl || await resolveDownloadUrl(file)
-      if (url) {
+      if (url && !(await ensureR2DirectReachable(url))) {
+        // R2 직접 접속이 막힌 망: <a>로 이동하면 탭이 R2 오류 화면으로 넘어가므로 store(Blob)로 받는다
+        await downloadViaBlob(file, 'r2_blocked')
+      } else if (url) {
         triggerDownload(url, file.name)
       } else {
         await downloadViaBlob(file)

@@ -5,6 +5,8 @@
  */
 const KEY = 'r2DirectBlocked'
 let blocked = false
+/** 직접 접속 확인 결과 (Promise<boolean>, 탭당 1회) */
+let probe = null
 
 const storage = () => {
   try { return typeof sessionStorage !== 'undefined' ? sessionStorage : null } catch { return null }
@@ -26,6 +28,7 @@ export function markR2DirectBlocked() {
 /** 테스트용 */
 export function resetR2DirectBlocked() {
   blocked = false
+  probe = null
   try { storage()?.removeItem(KEY) } catch { /* ignore */ }
 }
 
@@ -45,4 +48,50 @@ export async function headersForProxyUrl(url) {
     const roomId = new URL(url).searchParams.get('roomId')
     return roomId ? await proxyHeaders(roomId) : {}
   } catch { return {} }
+}
+
+const R2_HOST_RE = /\.r2\.cloudflarestorage\.com$/i
+/** presigned R2 직접 주소인지 (store 커스텀 도메인·Blob·테스트 주소는 아님) */
+export function isR2DirectUrl(url) {
+  try { return R2_HOST_RE.test(new URL(url).hostname) } catch { return false }
+}
+
+/**
+ * presigned URL로 이동(<a> 클릭·새 탭)하기 전에 R2에 직접 닿는지 확인한다.
+ * 이동은 연결 실패를 코드에서 잡을 수 없어, 막힌 망에서는 탭이 R2 주소의 브라우저 오류 화면
+ * (ERR_SSL_PROTOCOL_ERROR)으로 넘어간다. 그래서 이동 전에 같은 주소로 1바이트만 요청해 본다.
+ * - no-cors + Range 0-0, 응답 헤더가 오면 바로 abort해 본문은 받지 않는다.
+ * - 네트워크 오류(온라인인데 TypeError)면 차단으로 표시하고 false. 이후 이 탭은 store 도메인 경로를 쓴다.
+ * - 시간 초과·오프라인은 차단으로 보지 않고 true (느린 망 오판 방지), 결과는 기억하지 않는다.
+ * - 닿으면 탭 동안 기억해 다음 다운로드부터는 확인하지 않는다.
+ *
+ * @param {string} url
+ * @param {{fetchImpl?: Function, timeoutMs?: number}} [opts]
+ * @returns {Promise<boolean>} 직접 이동해도 되면 true
+ */
+export async function ensureR2DirectReachable(url, { fetchImpl = (...a) => fetch(...a), timeoutMs = 5000 } = {}) {
+  if (isR2DirectBlocked()) return false
+  if (!isR2DirectUrl(url)) return true
+  if (!probe) {
+    probe = (async () => {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null
+      let timedOut = false
+      const timer = setTimeout(() => { timedOut = true; ctrl?.abort() }, timeoutMs)
+      try {
+        await fetchImpl(url, { mode: 'no-cors', cache: 'no-store', headers: { Range: 'bytes=0-0' }, signal: ctrl?.signal })
+        try { ctrl?.abort() } catch { /* 본문 취소 */ }
+        return 'ok'
+      } catch {
+        if (timedOut || !looksBlocked()) return 'unknown'
+        markR2DirectBlocked()
+        return 'blocked'
+      } finally {
+        clearTimeout(timer)
+      }
+    })()
+  }
+  const current = probe
+  const result = await current
+  if (result === 'unknown' && probe === current) probe = null
+  return result !== 'blocked'
 }

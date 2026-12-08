@@ -245,4 +245,41 @@ describe('useDownload', () => {
       resetR2DirectBlocked()
     })
   })
+
+  describe('R2 직접 접속이 막힌 망 (이동 전 확인)', () => {
+    it('presigned R2 주소로 이동하기 전에 확인하고, 막혔으면 <a> 이동 대신 store(Blob)로 받는다', async () => {
+      const { resetR2DirectBlocked, isR2DirectBlocked } = await import('../utils/r2Reachability.js')
+      resetR2DirectBlocked()
+      const presigned = 'https://bucket.acc.r2.cloudflarestorage.com/room-x/a.apk?X-Amz-Signature=1'
+      r2Service.getDownloadUrl.mockResolvedValue(presigned)
+      global.fetch = vi.fn((url) => url === presigned
+        ? Promise.reject(new TypeError('Failed to fetch'))
+        : Promise.resolve({ ok: true, blob: async () => new Blob(['apk']) }))
+
+      const res = await download.downloadFile({ name: 'a.apk', url: 'https://store.test/room-x/a.apk', roomId: 'room-x', size: 3 })
+
+      expect(res.success).toBe(true)
+      expect(isR2DirectBlocked()).toBe(true)
+      expect(global.fetch).toHaveBeenCalledWith('https://store.test/room-x/a.apk')
+      expect(mockLink.href).toBe('blob:mock-url')
+      resetR2DirectBlocked()
+    })
+
+    it('R2에 닿으면 확인 요청 1번 뒤 presigned로 <a> 다운로드 (본문은 받지 않음)', async () => {
+      const { resetR2DirectBlocked } = await import('../utils/r2Reachability.js')
+      resetR2DirectBlocked()
+      const presigned = 'https://bucket.acc.r2.cloudflarestorage.com/room-x/b.apk?X-Amz-Signature=1'
+      r2Service.getDownloadUrl.mockResolvedValue(presigned)
+      global.fetch = vi.fn().mockResolvedValue({ type: 'opaque' })
+
+      const res = await download.downloadFile({ name: 'b.apk', url: 'https://store.test/room-x/b.apk', roomId: 'room-x' })
+
+      expect(res.success).toBe(true)
+      expect(global.fetch).toHaveBeenCalledTimes(1)
+      expect(global.fetch.mock.calls[0][1].mode).toBe('no-cors')
+      expect(mockLink.href).toBe(presigned)
+      expect(global.URL.createObjectURL).not.toHaveBeenCalled()
+      resetR2DirectBlocked()
+    })
+  })
 })
