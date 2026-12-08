@@ -1,5 +1,6 @@
 import { r2Service } from '../services/r2Service.js'
 import { trackStoreFallback } from './storeFallback.js'
+import { ensureR2DirectReachable } from './r2Reachability.js'
 
 /**
  * 파일을 새 탭으로 연다. 공개 store 도메인은 presigned보다 느리므로 presigned URL을 우선하고,
@@ -19,7 +20,11 @@ export async function openFileInNewTab(file, { open = (...a) => window.open(...a
       console.warn('[openFile] presigned URL 발급 실패, store URL로 폴백:', err)
     }
   }
-  if (!url) {
+  if (url && !(await ensureR2DirectReachable(url))) {
+    // R2 직접 접속이 막힌 망: 새 탭이 R2 오류 화면이 되지 않도록 store URL로 연다
+    url = file.url
+    trackStoreFallback('open_tab', file.size, 'r2_blocked')
+  } else if (!url) {
     url = file.url
     trackStoreFallback('open_tab', file.size, file.roomId ? 'presign_failed' : 'no_room')
   }

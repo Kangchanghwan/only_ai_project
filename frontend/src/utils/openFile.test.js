@@ -4,6 +4,7 @@ vi.mock('../services/r2Service.js', () => ({ r2Service: { getDownloadUrl: vi.fn(
 
 import { openFileInNewTab } from './openFile.js'
 import { r2Service } from '../services/r2Service.js'
+import { resetR2DirectBlocked } from './r2Reachability.js'
 
 const file = { name: 'p.png', roomId: 'r', url: 'https://store.example/r/p.png' }
 
@@ -37,5 +38,19 @@ describe('openFileInNewTab', () => {
     await openFileInNewTab(file, { open })
 
     expect(open).toHaveBeenLastCalledWith('https://presigned.example/p.png', '_blank')
+  })
+
+  it('R2 직접 접속이 막힌 망이면 새 탭을 store URL로 연다', async () => {
+    resetR2DirectBlocked()
+    r2Service.getDownloadUrl.mockResolvedValue('https://bucket.acc.r2.cloudflarestorage.com/r/p.png?X-Amz-Signature=1')
+    const origFetch = global.fetch
+    global.fetch = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'))
+    const tab = { location: { href: '' } }
+
+    await openFileInNewTab(file, { open: () => tab })
+
+    expect(tab.location.href).toBe(file.url)
+    global.fetch = origFetch
+    resetR2DirectBlocked()
   })
 })
