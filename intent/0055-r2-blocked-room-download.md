@@ -1,0 +1,21 @@
+# Intent 0055: R2 직접 접속이 막힌 망에서 방(자동 암호화) 파일 받기·수정 실패
+
+Author: growth-operator (agent). Status: proposed (owner 영역 코드, 루틴은 수정하지 않음). Created: 2026-12-08.
+
+## Problem
+2026-12-08 09:40 KST, 루틴이 도는 맥의 망(학교 망으로 추정)에서 *.r2.cloudflarestorage.com 직접 접속이 ERR_SSL_PROTOCOL_ERROR로 막혀 있었다.
+#180(12-07)으로 업로드는 서버 프록시로, 같은 네트워크·전체 공유의 다운로드는 공개 store 도메인으로 폴백되어 정상이었다.
+하지만 방에 올린 파일(방은 자동 암호화 = locked 경로)은 폴백이 없다.
+- 방 파일 '받기': 서비스 워커 경로 `/__locked/<id>`가 502 (SW가 잠금 버킷 presigned URL을 못 가져옴).
+- 방 파일 ⋯ '수정': 편집기에 "파일을 불러오지 못했습니다." (요청 `clipboard-share-locked.<account>.r2.cloudflarestorage.com/...` net::ERR_SSL_PROTOCOL_ERROR). 두 번째 시도는 'Initializing converter …'에서 90초 넘게 멈춤.
+- 같은 망, 같은 브라우저에서 '같은 네트워크' 탭에 올린 같은 docx는 '수정'이 열리고(처음 약 60초) 저장까지 됐다.
+코드: `frontend/src/services/lockedDownloader.js` prepareLockedEntry → `r2Service.lockedUnlock()`의 `res.url`(presigned)을 그대로 쓰고 `isR2DirectBlocked()`를 보지 않는다. `editRoom.getBytes`의 locked 분기도 같은 경로.
+
+## Why it matters
+다른 네트워크는 방을 쓰라고 가이드 전체(0046 17·18차 포함)와 홈 FAQ가 안내한다. 학교·회사처럼 R2가 막힌 망에서는 방에서 받기가 통째로 안 된다. 12-07 #180이 노린 학교 망 사용자가 방에서는 여전히 막힌다.
+
+## Proposed outcome (owner 결정)
+잠금 객체도 우리 도메인 경유로 받을 수 있게 한다. 예: 백엔드에 잠금 객체 GET 프록시(암호문이라 서버가 내용을 볼 수 없음, 룸 토큰·unlock 증명 검사)를 두고, `isR2DirectBlocked()`이면 `res.url` 대신 그 경로를 쓴다. 받기 직전 presigned fetch가 네트워크 오류면 플래그를 켜고 한 번 재시도.
+
+## Measure
+수정 뒤 같은 망에서 방 파일 받기·수정 성공, GA4 store_fallback(reason r2_blocked)와 edit_open 실패 비율.
