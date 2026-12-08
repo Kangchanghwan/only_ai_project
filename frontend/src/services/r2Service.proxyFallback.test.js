@@ -35,6 +35,26 @@ describe('R2 직접 접속 차단망 프록시 폴백', () => {
     expect(isR2DirectBlocked()).toBe(false)
   })
 
+  it('잠금 unlock: 평소엔 presigned로 받고 우리 도메인 경로를 fallbackUrl로 함께 준다', () => {
+    const body = { url: 'https://acc.r2.cloudflarestorage.com/x', proxyPath: '/api/r2/locked/file/room-a/abc?exp=1&sig=s', size: 1 }
+    const res = r2Service.withLockedProxy(body)
+    expect(res.url).toBe(body.url)
+    expect(res.fallbackUrl).toBe(`${r2Service.apiUrl}/api/r2/locked/file/room-a/abc?exp=1&sig=s`)
+  })
+
+  it('잠금 unlock: 차단 플래그가 켜진 세션은 처음부터 우리 도메인 경로로 받는다', () => {
+    markR2DirectBlocked()
+    const res = r2Service.withLockedProxy({ url: 'https://acc.r2.cloudflarestorage.com/x', proxyPath: '/api/r2/locked/file/room-a/abc?exp=1&sig=s' })
+    expect(res.url).toBe(`${r2Service.apiUrl}/api/r2/locked/file/room-a/abc?exp=1&sig=s`)
+    expect(res.fallbackUrl).toBeNull()
+  })
+
+  it('잠금 unlock: proxyPath가 없거나 이상하면(옛 서버) presigned 그대로', () => {
+    markR2DirectBlocked()
+    expect(r2Service.withLockedProxy({ url: 'u' })).toMatchObject({ url: 'u', fallbackUrl: null })
+    expect(r2Service.withLockedProxy({ url: 'u', proxyPath: 'https://evil.test/x' })).toMatchObject({ url: 'u', fallbackUrl: null })
+  })
+
   it('플래그가 켜진 세션의 단일 업로드는 presign 요청 없이 바로 프록시', async () => {
     markR2DirectBlocked()
     const presign = vi.spyOn(r2Service, 'uploadWithPresignedUrl')

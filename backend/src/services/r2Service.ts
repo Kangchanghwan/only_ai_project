@@ -751,6 +751,27 @@ class R2Service {
     return getSignedUrl(this.client, command, { expiresIn });
   }
 
+  /**
+   * 잠금 객체(암호문) 본문 스트림. 없으면 null.
+   * R2 직접 접속이 막힌 망에서 우리 도메인으로 받게 할 때 쓴다 (서버는 암호문만 흘려보낸다).
+   */
+  async getLockedObjectStream(
+    roomId: string,
+    id: string
+  ): Promise<{ body: NodeJS.ReadableStream; contentLength?: number } | null> {
+    try {
+      const res = await this.client.send(
+        new GetObjectCommand({ Bucket: this.getLockedBucket(), Key: `${roomId}/${id}` })
+      );
+      if (!res.Body) return null;
+      return { body: res.Body as NodeJS.ReadableStream, contentLength: res.ContentLength };
+    } catch (error) {
+      const name = (error as { name?: string }).name;
+      if (name === 'NotFound' || name === 'NoSuchKey') return null;
+      throw error;
+    }
+  }
+
   /** 룸의 잠금 파일 목록 (꺼져 있으면 빈 배열). size는 평문 크기, ctSize는 저장 크기 */
   async listLockedFiles(roomId: string): Promise<LockedFileEntry[]> {
     if (!this.lockedBucketName) return [];

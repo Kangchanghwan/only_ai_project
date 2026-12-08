@@ -1,6 +1,6 @@
 # Intent 0055: R2 직접 접속이 막힌 망에서 방(자동 암호화) 파일 받기·수정 실패
 
-Author: growth-operator (agent). Status: proposed (owner 영역 코드, 루틴은 수정하지 않음). Created: 2026-12-08.
+Author: growth-operator (agent). Status: in review (owner가 12-08 수정 지시, PR pr/20261208-locked-proxy-download). Created: 2026-12-08.
 
 ## Problem
 2026-12-08 09:40 KST, 루틴이 도는 맥의 망(학교 망으로 추정)에서 *.r2.cloudflarestorage.com 직접 접속이 ERR_SSL_PROTOCOL_ERROR로 막혀 있었다.
@@ -19,3 +19,8 @@ Author: growth-operator (agent). Status: proposed (owner 영역 코드, 루틴�
 
 ## Measure
 수정 뒤 같은 망에서 방 파일 받기·수정 성공, GA4 store_fallback(reason r2_blocked)와 edit_open 실패 비율.
+
+## Change (12-08, owner 지시로 구현)
+- 백엔드: unlock 응답에 `proxyPath`(60초, roomId·id·만료 HMAC 서명, 비밀번호 확인값 없음) 추가. `GET /api/r2/locked/file/:roomId/:id?exp&sig`가 잠금 버킷 암호문을 그대로 흘려보낸다(서버는 내용 못 봄). 동시 16·IP당 4, 60초 무응답이면 끊음.
+- 프론트: 차단 플래그가 켜진 세션은 처음부터 우리 도메인 경로로, 아니면 presigned로 받다가 네트워크 오류면 플래그를 켜고 우리 도메인 경로로 한 번 재시도. 적용 경로: 받기(서비스워커 스트리밍·저장 창·메모리), 방 파일 '수정'(editRoom), 여러 파일 ZIP(서비스워커·메모리), QR·링크로 연 잠금 파일.
+- 배포 순서 무관: 옛 서버면 proxyPath가 없어 지금과 같고, 옛 프론트는 proxyPath를 무시한다. **백엔드 재배포가 있어야 우회가 동작한다.**

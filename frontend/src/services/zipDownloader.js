@@ -8,7 +8,7 @@
  *   서비스워커 방식이면 서비스워커가 ZIP_NEED_KEY로 요청하고 이 탭이 답한다(키는 탭과 서비스워커 사이에서만).
  */
 import { r2Service } from './r2Service'
-import { canStreamViaServiceWorker } from './lockedDownloader.js'
+import { canStreamViaServiceWorker, withLockedFallback } from './lockedDownloader.js'
 import { buildZipParts, encodeName, zipSize, localHeader, dataDescriptor, centralHeader, endRecord, crc32, dosDateTime } from '../utils/zipWriter.js'
 import { importRawKey, createDecryptor } from '../utils/lockCrypto.js'
 
@@ -77,7 +77,7 @@ async function answerKeyRequest(entry, port, getLockedEntry) {
   try {
     if (!entry?.locked || !getLockedEntry) throw new Error('NO_KEY')
     const p = await getLockedEntry(entry.source)
-    port.postMessage({ ok: true, url: p.url, dk: p.dkRaw, np: p.np })
+    port.postMessage({ ok: true, url: p.url, fallbackUrl: p.fallbackUrl || null, dk: p.dkRaw, np: p.np })
   } catch {
     port.postMessage({ ok: false })
   }
@@ -91,7 +91,12 @@ async function readLockedEntry(entry, getLockedEntry, fetchImpl, onBytes, sink =
   } catch {
     throw zipError('ZIP_KEY_FAILED')
   }
-  const response = await fetchImpl(p.url)
+  let response
+  try {
+    response = await withLockedFallback(fetchImpl, p.fallbackUrl)(p.url)
+  } catch {
+    throw zipError('ZIP_DOWNLOAD_FAILED')
+  }
   if (!response.ok || !response.body) throw zipError('ZIP_DOWNLOAD_FAILED', { status: response.status })
   const reader = response.body.getReader()
   const decryptor = createDecryptor(await importRawKey(p.dkRaw), p.np, entry.size)
