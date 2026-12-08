@@ -13,6 +13,7 @@ import {
 } from '../utils/lockCrypto.js'
 import { buildLockedLink } from '../utils/lockedLink.js'
 import { decryptToWriter } from './lockedStream.js'
+import { looksBlocked, markR2DirectBlocked } from '../utils/r2Reachability.js'
 
 export { decryptToWriter }
 
@@ -78,6 +79,26 @@ async function streamViaServiceWorker({ url, size, ctSize, dkRaw, np, name, onPr
   })
 }
 
+/**
+ * 암호문 받기 fetch. presigned(R2 직접)가 네트워크 오류로 끝나면(학교 망 등 R2 차단)
+ * 세션 플래그를 켜고 우리 도메인 경로(fallbackUrl)로 한 번 다시 받는다. HTTP 오류는 그대로 둔다.
+ */
+export function withLockedFallback(fetchImpl, fallbackUrl) {
+  return async (url, init) => {
+    try {
+      return await fetchImpl(url, init)
+    } catch (err) {
+      if (!fallbackUrl || fallbackUrl === url || init?.signal?.aborted || !looksBlocked()) throw err
+      console.warn('[lockedDownloader] R2 직접 받기 실패 → 우리 도메인 경로로 재시도')
+      markR2DirectBlocked()
+      return fetchImpl(fallbackUrl, init)
+    }
+  }
+}
+
+/** 서비스워커가 받기에 실패했을 때 우리 도메인 경로로 다시 해 볼 만한 오류인지 */
+const SW_RETRYABLE = new Set(['LOCK_DOWNLOAD_NETWORK', 'LOCK_DOWNLOAD_FAILED'])
+
 /** 파일 저장 창(showSaveFilePicker)으로 디스크에 바로 쓸 수 있는지 */
 export const canSaveToFile = () => typeof window !== 'undefined' && typeof window.showSaveFilePicker === 'function'
 
@@ -88,8 +109,9 @@ const canStreamToDisk = () => canStreamViaServiceWorker() || canSaveToFile()
  * 받으면서 복호화한다. sink가 있으면 평문 조각을 모으지 않고 sink로 넘기고(null 반환),
  * 없으면 메모리에 모아 Blob으로 돌려준다 (서비스워커를 못 쓸 때).
  */
-export async function decryptInMemory({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl = fetch, sink = null }) {
+export async function decryptInMemory({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl = fetch, sink = null, fallbackUrl = null }) {
   if (!sink && size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
+  fetchImpl = withLockedFallback(fetchImpl, fallbackUrl)
   if (sink) {
     await decryptToWriter({ url, size, ctSize, dkRaw, np, onProgress, fetchImpl, write: sink })
     return null
@@ -136,6 +158,12 @@ export async function downloadLocked(job) {
     try {
       return await streamViaServiceWorker(job)
     } catch (err) {
+      // R2 직접 받기가 막혔으면 우리 도메인 경로로 한 번 더 (서비스워커가 첫 바이트 전에 실패한 경우)
+      if (job.fallbackUrl && job.fallbackUrl !== job.url && SW_RETRYABLE.has(err?.code) && looksBlocked()) {
+        if (err.code === 'LOCK_DOWNLOAD_NETWORK') markR2DirectBlocked()
+        console.warn('[lockedDownloader] 서비스워커 R2 받기 실패 → 우리 도메인 경로로 재시도')
+        return downloadLocked({ ...job, url: job.fallbackUrl, fallbackUrl: null })
+      }
       // 등록 단계에서 실패하면 메모리 방식으로 넘어간다. 전송 중 실패는 그대로 알린다
       if (err?.code !== 'LOCK_SW_TIMEOUT' && err?.code !== 'LOCK_SW_REJECTED') throw err
     }
@@ -178,7 +206,7 @@ export async function deleteLockedWithProof({ roomId, id, lockState }) {
  * 이미 열쇠가 있는 잠긴 파일(방 파일, 이번 접속에서 비밀번호를 확인한 파일)을 받을 준비를 한다.
  * 서버가 확인값을 맞혀야 60초 받기 주소를 주므로, 받기 직전에 부른다(여러 파일 ZIP은 파일마다 따로).
  * 열쇠가 없으면 서버에 묻지 않고 NEED_PASSWORD.
- * @returns {Promise<{url:string, size:number, ctSize:number, dkRaw:Uint8Array, np:Uint8Array, name:string}>}
+ * @returns {Promise<{url:string, fallbackUrl:string|null, size:number, ctSize:number, dkRaw:Uint8Array, np:Uint8Array, name:string}>}
  */
 export async function prepareLockedEntry({ roomId, id, lockState }) {
   const meta = await r2Service.lockedMeta(roomId, id)
@@ -189,7 +217,7 @@ export async function prepareLockedEntry({ roomId, id, lockState }) {
   const dkRaw = await unwrapFileKeyRaw(entry.encKey, res.wk, res.wkIv)
   const name = await decryptName(await importRawKey(dkRaw), res.en, res.enIv)
   lockState.rememberName(roomId, id, name)
-  return { url: res.url, size: res.size, ctSize: res.ctSize, dkRaw, np: fromB64u(res.np), name }
+  return { url: res.url, fallbackUrl: res.fallbackUrl || null, size: res.size, ctSize: res.ctSize, dkRaw, np: fromB64u(res.np), name }
 }
 
 /** 잠긴 파일의 원래 이름 (이번 접속에서 이미 풀었으면 서버에 묻지 않는다) */
@@ -224,6 +252,7 @@ export async function openLockedFile({ roomId, id, password, lockState, onName, 
   if (download) {
     await downloadLocked({
       url: res.url,
+      fallbackUrl: res.fallbackUrl || null,
       size: res.size,
       ctSize: res.ctSize,
       dkRaw,
@@ -278,7 +307,7 @@ export async function openLockedLink({ roomId, id, verifier, key, download = tru
   }
   if (download) {
     if (!canStreamToDisk() && res.size > MEMORY_DECRYPT_LIMIT) throw lockError('LOCK_TOO_LARGE_FOR_DEVICE')
-    await downloadLocked({ url: res.url, size: res.size, ctSize: res.ctSize, dkRaw, np: fromB64u(res.np), name, onProgress })
+    await downloadLocked({ url: res.url, fallbackUrl: res.fallbackUrl || null, size: res.size, ctSize: res.ctSize, dkRaw, np: fromB64u(res.np), name, onProgress })
   }
   return { name, size: res.size }
 }

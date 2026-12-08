@@ -301,13 +301,26 @@ class R2Service {
    * 비밀번호 확인값(verifier)으로 60초 다운로드 URL과 감싼 키를 받는다.
    * 틀리면 code=WRONG_PASSWORD(+remaining), 시도 초과면 LOCKED_OUT 에러를 던진다.
    */
+  /**
+   * unlock 응답의 받기 주소를 고른다.
+   * R2 직접 접속이 막힌 세션이면 처음부터 우리 도메인 경로(proxyPath)로, 아니면 presigned로 받고
+   * 실패할 때를 대비해 우리 도메인 경로를 fallbackUrl로 함께 넘긴다. 둘 다 60초짜리이고 암호문만 흐른다.
+   */
+  withLockedProxy(body) {
+    const proxyUrl = typeof body?.proxyPath === 'string' && body.proxyPath.startsWith('/api/r2/locked/file/')
+      ? `${this.apiUrl}${body.proxyPath}`
+      : null
+    if (proxyUrl && isR2DirectBlocked()) return { ...body, url: proxyUrl, fallbackUrl: null }
+    return { ...body, fallbackUrl: proxyUrl }
+  }
+
   async lockedUnlock(roomId, id, verifier) {
     const response = await fetch(`${this.apiUrl}/api/r2/locked/unlock`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ roomId, id, verifier }),
     })
-    if (response.ok) return response.json()
+    if (response.ok) return this.withLockedProxy(await response.json())
     let body = {}
     try { body = (await response.json()) || {} } catch { /* 본문 없음 */ }
     throw Object.assign(new Error(t('lock.errors.unlockFailed', { status: response.status })), {

@@ -7,6 +7,9 @@ import { resetDailyQuota } from '../utils/dailyQuota';
 import { resetMultipartStore } from '../utils/multipartStore';
 import { resetUnlockLimiter, UNLOCK_MAX_PER_IP } from '../utils/unlockLimiter';
 import { LOCK_PART_SIZE, ctSizeOf, LockObjectMetadata } from '../utils/lockFormat';
+import { Readable } from 'stream';
+import { issueLockedProxySig } from '../utils/lockedProxyToken';
+import { resetProxyDownloadLimiter } from '../routes/locked';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const readJson = async (res: Response): Promise<any> => res.json();
@@ -60,6 +63,7 @@ describe('비밀번호 잠금 API', () => {
         resetDailyQuota();
         resetMultipartStore();
         resetUnlockLimiter();
+        resetProxyDownloadLimiter();
         const proto = R2Service.prototype;
         spies = {
             room: jest.spyOn(proto, 'getRoomTotalSize').mockResolvedValue(0),
@@ -76,6 +80,7 @@ describe('비밀번호 잠금 API', () => {
             list: jest.spyOn(proto, 'listLockedFiles').mockResolvedValue([]),
             load: jest.spyOn(proto, 'loadFiles').mockResolvedValue({ files: [] }),
             delLocked: jest.spyOn(proto, 'deleteLockedFile').mockResolvedValue(undefined),
+            stream: jest.spyOn(proto, 'getLockedObjectStream').mockResolvedValue(null),
         };
     });
     afterEach(() => Object.values(spies).forEach((s) => s.mockRestore()));
@@ -172,6 +177,46 @@ describe('비밀번호 잠금 API', () => {
         const body = await readJson(res);
         expect(body).toMatchObject({ url: 'https://locked.test/dl', expiresIn: 60, size: 500, ctSize: ctSizeOf(500), np: lock.np, wk: lock.wk, wkIv: lock.wkIv, en: lock.en, enIv: lock.enIv });
         expect(spies.url).toHaveBeenCalledWith('room-a', id, 60);
+    });
+
+    test('unlock: 막힌 망용 우리 도메인 받기 경로(proxyPath)도 준다, 서명에 비밀번호 확인값은 없다', async () => {
+        const id = 'b'.repeat(32);
+        spies.obj.mockResolvedValue({ meta: storedMeta(500), ctSize: ctSizeOf(500) });
+        const body = await readJson(await post('/api/r2/locked/unlock', { roomId: 'room-a', id, verifier }, null));
+        expect(body.proxyPath).toMatch(new RegExp(`^/api/r2/locked/file/room-a/${id}\\?exp=\\d+&sig=[A-Za-z0-9_-]+$`));
+        expect(body.proxyPath).not.toContain(verifier);
+    });
+
+    test('프록시 받기: unlock이 준 경로로 암호문을 그대로 흘려보낸다', async () => {
+        const id = 'c'.repeat(32);
+        const ct = randomBytes(70_000);
+        spies.obj.mockResolvedValue({ meta: storedMeta(500), ctSize: ct.length });
+        spies.stream.mockResolvedValue({ body: Readable.from([ct.subarray(0, 30_000), ct.subarray(30_000)]), contentLength: ct.length });
+        const { proxyPath } = await readJson(await post('/api/r2/locked/unlock', { roomId: 'room-a', id, verifier }, null));
+        const res = await fetch(`${baseUrl}${proxyPath}`);
+        expect(res.status).toBe(200);
+        expect(res.headers.get('content-type')).toBe('application/octet-stream');
+        expect(res.headers.get('cache-control')).toBe('no-store');
+        expect(Buffer.from(await res.arrayBuffer()).equals(ct)).toBe(true);
+        expect(spies.stream).toHaveBeenCalledWith('room-a', id);
+    });
+
+    test('프록시 받기: 서명이 없거나 다른 파일·만료면 403, 없는 파일 404', async () => {
+        const id = 'c'.repeat(32);
+        const other = 'd'.repeat(32);
+        const ok = issueLockedProxySig('room-a', id, 60);
+        expect((await fetch(`${baseUrl}/api/r2/locked/file/room-a/${id}`)).status).toBe(403);
+        const swapped = await fetch(`${baseUrl}/api/r2/locked/file/room-a/${other}?exp=${ok.exp}&sig=${ok.sig}`);
+        expect(swapped.status).toBe(403);
+        expect((await readJson(swapped)).code).toBe('PROXY_LINK_INVALID');
+        expect((await fetch(`${baseUrl}/api/r2/locked/file/room-b/${id}?exp=${ok.exp}&sig=${ok.sig}`)).status).toBe(403);
+        const old = issueLockedProxySig('room-a', id, 60, Date.now() - 120_000);
+        const expired = await fetch(`${baseUrl}/api/r2/locked/file/room-a/${id}?exp=${old.exp}&sig=${old.sig}`);
+        expect(expired.status).toBe(403);
+        expect((await readJson(expired)).code).toBe('PROXY_LINK_EXPIRED');
+        expect(spies.stream).not.toHaveBeenCalled();
+        const missing = await fetch(`${baseUrl}/api/r2/locked/file/room-a/${id}?exp=${ok.exp}&sig=${ok.sig}`);
+        expect(missing.status).toBe(404);
     });
 
     test('unlock: 틀리면 403 + 남은 시도, IP당 한도를 다 쓰면 429 LOCKED_OUT (맞는 값도 거절)', async () => {
