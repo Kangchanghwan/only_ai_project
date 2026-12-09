@@ -4,3 +4,5 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://www.clipboardapp.org/sitemap.xml
+
+#DaumWebMasterTool:b76808824bb62233f696cca90600cb6d16fd4ef792f8e74408a23489dbaca548:m1kAuN4/ycfn4VlxFsfN/g==
