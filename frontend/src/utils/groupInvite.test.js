@@ -30,7 +30,12 @@ describe('그룹 방 초대 링크', () => {
     expect(p.roomId).toBe(ROOM)
     expect(p.ticket).toBe(TICKET)
     expect(Array.from(p.secret)).toEqual(Array.from(secret()))
-    expect(p.name).toBe('내 방 & 친구들')
+    expect(p.name).toBe('') // 링크에 이름을 싣지 않는다 (입장할 때 서버의 암호문으로 받는다)
+    expect(url).not.toMatch(/[?&#]n=/)
+  })
+
+  it('예전 링크의 n은 계속 읽는다', () => {
+    expect(parseInvite(`${GROUP_INVITE_PREFIX}r=${ROOM}&t=${TICKET}&k=${b64u(secret())}&n=${encodeURIComponent('내 방 & 친구들')}`).name).toBe('내 방 & 친구들')
   })
 
   it('이름이 없으면 name은 빈 문자열(기본 이름은 화면이 정한다)', () => {

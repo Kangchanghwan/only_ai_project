@@ -814,7 +814,7 @@
     "leaveSelected": "Leave selected rooms ({n})",
     "cleanup": "Clear {n} empty rooms",
     "create": "New room",
-    "online": "{n} devices online now",
+    "online": "{n} other device(s) online",
     "offline": "No devices online now",
     "noOthers": "No other devices yet",
     "leaveTitle": "Leave {n} room(s)?",

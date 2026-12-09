@@ -8,8 +8,8 @@ import i18n from '../i18n/index.js'
 const idn = (n) => ({ adj: n, animal: n })
 const row = (roomId, label, extra = {}) => ({ roomId, label, isGroup: true, peer: null, members: [], online: 0, current: false, stale: false, ...extra })
 const rooms = () => [
-  row('prv-g-a', '다정한 고래의 방', { members: [{ identity: idn(1), online: true }], online: 2, current: true }),
-  row('prv-g-b', '다정한 고래의 방 2', { stale: true }),
+  row('prv-g-a', '다정한 고래의 방', { members: [{ identity: idn(1), online: true }], online: 2, connected: true, current: true }),
+  row('prv-g-b', '다정한 고래의 방 2', { stale: true, connected: true }),
   row('prv-g-c', '회의실', { stale: true })
 ]
 const opts = { global: { plugins: [i18n] }, attachTo: document.body }
@@ -24,7 +24,7 @@ describe('RoomListSheet', () => {
     w = mount(RoomListSheet, { ...opts, props: { open: true, rooms: rooms() } })
     const names = qa('room-list-name').map((e) => e.textContent)
     expect(names).toEqual(['다정한 고래의 방', '다정한 고래의 방 2', '회의실'])
-    expect(qa('room-list-online').map((e) => e.textContent)).toEqual(['지금 2대 접속 중', '지금 접속한 기기 없음', '지금 접속한 기기 없음'])
+    expect(qa('room-list-online').map((e) => e.textContent)).toEqual(['다른 기기 2대 접속 중', '아직 나만 있어요', '지금 접속한 기기 없음'])
     qa('room-list-row-main')[2].click()
     expect(w.emitted('select')).toEqual([['prv-g-c']])
   })
@@ -47,7 +47,13 @@ describe('RoomListSheet', () => {
     q('room-list-select').click(); await w.vm.$nextTick()
     expect(q('room-list-leave-selected').disabled).toBe(true)
     expect(qa('room-list-menu')).toHaveLength(0)
-    qa('room-list-row-main')[0].click(); qa('room-list-row-main')[2].click(); await w.vm.$nextTick()
+    // 줄마다 진짜 체크박스가 있고 줄 이름이 라벨로 연결돼 있다
+    const checks = qa('room-list-check')
+    expect(checks).toHaveLength(3)
+    expect(checks[0].type).toBe('checkbox')
+    expect(checks[0].closest('label').textContent).toContain('다정한 고래의 방')
+    checks[0].closest('label').click(); checks[2].closest('label').click(); await w.vm.$nextTick()
+    expect(checks[0].checked).toBe(true)
     expect(w.emitted('select')).toBeUndefined()
     expect(q('room-list-leave-selected').textContent).toBe('선택한 방 나가기 (2)')
     q('room-list-leave-selected').click(); await w.vm.$nextTick()

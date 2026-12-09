@@ -190,23 +190,25 @@ watch(
 
 <template>
   <div role="group" class="connection-card bg-transparent border-0 rounded-none p-0 min-w-0" :aria-label="t('room.connectedDevices')" data-testid="connection-card">
-    <div class="flex items-baseline gap-x-3 gap-y-1 flex-wrap min-w-0 mb-2" data-testid="cards-header">
-      <p class="text-sm text-text-secondary m-0 min-w-0" data-testid="other-count" aria-live="polite">
-        <span class="whitespace-nowrap text-[15px] sm:text-[17px] font-extrabold tracking-[-0.02em] text-ink">{{ t('room.otherDevices', { count: otherCount }) }}</span>
-        <span v-if="otherCount === 0"> · {{ t('room.waiting') }}</span>
-      </p>
-      <p v-if="scope === 'ip'" class="m-0 min-w-0 text-[11px] sm:text-xs text-text-secondary" data-testid="ip-notice">{{ t('identity.ipNotice') }}</p>
-      <!-- 휴대폰 초대: 카드 줄에 끼지 않도록 제목 줄 오른쪽 끝에 둔다 (좁은 화면·넓은 화면 모두) -->
-      <button
-        v-if="!wide && showInvite"
-        type="button"
-        class="inline-flex ml-auto self-center items-center gap-1.5 min-h-[36px] px-3 rounded-none border-[1.5px] border-dashed border-ink bg-transparent text-ink hover:bg-tint text-xs font-semibold cursor-pointer"
-        data-testid="invite-phone-button"
-        @click="emit('invite-phone', scope)"
-      >
-        <span aria-hidden="true">＋</span>
-        {{ scope === 'global' ? t('globalQr.open') : t('roomQr.inviteCard') }}
-      </button>
+    <div class="min-w-0 mb-2" data-testid="cards-header">
+      <div class="flex items-center gap-x-3 min-w-0">
+        <p class="text-sm text-text-secondary m-0 min-w-0 flex-1" data-testid="other-count" aria-live="polite">
+          <span class="whitespace-nowrap text-[15px] sm:text-[17px] font-extrabold tracking-[-0.02em] text-ink">{{ t('room.otherDevices', { count: otherCount }) }}</span>
+          <span v-if="otherCount === 0"> · {{ t('room.waiting') }}</span>
+        </p>
+        <!-- 휴대폰 초대: 제목 줄 오른쪽 끝의 작은 보조 버튼 (좁은 화면·넓은 화면 모두) -->
+        <button
+          v-if="!wide && showInvite"
+          type="button"
+          class="ml-auto shrink-0 inline-flex items-center gap-1 h-8 px-3 rounded-none border border-ink bg-surface text-ink hover:bg-tint text-xs font-bold whitespace-nowrap cursor-pointer"
+          data-testid="invite-phone-button"
+          @click="emit('invite-phone', scope)"
+        >
+          <span aria-hidden="true">＋</span>
+          {{ scope === 'global' ? t('globalQr.open') : t('roomQr.inviteCard') }}
+        </button>
+      </div>
+      <p v-if="scope === 'ip'" class="m-0 mt-1 min-w-0 text-[11px] sm:text-xs text-text-secondary" data-testid="ip-notice">{{ t('identity.ipNotice') }}</p>
     </div>
     <DeviceCards
       v-if="!wide && devices.length > 0"

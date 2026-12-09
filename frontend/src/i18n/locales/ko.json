@@ -814,7 +814,7 @@
     "leaveSelected": "선택한 방 나가기 ({n})",
     "cleanup": "빈 방 {n}개 정리",
     "create": "새 방 만들기",
-    "online": "지금 {n}대 접속 중",
+    "online": "다른 기기 {n}대 접속 중",
     "offline": "지금 접속한 기기 없음",
     "noOthers": "아직 다른 기기가 없어요",
     "leaveTitle": "방 {n}개를 나갈까요?",

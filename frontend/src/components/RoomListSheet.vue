@@ -12,7 +12,7 @@ import PairPeerAvatar from './PairPeerAvatar.vue'
 const { t } = useI18n()
 const props = defineProps({
   open: { type: Boolean, default: false },
-  /** [{ roomId, label, isGroup, peer, members: [{identity, online}], online: 접속 대수(나 포함, 0이면 접속 전), current: boolean, stale: 비어 있고 오래됨 }] */
+  /** [{ roomId, label, isGroup, peer, members: [{identity, online}], online: 나를 뺀 접속 기기 수, connected: 내가 방에 접속해 있는가, current: boolean, stale: 비어 있고 오래됨 }] */
   rooms: { type: Array, default: () => [] }
 })
 const emit = defineEmits(['close', 'select', 'rename', 'leave', 'create'])
@@ -50,12 +50,9 @@ function toggleSelecting() {
   confirm.value = null
 }
 function onRow(r) {
-  if (selecting.value) {
-    picked.value = picked.value.includes(r.roomId) ? picked.value.filter((id) => id !== r.roomId) : [...picked.value, r.roomId]
-    return
-  }
   emit('select', r.roomId)
 }
+const statusText = (r) => (r.online > 0 ? t('roomList.online', { n: r.online }) : r.connected ? t('group.alone') : t('roomList.offline'))
 function toggleMenu(r) {
   menuFor.value = menuFor.value === r.roomId ? null : r.roomId
   confirm.value = null
@@ -116,19 +113,32 @@ function onKeydown(event) {
         <ul class="list-none m-0 px-3 pb-2 overflow-y-auto flex-1 min-h-0" data-testid="room-list">
           <li v-for="r in rooms" :key="r.roomId" class="relative" data-testid="room-list-row">
             <div class="flex items-center gap-1">
+              <label
+                v-if="selecting"
+                class="flex-1 min-w-0 min-h-[56px] flex items-center gap-3 px-2 rounded-none hover:bg-tint cursor-pointer"
+                data-testid="room-list-row-main"
+              >
+                <input v-model="picked" type="checkbox" :value="r.roomId" class="w-5 h-5 shrink-0" data-testid="room-list-check" />
+                <PairPeerAvatar v-if="!r.isGroup" :device="r.peer" size="sm" />
+                <RoomAvatars v-else :members="r.members" size="sm" />
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-sm font-semibold" data-testid="room-list-name">{{ r.label }}</span>
+                  <span class="block text-xs text-text-secondary" data-testid="room-list-online">{{ statusText(r) }}</span>
+                </span>
+              </label>
               <button
+                v-else
                 type="button"
                 class="flex-1 min-w-0 min-h-[56px] flex items-center gap-3 px-2 text-left rounded-none bg-transparent border-0 hover:bg-tint cursor-pointer"
                 :aria-current="r.current ? 'true' : undefined"
                 data-testid="room-list-row-main"
                 @click="onRow(r)"
               >
-                <input v-if="selecting" type="checkbox" class="w-5 h-5 shrink-0" :checked="picked.includes(r.roomId)" tabindex="-1" aria-hidden="true" data-testid="room-list-check" />
                 <PairPeerAvatar v-if="!r.isGroup" :device="r.peer" size="sm" />
                 <RoomAvatars v-else :members="r.members" size="sm" />
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm" :class="r.current ? 'font-extrabold' : 'font-semibold'" data-testid="room-list-name">{{ r.label }}</span>
-                  <span class="block text-xs text-text-secondary" data-testid="room-list-online">{{ r.online > 0 ? t('roomList.online', { n: r.online }) : t('roomList.offline') }}</span>
+                  <span class="block text-xs text-text-secondary" data-testid="room-list-online">{{ statusText(r) }}</span>
                 </span>
               </button>
               <button

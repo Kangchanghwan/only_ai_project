@@ -17,7 +17,12 @@ describe('ConnectionCard 휴대폰 초대 입구 (제목 줄 오른쪽 "＋ 휴�
     const btn = w.find('[data-testid="cards-header"] [data-testid="invite-phone-button"]')
     expect(btn.exists()).toBe(true)
     expect(btn.classes()).not.toContain('hidden')
-    expect(btn.classes()).toEqual(expect.arrayContaining(['ml-auto', 'border-dashed', 'min-h-[36px]']))
+    expect(btn.classes()).toEqual(expect.arrayContaining(['ml-auto', 'border', 'h-8']))
+    expect(btn.classes()).not.toContain('border-dashed')
+    // 설명 문구는 제목 줄 아래, 버튼은 제목과 같은 줄
+    const title = w.find('[data-testid="other-count"]').element
+    expect(title.parentElement.contains(btn.element)).toBe(true)
+    expect(w.find('[data-testid="ip-notice"]').element.parentElement).toBe(w.find('[data-testid="cards-header"]').element)
     expect(btn.text()).toBe('＋ 휴대폰 초대')
     expect(w.find('[data-testid="invite-phone-card"]').exists()).toBe(false)
     expect(w.find('[data-testid="device-cards-strip"] [data-testid="invite-phone-button"]').exists()).toBe(false)

@@ -79,8 +79,8 @@ export function useGroupRooms({
       const typed = typeof customName === 'string' ? sanitizeRoomName(customName) : ''
       const name = typed || defaultName()
       await privateRooms.addRoom({ roomId: res.roomId, peer: null, roomSecret: secret, ticket: res.ticket, name })
-      // 직접 정한 이름은 방 키로 암호화해 서버에 올린다 (이 방에 나중에 들어오는 기기도 받는다)
-      if (typed) await roomNames?.renameRoom(res.roomId, typed)
+      // 이름(자동 이름 포함)은 방 키로 암호화해 서버에 올린다: 초대 링크에는 이름이 없고, 들어오는 기기는 서버에서 받는다
+      await roomNames?.renameRoom(res.roomId, name)
       safeTrack('group_create')
       await onRoomReady?.(res.roomId)
       await openInvite(res.roomId)

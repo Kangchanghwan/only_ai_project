@@ -186,7 +186,9 @@ const roomRows = computed(() => props.privateRooms.map((r) => {
     isGroup: group,
     peer: r.peer,
     members,
-    online: Array.isArray(devs) ? devs.length : 0,
+    // 나를 뺀 접속 기기 수 / 이 방에 내가 접속해 있는가
+    online: Array.isArray(devs) ? devs.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)).length : 0,
+    connected: Array.isArray(devs) && devs.length > 0,
     current,
     stale: group && !current && members.length === 0 && typeof r.createdAt === 'number' && r.createdAt > 0 && Date.now() - r.createdAt > DAY_MS
   }

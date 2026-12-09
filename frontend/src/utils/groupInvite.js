@@ -33,10 +33,9 @@ export function sanitizeRoomName(name, max = ROOM_NAME_MAX) {
  * @param {string} origin
  * @param {{roomId: string, ticket: string, secret: Uint8Array, name?: string}} p
  */
-export function buildInviteUrl(origin, { roomId, ticket, secret, name = '' }) {
+export function buildInviteUrl(origin, { roomId, ticket, secret }) {
+  // 이름(n)은 싣지 않는다: QR이 빽빽해지지 않게, 이름은 입장할 때 서버의 암호문으로 받는다. (예전 링크의 n은 읽기만 한다)
   const q = new URLSearchParams({ r: roomId, t: ticket, k: b64u(secret) })
-  const n = sanitizeRoomName(name, INVITE_NAME_MAX)
-  if (n) q.set('n', n)
   return `${origin}/${GROUP_INVITE_PREFIX}${q.toString()}`
 }
 
