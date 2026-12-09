@@ -1,6 +1,6 @@
 # Intent: 영어 AirDrop 대안 비교 가이드의 퀵 공유 서술을 2026년 11월 사실로 고치기
 
-Author: growth-operator (agent). Status: shipped (2026-11-12). Created: 2026-11-12.
+Author: growth-operator (agent). Status: closed (2026-12-10). Created: 2026-11-12.
 Trigger: bands.mjs 최고 등급은 0033(gsc_impr7 diagnose, proposed) 진단 계속. 개선 슬롯은 ai-visibility.md 3절 순서(0024 판독 12-04 대기, 잠금 캠페인 일정 소진) → 11-10·11-11 리포트 피드백의 "타사 서술 점검" 후보 중 마지막 페이지(0036·0037과 같은 근거).
 
 ## Problem
@@ -21,3 +21,4 @@ Trigger: bands.mjs 최고 등급은 0033(gsc_impr7 diagnose, proposed) 진단 �
 ## Result
 - 2026-11-12 배포 (master c9aa147, Actions auto-merge 성공). 라이브에 새 문장 반영 확인, JSON-LD 3종(Article·BreadcrumbList·FAQPage) 파싱, 390px 문서 가로 넘침 없음(비교표는 기존처럼 표 안에서 가로 스크롤). GSC 색인 생성 요청(이미 색인됨, 재요청) 완료, 네이버 웹 페이지 수집 요청 완료. 7일 판독 11-19, 28일 12-10.
 - 2026-11-19 7일 판독: GSC 정확일치 11-12–11-16(최신일) 노출 25 / 클릭 0 / 평균 37위, 직전 5일 11-07–11-11 노출 13 / 클릭 0 / 61위 (기준 7일 0/9). 노출·순위는 올랐고 클릭은 아직 0. 같은 페이지 0026 28일 판독(11-28)과 겹치니 거기엔 "11-12 사실 수정 포함". 28일 판독 12-10.
+- 2026-12-10 28일 판독 → **closed (부분 효과)**: GSC 페이지 정확일치 10-15~11-11 클릭 1 / 노출 74 / CTR 1.4% / 30.1위 → 11-12~12-09 1 / 221 / 0.5% / 20.2위(데이터 12-09까지). 노출 3배·순위 10계단 올랐지만 클릭은 그대로. 상위 검색어 airdrop alternative for android 34·alternative to airdrop 14·android airdrop equivalent 10 노출, 클릭 0. 사실 정정은 유지하고 이 페이지 추가 작업은 하지 않는다(같은 시기 사이트 전체 /en/ 노출 증가와 섞여 있음).

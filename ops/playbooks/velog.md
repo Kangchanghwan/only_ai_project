@@ -29,6 +29,7 @@
 - (발행 2026-11-19, e2ee 캠페인 편, owner 승인 초안) 그림 4개로 방 열쇠 넘기기: 브라우저에서 SPAKE2(RFC 9382) 구현기: https://velog.io/@ch_kang/그림-4개로-방-열쇠-넘기기-브라우저에서-SPAKE2RFC-9382-구현기-온라인-클립보드-개발기 / DEV.to https://dev.to/kangchanghwan/passing-a-room-key-with-4-pictures-implementing-spake2-rfc-9382-in-the-browser-ah9
 
 - (발행 2026-12-03, 12월 새 기능 편) 화면 없는 리눅스 터미널에서 브라우저 방으로: 웹 코드를 그대로 번들한 CLI와 MCP 서버: https://velog.io/@ch_kang/화면-없는-리눅스-터미널에서-브라우저-방으로-웹-코드를-그대로-번들한-CLI와-MCP-서버-온라인-클립보드-개발기 / DEV.to https://dev.to/kangchanghwan/from-a-headless-linux-server-to-a-browser-room-a-terminal-cli-and-mcp-server-bundled-from-my-web-39ep
+- (발행 2026-12-10, 실제 장애 편) Cloudflare R2 직접 접속이 막혔을 때 presigned URL 폴백 만들기 (ERR_SSL_PROTOCOL_ERROR): PR #180·#181·#182, 12-08 차단망 사건: https://velog.io/@ch_kang/Cloudflare-R2-직접-접속이-막혔을-때-presigned-URL-폴백-만들기-ERRSSLPROTOCOLERROR-온라인-클립보드-개발기 / DEV.to https://dev.to/kangchanghwan/when-cloudflare-r2-is-blocked-on-a-network-building-a-fallback-for-presigned-urls-3g85
 
 
 ## 작성과 발행
