@@ -25,7 +25,7 @@ describe('ShareScopeTabs (늘 보이는 방 탭 바)', () => {
     expect(t).toHaveLength(4)
     expect(t[2].find('[data-testid="animal-avatar"]').exists()).toBe(true)
     expect(t[3].text()).toBe('우리 방')
-    expect(t[3].find('[data-testid="group-tab-icon"]').exists()).toBe(true)
+    expect(t[3].find('[data-testid="group-tab-avatars"]').exists()).toBe(true)
   })
 
   it('활성 탭만 aria-selected + 굵은 ink 글씨와 ink 밑줄', () => {
@@ -229,5 +229,33 @@ describe('ShareScopeTabs 잠금 표시', () => {
     expect(w.find('[data-testid="scope-option-ip"] [data-testid="scope-lock-ip"]').exists()).toBe(true)
     l.resetLockState()
     w.unmount()
+  })
+
+  describe('방 목록 버튼과 상대 기기 아바타', () => {
+    const idn = (n) => ({ adj: n, animal: n })
+    it('방이 있으면 "＋ 방" 대신 "방 N ▾"가 나오고 누르면 rooms-open', async () => {
+      const w = mount(ShareScopeTabs, { ...opts, props: { scope: 'ip', groupCreate: true, privateRooms: [grp(), one()] } })
+      expect(w.find('[data-testid="group-create"]').exists()).toBe(false)
+      const btn = w.find('[data-testid="room-list-open"]')
+      expect(btn.text()).toContain('방 2개')
+      expect(btn.attributes('role')).toBeUndefined()
+      await btn.trigger('click')
+      expect(w.emitted('rooms-open')).toHaveLength(1)
+    })
+    it('방 탭 이름 앞에 나를 뺀 구성원 아바타를 최대 2개 겹쳐 보이고 넘치면 +N, 아무도 없으면 흐린 빈 동그라미', () => {
+      const w = mount(ShareScopeTabs, { ...opts, props: { scope: 'ip', privateRooms: [grp(G, 'A'), grp('prv-g-' + 'cd34'.repeat(6), 'B')], roomMembers: {
+        [G]: [{ identity: idn(1), online: true }, { identity: idn(2), online: true }, { identity: idn(3), online: false }, { identity: idn(4), online: false }]
+      } } })
+      const [a, b] = tabs(w).slice(2)
+      expect(a.findAll('[data-testid="room-avatar"]')).toHaveLength(2)
+      expect(a.find('[data-testid="room-avatars-more"]').text()).toBe('+2')
+      expect(b.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
+    })
+    it('접속하지 않은 구성원은 흐리게(data-online=false) 보인다', () => {
+      const w = mount(ShareScopeTabs, { ...opts, props: { scope: 'ip', privateRooms: [grp()], roomMembers: { [G]: [{ identity: idn(1), online: false }] } } })
+      const av = tabs(w)[2].find('[data-testid="room-avatar"]')
+      expect(av.attributes('data-online')).toBe('false')
+      expect(av.classes()).toContain('opacity-50')
+    })
   })
 })

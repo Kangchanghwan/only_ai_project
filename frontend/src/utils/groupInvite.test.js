@@ -39,12 +39,13 @@ describe('그룹 방 초대 링크', () => {
     expect(parseInvite(hashOf(url)).name).toBe('')
   })
 
-  it('이름은 제어문자 제거·trim·20자 제한', () => {
+  it('이름은 제어문자 제거·trim·30자 제한 (초대 링크에는 20자까지만 싣는다)', () => {
     expect(sanitizeRoomName('  a\u0000b\nc\u202e  ')).toBe('abc')
-    expect(sanitizeRoomName('가'.repeat(30))).toBe('가'.repeat(20))
+    expect(sanitizeRoomName('가'.repeat(40))).toBe('가'.repeat(30))
+    expect(sanitizeRoomName('가'.repeat(40), 20)).toBe('가'.repeat(20))
     expect(sanitizeRoomName('\n\t ')).toBe('')
     const p = parseInvite(`${GROUP_INVITE_PREFIX}r=${ROOM}&t=${TICKET}&k=${b64u(secret())}&n=${encodeURIComponent('x\u0007y' + 'z'.repeat(40))}`)
-    expect(p.name).toBe('xy' + 'z'.repeat(18))
+    expect(p.name).toBe('xy' + 'z'.repeat(28))
   })
 
   const base = () => ({ r: ROOM, t: TICKET, k: b64u(secret()) })

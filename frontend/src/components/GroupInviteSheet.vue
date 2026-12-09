@@ -99,13 +99,13 @@ function onKeydown(event) {
           <img
             v-if="sheet.qrDataUrl"
             :src="sheet.qrDataUrl"
-            width="224"
-            height="224"
+            width="280"
+            height="280"
             alt="QR"
-            class="rounded-none bg-white"
+            class="rounded-none bg-white w-[min(70vw,280px)] h-auto aspect-square"
             data-testid="group-invite-qr"
           />
-          <div v-else class="w-56 h-56 rounded-none bg-background animate-pulse" aria-hidden="true" data-testid="group-invite-loading"></div>
+          <div v-else class="w-[min(70vw,280px)] aspect-square rounded-none bg-background animate-pulse" aria-hidden="true" data-testid="group-invite-loading"></div>
         </div>
         <p
           v-else

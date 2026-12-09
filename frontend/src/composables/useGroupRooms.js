@@ -31,6 +31,8 @@ export function useGroupRooms({
   getMyName = () => '', waitRegistered = async () => true,
   getOrigin = () => window.location.origin, onRoomReady, onAlreadyIn,
   getCodeSocket = () => null, isMobile = false,
+  // 방 이름 공유(useRoomNames): 만들 때 입력한 이름 올리기, 들어올 때 서버의 이름 받기
+  roomNames = null,
   // 초대 시트가 열린 방에 새 기기가 들어오면 알리고 시트를 닫는다 (기기 목록·내 소켓 ID·보여 줄 이름)
   getRoomDevices = () => null, getMySocketId = () => null, describeDevice = () => '',
   // 그림 코드 모듈(과 SPAKE2)은 그림 탭이나 "그림으로 들어가기"를 열 때만 내려받는다
@@ -63,8 +65,8 @@ export function useGroupRooms({
     return sanitizeRoomName(t('group.defaultName', { name: getMyName() || t('pair.unknownDevice') }))
   }
 
-  /** "＋ 방" 버튼 */
-  async function createRoom() {
+  /** "＋ 방" 버튼. customName을 비우면 자동 이름 */
+  async function createRoom(customName = '') {
     if (creating.value) return null
     creating.value = true
     try {
@@ -74,8 +76,11 @@ export function useGroupRooms({
         notify.showError(res?.code === 'TOO_MANY_ROOMS' ? t('group.tooMany') : t('group.failed'))
         return null
       }
-      const name = defaultName()
+      const typed = typeof customName === 'string' ? sanitizeRoomName(customName) : ''
+      const name = typed || defaultName()
       await privateRooms.addRoom({ roomId: res.roomId, peer: null, roomSecret: secret, ticket: res.ticket, name })
+      // 직접 정한 이름은 방 키로 암호화해 서버에 올린다 (이 방에 나중에 들어오는 기기도 받는다)
+      if (typed) await roomNames?.renameRoom(res.roomId, typed)
       safeTrack('group_create')
       await onRoomReady?.(res.roomId)
       await openInvite(res.roomId)
@@ -244,9 +249,9 @@ export function useGroupRooms({
   // === "＋ 방" 선택 시트 / 그림으로 들어가기 ===
   function openChoice() { choiceSheet.value = true }
   function closeChoice() { choiceSheet.value = false }
-  async function createFromChoice() {
+  async function createFromChoice(customName = '') {
     choiceSheet.value = false
-    return createRoom()
+    return createRoom(customName)
   }
   async function openEnter() {
     choiceSheet.value = false
@@ -388,6 +393,8 @@ export function useGroupRooms({
         return 'expired'
       }
       await privateRooms.addRoom({ roomId: p.roomId, peer: null, roomSecret: p.secret, ticket: entry.ticket, name: p.name })
+      // 방에 이미 새 이름이 있으면(초대 링크의 이름보다 최신) 받아 온다
+      try { await roomNames?.syncEntry(entry) } catch { /* 이름은 못 받아도 입장은 계속 */ }
       notify.showSuccess(t('group.joined', { name: shownName(p.roomId, p.name) }))
       return 'joined'
     } catch (e) {

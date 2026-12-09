@@ -9,6 +9,7 @@ import { isValidEncMeta, isValidFolderId, registerFolderOwner, markFolderOffline
 import { issueRoomTokens, getRoomTokenTtlSec } from '../utils/roomToken';
 import { PairSessionManager, PairSession } from '../managers/PairSessionManager';
 import { hasPrivateRoomPrefix, newGroupRoomId, isPrivateRoomId, isGroupRoomId } from '../utils/privateRoom';
+import { getRoomName, setRoomName, isValidEncName } from '../utils/roomNameStore';
 import { issueTicket, verifyTicket, getPrivateInviteTtlSec } from '../utils/privateTicket';
 import { TokenBucket } from '../utils/tokenBucket';
 import { TextQueue, QueuedText, getTextQueue, toPublicText } from '../utils/textQueue';
@@ -305,6 +306,8 @@ const enterPrivateRoom = (socket: ExtendedSocket, io: Server, roomManager: RoomM
         roomToken: issueRoomTokens([roomId])[roomId],
         roomTokenTtlSec: getRoomTokenTtlSec(),
         devices: roomManager.getRoomUsers(roomId),
+        // 방 이름 암호문(있을 때만): 늦게 들어온 기기도 받는다. 서버는 평문을 모른다
+        ...(getRoomName(roomId) ? { name: getRoomName(roomId) } : {}),
     };
 };
 
@@ -493,6 +496,22 @@ const setupPairHandlers = (socket: ExtendedSocket, io: Server, roomManager: Room
             reply(ack, { ok: true, ticket: issueTicket(roomId, nowSec, ttl), expiresAt: (nowSec + ttl) * 1000 });
         } catch (error) {
             logger.error(`private:invite 처리 에러 [${socket.id}]:`, error);
+        }
+    });
+
+    // 방 이름 바꾸기: 클라이언트가 방 키로 암호화한 이름만 받아 보관하고 방 구성원에게 그대로 전한다
+    socket.on('private:rename', (payload: unknown, ack?: Ack) => {
+        try {
+            if (!pairAllowed(socket, ack)) return;
+            const p = (payload && typeof payload === 'object' ? payload : {}) as { roomId?: unknown; enc?: unknown; at?: unknown };
+            if (!isPrivateRoomId(p.roomId) || !getPrivateRooms(socket).includes(p.roomId)) return reply(ack, { ok: false, code: 'NOT_MEMBER' });
+            if (!isValidEncName(p.enc)) return reply(ack, { ok: false, code: 'INVALID_PAYLOAD' });
+            const saved = setRoomName(p.roomId, p.enc, p.at);
+            if (!saved) return reply(ack, { ok: true, stale: true });
+            io.to(p.roomId).emit('room-name', { roomId: p.roomId, name: saved });
+            reply(ack, { ok: true, at: saved.at });
+        } catch (error) {
+            logger.error(`private:rename 처리 에러 [${socket.id}]:`, error);
         }
     });
 

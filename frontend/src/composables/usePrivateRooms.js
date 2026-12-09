@@ -6,6 +6,9 @@ import { createPrivateRoomStore, createMemoryPrivateRoomStore, ROOM_TTL_MS } fro
 import { isGroupRoomId } from '../utils/groupRoom.js'
 import { sanitizeRoomName } from '../utils/groupInvite.js'
 
+/** 방 이름 암호문(서버로 오가는 값): { v:1, iv, ct } */
+const isEnc = (e) => !!e && e.v === 1 && typeof e.iv === 'string' && typeof e.ct === 'string'
+
 export { createMemoryPrivateRoomStore }
 
 /** 상대 상태: online 접속 중 | offline 오프라인 | connecting 연결 중 | left 상대가 연결을 끊음 */
@@ -46,9 +49,9 @@ async function addRoom({ roomId, peer = null, roomSecret, ticket = null, name = 
   useLockState().rememberKey(salt, encKey, verifier)
   const group = isGroupRoomId(roomId)
   const roomName = group ? sanitizeRoomName(name) : ''
-  const rec = { roomId, peer, ...(group ? { name: roomName } : {}), ticket, status: 'online', lock: { salt, encKey, vh, hashKey } }
-  put(rec)
   const now = Date.now()
+  const rec = { roomId, peer, createdAt: now, ...(group ? { name: roomName, nameAt: 0, nameEnc: null } : {}), ticket, status: 'online', lock: { salt, encKey, vh, hashKey } }
+  put(rec)
   await safe(() => privateRoomStore.save({
     roomId, ticket, secretKey, peer: plain(peer), createdAt: now, lastUsedAt: now, expiresAt: now + ROOM_TTL_MS,
     // 그룹 방만: 나중에 초대 QR을 만들 수 있도록 원본 비밀과 이름을 보관 (복사본: 호출자 버퍼와 분리)
@@ -75,7 +78,8 @@ function hydrate(force = false) {
           const rec = {
             roomId: r.roomId,
             peer: group ? null : r.peer || {},
-            ...(group ? { name: typeof r.name === 'string' ? r.name : '' } : {}),
+            createdAt: typeof r.createdAt === 'number' ? r.createdAt : 0,
+            ...(group ? { name: typeof r.name === 'string' ? r.name : '', nameAt: typeof r.nameAt === 'number' ? r.nameAt : 0, nameEnc: isEnc(r.nameEnc) ? r.nameEnc : null } : {}),
             ticket: r.ticket || null,
             status: 'connecting',
             lock: { salt, encKey, vh, hashKey }
@@ -90,6 +94,27 @@ function hydrate(force = false) {
     })()
   }
   return hydrating
+}
+
+/**
+ * 그룹 방 이름 바꾸기(화면 + 이 기기 저장소). at은 서버가 매긴 수정 시각이며, 더 오래된 값은 무시한다.
+ * @returns {boolean} 반영했는가
+ */
+function setName(roomId, name, at = 0, enc = null) {
+  const r = find(roomId)
+  if (!r || !isGroupRoomId(roomId)) return false
+  const clean = sanitizeRoomName(name)
+  if (!clean) return false
+  if (at && r.nameAt && at <= r.nameAt) return false
+  r.name = clean
+  r.nameAt = at || r.nameAt || 0
+  if (isEnc(enc)) r.nameEnc = { v: 1, iv: enc.iv, ct: enc.ct }
+  const fields = { name: clean, nameAt: r.nameAt, nameEnc: r.nameEnc ? plain(r.nameEnc) : null }
+  safe(async () => {
+    const rec = typeof privateRoomStore.get === 'function' ? await privateRoomStore.get(roomId) : (await privateRoomStore.load()).find((x) => x.roomId === roomId)
+    if (rec) await privateRoomStore.save({ ...rec, ...fields })
+  })
+  return true
 }
 
 function removeRoom(roomId) {
@@ -154,7 +179,7 @@ function resetPrivateRooms() {
 
 export function usePrivateRooms() {
   return {
-    rooms, addRoom, hydrate, removeRoom, has, lockFor, peerFor, setStatus, setPeer, setTicket, inviteSecretFor,
+    rooms, addRoom, hydrate, removeRoom, setName, has, lockFor, peerFor, setStatus, setPeer, setTicket, inviteSecretFor,
     encryptFor, decryptFor, setStore, resetPrivateRooms
   }
 }

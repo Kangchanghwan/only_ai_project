@@ -803,5 +803,31 @@
   },
   "sign": {
     "open": "हस्ताक्षर बनाएँ"
+  },
+  "roomList": {
+    "open": "{n} rooms",
+    "title": "My rooms",
+    "select": "Select",
+    "selectDone": "Done selecting",
+    "rename": "Rename",
+    "leave": "Leave",
+    "leaveSelected": "Leave selected rooms ({n})",
+    "cleanup": "Clear {n} empty rooms",
+    "create": "New room",
+    "online": "{n} devices online now",
+    "offline": "No devices online now",
+    "noOthers": "No other devices yet",
+    "leaveTitle": "Leave {n} room(s)?",
+    "cleanupTitle": "Clear {n} empty room(s)?",
+    "cleanupBody": "These rooms are over a day old and have no other devices. They are removed from this device only",
+    "renameTitle": "Rename room",
+    "nameLabel": "Room name",
+    "renameHint": "The name changes on every device in the room. It is locked with the room key in transit. Up to {max} characters",
+    "save": "Save",
+    "renameFailed": "Could not rename the room. Please try again",
+    "renamed": "Room renamed",
+    "addNameLabel": "Room name (leave empty for an automatic name)",
+    "addNamePlaceholder": "e.g. Home computer",
+    "invitePhone": "Invite phone"
   }
 }

@@ -803,5 +803,31 @@
   },
   "sign": {
     "open": "사인 그리기"
+  },
+  "roomList": {
+    "open": "방 {n}개",
+    "title": "내 방",
+    "select": "선택",
+    "selectDone": "선택 끝내기",
+    "rename": "이름 바꾸기",
+    "leave": "나가기",
+    "leaveSelected": "선택한 방 나가기 ({n})",
+    "cleanup": "빈 방 {n}개 정리",
+    "create": "새 방 만들기",
+    "online": "지금 {n}대 접속 중",
+    "offline": "지금 접속한 기기 없음",
+    "noOthers": "아직 다른 기기가 없어요",
+    "leaveTitle": "방 {n}개를 나갈까요?",
+    "cleanupTitle": "빈 방 {n}개를 정리할까요?",
+    "cleanupBody": "만든 지 하루가 지났고 다른 기기가 없는 방이에요. 이 기기에서만 방을 지워요",
+    "renameTitle": "방 이름 바꾸기",
+    "nameLabel": "방 이름",
+    "renameHint": "방에 있는 모든 기기에서 이름이 바뀌어요. 이름은 방 암호로 잠겨서 전달돼요. 최대 {max}자",
+    "save": "저장",
+    "renameFailed": "이름을 바꾸지 못했어요. 다시 시도해 주세요",
+    "renamed": "방 이름을 바꿨어요",
+    "addNameLabel": "방 이름 (비우면 자동으로 정해요)",
+    "addNamePlaceholder": "예: 우리 집 컴퓨터",
+    "invitePhone": "휴대폰 초대"
   }
 }

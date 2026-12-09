@@ -5,14 +5,14 @@ import { animalSrc, animalBg } from '../utils/identity'
 const props = defineProps({
   /** {adj, animal, suffix?} */
   identity: { type: Object, required: true },
-  /** 'sm' 32px / 'md' 40px */
+  /** 'xs' 20px / 'sm' 32px / 'md' 40px */
   size: { type: String, default: 'sm' },
   /** 나간 기기: 회색 처리 */
   gray: { type: Boolean, default: false }
 })
 
 const src = computed(() => animalSrc(props.identity?.animal))
-const boxClass = computed(() => (props.size === 'md' ? 'w-10 h-10' : 'w-8 h-8'))
+const boxClass = computed(() => (props.size === 'md' ? 'w-10 h-10' : props.size === 'xs' ? 'w-5 h-5' : 'w-8 h-8'))
 </script>
 
 <template>

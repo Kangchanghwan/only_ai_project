@@ -41,9 +41,12 @@ describe('RoomScreen 그룹 방', () => {
     expect(w.find('[data-testid="pair-reinvite"]').exists()).toBe(false)
   })
 
-  it('"＋ 방"(탭)과 초대 버튼(Strip)과 빈 방 안내(ConnectionCard)가 이벤트로 올라간다', async () => {
+  it('"방 N ▾" 시트의 새 방 만들기와 초대 버튼(Strip)과 빈 방 안내(ConnectionCard)가 이벤트로 올라간다', async () => {
     const w = mountWith({ privateRooms: room(), privateDevices: { [G]: [me, other] } })
-    await w.find('[data-testid="group-create"]').trigger('click')
+    // 방이 있으면 탭 줄 끝은 "방 N ▾": 시트를 열고 맨 아래 "새 방 만들기"를 누른다
+    await w.find('[data-testid="room-list-open"]').trigger('click')
+    document.body.querySelector('[data-testid="room-list-create"]').click()
+    await w.vm.$nextTick()
     await w.find('[data-testid="cc-create"]').trigger('click')
     await w.find('[data-testid="group-invite"]').trigger('click')
     // "＋ 방"은 선택 시트를 여는 group-add, 빈 방 안내의 방 만들기는 그대로 group-create

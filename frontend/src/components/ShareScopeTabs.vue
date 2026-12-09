@@ -3,6 +3,7 @@ import { roomDisplayName } from '../utils/roomDisplayName'
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PairPeerAvatar from './PairPeerAvatar.vue'
+import RoomAvatars from './RoomAvatars.vue'
 import { privateRoomIdOfScope, scopeForPrivateRoom } from '../composables/useShareScope'
 import { isValidIdentity, identityName } from '../utils/identity'
 import { isGroupRoomId } from '../utils/groupRoom'
@@ -26,14 +27,19 @@ const props = defineProps({
     type: String,
     default: null
   },
-  /** 탭 줄 끝에 "＋ 방"(그룹 방 만들기) 버튼을 보인다 */
+  /** 탭 줄 끝에 방 버튼을 보인다: 방이 없으면 "＋ 방"(만들기), 있으면 "방 N ▾"(방 목록 시트) */
   groupCreate: {
     type: Boolean,
     default: false
+  },
+  /** 방마다 나를 뺀 구성원 { [roomId]: [{identity, online}] } (그룹 방 탭 앞 아바타) */
+  roomMembers: {
+    type: Object,
+    default: () => ({})
   }
 })
 
-const emit = defineEmits(['select', 'group-create'])
+const emit = defineEmits(['select', 'group-create', 'rooms-open'])
 
 const activeRoomId = computed(() => privateRoomIdOfScope(props.scope))
 
@@ -169,7 +175,8 @@ const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink'
         <svg v-if="lockState.isLocked('global')" class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="scope-lock-global"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span v-if="lockState.isLocked('global')" class="sr-only">{{ t('lock.chipOn') }}</span>
         <span class="truncate">{{ t('shareScope.global') }}</span>
       </button>
-    <div class="relative flex min-w-0 flex-initial max-sm:basis-full">
+    <div class="flex min-w-0 flex-initial max-sm:basis-full">
+    <div class="relative flex min-w-0 flex-1 sm:flex-initial">
     <div
       ref="bar"
       class="flex flex-nowrap min-w-0 overflow-x-auto -mb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -189,9 +196,7 @@ const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink'
         @click="emit('select', scopeForPrivateRoom(room.roomId))"
       >
         <span v-if="!isGroup(room)" class="shrink-0 w-2 h-2 bg-scope-private" aria-hidden="true" data-testid="scope-mark-private"></span>
-        <svg v-if="isGroup(room)" class="shrink-0 text-scope-private" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="group-tab-icon">
-          <circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17" cy="9" r="2.5" /><path d="M17.5 14.2c2.4.3 4 2.1 4 4.8" />
-        </svg>
+        <RoomAvatars v-if="isGroup(room)" :members="roomMembers[room.roomId] || []" size="xs" data-testid="group-tab-avatars" />
         <PairPeerAvatar v-else :device="room.peer" size="sm" />
         <span class="truncate" :data-testid="isGroup(room) ? 'group-tab-name' : undefined">{{ roomLabel(room) }}</span>
         <span v-if="highlightRoomId === room.roomId" class="shrink-0 w-2 h-2 rounded-full bg-scope-private" data-testid="tab-highlight" aria-hidden="true"></span>
@@ -209,6 +214,31 @@ const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink'
         aria-hidden="true"
         data-testid="tabs-fade-right"
       ></span>
+    </div>
+    <button
+      v-if="groupCreate && privateRooms.length > 0"
+      type="button"
+      class="shrink-0 min-h-[44px] touch-manipulation inline-flex items-center gap-1 px-3 rounded-none bg-transparent border-0 text-sm font-semibold text-text-primary hover:bg-tint cursor-pointer whitespace-nowrap"
+      :aria-label="t('roomList.title')"
+      :title="t('roomList.title')"
+      data-testid="room-list-open"
+      @click="emit('rooms-open')"
+    >
+      <span>{{ t('roomList.open', { n: privateRooms.length }) }}</span>
+      <span aria-hidden="true">▾</span>
+    </button>
+    <button
+      v-else-if="groupCreate"
+      type="button"
+      class="shrink-0 min-h-[44px] touch-manipulation inline-flex items-center gap-1 px-3 rounded-none bg-transparent border-0 text-sm font-semibold text-text-primary hover:bg-tint cursor-pointer whitespace-nowrap"
+      :aria-label="t('group.create')"
+      :title="t('group.create')"
+      data-testid="group-create"
+      @click="emit('group-create')"
+    >
+      <span aria-hidden="true">＋</span>
+      <span aria-hidden="true">{{ t('group.createShort') }}</span>
+    </button>
     </div>
     </div>
     <button
@@ -228,17 +258,5 @@ const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink'
       data-testid="tabs-more-right"
       @click="showNextHidden"
     ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-hidden="true">+{{ hiddenRight }}</span></button>
-    <button
-      v-if="groupCreate"
-      type="button"
-      class="shrink-0 min-h-[44px] touch-manipulation inline-flex items-center gap-1 px-3 rounded-none bg-transparent border-0 text-sm font-semibold text-text-primary hover:bg-tint cursor-pointer whitespace-nowrap"
-      :aria-label="t('group.create')"
-      :title="t('group.create')"
-      data-testid="group-create"
-      @click="emit('group-create')"
-    >
-      <span aria-hidden="true">＋</span>
-      <span aria-hidden="true">{{ t('group.createShort') }}</span>
-    </button>
   </div>
 </template>

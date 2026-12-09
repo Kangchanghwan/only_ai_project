@@ -12,17 +12,20 @@ import { b64u, fromB64u } from './lockCrypto.js'
 import { isGroupRoomId } from './groupRoom.js'
 
 export const GROUP_INVITE_PREFIX = '#/pv?'
+/** 초대 링크에 싣는 이름 길이(QR이 커지지 않게 짧게) */
 export const INVITE_NAME_MAX = 20
+/** 방 이름 최대 길이(글자 수) */
+export const ROOM_NAME_MAX = 30
 const TICKET_MAX = 200
 const B64U_32 = /^[A-Za-z0-9_-]{43}$/
 // 제어문자(C0·DEL·C1), 줄바꿈 계열 구분자, 글자 방향을 바꾸는 문자(이름이 다른 글자 위로 뒤집혀 보이는 것을 막는다)
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/g
 
-/** 방 이름 정리: 제어문자 제거 → trim → 20자(코드포인트 기준)까지 */
-export function sanitizeRoomName(name) {
+/** 방 이름 정리: 제어문자 제거 → 앞뒤 공백 제거 → 30자(코드포인트 기준)까지 */
+export function sanitizeRoomName(name, max = ROOM_NAME_MAX) {
   const cleaned = String(name ?? '').replace(CONTROL_CHARS, '').trim()
-  return Array.from(cleaned).slice(0, INVITE_NAME_MAX).join('').trim()
+  return Array.from(cleaned).slice(0, max).join('').trim()
 }
 
 /**
@@ -32,7 +35,7 @@ export function sanitizeRoomName(name) {
  */
 export function buildInviteUrl(origin, { roomId, ticket, secret, name = '' }) {
   const q = new URLSearchParams({ r: roomId, t: ticket, k: b64u(secret) })
-  const n = sanitizeRoomName(name)
+  const n = sanitizeRoomName(name, INVITE_NAME_MAX)
   if (n) q.set('n', n)
   return `${origin}/${GROUP_INVITE_PREFIX}${q.toString()}`
 }

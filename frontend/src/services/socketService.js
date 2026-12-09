@@ -600,6 +600,19 @@ class SocketService {
     return this.emitWithAck(event, payload)
   }
 
+  /**
+   * 방 이름(방 키로 암호화한 암호문)을 서버에 올린다. 서버는 암호문만 보관하고 방 구성원에게 전한다.
+   * @param {string} roomId
+   * @param {{v:1, iv:string, ct:string}} enc
+   * @param {number} [at] 다시 올리는 경우 원래 수정 시각
+   * @returns {Promise<{ok: boolean, at?: number, stale?: boolean, code?: string}>}
+   */
+  async renameRoom(roomId, enc, at) {
+    const res = await this.emitWithAck('private:rename', { roomId, enc, ...(typeof at === 'number' ? { at } : {}) })
+    if (!res || res.ok === false) return { ok: false, code: res?.code || 'FAILED' }
+    return { ok: true, at: res.at, stale: res.stale === true }
+  }
+
   /** 1:1 연결 끊기 */
   leavePrivate(roomId) {
     return this.emitWithAck('private:leave', { roomId })
@@ -668,7 +681,7 @@ class SocketService {
     this._mergePairToken(entry)
     const devices = Array.isArray(entry.devices) ? entry.devices : []
     this.privateRoomDevices.value = { ...this.privateRoomDevices.value, [entry.roomId]: devices }
-    return { roomId: entry.roomId, ticket: entry.ticket, devices }
+    return { roomId: entry.roomId, ticket: entry.ticket, devices, ...(entry.name ? { name: entry.name } : {}) }
   }
 
   /** pairing.js에 주입할 소켓 어댑터 */

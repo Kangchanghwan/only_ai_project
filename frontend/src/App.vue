@@ -22,6 +22,7 @@ import { usePrivateRooms } from './composables/usePrivateRooms'
 import { checkReturn as checkReturnVisit } from './utils/activationMetrics'
 import { usePairFlow } from './composables/usePairFlow'
 import { useGroupRooms } from './composables/useGroupRooms'
+import { useRoomNames } from './composables/useRoomNames'
 import { useSeoMeta } from './composables/useSeoMeta'
 import { usePublicShareGuard } from './composables/usePublicShareGuard'
 import { useLockState } from './composables/useLockState'
@@ -229,8 +230,21 @@ async function waitSocketRegistered() {
   return false
 }
 const isMobile = /iPhone|iPad|iPod|Android|Mobi/i.test(typeof navigator !== 'undefined' ? navigator.userAgent || '' : '')
+// 방 이름 바꾸기(방 전원 공유): 방 키로 암호화해 서버를 거쳐 전한다. 서버가 보내는 새 이름은 복호화에 실패하면 무시한다
+const roomNames = useRoomNames({ privateRooms, socket })
+socketService.onPair?.('room-name', (p) => { if (p && typeof p.roomId === 'string') roomNames.applyRemote(p.roomId, p.name) })
+async function handleRenameRoom({ roomId, name }) {
+  const result = await roomNames.renameRoom(roomId, name)
+  if (result === 'ok') notification.showSuccess(t('roomList.renamed'))
+  else notification.showError(t('roomList.renameFailed'))
+}
+async function handleLeaveRooms(ids) {
+  for (const id of ids) await handlePrivateLeave(id)
+}
+
 const groupRooms = useGroupRooms({
   privateRooms,
+  roomNames,
   socket,
   notify: notification,
   track: trackEvent,
@@ -335,6 +349,7 @@ async function doRejoinPrivateRooms() {
   for (const entry of res.rooms || []) {
     if (!privateRooms.has(entry.roomId)) continue
     privateRooms.setTicket(entry.roomId, entry.ticket)
+    roomNames.syncEntry(entry).catch(() => {})
     const devs = Array.isArray(entry.devices) ? entry.devices : []
     const peerDev = devs.find((d) => d.socketId !== me) || null
     if (isGroupRoomId(entry.roomId)) {
@@ -1829,6 +1844,8 @@ onUnmounted(() => {
         :pair-incoming="pairFlow.incoming.value"
         @pair-confirm="pairFlow.confirmInvite"
         @leave-private="handlePrivateLeave"
+        @leave-rooms="handleLeaveRooms"
+        @rename-room="handleRenameRoom"
         @group-create="groupRooms.createRoom"
         @group-add="groupRooms.openChoice"
         @code-enter="groupRooms.openEnter"

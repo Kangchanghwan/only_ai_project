@@ -5,6 +5,7 @@
 import { ref, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
+import { sanitizeRoomName, ROOM_NAME_MAX } from '../utils/groupInvite'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -14,16 +15,23 @@ const emit = defineEmits(['close', 'create', 'enter'])
 
 const root = ref(null)
 const createBtn = ref(null)
+const roomName = ref('')
 
 watch(
   () => props.open,
   async (v) => {
     if (!v) return
+    roomName.value = ''
     await nextTick()
     createBtn.value?.focus()
   },
   { immediate: true, flush: 'post' }
 )
+
+/** 이름을 비우면 빈 문자열: 기존 자동 이름이 쓰인다 */
+function create() {
+  emit('create', sanitizeRoomName(roomName.value))
+}
 
 function onKeydown(event) {
   if (event.key === 'Escape') { event.preventDefault(); emit('close'); return }
@@ -48,13 +56,25 @@ function onKeydown(event) {
         @keydown="onKeydown"
       >
         <h2 id="room-add-title" class="text-base font-semibold m-0">{{ t('code.addTitle') }}</h2>
+        <label class="block mt-4 text-xs font-semibold text-text-secondary" for="room-add-name">{{ t('roomList.addNameLabel') }}</label>
+        <input
+          id="room-add-name"
+          v-model="roomName"
+          type="text"
+          :maxlength="ROOM_NAME_MAX"
+          :placeholder="t('roomList.addNamePlaceholder')"
+          autocomplete="off"
+          class="mt-1 w-full min-h-[44px] px-3 rounded-none border-2 border-ink bg-background text-text-primary text-base"
+          data-testid="room-add-name"
+          @keydown.enter.prevent="create"
+        />
         <div class="mt-4 flex flex-col gap-3">
           <button
             ref="createBtn"
             type="button"
             class="w-full min-h-[72px] px-4 py-3 rounded-none border border-scope-private bg-scope-private/10 text-left"
             data-testid="room-add-create"
-            @click="emit('create')"
+            @click="create"
           >
             <span class="block text-base font-semibold text-scope-private">{{ t('code.addCreateTitle') }}</span>
             <span class="block mt-1 text-xs text-text-secondary leading-snug">{{ t('code.addCreateDesc') }}</span>

@@ -55,6 +55,7 @@ export function useSocket() {
     leavePrivate: socketService.leavePrivate.bind(socketService),
     joinPrivate: socketService.joinPrivate.bind(socketService),
     createPrivate: socketService.createPrivate.bind(socketService),
+    renameRoom: socketService.renameRoom.bind(socketService),
     invitePrivate: socketService.invitePrivate.bind(socketService),
     getSelfSender: socketService.getSelfSender.bind(socketService),
 

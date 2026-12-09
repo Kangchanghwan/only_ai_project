@@ -67,9 +67,9 @@ describe('usePrivateRooms 그룹 방', () => {
     expect(await pr.inviteSecretFor(ONE)).toBeNull()
   })
 
-  it('방 이름은 정리해서 저장한다(제어문자 제거, 20자)', async () => {
+  it('방 이름은 정리해서 저장한다(제어문자 제거, 30자)', async () => {
     const rec = await pr.addRoom({ roomId: G, roomSecret: newRoomSecret(), name: 'a\u0000' + 'b'.repeat(40) })
-    expect(rec.name).toBe('a' + 'b'.repeat(19))
+    expect(rec.name).toBe('a' + 'b'.repeat(29))
   })
 
   it('같은 비밀로 두 "기기"가 같은 vh(잠금 규격)를 얻고 서로의 텍스트를 풀 수 있다', async () => {
@@ -107,5 +107,20 @@ describe('usePrivateRooms 그룹 방', () => {
     await s.save({ roomId: G, ticket: 't', inviteSecret: new Uint8Array(32), expiresAt: Date.now() + 1000 })
     expect((await s.get(G)).roomId).toBe(G)
     expect(await s.get('nope')).toBeNull()
+  })
+})
+
+describe('usePrivateRooms.setName', () => {
+  const pr = usePrivateRooms()
+  beforeEach(() => { pr.setStore(createMemoryPrivateRoomStore()); pr.resetPrivateRooms(); useLockState().resetLockState() })
+  it('이름을 정리해 바꾸고, 더 오래된 수정 시각은 무시하며, 빈 이름과 1:1 방은 바꾸지 않는다', async () => {
+    await pr.addRoom({ roomId: G, roomSecret: newRoomSecret(), name: '처음' })
+    expect(pr.setName(G, '  둘째  ', 10)).toBe(true)
+    expect(pr.rooms[0].name).toBe('둘째')
+    expect(pr.setName(G, '셋째', 5)).toBe(false)
+    expect(pr.setName(G, '   ', 20)).toBe(false)
+    expect(pr.rooms[0].name).toBe('둘째')
+    await pr.addRoom({ roomId: ONE, roomSecret: newRoomSecret(), peer: { socketId: 'x' } })
+    expect(pr.setName(ONE, '바꿈', 30)).toBe(false)
   })
 })
