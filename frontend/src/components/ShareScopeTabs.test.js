@@ -262,3 +262,13 @@ describe('ShareScopeTabs 잠금 표시', () => {
     })
   })
 })
+
+describe('ShareScopeTabs 빈 이름 방어', () => {
+  it('그룹 방 이름이 비었거나 공백·문자열이 아니어도 탭에는 기본 이름이 보인다', () => {
+    const rooms = ['', '   ', null, undefined, {}].map((name, i) => ({ roomId: 'prv-g-' + String(i).repeat(24), name, status: 'online', peer: null }))
+    const w = mount(ShareScopeTabs, { global: { plugins: [i18n] }, props: { scope: 'ip', privateRooms: rooms } })
+    const names = w.findAll('[data-testid="group-tab-name"]').map((x) => x.text())
+    expect(names).toHaveLength(5)
+    expect(names.every((n) => n.startsWith('이름 없는 방'))).toBe(true)
+  })
+})

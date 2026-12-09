@@ -26,7 +26,7 @@ const props = defineProps({
 const emit = defineEmits(['leave', 'invite', 'rename'])
 
 const isGroup = computed(() => isGroupRoomId(props.room.roomId))
-const groupTitle = computed(() => props.displayName || props.room.name || t('group.unnamed'))
+const groupTitle = computed(() => props.displayName.trim() || (typeof props.room.name === 'string' ? props.room.name.trim() : '') || t('group.unnamed'))
 const otherNames = computed(() =>
   props.others.filter((d) => isValidIdentity(d?.identity)).slice(0, 2).map((d) => identityName(d.identity, t))
 )

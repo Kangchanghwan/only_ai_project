@@ -4,10 +4,8 @@
  * 접속한 기기가 없으면 방 아이콘(사람들 모양)을 회색으로 보인다.
  */
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import AnimalAvatar from './AnimalAvatar.vue'
 
-const { t } = useI18n()
 const props = defineProps({
   /** [{ identity }] 지금 접속 중인 다른 기기 (나 제외) */
   members: { type: Array, default: () => [] },
@@ -25,7 +23,7 @@ const moreText = computed(() => (props.size === 'xs' ? 'text-[9px]' : 'text-[11p
 </script>
 
 <template>
-  <span class="inline-flex items-center shrink-0" data-testid="room-avatars" :role="members.length === 0 ? 'img' : undefined" :aria-label="members.length === 0 ? t('roomList.noOthers') : undefined" :aria-hidden="members.length > 0 ? 'true' : undefined">
+  <span class="inline-flex items-center shrink-0" data-testid="room-avatars" aria-hidden="true">
     <span v-if="members.length === 0" class="inline-flex items-center justify-center text-text-secondary" :class="box" data-testid="room-avatars-empty">
       <svg :width="iconPx" :height="iconPx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="group-tab-icon">
         <circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17" cy="9" r="2.5" /><path d="M17.5 14.2c2.4.3 4 2.1 4 4.8" />

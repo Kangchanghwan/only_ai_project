@@ -35,3 +35,14 @@ describe('roomDisplayName', () => {
     expect(roomDisplayName(mixed, 'prv-' + 'c'.repeat(24), '이름 없는 방', legacy)).toBe('날쌘 코알라의 방 3')
   })
 })
+
+describe('roomDisplayName 빈 이름 방어', () => {
+  it('이름이 빈 문자열·공백·문자열이 아닌 값이어도 빈 이름을 돌려주지 않는다', () => {
+    for (const bad of ['', '   ', '\u200b', '\u3164 \u200b', null, undefined, 0, {}, { enc: 1 }]) {
+      const r = [{ roomId: g('a'), name: bad }]
+      expect(roomDisplayName(r, g('a'), '이름 없는 방')).toBe('이름 없는 방')
+    }
+    expect(roomDisplayName([], g('z'), '이름 없는 방')).toBe('이름 없는 방')
+    expect(roomDisplayName([{ roomId: g('a'), name: '  우리 방 ' }], g('a'), '이름 없는 방')).toBe('우리 방')
+  })
+})
