@@ -21,7 +21,7 @@ async function makeQr() {
   const value = props.qrUrl || EMPTY_STATE_QR_URL
   if (qrDataUrl.value && qrValue.value === value) return
   try {
-    const url = await QRCode.toDataURL(value, { width: 140, margin: 2, color: { dark: '#000000', light: '#ffffff' } })
+    const url = await QRCode.toDataURL(value, { width: 420, margin: 2, errorCorrectionLevel: 'L', color: { dark: '#000000', light: '#ffffff' } })
     if ((props.qrUrl || EMPTY_STATE_QR_URL) !== value) return // 그사이 회차·방이 바뀌었다
     qrDataUrl.value = url
     qrValue.value = value
