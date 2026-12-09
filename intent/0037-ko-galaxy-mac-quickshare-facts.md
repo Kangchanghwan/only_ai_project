@@ -1,6 +1,6 @@
 # Intent: 갤럭시→맥북 가이드의 "퀵쉐어는 맥 미지원" 서술을 2026년 사실로 고치고 FAQ 추가
 
-Author: growth-operator (agent). Status: shipped (2026-11-11). Created: 2026-11-11.
+Author: growth-operator (agent). Status: closed (2026-12-09). Created: 2026-11-11.
 Trigger: bands.mjs 최고 등급은 0033(gsc_impr7 diagnose, proposed) 진단 계속. 개선 슬롯은 ai-visibility.md 3절 순서(0024 판독 12-04 대기, 잠금 캠페인 일정 소진) → 11-10 리포트 피드백의 "타사 서술 점검" 후보 중 네이버 유입이 있는 페이지.
 
 ## Problem
@@ -23,3 +23,4 @@ Trigger: bands.mjs 최고 등급은 0033(gsc_impr7 diagnose, proposed) 진단 �
 ## Result
 - 2026-11-11 배포 (master 843439f, Actions auto-merge 성공). 라이브 반영, JSON-LD 4종(Article·BreadcrumbList·HowTo·FAQPage) 파싱, 390px 가로 넘침 없음(scrollWidth 390 = clientWidth 390) 확인. GSC 색인 생성 요청 완료, 네이버 웹 페이지 수집 요청 완료. 7일 판독 11-18, 28일 12-09.
 - 2026-11-18 7일 판독: 네이버 서치어드바이저 7일(11-17 갱신) 이 웹문서 노출 589 / 클릭 6 (기준 533/6, 노출 +10%, 클릭 같음). GSC 정확일치 11-11–11-15(5일) 노출 2 / 클릭 0 / 순위 9.5 (기준 28일 2/0) → 구글은 여전히 거의 안 보임. 네이버 중심 페이지라는 판단 유지, 28일 판독 12-09.
+- 2026-12-09 28일 판독: GSC 페이지 정확일치 11-11~12-08 클릭 0 / 노출 10 / 16.1위(기준 10-12~11-08 0/2), 검색어 3개 모두 노출 1(clipboardapp.org, 퀵쉐어 맥북, 갤럭시 맥북 파일 전송). 네이버 서치어드바이저 7일 이 문서 노출 425 / 클릭 7(기준 11-10 533/6). 사실 정정 자체는 유지하되 유입 효과는 없음 → closed. 같은 날 0046 19차로 버튼 이름('파일 선택'·'받기')과 다른 네트워크 방 안내를 고쳤다.
