@@ -18,11 +18,9 @@ const props = defineProps({
   mySocketId: { type: String, default: null },
   myIdentity: { type: Object, default: null },
   scope: { type: String, default: 'ip' },
-  rerollAvailableAt: { type: Number, default: 0 },
-  /** 참이면 "나" 카드 바로 뒤에 "휴대폰 초대" 점선 타일을 둔다 */
-  inviteCard: { type: Boolean, default: false }
+  rerollAvailableAt: { type: Number, default: 0 }
 })
-const emit = defineEmits(['reroll', 'invite-phone'])
+const emit = defineEmits(['reroll'])
 const pair = inject(PAIR_CONTEXT_KEY, null)
 
 // 1:1 요청을 주고받는 중인 기기는 내 카드 바로 다음에 둔다
@@ -75,7 +73,6 @@ const forcedOpen = computed(() => overCapacity.value && sorted.value.slice(capac
 const isOpen = computed(() => expanded.value || forcedOpen.value)
 const shown = computed(() => (overCapacity.value && !isOpen.value ? sorted.value.slice(0, capacity.value - 1) : sorted.value))
 const TILE = 'hidden sm:flex h-[85px] items-center justify-center text-center px-2 border border-border bg-tint text-ink font-bold text-xs cursor-pointer rounded-none'
-const INVITE_TILE = 'w-full h-[85px] flex flex-col items-center justify-center gap-0.5 text-center px-2 border border-dashed border-ink bg-transparent text-ink cursor-pointer rounded-none hover:bg-tint'
 
 function updateOverflow() {
   updateCols()
@@ -104,7 +101,7 @@ onMounted(() => {
     resizeObserver.observe(strip.value)
   }
 })
-watch([() => props.devices.length, () => props.inviteCard], async () => { await nextTick(); updateOverflow() })
+watch(() => props.devices.length, async () => { await nextTick(); updateOverflow() })
 </script>
 
 <template>
@@ -115,7 +112,7 @@ watch([() => props.devices.length, () => props.inviteCard], async () => { await 
       data-testid="device-cards-strip"
       @scroll.passive="updateOverflow"
     >
-      <template v-for="(d, i) in shown" :key="d.socketId">
+      <template v-for="d in shown" :key="d.socketId">
       <DeviceCard
         :device="d"
         :is-me="isMe(d)"
@@ -125,14 +122,6 @@ watch([() => props.devices.length, () => props.inviteCard], async () => { await 
         class="flex-[0_0_146px] snap-start sm:flex-auto"
         @reroll="emit('reroll')"
       />
-      <!-- 좁은 화면(sm 미만)에서만 2번째 카드로 보인다. 넓은 화면은 제목 줄의 버튼(ConnectionCard)이 대신해 격자 칸을 쓰지 않는다 -->
-      <li v-if="inviteCard && i === 0" class="list-none m-0 flex flex-[0_0_146px] snap-start sm:hidden">
-        <button type="button" :class="INVITE_TILE" data-testid="invite-phone-card" @click="emit('invite-phone', scope)">
-          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" /><path d="M11 18h2" /></svg>
-          <span class="font-bold text-xs">{{ scope === 'global' ? t('globalQr.open') : t('roomQr.inviteCard') }}</span>
-          <span class="text-[11px] opacity-80">{{ scope === 'global' ? t('globalQr.openSub') : t('roomQr.inviteCardSub') }}</span>
-        </button>
-      </li>
       </template>
       <li v-if="overCapacity && !isOpen" class="list-none m-0 flex">
         <button type="button" :class="[TILE, 'w-full']" aria-expanded="false" data-testid="cards-more-tile" @click="expanded = true">{{ t('identity.moreDevices', { count: hiddenCount }) }}</button>

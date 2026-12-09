@@ -38,7 +38,9 @@ const PAIR_ACK_TIMEOUT_MS = 5000
 /** 1:1 연결 서버 이벤트 */
 const PAIR_EVENTS = ['pair:incoming', 'pair:accepted', 'pair:signal', 'pair:ended', 'pair:done',
   // 그림 코드 입장(code:*)도 같은 등록 방식을 쓴다. 'connect'는 재연결 뒤 코드를 다시 열 때 쓴다
-  'code:incoming', 'code:signal', 'code:request', 'code:end', 'connect']
+  'code:incoming', 'code:signal', 'code:request', 'code:end', 'connect',
+  // 방 이름 바뀜 알림(암호문)
+  'room-name']
 
 /** 룸 토큰 재발급 ack 대기 시간 */
 const ROOM_TOKEN_REQUEST_TIMEOUT_MS = 5000
@@ -600,6 +602,19 @@ class SocketService {
     return this.emitWithAck(event, payload)
   }
 
+  /**
+   * 방 이름(방 키로 암호화한 암호문)을 서버에 올린다. 서버는 암호문만 보관하고 방 구성원에게 전한다.
+   * @param {string} roomId
+   * @param {{v:1, iv:string, ct:string}} enc
+   * @param {number} [at] 다시 올리는 경우 원래 수정 시각
+   * @returns {Promise<{ok: boolean, at?: number, stale?: boolean, code?: string}>}
+   */
+  async renameRoom(roomId, enc, at) {
+    const res = await this.emitWithAck('private:rename', { roomId, enc, ...(typeof at === 'number' ? { at } : {}) })
+    if (!res || res.ok === false) return { ok: false, code: res?.code || 'FAILED' }
+    return { ok: true, at: res.at, stale: res.stale === true }
+  }
+
   /** 1:1 연결 끊기 */
   leavePrivate(roomId) {
     return this.emitWithAck('private:leave', { roomId })
@@ -668,7 +683,7 @@ class SocketService {
     this._mergePairToken(entry)
     const devices = Array.isArray(entry.devices) ? entry.devices : []
     this.privateRoomDevices.value = { ...this.privateRoomDevices.value, [entry.roomId]: devices }
-    return { roomId: entry.roomId, ticket: entry.ticket, devices }
+    return { roomId: entry.roomId, ticket: entry.ticket, devices, ...(entry.name ? { name: entry.name } : {}) }
   }
 
   /** pairing.js에 주입할 소켓 어댑터 */

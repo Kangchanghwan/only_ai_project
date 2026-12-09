@@ -6,6 +6,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PairPeerAvatar from './PairPeerAvatar.vue'
+import RoomAvatars from './RoomAvatars.vue'
 import { isValidIdentity, identityName } from '../utils/identity'
 import { isGroupRoomId } from '../utils/groupRoom'
 
@@ -18,9 +19,11 @@ const props = defineProps({
   /** 그룹 방: 지금 방에 있는 기기 수(나 포함). 모르면 null */
   memberCount: { type: Number, default: null },
   /** 지금 방에 있는 다른 기기들(나 제외). 상태 줄 이름과 아바타에 쓴다 */
-  others: { type: Array, default: () => [] }
+  others: { type: Array, default: () => [] },
+  /** 지금 접속 중인 다른 기기 [{identity}]. 없으면 others로 만든다 */
+  members: { type: Array, default: null }
 })
-const emit = defineEmits(['leave', 'invite'])
+const emit = defineEmits(['leave', 'invite', 'rename'])
 
 const isGroup = computed(() => isGroupRoomId(props.room.roomId))
 const groupTitle = computed(() => props.displayName || props.room.name || t('group.unnamed'))
@@ -34,7 +37,9 @@ const groupStatus = computed(() => {
   const n = props.memberCount != null ? props.memberCount : props.others.length + 1
   return [t('group.members', { n }), ...otherNames.value].join(' · ')
 })
-const avatarDevices = computed(() => props.others.slice(0, 3))
+const avatarMembers = computed(() =>
+  props.members ?? props.others.filter((d) => isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
+)
 
 const menuOpen = ref(false)
 const confirming = ref(false)
@@ -53,6 +58,10 @@ function closeAll() {
   menuOpen.value = false
   confirming.value = false
 }
+function doRename() {
+  closeAll()
+  emit('rename', props.room.roomId)
+}
 function doLeave() {
   closeAll()
   emit('leave', props.room.roomId)
@@ -67,18 +76,20 @@ function doLeave() {
     @keydown.esc="closeAll"
   >
     <div class="flex items-center gap-3 min-w-0">
-      <span v-if="isGroup && avatarDevices.length > 0" class="inline-flex items-center shrink-0 -space-x-3" data-testid="group-avatars" aria-hidden="true">
-        <PairPeerAvatar v-for="(d, i) in avatarDevices" :key="d.socketId || i" :device="d" />
-      </span>
-      <span v-else-if="isGroup" class="inline-flex items-center justify-center w-10 h-10 rounded-none bg-scope-private-tint text-scope-private shrink-0" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17" cy="9" r="2.5" /><path d="M17.5 14.2c2.4.3 4 2.1 4 4.8" />
-        </svg>
-      </span>
+      <RoomAvatars v-if="isGroup" :members="avatarMembers" size="md" data-testid="group-avatars" />
       <PairPeerAvatar v-else :device="room.peer" />
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 min-w-0 flex-wrap">
           <span class="font-semibold truncate" data-testid="private-strip-title">{{ isGroup ? groupTitle : t('pair.stripTitle', { name }) }}</span>
+          <button
+            v-if="isGroup"
+            type="button"
+            class="inline-flex items-center justify-center w-8 h-8 -my-1 rounded-none bg-transparent border-0 text-text-secondary hover:bg-tint cursor-pointer"
+            :aria-label="t('roomList.rename')"
+            :title="t('roomList.rename')"
+            data-testid="room-rename"
+            @click="doRename"
+          >✎</button>
           <span
             v-if="isGroup"
             class="inline-flex items-center gap-1 text-xs"
@@ -119,6 +130,13 @@ function doLeave() {
           @click="toggleMenu"
         >⋯</button>
         <div v-if="menuOpen && !confirming" class="absolute right-0 top-full z-20 bg-surface border-2 border-ink rounded-none min-w-[8rem]">
+          <button
+            v-if="isGroup"
+            type="button"
+            class="w-full min-h-[44px] px-4 text-left text-sm"
+            data-testid="private-rename"
+            @click="doRename"
+          >{{ t('roomList.rename') }}</button>
           <button
             type="button"
             class="w-full min-h-[44px] px-4 text-left text-sm text-danger"

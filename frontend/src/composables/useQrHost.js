@@ -7,7 +7,7 @@
 import { ref, computed, watch, getCurrentInstance, onUnmounted } from 'vue'
 import { generateEphemeral } from '../utils/pairCrypto.js'
 import { randomBytes } from '../utils/lockCrypto.js'
-import { buildQrLink, roomTag, keyFingerprint, qrProof, sameString, newGenId, QR_ROTATE_MS, QR_MAX_AGE_MS } from '../utils/qrLink.js'
+import { buildQrLink, roomTag, keyFingerprint, qrProof, sameString, newGenId, QR_ROTATE_MS, QR_MAX_AGE_MS, QR_SHORT_BASE } from '../utils/qrLink.js'
 import { EMPTY_STATE_QR_URL } from '../utils/emptyState.js'
 
 /**
@@ -76,7 +76,7 @@ export function useQrHost({
     const c = current.value
     const s = getSocketId()
     if (!c || !s) return EMPTY_STATE_QR_URL
-    return buildQrLink(EMPTY_STATE_QR_URL, { s, k: getIdentityKey(), g: c.g, x: c.x, f: c.f })
+    return buildQrLink(QR_SHORT_BASE, { s, k: getIdentityKey(), g: c.g, x: c.x, f: c.f })
   })
 
   // 방 탭 QR: 지금 회차 + 방 꼬리표. 방이 없거나 만들 수 없으면 null
@@ -88,7 +88,7 @@ export function useQrHost({
     if (!c || !s || !id) { roomQrUrl.value = null; return }
     try {
       const r = await roomTag(c.x, id)
-      if (seq === roomSeq) roomQrUrl.value = buildQrLink(EMPTY_STATE_QR_URL, { s, k: getIdentityKey(), g: c.g, x: c.x, f: c.f, r })
+      if (seq === roomSeq) roomQrUrl.value = buildQrLink(QR_SHORT_BASE, { s, k: getIdentityKey(), g: c.g, x: c.x, f: c.f, r })
     } catch {
       if (seq === roomSeq) roomQrUrl.value = null
     }

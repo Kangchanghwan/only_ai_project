@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, beforeAll } from 'vitest'
 import { webcrypto } from 'node:crypto'
-import { buildQrLink, parseQrLink, qrProof, keyFingerprint, packQrPk, unpackQrPk, identityFromKey, sameString, newGenId, roomTag, QR_HASH_PREFIX } from './qrLink.js'
+import { QR_SHORT_BASE, buildQrLink, parseQrLink, qrProof, keyFingerprint, packQrPk, unpackQrPk, identityFromKey, sameString, newGenId, roomTag, QR_HASH_PREFIX } from './qrLink.js'
 import { EMPTY_STATE_QR_URL } from './emptyState.js'
 import { generateEphemeral } from './pairCrypto.js'
 
@@ -75,5 +75,19 @@ describe('qrLink', () => {
     expect(sameString('ab', 'ab')).toBe(true)
     expect(sameString('ab', 'ac')).toBe(false)
     expect(newGenId()).toMatch(/^[A-Za-z0-9_-]{6}$/)
+  })
+
+  it('짧은 형식(#q.)을 만들고 읽는다, 옛 형식도 읽는다', () => {
+    const x = new Uint8Array(16).fill(7)
+    const f = 'B'.repeat(22)
+    const url = buildQrLink(QR_SHORT_BASE, { s: 'abc_DEF-123', k: '3-17-0', g: 'AbCd12', x, f, r: 'CCCCCCCCCCC' })
+    expect(url.startsWith('https://www.clipboardapp.org/?qr#q.')).toBe(true)
+    const p = parseQrLink(new URL(url).hash)
+    expect(p).toMatchObject({ s: 'abc_DEF-123', k: '3-17-0', g: 'AbCd12', f, r: 'CCCCCCCCCCC' })
+    expect(Array.from(p.x)).toEqual(Array.from(x))
+    const noK = parseQrLink(new URL(buildQrLink(QR_SHORT_BASE, { s: 's1', g: 'AbCd12', x, f })).hash)
+    expect(noK).toMatchObject({ s: 's1', k: null, r: null })
+    expect(parseQrLink('#q.a.b')).toBeNull()
+    expect(url.length).toBeLessThan(140)
   })
 })

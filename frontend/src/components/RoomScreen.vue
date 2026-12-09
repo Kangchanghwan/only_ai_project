@@ -15,6 +15,10 @@ import LandingContent from './LandingContent.vue'
 import { roomDisplayName } from '../utils/roomDisplayName'
 import PrivateRoomStrip from './PrivateRoomStrip.vue'
 import PhoneConnectSheet from './PhoneConnectSheet.vue'
+import RoomListSheet from './RoomListSheet.vue'
+import RoomRenameSheet from './RoomRenameSheet.vue'
+import { useRoomMembers } from '../composables/useRoomMembers'
+import { isValidIdentity, identityName } from '../utils/identity'
 import { trackEvent } from '../utils/analytics'
 import { useScopeAccent } from '../composables/useScopeAccent'
 import { isPrivateScope, privateRoomIdOfScope, scopeForPrivateRoom } from '../composables/useShareScope'
@@ -137,7 +141,9 @@ const emit = defineEmits([
   'group-create',
   'group-add',
   'code-enter',
-  'group-invite'
+  'group-invite',
+  'rename-room',
+  'leave-rooms'
 ])
 
 
@@ -154,6 +160,64 @@ const activeDevices = computed(() => {
   }
   return props.scope === 'global' ? props.globalRoomDevices : props.ipRoomDevices
 })
+
+// 방마다 나를 뺀 구성원(접속 중 + 마지막으로 본 아바타) / 방 목록 시트 / 이름 바꾸기 시트
+const roomMembersApi = useRoomMembers({
+  privateDevices: () => props.privateDevices,
+  mySocketId: () => props.mySocketId,
+  myIdentity: () => props.myIdentity,
+  roomIds: () => props.privateRooms.filter((r) => isGroupRoomId(r.roomId)).map((r) => r.roomId)
+})
+const roomMembers = computed(() => {
+  const out = {}
+  for (const r of props.privateRooms) if (isGroupRoomId(r.roomId)) out[r.roomId] = roomMembersApi.membersOf(r.roomId)
+  return out
+})
+const DAY_MS = 24 * 60 * 60 * 1000
+const peerLabel = (room) => (isValidIdentity(room.peer?.identity) ? identityName(room.peer.identity, t) : t('pair.unknownDevice'))
+const roomRows = computed(() => props.privateRooms.map((r) => {
+  const group = isGroupRoomId(r.roomId)
+  const devs = props.privateDevices[r.roomId]
+  const members = group ? roomMembers.value[r.roomId] || [] : []
+  const current = privateRoomIdOfScope(props.scope) === r.roomId
+  return {
+    roomId: r.roomId,
+    label: roomDisplayName(props.privateRooms, r.roomId, t('group.unnamed'), peerLabel),
+    isGroup: group,
+    peer: r.peer,
+    members,
+    // 나를 뺀 접속 기기 수 / 이 방에 내가 접속해 있는가
+    online: Array.isArray(devs) ? devs.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)).length : 0,
+    connected: Array.isArray(devs) && devs.length > 0,
+    current,
+    stale: group && !current && !roomMembersApi.hasKnown(r.roomId) && typeof r.createdAt === 'number' && r.createdAt > 0 && Date.now() - r.createdAt > DAY_MS
+  }
+}))
+const roomListOpen = ref(false)
+const renameTarget = ref(null)
+function pickRoom(roomId) {
+  roomListOpen.value = false
+  emit('select-scope', scopeForPrivateRoom(roomId))
+}
+function openRename(roomId) {
+  const row = roomRows.value.find((r) => r.roomId === roomId)
+  if (!row || !row.isGroup) return
+  const room = props.privateRooms.find((r) => r.roomId === roomId)
+  renameTarget.value = { roomId, name: room?.name || row.label }
+}
+function saveRename(name) {
+  const target = renameTarget.value
+  renameTarget.value = null
+  if (target) emit('rename-room', { roomId: target.roomId, name })
+}
+function leaveRooms(ids) {
+  emit('leave-rooms', ids)
+  if (props.privateRooms.length - ids.length <= 0) roomListOpen.value = false
+}
+function createFromList() {
+  roomListOpen.value = false
+  emit('group-add')
+}
 
 // 그룹 방은 "상대" 한 명이 없다: 나갔어요/오프라인/다시 연결 안내를 쓰지 않는다
 const isGroupRoom = computed(() => isGroupRoomId(currentRoom.value?.roomId))
@@ -291,8 +355,10 @@ watch(
           :private-rooms="privateRooms"
           :highlight-room-id="highlightRoomId"
           :group-create="pairEnabled"
+          :room-members="roomMembers"
           @select="$emit('select-scope', $event)"
           @group-create="$emit('group-add')"
+          @rooms-open="roomListOpen = true"
         />
       </div>
       <div class="flex flex-wrap items-start gap-x-5 gap-y-2 mb-3" data-testid="device-row">
@@ -344,9 +410,21 @@ watch(
         :display-name="currentRoom ? roomDisplayName(privateRooms, currentRoom.roomId, t('group.unnamed')) : ''"
         :member-count="groupMemberCount"
         :others="groupOthers"
+        :members="currentRoom && isGroupRoom ? roomMembers[currentRoom.roomId] || [] : null"
         @leave="$emit('leave-private', $event)"
+        @rename="openRename"
         @invite="$emit('group-invite', $event)"
       />
+      <RoomListSheet
+        :open="roomListOpen"
+        :rooms="roomRows"
+        @close="roomListOpen = false"
+        @select="pickRoom"
+        @rename="openRename"
+        @leave="leaveRooms"
+        @create="createFromList"
+      />
+      <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
       <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />
 
       <div class="workspace">

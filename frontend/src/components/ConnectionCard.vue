@@ -83,7 +83,7 @@ async function makeQr() {
   const value = props.qrUrl || EMPTY_STATE_QR_URL
   if (qrDataUrl.value && qrValue.value === value) return
   try {
-    const url = await QRCode.toDataURL(value, { width: 140, margin: 2, color: { dark: '#000000', light: '#ffffff' } })
+    const url = await QRCode.toDataURL(value, { width: 420, margin: 2, errorCorrectionLevel: 'L', color: { dark: '#000000', light: '#ffffff' } })
     if ((props.qrUrl || EMPTY_STATE_QR_URL) !== value) return // 그사이 회차가 바뀌었다
     qrDataUrl.value = url
     qrValue.value = value
@@ -190,23 +190,25 @@ watch(
 
 <template>
   <div role="group" class="connection-card bg-transparent border-0 rounded-none p-0 min-w-0" :aria-label="t('room.connectedDevices')" data-testid="connection-card">
-    <div class="flex items-baseline gap-x-3 gap-y-1 flex-wrap min-w-0 mb-2" data-testid="cards-header">
-      <p class="text-sm text-text-secondary m-0 min-w-0" data-testid="other-count" aria-live="polite">
-        <span class="whitespace-nowrap text-[15px] sm:text-[17px] font-extrabold tracking-[-0.02em] text-ink">{{ t('room.otherDevices', { count: otherCount }) }}</span>
-        <span v-if="otherCount === 0"> · {{ t('room.waiting') }}</span>
-      </p>
-      <p v-if="scope === 'ip'" class="m-0 min-w-0 text-[11px] sm:text-xs text-text-secondary" data-testid="ip-notice">{{ t('identity.ipNotice') }}</p>
-      <!-- 넓은 화면: 카드 격자 칸을 쓰지 않도록 제목 줄 오른쪽 끝에 둔다 (좁은 화면은 카드 줄의 점선 타일) -->
-      <button
-        v-if="!wide && showInvite"
-        type="button"
-        class="hidden sm:inline-flex ml-auto self-center items-center gap-1.5 min-h-[36px] px-3 rounded-none border-[1.5px] border-dashed border-ink bg-transparent text-ink hover:bg-tint text-xs font-semibold cursor-pointer"
-        data-testid="invite-phone-button"
-        @click="emit('invite-phone', scope)"
-      >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" /><path d="M11 18h2" /></svg>
-        {{ scope === 'global' ? t('globalQr.open') : t('roomQr.inviteCard') }}
-      </button>
+    <div class="min-w-0 mb-2" data-testid="cards-header">
+      <div class="flex items-center gap-x-3 min-w-0">
+        <p class="text-sm text-text-secondary m-0 min-w-0 flex-1" data-testid="other-count" aria-live="polite">
+          <span class="whitespace-nowrap text-[15px] sm:text-[17px] font-extrabold tracking-[-0.02em] text-ink">{{ t('room.otherDevices', { count: otherCount }) }}</span>
+          <span v-if="otherCount === 0"> · {{ t('room.waiting') }}</span>
+        </p>
+        <!-- 휴대폰 초대: 제목 줄 오른쪽 끝의 작은 보조 버튼 (좁은 화면·넓은 화면 모두) -->
+        <button
+          v-if="!wide && showInvite"
+          type="button"
+          class="ml-auto shrink-0 inline-flex items-center gap-1 h-8 px-3 rounded-none border border-ink bg-surface text-ink hover:bg-tint text-xs font-bold whitespace-nowrap cursor-pointer"
+          data-testid="invite-phone-button"
+          @click="emit('invite-phone', scope)"
+        >
+          <span aria-hidden="true">＋</span>
+          {{ scope === 'global' ? t('globalQr.open') : t('roomQr.inviteCard') }}
+        </button>
+      </div>
+      <p v-if="scope === 'ip'" class="m-0 mt-1 min-w-0 text-[11px] sm:text-xs text-text-secondary" data-testid="ip-notice">{{ t('identity.ipNotice') }}</p>
     </div>
     <DeviceCards
       v-if="!wide && devices.length > 0"
@@ -215,9 +217,7 @@ watch(
       :my-identity="myIdentity"
       :scope="scope"
       :reroll-available-at="rerollAvailableAt"
-      :invite-card="showInvite"
       @reroll="emit('reroll')"
-      @invite-phone="emit('invite-phone', scope)"
     />
     <!-- 서버 연결 전 자리표시: 실제 카드와 같은 높이(85px)·같은 격자로 자리를 잡아 아래 입력 상자가 밀리지 않게 한다.
          지난번 카드 수를 기억하고 있으면 그만큼 그린다 (넓은 화면은 실제와 같이 두 줄까지: 85 + 6 + 85 = 176px) -->

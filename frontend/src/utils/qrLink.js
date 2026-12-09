@@ -13,6 +13,10 @@
 import { b64u, fromB64u } from './lockCrypto.js'
 
 export const QR_HASH_PREFIX = '#/qc?'
+/** 짧은 형식: #q.s.k.g.x.f[.r] (점으로 이어 붙여 QR 칸 수를 줄인다) */
+export const QR_SHORT_PREFIX = '#q.'
+/** QR이 가리키는 짧은 주소. index.html이 ?qr을 utm(source=qr, medium=empty_state)으로 바꿔 둔다 */
+export const QR_SHORT_BASE = 'https://www.clipboardapp.org/?qr'
 /** 회차 교체 주기 */
 export const QR_ROTATE_MS = 5 * 60 * 1000
 /** 회차가 받아들여지는 최대 시간 (지금 + 직전 회차) */
@@ -41,6 +45,11 @@ const b16 = (s) => {
  * @param {{ s: string, k?: string|null, g: string, x: Uint8Array, f: string, r?: string|null }} p
  */
 export function buildQrLink(base, { s, k, g, x, f, r }) {
+  if (base === QR_SHORT_BASE) {
+    const parts = [s, k || '', g, b64u(x), f]
+    if (r) parts.push(r)
+    return `${QR_SHORT_BASE}${QR_SHORT_PREFIX}${parts.join('.')}`
+  }
   const q = new URLSearchParams()
   q.set('s', s)
   if (k) q.set('k', k)
@@ -54,14 +63,17 @@ export function buildQrLink(base, { s, k, g, x, f, r }) {
 /** @returns {{ s: string, k: string|null, g: string, x: Uint8Array, f: string, r: string|null } | null} */
 export function parseQrLink(hash) {
   try {
-    if (typeof hash !== 'string' || !hash.startsWith(QR_HASH_PREFIX)) return null
-    const q = new URLSearchParams(hash.slice(QR_HASH_PREFIX.length))
-    const s = q.get('s')
-    const k = q.get('k')
-    const g = q.get('g')
-    const x = b16(q.get('x'))
-    const f = q.get('f')
-    const r = q.get('r')
+    if (typeof hash !== 'string') return null
+    let s, k, g, xs, f, r
+    if (hash.startsWith(QR_SHORT_PREFIX)) {
+      const parts = hash.slice(QR_SHORT_PREFIX.length).split('.')
+      if (parts.length !== 5 && parts.length !== 6) return null
+      ;[s, k, g, xs, f, r] = parts
+    } else if (hash.startsWith(QR_HASH_PREFIX)) {
+      const q = new URLSearchParams(hash.slice(QR_HASH_PREFIX.length))
+      s = q.get('s'); k = q.get('k'); g = q.get('g'); xs = q.get('x'); f = q.get('f'); r = q.get('r')
+    } else return null
+    const x = b16(xs)
     if (!s || !SOCKET_RE.test(s) || !g || !GEN_RE.test(g) || !x || !b16(f)) return null
     return { s, k: k && KEY_RE.test(k) ? k : null, g, x, f, r: r && TAG_RE.test(r) ? r : null }
   } catch { return null }

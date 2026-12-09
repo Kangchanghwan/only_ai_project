@@ -61,6 +61,7 @@ function onKeydown(event) {
         <h2 id="phone-connect-title" class="text-base font-semibold m-0">{{ isGlobalMode ? t('globalQr.open') : t('roomQr.inviteCard') }}</h2>
         <WakeQrPanel
           class="mt-4"
+          size="large"
           :qr-url="isGlobalMode ? GLOBAL_TAB_QR_URL : (qrUrl || EMPTY_STATE_QR_URL)"
           :line1="isGlobalMode ? t('globalQr.line1') : t('room.emptyState.qrLine')"
           :line2="isGlobalMode ? t('globalQr.line2') : t('roomQr.line2Ip')"
