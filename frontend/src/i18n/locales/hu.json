@@ -671,5 +671,31 @@
   },
   "sign": {
     "open": "Draw a signature"
+  },
+  "roomList": {
+    "open": "{n} szoba",
+    "title": "Szobáim",
+    "select": "Kiválasztás",
+    "selectDone": "Kész a kiválasztás",
+    "rename": "Átnevezés",
+    "leave": "Kilépés",
+    "leaveSelected": "Kiválasztott szobák elhagyása ({n})",
+    "cleanup": "{n} üres szoba törlése",
+    "create": "Új szoba",
+    "online": "{n} másik eszköz online",
+    "offline": "Most nincs online eszköz",
+    "noOthers": "Még nincs másik eszköz",
+    "leaveTitle": "Elhagysz {n} szobát?",
+    "cleanupTitle": "Törlöd az {n} üres szobát?",
+    "cleanupBody": "Ezek a szobák egy napnál régebbiek, és nincs bennük másik eszköz. Csak erről az eszközről törlődnek",
+    "renameTitle": "Szoba átnevezése",
+    "nameLabel": "Szoba neve",
+    "renameHint": "A név a szoba minden eszközén megváltozik. Átvitel közben a szoba kulcsával zárolva van. Legfeljebb {max} karakter",
+    "save": "Mentés",
+    "renameFailed": "Nem sikerült átnevezni a szobát. Próbáld újra",
+    "renamed": "A szoba átnevezve",
+    "addNameLabel": "Szoba neve (üresen hagyva automatikus)",
+    "addNamePlaceholder": "pl. Otthoni számítógép",
+    "invitePhone": "Telefon meghívása"
   }
 }

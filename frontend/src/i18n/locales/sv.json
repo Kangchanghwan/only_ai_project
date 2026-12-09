@@ -671,5 +671,31 @@
   },
   "sign": {
     "open": "Draw a signature"
+  },
+  "roomList": {
+    "open": "{n} rum",
+    "title": "Mina rum",
+    "select": "Välj",
+    "selectDone": "Klar med val",
+    "rename": "Byt namn",
+    "leave": "Lämna",
+    "leaveSelected": "Lämna valda rum ({n})",
+    "cleanup": "Rensa {n} tomma rum",
+    "create": "Nytt rum",
+    "online": "{n} andra enheter online",
+    "offline": "Ingen enhet online just nu",
+    "noOthers": "Inga andra enheter ännu",
+    "leaveTitle": "Lämna {n} rum?",
+    "cleanupTitle": "Rensa {n} tomma rum?",
+    "cleanupBody": "De här rummen är över en dag gamla och har inga andra enheter. De tas bara bort från den här enheten",
+    "renameTitle": "Byt namn på rummet",
+    "nameLabel": "Rumsnamn",
+    "renameHint": "Namnet ändras på alla enheter i rummet. Det skickas låst med rumsnyckeln. Högst {max} tecken",
+    "save": "Spara",
+    "renameFailed": "Det gick inte att byta namn. Försök igen",
+    "renamed": "Rummet har bytt namn",
+    "addNameLabel": "Rumsnamn (lämna tomt för ett automatiskt namn)",
+    "addNamePlaceholder": "t.ex. Datorn hemma",
+    "invitePhone": "Bjud in mobil"
   }
 }

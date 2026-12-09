@@ -671,5 +671,31 @@
   },
   "sign": {
     "open": "Draw a signature"
+  },
+  "roomList": {
+    "open": "{n} kamers",
+    "title": "Mijn kamers",
+    "select": "Selecteren",
+    "selectDone": "Klaar met selecteren",
+    "rename": "Hernoemen",
+    "leave": "Verlaten",
+    "leaveSelected": "Geselecteerde kamers verlaten ({n})",
+    "cleanup": "{n} lege kamers opruimen",
+    "create": "Nieuwe kamer",
+    "online": "{n} andere apparaten online",
+    "offline": "Nu geen apparaten online",
+    "noOthers": "Nog geen andere apparaten",
+    "leaveTitle": "{n} kamers verlaten?",
+    "cleanupTitle": "{n} lege kamers opruimen?",
+    "cleanupBody": "Deze kamers zijn ouder dan een dag en hebben geen andere apparaten. Ze worden alleen van dit apparaat verwijderd",
+    "renameTitle": "Kamer hernoemen",
+    "nameLabel": "Kamernaam",
+    "renameHint": "De naam verandert op alle apparaten in de kamer. Hij wordt vergrendeld met de kamersleutel verstuurd. Maximaal {max} tekens",
+    "save": "Opslaan",
+    "renameFailed": "Hernoemen mislukt. Probeer het opnieuw",
+    "renamed": "Kamer hernoemd",
+    "addNameLabel": "Kamernaam (leeg laten voor een automatische naam)",
+    "addNamePlaceholder": "bijv. Computer thuis",
+    "invitePhone": "Telefoon uitnodigen"
   }
 }

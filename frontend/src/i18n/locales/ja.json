@@ -675,5 +675,31 @@
   },
   "sign": {
     "open": "Draw a signature"
+  },
+  "roomList": {
+    "open": "{n}個のルーム",
+    "title": "マイルーム",
+    "select": "選択",
+    "selectDone": "選択を終える",
+    "rename": "名前を変更",
+    "leave": "退出",
+    "leaveSelected": "選んだルームから退出 ({n})",
+    "cleanup": "空のルーム{n}個を整理",
+    "create": "新しいルーム",
+    "online": "ほかの端末{n}台がオンライン",
+    "offline": "今オンラインの端末はありません",
+    "noOthers": "まだほかの端末はありません",
+    "leaveTitle": "{n}個のルームから退出しますか？",
+    "cleanupTitle": "空のルーム{n}個を整理しますか？",
+    "cleanupBody": "作成から1日以上たち、ほかの端末がいないルームです。この端末からだけ削除されます",
+    "renameTitle": "ルーム名を変更",
+    "nameLabel": "ルーム名",
+    "renameHint": "ルーム内のすべての端末で名前が変わります。名前はルームの暗号キーで保護されて送られます。最大{max}文字",
+    "save": "保存",
+    "renameFailed": "名前を変更できませんでした。もう一度お試しください",
+    "renamed": "ルーム名を変更しました",
+    "addNameLabel": "ルーム名（空欄なら自動で決まります）",
+    "addNamePlaceholder": "例：自宅のパソコン",
+    "invitePhone": "スマホを招待"
   }
 }

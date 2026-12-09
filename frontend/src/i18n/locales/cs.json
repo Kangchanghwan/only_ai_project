@@ -671,5 +671,31 @@
   },
   "sign": {
     "open": "Draw a signature"
+  },
+  "roomList": {
+    "open": "Místností: {n}",
+    "title": "Moje místnosti",
+    "select": "Vybrat",
+    "selectDone": "Dokončit výběr",
+    "rename": "Přejmenovat",
+    "leave": "Opustit",
+    "leaveSelected": "Opustit vybrané místnosti ({n})",
+    "cleanup": "Vyčistit prázdné místnosti ({n})",
+    "create": "Nová místnost",
+    "online": "Online jsou další zařízení: {n}",
+    "offline": "Teď není online žádné zařízení",
+    "noOthers": "Zatím tu nejsou další zařízení",
+    "leaveTitle": "Opustit místnosti ({n})?",
+    "cleanupTitle": "Vyčistit prázdné místnosti ({n})?",
+    "cleanupBody": "Tyto místnosti jsou starší než den a nejsou v nich další zařízení. Odstraní se jen z tohoto zařízení",
+    "renameTitle": "Přejmenovat místnost",
+    "nameLabel": "Název místnosti",
+    "renameHint": "Název se změní na všech zařízeních v místnosti. Při přenosu je zamčený klíčem místnosti. Nejvýše {max} znaků",
+    "save": "Uložit",
+    "renameFailed": "Místnost se nepodařilo přejmenovat. Zkuste to znovu",
+    "renamed": "Místnost byla přejmenována",
+    "addNameLabel": "Název místnosti (nechte prázdné pro automatický)",
+    "addNamePlaceholder": "např. Domácí počítač",
+    "invitePhone": "Pozvat telefon"
   }
 }
