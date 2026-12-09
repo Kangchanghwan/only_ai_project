@@ -52,7 +52,7 @@ describe('RoomListSheet', () => {
     expect(checks).toHaveLength(3)
     expect(checks[0].type).toBe('checkbox')
     expect(checks[0].closest('label').textContent).toContain('다정한 고래의 방')
-    checks[0].closest('label').click(); checks[2].closest('label').click(); await w.vm.$nextTick()
+    for (const i of [0, 2]) { checks[i].closest('label').click(); await w.vm.$nextTick() }
     expect(checks[0].checked).toBe(true)
     expect(w.emitted('select')).toBeUndefined()
     expect(q('room-list-leave-selected').textContent).toBe('선택한 방 나가기 (2)')
