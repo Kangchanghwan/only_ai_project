@@ -38,7 +38,9 @@ const PAIR_ACK_TIMEOUT_MS = 5000
 /** 1:1 연결 서버 이벤트 */
 const PAIR_EVENTS = ['pair:incoming', 'pair:accepted', 'pair:signal', 'pair:ended', 'pair:done',
   // 그림 코드 입장(code:*)도 같은 등록 방식을 쓴다. 'connect'는 재연결 뒤 코드를 다시 열 때 쓴다
-  'code:incoming', 'code:signal', 'code:request', 'code:end', 'connect']
+  'code:incoming', 'code:signal', 'code:request', 'code:end', 'connect',
+  // 방 이름 바뀜 알림(암호문)
+  'room-name']
 
 /** 룸 토큰 재발급 ack 대기 시간 */
 const ROOM_TOKEN_REQUEST_TIMEOUT_MS = 5000

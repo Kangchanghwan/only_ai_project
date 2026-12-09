@@ -168,3 +168,10 @@ describe('SocketService', () => {
     })
   })
 })
+
+describe('방 이름 알림 리스너', () => {
+  it('room-name 이벤트를 onPair로 등록할 수 있다 (앱 시작 때 던지지 않는다)', async () => {
+    const { socketService: s } = await import('./socketService.js')
+    expect(() => s.onPair('room-name', () => {})).not.toThrow()
+  })
+})
