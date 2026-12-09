@@ -46,7 +46,7 @@ const activeRoomId = computed(() => privateRoomIdOfScope(props.scope))
 const peerName = (room) => (isValidIdentity(room.peer?.identity) ? identityName(room.peer.identity, t) : t('pair.unknownDevice'))
 // 그룹 방(prv-g-…)은 같은 목록에 넣되 이름과 아이콘만 다르다
 const isGroup = (room) => isGroupRoomId(room?.roomId)
-const roomLabel = (room) => roomDisplayName(props.privateRooms, room.roomId, t('group.unnamed'), peerName)
+const roomLabel = (room) => roomDisplayName(props.privateRooms, room.roomId, t('group.unnamed'), peerName) || t('group.unnamed')
 
 const bar = ref(null) // 방 탭만 담는 가로 스크롤 영역
 const tablist = ref(null) // 고정 탭 + 방 탭 전체

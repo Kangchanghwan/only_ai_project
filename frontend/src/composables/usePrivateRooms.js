@@ -79,7 +79,7 @@ function hydrate(force = false) {
             roomId: r.roomId,
             peer: group ? null : r.peer || {},
             createdAt: typeof r.createdAt === 'number' ? r.createdAt : 0,
-            ...(group ? { name: typeof r.name === 'string' ? r.name : '', nameAt: typeof r.nameAt === 'number' ? r.nameAt : 0, nameEnc: isEnc(r.nameEnc) ? r.nameEnc : null } : {}),
+            ...(group ? { name: typeof r.name === 'string' ? sanitizeRoomName(r.name) : '', nameAt: typeof r.nameAt === 'number' ? r.nameAt : 0, nameEnc: isEnc(r.nameEnc) ? r.nameEnc : null } : {}),
             ticket: r.ticket || null,
             status: 'connecting',
             lock: { salt, encKey, vh, hashKey }

@@ -10,9 +10,11 @@ import { isGroupRoomId } from './groupRoom.js'
  */
 export function roomDisplayName(rooms, roomId, unnamed, legacyLabel) {
   const list = Array.isArray(rooms) ? rooms : []
+  // 이름이 비었거나(빈 문자열·공백·문자열이 아님) 해도 빈 이름은 절대 표시하지 않는다: 기본 이름으로 대신한다
+  const nameOf = (r) => (typeof r?.name === 'string' ? r.name.trim() : '')
   const baseOf = (r) => {
     if (!r) return null
-    if (isGroupRoomId(r.roomId) || r.name) return r.name || unnamed
+    if (isGroupRoomId(r.roomId) || nameOf(r)) return nameOf(r) || unnamed || ''
     return legacyLabel ? legacyLabel(r) : null
   }
   const me = list.find((r) => r?.roomId === roomId)
