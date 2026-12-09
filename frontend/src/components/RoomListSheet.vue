@@ -12,7 +12,7 @@ import PairPeerAvatar from './PairPeerAvatar.vue'
 const { t } = useI18n()
 const props = defineProps({
   open: { type: Boolean, default: false },
-  /** [{ roomId, label, isGroup, peer, members: [{identity, online}], online: 나를 뺀 접속 기기 수, connected: 내가 방에 접속해 있는가, current: boolean, stale: 비어 있고 오래됨 }] */
+  /** [{ roomId, label, isGroup, peer, members: [{identity}], online: 나를 뺀 접속 기기 수, connected: 내가 방에 접속해 있는가, current: boolean, stale: 비어 있고 오래됨 }] */
   rooms: { type: Array, default: () => [] }
 })
 const emit = defineEmits(['close', 'select', 'rename', 'leave', 'create'])

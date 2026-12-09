@@ -13,24 +13,26 @@ describe('useRoomMembers', () => {
     return { api, privateDevices }
   }
 
-  it('나를 뺀 접속 기기만 online으로 보이고 접속자 수도 나를 빼고 센다', () => {
+  it('나를 뺀 접속 기기만 보이고 접속자 수도 나를 빼고 센다', () => {
     const { api } = make([dev('me', 0), dev('a', 1), dev('b', 2)])
-    expect(api.membersOf(G).map((m) => [m.identity.animal, m.online])).toEqual([[1, true], [2, true]])
+    expect(api.membersOf(G).map((m) => m.identity.animal)).toEqual([1, 2])
     expect(api.onlineCount(G)).toBe(2)
   })
 
-  it('상대가 나가면 마지막으로 본 아바타를 offline으로 남기고(localStorage), 새로 시작해도 이어진다', async () => {
+  it('상대가 나가면 화면에는 보이지 않고(접속 중만 표시), 본 적이 있다는 기록만 남는다 (빈 방 정리 후보에서 뺀다)', async () => {
     const { api, privateDevices } = make([dev('me', 0), dev('a', 1)])
     await nextTick()
     privateDevices.value = { [G]: [dev('me', 0)] }
     await nextTick()
-    expect(api.membersOf(G).map((m) => [m.identity.animal, m.online])).toEqual([[1, false]])
+    expect(api.membersOf(G)).toEqual([])
+    expect(api.hasKnown(G)).toBe(true)
     expect(JSON.parse(localStorage.getItem('cs_room_peers_v1'))[G]).toEqual([{ adj: 1, animal: 1 }])
-    const again = make([dev('me', 0)])
-    expect(again.api.membersOf(G).map((m) => m.online)).toEqual([false])
+    expect(make([dev('me', 0)]).api.hasKnown(G)).toBe(true)
   })
 
-  it('아무도 본 적 없으면 빈 목록(빈 동그라미)', () => {
-    expect(make([dev('me', 0)]).api.membersOf(G)).toEqual([])
+  it('아무도 본 적 없으면 빈 목록이고 알려진 구성원도 없다', () => {
+    const { api } = make([dev('me', 0)])
+    expect(api.membersOf(G)).toEqual([])
+    expect(api.hasKnown(G)).toBe(false)
   })
 })

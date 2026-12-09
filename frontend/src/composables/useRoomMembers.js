@@ -18,10 +18,10 @@ function save(o) {
 const slim = (id) => ({ adj: id.adj, animal: id.animal, ...(id.suffix != null ? { suffix: id.suffix } : {}) })
 
 /**
- * 방마다 "나를 뺀" 구성원 목록. 지금 접속 중인 기기는 online, 예전에 본 기기는 마지막으로 본 아바타를 offline으로 이어 둔다.
- * 마지막으로 본 아바타는 이 기기의 localStorage에만 둔다.
+ * 방마다 지금 접속 중인 "나를 뺀" 기기 목록(화면에 보이는 것은 이것뿐).
+ * 예전에 본 구성원은 이 기기의 localStorage에만 기억해 두고, "빈 방 정리" 후보에서 빼는 데만 쓴다(화면에는 보이지 않는다).
  * @param {{ privateDevices: () => object, mySocketId: () => string|null, myIdentity: () => object|null, roomIds: () => string[] }} src
- * @returns {{ membersOf: (roomId: string) => Array<{identity: object, online: boolean, device: object}>, onlineCount: (roomId: string) => number }}
+ * @returns {{ membersOf: (roomId: string) => Array<{identity: object, device: object}>, onlineCount: (roomId: string) => number, hasKnown: (roomId: string) => boolean }}
  */
 export function useRoomMembers({ privateDevices, mySocketId, myIdentity, roomIds }) {
   const cache = reactive(load())
@@ -57,15 +57,11 @@ export function useRoomMembers({ privateDevices, mySocketId, myIdentity, roomIds
   }, { immediate: true, deep: true })
 
   function membersOf(roomId) {
-    const on = online.value[roomId] || []
-    const out = on.map((d) => ({ identity: d.identity, online: true, device: d }))
-    for (const id of Array.isArray(cache[roomId]) ? cache[roomId] : []) {
-      if (!isValidIdentity(id) || on.some((d) => sameIdentity(d.identity, id))) continue
-      out.push({ identity: id, online: false, device: { identity: id } })
-    }
-    return out
+    return (online.value[roomId] || []).map((d) => ({ identity: d.identity, device: d }))
   }
+  /** 이 방에서 다른 기기를 본 적이 있는가 (지금 접속 여부와 무관) */
+  const hasKnown = (roomId) => (online.value[roomId] || []).length > 0 || (Array.isArray(cache[roomId]) && cache[roomId].some((x) => isValidIdentity(x)))
   const onlineCount = (roomId) => (online.value[roomId] || []).length
 
-  return { membersOf, onlineCount }
+  return { membersOf, onlineCount, hasKnown }
 }

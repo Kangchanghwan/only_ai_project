@@ -8,7 +8,7 @@ import i18n from '../i18n/index.js'
 const idn = (n) => ({ adj: n, animal: n })
 const row = (roomId, label, extra = {}) => ({ roomId, label, isGroup: true, peer: null, members: [], online: 0, current: false, stale: false, ...extra })
 const rooms = () => [
-  row('prv-g-a', '다정한 고래의 방', { members: [{ identity: idn(1), online: true }], online: 2, connected: true, current: true }),
+  row('prv-g-a', '다정한 고래의 방', { members: [{ identity: idn(1) }], online: 2, connected: true, current: true }),
   row('prv-g-b', '다정한 고래의 방 2', { stale: true, connected: true }),
   row('prv-g-c', '회의실', { stale: true })
 ]

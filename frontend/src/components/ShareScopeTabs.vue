@@ -32,7 +32,7 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  /** 방마다 나를 뺀 구성원 { [roomId]: [{identity, online}] } (그룹 방 탭 앞 아바타) */
+  /** 방마다 나를 뺀 구성원 { [roomId]: [{identity}] } (그룹 방 탭 앞 아바타) */
   roomMembers: {
     type: Object,
     default: () => ({})

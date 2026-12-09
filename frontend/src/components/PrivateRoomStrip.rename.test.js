@@ -22,12 +22,12 @@ describe('PrivateRoomStrip 이름 바꾸기', () => {
     const w = mount(PrivateRoomStrip, { ...opts, props: { room: { roomId: 'prv-' + 'cd34'.repeat(6), status: 'online', peer: { socketId: 'x', identity: { adj: 1, animal: 1 } } } } })
     expect(w.find('[data-testid="room-rename"]').exists()).toBe(false)
   })
-  it('방 앞 아바타: 구성원이 없으면 빈 동그라미, 있으면 최대 2개', () => {
+  it('방 앞 아바타: 접속 중인 기기가 없으면 회색 방 아이콘, 있으면 최대 3개', () => {
     const empty = mount(PrivateRoomStrip, { ...opts, props: { room, members: [] } })
-    expect(empty.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
-    const m = (n, online) => ({ identity: { adj: n, animal: n }, online })
-    const some = mount(PrivateRoomStrip, { ...opts, props: { room, members: [m(1, true), m(2, false), m(3, false)] } })
-    expect(some.findAll('[data-testid="room-avatar"]')).toHaveLength(2)
+    expect(empty.find('[data-testid="group-tab-icon"]').exists()).toBe(true)
+    const m = (n) => ({ identity: { adj: n, animal: n } })
+    const some = mount(PrivateRoomStrip, { ...opts, props: { room, members: [m(1), m(2), m(3), m(4)] } })
+    expect(some.findAll('[data-testid="room-avatar"]')).toHaveLength(3)
     expect(some.find('[data-testid="room-avatars-more"]').text()).toBe('+1')
   })
 })

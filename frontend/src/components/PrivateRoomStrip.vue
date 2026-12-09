@@ -20,7 +20,7 @@ const props = defineProps({
   memberCount: { type: Number, default: null },
   /** 지금 방에 있는 다른 기기들(나 제외). 상태 줄 이름과 아바타에 쓴다 */
   others: { type: Array, default: () => [] },
-  /** 나를 뺀 구성원 [{identity, online}] (접속하지 않은 기기는 마지막으로 본 아바타). 없으면 others로 만든다 */
+  /** 지금 접속 중인 다른 기기 [{identity}]. 없으면 others로 만든다 */
   members: { type: Array, default: null }
 })
 const emit = defineEmits(['leave', 'invite', 'rename'])
@@ -38,7 +38,7 @@ const groupStatus = computed(() => {
   return [t('group.members', { n }), ...otherNames.value].join(' · ')
 })
 const avatarMembers = computed(() =>
-  props.members ?? props.others.filter((d) => isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity, online: true }))
+  props.members ?? props.others.filter((d) => isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
 )
 
 const menuOpen = ref(false)

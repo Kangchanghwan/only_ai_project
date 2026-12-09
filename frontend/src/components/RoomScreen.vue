@@ -190,7 +190,7 @@ const roomRows = computed(() => props.privateRooms.map((r) => {
     online: Array.isArray(devs) ? devs.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)).length : 0,
     connected: Array.isArray(devs) && devs.length > 0,
     current,
-    stale: group && !current && members.length === 0 && typeof r.createdAt === 'number' && r.createdAt > 0 && Date.now() - r.createdAt > DAY_MS
+    stale: group && !current && !roomMembersApi.hasKnown(r.roomId) && typeof r.createdAt === 'number' && r.createdAt > 0 && Date.now() - r.createdAt > DAY_MS
   }
 }))
 const roomListOpen = ref(false)
