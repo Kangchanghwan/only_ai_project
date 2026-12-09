@@ -671,5 +671,31 @@
   },
   "sign": {
     "open": "Draw a signature"
+  },
+  "roomList": {
+    "open": "{n} camere",
+    "title": "Camerele mele",
+    "select": "Selectează",
+    "selectDone": "Termină selecția",
+    "rename": "Redenumește",
+    "leave": "Părăsește",
+    "leaveSelected": "Părăsește camerele selectate ({n})",
+    "cleanup": "Curăță {n} camere goale",
+    "create": "Cameră nouă",
+    "online": "{n} alte dispozitive online",
+    "offline": "Niciun dispozitiv online acum",
+    "noOthers": "Încă nu există alte dispozitive",
+    "leaveTitle": "Părăsești {n} camere?",
+    "cleanupTitle": "Cureți {n} camere goale?",
+    "cleanupBody": "Aceste camere au peste o zi și nu au alte dispozitive. Sunt șterse doar de pe acest dispozitiv",
+    "renameTitle": "Redenumește camera",
+    "nameLabel": "Numele camerei",
+    "renameHint": "Numele se schimbă pe toate dispozitivele din cameră. Se trimite blocat cu cheia camerei. Maximum {max} caractere",
+    "save": "Salvează",
+    "renameFailed": "Nu am putut redenumi camera. Încearcă din nou",
+    "renamed": "Camera a fost redenumită",
+    "addNameLabel": "Numele camerei (lasă gol pentru nume automat)",
+    "addNamePlaceholder": "ex.: Calculatorul de acasă",
+    "invitePhone": "Invită telefon"
   }
 }

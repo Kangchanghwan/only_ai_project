@@ -671,5 +671,31 @@
   },
   "sign": {
     "open": "Draw a signature"
+  },
+  "roomList": {
+    "open": "Pokoje: {n}",
+    "title": "Moje pokoje",
+    "select": "Zaznacz",
+    "selectDone": "Zakończ zaznaczanie",
+    "rename": "Zmień nazwę",
+    "leave": "Opuść",
+    "leaveSelected": "Opuść zaznaczone pokoje ({n})",
+    "cleanup": "Wyczyść puste pokoje ({n})",
+    "create": "Nowy pokój",
+    "online": "Inne urządzenia online: {n}",
+    "offline": "Teraz nie ma urządzeń online",
+    "noOthers": "Nie ma jeszcze innych urządzeń",
+    "leaveTitle": "Opuścić pokoje ({n})?",
+    "cleanupTitle": "Wyczyścić puste pokoje ({n})?",
+    "cleanupBody": "Te pokoje mają ponad dobę i nie ma w nich innych urządzeń. Zostaną usunięte tylko z tego urządzenia",
+    "renameTitle": "Zmień nazwę pokoju",
+    "nameLabel": "Nazwa pokoju",
+    "renameHint": "Nazwa zmieni się na wszystkich urządzeniach w pokoju. Jest przesyłana zablokowana kluczem pokoju. Maksymalnie {max} znaków",
+    "save": "Zapisz",
+    "renameFailed": "Nie udało się zmienić nazwy pokoju. Spróbuj ponownie",
+    "renamed": "Zmieniono nazwę pokoju",
+    "addNameLabel": "Nazwa pokoju (puste pole = nazwa automatyczna)",
+    "addNamePlaceholder": "np. Komputer w domu",
+    "invitePhone": "Zaproś telefon"
   }
 }
