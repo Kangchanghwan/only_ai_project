@@ -10,6 +10,7 @@ import LockBar from '../LockBar.vue'
 import LockRow from './LockRow.vue'
 import { useLockState } from '../../composables/useLockState'
 import { useSendDraft } from './useSendDraft'
+import { useLiveDraft } from '../../composables/useLiveDraft'
 import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
 
 const { t } = useI18n()
@@ -62,7 +63,8 @@ function autoGrow() {
 }
 watch(draft, () => nextTick(autoGrow))
 
-const { sending, submit } = useSendDraft({ draft, isDisabled: () => props.disabled, send: (p) => emit('share-text', p) })
+const live = useLiveDraft(draft)
+const { sending, submit } = useSendDraft({ draft, isDisabled: () => props.disabled, send: (p) => emit('share-text', p), onSent: live.markSent })
 function onKeydown(e) {
   if (e.key !== 'Enter') return
   // 한글 등 조합 중(IME)의 Enter는 글자 확정이므로 보내지 않는다
@@ -125,13 +127,14 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
       <textarea
         id="mobile-share-input"
         ref="inputRef"
-        v-model="draft"
+        :value="draft"
         rows="1"
         class="flex-1 min-w-0 min-h-[44px] max-h-[96px] resize-none rounded-none border-2 border-ink bg-surface text-text-primary text-base px-3 py-[8px] leading-6 outline-none placeholder:text-text-secondary"
         :placeholder="t('mobile.placeholder')"
         :aria-label="t('mobile.composerLabel')"
         :disabled="disabled"
         data-testid="text-input"
+        v-bind="live.handlers"
         @keydown="onKeydown"
         @input="autoGrow"
         @focus="emit('focus-change', true)"

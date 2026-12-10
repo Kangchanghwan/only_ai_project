@@ -21,6 +21,7 @@ import LockBar from './LockBar.vue'
 import NewMark from './NewMark.vue'
 import { useNewMarks } from '../composables/useNewMarks'
 import { FOLDER_SHARE_KEY } from '../utils/folderShareContext'
+import { useLiveDraft } from '../composables/useLiveDraft'
 
 const { t } = useI18n()
 
@@ -163,6 +164,7 @@ const storageLabel = computed(() => (props.storageMode === 'none' ? t('text.stor
 
 
 const draft = ref('')
+const live = useLiveDraft(draft)
 // 잠금 비밀번호 입력 줄이 열려 있으면 좁은 화면에서도 도구 줄이 줄바꿈된다
 const lockEditing = ref(false)
 const sending = ref(false)
@@ -202,6 +204,7 @@ function submit() {
     sending.value = false
     if (ok) {
       draft.value = ''
+      live.markSent()
       fromLink.value = false
     }
     lastResult.value = ok ? 'ok' : 'fail'
@@ -240,7 +243,7 @@ function onKeydown(event) {
         <textarea
           id="text-share-input"
           ref="inputRef"
-          v-model="draft"
+          :value="draft"
           rows="1"
           class="block w-full min-w-0 max-h-[150px] resize-none overflow-y-auto rounded-none border-0 outline-none text-text-primary text-sm px-3 py-3 leading-5 placeholder:text-text-secondary"
           :class="hasItems ? 'min-h-[48px] bg-surface' : 'min-h-[100px] sm:min-h-[140px] bg-tint'"
@@ -249,6 +252,7 @@ function onKeydown(event) {
           :aria-label="t('text.share')"
           data-testid="text-input"
           :disabled="composeDisabled"
+          v-bind="live.handlers"
           @keydown="onKeydown"
         ></textarea>
       </form>
