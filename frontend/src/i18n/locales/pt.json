@@ -545,7 +545,8 @@
     "noRoom": "Sala não encontrada",
     "leaveFailed": "Não foi possível sair da sala. Tente de novo",
     "failed": "Algo deu errado. Tente de novo",
-    "dropTo": "Enviado para os dispositivos da sala"
+    "dropTo": "Enviado para os dispositivos da sala",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Imagens",

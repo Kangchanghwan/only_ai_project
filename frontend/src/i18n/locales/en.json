@@ -608,7 +608,8 @@
     "noRoom": "Room not found",
     "leaveFailed": "Couldn't leave the room. Please try again",
     "failed": "Something went wrong. Please try again",
-    "dropTo": "Sent to the devices in this room"
+    "dropTo": "Sent to the devices in this room",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Pictures",

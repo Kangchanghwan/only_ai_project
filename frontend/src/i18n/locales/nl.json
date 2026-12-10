@@ -478,7 +478,8 @@
     "noRoom": "Ruimte niet gevonden",
     "leaveFailed": "Je kon de ruimte niet verlaten. Probeer het opnieuw",
     "failed": "Er ging iets mis. Probeer het opnieuw",
-    "dropTo": "Wordt naar de apparaten in de ruimte gestuurd"
+    "dropTo": "Wordt naar de apparaten in de ruimte gestuurd",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Plaatjes",

@@ -478,7 +478,8 @@
     "noRoom": "Camera nu a fost găsită",
     "leaveFailed": "Nu s-a putut ieși din cameră. Încearcă din nou",
     "failed": "Ceva nu a mers. Încearcă din nou",
-    "dropTo": "Trimis dispozitivelor din cameră"
+    "dropTo": "Trimis dispozitivelor din cameră",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Imagini",

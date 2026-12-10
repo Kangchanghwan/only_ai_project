@@ -545,7 +545,8 @@
     "noRoom": "找不到房间",
     "leaveFailed": "无法退出房间，请重试",
     "failed": "操作失败，请重试",
-    "dropTo": "发送给房间里的设备"
+    "dropTo": "发送给房间里的设备",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "图片",

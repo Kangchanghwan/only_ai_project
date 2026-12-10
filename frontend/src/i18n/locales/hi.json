@@ -608,7 +608,8 @@
     "noRoom": "कमरा नहीं मिला",
     "leaveFailed": "कमरे से बाहर नहीं जा सकते थे. कृपया पुन: प्रयास करें",
     "failed": "कुछ गलत हो गया। कृपया पुन: प्रयास करें",
-    "dropTo": "इस कमरे में उपकरणों के लिए भेजा गया"
+    "dropTo": "इस कमरे में उपकरणों के लिए भेजा गया",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "चित्र",

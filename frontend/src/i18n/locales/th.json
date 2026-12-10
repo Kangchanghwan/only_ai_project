@@ -608,7 +608,8 @@
     "noRoom": "ไม่พบห้อง",
     "leaveFailed": "ไม่สามารถออกจากห้องได้ โปรดลองอีกครั้ง",
     "failed": "มีบางอย่างผิดพลาด โปรดลองอีกครั้ง",
-    "dropTo": "ส่งไปยังอุปกรณ์ในห้องนี้"
+    "dropTo": "ส่งไปยังอุปกรณ์ในห้องนี้",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "รูปภาพ",

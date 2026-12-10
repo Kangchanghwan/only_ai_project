@@ -545,7 +545,8 @@
     "noRoom": "Ruang tidak ditemukan",
     "leaveFailed": "Gagal keluar dari ruang. Coba lagi",
     "failed": "Terjadi kesalahan. Coba lagi",
-    "dropTo": "Dikirim ke perangkat di ruang ini"
+    "dropTo": "Dikirim ke perangkat di ruang ini",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Gambar",

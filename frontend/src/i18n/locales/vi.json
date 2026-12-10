@@ -545,7 +545,8 @@
     "noRoom": "Không tìm thấy phòng",
     "leaveFailed": "Không thể rời phòng. Hãy thử lại",
     "failed": "Đã xảy ra lỗi. Hãy thử lại",
-    "dropTo": "Gửi cho các thiết bị trong phòng"
+    "dropTo": "Gửi cho các thiết bị trong phòng",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Hình",

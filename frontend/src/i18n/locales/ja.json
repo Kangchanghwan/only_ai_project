@@ -482,7 +482,8 @@
     "noRoom": "ルームが見つかりません",
     "leaveFailed": "ルームを退出できませんでした。もう一度試してください",
     "failed": "処理できませんでした。もう一度試してください",
-    "dropTo": "ルームにいる端末に送信"
+    "dropTo": "ルームにいる端末に送信",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "絵",

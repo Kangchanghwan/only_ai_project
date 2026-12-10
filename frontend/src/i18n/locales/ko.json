@@ -608,7 +608,8 @@
     "noRoom": "방을 찾을 수 없어요",
     "leaveFailed": "방을 나가지 못했어요. 다시 시도해 주세요",
     "failed": "처리하지 못했어요. 다시 시도해 주세요",
-    "dropTo": "방에 있는 기기에게 보내요"
+    "dropTo": "방에 있는 기기에게 보내요",
+    "joinBodyShort": "방 안 기기만 볼 수 있어요"
   },
   "code": {
     "tabPicture": "그림",

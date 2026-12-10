@@ -608,7 +608,8 @@
     "noRoom": "Camera non trovata",
     "leaveFailed": "Non potevo lasciare la stanza. Per favore riprova",
     "failed": "Qualcosa è andato storto. Per favore riprova",
-    "dropTo": "Inviato ai dispositivi in ​​questa stanza"
+    "dropTo": "Inviato ai dispositivi in ​​questa stanza",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Immagini",

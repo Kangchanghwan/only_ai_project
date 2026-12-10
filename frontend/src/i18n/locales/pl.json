@@ -478,7 +478,8 @@
     "noRoom": "Nie znaleziono pokoju",
     "leaveFailed": "Nie udało się opuścić pokoju. Spróbuj ponownie",
     "failed": "Coś poszło nie tak. Spróbuj ponownie",
-    "dropTo": "Wysyłane do urządzeń w pokoju"
+    "dropTo": "Wysyłane do urządzeń w pokoju",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Obrazki",

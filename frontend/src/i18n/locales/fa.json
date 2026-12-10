@@ -478,7 +478,8 @@
     "noRoom": "اتاق پیدا نشد",
     "leaveFailed": "خروج از اتاق انجام نشد. دوباره امتحان کنید",
     "failed": "مشکلی پیش آمد. دوباره امتحان کنید",
-    "dropTo": "به دستگاه‌های داخل اتاق ارسال می‌شود"
+    "dropTo": "به دستگاه‌های داخل اتاق ارسال می‌شود",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "تصویرها",

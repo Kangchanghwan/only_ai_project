@@ -545,7 +545,8 @@
     "noRoom": "Oda bulunamadı",
     "leaveFailed": "Odadan çıkılamadı. Lütfen tekrar deneyin",
     "failed": "Bir sorun oluştu. Lütfen tekrar deneyin",
-    "dropTo": "Odadaki cihazlara gönderilir"
+    "dropTo": "Odadaki cihazlara gönderilir",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Resimler",

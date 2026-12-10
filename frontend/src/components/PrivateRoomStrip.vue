@@ -99,11 +99,11 @@ function doLeave() {
     @keydown.esc="closeAll"
   >
     <div class="flex items-center gap-3 min-w-0">
-      <RoomAvatars v-if="isGroup" :members="avatarMembers" size="md" overflow="ellipsis" highlight-first loose :max="5" data-testid="group-avatars" />
+      <div v-if="isGroup" class="hidden sm:block shrink-0"><RoomAvatars :members="avatarMembers" size="md" overflow="ellipsis" highlight-first loose :max="5" data-testid="group-avatars" /></div>
       <PairPeerAvatar v-else :device="room.peer" />
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 min-w-0 flex-wrap">
-          <span class="font-semibold truncate" data-testid="private-strip-title">{{ isGroup ? groupTitle : t('pair.stripTitle', { name }) }}</span>
+          <span class="font-semibold break-words sm:truncate" data-testid="private-strip-title">{{ isGroup ? groupTitle : t('pair.stripTitle', { name }) }}</span>
           <button
             v-if="isGroup"
             type="button"
@@ -135,7 +135,7 @@ function doLeave() {
             {{ t(STATUS_TEXT[status]) }}
           </span>
         </div>
-        <p class="m-0 mt-0.5 text-xs text-text-secondary leading-relaxed"><svg class="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>{{ isGroup ? t('group.joinBody') : t('pair.stripNote') }}</p>
+        <p class="m-0 mt-0.5 text-xs text-text-secondary leading-relaxed"><svg class="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><template v-if="isGroup"><span class="sm:hidden" data-testid="group-desc-short">{{ t('group.joinBodyShort') }}</span><span class="hidden sm:inline">{{ t('group.joinBody') }}</span></template><template v-else>{{ t('pair.stripNote') }}</template></p>
       </div>
       <button
         type="button"

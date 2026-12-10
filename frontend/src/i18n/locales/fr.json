@@ -545,7 +545,8 @@
     "noRoom": "Salle introuvable",
     "leaveFailed": "Impossible de quitter la salle. Réessayez",
     "failed": "Une erreur s'est produite. Réessayez",
-    "dropTo": "Envoyé aux appareils de la salle"
+    "dropTo": "Envoyé aux appareils de la salle",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Images",

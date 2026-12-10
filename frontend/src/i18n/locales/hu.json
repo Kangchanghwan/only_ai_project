@@ -478,7 +478,8 @@
     "noRoom": "A szoba nem található",
     "leaveFailed": "Nem sikerült kilépni a szobából. Próbáld újra",
     "failed": "Valami nem sikerült. Próbáld újra",
-    "dropTo": "A szoba eszközeinek küldi"
+    "dropTo": "A szoba eszközeinek küldi",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Képek",

@@ -478,7 +478,8 @@
     "noRoom": "Rummet hittades inte",
     "leaveFailed": "Det gick inte att lämna rummet. Försök igen",
     "failed": "Något gick fel. Försök igen",
-    "dropTo": "Skickas till enheterna i rummet"
+    "dropTo": "Skickas till enheterna i rummet",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Bilder",

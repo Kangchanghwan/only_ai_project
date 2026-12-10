@@ -545,7 +545,8 @@
     "noRoom": "Raum nicht gefunden",
     "leaveFailed": "Der Raum konnte nicht verlassen werden. Bitte versuche es erneut",
     "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut",
-    "dropTo": "Wird an die Geräte im Raum gesendet"
+    "dropTo": "Wird an die Geräte im Raum gesendet",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Bilder",

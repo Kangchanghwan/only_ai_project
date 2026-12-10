@@ -478,7 +478,8 @@
     "noRoom": "لم يتم العثور على الغرفة",
     "leaveFailed": "تعذّرت مغادرة الغرفة. حاول مرة أخرى",
     "failed": "حدث خطأ. حاول مرة أخرى",
-    "dropTo": "يُرسل إلى الأجهزة في الغرفة"
+    "dropTo": "يُرسل إلى الأجهزة في الغرفة",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "صور",

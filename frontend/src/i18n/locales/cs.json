@@ -478,7 +478,8 @@
     "noRoom": "Místnost nenalezena",
     "leaveFailed": "Místnost se nepodařilo opustit. Zkuste to znovu",
     "failed": "Něco se nepovedlo. Zkuste to znovu",
-    "dropTo": "Odešle se zařízením v místnosti"
+    "dropTo": "Odešle se zařízením v místnosti",
+    "joinBodyShort": "Only devices in this room can see it"
   },
   "code": {
     "tabPicture": "Obrázky",
