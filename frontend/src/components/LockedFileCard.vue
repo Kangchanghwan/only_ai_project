@@ -1,6 +1,5 @@
 <script setup>
 import { useLongPress } from '../composables/useLongPress'
-import SelectBox from './mobile/SelectBox.vue'
 /**
  * 비밀번호로 잠긴 파일 카드.
  * 일반 파일 카드(FileCard)와 같은 칸 구성·크기를 쓴다: 체크박스 · 아이콘 · 이름/메타 2줄 · 주 버튼 · 더보기.
@@ -340,14 +339,15 @@ onUnmounted(() => clearInterval(revealTimer))
 <template>
   <div
     class="group file-row relative overflow-hidden flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200"
-    :class="[isSelected ? 'border-ink file-row-selected' : 'border-border', selectable ? 'cursor-pointer select-none' : '']"
+    :class="[isSelected ? (mobile ? 'border-primary border-2 bg-primary/10 file-row-selected' : 'border-ink file-row-selected') : 'border-border', selectable ? 'cursor-pointer select-none' : '']"
     :data-selected="isSelected ? 'true' : undefined"
+    :aria-selected="mobile && selectMode && selectable ? (isSelected ? 'true' : 'false') : undefined"
+    :aria-pressed="mobile && selectMode && selectable ? (isSelected ? 'true' : 'false') : undefined"
     data-testid="locked-file"
     @click.capture="markActionClick"
     @click="onRowClick"
     v-on="mobile ? { pointerdown: press.onPointerdown, pointermove: press.onPointermove, pointerup: press.onPointerup, pointercancel: press.onPointercancel, pointerleave: press.onPointerleave } : {}"
   >
-    <SelectBox v-if="mobile && selectMode && selectable" :checked="isSelected" />
     <input
       v-if="selectable"
       type="checkbox"
@@ -392,7 +392,7 @@ onUnmounted(() => clearInterval(revealTimer))
     </div>
 
     <!-- 액션 영역: 일반 카드와 같은 버튼 2개 -->
-    <div class="file-actions flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+    <div class="file-actions flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto" :class="{ invisible: mobile && selectMode && selectable }" data-testid="file-actions">
       <button
         type="button"
         class="download-btn shrink-0 min-h-[44px] min-w-[44px] px-3 sm:px-4 rounded-none text-on-accent text-sm font-extrabold inline-flex items-center justify-center gap-1"

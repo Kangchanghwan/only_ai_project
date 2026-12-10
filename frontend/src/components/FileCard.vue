@@ -1,6 +1,5 @@
 <script setup>
 import { useLongPress } from '../composables/useLongPress'
-import SelectBox from './mobile/SelectBox.vue'
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatFileSize, getFileType, formatUploadTime } from '../utils/fileUtils'
@@ -215,13 +214,14 @@ async function handleShare(event) {
   <!-- 행 전체 클릭으로 복사하지 않는다. 받기(primary)와 더보기(복사/QR/공유/삭제)를 명시 버튼으로 둔다. -->
   <div
     class="group file-row flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
-    :class="[isSelected ? (mobile ? 'border-primary border-2 file-row-selected' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
+    :class="[isSelected ? (mobile ? 'border-primary border-2 bg-primary/10 file-row-selected' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
     :data-selected="isSelected ? 'true' : undefined"
+    :aria-selected="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
+    :aria-pressed="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
     @click.capture="markActionClick"
     @click="onRowClick"
     v-on="mobile ? { pointerdown: press.onPointerdown, pointermove: press.onPointermove, pointerup: press.onPointerup, pointercancel: press.onPointercancel, pointerleave: press.onPointerleave, contextmenu: (e) => e.preventDefault() } : {}"
   >
-    <SelectBox v-if="mobile && selectMode" :checked="isSelected" />
     <input
       v-if="true"
       type="checkbox"
@@ -267,7 +267,7 @@ async function handleShare(event) {
     </div>
 
     <!-- 액션 영역: 좁은 폭에서는 정보 영역 아래 줄 오른쪽으로 내려가 메타를 가리지 않는다 -->
-    <div class="file-actions flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+    <div class="file-actions flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto" :class="{ invisible: mobile && selectMode }" data-testid="file-actions">
     <!-- 받기 (primary) -->
     <button
       type="button"
