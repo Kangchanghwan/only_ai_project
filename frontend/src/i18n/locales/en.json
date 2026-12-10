@@ -872,7 +872,7 @@
     "emptyHint": "Anything sent from another device shows up here",
     "addFiles": "Add files",
     "noOtherDevices": "No other devices",
-    "connectDevice": "Connect a device",
+    "connectDevice": "Invite a phone",
     "cancelPairAria": "Cancel connection request, {n}s left",
     "sendTitle": "What do you want to send?",
     "sendHint": "Anything you send appears on the other devices in this room",
@@ -919,6 +919,8 @@
     "otherNetworkOpen": "Show other-network devices",
     "newRoomMenu": "Create a group room",
     "roomMenu": "Add room",
-    "descRoomItem": "Only invited people can see it"
+    "descRoomItem": "Only invited people can see it",
+    "devicesList": "View device list",
+    "devicesCountDesc": "{n} connected devices"
   }
 }

@@ -526,11 +526,13 @@ function mobileInviteQr() {
         <button
           type="button"
           class="shrink-0 min-h-[44px] pl-2 flex items-center gap-1 rounded-none bg-transparent"
-          :aria-label="t('mobile.devicesAria', { n: mobileOthers.length + (mobileMeDevice ? 1 : 0) })"
+          :aria-label="t('mobile.devicesList')"
+          aria-describedby="room-devices-count"
           aria-haspopup="dialog"
           data-testid="room-bar-devices-button"
           @click="devicesOpen = true"
         >
+          <span id="room-devices-count" class="sr-only">{{ t('mobile.devicesCountDesc', { n: mobileOthers.length + (mobileMeDevice ? 1 : 0) }) }}</span>
           <RoomAvatars :members="[mobileMeDevice, ...mobileOthers].filter((d) => d && isValidIdentity(d.identity))" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
         </button>
       </div>

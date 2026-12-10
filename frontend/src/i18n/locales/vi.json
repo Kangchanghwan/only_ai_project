@@ -919,6 +919,8 @@
     "otherNetworkOpen": "Show other-network devices",
     "newRoomMenu": "Create a group room",
     "roomMenu": "Add room",
-    "descRoomItem": "Only invited people can see it"
+    "descRoomItem": "Only invited people can see it",
+    "devicesList": "View device list",
+    "devicesCountDesc": "{n} connected devices"
   }
 }

@@ -35,11 +35,13 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
     <button
       type="button"
       class="shrink-0 min-w-[44px] min-h-[44px] pl-2 flex items-center gap-1 rounded-none bg-transparent"
-      :aria-label="t('mobile.devicesAria', { n: total })"
+      :aria-label="t('mobile.devicesList')"
+      aria-describedby="room-devices-count"
       aria-haspopup="dialog"
       data-testid="room-bar-devices-button"
       @click="emit('devices')"
     >
+      <span id="room-devices-count" class="sr-only">{{ t('mobile.devicesCountDesc', { n: total }) }}</span>
       <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
     </button>
   </header>

@@ -55,7 +55,7 @@ describe('DevicesSheet', () => {
     expect(w.find('[data-testid="pair-invite-button"]').exists()).toBe(false)
     w.unmount()
   })
-  it('기기 연결 버튼은 목록 뒤(마지막)에 있고 connect를 올린다', async () => {
+  it('휴대폰 초대 버튼은 목록 뒤(마지막)에 있고 connect를 올린다', async () => {
     const { w } = mk({ me: dev(9), devices: [dev(1)] })
     const list = w.get('[data-testid="devices-list"]').element
     const btn = w.get('[data-testid="devices-connect"]')
@@ -73,7 +73,7 @@ describe('DevicesSheet', () => {
     expect(w.emitted('close')).toHaveLength(3)
     w.unmount()
   })
-  it('MobileShell: 헤더 아바타 버튼으로 열고, 기기 연결은 창을 닫고 invite-qr, 띠(DevicesStrip)는 없다', async () => {
+  it('MobileShell: 헤더 아바타 버튼으로 열고, 휴대폰 초대는 창을 닫고 invite-qr, 띠(DevicesStrip)는 없다', async () => {
     const w = mount(MobileShell, { props: { others: [dev(1)], meDevice: dev(9) }, global: gl(ctx()), attachTo: document.body })
     expect(w.find('[data-testid="devices-strip"]').exists()).toBe(false)
     expect(w.find('[data-testid="devices-sheet"]').exists()).toBe(false)
