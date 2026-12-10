@@ -960,6 +960,12 @@
     "listCount": "텍스트 {m}개 · 파일 {n}개",
     "textsCount": "텍스트 {n}개",
     "selectionBar": "선택 동작",
-    "clearAllShort": "모두 삭제"
+    "clearAllShort": "모두 삭제",
+    "selBarAll": "전체 선택",
+    "selBarNone": "전체 해제",
+    "selBarGet": "받기",
+    "selBarDelete": "삭제",
+    "selBarClearAll": "모두 삭제",
+    "selBarEnd": "끝내기"
   }
 }

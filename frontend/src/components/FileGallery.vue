@@ -358,9 +358,9 @@ onUnmounted(() => {
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
     <div v-else class="flex flex-col gap-2" :class="{ 'mt-0 sm:mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
       <Teleport v-if="mobile && injectedSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
-        <SelectionBar :count="selectedCount" :all-selected="allFilesSelected" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
+        <SelectionBar :count="selectedCount" :all-selected="allFilesSelected" :total="selectableFiles.length" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       </Teleport>
-      <SelectionBar v-if="mobile && !injectedSel && selecting && files.length > 0" :count="selectedCount" :all-selected="allFilesSelected" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
+      <SelectionBar v-if="mobile && !injectedSel && selecting && files.length > 0" :count="selectedCount" :all-selected="allFilesSelected" :total="selectableFiles.length" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       <FileListHeader
         v-if="mobile && (files.length > 0 || texts.length > 0) && (injectedSel || !selecting)"
         :count="files.length"

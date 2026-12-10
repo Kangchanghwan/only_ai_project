@@ -960,6 +960,12 @@
     "listCount": "{m} texts · {n} files",
     "textsCount": "{n} texts",
     "selectionBar": "Selection actions",
-    "clearAllShort": "Delete all"
+    "clearAllShort": "Delete all",
+    "selBarAll": "Select all",
+    "selBarNone": "Deselect",
+    "selBarGet": "Get",
+    "selBarDelete": "Delete",
+    "selBarClearAll": "Delete all",
+    "selBarEnd": "Done"
   }
 }
