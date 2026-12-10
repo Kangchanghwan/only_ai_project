@@ -1,6 +1,6 @@
 <script setup>
 /** 모바일 확인 시트(window.confirm 대체): 제목 + 설명 + [취소] [확인] */
-import { useEscapeClose } from '../../composables/useEscapeClose'
+import { watch, onBeforeUnmount } from 'vue'
 const props = defineProps({
   open: { type: Boolean, default: false },
   title: { type: String, default: '' },
@@ -9,7 +9,18 @@ const props = defineProps({
   cancelLabel: { type: String, default: '' }
 })
 const emit = defineEmits(['ok', 'cancel'])
-useEscapeClose(() => props.open, () => emit('cancel'))
+// Esc는 가장 위 층인 이 창만 닫는다: window 캡처 단계에서 먼저 받아 아래 층(선택 모드 등)으로 전달하지 않는다
+const onKey = (e) => {
+  if (e.key !== 'Escape') return
+  e.preventDefault()
+  e.stopImmediatePropagation()
+  emit('cancel')
+}
+watch(() => props.open, (open, was) => {
+  if (open && !was) window.addEventListener('keydown', onKey, true)
+  else if (!open && was) window.removeEventListener('keydown', onKey, true)
+}, { immediate: true })
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey, true))
 </script>
 
 <template>
@@ -19,8 +30,8 @@ useEscapeClose(() => props.open, () => emit('cancel'))
         <h2 class="m-0 text-base font-extrabold text-ink" data-testid="confirm-title">{{ title }}</h2>
         <p class="mt-2 mb-4 text-sm text-text-secondary" data-testid="confirm-body">{{ body }}</p>
         <div class="flex gap-2">
-          <button type="button" class="flex-1 min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm" data-testid="confirm-cancel" @click="emit('cancel')">{{ cancelLabel }}</button>
-          <button type="button" class="flex-1 min-h-[48px] rounded-none border-2 border-danger bg-danger text-on-accent font-extrabold text-sm" data-testid="confirm-ok" @click="emit('ok')">{{ okLabel }}</button>
+          <button type="button" class="flex-1 min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm" data-testid="confirm-cancel" @click.stop="emit('cancel')">{{ cancelLabel }}</button>
+          <button type="button" class="flex-1 min-h-[48px] rounded-none border-2 border-danger bg-danger text-on-accent font-extrabold text-sm" data-testid="confirm-ok" @click.stop="emit('ok')">{{ okLabel }}</button>
         </div>
       </div>
     </div>

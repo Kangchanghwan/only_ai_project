@@ -169,7 +169,11 @@ const allFilesSelected = computed(() => {
 
 // 파일 선택/해제
 let anchorKey = null
+let lastToggleEvent = null
 function toggleFileSelection(file, ev) {
+  // 같은 클릭 이벤트가 겹쳐 두 번 처리돼도 한 번만 바꾼다
+  if (ev && ev === lastToggleEvent) return
+  if (ev) lastToggleEvent = ev
   const key = fileKey(file)
   // Shift+클릭: 마지막으로 누른 파일부터 이 파일까지 범위를 모두 고른다
   if (ev && ev.shiftKey && anchorKey && anchorKey !== key) {

@@ -1491,13 +1491,13 @@ async function handleDeleteFile(file) {
 // 좁은 화면(모바일 셸)에서는 window.confirm 대신 앱 확인 시트, 그 밖에는 기존 window.confirm
 const confirmSheet = ref(null)
 let confirmResolve = null
-function askConfirm(kind, count, legacyText) {
+function askConfirm(kind, count, legacyText, names = []) {
   return new Promise((resolve) => {
     confirmResolve?.(false)
     confirmResolve = resolve
     confirmSheet.value = {
       title: t(kind === 'clear' ? 'mobile.confirmClearTitle' : 'mobile.confirmDeleteTitle'),
-      body: t(kind === 'clear' ? 'mobile.confirmClearBody' : 'mobile.confirmDeleteBody', { n: count }),
+      body: kind === 'delete' && names.length > 0 && names.length <= 3 ? t('mobile.confirmDeleteBodyNames', { names: names.join(', '), n: count }) : t(kind === 'clear' ? 'mobile.confirmClearBody' : 'mobile.confirmDeleteBody', { n: count }),
       ok: t(kind === 'clear' ? 'mobile.confirmClearOk' : 'mobile.confirmDeleteOk'),
       cancel: t('mobile.confirmCancel')
     }
@@ -1513,7 +1513,9 @@ function answerConfirm(ok) {
 async function handleDeleteSelected(files) {
   if (!files || files.length === 0) return
 
-  if (!(await askConfirm('delete', files.length, t('notification.confirmDeleteSelected', { count: files.length })))) return
+  if (!(await askConfirm('delete', files.length, t('notification.confirmDeleteSelected', { count: files.length }), files.map((f) => f.name)))) return
+  // 확인 창은 이미 닫혔다: 진행 중임을 알림으로 보여 준다
+  notification.showInfo(t('mobile.deleting'))
 
   let successCount = 0
   let failCount = 0

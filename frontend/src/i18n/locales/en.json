@@ -921,6 +921,8 @@
     "roomMenu": "Add room",
     "descRoomItem": "Only invited people can see it",
     "devicesList": "View device list",
-    "devicesCountDesc": "{n} connected devices"
+    "devicesCountDesc": "{n} connected devices",
+    "confirmDeleteBodyNames": "{names} ({n}) will disappear from every device. This can't be undone.",
+    "deleting": "Deleting…"
   }
 }

@@ -4,6 +4,7 @@ export function useLongPress(onLong, { ms = 450, move = 10 } = {}) {
   let sx = 0
   let sy = 0
   let fired = false
+  let firedAt = 0
   const cancel = () => { clearTimeout(timer); timer = null }
   return {
     onPointerdown(e) {
@@ -12,7 +13,7 @@ export function useLongPress(onLong, { ms = 450, move = 10 } = {}) {
       sx = e.clientX
       sy = e.clientY
       cancel()
-      timer = setTimeout(() => { timer = null; fired = true; onLong(e) }, ms)
+      timer = setTimeout(() => { timer = null; fired = true; firedAt = Date.now(); onLong(e) }, ms)
     },
     onPointermove(e) {
       if (timer && (Math.abs(e.clientX - sx) > move || Math.abs(e.clientY - sy) > move)) cancel()
@@ -22,9 +23,9 @@ export function useLongPress(onLong, { ms = 450, move = 10 } = {}) {
     onPointerleave: cancel,
     /** click 캡처 단계에서 호출: 길게 누른 직후 click 이면 true */
     swallowClick() {
-      if (!fired) return false
+      const recent = fired && Date.now() - firedAt < 1500
       fired = false
-      return true
+      return recent
     }
   }
 }

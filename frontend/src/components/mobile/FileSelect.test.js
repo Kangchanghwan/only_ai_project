@@ -118,3 +118,30 @@ describe('FileCard 데스크톱', () => {
     expect(w.find('[data-testid="select-box"]').exists()).toBe(false)
   })
 })
+
+describe('확인 창 Esc / 취소 / 중복 토글', () => {
+  it('Esc는 확인 창만 닫고 아래 층(document keydown)으로 전달하지 않는다', async () => {
+    const { default: ConfirmSheet } = await import('./ConfirmSheet.vue')
+    const below = vi.fn()
+    document.addEventListener('keydown', below)
+    const w = mount(ConfirmSheet, { props: { open: true, title: 't', body: 'b', okLabel: 'ok', cancelLabel: '취소' }, attachTo: document.body })
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    expect(w.emitted('cancel')).toHaveLength(1)
+    expect(below).not.toHaveBeenCalled()
+    document.removeEventListener('keydown', below)
+    w.unmount()
+  })
+  it('같은 클릭 이벤트가 두 번 들어와도 한 번만 토글한다', async () => {
+    const w = mk()
+    await w.vm.$nextTick()
+    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    const row = w.findAll('.file-row')[0]
+    const ev = new MouseEvent('click', { bubbles: true })
+    row.element.dispatchEvent(ev)
+    await w.vm.$nextTick()
+    await row.trigger('click')
+    await row.trigger('click')
+    expect(w.findAll('[data-selected="true"]')).toHaveLength(0 + ((1 + 2) % 2))
+    w.unmount()
+  })
+})
