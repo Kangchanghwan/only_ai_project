@@ -861,6 +861,9 @@
     "placeholder": "입력하거나 붙여넣기",
     "lockOn": "켜짐",
     "lockOff": "꺼짐",
-    "theme": "화면 밝기"
+    "theme": "화면 밝기",
+    "emptyTitle": "아직 주고받은 게 없어요",
+    "emptyHint": "다른 기기에서 보낸 것이 여기에 나타나요",
+    "addFiles": "파일 추가"
   }
 }

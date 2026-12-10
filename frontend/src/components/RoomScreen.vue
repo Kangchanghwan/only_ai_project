@@ -381,6 +381,7 @@ function mobileInviteQr() {
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
     :hide-composer="peerLeft"
+    :show-empty="files.length === 0 && texts.length === 0 && !isLoading && !peerLeft"
     :prefill-text="prefillText"
     :storage-mode="textStorageMode"
     @select="mobileSelect"
@@ -390,6 +391,7 @@ function mobileInviteQr() {
     @reroll="$emit('reroll-identity')"
     @share-text="$emit('share-text', $event)"
     @upload-files="$emit('upload-files', $event)"
+    @paste-content="$emit('paste-content')"
   >
     <template #feed>
       <div v-if="scope === 'global'" class="mb-3 rounded-none border border-scope-global bg-scope-global/10 p-3 text-sm text-text-primary" role="note" dir="auto" data-testid="global-warning">{{ t('identity.globalWarning', { lock: t('lock.chipStart') }) }}</div>
@@ -434,17 +436,14 @@ function mobileInviteQr() {
         </template>
       </FileGallery>
       <!-- 목록이 비면 소개·FAQ를 메인 화면에 둔다(검색엔진용 DOM 유지). 아니면 설정 > 사용법 안에 있다 -->
-      <div ref="extraTarget" :class="showExtraInMain ? 'mt-8' : ''" data-testid="empty-extra-target"></div>
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
       <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />
     </template>
     <template #help>
-      <Teleport :to="extraTarget" :disabled="!showExtraInMain || !extraTarget">
-        <div class="help-extra" data-testid="help-extra">
-          <div class="landing-separator border-t border-border pt-6" data-testid="landing-separator"><LandingContent /></div>
-          <div class="border-t border-border pt-6"><AppFooter /></div>
-        </div>
-      </Teleport>
+      <div class="help-extra" data-testid="help-extra">
+        <div class="landing-separator border-t border-border pt-6" data-testid="landing-separator"><LandingContent /></div>
+        <div class="border-t border-border pt-6"><AppFooter /></div>
+      </div>
     </template>
   </MobileShell>
   <div v-else :class="['text-text-primary', files.length > 0 && !isLoading ? 'pb-24' : 'pb-6']">

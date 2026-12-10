@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import BottomNav from './BottomNav.vue'
 import RoomBar from './RoomBar.vue'
 import Composer from './Composer.vue'
+import EmptyState from './EmptyState.vue'
 import RoomsTab from './RoomsTab.vue'
 import SettingsTab from './SettingsTab.vue'
 import HelpModal from '../HelpModal.vue'
@@ -30,13 +31,16 @@ const props = defineProps({
   rerollAvailableAt: { type: Number, default: 0 },
   composeDisabled: { type: Boolean, default: false },
   composeNote: { type: String, default: '' },
+  /** 이 방에 주고받은 항목이 없고 불러오는 중도 아닐 때 빈 화면을 보인다 */
+  showEmpty: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' }
 })
-const emit = defineEmits(['select', 'invite-qr', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files'])
+const emit = defineEmits(['select', 'invite-qr', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
 
 const tab = ref('share')
+const composerRef = ref(null)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
 const keyboardOpen = ref(false)
@@ -81,9 +85,11 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
       <RoomBar :label="roomLabel" :kind="scopeKind" :others="others" :count="deviceCount" @open="switcherOpen = true" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 pb-4" data-testid="mobile-feed">
         <slot name="feed" />
+        <EmptyState v-if="showEmpty" @paste="emit('paste-content')" @add-files="composerRef?.openFilePicker()" />
       </div>
       <Composer
         v-if="!hideComposer"
+        ref="composerRef"
         :scope="scope"
         :disabled="composeDisabled"
         :note="composeNote"

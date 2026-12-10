@@ -18,6 +18,7 @@ const props = defineProps({
   storageMode: { type: String, default: 'none' }
 })
 const emit = defineEmits(['share-text', 'upload-files', 'focus-change'])
+defineExpose({ openFilePicker: () => fileRef.value?.click() })
 
 const draft = ref('')
 const sending = ref(false)
@@ -97,13 +98,13 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
 
     <div v-if="menuOpen" class="absolute left-2 bottom-full mb-1 z-30 w-64 max-w-[85vw] bg-surface border-2 border-ink flex flex-col" role="menu" data-composer-menu data-testid="composer-menu">
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none" data-testid="menu-photo" @click="photoRef?.click()">
-        <span class="w-3 h-3 bg-primary shrink-0" aria-hidden="true"></span>{{ t('mobile.addPhotoVideo') }}
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="0"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>{{ t('mobile.addPhotoVideo') }}
       </button>
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border" data-testid="menu-file" @click="fileRef?.click()">
-        <span class="w-3 h-3 bg-primary shrink-0" aria-hidden="true"></span>{{ t('mobile.addFile') }}
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>{{ t('mobile.addFile') }}
       </button>
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border disabled:opacity-60" :disabled="isPrivate" :aria-pressed="locked ? 'true' : 'false'" data-testid="menu-lock" @click="onLockRow">
-        <span class="w-3 h-3 bg-lock shrink-0" aria-hidden="true"></span>
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         <span class="flex-1">{{ t('mobile.addLock') }}</span>
         <span class="px-2 py-0.5 text-xs font-extrabold" :class="locked || isPrivate ? 'bg-ink text-on-ink' : 'border border-border text-text-secondary'" data-testid="menu-lock-state">{{ locked || isPrivate ? t('mobile.lockOn') : t('mobile.lockOff') }}</span>
       </button>
