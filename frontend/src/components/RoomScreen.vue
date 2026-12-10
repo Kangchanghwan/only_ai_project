@@ -336,6 +336,14 @@ const NARROW_QUERY = '(max-width: 639.98px)'
 const headerRef = ref(null)
 const devicesOpen = ref(false)
 const roomMenuOpen = ref(false)
+const roomMenuPos = ref({})
+function toggleRoomMenu(e) {
+  if (!roomMenuOpen.value) {
+    const r = e.currentTarget.getBoundingClientRect()
+    roomMenuPos.value = { top: `${r.bottom}px`, right: `${Math.max(8, window.innerWidth - r.right)}px` }
+  }
+  roomMenuOpen.value = !roomMenuOpen.value
+}
 const narrow = ref(typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_QUERY).matches : false)
 let narrowMql = null
 const onNarrowChange = (e) => { narrow.value = e.matches }
@@ -506,15 +514,17 @@ function mobileInviteQr() {
           @group-create="$emit('group-add')"
           @rooms-open="roomListOpen = true"
         />
-        <div v-if="pairEnabled" class="relative shrink-0 ml-auto" data-testid="room-add-menu">
-          <button type="button" class="min-h-[44px] min-w-[44px] px-3 rounded-none bg-transparent text-ink font-bold text-sm whitespace-nowrap" :aria-label="t('mobile.roomMenu')" aria-haspopup="menu" :aria-expanded="roomMenuOpen ? 'true' : 'false'" data-testid="room-add-button" @click="roomMenuOpen = !roomMenuOpen">＋ {{ t('mobile.roomMenu') }}</button>
-          <template v-if="roomMenuOpen">
-            <div class="fixed inset-0 z-40" @click="roomMenuOpen = false"></div>
-            <div class="absolute right-0 top-full z-50 w-56 bg-surface border-2 border-ink" role="menu" data-testid="room-add-menu-panel">
-              <button type="button" role="menuitem" class="w-full min-h-[44px] px-4 text-left text-sm font-bold text-ink bg-transparent rounded-none" data-testid="room-menu-create" @click="roomMenuOpen = false; $emit('group-create')">{{ t('mobile.newRoomMenu') }}</button>
-              <button type="button" role="menuitem" class="w-full min-h-[44px] px-4 text-left text-sm font-bold text-ink bg-transparent rounded-none border-t border-border" data-testid="room-menu-code" @click="roomMenuOpen = false; $emit('code-enter')">{{ t('mobile.enterCode') }}</button>
-            </div>
-          </template>
+        <div v-if="pairEnabled" class="relative z-30 shrink-0 ml-auto" data-testid="room-add-menu">
+          <button type="button" class="min-h-[44px] min-w-[44px] px-3 rounded-none bg-transparent text-ink font-bold text-sm whitespace-nowrap" :aria-label="t('mobile.roomMenu')" aria-haspopup="menu" :aria-expanded="roomMenuOpen ? 'true' : 'false'" data-testid="room-add-button" @click="toggleRoomMenu">＋ {{ t('mobile.roomMenu') }}</button>
+          <Teleport to="body">
+            <template v-if="roomMenuOpen">
+              <div class="fixed inset-0 z-[58]" @click="roomMenuOpen = false"></div>
+              <div class="fixed z-[59] w-56 bg-surface border-2 border-ink" :style="roomMenuPos" role="menu" data-testid="room-add-menu-panel">
+                <button type="button" role="menuitem" class="w-full min-h-[44px] px-4 text-left text-sm font-bold text-ink bg-transparent rounded-none" data-testid="room-menu-create" @click="roomMenuOpen = false; $emit('group-create')">{{ t('mobile.newRoomMenu') }}</button>
+                <button type="button" role="menuitem" class="w-full min-h-[44px] px-4 text-left text-sm font-bold text-ink bg-transparent rounded-none border-t border-border" data-testid="room-menu-code" @click="roomMenuOpen = false; $emit('code-enter')">{{ t('mobile.enterCode') }}</button>
+              </div>
+            </template>
+          </Teleport>
         </div>
         <button
           type="button"

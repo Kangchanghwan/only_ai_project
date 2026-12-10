@@ -43,9 +43,9 @@ describe('데스크톱: 방 메뉴와 설명', () => {
   it('＋ 방 메뉴에서 그룹 방 만들기·코드 입력 이벤트가 올라간다', async () => {
     const w = mk()
     await w.get('[data-testid="room-add-button"]').trigger('click')
-    await w.get('[data-testid="room-menu-create"]').trigger('click')
+    document.querySelector('[data-testid="room-menu-create"]').click(); await nextTick()
     await w.get('[data-testid="room-add-button"]').trigger('click')
-    await w.get('[data-testid="room-menu-code"]').trigger('click')
+    document.querySelector('[data-testid="room-menu-code"]').click()
     expect(w.emitted('group-create')).toHaveLength(1)
     expect(w.emitted('code-enter')).toHaveLength(1)
   })
