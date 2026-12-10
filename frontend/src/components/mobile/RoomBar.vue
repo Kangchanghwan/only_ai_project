@@ -1,6 +1,7 @@
 <script setup>
-/** 공유 탭 상단 1행: 로고 + 현재 방 이름 ▾ (연결된 기기는 바로 아래 DevicesStrip) */
+/** 공유 탭 상단 1행: 공유 아이콘 + 현재 방 이름 ▾ (연결된 기기는 바로 아래 DevicesStrip) */
 import { useI18n } from 'vue-i18n'
+import NavIcon from './NavIcon.vue'
 const { t } = useI18n()
 const props = defineProps({
   label: { type: String, default: '' },
@@ -17,7 +18,7 @@ const emit = defineEmits(['open'])
 
 <template>
   <header class="shrink-0 flex items-center gap-2 px-3 min-h-[52px] border-b border-border bg-surface" data-testid="room-bar">
-    <img src="/favicon.svg" :alt="t('mobile.logoAlt')" class="w-6 h-6 shrink-0" width="24" height="24" />
+    <NavIcon name="share" class="text-ink" data-testid="header-icon" />
     <button
       type="button"
       class="flex-1 min-w-0 min-h-[44px] flex items-center gap-2 text-left rounded-none bg-transparent"

@@ -102,3 +102,24 @@ describe('RoomAvatars 모바일 모드(ellipsis + fixed)', () => {
     expect(w.get('[data-testid="room-avatars"]').attributes('style')).toBeUndefined()
   })
 })
+
+import BottomNav from './BottomNav.vue'
+import SettingsTab from './SettingsTab.vue'
+describe('탭 머리줄 아이콘 = 하단 내비 아이콘', () => {
+  const g = { plugins: [i18n] }
+  const dOf = (w, sel) => w.get(`${sel} [data-nav-icon]`).get('path').attributes('d')
+  it('공유·방·설정 머리줄이 하단 내비와 같은 아이콘, 같은 높이 클래스를 쓴다', () => {
+    const nav = mount(BottomNav, { props: { tab: 'share' }, global: g })
+    const navD = (id) => nav.get(`[data-testid="nav-${id}"] path`).attributes('d')
+    const bar = mount(RoomBar, { props: { label: 'x' }, global: g })
+    const rooms = mount(RoomsTab, { props: { rows: [] }, global: g })
+    const settings = mount(SettingsTab, { global: g })
+    expect(bar.get('[data-testid="header-icon"] path').attributes('d')).toBe(navD('share'))
+    expect(rooms.get('[data-testid="page-title"] path').attributes('d')).toBe(navD('rooms'))
+    expect(settings.get('[data-testid="page-title"] path').attributes('d')).toBe(navD('settings'))
+    expect(bar.find('img').exists()).toBe(false)
+    for (const el of [bar.get('[data-testid="room-bar"]'), rooms.get('[data-testid="page-title"]'), settings.get('[data-testid="page-title"]')]) {
+      expect(el.classes()).toContain('min-h-[52px]'); expect(el.classes()).toContain('px-3'); expect(el.classes()).toContain('gap-2')
+    }
+  })
+})

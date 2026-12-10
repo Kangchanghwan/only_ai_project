@@ -1,13 +1,14 @@
 <script setup>
 /** 모바일 하단 내비게이션: 공유 / 방 / 설정. 키보드가 열리면 숨긴다 */
 import { useI18n } from 'vue-i18n'
+import NavIcon from './NavIcon.vue'
 const { t } = useI18n()
 defineProps({ tab: { type: String, default: 'share' }, hidden: { type: Boolean, default: false } })
 const emit = defineEmits(['change'])
 const TABS = [
-  { id: 'share', key: 'mobile.navShare', d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12' },
-  { id: 'rooms', key: 'mobile.navRooms', d: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
-  { id: 'settings', key: 'mobile.navSettings', d: 'M4 6h16M4 12h16M4 18h16' }
+  { id: 'share', key: 'mobile.navShare' },
+  { id: 'rooms', key: 'mobile.navRooms' },
+  { id: 'settings', key: 'mobile.navSettings' }
 ]
 </script>
 
@@ -28,7 +29,7 @@ const TABS = [
       :data-testid="`nav-${tb.id}`"
       @click="emit('change', tb.id)"
     >
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="tb.d" /></svg>
+      <NavIcon :name="tb.id" />
       <span>{{ t(tb.key) }}</span>
     </button>
   </nav>
