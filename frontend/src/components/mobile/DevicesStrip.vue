@@ -11,7 +11,7 @@ const label = (d) => (isValidIdentity(d.identity) ? identityName(d.identity, t) 
 
 <template>
   <div class="shrink-0 flex items-center min-h-[40px] border-b border-border bg-surface px-3" data-testid="devices-strip">
-    <div v-if="devices.length" class="flex items-center gap-2 overflow-x-auto py-1 w-full" data-testid="devices-chips">
+    <div v-if="devices.length" class="flex items-center gap-2 overflow-x-auto py-1 w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-testid="devices-chips">
       <span
         v-for="d in devices"
         :key="d.socketId || label(d)"
