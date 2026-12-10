@@ -52,6 +52,13 @@ const HELP_SECTIONS = [
   { id: 'keep', count: 3 },
   { id: 'more', count: 3 }
 ]
+/** 목차 누르면 대화상자 안에서 그 항목으로 부드럽게 스크롤(움직임 줄이기 설정이면 바로 이동) */
+function goTo(id) {
+  const el = dialogRef.value?.querySelector(`[data-testid="help-section-${id}"]`)
+  if (!el) return
+  const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+}
 const itemsOf = (s) => Array.from({ length: s.count }, (_, i) => `help.${s.id}${i + 1}`)
 
 /**
@@ -119,7 +126,27 @@ onUnmounted(() => {
 
           <!-- 본문 -->
           <div class="px-6 py-6 space-y-6">
-            <section v-for="s in HELP_SECTIONS" :key="s.id" :data-testid="`help-section-${s.id}`">
+            <!-- 한눈에 보기 -->
+            <section class="border-2 border-ink p-4" data-testid="help-summary" aria-labelledby="help-summary-title">
+              <h3 id="help-summary-title" class="text-base font-extrabold text-text-primary mb-2 mt-0">{{ t('help.summaryTitle') }}</h3>
+              <ul class="m-0 pl-5 list-disc text-sm text-text-primary leading-relaxed space-y-1">
+                <li>{{ t('help.summaryText') }}</li>
+                <li>{{ t('help.summaryFiles') }}</li>
+                <li>{{ t('help.summarySize') }}</li>
+              </ul>
+            </section>
+
+            <!-- 목차 -->
+            <nav :aria-label="t('help.tocTitle')" data-testid="help-toc">
+              <h3 class="text-base font-extrabold text-text-primary mb-1 mt-0">{{ t('help.tocTitle') }}</h3>
+              <ul class="m-0 p-0 list-none flex flex-wrap gap-x-1">
+                <li v-for="s in HELP_SECTIONS" :key="s.id">
+                  <a :href="`#help-${s.id}`" class="inline-flex items-center min-h-[44px] px-2 text-sm font-bold text-ink underline underline-offset-4" :data-testid="`help-toc-${s.id}`" @click.prevent="goTo(s.id)">{{ t(`help.${s.id}Title`) }}</a>
+                </li>
+              </ul>
+            </nav>
+
+            <section v-for="s in HELP_SECTIONS" :key="s.id" class="scroll-mt-20" :data-testid="`help-section-${s.id}`">
               <h3 class="text-lg font-semibold text-text-primary mb-2">{{ t(`help.${s.id}Title`) }}</h3>
               <ol class="m-0 pl-5 list-decimal text-sm text-text-secondary leading-relaxed space-y-1.5 marker:text-text-secondary">
                 <li v-for="k in itemsOf(s)" :key="k" dir="auto">{{ t(k) }}</li>

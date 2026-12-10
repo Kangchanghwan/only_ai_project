@@ -300,7 +300,12 @@
     "edit1": "Apri il menu ⋯ di un file nella stanza e scegli Modifica. I file Hangul e Office si salvano sovrascrivendo l'originale o nella stanza con un altro nome. Foto e video si salvano dal menu Salva, caricandoli nella stanza come nuovo file, oppure si scaricano; l'originale non viene sovrascritto.",
     "edit2": "I file Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) e i video (mp4, mov, webm, m4v) si modificano solo da PC. Per i video puoi convertire il formato, tagliare e ridimensionare.",
     "edit3": "Le foto (jpg, png, webp) si possono comprimere o convertire per ridurne il peso, ripulire dalla posizione o pixelare sia da PC sia da telefono. Documento in PDF e OCR (copiare il testo da una foto) solo da PC. La firma funziona anche da telefono con il pulsante penna accanto agli strumenti di invio.",
-    "send6": "Condividere un'intera cartella: in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi della stanza della stessa rete, delle stanze di gruppo e delle stanze 1:1. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda."
+    "send6": "Condividere un'intera cartella: in Chrome o Edge su PC, scegli ▾ accanto a 'Scegli file' → 'Condividi cartella' e i file che metti in quella cartella vengono caricati automaticamente per i dispositivi della stanza della stessa rete, delle stanze di gruppo e delle stanze 1:1. Le sottocartelle sono raggruppate per percorso e la condivisione si ferma quando chiudi questa scheda. I file già caricati si possono ricevere anche dopo la chiusura della scheda.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "footer": {
     "privacyPolicy": "politica sulla riservatezza",

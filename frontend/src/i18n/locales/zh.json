@@ -299,7 +299,12 @@
     "edit1": "在房间里的文件上点 ⋯ 菜单,选择“编辑”。韩文和 Office 文件可以覆盖原文件,或用新名字保存到房间。照片和视频在“保存”菜单里选择作为新文件上传到房间,或下载;照片和视频不会覆盖原文件。",
     "edit2": "韩文(hwp, hwpx)和 Office(docx, xlsx, pptx, doc, xls, ppt, pdf)文件以及视频(mp4, mov, webm, m4v)只能在电脑上编辑。视频支持格式转换、剪切和调整尺寸。",
     "edit3": "照片(jpg, png, webp)在电脑和手机上都能压缩或转换以减小体积、删除位置信息、打马赛克。文档转 PDF 和 OCR(提取照片中的文字)只能在电脑上用。签名在手机上也能用,点发送工具旁的笔按钮。",
-    "send6": "整个文件夹共享：在电脑的 Chrome 或 Edge 中，点击“选择文件”旁的 ▾ → “共享文件夹”，放进该文件夹的文件会自动上传给同一网络房间、群组房间和 1:1 房间中的设备。子文件夹会按路径归类显示，关闭此标签页后共享会停止。已经上传的文件，即使关闭标签页也仍可接收。"
+    "send6": "整个文件夹共享：在电脑的 Chrome 或 Edge 中，点击“选择文件”旁的 ▾ → “共享文件夹”，放进该文件夹的文件会自动上传给同一网络房间、群组房间和 1:1 房间中的设备。子文件夹会按路径归类显示，关闭此标签页后共享会停止。已经上传的文件，即使关闭标签页也仍可接收。",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "在线剪贴板 - 手机电脑文件传输，免注册",

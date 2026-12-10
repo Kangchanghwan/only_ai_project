@@ -298,7 +298,12 @@
     "editTitle": "Upravte hned po odeslání",
     "edit1": "Otevřete nabídku ⋯ u souboru v místnosti a zvolte Upravit. Soubory Hangul a Office uložíte přepsáním originálu nebo do místnosti pod jiným názvem. Fotky a videa uložíte z nabídky Uložit jako nový soubor v místnosti, nebo je stáhnete; originál se nepřepisuje.",
     "edit2": "Soubory Hangul (hwp, hwpx) a Office (docx, xlsx, pptx, doc, xls, ppt, pdf) i videa (mp4, mov, webm, m4v) upravíte jen na počítači. U videa lze převést formát, ořezat a změnit velikost.",
-    "edit3": "Fotky (jpg, png, webp) lze na počítači i telefonu komprimovat nebo převést pro menší velikost, zbavit polohy nebo rozmazat mozaikou. Dokument do PDF a OCR (kopírování textu z fotky) jen na počítači. Podpis funguje i v telefonu přes tlačítko pera vedle nástrojů pro odeslání."
+    "edit3": "Fotky (jpg, png, webp) lze na počítači i telefonu komprimovat nebo převést pro menší velikost, zbavit polohy nebo rozmazat mozaikou. Dokument do PDF a OCR (kopírování textu z fotky) jen na počítači. Podpis funguje i v telefonu přes tlačítko pera vedle nástrojů pro odeslání.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "Online schránka – sdílejte text a soubory mezi telefonem a PC",

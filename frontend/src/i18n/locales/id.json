@@ -299,7 +299,12 @@
     "edit1": "Buka menu ⋯ pada file di ruangan lalu pilih Edit. File Hangul dan Office disimpan dengan menimpa file asli atau ke ruangan dengan nama lain. Foto dan video disimpan dari menu Simpan sebagai file baru di ruangan, atau diunduh; file asli tidak ditimpa.",
     "edit2": "File Hangul (hwp, hwpx) dan Office (docx, xlsx, pptx, doc, xls, ppt, pdf) serta video (mp4, mov, webm, m4v) hanya bisa diedit di PC. Pada video Anda bisa mengubah format, memotong, dan mengubah ukuran.",
     "edit3": "Foto (jpg, png, webp) bisa dikompres atau dikonversi agar lebih kecil, dihapus info lokasinya, atau diberi mosaik di PC maupun ponsel. Dokumen ke PDF dan OCR (menyalin teks dari foto) hanya di PC. Tanda tangan juga bisa di ponsel lewat tombol pena di samping alat kirim.",
-    "send6": "Bagikan satu folder sekaligus: di Chrome atau Edge pada PC, pilih ▾ di samping ‘Pilih file’ → ‘Bagikan folder’, lalu file yang kamu taruh di folder itu akan otomatis terunggah untuk perangkat di ruang jaringan yang sama, ruang grup, dan ruang 1:1. Subfolder tampil dikelompokkan menurut path, dan berbagi berhenti jika tab ini ditutup. File yang sudah terunggah tetap bisa diterima meski tab ditutup."
+    "send6": "Bagikan satu folder sekaligus: di Chrome atau Edge pada PC, pilih ▾ di samping ‘Pilih file’ → ‘Bagikan folder’, lalu file yang kamu taruh di folder itu akan otomatis terunggah untuk perangkat di ruang jaringan yang sama, ruang grup, dan ruang 1:1. Subfolder tampil dikelompokkan menurut path, dan berbagi berhenti jika tab ini ditutup. File yang sudah terunggah tetap bisa diterima meski tab ditutup.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "Clipboard online - kirim file HP ke laptop tanpa daftar",

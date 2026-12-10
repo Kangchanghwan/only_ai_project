@@ -299,7 +299,12 @@
     "edit1": "Odadaki bir dosyanın ⋯ menüsünü açıp Düzenle'yi seçin. Hangul ve Office dosyaları orijinalin üzerine yazarak veya odaya başka bir adla kaydedilir. Fotoğraf ve videolar Kaydet menüsünden odaya yeni dosya olarak yüklenir ya da indirilir; orijinalin üzerine yazılmaz.",
     "edit2": "Hangul (hwp, hwpx) ve Office (docx, xlsx, pptx, doc, xls, ppt, pdf) dosyaları ile videolar (mp4, mov, webm, m4v) yalnızca bilgisayarda düzenlenir. Videoda biçim dönüştürme, kırpma ve yeniden boyutlandırma yapabilirsiniz.",
     "edit3": "Fotoğrafları (jpg, png, webp) hem bilgisayarda hem telefonda sıkıştırıp veya dönüştürüp küçültebilir, konum bilgisini silebilir ya da mozaik uygulayabilirsiniz. Belgeyi PDF'ye çevirme ve OCR (fotoğraftan yazı kopyalama) yalnızca bilgisayarda. İmza telefonda da gönderme araçlarının yanındaki kalem düğmesiyle çalışır.",
-    "send6": "Klasörü olduğu gibi paylaşma: Bilgisayarda Chrome veya Edge’de ‘Dosya seç’ yanındaki ▾ → ‘Klasör paylaş’ seçeneğini seçerseniz, o klasöre koyduğunuz dosyalar aynı ağ odasındaki, grup odalarındaki ve 1:1 odalarındaki cihazlar için otomatik olarak yüklenir. Alt klasörler yola göre gruplanmış görünür ve bu sekmeyi kapatırsanız paylaşım durur. Önceden yüklenmiş dosyalar sekme kapatılsa da alınabilir."
+    "send6": "Klasörü olduğu gibi paylaşma: Bilgisayarda Chrome veya Edge’de ‘Dosya seç’ yanındaki ▾ → ‘Klasör paylaş’ seçeneğini seçerseniz, o klasöre koyduğunuz dosyalar aynı ağ odasındaki, grup odalarındaki ve 1:1 odalarındaki cihazlar için otomatik olarak yüklenir. Alt klasörler yola göre gruplanmış görünür ve bu sekmeyi kapatırsanız paylaşım durur. Önceden yüklenmiş dosyalar sekme kapatılsa da alınabilir.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "Çevrimiçi pano - telefondan bilgisayara dosya aktarımı",

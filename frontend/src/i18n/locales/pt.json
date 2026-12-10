@@ -299,7 +299,12 @@
     "edit1": "Abra o menu ⋯ de um arquivo na sala e escolha Editar. Arquivos Hangul e Office são salvos sobrescrevendo o original ou na sala com outro nome. Fotos e vídeos são salvos pelo menu Salvar, enviando como novo arquivo para a sala, ou baixados; o original não é sobrescrito.",
     "edit2": "Arquivos Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) e vídeos (mp4, mov, webm, m4v) só podem ser editados no PC. Nos vídeos dá para converter o formato, cortar e redimensionar.",
     "edit3": "Fotos (jpg, png, webp) podem ser comprimidas ou convertidas para ocupar menos espaço, ficar sem localização ou ganhar mosaico no PC e no celular. Documento em PDF e OCR (copiar texto de uma foto) só no PC. A assinatura também funciona no celular, pelo botão de caneta ao lado das ferramentas de envio.",
-    "send6": "Compartilhar uma pasta inteira: no Chrome ou Edge do PC, escolha ▾ ao lado de “Escolher arquivos” → “Compartilhar pasta”, e os arquivos que você colocar nessa pasta serão enviados automaticamente para os dispositivos da sala da mesma rede, das salas de grupo e das salas 1:1. As subpastas aparecem agrupadas por caminho, e o compartilhamento para quando você fecha esta aba. Os arquivos já enviados continuam disponíveis para receber mesmo depois de fechar a aba."
+    "send6": "Compartilhar uma pasta inteira: no Chrome ou Edge do PC, escolha ▾ ao lado de “Escolher arquivos” → “Compartilhar pasta”, e os arquivos que você colocar nessa pasta serão enviados automaticamente para os dispositivos da sala da mesma rede, das salas de grupo e das salas 1:1. As subpastas aparecem agrupadas por caminho, e o compartilhamento para quando você fecha esta aba. Os arquivos já enviados continuam disponíveis para receber mesmo depois de fechar a aba.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "Área de transferência online - arquivos do celular ao PC",

@@ -299,7 +299,12 @@
     "editTitle": "送った後すぐ直す",
     "edit1": "ルームにあるファイルの ⋯ メニューから「編集」を選びます。ハングル・Officeファイルは元のファイルへの上書きか、別の名前でルームに保存します。写真・動画は「保存」メニューから新しいファイルとしてルームにアップロードするか、ダウンロードします。写真・動画は元のファイルを上書きしません。",
     "edit2": "ハングル(hwp, hwpx)とOffice(docx, xlsx, pptx, doc, xls, ppt, pdf)のファイル、動画(mp4, mov, webm, m4v)はPCでのみ編集できます。動画は形式変換、カット、サイズ調整に対応しています。",
-    "edit3": "写真(jpg, png, webp)はPCでもスマホでも、圧縮・変換(容量を減らす)、位置情報の削除、モザイクができます。文書PDFとOCR(写真内の文字コピー)はPCのみです。署名は送信ツールの横のペンボタンからスマホでも使えます。"
+    "edit3": "写真(jpg, png, webp)はPCでもスマホでも、圧縮・変換(容量を減らす)、位置情報の削除、モザイクができます。文書PDFとOCR(写真内の文字コピー)はPCのみです。署名は送信ツールの横のペンボタンからスマホでも使えます。",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "footer": {
     "privacyPolicy": "プライバシーポリシー",

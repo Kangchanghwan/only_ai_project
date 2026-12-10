@@ -298,7 +298,12 @@
     "editTitle": "Redigera direkt efter att du skickat",
     "edit1": "Öppna ⋯-menyn för en fil i rummet och välj Redigera. Hangul- och Office-filer sparas genom att skriva över originalet eller i rummet under ett nytt namn. Foton och videor sparas från menyn Spara som ny fil i rummet, eller laddas ner; originalet skrivs inte över.",
     "edit2": "Hangul- (hwp, hwpx) och Office-filer (docx, xlsx, pptx, doc, xls, ppt, pdf) samt videor (mp4, mov, webm, m4v) kan bara redigeras på dator. För video kan du konvertera format, klippa och ändra storlek.",
-    "edit3": "Foton (jpg, png, webp) kan komprimeras eller konverteras för mindre filstorlek, rensas från platsinfo eller mosaikmaskas på både dator och mobil. Dokument till PDF och OCR (kopiera text ur ett foto) finns bara på dator. Signering fungerar även på mobilen med pennknappen bredvid sändverktygen."
+    "edit3": "Foton (jpg, png, webp) kan komprimeras eller konverteras för mindre filstorlek, rensas från platsinfo eller mosaikmaskas på både dator och mobil. Dokument till PDF och OCR (kopiera text ur ett foto) finns bara på dator. Signering fungerar även på mobilen med pennknappen bredvid sändverktygen.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "Online-urklipp – dela text, bilder och filer mellan mobil och dator",

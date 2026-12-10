@@ -298,7 +298,12 @@
     "editTitle": "Szerkessze közvetlenül küldés után",
     "edit1": "Nyissa meg a szobában lévő fájl ⋯ menüjét, és válassza a Szerkesztés lehetőséget. A Hangul- és Office-fájlokat az eredeti felülírásával vagy más néven a szobába mentheti. A fotókat és videókat a Mentés menüből új fájlként töltheti fel a szobába, vagy letöltheti; az eredetit nem írja felül.",
     "edit2": "A Hangul (hwp, hwpx) és Office (docx, xlsx, pptx, doc, xls, ppt, pdf) fájlok, valamint a videók (mp4, mov, webm, m4v) csak számítógépen szerkeszthetők. Videónál átalakíthatja a formátumot, vághat és átméretezhet.",
-    "edit3": "A fotókat (jpg, png, webp) számítógépen és telefonon is tömörítheti vagy átalakíthatja a kisebb méretért, törölheti a helyadatot, vagy mozaikolhat. A dokumentum PDF-be és az OCR (szövegmásolás fotóról) csak számítógépen érhető el. Az aláírás telefonon is működik a küldőeszközök melletti toll gombbal."
+    "edit3": "A fotókat (jpg, png, webp) számítógépen és telefonon is tömörítheti vagy átalakíthatja a kisebb méretért, törölheti a helyadatot, vagy mozaikolhat. A dokumentum PDF-be és az OCR (szövegmásolás fotóról) csak számítógépen érhető el. Az aláírás telefonon is működik a küldőeszközök melletti toll gombbal.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "Online vágólap – szöveg, kép és fájl megosztása telefon és PC között",

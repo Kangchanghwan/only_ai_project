@@ -289,7 +289,7 @@
     "who4": "Lock with a password: set a password of 4 or more characters, and for this visit the files and text you send in that tab are locked on this device before they are sent. Tell the recipient the password separately.",
     "who5": "The QR code and link of a locked file contain its key, so anyone who has them can get the file without the password. Show them only to the recipient.",
     "who6": "Animal name tags and device and browser info stay visible even when locked. A name tag tells devices apart; it does not prove who someone is.",
-    "keepTitle": "How long things stay",
+    "keepTitle": "Storage period",
     "keep1": "Text is kept for 10 minutes, so devices that join in the meantime can still get it.",
     "keep2": "Text over 96KB is not kept and only reaches devices that are open right now. Send it as a .txt file to keep it for a day.",
     "keep3": "Files are kept for up to 1 day. They can be removed sooner once every device has left, so download what you need right away.",
@@ -300,7 +300,12 @@
     "editTitle": "Edit right after sending",
     "edit1": "Open the ⋯ menu on a file in the room and choose Edit. Hangul and Office files are saved by overwriting the original or with 'Save to room as…'. Photos and videos are saved from 'Save ▾' with 'Upload to the room as a new file' or 'Download'; the original is not overwritten.",
     "edit2": "Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) and videos (mp4, mov, webm, m4v) can be edited on a PC only. For videos you can convert the format, trim and resize.",
-    "edit3": "Photos (jpg, png, webp) can be compressed or converted to cut file size, cleared of location info or mosaicked on both PC and phone. Document-to-PDF and OCR (copying text from a photo) are PC only."
+    "edit3": "Photos (jpg, png, webp) can be compressed or converted to cut file size, cleared of location info or mosaicked on both PC and phone. Document-to-PDF and OCR (copying text from a photo) are PC only.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "footer": {
     "privacyPolicy": "Privacy Policy",
@@ -344,7 +349,7 @@
     "faq4q": "Is there a file size limit?",
     "faq4a": "Each file can be up to 5GB, and you can upload several files at once.",
     "faq5q": "How long are files kept?",
-    "faq5a": "By default, everything is deleted shortly after every device leaves, and even while devices are connected, files are cleaned up within 1 day (cleanup runs periodically, so the exact time is not guaranteed). Download what you need right away. 'Same network' can also be seen by other people on that network, such as at a school or office.",
+    "faq5a": "Files are kept for up to 1 day. They may be deleted sooner once every device leaves, and cleanup runs periodically, so the exact time is not guaranteed. Download what you need right away. 'Same network' can also be seen by other people on that network, such as at a school or office.",
     "moreTitle": "Learn more",
     "moreHowToUse": "How to use (Korean)",
     "moreFaq": "Full FAQ (Korean)",

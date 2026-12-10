@@ -299,7 +299,12 @@
     "edit1": "Ouvrez le menu ⋯ d'un fichier de la salle et choisissez Modifier. Les fichiers Hangul et Office s'enregistrent en écrasant l'original ou dans la salle sous un autre nom. Les photos et vidéos s'enregistrent depuis le menu Enregistrer, en nouveau fichier dans la salle, ou se téléchargent ; l'original n'est pas écrasé.",
     "edit2": "Les fichiers Hangul (hwp, hwpx) et Office (docx, xlsx, pptx, doc, xls, ppt, pdf) ainsi que les vidéos (mp4, mov, webm, m4v) ne se modifient que sur PC. Pour les vidéos : conversion de format, découpe et redimensionnement.",
     "edit3": "Les photos (jpg, png, webp) peuvent être compressées ou converties pour alléger le fichier, privées de leur géolocalisation ou floutées en mosaïque sur PC comme sur téléphone. Document en PDF et OCR (copier le texte d'une photo) : PC uniquement. La signature marche aussi sur téléphone avec le bouton stylo près des outils d'envoi.",
-    "send6": "Partager un dossier entier : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils de la salle du même réseau, des salles de groupe et des salles 1:1. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture."
+    "send6": "Partager un dossier entier : dans Chrome ou Edge sur PC, choisissez ▾ à côté de « Choisir des fichiers » → « Partager un dossier ». Les fichiers que vous placez dans ce dossier sont alors envoyés automatiquement aux appareils de la salle du même réseau, des salles de groupe et des salles 1:1. Les sous-dossiers apparaissent regroupés par chemin, et le partage s’arrête quand vous fermez cet onglet. Les fichiers déjà envoyés restent récupérables après la fermeture.",
+    "summaryTitle": "At a glance",
+    "summaryText": "Text kept for 10 minutes",
+    "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",
+    "summarySize": "5GB per file",
+    "tocTitle": "Contents"
   },
   "seo": {
     "title": "Presse-papiers en ligne - fichiers du téléphone au PC",
