@@ -68,6 +68,14 @@ function isFromAction(event) {
   return clickFromAction || !!(event.target.closest && event.target.closest(ACTION_SEL))
 }
 
+function onRowKey(event) {
+  if (!(props.mobile && props.selectMode && props.selectable) || event.target !== event.currentTarget) return
+  if (event.key === ' ' || event.key === 'Enter') {
+    event.preventDefault()
+    emit('toggle-selection', props.file)
+  }
+}
+
 function onRowClick(event) {
   if (props.mobile && press.swallowClick()) return
   if (!props.selectable) return
@@ -341,15 +349,18 @@ onUnmounted(() => clearInterval(revealTimer))
     class="group file-row relative overflow-hidden flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200"
     :class="[isSelected ? (mobile ? 'border-white outline outline-[3px] outline-white -outline-offset-[3px]' : 'border-ink file-row-selected') : 'border-border', selectable ? 'cursor-pointer select-none' : '']"
     :data-selected="isSelected ? 'true' : undefined"
-    :aria-selected="mobile && selectMode && selectable ? (isSelected ? 'true' : 'false') : undefined"
-    :aria-pressed="mobile && selectMode && selectable ? (isSelected ? 'true' : 'false') : undefined"
+    :role="mobile && selectMode && selectable ? 'checkbox' : undefined"
+    :aria-checked="mobile && selectMode && selectable ? (isSelected ? 'true' : 'false') : undefined"
+    :aria-label="mobile && selectMode && selectable ? t('file.selectFile', { name: isPlain ? displayName : t('lock.lockedFile') }) : undefined"
+    :tabindex="mobile && selectMode && selectable ? 0 : undefined"
+    @keydown="onRowKey"
     data-testid="locked-file"
     @click.capture="markActionClick"
     @click="onRowClick"
     v-on="mobile ? { pointerdown: press.onPointerdown, pointermove: press.onPointermove, pointerup: press.onPointerup, pointercancel: press.onPointercancel, pointerleave: press.onPointerleave } : {}"
   >
     <input
-      v-if="selectable"
+      v-if="selectable && !mobile"
       type="checkbox"
       class="sr-only"
       :checked="isSelected"

@@ -108,6 +108,14 @@ function isFromAction(event) {
   return clickFromAction || !!(event.target.closest && event.target.closest(ACTION_SEL))
 }
 
+function onRowKey(event) {
+  if (!(props.mobile && props.selectMode) || event.target !== event.currentTarget) return
+  if (event.key === ' ' || event.key === 'Enter') {
+    event.preventDefault()
+    emit('toggle-selection', props.file)
+  }
+}
+
 function onRowClick(event) {
   if (props.mobile && press.swallowClick()) return
   if (props.mobile && !props.selectMode) {
@@ -219,14 +227,17 @@ async function handleShare(event) {
     class="group file-row flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
     :class="[isSelected ? (mobile ? 'border-white outline outline-[3px] outline-white -outline-offset-[3px]' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
     :data-selected="isSelected ? 'true' : undefined"
-    :aria-selected="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
-    :aria-pressed="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
+    :role="mobile && selectMode ? 'checkbox' : undefined"
+    :aria-checked="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
+    :aria-label="mobile && selectMode ? t('file.selectFile', { name: file.name }) : undefined"
+    :tabindex="mobile && selectMode ? 0 : undefined"
+    @keydown="onRowKey"
     @click.capture="markActionClick"
     @click="onRowClick"
     v-on="mobile ? { pointerdown: press.onPointerdown, pointermove: press.onPointermove, pointerup: press.onPointerup, pointercancel: press.onPointercancel, pointerleave: press.onPointerleave, contextmenu: (e) => e.preventDefault() } : {}"
   >
     <input
-      v-if="true"
+      v-if="!mobile"
       type="checkbox"
       class="sr-only"
       :checked="isSelected"
