@@ -123,3 +123,20 @@ describe('탭 머리줄 아이콘 = 하단 내비 아이콘', () => {
     }
   })
 })
+
+describe('RoomBar 머리줄 전체가 방 바꾸기 탭 대상', () => {
+  it('아이콘·이름·chevron이 한 버튼 안에 있고, 클릭하면 open, ▾ 글자는 없다', async () => {
+    const bar = mount(RoomBar, { props: { label: '아주아주 긴 방 이름 아주아주 긴 방 이름' }, global: { plugins: [i18n] } })
+    const btn = bar.get('[data-testid="room-bar-switch"]')
+    expect(btn.attributes('aria-label')).toBe('방 바꾸기')
+    expect(btn.find('[data-testid="header-icon"]').exists()).toBe(true)
+    expect(btn.get('[data-testid="room-bar-name"]').classes()).toContain('truncate')
+    const chev = btn.get('[data-testid="room-bar-chevron"]')
+    expect(chev.attributes('stroke-width')).toBe('2')
+    expect(chev.attributes('class')).toContain('w-5')
+    expect([...btn.element.children].pop()).toBe(chev.element)
+    expect(bar.text()).not.toContain('▾')
+    await btn.trigger('click')
+    expect(bar.emitted('open')).toHaveLength(1)
+  })
+})
