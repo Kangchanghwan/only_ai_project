@@ -8,12 +8,11 @@ import { useI18n } from 'vue-i18n'
 import BottomNav from './BottomNav.vue'
 import RoomBar from './RoomBar.vue'
 import Composer from './Composer.vue'
-import DevicesStrip from './DevicesStrip.vue'
+import DevicesSheet from './DevicesSheet.vue'
 import EmptyState from './EmptyState.vue'
 import RoomsTab from './RoomsTab.vue'
 import SettingsTab from './SettingsTab.vue'
 import HelpModal from '../HelpModal.vue'
-import { useEscapeClose } from '../../composables/useEscapeClose'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -47,36 +46,6 @@ const emit = defineEmits(['select', 'invite-qr', 'create', 'enter-code', 'reroll
 const tab = ref('share')
 const composerRef = ref(null)
 const draft = ref('')
-
-// 기기 띠 접기/펴기: 피드를 40px 넘게 내리면 접고, 8px 아래로 돌아오면 편다(히스테리시스).
-// 접으면 피드 영역이 커져 scrollTop이 줄어 바로 다시 펴지는 되돌이를 막으려고, 상태가 바뀐 직후 300ms는 스크롤 판정을 쉬고
-// 접어도 스크롤 여유가 남을 때(띠 높이 차이 이상)만 접는다.
-const COLLAPSE_AT = 40
-const EXPAND_AT = 8
-const STRIP_DELTA = 100
-const stripCollapsed = ref(false)
-let lastTop = 0
-let stripLock = false
-let stripLockTimer = null
-function setStripCollapsed(v) {
-  if (stripCollapsed.value === v) return
-  stripCollapsed.value = v
-  stripLock = true
-  clearTimeout(stripLockTimer)
-  stripLockTimer = setTimeout(() => { stripLock = false }, 300)
-}
-function onFeedScroll(e) {
-  const el = e.target
-  const top = el.scrollTop
-  const down = top > lastTop
-  lastTop = top
-  if (stripLock) return
-  if (stripCollapsed.value) {
-    if (top < EXPAND_AT) setStripCollapsed(false)
-  } else if (top > COLLAPSE_AT && down && el.scrollHeight - el.clientHeight > COLLAPSE_AT + STRIP_DELTA) {
-    setStripCollapsed(true)
-  }
-}
 // 전송 성공 시 공유 입력을 여기서 비운다: 빈 화면 입력이 이미 사라진(화면 전환) 뒤에 done이 불려도 지워지도록
 function onShareText(payload) {
   const sent = payload.content
@@ -89,12 +58,11 @@ function onShareText(payload) {
     }
   })
 }
-const switcherOpen = ref(false)
+const devicesOpen = ref(false)
 const helpOpen = ref(false)
 const keyboardOpen = ref(false)
 
 function onSelect(sel) {
-  switcherOpen.value = false
   emit('select', sel)
   tab.value = 'share'
 }
@@ -122,20 +90,18 @@ onBeforeUnmount(() => {
   vv?.removeEventListener('resize', measure)
   window.removeEventListener('orientationchange', onOrientation)
 })
-watch(tab, () => { switcherOpen.value = false })
+watch(tab, () => { devicesOpen.value = false })
 // 방 바꾸기 시트가 열려 있는 동안은 알림 토스트·도착 알림 안내가 시트의 아래 줄을 가려 첫 탭을 가로채지 않게 숨긴다
-watch(switcherOpen, (open) => document.body.classList.toggle('ms-sheet-open', open))
-onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open'); clearTimeout(stripLockTimer) })
-useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
+watch(devicesOpen, (open) => document.body.classList.toggle('ms-sheet-open', open))
+onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
 </script>
 
 <template>
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <RoomBar :label="roomLabel" :kind="scopeKind" :count="deviceCount" @open="switcherOpen = true" @help="helpOpen = true" />
-      <DevicesStrip :collapsed="stripCollapsed" @expand="setStripCollapsed(false)" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" @connect="emit('invite-qr')" />
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="hasFiles ? 'pb-28' : 'pb-4'" data-testid="mobile-feed" @scroll.passive="onFeedScroll">
+      <RoomBar :label="roomLabel" :others="others" :me="meDevice" @devices="devicesOpen = true" />
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="hasFiles ? 'pb-28' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" /></EmptyState>
       </div>
@@ -173,12 +139,8 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
 
     <BottomNav :tab="tab" :hidden="keyboardOpen && tab === 'share'" @change="tab = $event" />
 
-    <!-- 방 바꾸기 시트 -->
-    <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
-      <div class="bg-surface rounded-t-2xl max-h-[75%] overflow-y-auto pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.switchRoom')">
-        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers" :global-count="globalCount" @select="onSelect" />
-      </div>
-    </div>
+    <!-- 연결된 기기 창 -->
+    <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
 
     <HelpModal :is-open="helpOpen" @close="helpOpen = false">
       <slot name="help" />

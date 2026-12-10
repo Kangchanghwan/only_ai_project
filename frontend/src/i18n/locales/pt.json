@@ -884,6 +884,8 @@
     "moreDevices": "Show {n} more devices",
     "deviceTotal": "{n} devices",
     "expand": "Expand",
-    "expandAria": "Expand device list"
+    "expandAria": "Expand device list",
+    "devicesSheetTitle": "{n} connected devices",
+    "devicesAria": "View {n} devices"
   }
 }

@@ -54,21 +54,7 @@ describe('Composer Enter 전송', () => {
   })
 })
 
-describe('머리줄 ? / 방 설명 / 다시 뽑기 안내', () => {
-  it('? 버튼은 help를 올리고 방 바꾸기는 그대로', async () => {
-    const w = mount(RoomBar, { props: { label: 'x' }, global: g })
-    await w.get('[data-testid="room-bar-help"]').trigger('click')
-    expect(w.emitted('help')).toHaveLength(1)
-    expect(w.emitted('open')).toBeUndefined()
-  })
-  it('MobileShell: ? 를 누르면 사용법(도움말)이 열린다', async () => {
-    const w = mount(MobileShell, { props: {}, global: g, attachTo: document.body })
-    await w.get('[data-testid="room-bar-help"]').trigger('click')
-    await w.vm.$nextTick()
-    const dlg = document.querySelector('[role="dialog"]')
-    expect(dlg).not.toBeNull()
-    w.unmount()
-  })
+describe('방 설명 / 다시 뽑기 안내', () => {
   it('방 목록 각 줄에 누가 보는지 설명이 한 줄씩', () => {
     const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [], online: 0, connected: true }] }, global: g })
     const t = w.findAll('[data-testid="room-desc"]').map((x) => x.text())
@@ -94,18 +80,7 @@ describe('선택·삭제·자동 저장 바(복원 확인)', () => {
   })
 })
 
-describe('방 바꾸기 시트·다시 뽑기', () => {
-  it('시트가 열려 있는 동안 body에 ms-sheet-open(알림이 시트를 가리지 않게)이 붙고, 방을 고르면 한 번에 닫히며 select를 올린다', async () => {
-    const w = mount(MobileShell, { props: {}, global: g, attachTo: document.body })
-    await w.get('[data-testid="room-bar-switch"]').trigger('click')
-    expect(document.body.classList.contains('ms-sheet-open')).toBe(true)
-    const row = w.get('[data-testid="room-switcher"] [data-testid="rooms-row-global"]')
-    await row.trigger('click')
-    expect(w.emitted('select')[0][0]).toEqual({ kind: 'global' })
-    expect(w.find('[data-testid="room-switcher"]').exists()).toBe(false)
-    expect(document.body.classList.contains('ms-sheet-open')).toBe(false)
-    w.unmount()
-  })
+describe('다시 뽑기', () => {
   it('다시 뽑기가 잠겨 있으면 이유 문구를 보인다', () => {
     const w = mount(SettingsTab, { props: { myIdentity: { adj: 0, animal: 1, suffix: 1 }, rerollAvailableAt: Date.now() + 60000 }, global: g })
     expect(w.get('[data-testid="settings-reroll"]').attributes('disabled')).toBeDefined()

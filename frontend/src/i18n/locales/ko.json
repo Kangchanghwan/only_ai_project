@@ -884,6 +884,8 @@
     "moreDevices": "기기 {n}대 더 보기",
     "deviceTotal": "기기 {n}대",
     "expand": "펼치기",
-    "expandAria": "기기 목록 펼치기"
+    "expandAria": "기기 목록 펼치기",
+    "devicesSheetTitle": "연결된 기기 {n}대",
+    "devicesAria": "기기 {n}대 보기"
   }
 }

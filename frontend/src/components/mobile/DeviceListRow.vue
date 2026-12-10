@@ -1,6 +1,6 @@
 <script setup>
 /**
- * 모바일 기기 띠의 세로 카드 한 장(다른 기기). 연결 버튼의 상태·동작은 DeviceCard와 같은 PAIR_CONTEXT_KEY·i18n 키를 쓴다.
+ * 모바일 연결된 기기 창의 한 줄(다른 기기). 연결 버튼의 상태·동작은 DeviceCard와 같은 PAIR_CONTEXT_KEY·i18n 키를 쓴다.
  */
 import { computed, inject, watch, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -45,15 +45,17 @@ const BTN = 'min-h-[44px] w-full min-w-0 inline-flex items-center justify-center
 </script>
 
 <template>
-  <div class="shrink-0 w-[84px] flex flex-col items-center gap-1 p-1.5 bg-surface rounded-none relative" :class="isMe ? 'border-2 border-primary' : 'border border-border'" :data-me="isMe ? 'true' : undefined" :title="sub ? `${name} · ${sub}` : name" data-testid="device-chip">
-    <AnimalAvatar v-if="valid" :identity="device.identity" class="!w-9 !h-9" />
-    <span v-else class="w-9 h-9 bg-tint" aria-hidden="true"></span>
-    <span v-if="isMe" class="absolute top-0 left-0 px-1 text-[10px] leading-4 font-extrabold bg-primary text-on-accent" data-testid="me-label">{{ t('identity.me') }}</span>
-    <span class="w-full text-center text-xs font-extrabold text-ink truncate" data-testid="chip-name">{{ name }}</span>
-    <span class="w-full text-center text-[10px] text-text-secondary truncate" data-testid="chip-sub">{{ sub }}</span>
-    <!-- 내 카드는 버튼 자리를 비워 두어 다른 카드와 높이가 같다 -->
-    <div v-if="isMe" class="w-full mt-auto min-h-[44px]" aria-hidden="true" data-testid="chip-spacer"></div>
-    <div v-else-if="showBottom" class="w-full mt-auto" data-testid="chip-actions">
+  <li class="list-none m-0 flex items-center gap-3 p-2 bg-surface rounded-none relative" :class="isMe ? 'border-2 border-primary' : 'border border-border'" :data-me="isMe ? 'true' : undefined" data-testid="device-row">
+    <AnimalAvatar v-if="valid" :identity="device.identity" size="md" />
+    <span v-else class="w-10 h-10 bg-tint shrink-0" aria-hidden="true"></span>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="text-sm font-extrabold text-ink truncate" data-testid="chip-name">{{ name }}</span>
+        <span v-if="isMe" class="shrink-0 px-1 text-[10px] leading-4 font-extrabold bg-primary text-on-accent" data-testid="me-label">{{ t('identity.me') }}</span>
+      </div>
+      <div class="text-xs text-text-secondary truncate" data-testid="chip-sub">{{ sub }}</div>
+    </div>
+    <div v-if="!isMe && showBottom" class="shrink-0 w-[104px]" data-testid="chip-actions">
       <span v-if="incoming" :class="[BTN, 'bg-scope-private text-on-accent font-bold truncate']" role="status" data-testid="card-incoming">{{ t('pair.request.title') }}</span>
       <!-- 확인 중 + 취소를 한 버튼으로: 연결 버튼과 같은 자리·크기라 카드 높이가 변하지 않는다 -->
       <button
@@ -69,5 +71,5 @@ const BTN = 'min-h-[44px] w-full min-w-0 inline-flex items-center justify-center
       <button v-else-if="stateName === 'paired'" type="button" :class="[BTN, 'bg-scope-private text-on-accent font-bold border-0']" :aria-label="t('pair.openRoom', { name })" data-testid="pair-open-button" @click="pair.open(st.roomId)">{{ t('pair.paired') }}</button>
       <button v-else type="button" :class="[BTN, 'border-[1.5px] border-ink text-ink bg-transparent font-extrabold']" :title="t('pair.openWith', { name })" :aria-label="`${t('pair.button')} ${name}`" data-testid="pair-invite-button" @click="pair.invite(device)">{{ t('pair.buttonShort') }}</button>
     </div>
-  </div>
+  </li>
 </template>
