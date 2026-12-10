@@ -126,6 +126,8 @@ export function createUploadProgress(notification) {
         cancelers.delete(uploadId)
         percents.delete(file)
       }
+      // 원인을 콘솔에 남긴다 (토스트 문구는 사용자용이라 이유가 없다)
+      console.error('[upload] 실패:', file?.name, error?.code || error?.name, error?.message)
       const message = errorMessage(file, error)
       if (uploadId) {
         notification.failUpload(uploadId, message)
