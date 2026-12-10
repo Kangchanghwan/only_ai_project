@@ -87,6 +87,7 @@ function openHelpModal() {
   isHelpModalOpen.value = true
 }
 
+defineExpose({ openHelp: () => openHelpModal() })
 function closeHelpModal() {
   isHelpModalOpen.value = false
 }

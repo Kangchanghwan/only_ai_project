@@ -333,6 +333,7 @@ watch(
 
 // ── 모바일 셸(<640px): 같은 상태·이벤트를 쓰는 앱형 화면. 640px 이상은 아래 기존 화면 그대로 ──
 const NARROW_QUERY = '(max-width: 639.98px)'
+const headerRef = ref(null)
 const narrow = ref(typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_QUERY).matches : false)
 let narrowMql = null
 const onNarrowChange = (e) => { narrow.value = e.matches }
@@ -476,7 +477,7 @@ function mobileInviteQr() {
     </template>
   </MobileShell>
   <div v-else :class="['text-text-primary', files.length > 0 && !isLoading ? 'pb-24' : 'pb-6']">
-    <AppHeader :user-count="userCount" :is-connecting="isConnecting">
+    <AppHeader ref="headerRef" :user-count="userCount" :is-connecting="isConnecting">
       <!-- 소개·푸터: 도움말 창 안에 두고 화면에서는 숨김(DOM 유지, SEO). 목록이 비면 메인 화면 아래로 옮긴다 -->
       <Teleport :to="extraTarget" :disabled="!showExtraInMain || !extraTarget">
       <div class="help-extra" data-testid="help-extra">
@@ -624,6 +625,10 @@ function mobileInviteQr() {
                     :receiver-hint="receiverHint"
                     :storage-mode="textStorageMode"
                     :has-items="composerHasItems"
+                    enter-to-send
+                    help-hint
+                    :send-label="t('mobile.send')"
+                    @open-help="headerRef?.openHelp()"
                     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
                     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
                     @share-text="$emit('share-text', $event)"

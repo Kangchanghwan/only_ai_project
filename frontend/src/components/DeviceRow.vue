@@ -85,7 +85,7 @@ const joinedText = computed(() => {
           class="shrink-0 inline-flex items-center whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-[2px] bg-scope-private/10 text-scope-private"
           role="status"
           data-testid="pair-pending-text"
-        >{{ confirmed ? t('pair.peerChecking') : t('pair.checking') }}<template v-if="seconds !== null"> · {{ t('pair.pendingSeconds', { n: seconds }) }}</template></span>
+        >{{ confirmed ? t('pair.peerChecking') : t('mobile.waitingAccept') }}<template v-if="seconds !== null"> · {{ t('pair.pendingSeconds', { n: seconds }) }}</template></span>
         <button
           v-else-if="st?.state === 'connecting'"
           type="button"
@@ -106,10 +106,10 @@ const joinedText = computed(() => {
           type="button"
           class="shrink-0 -my-2 min-h-[44px] min-w-[44px] px-3 text-xs font-semibold rounded-none border border-scope-private text-scope-private"
           :title="t('pair.openWith', { name: pairName })"
-          :aria-label="t('pair.openWith', { name: pairName })"
+          :aria-label="t('mobile.pairAria', { name: pairName })"
           data-testid="pair-invite-button"
           @click="pair.invite(device)"
-        >{{ wide ? t('pair.buttonShort') : t('pair.button') }}</button>
+        >{{ t('mobile.pairOneToOne') }}</button>
       </template>
       <button
         v-if="isMe && isValidIdentity(device.identity)"

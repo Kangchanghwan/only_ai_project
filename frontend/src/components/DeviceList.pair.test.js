@@ -28,21 +28,21 @@ describe('DeviceList 1:1 버튼', () => {
     const { wrapper, ctx } = build()
     const buttons = wrapper.findAll('[data-testid="pair-invite-button"]')
     expect(buttons).toHaveLength(1)
-    expect(buttons[0].attributes('aria-label')).toMatch(/둘이 쓰는 방 열기|private room/)
-    expect(buttons[0].text()).toBe('방으로 연결')
+    expect(buttons[0].attributes('aria-label')).toMatch(/1:1 연결 요청/)
+    expect(buttons[0].text()).toBe('1:1 연결')
     await buttons[0].trigger('click')
     expect(ctx.invite).toHaveBeenCalledWith(peer)
   })
 
   it('넓은 패널(wide)은 짧은 "연결"', () => {
     const { wrapper } = build({}, { wide: true })
-    expect(wrapper.find('[data-testid="pair-invite-button"]').text()).toBe('연결')
+    expect(wrapper.find('[data-testid="pair-invite-button"]').text()).toBe('1:1 연결')
   })
 
   it('수락 대기 중이면 안내 문구와 취소 버튼, 취소하면 cancel(sessionId)', async () => {
     const { wrapper, ctx } = build({ p1: { state: 'pending', sessionId: 's1', expiresAt: Date.now() + 30000 } })
     expect(wrapper.find('[data-testid="pair-invite-button"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="pair-pending-text"]').text()).toMatch(/^확인 중 · \d+초$/)
+    expect(wrapper.find('[data-testid="pair-pending-text"]').text()).toMatch(/^수락 기다리는 중 · \d+초$/)
     await wrapper.find('[data-testid="pair-cancel-button"]').trigger('click')
     expect(ctx.cancel).toHaveBeenCalledWith('s1')
     wrapper.unmount()
@@ -82,7 +82,7 @@ describe('DeviceList 1:1 버튼', () => {
       const panel = row.find('[data-testid="pair-pending-panel"]')
       expect(row.element.lastElementChild).toBe(panel.element) // 헤더 아래 패널
       expect(header.element.contains(panel.element)).toBe(false)
-      expect(header.find('[data-testid="pair-pending-text"]').text()).toMatch(/^확인 중 · \d+초$/)
+      expect(header.find('[data-testid="pair-pending-text"]').text()).toMatch(/^수락 기다리는 중 · \d+초$/)
       expect(header.find('[data-testid="pair-pending-text"]').classes()).toContain('whitespace-nowrap')
       expect(panel.text()).toContain('상대 화면의 그림과 같나요?')
       expect(panel.text()).toContain('상대가 수락하면 연결돼요')
