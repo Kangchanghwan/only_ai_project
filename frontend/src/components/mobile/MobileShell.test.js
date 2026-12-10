@@ -128,7 +128,7 @@ describe('RoomBar 머리줄', () => {
   it('방 이름은 글자뿐(바꾸기·도움말 버튼 없음), 오른쪽은 기기 아바타 한 버튼', async () => {
     const bar = mount(RoomBar, { props: { label: '같은 네트워크', me: { socketId: 'm', identity: { adj: 0, animal: 1, suffix: 1 } }, others: [{ socketId: 'a', identity: { adj: 0, animal: 2, suffix: 1 } }] }, global: { plugins: [i18n] } })
     expect(bar.get('[data-testid="room-bar-name"]').text()).toBe('같은 네트워크')
-    expect(bar.find('[data-testid="room-bar-switch"]').exists()).toBe(false)
+    expect(bar.get('[data-testid="room-bar-switch"]').attributes('aria-label')).toBe('방 바꾸기')
     expect(bar.find('[data-testid="room-bar-chevron"]').exists()).toBe(false)
     expect(bar.find('[data-testid="room-bar-help"]').exists()).toBe(false)
     expect(bar.text()).not.toContain('?')

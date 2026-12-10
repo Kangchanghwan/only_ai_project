@@ -9,6 +9,7 @@ import BottomNav from './BottomNav.vue'
 import RoomBar from './RoomBar.vue'
 import Composer from './Composer.vue'
 import DevicesSheet from './DevicesSheet.vue'
+import { useEscapeClose } from '../../composables/useEscapeClose'
 import EmptyState from './EmptyState.vue'
 import RoomsTab from './RoomsTab.vue'
 import SettingsTab from './SettingsTab.vue'
@@ -59,10 +60,12 @@ function onShareText(payload) {
   })
 }
 const devicesOpen = ref(false)
+const switcherOpen = ref(false)
 const helpOpen = ref(false)
 const keyboardOpen = ref(false)
 
 function onSelect(sel) {
+  switcherOpen.value = false
   emit('select', sel)
   tab.value = 'share'
 }
@@ -90,9 +93,10 @@ onBeforeUnmount(() => {
   vv?.removeEventListener('resize', measure)
   window.removeEventListener('orientationchange', onOrientation)
 })
-watch(tab, () => { devicesOpen.value = false })
+watch(tab, () => { devicesOpen.value = false; switcherOpen.value = false })
 // 방 바꾸기 시트가 열려 있는 동안은 알림 토스트·도착 알림 안내가 시트의 아래 줄을 가려 첫 탭을 가로채지 않게 숨긴다
-watch(devicesOpen, (open) => document.body.classList.toggle('ms-sheet-open', open))
+watch(() => devicesOpen.value || switcherOpen.value, (open) => document.body.classList.toggle('ms-sheet-open', open))
+useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
 onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
 </script>
 
@@ -100,7 +104,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <RoomBar :label="roomLabel" :others="others" :me="meDevice" @devices="devicesOpen = true" />
+      <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="hasFiles ? 'pb-28' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" /></EmptyState>
@@ -138,6 +142,13 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     </section>
 
     <BottomNav :tab="tab" :hidden="keyboardOpen && tab === 'share'" @change="tab = $event" />
+
+    <!-- 방 바꾸기 시트 -->
+    <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
+      <div class="bg-surface rounded-t-2xl max-h-[75%] overflow-y-auto pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.switchRoom')">
+        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers" :global-count="globalCount" @select="onSelect" />
+      </div>
+    </div>
 
     <!-- 연결된 기기 창 -->
     <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
