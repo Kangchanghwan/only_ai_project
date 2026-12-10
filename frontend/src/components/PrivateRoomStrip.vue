@@ -107,17 +107,19 @@ function doLeave() {
       <div v-if="isGroup" class="hidden sm:block shrink-0"><RoomAvatars :members="avatarMembers" size="md" overflow="ellipsis" highlight-first loose :max="5" data-testid="group-avatars" /></div>
       <PairPeerAvatar v-else :device="room.peer" />
       <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-2 min-w-0 flex-wrap">
-          <span class="font-semibold break-words sm:truncate" data-testid="private-strip-title">{{ isGroup ? groupTitle : t('pair.stripTitle', { name }) }}</span>
+        <div class="flex items-center gap-x-2 min-w-0 flex-wrap">
+          <div class="flex items-center gap-2 min-w-0 flex-nowrap max-w-full">
+          <span class="font-semibold truncate min-w-0" data-testid="private-strip-title">{{ isGroup ? groupTitle : t('pair.stripTitle', { name }) }}</span>
           <button
             v-if="isGroup"
             type="button"
-            class="inline-flex items-center justify-center w-8 h-8 -my-1 rounded-none bg-transparent border-0 text-text-secondary hover:bg-tint cursor-pointer"
+            class="shrink-0 inline-flex items-center justify-center w-8 h-8 -my-1 rounded-none bg-transparent border-0 text-text-secondary hover:bg-tint cursor-pointer"
             :aria-label="t('roomList.rename')"
             :title="t('roomList.rename')"
             data-testid="room-rename"
             @click="doRename"
           >✎</button>
+          </div>
           <span
             v-if="isGroup"
             class="hidden sm:inline-flex items-center gap-1 text-xs"
@@ -126,7 +128,7 @@ function doLeave() {
           >{{ groupStatus }}</span>
           <span
             v-if="isGroup"
-            class="sm:hidden inline-flex items-center gap-1 text-xs"
+            class="sm:hidden flex basis-full items-center gap-1 text-xs"
             :class="hasOthers ? 'text-scope-private' : 'text-text-secondary'"
             data-testid="group-members-short"
           >{{ groupCountOnly }}</span>
