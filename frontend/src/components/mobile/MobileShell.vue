@@ -74,29 +74,54 @@ function onSelect(sel) {
   emit('select', sel)
   tab.value = 'share'
 }
-// 소프트 키보드: 실제로 열렸을 때만 하단 메뉴를 숨긴다(입력 포커스만으로는 숨기지 않는다).
-// 기준 높이(baseline) - visualViewport.height > 150px 이면 열린 것으로 본다. 키보드가 없는 환경(데스크톱 좁은 창, 하드웨어 키보드)은 늘 보인다.
+// 소프트 키보드: 입력칸에 포커스가 있고 뷰포트가 기준 높이보다 150px 넘게 줄었을 때만 하단 메뉴를 숨긴다.
+// 포커스가 없을 때는 늘 기준 높이를 현재 값으로 다시 잡는다(창 크기 변경·분할 화면·개발자 도구·에뮬레이션에도 메뉴가 남게).
+// 핀치 줌(visualViewport.scale > 1)으로 줄어든 높이는 키보드가 아니다.
 const KEYBOARD_MIN_PX = 150
 let vv = null
 let baseline = 0
+function editableFocused() {
+  const el = document.activeElement
+  if (!el || el === document.body) return false
+  const tag = el.tagName
+  if (tag === 'TEXTAREA') return true
+  if (tag === 'INPUT') return !['checkbox', 'radio', 'button', 'submit', 'file', 'range', 'color', 'image', 'reset'].includes((el.type || '').toLowerCase())
+  return !!el.isContentEditable
+}
 function measure() {
   if (!vv) return
-  // 키보드가 닫혀 있을 때(뷰포트가 레이아웃 높이와 거의 같을 때)만 기준을 갱신한다
-  if (Math.abs(window.innerHeight - vv.height) <= 1 || window.innerHeight > baseline) baseline = Math.max(window.innerHeight, vv.height)
-  keyboardOpen.value = Math.max(baseline, window.innerHeight) - vv.height > KEYBOARD_MIN_PX
+  const cur = Math.max(window.innerHeight, vv.height)
+  if (vv.scale > 1.01 || !editableFocused()) {
+    baseline = cur
+    keyboardOpen.value = false
+    return
+  }
+  baseline = Math.max(baseline, window.innerHeight)
+  keyboardOpen.value = baseline - vv.height > KEYBOARD_MIN_PX
+}
+function onFocusIn() { measure() }
+function onFocusOut() {
+  keyboardOpen.value = false
+  setTimeout(measure, 0)
 }
 function onOrientation() { baseline = 0; measure() }
 onMounted(() => {
   vv = typeof window !== 'undefined' ? window.visualViewport : null
   if (!vv) return
-  baseline = window.innerHeight
+  baseline = Math.max(window.innerHeight, vv.height)
   vv.addEventListener('resize', measure)
+  window.addEventListener('resize', measure)
   window.addEventListener('orientationchange', onOrientation)
+  document.addEventListener('focusin', onFocusIn)
+  document.addEventListener('focusout', onFocusOut)
   measure()
 })
 onBeforeUnmount(() => {
   vv?.removeEventListener('resize', measure)
+  window.removeEventListener('resize', measure)
   window.removeEventListener('orientationchange', onOrientation)
+  document.removeEventListener('focusin', onFocusIn)
+  document.removeEventListener('focusout', onFocusOut)
 })
 watch(tab, () => { devicesOpen.value = false; switcherOpen.value = false; selectMode.value = false })
 // 방 바꾸기 시트가 열려 있는 동안은 알림 토스트·도착 알림 안내가 시트의 아래 줄을 가려 첫 탭을 가로채지 않게 숨긴다

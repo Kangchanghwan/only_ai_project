@@ -27,26 +27,58 @@ describe('모바일 공유 버튼: 한 번 탭으로 전송', () => {
     await w.get('[data-testid="text-input"]').trigger('focus')
     expect(w.get('[data-testid="bottom-nav"]').element.style.display).not.toBe('none')
   })
-  it('visualViewport가 150px 넘게 줄면 숨기고, 돌아오면 다시 보인다', async () => {
-    const listeners = []
-    const vv = { height: 800, addEventListener: (_, f) => listeners.push(f), removeEventListener: () => {} }
-    const prev = Object.getOwnPropertyDescriptor(window, 'visualViewport')
-    Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true })
-    const ih = window.innerHeight
-    Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true })
-    const w = mount(MobileShell, { global: { plugins: [i18n] } })
-    const display = () => w.get('[data-testid="bottom-nav"]').element.style.display
-    expect(display()).not.toBe('none')
-    vv.height = 500; listeners.forEach((f) => f()); await w.vm.$nextTick()
-    expect(display()).toBe('none')
-    vv.height = 700; listeners.forEach((f) => f()); await w.vm.$nextTick()
-    expect(display()).not.toBe('none') // 차이 100px: 키보드 아님
-    vv.height = 500; listeners.forEach((f) => f()); await w.vm.$nextTick()
-    vv.height = 800; listeners.forEach((f) => f()); await w.vm.$nextTick()
-    expect(display()).not.toBe('none')
-    w.unmount()
-    Object.defineProperty(window, 'innerHeight', { value: ih, configurable: true })
-    if (prev) Object.defineProperty(window, 'visualViewport', prev); else delete window.visualViewport
+  describe('키보드 감지(포커스 + 150px 이상 축소)', () => {
+    const setup = () => {
+      const listeners = []
+      const vv = { height: 800, scale: 1, addEventListener: (_, f) => listeners.push(f), removeEventListener: () => {} }
+      const prev = Object.getOwnPropertyDescriptor(window, 'visualViewport')
+      Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true })
+      const ih = window.innerHeight
+      Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true })
+      const w = mount(MobileShell, { attachTo: document.body, global: { plugins: [i18n] } })
+      const display = () => w.get('[data-testid="bottom-nav"]').element.style.display
+      const fire = async () => { listeners.forEach((f) => f()); await w.vm.$nextTick() }
+      const cleanup = () => {
+        w.unmount()
+        Object.defineProperty(window, 'innerHeight', { value: ih, configurable: true })
+        if (prev) Object.defineProperty(window, 'visualViewport', prev); else delete window.visualViewport
+      }
+      return { w, vv, display, fire, cleanup }
+    }
+    it('포커스 없이 창이 작아지면 메뉴는 계속 보인다(재기준)', async () => {
+      const { vv, display, fire, cleanup } = setup()
+      vv.height = 400; Object.defineProperty(window, 'innerHeight', { value: 400, configurable: true }); await fire()
+      expect(display()).not.toBe('none')
+      vv.height = 300; await fire()
+      expect(display()).not.toBe('none')
+      cleanup()
+    })
+    it('핀치 줌(scale>1)이면 포커스가 있어도 보인다', async () => {
+      const { w, vv, display, fire, cleanup } = setup()
+      w.get('[data-testid="text-input"]').element.focus()
+      vv.scale = 2; vv.height = 400; await fire()
+      expect(display()).not.toBe('none')
+      cleanup()
+    })
+    it('입력 포커스 + 300px 축소면 숨기고, 블러하면 다시 보인다', async () => {
+      vi.useFakeTimers()
+      const { w, vv, display, fire, cleanup } = setup()
+      const input = w.get('[data-testid="text-input"]').element
+      input.focus(); await fire()
+      expect(display()).not.toBe('none')
+      vv.height = 500; await fire()
+      expect(display()).toBe('none')
+      vv.height = 700; await fire()
+      expect(display()).not.toBe('none') // 100px: 키보드 아님
+      vv.height = 500; await fire()
+      expect(display()).toBe('none')
+      input.blur(); await w.vm.$nextTick()
+      expect(display()).not.toBe('none')
+      vi.runAllTimers(); vv.height = 800; await fire()
+      expect(display()).not.toBe('none')
+      vi.useRealTimers()
+      cleanup()
+    })
   })
   it('비밀번호 걸기는 라벨이 있는 메뉴 행이고 켜짐/꺼짐을 보인다', async () => {
     const w = mount(Composer, { attachTo: document.body, global: { plugins: [i18n] } })
