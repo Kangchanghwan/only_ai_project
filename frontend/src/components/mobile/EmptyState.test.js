@@ -63,3 +63,18 @@ describe('모바일 항목이 있으면', () => {
     w.unmount()
   })
 })
+
+describe('모바일 빈 화면 배치', () => {
+  it('내용은 위쪽 정렬(가운데 정렬 아님), 브랜드 줄은 아래에 고정', async () => {
+    vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
+    const w = mount(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
+    await nextTick(); await nextTick()
+    const top = document.querySelector('[data-testid="mobile-empty"] > div')
+    expect(top.classList.contains('justify-start')).toBe(true)
+    expect(top.classList.contains('justify-center')).toBe(false)
+    expect(top.classList.contains('pt-4')).toBe(true)
+    const kids = [...document.querySelector('[data-testid="mobile-empty"]').children]
+    expect(kids[kids.length - 1].getAttribute('data-testid')).toBe('brand-row')
+    w.unmount()
+  })
+})
