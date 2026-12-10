@@ -22,18 +22,31 @@ describe('모바일 공유 버튼: 한 번 탭으로 전송', () => {
     const w = mount(Composer, { global: { plugins: [i18n] } })
     expect(w.get('[data-testid="text-input"]').attributes('placeholder')).toBe('입력하거나 붙여넣기')
   })
-  it('입력 blur 직후에는 하단 메뉴를 바로 되살리지 않는다(350ms 뒤)', async () => {
-    vi.useFakeTimers()
+  it('입력 포커스만으로는 하단 메뉴를 숨기지 않는다(키보드 없는 환경)', async () => {
     const w = mount(MobileShell, { global: { plugins: [i18n] } })
-    const nav = () => ({ isVisible: () => w.get('[data-testid="bottom-nav"]').element.style.display !== 'none' })
-    const input = w.get('[data-testid="text-input"]')
-    await input.trigger('focus')
-    expect(nav().isVisible()).toBe(false)
-    await input.trigger('blur')
-    expect(nav().isVisible()).toBe(false)
-    vi.advanceTimersByTime(400)
-    await w.vm.$nextTick()
-    expect(nav().isVisible()).toBe(true)
+    await w.get('[data-testid="text-input"]').trigger('focus')
+    expect(w.get('[data-testid="bottom-nav"]').element.style.display).not.toBe('none')
+  })
+  it('visualViewport가 150px 넘게 줄면 숨기고, 돌아오면 다시 보인다', async () => {
+    const listeners = []
+    const vv = { height: 800, addEventListener: (_, f) => listeners.push(f), removeEventListener: () => {} }
+    const prev = Object.getOwnPropertyDescriptor(window, 'visualViewport')
+    Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true })
+    const ih = window.innerHeight
+    Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true })
+    const w = mount(MobileShell, { global: { plugins: [i18n] } })
+    const display = () => w.get('[data-testid="bottom-nav"]').element.style.display
+    expect(display()).not.toBe('none')
+    vv.height = 500; listeners.forEach((f) => f()); await w.vm.$nextTick()
+    expect(display()).toBe('none')
+    vv.height = 700; listeners.forEach((f) => f()); await w.vm.$nextTick()
+    expect(display()).not.toBe('none') // 차이 100px: 키보드 아님
+    vv.height = 500; listeners.forEach((f) => f()); await w.vm.$nextTick()
+    vv.height = 800; listeners.forEach((f) => f()); await w.vm.$nextTick()
+    expect(display()).not.toBe('none')
+    w.unmount()
+    Object.defineProperty(window, 'innerHeight', { value: ih, configurable: true })
+    if (prev) Object.defineProperty(window, 'visualViewport', prev); else delete window.visualViewport
   })
   it('비밀번호 걸기는 라벨이 있는 메뉴 행이고 켜짐/꺼짐을 보인다', async () => {
     const w = mount(Composer, { attachTo: document.body, global: { plugins: [i18n] } })

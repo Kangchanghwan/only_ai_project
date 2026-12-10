@@ -46,27 +46,30 @@ function onSelect(sel) {
   emit('select', sel)
   tab.value = 'share'
 }
-// 포커스가 빠져도 바로 하단 메뉴를 되살리지 않는다: 공유 버튼을 누르는 사이 입력줄이 밀려 첫 탭이 빗나가는 문제 방지
-let blurTimer = null
-function onFocusChange(focused) {
-  clearTimeout(blurTimer)
-  if (focused) keyboardOpen.value = true
-  else blurTimer = setTimeout(() => { keyboardOpen.value = false }, 350)
-}
-
-// 소프트 키보드: visualViewport가 크게 줄면 열린 것으로 본다 (입력 포커스와 함께 하단 메뉴를 숨긴다)
+// 소프트 키보드: 실제로 열렸을 때만 하단 메뉴를 숨긴다(입력 포커스만으로는 숨기지 않는다).
+// 기준 높이(baseline) - visualViewport.height > 150px 이면 열린 것으로 본다. 키보드가 없는 환경(데스크톱 좁은 창, 하드웨어 키보드)은 늘 보인다.
+const KEYBOARD_MIN_PX = 150
 let vv = null
-function onVv() {
+let baseline = 0
+function measure() {
   if (!vv) return
-  const shrunk = window.innerHeight - vv.height > 120
-  if (!shrunk && !document.activeElement?.matches?.('textarea,input')) onFocusChange(false)
-  else if (shrunk) keyboardOpen.value = true
+  // 키보드가 닫혀 있을 때(뷰포트가 레이아웃 높이와 거의 같을 때)만 기준을 갱신한다
+  if (Math.abs(window.innerHeight - vv.height) <= 1 || window.innerHeight > baseline) baseline = Math.max(window.innerHeight, vv.height)
+  keyboardOpen.value = Math.max(baseline, window.innerHeight) - vv.height > KEYBOARD_MIN_PX
 }
+function onOrientation() { baseline = 0; measure() }
 onMounted(() => {
   vv = typeof window !== 'undefined' ? window.visualViewport : null
-  vv?.addEventListener('resize', onVv)
+  if (!vv) return
+  baseline = window.innerHeight
+  vv.addEventListener('resize', measure)
+  window.addEventListener('orientationchange', onOrientation)
+  measure()
 })
-onBeforeUnmount(() => { vv?.removeEventListener('resize', onVv); clearTimeout(blurTimer) })
+onBeforeUnmount(() => {
+  vv?.removeEventListener('resize', measure)
+  window.removeEventListener('orientationchange', onOrientation)
+})
 watch(tab, () => { switcherOpen.value = false })
 useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
 </script>
@@ -88,7 +91,6 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
         :storage-mode="storageMode"
         @share-text="emit('share-text', $event)"
         @upload-files="emit('upload-files', $event)"
-        @focus-change="onFocusChange"
       />
     </section>
 
