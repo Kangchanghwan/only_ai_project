@@ -10,15 +10,21 @@ const props = defineProps({
   selecting: { type: Boolean, default: false },
   canDownloadAll: { type: Boolean, default: true },
   canClearAll: { type: Boolean, default: true },
-  privateMode: { type: Boolean, default: false }
+  privateMode: { type: Boolean, default: false },
+  scope: { type: String, default: 'ip' }
 })
 const emit = defineEmits(['toggle-select', 'download-all', 'clear-all'])
 const open = ref(false)
 // 자동 저장(PC 전용, 기존 동작·상태 그대로)
 const rf = inject(RECEIVE_FOLDER_KEY, null)
 const autoRunning = computed(() => !!rf && rf.state.value === 'running')
-const autoOn = computed(() => !!rf && (!!rf.usable || autoRunning.value) && !props.privateMode)
+const autoOn = computed(() => !!rf && !props.privateMode)
 const autoDisabled = computed(() => !autoRunning.value && !rf?.available.value)
+const autoReason = computed(() => {
+  if (!autoDisabled.value) return ''
+  if (!rf.usable) return t('receiveFolder.unsupported')
+  return props.scope === 'global' ? t('folderShare.reasonGlobal') : ''
+})
 function onAuto() {
   open.value = false
   if (autoRunning.value) rf.stop()
@@ -47,6 +53,7 @@ function pick(ev) { open.value = false; emit(ev) }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /><path d="M12 10v6" /><path d="m9 13 3 3 3-3" /></svg>
             {{ autoRunning ? t('receiveFolder.saving') : t('receiveFolder.autoSave') }}
           </button>
+          <p v-if="autoOn && autoReason" class="hidden sm:block m-0 px-4 pb-2 text-xs text-text-secondary" data-testid="file-auto-save-reason">{{ autoReason }}</p>
           <button v-if="canClearAll" type="button" class="w-full min-h-[52px] px-4 flex items-center gap-3 bg-transparent rounded-none text-danger font-bold text-base text-left" data-testid="dc-clear-all" @click="pick('clear-all')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0" aria-hidden="true"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /></svg>
             {{ t('file.clearStorage') }}

@@ -801,7 +801,8 @@
     "autoSave": "Enreg. auto",
     "saving": "Enregistrement",
     "savingHint": "{n} enregistrés · {m} échecs · appuyez pour arrêter",
-    "startHint": "Appuyez pour enregistrer automatiquement dans un dossier choisi"
+    "startHint": "Appuyez pour enregistrer automatiquement dans un dossier choisi",
+    "unsupported": "This browser can't save to a folder. Use Chrome or Edge on a PC."
   },
   "common": {
     "newFeature": "Nouveau"
@@ -913,6 +914,11 @@
     "selectAll": "Select all",
     "deselectAll": "Deselect all",
     "downloadSelected": "Download selected",
-    "deleteSelected": "Delete selected"
+    "deleteSelected": "Delete selected",
+    "rerollRow": "Reroll my name",
+    "otherNetworkOpen": "Show other-network devices",
+    "newRoomMenu": "Create a group room",
+    "roomMenu": "Add room",
+    "descRoomItem": "Only invited people can see it"
   }
 }

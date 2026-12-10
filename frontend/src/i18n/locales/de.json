@@ -801,7 +801,8 @@
     "autoSave": "Auto-Speichern",
     "saving": "Speichert",
     "savingHint": "{n} gespeichert · {m} fehlgeschlagen · Tippen zum Stoppen",
-    "startHint": "Tippen, um Dateien automatisch in einem gewählten Ordner zu speichern"
+    "startHint": "Tippen, um Dateien automatisch in einem gewählten Ordner zu speichern",
+    "unsupported": "This browser can't save to a folder. Use Chrome or Edge on a PC."
   },
   "common": {
     "newFeature": "Neu"
@@ -913,6 +914,11 @@
     "selectAll": "Select all",
     "deselectAll": "Deselect all",
     "downloadSelected": "Download selected",
-    "deleteSelected": "Delete selected"
+    "deleteSelected": "Delete selected",
+    "rerollRow": "Reroll my name",
+    "otherNetworkOpen": "Show other-network devices",
+    "newRoomMenu": "Create a group room",
+    "roomMenu": "Add room",
+    "descRoomItem": "Only invited people can see it"
   }
 }

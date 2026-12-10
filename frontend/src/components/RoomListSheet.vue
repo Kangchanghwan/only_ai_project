@@ -124,6 +124,7 @@ function onKeydown(event) {
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm font-semibold" data-testid="room-list-name">{{ r.label }}</span>
                   <span class="block text-xs text-text-secondary" data-testid="room-list-online">{{ statusText(r) }}</span>
+                  <span class="block text-xs text-text-secondary" data-testid="room-desc">{{ t('mobile.descPrivate') }}</span>
                 </span>
               </label>
               <button

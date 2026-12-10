@@ -801,7 +801,8 @@
     "autoSave": "自动保存",
     "saving": "保存中",
     "savingHint": "已保存 {n} 个 · 失败 {m} 个 · 点击停止",
-    "startHint": "点击后自动保存到所选文件夹"
+    "startHint": "点击后自动保存到所选文件夹",
+    "unsupported": "This browser can't save to a folder. Use Chrome or Edge on a PC."
   },
   "common": {
     "newFeature": "新功能"
@@ -913,6 +914,11 @@
     "selectAll": "Select all",
     "deselectAll": "Deselect all",
     "downloadSelected": "Download selected",
-    "deleteSelected": "Delete selected"
+    "deleteSelected": "Delete selected",
+    "rerollRow": "Reroll my name",
+    "otherNetworkOpen": "Show other-network devices",
+    "newRoomMenu": "Create a group room",
+    "roomMenu": "Add room",
+    "descRoomItem": "Only invited people can see it"
   }
 }

@@ -168,8 +168,23 @@ const allFilesSelected = computed(() => {
 })
 
 // 파일 선택/해제
-function toggleFileSelection(file) {
+let anchorKey = null
+function toggleFileSelection(file, ev) {
   const key = fileKey(file)
+  // Shift+클릭: 마지막으로 누른 파일부터 이 파일까지 범위를 모두 고른다
+  if (ev && ev.shiftKey && anchorKey && anchorKey !== key) {
+    const keys = selectableFiles.value.map(fileKey)
+    const a = keys.indexOf(anchorKey)
+    const b = keys.indexOf(key)
+    if (a >= 0 && b >= 0) {
+      const next = new Set(selectedFiles.value)
+      for (const k of keys.slice(Math.min(a, b), Math.max(a, b) + 1)) next.add(k)
+      selectedFiles.value = next
+      anchorKey = key
+      return
+    }
+  }
+  anchorKey = key
   if (selectedFiles.value.has(key)) {
     selectedFiles.value.delete(key)
   } else {
@@ -236,13 +251,13 @@ const selecting = computed(() => !!props.mobile && mSel.mode.value)
 let pushedHistory = false
 let deleteWatch = false
 let deleteTimer = null
-function enterSelection(file) {
+function enterSelection(file, ev) {
   if (!props.mobile || !mSel) return
   if (!mSel.mode.value) {
     mSel.mode.value = true
     try { history.pushState(history.state, ''); pushedHistory = true } catch { pushedHistory = false }
   }
-  if (file && selectableFiles.value.some((f) => fileKey(f) === fileKey(file)) && !selectedFiles.value.has(fileKey(file))) toggleFileSelection(file)
+  if (file && selectableFiles.value.some((f) => fileKey(f) === fileKey(file)) && (!selectedFiles.value.has(fileKey(file)) || (ev && ev.shiftKey))) toggleFileSelection(file, ev)
 }
 function exitSelection() {
   if (mSel) mSel.mode.value = false
@@ -348,6 +363,7 @@ onUnmounted(() => {
         :selecting="selecting"
         :can-clear-all="!isPrivate"
         :private-mode="isPrivate"
+        :scope="scope"
         @toggle-select="selecting ? exitSelection() : enterSelection()"
         @download-all="downloadAll"
         @clear-all="$emit('clear-storage')"
@@ -391,7 +407,7 @@ onUnmounted(() => {
                 :selectable="isPrivate && (!mobile || selecting)"
                 :is-selected="isPrivate && selectedFiles.has(fileKey(fi.file))"
                 :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
-                @toggle-selection="toggleFileSelection(fi.file)"
+                @toggle-selection="(_f, ev) => toggleFileSelection(fi.file, ev)"
                 @delete-file="$emit('delete-file', fi.file)"
                 @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
               />
@@ -401,9 +417,9 @@ onUnmounted(() => {
                 :file="fi.file"
                 :is-selected="selectedFiles.has(fileKey(fi.file))"
                 :scope="scope"
-                :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
+                :mobile="mobile" :select-mode="selecting" @long-press="(_f, ev) => enterSelection(fi.file, ev)"
                 @copy-image="$emit('copy-image', fi.file.url)"
-                @toggle-selection="toggleFileSelection(fi.file)"
+                @toggle-selection="(_f, ev) => toggleFileSelection(fi.file, ev)"
                 @download-file="$emit('download-file', fi.file)"
                 @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
                 @delete-file="$emit('delete-file', fi.file)"
@@ -418,7 +434,7 @@ onUnmounted(() => {
             :selectable="isPrivate && (!mobile || selecting)"
             :is-selected="isPrivate && selectedFiles.has(fileKey(item.file))"
             :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
-            @toggle-selection="toggleFileSelection(item.file)"
+            @toggle-selection="(_f, ev) => toggleFileSelection(item.file, ev)"
             @delete-file="$emit('delete-file', item.file)"
             @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
           />
@@ -428,9 +444,9 @@ onUnmounted(() => {
             :file="item.file"
             :is-selected="selectedFiles.has(fileKey(item.file))"
             :scope="scope"
-            :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
+            :mobile="mobile" :select-mode="selecting" @long-press="(_f, ev) => enterSelection(item.file, ev)"
             @copy-image="$emit('copy-image', item.file.url)"
-            @toggle-selection="toggleFileSelection(item.file)"
+            @toggle-selection="(_f, ev) => toggleFileSelection(item.file, ev)"
             @download-file="$emit('download-file', item.file)"
             @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
             @delete-file="$emit('delete-file', item.file)"

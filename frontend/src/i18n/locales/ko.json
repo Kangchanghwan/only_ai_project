@@ -801,7 +801,8 @@
     "autoSave": "자동 저장",
     "saving": "저장 중",
     "savingHint": "저장 {n}개 · 실패 {m}개 · 누르면 그만 받아요",
-    "startHint": "누르면 고른 폴더에 자동으로 저장해요"
+    "startHint": "누르면 고른 폴더에 자동으로 저장해요",
+    "unsupported": "이 브라우저는 폴더에 저장할 수 없어요. PC의 Chrome이나 Edge에서 써 주세요."
   },
   "common": {
     "newFeature": "새 기능"
@@ -913,6 +914,11 @@
     "selectAll": "전체 선택",
     "deselectAll": "전체 해제",
     "downloadSelected": "선택한 파일 다운로드",
-    "deleteSelected": "선택한 파일 삭제"
+    "deleteSelected": "선택한 파일 삭제",
+    "rerollRow": "이름 다시 뽑기",
+    "otherNetworkOpen": "다른 네트워크 기기 보기",
+    "newRoomMenu": "새 그룹 방 만들기",
+    "roomMenu": "방 추가",
+    "descRoomItem": "초대받은 사람만 볼 수 있어요"
   }
 }
