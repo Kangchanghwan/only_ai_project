@@ -185,3 +185,10 @@ describe('RoomBar 머리줄', () => {
     expect(bar.get('[data-testid="room-bar-devices-button"]').attributes('aria-label')).toBe('기기 목록 보기')
   })
 })
+
+describe('viewport 메타', () => {
+  it('index.html은 interactive-widget=resizes-content를 쓴다 (키보드가 열려도 화면을 통째로 밀지 않는다)', async () => {
+    const { readFileSync } = await import('node:fs')
+    expect(readFileSync('index.html', 'utf8')).toContain('interactive-widget=resizes-content')
+  })
+})

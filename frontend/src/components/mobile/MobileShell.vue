@@ -3,7 +3,7 @@
  * 모바일(<640px) 앱형 셸. 상태·이벤트는 RoomScreen이 소유하고, 여기는 탭/시트/키보드 상태만 갖는다.
  * 피드(받은·보낸 항목)는 feed 슬롯, 도움말 안의 소개·푸터는 help 슬롯으로 받는다.
  */
-import { ref, computed, watch, onMounted, onBeforeUnmount, provide } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, provide } from 'vue'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 import { useI18n } from 'vue-i18n'
 import BottomNav from './BottomNav.vue'
@@ -68,6 +68,11 @@ const devicesOpen = ref(false)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
 const keyboardOpen = ref(false)
+// iOS Safari 등 interactive-widget을 모르는 브라우저: 키보드가 열려도 레이아웃 뷰포트는 그대로라 브라우저가 화면을 밀어 올린다.
+// 그때는 보이는 높이(visualViewport)로 셸 높이를 줄이고 창 스크롤을 0으로 되돌려, 머리글은 위에 두고 입력줄은 키보드 바로 위에 둔다.
+const appH = ref(null)
+const feedEl = ref(null)
+let savedFeedTop = null
 
 function onSelect(sel) {
   switcherOpen.value = false
@@ -94,11 +99,38 @@ function measure() {
   if (vv.scale > 1.01 || !editableFocused()) {
     baseline = cur
     keyboardOpen.value = false
+    appH.value = null
     return
   }
   baseline = Math.max(baseline, window.innerHeight)
   keyboardOpen.value = baseline - vv.height > KEYBOARD_MIN_PX
+  // 레이아웃 뷰포트가 줄지 않았는데 보이는 높이만 줄었으면(interactive-widget 미지원) 셸 높이를 직접 맞춘다
+  appH.value = keyboardOpen.value && vv.height < window.innerHeight - 1 ? Math.round(vv.height) : null
+  if (keyboardOpen.value && (window.scrollY !== 0 || window.scrollX !== 0)) window.scrollTo(0, 0)
 }
+// 키보드가 열리면 목록의 맨 위(가장 새 항목)가 입력줄 바로 위에 보이게 하고, 닫히면 사용자가 보던 위치로 되돌린다
+function scrollFeedToNewest() {
+  const feed = feedEl.value
+  if (!feed) return
+  const list = feed.querySelector('[data-testid="unified-list"]')
+  const delta = list ? list.getBoundingClientRect().top - feed.getBoundingClientRect().top - 4 : -feed.scrollTop
+  feed.scrollTop = Math.max(0, feed.scrollTop + delta)
+}
+watch(keyboardOpen, async (open) => {
+  const feed = feedEl.value
+  if (!feed) return
+  if (open) {
+    if (savedFeedTop == null) savedFeedTop = feed.scrollTop
+    await nextTick()
+    scrollFeedToNewest()
+    setTimeout(scrollFeedToNewest, 250) // 키보드 애니메이션으로 높이가 마저 줄어든 뒤 한 번 더
+  } else if (savedFeedTop != null) {
+    const top = savedFeedTop
+    savedFeedTop = null
+    await nextTick()
+    feed.scrollTop = top
+  }
+})
 function onFocusIn() { measure() }
 function onFocusOut() {
   keyboardOpen.value = false
@@ -110,6 +142,7 @@ onMounted(() => {
   if (!vv) return
   baseline = Math.max(window.innerHeight, vv.height)
   vv.addEventListener('resize', measure)
+  vv.addEventListener('scroll', measure)
   window.addEventListener('resize', measure)
   window.addEventListener('orientationchange', onOrientation)
   document.addEventListener('focusin', onFocusIn)
@@ -118,6 +151,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   vv?.removeEventListener('resize', measure)
+  vv?.removeEventListener('scroll', measure)
   window.removeEventListener('resize', measure)
   window.removeEventListener('orientationchange', onOrientation)
   document.removeEventListener('focusin', onFocusIn)
@@ -133,11 +167,11 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
 </script>
 
 <template>
-  <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
+  <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" :style="appH ? { height: appH + 'px', bottom: 'auto' } : undefined" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
+      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
