@@ -864,6 +864,8 @@
     "theme": "Theme",
     "emptyTitle": "Nothing shared yet",
     "emptyHint": "Anything sent from another device shows up here",
-    "addFiles": "Add files"
+    "addFiles": "Add files",
+    "noOtherDevices": "No other devices",
+    "connectDevice": "Connect a device"
   }
 }

@@ -62,13 +62,15 @@ import RoomBar from './RoomBar.vue'
 import RoomsTab from './RoomsTab.vue'
 describe('방 이름 앞 아바타', () => {
   const id = (n) => ({ identity: { adj: 0, animal: n, suffix: 1 } })
-  it('RoomBar: 최대 3개 겹침 + N, 혼자면 회색 방 아이콘', () => {
-    const many = mount(RoomBar, { props: { label: 'x', others: [id(0), id(1), id(2), id(3), id(4)] }, global: { plugins: [i18n] } })
-    expect(many.findAll('[data-testid="room-avatar"]').length).toBe(3)
-    expect(many.find('[data-testid="room-avatars-more"]').exists()).toBe(false)
-    expect(many.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
-    const alone = mount(RoomBar, { props: { label: 'x', others: [] }, global: { plugins: [i18n] } })
-    expect(alone.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
+  it('RoomsTab 행: 최대 3개 겹침 + …, 혼자면 회색 방 아이콘 (RoomBar에는 아바타 없음)', () => {
+    const rows = [{ roomId: 'a', label: 'A', members: [id(0), id(1), id(2), id(3), id(4)], online: 5, connected: true }, { roomId: 'b', label: 'B', members: [], online: 0, connected: true }]
+    const w = mount(RoomsTab, { props: { rows, ipMembers: [], globalMembers: [] }, global: { plugins: [i18n] } })
+    expect(w.findAll('[data-testid="room-avatar"]').length).toBe(3)
+    expect(w.find('[data-testid="room-avatars-more"]').exists()).toBe(false)
+    expect(w.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
+    expect(w.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
+    const bar = mount(RoomBar, { props: { label: 'x' }, global: { plugins: [i18n] } })
+    expect(bar.find('[data-testid="room-avatars"]').exists()).toBe(false)
   })
   it('RoomsTab: 행마다 아바타/방 아이콘이 있고 색 네모는 없다', () => {
     const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [id(1)], online: 1, connected: true }], ipMembers: [], globalMembers: [id(2)] }, global: { plugins: [i18n] } })

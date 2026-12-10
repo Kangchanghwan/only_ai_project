@@ -1,8 +1,6 @@
 <script setup>
-/** 공유 탭 상단: 로고 + 현재 방(범위 색 네모 + 이름 ▾) + 연결된 기기 아바타·수 */
-import { computed } from 'vue'
+/** 공유 탭 상단 1행: 로고 + 현재 방 이름 ▾ (연결된 기기는 바로 아래 DevicesStrip) */
 import { useI18n } from 'vue-i18n'
-import RoomAvatars from '../RoomAvatars.vue'
 const { t } = useI18n()
 const props = defineProps({
   label: { type: String, default: '' },
@@ -28,7 +26,6 @@ const emit = defineEmits(['open'])
       data-testid="room-bar-switch"
       @click="emit('open')"
     >
-      <RoomAvatars :members="others" size="xs" overflow="ellipsis" fixed :data-kind="kind" />
       <span class="truncate font-extrabold text-ink text-base">{{ label }}</span>
       <span class="text-ink text-xs shrink-0" aria-hidden="true">▾</span>
     </button>
