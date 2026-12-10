@@ -48,7 +48,7 @@ describe('모바일 파일 목록 머리줄·선택 모드', () => {
     expect(w.findAll('[data-testid="select-check"].opacity-100')).toHaveLength(2)
     expect(w.findAll('[data-testid="select-check"].opacity-0')).toHaveLength(1)
     expect(w.findAll('.file-row')[0].attributes('aria-checked')).toBe('true')
-    expect(w.findAll('.file-row')[0].classes()).toEqual(expect.arrayContaining(['outline', 'outline-white']))
+    expect(w.findAll('.file-row')[0].classes()).toEqual(expect.arrayContaining(['outline', 'outline-ink']))
     expect(w.findAll('.file-row')[0].classes().join(' ')).not.toMatch(/bg-primary/)
     expect(w.findAll('.file-row')[2].classes().join(' ')).not.toMatch(/border-\[3px\]/) // 상자 크기는 그대로
     expect(document.querySelector('[data-testid="sel-download"]').disabled).toBe(false)

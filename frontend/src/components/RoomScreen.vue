@@ -478,7 +478,7 @@ function mobileInviteQr() {
     </template>
     <template #help>
       <div class="help-extra" data-testid="help-extra">
-        <div class="landing-separator border-t border-border pt-6" data-testid="landing-separator"><LandingContent /></div>
+        <div class="landing-separator border-t border-border pt-6" data-testid="landing-separator"><LandingContent mobile /></div>
         <div class="border-t border-border pt-6"><AppFooter /></div>
       </div>
     </template>

@@ -123,8 +123,10 @@ onBeforeUnmount(() => {
   document.removeEventListener('focusin', onFocusIn)
   document.removeEventListener('focusout', onFocusOut)
 })
+// 그림 코드·알림·1:1 연결처럼 방 탭 밖에서 방이 바뀌면 공유 탭으로 옮겨, 들어간 방의 내용을 바로 보여 준다
+watch(() => props.scope, (now, old) => { if (now !== old) { tab.value = 'share'; switcherOpen.value = false } })
 watch(tab, () => { devicesOpen.value = false; switcherOpen.value = false; selectMode.value = false })
-// 방 바꾸기 시트가 열려 있는 동안은 알림 토스트·도착 알림 안내가 시트의 아래 줄을 가려 첫 탭을 가로채지 않게 숨긴다
+// 시트가 열려 있는 동안 도착 알림 안내는 숨기고, 알림 토스트는 시트 위 화면 상단에 보여 준다
 watch(() => devicesOpen.value || switcherOpen.value, (open) => document.body.classList.toggle('ms-sheet-open', open))
 useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
 onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
@@ -136,7 +138,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <div ref="selectBarEl" :class="selectMode ? '' : 'hidden'" data-testid="selection-bar-slot"></div>
       <RoomBar v-show="!selectMode" :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
@@ -184,7 +186,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <!-- 연결된 기기 창 -->
     <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
 
-    <HelpModal :is-open="helpOpen" @close="helpOpen = false">
+    <HelpModal mobile :is-open="helpOpen" @close="helpOpen = false">
       <slot name="help" />
     </HelpModal>
   </div>
@@ -199,6 +201,7 @@ body:has([data-testid="mobile-shell"]) .notification {
 }
 body:has([data-testid="mobile-shell"]) .notification button { pointer-events: auto; }
 body:has([data-testid="mobile-shell"]) .arrival-prompt { bottom: calc(11rem + env(safe-area-inset-bottom)); }
-body.ms-sheet-open .notification,
+/* 시트가 열려 있어도 알림은 시트 위(맨 위 줄)에 보인다. 시트 아래 줄을 가리지 않게 화면 위쪽에 둔다 */
+body.ms-sheet-open .notification { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; z-index: 90; }
 body.ms-sheet-open .arrival-prompt { visibility: hidden; pointer-events: none; }
 </style>

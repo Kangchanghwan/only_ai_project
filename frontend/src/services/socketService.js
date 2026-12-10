@@ -727,15 +727,23 @@ class SocketService {
    */
   rerollIdentity() {
     return new Promise((resolve) => {
-      if (!this.socket?.connected || Date.now() < this.rerollAvailableAt.value) {
+      if (!this.socket?.connected || this._rerolling || Date.now() < this.rerollAvailableAt.value) {
         resolve({ ok: false, error: 'cooldown' })
         return
       }
-      this.rerollAvailableAt.value = Date.now() + REROLL_COOLDOWN_MS
-      const timer = setTimeout(() => resolve({ ok: false, error: 'timeout' }), 5000)
+      // 서버 결과대로만 화면을 바꾼다: 쿨다운은 서버가 받아 준 뒤(이름이 바뀐 뒤)에 시작하고,
+      // 서버가 쿨다운으로 거절하면(이름 그대로) 그 시각부터 다시 센다. 응답을 기다리는 동안 겹쳐 누르는 것은 막는다
+      this._rerolling = true
+      const timer = setTimeout(() => { this._rerolling = false; resolve({ ok: false, error: 'timeout' }) }, 5000)
       this.socket.emit('identity:reroll', (res) => {
         clearTimeout(timer)
-        if (res?.ok) this._applyIdentity(res.identity)
+        this._rerolling = false
+        if (res?.ok) {
+          this._applyIdentity(res.identity)
+          this.rerollAvailableAt.value = Date.now() + REROLL_COOLDOWN_MS
+        } else if (res?.error === 'cooldown' || res?.error === 'COOLDOWN') {
+          this.rerollAvailableAt.value = Date.now() + REROLL_COOLDOWN_MS
+        }
         resolve(res || { ok: false, error: 'unsupported' })
       })
     })

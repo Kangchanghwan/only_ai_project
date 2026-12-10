@@ -12,6 +12,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { copyLocaleFor, savedLocale } from '../i18n/index.js'
 
+const props = defineProps({ /** 모바일 셸 도움말 안: 모바일 표현의 문구를 쓴다 */ mobile: { type: Boolean, default: false } })
 const { t, te, locale } = useI18n()
 
 const KO_LINKS = [
@@ -80,7 +81,14 @@ const altLink = computed(() => {
 })
 
 /** copyLocale 기준으로 번역한다. te()로 먼저 막으므로 폴백(한국어)이 새지 않는다. */
-const tc = (key) => t(key, {}, { locale: copyLocale.value })
+// 모바일 셸의 도움말 안에서는 PC 전용 표현(Ctrl+V, '＋ 방')을 모바일 표현으로 바꾼 문구(landingMobile.*)를 쓴다
+const tc = (key) => {
+  if (props.mobile) {
+    const mk = key.replace(/^landing\./, 'landingMobile.')
+    if (mk !== key && te(mk, copyLocale.value)) return t(mk, {}, { locale: copyLocale.value })
+  }
+  return t(key, {}, { locale: copyLocale.value })
+}
 
 const available = computed(() => te('landing.headline', copyLocale.value))
 const steps = ['landing.how1', 'landing.how2', 'landing.how3']

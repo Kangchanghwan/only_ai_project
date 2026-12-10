@@ -163,6 +163,8 @@ onUnmounted(() => presence.dispose())
 async function handleRerollIdentity() {
   const result = await socket.rerollIdentity()
   if (result?.ok) trackEvent('identity_reroll')
+  // 이름이 그대로일 때만 '잠시 후 다시' 안내를 띄운다 (바뀌었을 땐 안내 없이 버튼만 잠깐 잠근다)
+  else if (result?.error === 'cooldown' || result?.error === 'COOLDOWN') notification.showInfo(t('mobile.rerollWait'))
 }
 
 const currentRoute = ref({ type: 'home' })
@@ -902,6 +904,10 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
   // 이 범위에 비밀번호 잠금이 켜져 있으면 이 기기에서 잠근 뒤 올린다 (확인창에서 방금 켠 경우 포함)
   // 1:1 방은 항상 방 키로 잠금 업로드한다. 일반(공개) 업로드 경로는 절대 쓰지 않는다
   const isPrv = isPrivateScope(targetScope)
+  if (!isPrv && lockOverride === undefined && lockState.busy[targetScope] && !(await lockState.whenLockReady(targetScope))) {
+    notification.showError(t('lock.errors.setFailed'))
+    return false
+  }
   // lockOverride: 수정 시트의 덮어쓰기 저장이 원본의 잠금 상태를 그대로 지키려고 넘긴다
   //   (잠긴 원본 → 원래 비밀번호 묶음으로 다시 잠금, 잠기지 않은 원본 → false 로 잠그지 않음). 1:1/그룹 방은 언제나 방 키.
   const lock = isPrv ? privateRooms.lockFor(targetRoomId) : (lockOverride !== undefined ? (lockOverride || null) : lockState.getLock(targetScope))
@@ -1200,6 +1206,11 @@ async function handleAddText(content, scopeOverride) {
   // 1:1 방: 방 키로 암호화한 enc만 보낸다 (평문 content 없음)
   // 같은 네트워크·전체 공유: 그 범위 잠금이 켜져 있으면 잠금 키로 암호화해 보낸다 (서버가 10분 보관)
   const isPrv = isPrivateScope(targetScope)
+  // 잠금을 막 켜서 키를 만드는 중이면 끝날 때까지 기다린다. 어떤 경우에도 잠금이 켜진 채 평문으로 보내지 않는다
+  if (!isPrv && lockState.busy[targetScope] && !(await lockState.whenLockReady(targetScope))) {
+    notification.showError(t('lock.errors.setFailed'))
+    return false
+  }
   const scopeLock = isPrv ? null : lockState.getLock(targetScope)
   let enc = null
   let sealed = null

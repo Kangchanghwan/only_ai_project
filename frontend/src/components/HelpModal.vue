@@ -10,9 +10,11 @@ import { FEEDBACK_FORM_URL } from '../constants/feedback.js'
 import { trapTab } from '../utils/focusTrap'
 import { trackEvent } from '../utils/analytics.js'
 
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
 
 const props = defineProps({
+  /** 모바일 셸 안에서 열었는지: 모바일 표현의 문구를 쓴다 */
+  mobile: { type: Boolean, default: false },
   isOpen: {
     type: Boolean,
     required: true
@@ -60,6 +62,14 @@ function goTo(id) {
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
 }
 const itemsOf = (s) => Array.from({ length: s.count }, (_, i) => `help.${s.id}${i + 1}`)
+// 모바일 셸에서는 PC 전용 표현(Ctrl+V, '＋ 방', ⋯ 메뉴)을 모바일 표현으로 바꾼 문구(helpMobile.*)를 쓴다. 없으면 기본 문구
+const itemText = (k) => {
+  if (props.mobile) {
+    const mk = `helpMobile.${k.slice(5)}`
+    if (te(mk)) return t(mk)
+  }
+  return t(k)
+}
 
 /**
  * ESC 키로 모달 닫기
@@ -149,7 +159,7 @@ onUnmounted(() => {
             <section v-for="s in HELP_SECTIONS" :key="s.id" class="scroll-mt-20" :data-testid="`help-section-${s.id}`">
               <h3 class="text-lg font-semibold text-text-primary mb-2">{{ t(`help.${s.id}Title`) }}</h3>
               <ol class="m-0 pl-5 list-decimal text-sm text-text-secondary leading-relaxed space-y-1.5 marker:text-text-secondary">
-                <li v-for="k in itemsOf(s)" :key="k" dir="auto">{{ t(k) }}</li>
+                <li v-for="k in itemsOf(s)" :key="k" dir="auto">{{ itemText(k) }}</li>
               </ol>
             </section>
 

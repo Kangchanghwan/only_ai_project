@@ -336,7 +336,7 @@ onUnmounted(() => {
     />
 
     <!-- 로딩 중: 실제 목록 줄과 같은 모양·높이의 자리 표시 두 줄 (목록이 뜰 때 화면이 덜 움직인다) -->
-    <div v-if="isLoading" class="flex flex-col gap-2 mt-4" aria-busy="true" data-testid="list-loading">
+    <div v-if="isLoading" class="flex flex-col gap-2 mt-0 sm:mt-4" aria-busy="true" data-testid="list-loading">
       <!-- "모든 텍스트 삭제" 줄 자리 (지난번에 텍스트가 있었을 때) -->
       <div v-if="loadingHint && loadingHint.hasTexts" class="min-h-[44px] -mb-1" aria-hidden="true" data-testid="list-loading-clear"></div>
       <div
@@ -356,7 +356,7 @@ onUnmounted(() => {
     </div>
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
-    <div v-else class="flex flex-col gap-2" :class="{ 'mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
+    <div v-else class="flex flex-col gap-2" :class="{ 'mt-0 sm:mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
       <Teleport v-if="mobile && injectedSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
         <SelectionBar :count="selectedCount" :all-selected="allFilesSelected" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       </Teleport>

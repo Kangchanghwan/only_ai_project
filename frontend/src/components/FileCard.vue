@@ -65,9 +65,12 @@ const fileMetadata = computed(() => {
 // 이미지 미리보기: 원본(최대 수십 MB) 대신 업로드 시 생성된 썸네일(thumbs/…jpg)을 쓰고,
 // 썸네일이 없으면(구버전 업로드·생성 실패) 원본으로 한 번만 폴백한다.
 const thumbFailed = ref(false)
+// 원본까지 못 불러오면(또는 썸네일만 시도하다 실패) 깨진 이미지 대신 파일 형식 아이콘을 보여 준다
+const imageBroken = ref(false)
 
 watch(() => `${props.file.roomId}::${props.file.name}`, () => {
   thumbFailed.value = false
+  imageBroken.value = false
 })
 
 // 원본이 이 크기보다 크면 썸네일 실패 시 원본으로 폴백하지 않고 아이콘을 보여준다
@@ -75,7 +78,7 @@ watch(() => `${props.file.roomId}::${props.file.name}`, () => {
 const MAX_ORIGINAL_PREVIEW_BYTES = 5 * 1024 * 1024
 
 const showImagePreview = computed(() => {
-  if (!fileMetadata.value.isImage) return false
+  if (!fileMetadata.value.isImage || imageBroken.value) return false
   if (!thumbFailed.value) return true
   return (props.file.size || 0) <= MAX_ORIGINAL_PREVIEW_BYTES
 })
@@ -91,6 +94,8 @@ function handleThumbError() {
   if (!thumbFailed.value && previewSrc.value !== props.file.url) {
     thumbFailed.value = true
     if (showImagePreview.value) trackStoreFallback('preview', props.file.size, 'thumb_failed')
+  } else {
+    imageBroken.value = true
   }
 }
 
@@ -225,7 +230,7 @@ async function handleShare(event) {
   <!-- 행 전체 클릭으로 복사하지 않는다. 받기(primary)와 더보기(복사/QR/공유/삭제)를 명시 버튼으로 둔다. -->
   <div
     class="group file-row flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
-    :class="[isSelected ? (mobile ? 'border-white outline outline-2 outline-white -outline-offset-2' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
+    :class="[isSelected ? (mobile ? 'border-ink outline outline-2 outline-ink -outline-offset-2' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     :role="mobile && selectMode ? 'checkbox' : undefined"
     :aria-checked="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
@@ -266,7 +271,7 @@ async function handleShare(event) {
         >
           <FileTypeIcon :name="file.name" :mime="file.type" :title="fileMetadata.type" />
         </div>
-      <span v-if="mobile && selectMode" class="absolute inset-0 flex items-center justify-center rounded-none bg-white text-[#0B1F4D] transition-opacity duration-[120ms] motion-reduce:transition-none pointer-events-none" :class="isSelected ? 'opacity-100' : 'opacity-0'" data-testid="select-check" aria-hidden="true">
+      <span v-if="mobile && selectMode" class="absolute inset-0 flex items-center justify-center rounded-none bg-ink text-on-ink transition-opacity duration-[120ms] motion-reduce:transition-none pointer-events-none" :class="isSelected ? 'opacity-100' : 'opacity-0'" data-testid="select-check" aria-hidden="true">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7" /></svg>
       </span>
     </div>

@@ -84,7 +84,7 @@ describe('다시 뽑기', () => {
   it('다시 뽑기가 잠겨 있으면 이유 문구를 보인다', () => {
     const w = mount(SettingsTab, { props: { myIdentity: { adj: 0, animal: 1, suffix: 1 }, rerollAvailableAt: Date.now() + 60000 }, global: g })
     expect(w.get('[data-testid="settings-reroll"]').attributes('disabled')).toBeDefined()
-    expect(w.get('[data-testid="reroll-hint"]').text()).toBe('잠시 후 다시 뽑을 수 있어요')
+    expect(w.get('[data-testid="reroll-hint"]').text()).toBe('무작위로 새 이름이 정해져요')
     w.unmount()
   })
 })

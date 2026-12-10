@@ -3,7 +3,8 @@
  * 방 탭 안내 띠 (전체 공유 경고 자리). 방 이름(예전 방은 상대 이름) + 접속 상태 + 암호화 안내 + "⋯" 메뉴(연결 끊기).
  * 상태는 색 점만이 아니라 글자("접속 중/나갔어요")로도 알려 준다.
  */
-import { computed, ref } from 'vue'
+import { computed, ref, watch, nextTick } from 'vue'
+import { useEscapeClose } from '../composables/useEscapeClose'
 import { useI18n } from 'vue-i18n'
 import PairPeerAvatar from './PairPeerAvatar.vue'
 import RoomAvatars from './RoomAvatars.vue'
@@ -51,9 +52,24 @@ function toggleMenu() {
   menuOpen.value = !menuOpen.value
   confirming.value = false
 }
+const cancelBtn = ref(null)
+let returnFocusTo = null
 function askLeave() {
+  returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null
   confirming.value = true
 }
+// 확인이 뜨면 포커스를 안으로(취소 버튼), 닫히면 눌렀던 곳(없으면 ⋯ 버튼)으로 돌려준다
+const moreBtn = ref(null)
+watch(confirming, async (on, was) => {
+  await nextTick()
+  if (on) cancelBtn.value?.focus()
+  else if (was) {
+    const target = returnFocusTo && document.contains(returnFocusTo) ? returnFocusTo : moreBtn.value
+    target?.focus?.()
+    returnFocusTo = null
+  }
+})
+useEscapeClose(() => confirming.value, () => closeAll())
 function closeAll() {
   menuOpen.value = false
   confirming.value = false
@@ -127,6 +143,7 @@ function doLeave() {
           :aria-label="t('file.moreActions')"
           :aria-expanded="menuOpen"
           data-testid="private-menu"
+          ref="moreBtn"
           @click="toggleMenu"
         >⋯</button>
         <div v-if="menuOpen && !confirming" class="absolute right-0 top-full z-20 bg-surface border-2 border-ink rounded-none min-w-[8rem]">
@@ -150,7 +167,7 @@ function doLeave() {
       <p class="m-0 text-sm font-semibold">{{ isGroup ? t('group.leave') : t('pair.leaveConfirmTitle') }}</p>
       <p class="m-0 mt-1 text-xs text-text-secondary leading-relaxed">{{ isGroup ? t('group.leaveConfirm') : t('pair.leaveConfirmBody') }}</p>
       <div class="mt-2 flex gap-2 justify-end">
-        <button type="button" class="min-h-[44px] px-4 rounded-none border-2 border-ink text-ink hover:bg-tint text-sm font-bold" data-testid="private-leave-cancel" @click="closeAll">{{ t('notification.cancel') }}</button>
+        <button type="button" class="min-h-[44px] px-4 rounded-none border-2 border-ink text-ink hover:bg-tint text-sm font-bold" ref="cancelBtn" data-testid="private-leave-cancel" @click="closeAll">{{ t('notification.cancel') }}</button>
         <button type="button" class="min-h-[44px] px-4 rounded-none bg-danger text-on-accent text-sm font-extrabold" data-testid="private-leave-ok" @click="doLeave">{{ isGroup ? t('group.leave') : t('pair.leave') }}</button>
       </div>
     </div>

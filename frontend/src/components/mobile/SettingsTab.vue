@@ -83,7 +83,7 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
         <div class="flex-1 min-w-0">
           <p class="m-0 font-extrabold text-ink truncate">{{ myName }}</p>
           <p class="m-0 text-xs text-text-secondary">{{ t('mobile.settingsNameHint') }}</p>
-          <p class="m-0 text-xs text-text-secondary" data-testid="reroll-hint">{{ rerollWait ? t('mobile.rerollWait') : t('mobile.rerollHint') }}</p>
+          <p class="m-0 text-xs text-text-secondary" data-testid="reroll-hint">{{ t('mobile.rerollHint') }}</p>
         </div>
         <button type="button" class="shrink-0 min-h-[44px] px-3 rounded-none border-2 border-ink bg-surface text-ink font-bold text-sm disabled:opacity-50" :disabled="rerollWait" :title="t('identity.rerollTitle')" data-testid="settings-reroll" @click="onReroll">{{ t('identity.reroll') }}</button>
       </div>

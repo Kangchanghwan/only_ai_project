@@ -61,8 +61,10 @@ describe('FileCard.vue - 이미지 썸네일', () => {
     await img.trigger('error')
     expect(card.find('img').attributes('src')).toBe(imageFile.url)
 
+    // 원본까지 실패하면 깨진 이미지·대체 글자 대신 파일 형식 아이콘으로 바꾼다
     await card.find('img').trigger('error')
-    expect(card.find('img').attributes('src')).toBe(imageFile.url)
+    expect(card.find('img').exists()).toBe(false)
+    expect(card.find('svg').exists()).toBe(true)
   })
 
   it('파일 객체에 thumbUrl이 있으면 그것을 우선 사용한다', () => {

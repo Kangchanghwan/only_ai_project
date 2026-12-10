@@ -37,6 +37,17 @@ const lapsed = reactive({ ip: markGet('ip'), global: markGet('global') })
 // 칩의 비밀번호 입력창을 다른 곳(막대)에서 열어 달라는 신호
 const editRequest = reactive({ ip: 0, global: 0 })
 
+// 잠금 키를 만드는 중(busy)에 보내기가 들어오면 끝날 때까지 기다린다 (그 사이 평문으로 나가면 안 된다)
+const waiters = { ip: [], global: [] }
+/**
+ * 키 만들기가 끝날 때까지 기다린다. 키 만들기 중이 아니면 바로 돌아온다.
+ * @returns {Promise<boolean>} 기다린 뒤 이 범위의 잠금이 켜져 있으면 true (실패해 꺼져 있으면 false)
+ */
+function whenLockReady(scope) {
+  if (!busy[scope]) return Promise.resolve(!!scopes[scope])
+  return new Promise((resolve) => { (waiters[scope] ||= []).push(() => resolve(!!scopes[scope])) })
+}
+
 const nameKey = (roomId, id) => `${roomId}::${id}`
 
 /** 비밀번호 잠금을 켠다 (PBKDF2 파생에 시간이 걸린다) */
@@ -57,6 +68,9 @@ async function setLock(scope, password, opts) {
     return lock
   } finally {
     busy[scope] = false
+    const list = waiters[scope] || []
+    waiters[scope] = []
+    for (const fn of list) fn()
   }
 }
 
@@ -117,6 +131,7 @@ export function useLockState() {
     busy,
     version,
     setLock,
+    whenLockReady,
     clearLock,
     getLock,
     isLocked,

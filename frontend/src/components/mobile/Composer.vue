@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/useShareScope'
 import LockBar from '../LockBar.vue'
 import LockRow from './LockRow.vue'
+import { useLockState } from '../../composables/useLockState'
 import { useSendDraft } from './useSendDraft'
 import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
 
@@ -77,6 +78,9 @@ function onPick(e) {
   menuOpen.value = false
 }
 const onDocDown = (e) => { if (menuOpen.value && !e.target.closest?.('[data-composer-menu]')) menuOpen.value = false }
+// 비밀번호 잠금이 켜지면 [+] 메뉴를 닫아, 잠금 상태 줄과 알림이 메뉴에 겹치지 않게 한다
+const lockStateRef = useLockState()
+watch(() => lockStateRef.isLocked(props.scope), (on) => { if (on) menuOpen.value = false })
 watch(menuOpen, (o) => {
   if (o) document.addEventListener('pointerdown', onDocDown)
   else document.removeEventListener('pointerdown', onDocDown)

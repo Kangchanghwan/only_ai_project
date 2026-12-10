@@ -125,3 +125,23 @@ describe('SocketService - registered 재수신', () => {
     socketService.disconnect()
   })
 })
+
+describe('다시 뽑기: 화면이 서버 결과와 일치', () => {
+  it('서버가 거절하면 이름은 그대로, 응답 전에는 쿨다운을 걸지 않고 겹쳐 눌러도 한 번만 보낸다', async () => {
+    let reply
+    const emit = vi.fn((event, cb) => { reply = cb })
+    socketService.socket = { connected: true, emit }
+    socketService.rerollAvailableAt.value = 0
+    const before = socketService.myIdentity.value
+    const p1 = socketService.rerollIdentity()
+    expect(socketService.rerollAvailableAt.value).toBe(0) // 응답 전: 아직 잠그지 않는다
+    const p2 = await socketService.rerollIdentity() // 처리 중 겹친 요청
+    expect(p2).toEqual({ ok: false, error: 'cooldown' })
+    expect(emit).toHaveBeenCalledTimes(1)
+    reply({ ok: false, error: 'cooldown' })
+    expect((await p1).ok).toBe(false)
+    expect(socketService.myIdentity.value).toEqual(before) // 이름 그대로
+    expect(socketService.rerollAvailableAt.value).toBeGreaterThan(Date.now())
+    socketService.socket = null
+  })
+})

@@ -148,9 +148,9 @@ function formatTime(timestamp) {
         <span class="truncate">{{ t('text.lockedTitle') }}</span>
         <span class="sr-only">{{ t('text.lockedHint') }}</span>
       </p>
-      <p class="file-meta flex flex-nowrap items-center gap-x-1 truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="text-meta">
+      <p class="file-meta flex flex-wrap items-center gap-x-1 gap-y-0 text-xs text-text-secondary mt-0.5 m-0 min-w-0" data-testid="text-meta">
         <span v-if="text.locked && text.content != null" data-testid="text-lock-tag" class="max-[359px]:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
-        <SenderLabel v-if="text.sender" :sender="text.sender" :time="text.timestamp" class="shrink min-w-0" />
+        <SenderLabel v-if="text.sender" :sender="text.sender" :time="text.timestamp" wrap class="shrink min-w-0" />
         <span v-else class="whitespace-nowrap" data-testid="text-time">{{ formatTime(text.timestamp) }}</span>
         <template v-if="text.expiresAt">
           <span aria-hidden="true">·</span>

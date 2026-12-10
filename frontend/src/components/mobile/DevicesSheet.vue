@@ -40,7 +40,7 @@ useEscapeClose(() => props.open, () => emit('close'))
         <button type="button" class="shrink-0 min-w-[44px] min-h-[44px] px-2 rounded-none bg-transparent text-ink font-bold text-sm" data-testid="devices-sheet-close" @click="emit('close')">{{ t('group.close') }}</button>
       </div>
       <ul class="m-0 p-3 flex flex-col gap-2 overflow-y-auto min-h-0" data-testid="devices-list">
-        <DeviceListRow v-if="me" :device="me" is-me :pairable="false" :me-hint="rerollWait ? tr('mobile.rerollWait') : tr('mobile.rerollHint')" :reroll-disabled="rerollWait" @reroll="emit('reroll')" />
+        <DeviceListRow v-if="me" :device="me" is-me :pairable="false" :me-hint="tr('mobile.rerollHint')" :reroll-disabled="rerollWait" @reroll="emit('reroll')" />
         <DeviceListRow v-for="d in devices" :key="d.socketId || d.browser" :device="d" :pairable="pairable" />
         <li v-if="otherCount > 0" class="list-none flex items-center gap-2 px-1" data-testid="other-network">
           <span class="flex-1 min-w-0 text-sm text-text-secondary">{{ tr('pair.otherNetworkLine', { n: otherCount }) }}</span>
