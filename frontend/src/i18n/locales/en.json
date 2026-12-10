@@ -853,6 +853,12 @@
     "invitePhone": "Invite phone"
   },
   "mobile": {
+    "lockedFilesCount": "{n} locked files",
+    "confirmDeleteBodyList": "{list} will disappear from every device. This can't be undone.",
+    "clearNothing": "No public files to delete. Locked files can only be deleted by someone who knows the password",
+    "confirmClearBodyLocked": "This deletes {n} public files. {m} locked files stay (only someone who knows the password can delete them).",
+    "clearDone": "Deleted {n} files",
+    "clearDoneLocked": "Deleted {n} files. {m} locked files were kept",
     "pairChecking": "Waiting for confirmation",
     "pairPinnedTitle": "Connecting to {name}",
     "pairPinnedAsk": "Does the picture match theirs?",

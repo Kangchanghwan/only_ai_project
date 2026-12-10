@@ -284,3 +284,22 @@ describe('썸네일: 읽혔어도 빈 이미지면 아이콘', () => {
     expect(w.find('[data-testid="file-type-icon"]').exists()).toBe(false)
   })
 })
+
+describe('전체 삭제·선택 삭제 확인 문구', () => {
+  it('App이 잠긴 파일 수를 반영한다 (소스 확인)', () => {
+    const src = read('../App.vue')
+    expect(src).toContain('mobile.confirmClearBodyLocked')
+    expect(src).toContain('mobile.clearNothing')
+    expect(src).toContain('mobile.clearDoneLocked')
+    expect(src).toContain('mobile.lockedFilesCount')
+  })
+  it('문구가 ko/en에 있고 해시 대신 잠긴 파일로 부른다', async () => {
+    const ko = (await import('../i18n/locales/ko.json')).default.mobile
+    const en = (await import('../i18n/locales/en.json')).default.mobile
+    expect(ko.confirmClearBodyLocked).toBe('공개 파일 {n}개를 지워요. 잠긴 파일 {m}개는 남아요(비밀번호를 아는 사람만 지울 수 있어요).')
+    expect(ko.clearDone).toBe('파일 {n}개를 지웠어요')
+    expect(ko.clearDoneLocked).toContain('잠긴 파일 {m}개는 남았어요')
+    expect(ko.confirmDeleteBodyList).toContain('{list}')
+    for (const k of ['confirmClearBodyLocked', 'clearDone', 'clearDoneLocked', 'clearNothing', 'lockedFilesCount', 'confirmDeleteBodyList']) expect(en[k]).toBeTruthy()
+  })
+})

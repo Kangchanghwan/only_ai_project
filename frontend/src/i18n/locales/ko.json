@@ -853,6 +853,12 @@
     "invitePhone": "휴대폰 초대"
   },
   "mobile": {
+    "lockedFilesCount": "잠긴 파일 {n}개",
+    "confirmDeleteBodyList": "{list}가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
+    "clearNothing": "지울 공개 파일이 없어요. 잠긴 파일은 비밀번호를 아는 사람만 지울 수 있어요",
+    "confirmClearBodyLocked": "공개 파일 {n}개를 지워요. 잠긴 파일 {m}개는 남아요(비밀번호를 아는 사람만 지울 수 있어요).",
+    "clearDone": "파일 {n}개를 지웠어요",
+    "clearDoneLocked": "파일 {n}개를 지웠어요. 잠긴 파일 {m}개는 남았어요",
     "pairChecking": "확인 기다리는 중",
     "pairPinnedTitle": "{name} 기기와 연결 중",
     "pairPinnedAsk": "상대 화면의 그림과 같나요?",

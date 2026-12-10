@@ -1502,13 +1502,13 @@ async function handleDeleteFile(file) {
 // 좁은 화면(모바일 셸)에서는 window.confirm 대신 앱 확인 시트, 그 밖에는 기존 window.confirm
 const confirmSheet = ref(null)
 let confirmResolve = null
-function askConfirm(kind, count, legacyText, names = []) {
+function askConfirm(kind, count, legacyText, names = [], extra = {}) {
   return new Promise((resolve) => {
     confirmResolve?.(false)
     confirmResolve = resolve
     confirmSheet.value = {
       title: t(kind === 'clear' ? 'mobile.confirmClearTitle' : 'mobile.confirmDeleteTitle'),
-      body: kind === 'delete' && names.length > 0 && names.length <= 3 ? t('mobile.confirmDeleteBodyNames', { names: names.join(', '), n: count }) : t(kind === 'clear' ? 'mobile.confirmClearBody' : 'mobile.confirmDeleteBody', { n: count }),
+      body: extra.body ? extra.body : kind === 'delete' && names.length > 0 && names.length <= 3 ? t('mobile.confirmDeleteBodyNames', { names: names.join(', '), n: count }) : t(kind === 'clear' ? 'mobile.confirmClearBody' : 'mobile.confirmDeleteBody', { n: count }),
       ok: t(kind === 'clear' ? 'mobile.confirmClearOk' : 'mobile.confirmDeleteOk'),
       cancel: t('mobile.confirmCancel')
     }
@@ -1524,7 +1524,20 @@ function answerConfirm(ok) {
 async function handleDeleteSelected(files) {
   if (!files || files.length === 0) return
 
-  if (!(await askConfirm('delete', files.length, t('notification.confirmDeleteSelected', { count: files.length }), files.map((f) => f.name)))) return
+  // 실제 이름을 모르는 파일(아직 풀지 않은 잠긴 파일)은 해시 대신 "잠긴 파일"로 부른다
+  const known = []
+  let unknown = 0
+  for (const f of files) {
+    const real = f.locked ? lockState.nameFor(f.roomId, f.name) : f.name
+    if (real) known.push(real)
+    else unknown++
+  }
+  let body
+  if (unknown > 0 && files.length <= 3) {
+    const list = [...known, t('mobile.lockedFilesCount', { n: unknown })].join(', ')
+    body = t('mobile.confirmDeleteBodyList', { list })
+  }
+  if (!(await askConfirm('delete', files.length, t('notification.confirmDeleteSelected', { count: files.length }), known.length === files.length ? known : [], { body }))) return
   // 확인 창은 이미 닫혔다: 진행 중임을 알림으로 보여 준다
   notification.showInfo(t('mobile.deleting'))
 
@@ -1554,17 +1567,26 @@ async function handleClearStorage() {
   const targetRoomId = activeRoomId.value
   if (!targetRoomId) return
 
-  const clearCount = (fileManager.files.value || []).filter((f) => f.roomId === targetRoomId).length
-  if (!(await askConfirm('clear', clearCount, t('notification.confirmClearStorage')))) return
+  // 서버는 잠긴 파일을 남긴다: 공개 파일만 센다
+  const inRoom = (fileManager.files.value || []).filter((f) => f.roomId === targetRoomId)
+  const lockedCount = inRoom.filter((f) => f.locked).length
+  const clearCount = inRoom.length - lockedCount
+  if (clearCount === 0 && lockedCount > 0) {
+    notification.showInfo(t('mobile.clearNothing'))
+    return
+  }
+  const clearBody = lockedCount > 0 ? t('mobile.confirmClearBodyLocked', { n: clearCount, m: lockedCount }) : undefined
+  if (!(await askConfirm('clear', clearCount, t('notification.confirmClearStorage'), [], { body: clearBody }))) return
 
   try {
-    await fileManager.deleteAllFiles(targetRoomId)
+    const res = await fileManager.deleteAllFiles(targetRoomId)
+    const deleted = typeof res?.deletedCount === 'number' ? res.deletedCount : clearCount
     try {
       socket.publishMessage({ type: 'files-cleared', roomId: targetRoomId }, scopeForRoom(targetRoomId))
     } catch (publishError) {
       console.warn('[App] 초기화 알림 전송 실패 (파일은 삭제됨):', publishError)
     }
-    notification.showSuccess(t('notification.storageCleared'))
+    notification.showSuccess(lockedCount > 0 ? t('mobile.clearDoneLocked', { n: deleted, m: lockedCount }) : t('mobile.clearDone', { n: deleted }))
   } catch (error) {
     console.error('[App] 저장소 초기화 실패:', error)
     notification.showError(t('notification.clearFailed'))
