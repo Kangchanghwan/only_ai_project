@@ -2,8 +2,24 @@
 /** 모바일 하단 내비게이션: 공유 / 방 / 설정. 키보드가 열리면 숨긴다 */
 import { useI18n } from 'vue-i18n'
 import NavIcon from './NavIcon.vue'
+import AnimalAvatar from '../AnimalAvatar.vue'
+import { isValidIdentity } from '../../utils/identity'
 const { t } = useI18n()
-defineProps({ tab: { type: String, default: 'share' }, hidden: { type: Boolean, default: false } })
+const props = defineProps({
+  tab: { type: String, default: 'share' },
+  hidden: { type: Boolean, default: false },
+  /** 공유 탭 새 항목 수(0이면 없음) / 방 탭 새 소식 점 / 설정 탭에 보일 내 동물 */
+  shareBadge: { type: Number, default: 0 },
+  roomsDot: { type: Boolean, default: false },
+  myIdentity: { type: Object, default: null }
+})
+const fmt = (n) => (n > 99 ? '99+' : String(n))
+const ariaFor = (tb) => {
+  const base = t('mobile.navTabAria', { name: t(tb.key) })
+  if (tb.id === 'share' && props.shareBadge > 0) return `${base}, ${t('mobile.navNewItems', { n: props.shareBadge })}`
+  if (tb.id === 'rooms' && props.roomsDot) return `${base}, ${t('mobile.navNewNews')}`
+  return base
+}
 const emit = defineEmits(['change'])
 const TABS = [
   { id: 'share', key: 'mobile.navShare' },
@@ -25,12 +41,17 @@ const TABS = [
       type="button"
       class="flex-1 min-h-[52px] touch-manipulation flex flex-col items-center justify-center gap-0.5 rounded-none text-xs font-bold"
       :class="tab === tb.id ? 'bg-ink text-on-ink' : 'bg-surface text-text-secondary'"
-      :aria-label="t('mobile.navTabAria', { name: t(tb.key) })"
+      :aria-label="ariaFor(tb)"
       :aria-current="tab === tb.id ? 'page' : undefined"
       :data-testid="`nav-${tb.id}`"
       @click="emit('change', tb.id)"
     >
-      <NavIcon :name="tb.id" />
+      <span class="relative inline-flex">
+        <span v-if="tb.id === 'settings' && isValidIdentity(myIdentity)" class="inline-flex rounded-full ring-2 ring-primary" data-testid="nav-settings-avatar"><AnimalAvatar :identity="myIdentity" size="xs" /></span>
+        <NavIcon v-else :name="tb.id" />
+        <span v-if="tb.id === 'share' && shareBadge > 0" class="absolute left-[14px] -top-[7px] min-w-4 h-4 px-1 bg-primary text-on-accent text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface" aria-hidden="true" data-testid="nav-share-badge">{{ fmt(shareBadge) }}</span>
+        <span v-if="tb.id === 'rooms' && roomsDot" class="absolute -right-1 -top-1 w-2.5 h-2.5 bg-primary rounded-[2px] ring-[1.5px] ring-surface" aria-hidden="true" data-testid="nav-rooms-dot"></span>
+      </span>
       <span>{{ t(tb.key) }}</span>
     </button>
   </nav>

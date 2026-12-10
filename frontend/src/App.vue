@@ -38,6 +38,7 @@ import { trackEvent } from './utils/analytics'
 import { trackUploadFileInfo, textMetaParams } from './utils/uploadMeta'
 import { reportError } from './utils/userErrors.js'
 import { useArrivalBadge } from './composables/useArrivalBadge'
+import { useNavUnread } from './composables/useNavUnread'
 import { usePush } from './composables/usePush'
 import { useNextTimeHint, pickPairTarget } from './composables/useNextTimeHint'
 import { shouldSkipPresenceToast, trackPresenceSkipped } from './utils/crowdedPresence'
@@ -597,6 +598,7 @@ async function connectToRoom() {
 }
 
 // 탭이 뒤에 있을 때 도착 표시 (제목 숫자·파비콘 점·선택 알림)
+const navUnread = useNavUnread()
 const arrival = useArrivalBadge({ getMySocketId: () => socket.mySocketId?.value, isMobile })
 // 여러 파일 받기 시트가 열려 있으면 안내를 띄우지 않는다 (시트 버튼을 가린다)
 const nextTime = useNextTimeHint({
@@ -703,6 +705,10 @@ function setupSocketListeners() {
     }
     // 내가 들어간 방(ip, global, 내 1:1 방)이 아닌 roomId의 메시지는 무시한다
     if (!isMyRoom(message.roomId)) return
+    // 하단 내비 배지: 내가 보낸 것이 아닌 새 텍스트·파일을 방별로 센다
+    if ((message.type === 'text-shared' || message.type === 'file-uploaded') && !(message.sender?.socketId && message.sender.socketId === socket.mySocketId?.value)) {
+      navUnread.bump(message.roomId, message.type === 'file-uploaded' && Array.isArray(message.files) ? message.files.length || 1 : 1)
+    }
     if (message.type === 'room-open') {
       // QR을 찍은 휴대폰이 우리 1:1 방을 열었다: 나에게 온 것이면 PC도 그 방 탭으로 옮긴다
       if (message.to && message.to === socket.mySocketId?.value && privateRooms.has(message.roomId)) {
@@ -1919,6 +1925,10 @@ onUnmounted(() => {
         @pair-invite="pairFlow.invite"
         @pair-cancel="pairFlow.cancel"
         :pair-incoming="pairFlow.incoming.value"
+        :nav-unread="navUnread.counts"
+        :nav-active-room-id="activeRoomId"
+        :nav-pending="!!pairFlow.incoming.value || !!groupRooms.joinSheet.value"
+        @nav-seen="navUnread.clear"
         @pair-confirm="pairFlow.confirmInvite"
         @leave-private="handlePrivateLeave"
         @leave-rooms="handleLeaveRooms"

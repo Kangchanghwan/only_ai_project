@@ -41,11 +41,19 @@ const props = defineProps({
   hasFiles: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
-  storageMode: { type: String, default: 'none' }
+  storageMode: { type: String, default: 'none' },
+  unread: { type: Object, default: () => ({}) },
+  navActiveRoomId: { type: String, default: '' },
+  navPending: { type: Boolean, default: false }
 })
-const emit = defineEmits(['select', 'invite-qr', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['seen', 'select', 'invite-qr', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
 
 const tab = ref('share')
+// 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
+const shareUnread = computed(() => props.unread?.[props.navActiveRoomId] || 0)
+const otherRoomsUnread = computed(() => Object.entries(props.unread || {}).some(([id, n]) => id !== props.navActiveRoomId && n > 0) || props.navPending)
+// 공유 탭을 보고 있으면 그 방은 본 것으로 친다
+watch([tab, () => props.navActiveRoomId, shareUnread], () => { if (tab.value === 'share' && shareUnread.value > 0) emit('seen', props.navActiveRoomId) }, { immediate: true })
 const composerRef = ref(null)
 const draft = ref('')
 // 전송 성공 시 공유 입력을 여기서 비운다: 빈 화면 입력이 이미 사라진(화면 전환) 뒤에 done이 불려도 지워지도록
@@ -208,7 +216,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       <SettingsTab :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
     </section>
 
-    <BottomNav :tab="tab" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />
+    <BottomNav :tab="tab" :share-badge="tab === 'share' ? 0 : shareUnread" :rooms-dot="tab !== 'rooms' && otherRoomsUnread" :my-identity="myIdentity" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />
     <!-- 선택 모드: 하단 내비게이션 자리에 선택 동작 바를 둔다 (위 머리글은 그대로) -->
     <div ref="selectBarEl" :class="selectMode ? '' : 'hidden'" data-testid="selection-bar-slot"></div>
 

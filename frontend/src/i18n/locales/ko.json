@@ -966,6 +966,8 @@
     "selBarGet": "받기",
     "selBarDelete": "삭제",
     "selBarClearAll": "모두 삭제",
-    "selBarEnd": "끝내기"
+    "selBarEnd": "끝내기",
+    "navNewItems": "새 항목 {n}개",
+    "navNewNews": "새 소식 있음"
   }
 }

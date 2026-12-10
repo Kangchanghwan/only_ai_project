@@ -966,6 +966,8 @@
     "selBarGet": "Get",
     "selBarDelete": "Delete",
     "selBarClearAll": "Delete all",
-    "selBarEnd": "Done"
+    "selBarEnd": "Done",
+    "navNewItems": "{n} new items",
+    "navNewNews": "new activity"
   }
 }
