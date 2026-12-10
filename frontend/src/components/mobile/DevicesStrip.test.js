@@ -11,6 +11,11 @@ const ctx = (states = {}) => ({ states: ref(states), invite: vi.fn(), cancel: vi
 const mk = (props, c = ctx()) => ({ w: mount(DevicesStrip, { props, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: c } } }), c })
 
 describe('DevicesStrip 세로 카드', () => {
+  it('확인 중 버튼은 연결 버튼과 같은 크기 클래스(BTN)를 쓴다', () => {
+    const a = mk({ devices: [dev(1)] }).w.get('[data-testid="pair-invite-button"]').classes()
+    const b = mk({ devices: [dev(1)] }, ctx({ s1: { state: 'pending', sessionId: 'z', expiresAt: Date.now() + 5000 } })).w.get('[data-testid="card-cancel"]').classes()
+    for (const c of ['min-h-[28px]', 'w-full']) { expect(a).toContain(c); expect(b).toContain(c) }
+  })
   it('다른 기기마다 카드(아바타·이름·기기 라벨·연결 버튼)가 있고 연결을 누르면 pair.invite(device)', async () => {
     const d1 = dev(1)
     const { w, c } = mk({ devices: [d1, dev(2)] })
@@ -25,7 +30,11 @@ describe('DevicesStrip 세로 카드', () => {
     const { w, c } = mk({ devices: [dev(1), dev(2)] }, ctx({ s1: { state: 'paired', roomId: 'r1' }, s2: { state: 'pending', sessionId: 'x1', expiresAt: Date.now() + 9000 } }))
     await w.get('[data-testid="pair-open-button"]').trigger('click')
     expect(c.open).toHaveBeenCalledWith('r1')
-    await w.get('[data-testid="card-cancel"]').trigger('click')
+    const cancel = w.get('[data-testid="card-cancel"]')
+    expect(cancel.text()).toMatch(/^취소\s*\(\d+초\)$/)
+    expect(cancel.attributes('aria-label')).toMatch(/연결 요청 취소, \d+초 남음/)
+    expect(w.find('[data-testid="pair-pending-text"]').exists()).toBe(false)
+    await cancel.trigger('click')
     expect(c.cancel).toHaveBeenCalledWith('x1')
   })
   it('비공개 방(pairable=false)에서는 연결 버튼을 숨긴다', () => {

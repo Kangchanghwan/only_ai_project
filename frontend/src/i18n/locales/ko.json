@@ -866,6 +866,7 @@
     "emptyHint": "다른 기기에서 보낸 것이 여기에 나타나요",
     "addFiles": "파일 추가",
     "noOtherDevices": "연결된 다른 기기가 없어요",
-    "connectDevice": "기기 연결"
+    "connectDevice": "기기 연결",
+    "cancelPairAria": "연결 요청 취소, {n}초 남음"
   }
 }

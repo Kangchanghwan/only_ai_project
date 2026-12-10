@@ -866,6 +866,7 @@
     "emptyHint": "Anything sent from another device shows up here",
     "addFiles": "Add files",
     "noOtherDevices": "No other devices",
-    "connectDevice": "Connect a device"
+    "connectDevice": "Connect a device",
+    "cancelPairAria": "Cancel connection request, {n}s left"
   }
 }
