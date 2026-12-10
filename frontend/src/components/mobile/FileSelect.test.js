@@ -43,7 +43,7 @@ describe('모바일 파일 목록 머리줄·선택 모드', () => {
     expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('2개 선택')
     expect(w.findAll('[data-selected="true"]')).toHaveLength(2)
     expect(w.findAll('.file-row')[0].attributes('aria-selected')).toBe('true')
-    expect(w.findAll('.file-row')[0].classes()).toEqual(expect.arrayContaining(['border-primary', 'border-2', 'bg-primary/10']))
+    expect(w.findAll('.file-row')[0].classes()).toEqual(expect.arrayContaining(['border-primary', 'border-2', 'bg-primary/20']))
     expect(document.querySelector('[data-testid="sel-download"]').disabled).toBe(false)
     document.querySelector('[data-testid="sel-all"]').click(); await w.vm.$nextTick()
     expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('3개 선택')
