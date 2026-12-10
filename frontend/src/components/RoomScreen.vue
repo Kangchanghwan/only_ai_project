@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, provide, toRef, watch } from 'vue'
+import { computed, ref, provide, toRef, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppHeader from './AppHeader.vue'
 import AppFooter from './AppFooter.vue'
@@ -28,6 +28,7 @@ import { socketService } from '../services/socketService'
 import { sameIdentity } from '../utils/identity'
 import { readListHint, saveListHint, readDeviceHint } from '../utils/layoutHint'
 import { isGroupRoomId } from '../utils/groupRoom'
+import MobileShell from './mobile/MobileShell.vue'
 
 const { t } = useI18n()
 
@@ -329,10 +330,120 @@ watch(
     saveListHint(scope, { files: nFiles, texts: nTexts })
   }
 )
+
+// ── 모바일 셸(<640px): 같은 상태·이벤트를 쓰는 앱형 화면. 640px 이상은 아래 기존 화면 그대로 ──
+const NARROW_QUERY = '(max-width: 639.98px)'
+const narrow = ref(typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_QUERY).matches : false)
+let narrowMql = null
+const onNarrowChange = (e) => { narrow.value = e.matches }
+onMounted(() => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+  narrowMql = window.matchMedia(NARROW_QUERY)
+  narrow.value = narrowMql.matches
+  narrowMql.addEventListener?.('change', onNarrowChange)
+})
+onBeforeUnmount(() => narrowMql?.removeEventListener?.('change', onNarrowChange))
+const mobileScopeKind = computed(() => (isPrivateScope(props.scope) ? 'private' : props.scope === 'global' ? 'global' : 'ip'))
+const mobileRoomLabel = computed(() => {
+  if (currentRoom.value) return roomDisplayName(props.privateRooms, currentRoom.value.roomId, t('group.unnamed'), peerLabel) || t('group.unnamed')
+  return props.scope === 'global' ? t('shareScope.global') : t('shareScope.ip')
+})
+const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
+const mobileDeviceCount = computed(() => Math.max(1, activeDevices.value.length))
+function mobileSelect(sel) {
+  if (sel.kind === 'private') emit('select-scope', scopeForPrivateRoom(sel.roomId))
+  else emit('select-scope', sel.kind)
+}
+function mobileInviteQr() {
+  if (currentRoom.value && isGroupRoom.value) emit('group-invite', currentRoom.value.roomId)
+  else openPhoneSheet()
+}
 </script>
 
 <template>
-  <div :class="['text-text-primary', files.length > 0 && !isLoading ? 'pb-24' : 'pb-6']">
+  <MobileShell
+    v-if="narrow"
+    :scope="scope"
+    :scope-kind="mobileScopeKind"
+    :room-label="mobileRoomLabel"
+    :others="mobileOthers"
+    :device-count="mobileDeviceCount"
+    :room-rows="roomRows"
+    :ip-count="ipRoomDevices.length"
+    :global-count="globalRoomDevices.length"
+    :pair-enabled="pairEnabled"
+    :my-identity="myIdentity"
+    :reroll-available-at="rerollAvailableAt"
+    :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
+    :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
+    :hide-composer="peerLeft"
+    :prefill-text="prefillText"
+    :storage-mode="textStorageMode"
+    @select="mobileSelect"
+    @invite-qr="mobileInviteQr"
+    @create="$emit('group-create')"
+    @enter-code="$emit('code-enter')"
+    @reroll="$emit('reroll-identity')"
+    @share-text="$emit('share-text', $event)"
+    @upload-files="$emit('upload-files', $event)"
+  >
+    <template #feed>
+      <div v-if="scope === 'global'" class="mb-3 rounded-none border border-scope-global bg-scope-global/10 p-3 text-sm text-text-primary" role="note" dir="auto" data-testid="global-warning">{{ t('identity.globalWarning', { lock: t('lock.chipStart') }) }}</div>
+      <PrivateRoomStrip
+        v-if="currentRoom"
+        :room="currentRoom"
+        :display-name="mobileRoomLabel"
+        :member-count="groupMemberCount"
+        :others="groupOthers"
+        :members="isGroupRoom ? roomMembers[currentRoom.roomId] || [] : null"
+        @leave="$emit('leave-private', $event)"
+        @rename="openRename"
+        @invite="$emit('group-invite', $event)"
+      />
+      <p v-if="peerOffline" class="m-0 mb-2 text-xs text-text-secondary" role="status">{{ t('pair.offlineUploadNote') }}</p>
+      <FileGallery
+        :files="files" :room-id="roomId" :is-loading="isLoading" :has-more="hasMore" :scope="scope" :uploads="uploads" :texts="texts" :loading-hint="listHint"
+        @remove-text="$emit('remove-text', $event)"
+        @cancel-text="$emit('cancel-text', $event)"
+        @unlock-text="$emit('unlock-text', $event)"
+        @send-as-file="$emit('send-text-as-file', $event)"
+        @clear-all-texts="$emit('clear-all-texts')"
+        @copy-text="$emit('copy-text', $event)"
+        @copy-image="$emit('copy-image', $event)"
+        @download-file="$emit('download-file', $event)"
+        @edit-file="(f, how) => $emit('edit-file', f, how)"
+        @download-parallel="$emit('download-parallel', $event)"
+        @copy-selected-to-clipboard="$emit('copy-selected-to-clipboard', $event)"
+        @delete-file="$emit('delete-file', $event)"
+        @delete-selected="$emit('delete-selected', $event)"
+        @clear-storage="$emit('clear-storage')"
+        @load-more="$emit('load-more')"
+        @cancel-upload="$emit('cancel-upload', $event)"
+        @cancel-all="$emit('cancel-all')"
+      >
+        <template v-if="peerLeft" #send>
+          <div class="rounded-none border border-dashed border-scope-private p-4 mb-2 text-center" data-testid="peer-left-notice">
+            <p class="m-0 text-sm text-text-secondary">{{ t('pair.peerLeftNotice') }}</p>
+            <p v-if="reinviteState?.state === 'pending'" class="m-0 mt-2 text-sm font-semibold text-scope-private" role="status">{{ t('pair.pending') }}</p>
+            <button v-else-if="reinviteDevice" type="button" class="mt-3 min-h-[44px] px-5 rounded-none bg-scope-private text-on-accent text-sm font-semibold" data-testid="pair-reinvite" @click="$emit('pair-invite', reinviteDevice)">{{ t('pair.reconnect') }}</button>
+          </div>
+        </template>
+      </FileGallery>
+      <!-- 목록이 비면 소개·FAQ를 메인 화면에 둔다(검색엔진용 DOM 유지). 아니면 설정 > 사용법 안에 있다 -->
+      <div ref="extraTarget" :class="showExtraInMain ? 'mt-8' : ''" data-testid="empty-extra-target"></div>
+      <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
+      <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />
+    </template>
+    <template #help>
+      <Teleport :to="extraTarget" :disabled="!showExtraInMain || !extraTarget">
+        <div class="help-extra" data-testid="help-extra">
+          <div class="landing-separator border-t border-border pt-6" data-testid="landing-separator"><LandingContent /></div>
+          <div class="border-t border-border pt-6"><AppFooter /></div>
+        </div>
+      </Teleport>
+    </template>
+  </MobileShell>
+  <div v-else :class="['text-text-primary', files.length > 0 && !isLoading ? 'pb-24' : 'pb-6']">
     <AppHeader :user-count="userCount" :is-connecting="isConnecting">
       <!-- 소개·푸터: 도움말 창 안에 두고 화면에서는 숨김(DOM 유지, SEO). 목록이 비면 메인 화면 아래로 옮긴다 -->
       <Teleport :to="extraTarget" :disabled="!showExtraInMain || !extraTarget">
