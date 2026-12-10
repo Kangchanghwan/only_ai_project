@@ -1492,8 +1492,6 @@ async function handleDeleteFile(file) {
 const confirmSheet = ref(null)
 let confirmResolve = null
 function askConfirm(kind, count, legacyText) {
-  const narrowNow = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 639.98px)').matches
-  if (!narrowNow) return Promise.resolve(window.confirm(legacyText))
   return new Promise((resolve) => {
     confirmResolve?.(false)
     confirmResolve = resolve
