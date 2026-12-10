@@ -1,6 +1,6 @@
 <script setup>
 /** 설정: 내 이름·다시 뽑기, 도착 알림, 앱 설치, 사용법, 언어·테마, 링크 */
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AnimalAvatar from '../AnimalAvatar.vue'
 import NavIcon from './NavIcon.vue'
@@ -31,7 +31,15 @@ watch(() => props.myIdentity, (id, old) => {
   rerollClicked = false
   notification.showSuccess(t('mobile.rerolled', { name: identityName(id, t) }))
 })
-const rerollWait = computed(() => props.rerollAvailableAt > Date.now())
+const nowMs = ref(Date.now())
+let rerollTimer = null
+watch(() => props.rerollAvailableAt, (at) => {
+  clearInterval(rerollTimer); rerollTimer = null
+  nowMs.value = Date.now()
+  if (at > nowMs.value) rerollTimer = setInterval(() => { nowMs.value = Date.now(); if (nowMs.value >= at) { clearInterval(rerollTimer); rerollTimer = null } }, 1000)
+}, { immediate: true })
+onBeforeUnmount(() => clearInterval(rerollTimer))
+const rerollWait = computed(() => props.rerollAvailableAt > nowMs.value)
 
 const push = usePush()
 const notification = useNotification()
@@ -75,7 +83,7 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
         <div class="flex-1 min-w-0">
           <p class="m-0 font-extrabold text-ink truncate">{{ myName }}</p>
           <p class="m-0 text-xs text-text-secondary">{{ t('mobile.settingsNameHint') }}</p>
-          <p class="m-0 text-xs text-text-secondary" data-testid="reroll-hint">{{ t('mobile.rerollHint') }}</p>
+          <p class="m-0 text-xs text-text-secondary" data-testid="reroll-hint">{{ rerollWait ? t('mobile.rerollWait') : t('mobile.rerollHint') }}</p>
         </div>
         <button type="button" class="shrink-0 min-h-[44px] px-3 rounded-none border-2 border-ink bg-surface text-ink font-bold text-sm disabled:opacity-50" :disabled="rerollWait" :title="t('identity.rerollTitle')" data-testid="settings-reroll" @click="onReroll">{{ t('identity.reroll') }}</button>
       </div>

@@ -878,6 +878,8 @@
     "descPrivate": "Only devices that joined this room",
     "rerollHint": "A new random name is picked",
     "rerolled": "You now appear as '{name}'",
-    "folderShare": "Share a folder"
+    "folderShare": "Share a folder",
+    "navTabAria": "{name} tab",
+    "rerollWait": "You can reroll again in a moment"
   }
 }

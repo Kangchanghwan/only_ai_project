@@ -878,6 +878,8 @@
     "descPrivate": "방에 들어온 기기만 볼 수 있어요",
     "rerollHint": "무작위로 새 이름이 정해져요",
     "rerolled": "이제 '{name}'(으)로 보여요",
-    "folderShare": "폴더 공유"
+    "folderShare": "폴더 공유",
+    "navTabAria": "{name} 탭",
+    "rerollWait": "잠시 후 다시 뽑을 수 있어요"
   }
 }

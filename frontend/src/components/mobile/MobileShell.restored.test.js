@@ -93,3 +93,23 @@ describe('선택·삭제·자동 저장 바(복원 확인)', () => {
     w.unmount()
   })
 })
+
+describe('방 바꾸기 시트·다시 뽑기', () => {
+  it('시트가 열려 있는 동안 body에 ms-sheet-open(알림이 시트를 가리지 않게)이 붙고, 방을 고르면 한 번에 닫히며 select를 올린다', async () => {
+    const w = mount(MobileShell, { props: {}, global: g, attachTo: document.body })
+    await w.get('[data-testid="room-bar-switch"]').trigger('click')
+    expect(document.body.classList.contains('ms-sheet-open')).toBe(true)
+    const row = w.get('[data-testid="room-switcher"] [data-testid="rooms-row-global"]')
+    await row.trigger('click')
+    expect(w.emitted('select')[0][0]).toEqual({ kind: 'global' })
+    expect(w.find('[data-testid="room-switcher"]').exists()).toBe(false)
+    expect(document.body.classList.contains('ms-sheet-open')).toBe(false)
+    w.unmount()
+  })
+  it('다시 뽑기가 잠겨 있으면 이유 문구를 보인다', () => {
+    const w = mount(SettingsTab, { props: { myIdentity: { adj: 0, animal: 1, suffix: 1 }, rerollAvailableAt: Date.now() + 60000 }, global: g })
+    expect(w.get('[data-testid="settings-reroll"]').attributes('disabled')).toBeDefined()
+    expect(w.get('[data-testid="reroll-hint"]').text()).toBe('잠시 후 다시 뽑을 수 있어요')
+    w.unmount()
+  })
+})

@@ -41,7 +41,11 @@ const props = defineProps({
   /** 이 범위의 한 목록(파일+텍스트)에 항목이 있는지: 없으면 입력 영역을 크게 */
   hasItems: { type: Boolean, default: false },
   /** 입력란 안내 문구 (비우면 기본 문구). 모바일 빈 화면에서만 짧은 문구를 넘긴다 */
-  placeholder: { type: String, default: '' }
+  placeholder: { type: String, default: '' },
+  /** 모바일 셸 전용: Enter로 보낸다(Shift+Enter 줄바꿈, IME 조합 중 제외) */
+  enterToSend: { type: Boolean, default: false },
+  /** 모바일 셸 전용: 보내기 버튼 글자 (비우면 기본 '공유') */
+  sendLabel: { type: String, default: '' }
 })
 
 const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
@@ -202,6 +206,11 @@ function submit() {
 }
 
 function onKeydown(event) {
+  if (props.enterToSend && event.key === 'Enter' && !event.isComposing && event.keyCode !== 229 && !(event.shiftKey && !event.ctrlKey && !event.metaKey)) {
+    event.preventDefault()
+    submit()
+    return
+  }
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
     event.preventDefault()
     submit()
@@ -297,7 +306,7 @@ function onKeydown(event) {
           aria-keyshortcuts="Control+Enter Meta+Enter"
           :data-locked="storageMode === 'locked' ? 'true' : undefined"
           data-testid="text-share-button"
-        >{{ t('file.share') }}</button>
+        >{{ sendLabel || t('file.share') }}</button>
         <!-- 모바일 줄바꿈: 첫 줄은 파일 선택 + 공유 -->
         <PasteSection class="order-2 shrink-0" :scope="scope" @paste-content="emit('paste-content')" />
         <LockChip v-if="!isPrivate" :scope="scope" class="order-3 shrink-0" @editing="lockEditing = $event" />

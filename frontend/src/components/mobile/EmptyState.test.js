@@ -78,3 +78,31 @@ describe('모바일 빈 화면 배치', () => {
     w.unmount()
   })
 })
+
+describe('모바일 빈 화면 입력 카드: Enter 전송·보내기 라벨', () => {
+  const setup = async () => {
+    vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
+    const w = mount(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
+    await nextTick(); await nextTick()
+    const box = document.querySelector('[data-testid="mobile-empty"] [data-testid="text-input"]')
+    box.value = '안녕'; box.dispatchEvent(new Event('input')); await nextTick()
+    return { w, box }
+  }
+  const key = (el, init) => { const ev = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }); el.dispatchEvent(ev); return ev }
+  it('Enter는 보내고 Shift+Enter·IME 조합 중에는 보내지 않는다', async () => {
+    const { w, box } = await setup()
+    key(box, { key: 'Enter', shiftKey: true })
+    key(box, { key: 'Enter', isComposing: true })
+    key(box, { key: 'Enter', keyCode: 229 })
+    expect(w.emitted('share-text')).toBeUndefined()
+    expect(key(box, { key: 'Enter' }).defaultPrevented).toBe(true)
+    expect(w.emitted('share-text')[0][0].content).toBe('안녕')
+    w.unmount()
+  })
+  it('보내기 버튼 라벨은 보내기, 하단 탭은 "공유 탭"이라는 별도 이름', async () => {
+    const { w } = await setup()
+    expect(document.querySelector('[data-testid="mobile-empty"] [data-testid="text-share-button"]').textContent.trim()).toBe('보내기')
+    expect(document.querySelector('[data-testid="nav-share"]').getAttribute('aria-label')).toBe('공유 탭')
+    w.unmount()
+  })
+})

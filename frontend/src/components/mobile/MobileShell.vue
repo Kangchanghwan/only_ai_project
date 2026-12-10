@@ -91,6 +91,9 @@ onBeforeUnmount(() => {
   window.removeEventListener('orientationchange', onOrientation)
 })
 watch(tab, () => { switcherOpen.value = false })
+// 방 바꾸기 시트가 열려 있는 동안은 알림 토스트·도착 알림 안내가 시트의 아래 줄을 가려 첫 탭을 가로채지 않게 숨긴다
+watch(switcherOpen, (open) => document.body.classList.toggle('ms-sheet-open', open))
+onBeforeUnmount(() => document.body.classList.remove('ms-sheet-open'))
 useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
 </script>
 
@@ -156,4 +159,16 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
 .mobile-shell :deep([data-testid="download-controls"]) {
   bottom: calc(8.5rem + env(safe-area-inset-bottom));
 }
+</style>
+
+<style>
+/* 모바일 셸: 하단에 고정된 알림이 하단 메뉴(설정 탭 등)를 덮어 첫 탭을 가로채지 않도록 메뉴·입력줄 위로 올린다 */
+body:has([data-testid="mobile-shell"]) .notification {
+  bottom: calc(8rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+body:has([data-testid="mobile-shell"]) .notification button { pointer-events: auto; }
+body:has([data-testid="mobile-shell"]) .arrival-prompt { bottom: calc(11rem + env(safe-area-inset-bottom)); }
+body.ms-sheet-open .notification,
+body.ms-sheet-open .arrival-prompt { visibility: hidden; pointer-events: none; }
 </style>

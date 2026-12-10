@@ -449,6 +449,8 @@ function mobileInviteQr() {
         :storage-mode="textStorageMode"
         :has-items="false"
         :placeholder="t('mobile.placeholder')"
+        enter-to-send
+        :send-label="t('mobile.send')"
         :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
         :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
         @share-text="$emit('share-text', $event)"
