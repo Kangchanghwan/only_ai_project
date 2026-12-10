@@ -886,6 +886,10 @@
     "expand": "Expand",
     "expandAria": "Expand device list",
     "devicesSheetTitle": "{n} connected devices",
-    "devicesAria": "View {n} devices"
+    "devicesAria": "View {n} devices",
+    "pairOneToOne": "1:1 connect",
+    "pairAria": "Send 1:1 connection request to {name}",
+    "waitingAccept": "Waiting for them to accept",
+    "helpHint": "How to use ›"
   }
 }

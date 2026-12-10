@@ -142,10 +142,12 @@ describe('RoomBar 머리줄', () => {
     await btn.trigger('click')
     expect(bar.emitted('devices')).toHaveLength(1)
   })
-  it('아바타는 최대 5개, 더 있으면 +N', () => {
+  it('아바타는 최대 5개, 숫자는 +N이 아니라 전체 기기 수(나 포함)', () => {
     const others = Array.from({ length: 8 }, (_, i) => ({ socketId: `s${i}`, identity: { adj: 0, animal: i, suffix: 1 } }))
     const bar = mount(RoomBar, { props: { label: 'x', me: { socketId: 'm', identity: { adj: 0, animal: 9, suffix: 1 } }, others }, global: { plugins: [i18n] } })
     expect(bar.findAll('[data-testid="header-avatar"]')).toHaveLength(5)
-    expect(bar.get('[data-testid="header-avatars-more"]').text()).toBe('+4')
+    expect(bar.find('[data-testid="header-avatars-more"]').exists()).toBe(false)
+    expect(bar.get('[data-testid="header-total"]').text()).toBe('9')
+    expect(bar.get('[data-testid="room-bar-devices-button"]').attributes('aria-label')).toBe('기기 9대 보기')
   })
 })

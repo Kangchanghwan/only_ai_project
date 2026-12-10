@@ -107,7 +107,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="hasFiles ? 'pb-28' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
-        <EmptyState v-if="showEmpty"><slot name="empty" /></EmptyState>
+        <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
       <Composer
         v-if="!hideComposer && !showEmpty"

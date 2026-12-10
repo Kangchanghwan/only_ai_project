@@ -447,7 +447,7 @@ function mobileInviteQr() {
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
       <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />
     </template>
-    <template #empty>
+    <template #empty="{ openHelp }">
       <TextShareBox
         :scope="scope"
         :prefill="prefillText"
@@ -457,6 +457,9 @@ function mobileInviteQr() {
         :has-items="false"
         :placeholder="t('mobile.placeholder')"
         enter-to-send
+        help-hint
+        hide-key-hints
+        @open-help="openHelp"
         :send-label="t('mobile.send')"
         :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
         :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"

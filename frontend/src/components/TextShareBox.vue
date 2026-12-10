@@ -45,10 +45,14 @@ const props = defineProps({
   /** 모바일 셸 전용: Enter로 보낸다(Shift+Enter 줄바꿈, IME 조합 중 제외) */
   enterToSend: { type: Boolean, default: false },
   /** 모바일 셸 전용: 보내기 버튼 글자 (비우면 기본 '공유') */
-  sendLabel: { type: String, default: '' }
+  sendLabel: { type: String, default: '' },
+  /** 모바일 셸 전용: 아래 요약 줄을 사용법 열기 버튼으로 만든다 */
+  helpHint: { type: Boolean, default: false },
+  /** 모바일 셸 전용: 데스크톱 키보드 단축키 안내(Ctrl+V 등)를 숨긴다 */
+  hideKeyHints: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['share-text', 'upload-files', 'paste-content', 'open-help'])
 
 const { bg: accentBg } = useScopeAccent(() => props.scope)
 const isPrivate = computed(() => isPrivateScope(props.scope))
@@ -241,7 +245,7 @@ function onKeydown(event) {
           class="block w-full min-w-0 max-h-[150px] resize-none overflow-y-auto rounded-none border-0 outline-none text-text-primary text-sm px-3 py-3 leading-5 placeholder:text-text-secondary"
           :class="hasItems ? 'min-h-[48px] bg-surface' : 'min-h-[100px] sm:min-h-[140px] bg-tint'"
           :placeholder="placeholder || t('send.placeholder')"
-          :title="t('text.autoShareHint')"
+          :title="hideKeyHints ? undefined : t('text.autoShareHint')"
           :aria-label="t('text.share')"
           data-testid="text-input"
           :disabled="composeDisabled"
@@ -251,7 +255,7 @@ function onKeydown(event) {
 
       <!-- 도구 줄: 파일 선택 · 붙여넣기 · 잠금 · 공유 (모바일은 두 줄) -->
       <div class="flex items-center gap-1.5 sm:gap-2 p-2 border-t border-border" :class="lockEditing ? 'flex-wrap' : 'flex-nowrap sm:flex-wrap'" data-testid="send-toolbar">
-        <input ref="fileInputRef" type="file" multiple class="sr-only" tabindex="-1" :aria-label="t('file.inputLabel')" data-testid="file-input" @change="handleFileSelect" @click.stop />
+        <input ref="fileInputRef" type="file" multiple class="sr-only" tabindex="-1" aria-hidden="true" :aria-label="t('file.inputLabel')" data-testid="file-input" @change="handleFileSelect" @click.stop />
         <!-- 파일 선택 + ▾ : 한 덩어리 분할 버튼. 폴더 메뉴가 없으면 래퍼는 display:contents 라 지금과 같은 배치 -->
         <div
           ref="folderMenuRef"
@@ -302,13 +306,13 @@ function onKeydown(event) {
           form="text-compose-form"
           class="order-4 shrink-0 sm:ml-auto min-h-[44px] px-3 sm:px-6 rounded-none bg-ink text-on-ink font-extrabold text-sm whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
           :disabled="composeDisabled || !draft.trim() || sending"
-          :title="t('send.shortcutHint')"
-          aria-keyshortcuts="Control+Enter Meta+Enter"
+          :title="hideKeyHints ? undefined : t('send.shortcutHint')"
+          :aria-keyshortcuts="hideKeyHints ? undefined : 'Control+Enter Meta+Enter'"
           :data-locked="storageMode === 'locked' ? 'true' : undefined"
           data-testid="text-share-button"
         >{{ sendLabel || t('file.share') }}</button>
         <!-- 모바일 줄바꿈: 첫 줄은 파일 선택 + 공유 -->
-        <PasteSection class="order-2 shrink-0" :scope="scope" @paste-content="emit('paste-content')" />
+        <PasteSection class="order-2 shrink-0" :scope="scope" :hide-key-hints="hideKeyHints" @paste-content="emit('paste-content')" />
         <LockChip v-if="!isPrivate" :scope="scope" class="order-3 shrink-0" @editing="lockEditing = $event" />
         <span v-else class="order-3 shrink-0 min-h-[44px] min-w-[44px] justify-center px-2.5 sm:px-4 whitespace-nowrap rounded-none border-2 text-sm font-bold inline-flex items-center gap-2 border-scope-private bg-transparent text-scope-private cursor-default select-none" role="note" aria-disabled="true" :title="t('lock.privateHelper')" data-testid="private-lock-badge"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="hidden sm:inline">{{ t('lock.autoBadge') }}</span><span class="sm:hidden">{{ t('lock.autoBadgeShort') }}</span></span>
       </div>
@@ -325,7 +329,7 @@ function onKeydown(event) {
     <p v-if="folderErrorText" class="m-0 mt-2 text-xs text-primary" role="alert" data-testid="folder-error">{{ folderErrorText }}</p>
     <p v-if="composeDisabled && composeNote" class="m-0 mt-2 text-xs text-text-secondary" role="status" data-testid="text-compose-note">{{ composeNote }}</p>
     <!-- 페이지 어디서나 붙여넣기 자동 공유 안내는 스크린리더용 -->
-    <p class="sr-only" data-testid="text-autoshare-hint">{{ t('text.autoShareHint') }}</p>
+    <p v-if="!hideKeyHints" class="sr-only" data-testid="text-autoshare-hint">{{ t('text.autoShareHint') }}</p>
     <p v-if="fromLink" class="m-0 mt-2 text-xs font-semibold text-text-primary" data-testid="text-prefill-note">{{ t('text.prefillNote') }}</p>
     <!-- 결과는 보조기술·브라우저 에이전트용으로 남긴다. 성공은 토스트로 보이므로 화면에는 실패만 -->
     <p
@@ -336,7 +340,7 @@ function onKeydown(event) {
       data-testid="text-share-result"
     >{{ lastResult === 'ok' ? t('text.sentStatus') : lastResult === 'fail' ? t('text.sendFailedStatus') : '' }}</p>
     <!-- 상자 아래 작은 한 줄: 보관 기간 · 파일 한도 (받을 기기가 없을 때만 전달 안내를 덧붙인다) -->
-    <div class="mt-2 text-xs text-text-secondary" dir="auto" data-testid="text-storage" :data-mode="storageMode">
+    <component :is="helpHint ? 'button' : 'div'" :type="helpHint ? 'button' : undefined" :class="helpHint ? 'mt-1 min-h-[44px] w-full py-2 text-left bg-transparent rounded-none' : 'mt-2'" class="text-xs text-text-secondary" dir="auto" @click="helpHint && emit('open-help')" data-testid="text-storage" :data-mode="storageMode">
       <template v-if="!composeDisabled">
         <span data-testid="text-storage-label">{{ storageLabel }}</span>
         <span aria-hidden="true"> · </span>
@@ -349,6 +353,7 @@ function onKeydown(event) {
         data-testid="text-receivers"
         :data-state="willQueue ? 'queued' : 'nobody'"
       > · {{ t('text.receiversCount', { count: 0 }) }} · {{ willQueue ? t('text.deliverOnJoin') : t('text.notDelivered') }}</span>
-    </div>
+      <template v-if="helpHint"><span aria-hidden="true"> · </span><span class="font-bold text-ink" data-testid="help-hint">{{ t('mobile.helpHint') }}</span></template>
+    </component>
   </div>
 </template>

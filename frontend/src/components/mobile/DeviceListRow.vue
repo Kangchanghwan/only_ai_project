@@ -53,7 +53,8 @@ const BTN = 'min-h-[44px] w-full min-w-0 inline-flex items-center justify-center
         <span class="text-sm font-extrabold text-ink truncate" data-testid="chip-name">{{ name }}</span>
         <span v-if="isMe" class="shrink-0 px-1 text-[10px] leading-4 font-extrabold bg-primary text-on-accent" data-testid="me-label">{{ t('identity.me') }}</span>
       </div>
-      <div class="text-xs text-text-secondary truncate" data-testid="chip-sub">{{ sub }}</div>
+      <div v-if="!isMe && stateName === 'pending' && !incoming" class="text-xs font-bold text-scope-private truncate" role="status" data-testid="chip-waiting">{{ t('mobile.waitingAccept') }}</div>
+      <div v-else class="text-xs text-text-secondary truncate" data-testid="chip-sub">{{ sub }}</div>
     </div>
     <div v-if="!isMe && showBottom" class="shrink-0 w-[104px]" data-testid="chip-actions">
       <span v-if="incoming" :class="[BTN, 'bg-scope-private text-on-accent font-bold truncate']" role="status" data-testid="card-incoming">{{ t('pair.request.title') }}</span>
@@ -69,7 +70,7 @@ const BTN = 'min-h-[44px] w-full min-w-0 inline-flex items-center justify-center
       >{{ t('pair.cancel') }}<template v-if="seconds !== null">&nbsp;({{ t('pair.pendingSeconds', { n: seconds }) }})</template></button>
       <button v-else-if="stateName === 'connecting'" type="button" :class="[BTN, 'border border-border text-text-secondary font-semibold']" disabled data-testid="pair-connecting-button">{{ t('pair.connecting') }}</button>
       <button v-else-if="stateName === 'paired'" type="button" :class="[BTN, 'bg-scope-private text-on-accent font-bold border-0']" :aria-label="t('pair.openRoom', { name })" data-testid="pair-open-button" @click="pair.open(st.roomId)">{{ t('pair.paired') }}</button>
-      <button v-else type="button" :class="[BTN, 'border-[1.5px] border-ink text-ink bg-transparent font-extrabold']" :title="t('pair.openWith', { name })" :aria-label="`${t('pair.button')} ${name}`" data-testid="pair-invite-button" @click="pair.invite(device)">{{ t('pair.buttonShort') }}</button>
+      <button v-else type="button" :class="[BTN, 'border-[1.5px] border-ink text-ink bg-transparent font-extrabold']" :title="t('pair.openWith', { name })" :aria-label="t('mobile.pairAria', { name })" data-testid="pair-invite-button" @click="pair.invite(device)">{{ t('mobile.pairOneToOne') }}</button>
     </div>
   </li>
 </template>

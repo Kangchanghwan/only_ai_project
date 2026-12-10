@@ -103,8 +103,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
       <LockRow :scope="scope" variant="menu" prefix="menu" />
     </div>
 
-    <input ref="photoRef" type="file" multiple accept="image/*,video/*" class="sr-only" tabindex="-1" :aria-label="t('mobile.addPhotoVideo')" data-testid="photo-input" @change="onPick" />
-    <input ref="fileRef" type="file" multiple class="sr-only" tabindex="-1" :aria-label="t('file.inputLabel')" data-testid="file-input" @change="onPick" />
+    <input ref="photoRef" type="file" multiple accept="image/*,video/*" class="sr-only" tabindex="-1" aria-hidden="true" :aria-label="t('mobile.addPhotoVideo')" data-testid="photo-input" @change="onPick" />
+    <input ref="fileRef" type="file" multiple class="sr-only" tabindex="-1" aria-hidden="true" :aria-label="t('file.inputLabel')" data-testid="file-input" @change="onPick" />
 
     <form class="flex items-end gap-2 p-2" data-testid="mobile-compose-form" @submit.prevent="submit">
       <button
