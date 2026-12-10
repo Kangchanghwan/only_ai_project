@@ -57,7 +57,8 @@ function autoGrow() {
   const el = inputRef.value
   if (!el) return
   el.style.height = 'auto'
-  el.style.height = `${Math.min(el.scrollHeight, 96)}px`
+  // border-box라 위아래 테두리(2px×2)를 더해야 한 줄이 버튼(44px)과 같은 높이가 된다
+  el.style.height = `${Math.min(el.scrollHeight + 4, 96)}px`
 }
 watch(draft, () => nextTick(autoGrow))
 
@@ -126,7 +127,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
         ref="inputRef"
         v-model="draft"
         rows="1"
-        class="flex-1 min-w-0 min-h-[44px] max-h-[96px] resize-none rounded-none border-2 border-ink bg-surface text-text-primary text-base px-3 py-[9px] leading-6 outline-none placeholder:text-text-secondary"
+        class="flex-1 min-w-0 min-h-[44px] max-h-[96px] resize-none rounded-none border-2 border-ink bg-surface text-text-primary text-base px-3 py-[8px] leading-6 outline-none placeholder:text-text-secondary"
         :placeholder="t('mobile.placeholder')"
         :aria-label="t('mobile.composerLabel')"
         :disabled="disabled"

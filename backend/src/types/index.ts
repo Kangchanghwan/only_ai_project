@@ -66,7 +66,8 @@ export interface RegisteredPayload extends RoomTokensPayload {
 /** identity:reroll 응답 */
 export type RerollResponse =
     | { ok: true; identity: Identity }
-    | { ok: false; error: 'cooldown'; retryAfterMs: number };
+    | { ok: false; error: 'cooldown'; retryAfterMs: number }
+    | { ok: false; error: 'no-room' };
 
 /** publish 메시지 공유 대상 */
 export type PublishTarget = 'global' | 'ip' | (string & {}); // 문자열은 prv- 비공개 방 ID (멤버만 허용)

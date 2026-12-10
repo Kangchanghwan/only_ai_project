@@ -270,4 +270,20 @@ describe('Socket.IO - 그룹 방', () => {
     expect(got.content).toBeUndefined();
     expect(got.enc).toBeTruthy();
   });
+
+  test('다시 뽑기 — 그룹 방 안의 내 줄도 바뀌고 같은 방 멤버가 room-users로 받는다', async () => {
+    const A = await connect();
+    const B = await connect();
+    const b = collect(B, ['room-users']);
+    const created = await ask(A, 'private:create');
+    const inv = await ask(A, 'private:invite', { roomId: created.roomId });
+    await ask(B, 'private:join', { tickets: [inv.ticket] });
+    await wait();
+    const res = await ask(A, 'identity:reroll');
+    expect(res.ok).toBe(true);
+    await wait();
+    const last = b['room-users'].filter((m) => m.roomId === created.roomId).pop();
+    const mine = last.devices.find((d: any) => d.socketId === A.id);
+    expect(mine.identity).toMatchObject({ adj: res.identity.adj, animal: res.identity.animal });
+  });
 });

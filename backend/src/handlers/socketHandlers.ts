@@ -563,8 +563,14 @@ const handleIdentityReroll = (
     ack?: (res: RerollResponse) => void
 ) => {
     try {
-        const rooms = [socket.globalRoomId, socket.ipRoomId].filter((r): r is string => !!r);
-        if (rooms.length === 0) return;
+        const publicRooms = [socket.globalRoomId, socket.ipRoomId].filter((r): r is string => !!r);
+        // 비공개 방(1:1·그룹)에 있는 내 줄도 같이 바꾼다: 방 안 명단·보낸 사람 표시가 새 이름표를 따라가야 한다
+        const privRooms = getPrivateRooms(socket);
+        const rooms = [...publicRooms, ...privRooms];
+        if (rooms.length === 0) {
+            if (typeof ack === 'function') ack({ ok: false, error: 'no-room' } as RerollResponse);
+            return;
+        }
 
         const now = Date.now();
         const last = socket.data.lastRerollAt ?? 0;
@@ -573,14 +579,15 @@ const handleIdentityReroll = (
             return;
         }
 
-        const current = roomManager.getUser(rooms[0], socket.id)?.identity;
+        const current = roomManager.getUser(rooms[0], socket.id)?.identity ?? socket.data.identity;
         const next = allocateIdentity(roomManager, rooms, siblingSocketIds(io, socket.data.deviceId, socket.id), null, current);
         socket.data.lastRerollAt = now;
         socket.data.identity = next;
         for (const roomId of rooms) {
             const device = roomManager.getUser(roomId, socket.id);
             if (device) device.identity = next;
-            rosterUpdated(io, roomManager, roomId, socket.id);
+            if (privRooms.includes(roomId)) broadcastUsers(io, roomManager, roomId);
+            else rosterUpdated(io, roomManager, roomId, socket.id);
         }
         socket.emit('identity', { identity: next });
         if (typeof ack === 'function') ack({ ok: true, identity: next });
