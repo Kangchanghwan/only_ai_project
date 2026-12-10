@@ -880,6 +880,7 @@
     "rerolled": "이제 '{name}'(으)로 보여요",
     "folderShare": "폴더 공유",
     "navTabAria": "{name} 탭",
-    "rerollWait": "잠시 후 다시 뽑을 수 있어요"
+    "rerollWait": "잠시 후 다시 뽑을 수 있어요",
+    "moreDevices": "기기 {n}대 더 보기"
   }
 }

@@ -880,6 +880,7 @@
     "rerolled": "You now appear as '{name}'",
     "folderShare": "Share a folder",
     "navTabAria": "{name} tab",
-    "rerollWait": "You can reroll again in a moment"
+    "rerollWait": "You can reroll again in a moment",
+    "moreDevices": "Show {n} more devices"
   }
 }

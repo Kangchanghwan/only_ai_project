@@ -351,6 +351,12 @@ const mobileRoomLabel = computed(() => {
 const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
 const mobileIpMembers = computed(() => props.ipRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
 const mobileGlobalMembers = computed(() => props.globalRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
+// 내 기기 카드: 명단에 내 기기가 있으면 그것, 아직 없으면(연결 전 등) 내 정체성으로 만든다
+const mobileMeDevice = computed(() => {
+  const mine = activeDevices.value.find((d) => isMeDevice(d, props.mySocketId, props.myIdentity))
+  if (mine) return mine
+  return isValidIdentity(props.myIdentity) ? { socketId: props.mySocketId || 'me', identity: props.myIdentity } : null
+})
 const mobileDeviceCount = computed(() => Math.max(1, activeDevices.value.length))
 function mobileSelect(sel) {
   if (sel.kind === 'private') emit('select-scope', scopeForPrivateRoom(sel.roomId))
@@ -377,6 +383,7 @@ function mobileInviteQr() {
     :global-count="globalRoomDevices.length"
     :pair-enabled="pairEnabled"
     :my-identity="myIdentity"
+    :me-device="mobileMeDevice"
     :reroll-available-at="rerollAvailableAt"
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
