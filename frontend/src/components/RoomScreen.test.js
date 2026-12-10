@@ -63,23 +63,6 @@ describe('RoomScreen.vue', () => {
       const w = mount(RoomScreen, { props: { ...defaultProps, mySocketId: 'me', myIdentity: me.identity, ipRoomDevices: [me, other] }, global: { plugins: [i18n], stubs } })
       expect(w.findAll('[data-testid="room-wake-qr-toggle"]').filter((b) => b.text() === 'QR로 휴대폰 연결하기').length).toBe(0)
     })
-    it('ConnectionCard의 invite-phone을 받으면 휴대폰 초대 시트를 연다', async () => {
-      i18n.global.locale.value = 'ko'
-      const w = mount(RoomScreen, { props: { ...defaultProps, mySocketId: 'me', myIdentity: me.identity, ipRoomDevices: [me, other] }, attachTo: document.body, global: { plugins: [i18n], stubs: stubCC } })
-      expect(document.body.querySelector('[data-testid="phone-connect-sheet"]')).toBeNull()
-      await w.find('[data-testid="cc"]').trigger('click')
-      expect(document.body.querySelector('[data-testid="phone-connect-sheet"]')).not.toBeNull()
-      w.unmount()
-    })
-    it('비공개 방 범위로 바뀌면 휴대폰 초대 시트가 닫힌다', async () => {
-      i18n.global.locale.value = 'ko'
-      const w = mount(RoomScreen, { props: { ...defaultProps, mySocketId: 'me', myIdentity: me.identity, ipRoomDevices: [me, other] }, attachTo: document.body, global: { plugins: [i18n], stubs: stubCC } })
-      await w.find('[data-testid="cc"]').trigger('click')
-      expect(document.body.querySelector('[data-testid="phone-connect-sheet"]')).not.toBeNull()
-      await w.setProps({ scope: 'prv:prv-1' })
-      expect(document.body.querySelector('[data-testid="phone-connect-sheet"]')).toBeNull()
-      w.unmount()
-    })
   })
 
   describe('도움말 창 안의 안내·소개·푸터', () => {
@@ -121,19 +104,7 @@ describe('RoomScreen.vue', () => {
       global: { plugins: [i18n], stubs }
     })
 
-    it('방 탭 줄(위)과 기기 줄(아래)이 나뉘어 있고 왼쪽 기기 패널(device-panel)은 없다', () => {
-      const w = mountScope('ip', { ipRoomDevices: [{ socketId: 'a', browser: 'x', os: 'y' }] })
-      const row = w.find('[data-testid="room-row"]')
-      expect(row.find('.share-scope-tabs-stub').exists()).toBe(true)
-      expect(row.find('[data-testid="connection-card"]').exists()).toBe(false)
-      expect(w.find('[data-testid="device-row"] [data-testid="connection-card"]').exists()).toBe(true)
-      expect(w.find('[data-testid="device-panel"]').exists()).toBe(false)
-    })
 
-    it('같은 네트워크면 ipNotice 한 줄이 항상 보인다', () => {
-      const w = mountScope('ip')
-      expect(w.find('[data-testid="ip-notice"]').text()).toContain('같은 네트워크를 쓰는 다른 사람도 볼 수 있어요')
-    })
 
     it('전체 공유면 경고 박스만 보이고 ipNotice 줄은 없다', () => {
       const w = mountScope('global')
@@ -190,37 +161,7 @@ describe('RoomScreen.vue', () => {
   })
 
   describe('연결된 기기 카드', () => {
-    it('현재 scope가 ip이면 ipRoomDevices가 DeviceCards에 전달된다', () => {
-      const wrapper = mount(RoomScreen, {
-        props: {
-          ...defaultProps,
-          scope: 'ip',
-          ipRoomDevices: [{ socketId: 'a', deviceType: 'desktop', browser: 'Chrome', os: 'Windows' }],
-          globalRoomDevices: [{ socketId: 'b', deviceType: 'mobile', browser: 'Safari', os: 'iOS' }]
-        },
-        global: { plugins: [i18n], stubs }
-      })
 
-      const badge = wrapper.findComponent({ name: 'DeviceCards' })
-      expect(badge.exists()).toBe(true)
-      expect(badge.props('devices')).toEqual([{ socketId: 'a', deviceType: 'desktop', browser: 'Chrome', os: 'Windows' }])
-    })
-
-    it('현재 scope가 global이면 globalRoomDevices가 DeviceCards에 전달된다', () => {
-      const wrapper = mount(RoomScreen, {
-        props: {
-          ...defaultProps,
-          scope: 'global',
-          ipRoomDevices: [{ socketId: 'a', deviceType: 'desktop', browser: 'Chrome', os: 'Windows' }],
-          globalRoomDevices: [{ socketId: 'b', deviceType: 'mobile', browser: 'Safari', os: 'iOS' }]
-        },
-        global: { plugins: [i18n], stubs }
-      })
-
-      const badge = wrapper.findComponent({ name: 'DeviceCards' })
-      expect(badge.exists()).toBe(true)
-      expect(badge.props('devices')).toEqual([{ socketId: 'b', deviceType: 'mobile', browser: 'Safari', os: 'iOS' }])
-    })
 
     it('현재 scope의 기기 목록이 비어있으면 배지가 렌더링되지 않는다', () => {
       const wrapper = mount(RoomScreen, {

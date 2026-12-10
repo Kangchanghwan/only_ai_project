@@ -49,16 +49,3 @@ describe('RoomScreen 1:1 상태별 화면', () => {
     expect(w.find('[data-testid="pair-reinvite"]').exists()).toBe(true)
   })
 })
-
-describe('RoomScreen 다른 네트워크 기기', () => {
-  it('전체 공유 방에만 있는 기기(내 기기 제외)를 ConnectionCard에 내려준다', () => {
-    const far = { socketId: 'far', identity: { adj: 2, animal: 2 } }
-    const w = mountWith({ scope: 'ip', privateRooms: [], ipRoomDevices: [me, peer], globalRoomDevices: [me, peer, far] })
-    expect(w.findComponent({ name: 'ConnectionCard' }).props('otherNetworkDevices')).toEqual([far])
-  })
-
-  it('없으면 빈 배열', () => {
-    const w = mountWith({ scope: 'ip', privateRooms: [], ipRoomDevices: [me, peer], globalRoomDevices: [me, peer] })
-    expect(w.findComponent({ name: 'ConnectionCard' }).props('otherNetworkDevices')).toEqual([])
-  })
-})

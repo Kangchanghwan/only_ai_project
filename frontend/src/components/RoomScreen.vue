@@ -6,8 +6,8 @@ import AppFooter from './AppFooter.vue'
 import ShareScopeTabs from './ShareScopeTabs.vue'
 import FileGallery from './FileGallery.vue'
 import TextShareBox from './TextShareBox.vue'
-import ConnectionCard from './ConnectionCard.vue'
-import RosterExtras from './RosterExtras.vue'
+import RoomAvatars from './RoomAvatars.vue'
+import DevicesSheet from './mobile/DevicesSheet.vue'
 import { onRoomConnected } from '../utils/activationMetrics'
 import TransferProgress from './TransferProgress.vue'
 import { SENDER_CONTEXT_KEY } from '../utils/senderContext'
@@ -334,6 +334,7 @@ watch(
 // ── 모바일 셸(<640px): 같은 상태·이벤트를 쓰는 앱형 화면. 640px 이상은 아래 기존 화면 그대로 ──
 const NARROW_QUERY = '(max-width: 639.98px)'
 const headerRef = ref(null)
+const devicesOpen = ref(false)
 const narrow = ref(typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_QUERY).matches : false)
 let narrowMql = null
 const onNarrowChange = (e) => { narrow.value = e.matches }
@@ -504,38 +505,18 @@ function mobileInviteQr() {
           @group-create="$emit('group-add')"
           @rooms-open="roomListOpen = true"
         />
+        <button
+          type="button"
+          class="shrink-0 ml-auto min-h-[44px] pl-2 flex items-center gap-1 rounded-none bg-transparent"
+          :aria-label="t('mobile.devicesAria', { n: mobileOthers.length + (mobileMeDevice ? 1 : 0) })"
+          aria-haspopup="dialog"
+          data-testid="room-bar-devices-button"
+          @click="devicesOpen = true"
+        >
+          <RoomAvatars :members="[mobileMeDevice, ...mobileOthers].filter((d) => d && isValidIdentity(d.identity))" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
+        </button>
       </div>
-      <div class="flex flex-wrap items-start gap-x-5 gap-y-2 mb-3" data-testid="device-row">
-        <div class="min-w-0 basis-full sm:basis-auto sm:flex-1">
-          <ConnectionCard
-            :devices="activeDevices"
-            :my-socket-id="mySocketId"
-            :my-identity="myIdentity"
-            :reroll-available-at="rerollAvailableAt"
-            :scope="scope"
-            :other-network-devices="otherNetworkDevices"
-            :other-network-pending="scope === 'ip' && globalRoomDevices.length === 0"
-            :other-network-more="otherNetworkMore"
-            :qr-url="qrUrl"
-            :pinned-device="qrPinnedDevice"
-            @invite-phone="openPhoneSheet"
-            @go-find="rosterRef?.goFind()"
-            @reroll="$emit('reroll-identity')"
-            @hint-copied="$emit('hint-copied', $event)"
-            @group-create="$emit('group-create')"
-            @code-enter="$emit('code-enter')"
-          />
-          <RosterExtras
-            ref="rosterRef"
-            :scope="scope"
-            :devices="activeDevices"
-            :my-socket-id="mySocketId"
-            :my-identity="myIdentity"
-            @select-scope="$emit('select-scope', $event)"
-          />
-        </div>
-      </div>
-
+      <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
       <!-- 전체 공유 경고: 항상 상단에 분명하게 -->
       <div
         v-if="scope === 'global'"

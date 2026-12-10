@@ -17,8 +17,8 @@ useEscapeClose(() => props.open, () => emit('close'))
 </script>
 
 <template>
-  <div v-if="open" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="devices-sheet" @click.self="emit('close')">
-    <div class="bg-surface rounded-t-2xl max-h-[80%] flex flex-col pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.devicesSheetTitle', { n: total })">
+  <div v-if="open" class="fixed inset-0 z-40 flex flex-col justify-end sm:justify-center sm:items-center bg-black/40" data-testid="devices-sheet" @click.self="emit('close')">
+    <div class="bg-surface rounded-t-2xl sm:rounded-none sm:border-2 sm:border-ink sm:w-full sm:max-w-md max-h-[80%] flex flex-col pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.devicesSheetTitle', { n: total })">
       <div class="shrink-0 flex items-center gap-2 px-3 min-h-[52px] border-b border-border">
         <h2 class="m-0 flex-1 min-w-0 truncate text-base font-extrabold text-ink" data-testid="devices-sheet-title">{{ t('mobile.devicesSheetTitle', { n: total }) }}</h2>
         <button type="button" class="shrink-0 min-w-[44px] min-h-[44px] px-2 rounded-none bg-transparent text-ink font-bold text-sm" data-testid="devices-sheet-close" @click="emit('close')">{{ t('group.close') }}</button>
