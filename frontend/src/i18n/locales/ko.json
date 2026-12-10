@@ -956,6 +956,9 @@
     "scanDenied": "카메라를 쓸 수 없어요. 폰 기본 카메라 앱으로 QR을 찍어 주세요.",
     "scanUnsupported": "이 브라우저는 앱 안 스캔을 지원하지 않아요. 폰 기본 카메라 앱으로 QR을 찍어 주세요.",
     "scanClose": "닫기",
-    "scanUnknown": "이 앱의 초대 QR이 아니에요"
+    "scanUnknown": "이 앱의 초대 QR이 아니에요",
+    "listCount": "텍스트 {m}개 · 파일 {n}개",
+    "textsCount": "텍스트 {n}개",
+    "selectionBar": "선택 동작"
   }
 }

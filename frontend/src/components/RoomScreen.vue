@@ -357,6 +357,11 @@ const mobileRoomLabel = computed(() => {
   if (currentRoom.value) return roomDisplayName(props.privateRooms, currentRoom.value.roomId, t('group.unnamed'), peerLabel) || t('group.unnamed')
   return props.scope === 'global' ? t('shareScope.global') : t('shareScope.ip')
 })
+// PC 탭 앞 아바타: 나를 맨 앞에, 그 뒤에 그 범위의 다른 기기
+const scopeAvatars = (list) => {
+  const others = (list || []).filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity) && isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
+  return isValidIdentity(props.myIdentity) ? [{ identity: props.myIdentity }, ...others] : others
+}
 const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
 const mobileIpMembers = computed(() => props.ipRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
 const mobileGlobalMembers = computed(() => props.globalRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
@@ -510,6 +515,8 @@ function mobileInviteQr() {
           :highlight-room-id="highlightRoomId"
           :group-create="pairEnabled"
           :room-members="roomMembers"
+          :ip-members="scopeAvatars(ipRoomDevices)"
+          :global-members="scopeAvatars(globalRoomDevices)"
           @select="$emit('select-scope', $event)"
           @group-create="$emit('group-add')"
           @rooms-open="roomListOpen = true"

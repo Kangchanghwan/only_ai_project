@@ -22,7 +22,7 @@ describe('QA 1: 라이트 테마에서 선택 표시가 보인다 (테마 토큰
   it('선택 바는 머리줄 표면 + 전경색 글자 + 2px 전경색 아래 줄 (흰색 고정 아님)', () => {
     const w = mount(SelectionBar, { props: { count: 2 }, global: { plugins: [i18n] } })
     const cls = w.get('[data-testid="selection-bar"]').classes()
-    expect(cls).toEqual(expect.arrayContaining(['bg-surface', 'text-ink', 'border-b-2', 'border-ink']))
+    expect(cls).toEqual(expect.arrayContaining(['bg-surface', 'text-ink', 'border-t-2', 'border-ink']))
     expect(cls).not.toContain('text-white')
     expect(cls).not.toContain('border-white')
   })

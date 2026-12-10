@@ -1,5 +1,5 @@
 <script setup>
-/** 선택 모드 상단 바(코랄 배경, 흰 글자): ✕ · N개 선택 · 전체 선택/해제 · 다운로드 · 삭제 */
+/** 선택 모드 하단 바(하단 내비게이션 자리): ✕ · N개 선택 · 전체 선택/해제 · 다운로드 · 삭제 */
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 defineProps({
@@ -11,7 +11,7 @@ const IC = 'min-h-[44px] min-w-[44px] inline-flex items-center justify-center ro
 </script>
 
 <template>
-  <div class="shrink-0 flex items-center gap-1 px-2 min-h-[52px] bg-surface text-ink border-b-2 border-ink" data-testid="selection-bar">
+  <div class="shrink-0 flex items-center gap-1 px-2 min-h-[52px] bg-surface text-ink border-t-2 border-ink pb-[env(safe-area-inset-bottom)]" role="toolbar" :aria-label="t('mobile.selectionBar')" data-testid="selection-bar">
     <button type="button" :class="IC" :aria-label="t('mobile.exitSelect')" data-testid="sel-exit" @click="emit('exit')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="w-5 h-5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>

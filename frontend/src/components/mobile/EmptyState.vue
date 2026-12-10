@@ -10,10 +10,6 @@ const { t } = useI18n()
 <template>
   <div class="flex-1 flex flex-col min-h-0" data-testid="mobile-empty">
     <div class="flex-1 flex flex-col justify-start gap-3 pt-4 pb-4 min-w-0">
-      <div class="text-center">
-        <p class="m-0 text-lg font-extrabold text-ink">{{ t('mobile.sendTitle') }}</p>
-        <p class="m-0 mt-1 text-sm text-text-secondary">{{ t('mobile.sendHint') }}</p>
-      </div>
       <slot />
     </div>
     <div class="shrink-0 flex items-center gap-3 border-t border-border pt-3 pb-1" data-testid="brand-row">

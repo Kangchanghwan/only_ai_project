@@ -22,7 +22,7 @@ describe('모바일 빈 피드', () => {
     // 데스크톱과 같은 입력 카드(TextShareBox)를 그대로 쓴다
     for (const id of ['text-composer', 'send-box', 'choose-files', 'paste-button', 'text-share-button']) expect(empty.querySelector(`[data-testid="${id}"]`), id).not.toBeNull()
     expect(empty.querySelector('[data-testid="text-input"]').getAttribute('placeholder')).toBe('입력하거나 붙여넣기')
-    expect(empty.textContent).toContain('무엇을 보낼까요?')
+    expect(empty.textContent).not.toContain('무엇을 보낼까요?') // 모바일은 제목·안내 문구 없이 입력 카드부터
     expect(empty.querySelector('[data-testid="brand-row"]')).not.toBeNull()
     expect(document.querySelector('[data-testid="mobile-composer"]')).toBeNull() // 입력창은 하나만
     const landing = document.querySelectorAll('[data-testid="landing-content"]')

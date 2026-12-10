@@ -362,8 +362,9 @@ onUnmounted(() => {
       </Teleport>
       <SelectionBar v-if="mobile && !injectedSel && selecting && files.length > 0" :count="selectedCount" :all-selected="allFilesSelected" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       <FileListHeader
-        v-if="mobile && files.length > 0 && (injectedSel || !selecting)"
+        v-if="mobile && (files.length > 0 || texts.length > 0) && (injectedSel || !selecting)"
         :count="files.length"
+        :text-count="texts.length"
         :selecting="selecting"
         :can-clear-all="!isPrivate"
         :private-mode="isPrivate"
@@ -371,8 +372,9 @@ onUnmounted(() => {
         @toggle-select="selecting ? exitSelection() : enterSelection()"
         @download-all="downloadAll"
         @clear-all="$emit('clear-storage')"
+        @clear-texts="$emit('clear-all-texts')"
       />
-      <div v-if="texts.length > 0" class="flex justify-end -mb-1">
+      <div v-if="texts.length > 0 && !mobile" class="flex justify-end -mb-1">
         <button
           type="button"
           class="min-h-[44px] px-3 text-xs text-text-secondary hover:text-ink inline-flex items-center gap-1.5"

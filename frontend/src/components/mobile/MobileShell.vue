@@ -136,8 +136,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <div ref="selectBarEl" :class="selectMode ? '' : 'hidden'" data-testid="selection-bar-slot"></div>
-      <RoomBar v-show="!selectMode" :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
+      <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
@@ -175,7 +174,9 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       <SettingsTab :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
     </section>
 
-    <BottomNav :tab="tab" :hidden="keyboardOpen && tab === 'share'" @change="tab = $event" />
+    <BottomNav :tab="tab" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />
+    <!-- 선택 모드: 하단 내비게이션 자리에 선택 동작 바를 둔다 (위 머리글은 그대로) -->
+    <div ref="selectBarEl" :class="selectMode ? '' : 'hidden'" data-testid="selection-bar-slot"></div>
 
     <!-- 방 바꾸기 시트 -->
     <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
