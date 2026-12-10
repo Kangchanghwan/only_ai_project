@@ -24,7 +24,7 @@ describe('모바일 빈 피드', () => {
     expect(empty.querySelector('[data-testid="text-input"]').getAttribute('placeholder')).toBe('입력하거나 붙여넣기')
     expect(empty.textContent).toContain('무엇을 보낼까요?')
     expect(empty.querySelector('[data-testid="brand-row"]')).not.toBeNull()
-    expect(document.querySelector('[data-testid="mobile-composer"]').style.display).toBe('none')
+    expect(document.querySelector('[data-testid="mobile-composer"]')).toBeNull() // 입력창은 하나만
     const landing = document.querySelectorAll('[data-testid="landing-content"]')
     expect(landing).toHaveLength(1)
     expect(landing[0].textContent).toContain('PC와 스마트폰 사이')

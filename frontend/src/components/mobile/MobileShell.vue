@@ -34,6 +34,8 @@ const props = defineProps({
   composeNote: { type: String, default: '' },
   /** 이 방에 주고받은 항목이 없고 불러오는 중도 아닐 때 빈 화면을 보인다 */
   showEmpty: { type: Boolean, default: false },
+  /** 파일이 있으면 하단 선택 바(DownloadControls)가 떠 있으므로 목록 아래를 비워 둔다 */
+  hasFiles: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' }
@@ -96,15 +98,14 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <RoomBar :label="roomLabel" :kind="scopeKind" :count="deviceCount" @open="switcherOpen = true" />
+      <RoomBar :label="roomLabel" :kind="scopeKind" :count="deviceCount" @open="switcherOpen = true" @help="helpOpen = true" />
       <DevicesStrip :devices="others" :pairable="scopeKind !== 'private'" @connect="emit('invite-qr')" />
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 pb-4 flex flex-col" data-testid="mobile-feed">
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="hasFiles ? 'pb-28' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" /></EmptyState>
       </div>
       <Composer
-        v-if="!hideComposer"
-        v-show="!showEmpty"
+        v-if="!hideComposer && !showEmpty"
         ref="composerRef"
         v-model="draft"
         :scope="scope"

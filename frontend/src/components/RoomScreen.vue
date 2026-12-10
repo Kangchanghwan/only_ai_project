@@ -381,6 +381,7 @@ function mobileInviteQr() {
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
     :hide-composer="peerLeft"
+    :has-files="files.length > 0"
     :show-empty="files.length === 0 && texts.length === 0 && !isLoading && !peerLeft"
     :prefill-text="prefillText"
     :storage-mode="textStorageMode"

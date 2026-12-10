@@ -3,12 +3,13 @@
  * 메신저형 한 줄 보내기 입력. 텍스트 전송·파일 업로드는 기존 이벤트(share-text, upload-files)를 그대로 올려 보낸다.
  * [+] 메뉴: 사진·동영상 / 파일 / 비밀번호 걸기(기존 LockChip 재사용)
  */
-import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, nextTick, onBeforeUnmount, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/useShareScope'
 import LockBar from '../LockBar.vue'
 import LockRow from './LockRow.vue'
 import { useSendDraft } from './useSendDraft'
+import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -24,6 +25,17 @@ const emit = defineEmits(['share-text', 'upload-files', 'focus-change', 'update:
 defineExpose({ openFilePicker: () => fileRef.value?.click() })
 
 const local = ref('')
+// 폴더 공유(실험 플래그 뒤): 데스크톱 TextShareBox의 ▾ 메뉴와 같은 조건·동작
+const folderShare = inject(FOLDER_SHARE_KEY, null)
+const folderOn = computed(() => !!folderShare && !!folderShare.enabled?.value)
+const folderAvail = computed(() => (folderShare ? folderShare.scopeAvailability(props.scope) : 'off'))
+const folderBusy = computed(() => !!folderShare && (folderShare.state.value === 'scanning' || folderShare.state.value === 'pending'))
+const folderReason = computed(() => (folderAvail.value === 'global' ? t('folderShare.reasonGlobal') : folderAvail.value === 'private' ? t('folderShare.reasonPrivate') : ''))
+function startFolder() {
+  if (folderAvail.value !== 'ok' || folderBusy.value) return
+  menuOpen.value = false
+  folderShare.begin()
+}
 const draft = computed({
   get: () => (props.modelValue !== undefined ? props.modelValue : local.value),
   set: (v) => { local.value = v; emit('update:modelValue', v) }
@@ -50,7 +62,13 @@ watch(draft, () => nextTick(autoGrow))
 
 const { sending, submit } = useSendDraft({ draft, isDisabled: () => props.disabled, send: (p) => emit('share-text', p) })
 function onKeydown(e) {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); submit() }
+  if (e.key !== 'Enter') return
+  // 한글 등 조합 중(IME)의 Enter는 글자 확정이므로 보내지 않는다
+  if (e.isComposing || e.keyCode === 229) return
+  // Enter = 보내기, Shift+Enter = 줄바꿈 (Ctrl/Cmd+Enter도 보낸다)
+  if (e.shiftKey && !e.ctrlKey && !e.metaKey) return
+  e.preventDefault()
+  submit()
 }
 function onPick(e) {
   const files = e.target.files
@@ -71,13 +89,17 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
     <LockBar v-if="!isPrivate" :scope="scope" :text-locked="storageMode !== 'none'" />
     <p v-if="disabled && note" class="m-0 px-3 pt-2 text-xs text-text-secondary" role="status">{{ note }}</p>
 
-    <div v-if="menuOpen" class="absolute left-2 bottom-full mb-1 z-30 w-64 max-w-[85vw] bg-surface border-2 border-ink flex flex-col" role="menu" data-composer-menu data-testid="composer-menu">
+    <div v-if="menuOpen" class="absolute left-2 bottom-full mb-1 z-[60] w-64 max-w-[85vw] bg-surface border-2 border-ink flex flex-col" role="menu" data-composer-menu data-testid="composer-menu">
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none" data-testid="menu-photo" @click="photoRef?.click()">
         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="0"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>{{ t('mobile.addPhotoVideo') }}
       </button>
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border" data-testid="menu-file" @click="fileRef?.click()">
         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>{{ t('mobile.addFile') }}
       </button>
+      <button v-if="folderOn" type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border disabled:opacity-50" :disabled="folderAvail !== 'ok' || folderBusy" data-testid="menu-folder" @click="startFolder">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>{{ t('folderShare.menuFolder') }}
+      </button>
+      <p v-if="folderOn && folderReason" class="m-0 px-3 pb-2 text-xs text-text-secondary" data-testid="menu-folder-reason">{{ folderReason }}</p>
       <LockRow :scope="scope" variant="menu" prefix="menu" />
     </div>
 
@@ -116,7 +138,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
         @mousedown.prevent
         :disabled="disabled || !draft.trim() || sending"
         data-testid="text-share-button"
-      >{{ t('file.share') }}</button>
+      >{{ t('mobile.send') }}</button>
     </form>
   </div>
 </template>

@@ -871,6 +871,13 @@
     "sendTitle": "What do you want to send?",
     "sendHint": "Anything you send appears on the other devices in this room",
     "addFilesPhotos": "Add files or photos",
-    "brandTagline": "Copy & paste between phone and PC"
+    "brandTagline": "Copy & paste between phone and PC",
+    "send": "Send",
+    "descIp": "Only devices on the same Wi-Fi or internet connection",
+    "descGlobal": "A public space anyone can see",
+    "descPrivate": "Only devices that joined this room",
+    "rerollHint": "A new random name is picked",
+    "rerolled": "You now appear as '{name}'",
+    "folderShare": "Share a folder"
   }
 }

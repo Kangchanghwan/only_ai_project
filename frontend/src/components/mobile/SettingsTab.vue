@@ -1,6 +1,6 @@
 <script setup>
 /** 설정: 내 이름·다시 뽑기, 도착 알림, 앱 설치, 사용법, 언어·테마, 링크 */
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AnimalAvatar from '../AnimalAvatar.vue'
 import NavIcon from './NavIcon.vue'
@@ -22,6 +22,15 @@ const props = defineProps({
 const emit = defineEmits(['reroll', 'open-help'])
 
 const myName = computed(() => (isValidIdentity(props.myIdentity) ? identityName(props.myIdentity, t) : ''))
+let rerollClicked = false
+function onReroll() { rerollClicked = true; emit('reroll') }
+// 다시 뽑은 뒤 새 이름을 알려 준다
+watch(() => props.myIdentity, (id, old) => {
+  if (!rerollClicked || !isValidIdentity(id)) return
+  if (old && identityName(old, t) === identityName(id, t)) return
+  rerollClicked = false
+  notification.showSuccess(t('mobile.rerolled', { name: identityName(id, t) }))
+})
 const rerollWait = computed(() => props.rerollAvailableAt > Date.now())
 
 const push = usePush()
@@ -66,8 +75,9 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
         <div class="flex-1 min-w-0">
           <p class="m-0 font-extrabold text-ink truncate">{{ myName }}</p>
           <p class="m-0 text-xs text-text-secondary">{{ t('mobile.settingsNameHint') }}</p>
+          <p class="m-0 text-xs text-text-secondary" data-testid="reroll-hint">{{ t('mobile.rerollHint') }}</p>
         </div>
-        <button type="button" class="shrink-0 min-h-[44px] px-3 rounded-none border-2 border-ink bg-surface text-ink font-bold text-sm disabled:opacity-50" :disabled="rerollWait" :title="t('identity.rerollTitle')" data-testid="settings-reroll" @click="emit('reroll')">{{ t('identity.reroll') }}</button>
+        <button type="button" class="shrink-0 min-h-[44px] px-3 rounded-none border-2 border-ink bg-surface text-ink font-bold text-sm disabled:opacity-50" :disabled="rerollWait" :title="t('identity.rerollTitle')" data-testid="settings-reroll" @click="onReroll">{{ t('identity.reroll') }}</button>
       </div>
     </section>
 

@@ -13,7 +13,7 @@ const props = defineProps({
   me: { type: Object, default: null },
   count: { type: Number, default: 1 }
 })
-const emit = defineEmits(['open'])
+const emit = defineEmits(['open', 'help'])
 </script>
 
 <template>
@@ -21,7 +21,7 @@ const emit = defineEmits(['open'])
     <!-- 머리줄 전체가 하나의 탭 대상: 아이콘 + 방 이름(길면 말줄임) + 오른쪽 끝 chevron -->
     <button
       type="button"
-      class="flex-1 min-w-0 -mx-3 px-3 min-h-[52px] flex items-center gap-2 text-left rounded-none bg-transparent"
+      class="flex-1 min-w-0 -ml-3 pl-3 min-h-[52px] flex items-center gap-2 text-left rounded-none bg-transparent"
       :aria-label="t('mobile.switchRoom')"
       aria-haspopup="dialog"
       data-testid="room-bar-switch"
@@ -31,6 +31,7 @@ const emit = defineEmits(['open'])
       <span class="flex-1 min-w-0 truncate font-extrabold text-ink text-base" data-testid="room-bar-name">{{ label }}</span>
       <svg class="w-5 h-5 shrink-0 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="room-bar-chevron"><path d="m6 9 6 6 6-6" /></svg>
     </button>
+    <button type="button" class="shrink-0 w-11 h-11 -mr-2 rounded-none border border-border bg-transparent text-ink font-bold text-lg flex items-center justify-center" :title="t('app.helpTitle')" :aria-label="t('app.help')" data-testid="room-bar-help" @click="emit('help')">?</button>
     <span class="sr-only" data-testid="room-bar-devices">{{ t('mobile.devicesCount', { count }) }}</span>
   </header>
 </template>

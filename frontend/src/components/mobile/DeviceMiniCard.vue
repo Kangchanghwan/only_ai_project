@@ -39,7 +39,7 @@ const seconds = computed(() => {
   const at = st.value?.expiresAt
   return at ? Math.max(0, Math.ceil((at - (tick?.value ?? Date.now())) / 1000)) : null
 })
-const BTN = 'min-h-[28px] w-full min-w-0 inline-flex items-center justify-center rounded-none text-xs leading-none whitespace-nowrap'
+const BTN = 'min-h-[44px] w-full min-w-0 inline-flex items-center justify-center rounded-none text-xs leading-none whitespace-nowrap'
 </script>
 
 <template>
