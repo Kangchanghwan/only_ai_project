@@ -266,6 +266,9 @@ async function handleShare(event) {
         >
           <FileTypeIcon :name="file.name" :mime="file.type" :title="fileMetadata.type" />
         </div>
+      <span v-if="mobile && selectMode" class="absolute inset-0 flex items-center justify-center rounded-none bg-primary text-white transition-opacity duration-[120ms] motion-reduce:transition-none pointer-events-none" :class="isSelected ? 'opacity-100' : 'opacity-0'" data-testid="select-check" aria-hidden="true">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7" /></svg>
+      </span>
     </div>
 
     <!-- 파일명(ellipsis, 전체는 title) + 2행 "보낸 사람 · 용량 · 시간" (시간은 한 번만) -->

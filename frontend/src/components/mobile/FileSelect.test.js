@@ -45,6 +45,8 @@ describe('모바일 파일 목록 머리줄·선택 모드', () => {
     await w.findAll('.file-row')[1].trigger('click')
     expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('2개 선택')
     expect(w.findAll('[data-selected="true"]')).toHaveLength(2)
+    expect(w.findAll('[data-testid="select-check"].opacity-100')).toHaveLength(2)
+    expect(w.findAll('[data-testid="select-check"].opacity-0')).toHaveLength(1)
     expect(w.findAll('.file-row')[0].attributes('aria-checked')).toBe('true')
     expect(w.findAll('.file-row')[0].classes()).toEqual(expect.arrayContaining(['outline', 'outline-white']))
     expect(w.findAll('.file-row')[0].classes().join(' ')).not.toMatch(/bg-primary/)
