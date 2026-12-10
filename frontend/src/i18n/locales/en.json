@@ -898,6 +898,16 @@
     "confirmDeleteTitle": "Delete the selected files?",
     "confirmDeleteBody": "{n} selected files will disappear from every device. This can't be undone.",
     "confirmDeleteOk": "Delete",
-    "confirmCancel": "Cancel"
+    "confirmCancel": "Cancel",
+    "filesCount": "{n} files",
+    "select": "Select",
+    "done": "Done",
+    "downloadAll": "Download all",
+    "selectedCount": "{n} selected",
+    "exitSelect": "Exit selection",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "downloadSelected": "Download selected",
+    "deleteSelected": "Delete selected"
   }
 }

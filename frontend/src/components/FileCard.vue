@@ -1,4 +1,6 @@
 <script setup>
+import { useLongPress } from '../composables/useLongPress'
+import SelectBox from './mobile/SelectBox.vue'
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatFileSize, getFileType, formatUploadTime } from '../utils/fileUtils'
@@ -26,10 +28,14 @@ const props = defineProps({
   scope: {
     type: String,
     default: 'ip'
-  }
+  },
+  /** 모바일 셸: 평소에는 행을 눌러도 선택되지 않고, 선택 모드에서만 눌러 고른다(길게 누르면 선택 모드) */
+  mobile: { type: Boolean, default: false },
+  selectMode: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['copy-image', 'toggle-selection', 'download-file', 'delete-file', 'edit-file'])
+const emit = defineEmits(['copy-image', 'toggle-selection', 'download-file', 'delete-file', 'edit-file', 'long-press'])
+const press = useLongPress(() => { if (props.mobile && !props.selectMode) emit('long-press', props.file) })
 
 const {
   bg: accentBg,
@@ -104,7 +110,9 @@ function isFromAction(event) {
 }
 
 function onRowClick(event) {
-  if (isFromAction(event)) return
+  if (props.mobile && press.swallowClick()) return
+  if (props.mobile && !props.selectMode) return
+  if (!(props.mobile && props.selectMode) && isFromAction(event)) return
   emit('toggle-selection', props.file)
 }
 
@@ -172,6 +180,7 @@ const canEdit = computed(() => canEditOn(props.file.name, phone))
 const showNewBadge = computed(() => canEdit.value && mediaBadgeFor(props.file.name))
 const editLabel = computed(() => (String(locale?.value ?? '').startsWith('ko') ? '수정' : 'Edit'))
 function onNameClick(event) {
+  if (props.mobile && props.selectMode) return
   if (!canEdit.value) return
   event.stopPropagation()
   emit('edit-file', props.file, 'name')
@@ -206,11 +215,13 @@ async function handleShare(event) {
   <!-- 행 전체 클릭으로 복사하지 않는다. 받기(primary)와 더보기(복사/QR/공유/삭제)를 명시 버튼으로 둔다. -->
   <div
     class="group file-row flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
-    :class="[isSelected ? 'border-ink file-row-selected' : 'border-border']"
+    :class="[isSelected ? (mobile ? 'border-primary border-2 file-row-selected' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     @click.capture="markActionClick"
     @click="onRowClick"
+    v-on="mobile ? { pointerdown: press.onPointerdown, pointermove: press.onPointermove, pointerup: press.onPointerup, pointercancel: press.onPointercancel, pointerleave: press.onPointerleave, contextmenu: (e) => e.preventDefault() } : {}"
   >
+    <SelectBox v-if="mobile && selectMode" :checked="isSelected" />
     <input
       v-if="true"
       type="checkbox"

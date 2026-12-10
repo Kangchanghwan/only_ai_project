@@ -1,4 +1,6 @@
 <script setup>
+import { useLongPress } from '../composables/useLongPress'
+import SelectBox from './mobile/SelectBox.vue'
 /**
  * 비밀번호로 잠긴 파일 카드.
  * 일반 파일 카드(FileCard)와 같은 칸 구성·크기를 쓴다: 체크박스 · 아이콘 · 이름/메타 2줄 · 주 버튼 · 더보기.
@@ -34,9 +36,13 @@ const props = defineProps({
   scope: { type: String, default: 'ip' },
   /** 1:1 방에서만 true: 방 키로 지울 수 있어 일괄 삭제 대상으로 고를 수 있다 */
   selectable: { type: Boolean, default: false },
-  isSelected: { type: Boolean, default: false }
+  isSelected: { type: Boolean, default: false },
+  /** 모바일 셸 선택 모드: 체크박스를 그린다 */
+  selectMode: { type: Boolean, default: false },
+  mobile: { type: Boolean, default: false }
 })
-const emit = defineEmits(['delete-file', 'toggle-selection', 'edit-file'])
+const emit = defineEmits(['delete-file', 'toggle-selection', 'edit-file', 'long-press'])
+const press = useLongPress(() => { if (props.mobile && !props.selectMode) emit('long-press', props.file) })
 const {
   bg: accentBg,
   text: accentText,
@@ -64,8 +70,9 @@ function isFromAction(event) {
 }
 
 function onRowClick(event) {
+  if (props.mobile && press.swallowClick()) return
   if (!props.selectable) return
-  if (isFromAction(event)) return
+  if (!(props.mobile && props.selectMode) && isFromAction(event)) return
   emit('toggle-selection', props.file)
 }
 
@@ -338,7 +345,9 @@ onUnmounted(() => clearInterval(revealTimer))
     data-testid="locked-file"
     @click.capture="markActionClick"
     @click="onRowClick"
+    v-on="mobile ? { pointerdown: press.onPointerdown, pointermove: press.onPointermove, pointerup: press.onPointerup, pointercancel: press.onPointercancel, pointerleave: press.onPointerleave } : {}"
   >
+    <SelectBox v-if="mobile && selectMode && selectable" :checked="isSelected" />
     <input
       v-if="selectable"
       type="checkbox"

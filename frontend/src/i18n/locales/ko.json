@@ -898,6 +898,16 @@
     "confirmDeleteTitle": "선택한 파일을 삭제할까요?",
     "confirmDeleteBody": "선택한 파일 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
     "confirmDeleteOk": "삭제",
-    "confirmCancel": "취소"
+    "confirmCancel": "취소",
+    "filesCount": "파일 {n}개",
+    "select": "선택",
+    "done": "완료",
+    "downloadAll": "모두 다운로드",
+    "selectedCount": "{n}개 선택",
+    "exitSelect": "선택 모드 끝내기",
+    "selectAll": "전체 선택",
+    "deselectAll": "전체 해제",
+    "downloadSelected": "선택한 파일 다운로드",
+    "deleteSelected": "선택한 파일 삭제"
   }
 }

@@ -1,6 +1,10 @@
 <script setup>
 import { isEditableTarget } from '../utils/editable'
-import { ref, computed, watch, onMounted, onUnmounted, inject } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, inject, nextTick } from 'vue'
+import FileListHeader from './mobile/FileListHeader.vue'
+import SelectionBar from './mobile/SelectionBar.vue'
+import { MOBILE_SELECT_KEY } from '../utils/mobileSelectContext'
+import { useEscapeClose } from '../composables/useEscapeClose'
 import FileCard from './FileCard.vue'
 import LockedFileCard from './LockedFileCard.vue'
 import TextItemRow from './TextItemRow.vue'
@@ -224,6 +228,50 @@ function handleKeydown(event) {
   }
 }
 
+// ── 모바일 셸: 선택 모드(상태는 셸과 공유) ──
+const mSel = inject(MOBILE_SELECT_KEY, null)
+const selecting = computed(() => !!props.mobile && !!mSel && mSel.mode.value)
+let pushedHistory = false
+let deleteWatch = false
+let deleteTimer = null
+function enterSelection(file) {
+  if (!props.mobile || !mSel) return
+  if (!mSel.mode.value) {
+    mSel.mode.value = true
+    try { history.pushState(history.state, ''); pushedHistory = true } catch { pushedHistory = false }
+  }
+  if (file && selectableFiles.value.some((f) => fileKey(f) === fileKey(file)) && !selectedFiles.value.has(fileKey(file))) toggleFileSelection(file)
+}
+function exitSelection() {
+  if (mSel) mSel.mode.value = false
+}
+function onPop() {
+  if (!selecting.value) return
+  pushedHistory = false
+  exitSelection()
+}
+watch(selecting, (on) => {
+  if (on) return
+  selectedFiles.value = new Set()
+  deleteWatch = false
+  clearTimeout(deleteTimer)
+  if (pushedHistory) { pushedHistory = false; window.removeEventListener('popstate', onPop); history.back(); return }
+})
+watch(selecting, (on) => { if (on) window.addEventListener('popstate', onPop) }, { immediate: true })
+useEscapeClose(() => selecting.value, exitSelection)
+watch(() => props.files.length, (n, o) => {
+  if (!selecting.value) return
+  if (n === 0 || (deleteWatch && n < o)) exitSelection()
+})
+function onSelectedDelete() {
+  deleteWatch = true
+  clearTimeout(deleteTimer)
+  deleteTimer = setTimeout(() => { deleteWatch = false }, 30000)
+  emit('delete-selected', selectedFilesArray.value)
+}
+function downloadAll() { if (selectableFiles.value.length) emit('download-parallel', selectableFiles.value) }
+function downloadSelectedMobile() { if (selectedCount.value > 0) { emit('download-parallel', selectedFilesArray.value) } }
+
 // 라이프사이클 훅
 onMounted(() => {
   document.addEventListener('keydown', handleKeydown)
@@ -231,6 +279,9 @@ onMounted(() => {
 
 onUnmounted(() => {
   document.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('popstate', onPop)
+  if (selecting.value) exitSelection()
+  clearTimeout(deleteTimer)
 })
 </script>
 
@@ -238,13 +289,12 @@ onUnmounted(() => {
   <div>
     <!-- 다운로드 컨트롤 버튼 (파일이 있고 로딩 중이 아닐 때) -->
     <DownloadControls
-      v-if="files.length > 0 && !isLoading"
+      v-if="files.length > 0 && !isLoading && !mobile"
       :selected-count="selectedCount"
       :total-count="selectableFiles.length"
       :all-selected="allFilesSelected"
       :scope="scope"
       :private-mode="isPrivate"
-      :mobile="mobile"
       @download-parallel="downloadParallel"
       @toggle-select-all="toggleSelectAll"
       @delete-selected="$emit('delete-selected', selectedFilesArray)"
@@ -286,6 +336,18 @@ onUnmounted(() => {
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
     <div v-else class="flex flex-col gap-2" :class="{ 'mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
+      <Teleport v-if="mobile && mSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
+        <SelectionBar :count="selectedCount" :all-selected="allFilesSelected" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
+      </Teleport>
+      <FileListHeader
+        v-if="mobile && files.length > 0"
+        :count="files.length"
+        :selecting="selecting"
+        :can-clear-all="!isPrivate"
+        @toggle-select="selecting ? exitSelection() : enterSelection()"
+        @download-all="downloadAll"
+        @clear-all="$emit('clear-storage')"
+      />
       <div v-if="texts.length > 0" class="flex justify-end -mb-1">
         <button
           type="button"
@@ -322,8 +384,9 @@ onUnmounted(() => {
                 :key="'locked:' + fileKey(fi.file)"
                 :file="fi.file"
                 :scope="scope"
-                :selectable="isPrivate"
+                :selectable="isPrivate && (!mobile || selecting)"
                 :is-selected="isPrivate && selectedFiles.has(fileKey(fi.file))"
+                :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
                 @toggle-selection="toggleFileSelection(fi.file)"
                 @delete-file="$emit('delete-file', fi.file)"
                 @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
@@ -334,6 +397,7 @@ onUnmounted(() => {
                 :file="fi.file"
                 :is-selected="selectedFiles.has(fileKey(fi.file))"
                 :scope="scope"
+                :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
                 @copy-image="$emit('copy-image', fi.file.url)"
                 @toggle-selection="toggleFileSelection(fi.file)"
                 @download-file="$emit('download-file', fi.file)"
@@ -347,8 +411,9 @@ onUnmounted(() => {
             :key="'locked:' + fileKey(item.file)"
             :file="item.file"
             :scope="scope"
-            :selectable="isPrivate"
+            :selectable="isPrivate && (!mobile || selecting)"
             :is-selected="isPrivate && selectedFiles.has(fileKey(item.file))"
+            :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
             @toggle-selection="toggleFileSelection(item.file)"
             @delete-file="$emit('delete-file', item.file)"
             @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
@@ -359,6 +424,7 @@ onUnmounted(() => {
             :file="item.file"
             :is-selected="selectedFiles.has(fileKey(item.file))"
             :scope="scope"
+            :mobile="mobile" :select-mode="selecting" @long-press="enterSelection"
             @copy-image="$emit('copy-image', item.file.url)"
             @toggle-selection="toggleFileSelection(item.file)"
             @download-file="$emit('download-file', item.file)"

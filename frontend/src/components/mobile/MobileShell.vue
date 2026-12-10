@@ -3,7 +3,8 @@
  * 모바일(<640px) 앱형 셸. 상태·이벤트는 RoomScreen이 소유하고, 여기는 탭/시트/키보드 상태만 갖는다.
  * 피드(받은·보낸 항목)는 feed 슬롯, 도움말 안의 소개·푸터는 help 슬롯으로 받는다.
  */
-import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, provide } from 'vue'
+import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 import { useI18n } from 'vue-i18n'
 import BottomNav from './BottomNav.vue'
 import RoomBar from './RoomBar.vue'
@@ -59,6 +60,10 @@ function onShareText(payload) {
     }
   })
 }
+// 파일 선택 모드(FileGallery가 켜고 끈다): 켜지면 헤더 자리에 선택 바, 입력줄은 숨긴다
+const selectMode = ref(false)
+const selectBarEl = ref(null)
+provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl })
 const devicesOpen = ref(false)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
@@ -93,7 +98,7 @@ onBeforeUnmount(() => {
   vv?.removeEventListener('resize', measure)
   window.removeEventListener('orientationchange', onOrientation)
 })
-watch(tab, () => { devicesOpen.value = false; switcherOpen.value = false })
+watch(tab, () => { devicesOpen.value = false; switcherOpen.value = false; selectMode.value = false })
 // 방 바꾸기 시트가 열려 있는 동안은 알림 토스트·도착 알림 안내가 시트의 아래 줄을 가려 첫 탭을 가로채지 않게 숨긴다
 watch(() => devicesOpen.value || switcherOpen.value, (open) => document.body.classList.toggle('ms-sheet-open', open))
 useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
@@ -104,13 +109,14 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="hasFiles ? 'pb-28' : 'pb-4'" data-testid="mobile-feed">
+      <div ref="selectBarEl" :class="selectMode ? '' : 'hidden'" data-testid="selection-bar-slot"></div>
+      <RoomBar v-show="!selectMode" :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
       <Composer
-        v-if="!hideComposer && !showEmpty"
+        v-if="!hideComposer && !showEmpty && !selectMode"
         ref="composerRef"
         v-model="draft"
         :scope="scope"
@@ -159,12 +165,6 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
   </div>
 </template>
 
-<style scoped>
-/* 하단 고정 선택 바(DownloadControls)가 보내기 입력·하단 메뉴를 가리지 않게 위로 올린다 */
-.mobile-shell :deep([data-testid="download-controls"]) {
-  bottom: calc(8.5rem + env(safe-area-inset-bottom));
-}
-</style>
 
 <style>
 /* 모바일 셸: 하단에 고정된 알림이 하단 메뉴(설정 탭 등)를 덮어 첫 탭을 가로채지 않도록 메뉴·입력줄 위로 올린다 */

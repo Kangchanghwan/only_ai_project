@@ -1,0 +1,111 @@
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { ref, provide, defineComponent, h } from 'vue'
+import i18n from '../../i18n/index.js'
+import FileGallery from '../FileGallery.vue'
+import FileCard from '../FileCard.vue'
+import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
+
+const files = [1, 2, 3].map((n) => ({ name: `f${n}.pdf`, size: 1000, type: 'application/pdf', roomId: 'r', created: 1000 - n, url: 'http://x/' + n }))
+const mode = ref(false)
+const barEl = ref(null)
+const Host = defineComponent({
+  setup() { provide(MOBILE_SELECT_KEY, { mode, barEl }); return () => h('div', [h('div', { id: 'bar', ref: (e) => { barEl.value = e } }), h(FileGallery, { files, roomId: 'r', mobile: true, onDeleteSelected: Host.onDel, onClearStorage: Host.onClear, onDownloadParallel: Host.onDl })]) }
+})
+const mk = () => mount(Host, { global: { plugins: [i18n] }, attachTo: document.body })
+afterEach(() => { mode.value = false; vi.useRealTimers(); document.body.innerHTML = '' })
+
+describe('모바일 파일 목록 머리줄·선택 모드', () => {
+  it('머리줄: 파일 N개 · 선택 · ⋯, DownloadControls 바 없음, 평소 행 탭은 선택하지 않음', async () => {
+    const w = mk(); await w.vm.$nextTick()
+    expect(w.get('[data-testid="file-count"]').text()).toBe('파일 3개')
+    expect(w.get('[data-testid="file-select-toggle"]').text()).toBe('선택')
+    expect(w.get('[data-testid="file-more"]').attributes('aria-label')).toBe('파일 메뉴 더 보기')
+    expect(w.find('[data-testid="download-controls"]').exists()).toBe(false)
+    await w.findAll('.file-row')[0].trigger('click')
+    expect(w.find('[data-selected="true"]').exists()).toBe(false)
+    expect(mode.value).toBe(false)
+    w.unmount()
+  })
+  it('[선택] → 체크박스·행 탭 토글·선택 바(N개 선택, 0이면 다운로드·삭제 비활성)·[완료]', async () => {
+    const w = mk(); await w.vm.$nextTick()
+    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    expect(mode.value).toBe(true)
+    await w.vm.$nextTick(); await w.vm.$nextTick()
+    expect(w.get('[data-testid="file-select-toggle"]').text()).toBe('완료')
+    expect(w.findAll('[data-testid="select-box"]')).toHaveLength(3)
+    expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('0개 선택')
+    expect(document.querySelector('[data-testid="sel-delete"]').disabled).toBe(true)
+    await w.findAll('.file-row')[0].trigger('click')
+    await w.findAll('.file-row')[1].trigger('click')
+    expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('2개 선택')
+    expect(w.findAll('[data-checked="true"]')).toHaveLength(2)
+    expect(document.querySelector('[data-testid="sel-download"]').disabled).toBe(false)
+    document.querySelector('[data-testid="sel-all"]').click(); await w.vm.$nextTick()
+    expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('3개 선택')
+    document.querySelector('[data-testid="sel-exit"]').click(); await w.vm.$nextTick()
+    expect(mode.value).toBe(false)
+    expect(w.findAll('[data-testid="select-box"]')).toHaveLength(0)
+    w.unmount()
+  })
+  it('Esc로 선택 모드 종료, 선택 삭제는 delete-selected', async () => {
+    const del = vi.fn(); Host.onDel = del
+    const w = mk(); await w.vm.$nextTick()
+    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    await w.vm.$nextTick(); await w.vm.$nextTick()
+    await w.findAll('.file-row')[0].trigger('click')
+    document.querySelector('[data-testid="sel-delete"]').click()
+    expect(del).toHaveBeenCalledTimes(1)
+    expect(del.mock.calls[0][0].map((f) => f.name)).toEqual(['f1.pdf'])
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await w.vm.$nextTick()
+    expect(mode.value).toBe(false)
+    Host.onDel = undefined
+    w.unmount()
+  })
+  it('길게 누르면(450ms) 선택 모드와 그 행 선택, 움직이면 취소, 일찍 떼면 취소', async () => {
+    vi.useFakeTimers()
+    const w = mk(); await w.vm.$nextTick()
+    const row = () => w.findAll('.file-row')[1]
+    await row().trigger('pointerdown', { clientX: 5, clientY: 5, pointerType: 'touch' })
+    vi.advanceTimersByTime(300)
+    await row().trigger('pointerup')
+    vi.advanceTimersByTime(300)
+    expect(mode.value).toBe(false)
+    await row().trigger('pointerdown', { clientX: 5, clientY: 5, pointerType: 'touch' })
+    await row().trigger('pointermove', { clientX: 5, clientY: 40 })
+    vi.advanceTimersByTime(600)
+    expect(mode.value).toBe(false)
+    await row().trigger('pointerdown', { clientX: 5, clientY: 5, pointerType: 'touch' })
+    vi.advanceTimersByTime(460)
+    await w.vm.$nextTick()
+    expect(mode.value).toBe(true)
+    await row().trigger('pointerup')
+    await row().trigger('click') // 길게 누른 뒤 따라오는 click 은 삼킨다
+    expect(w.findAll('[data-checked="true"]')).toHaveLength(1)
+    w.unmount()
+  })
+  it('⋯ 시트: 모두 다운로드 / 모든 파일 삭제(빨강) / 취소', async () => {
+    const dl = vi.fn(); const clr = vi.fn(); Host.onDl = dl; Host.onClear = clr
+    const w = mk(); await w.vm.$nextTick()
+    await w.get('[data-testid="file-more"]').trigger('click')
+    const sheet = document.querySelector('[data-testid="file-more-sheet"]')
+    expect(sheet.querySelector('[data-testid="dc-clear-all"]').className).toContain('text-danger')
+    sheet.querySelector('[data-testid="file-download-all"]').click(); await w.vm.$nextTick()
+    expect(dl.mock.calls[0][0]).toHaveLength(3)
+    await w.get('[data-testid="file-more"]').trigger('click')
+    document.querySelector('[data-testid="dc-clear-all"]').click(); await w.vm.$nextTick()
+    expect(clr).toHaveBeenCalledTimes(1)
+    Host.onDl = undefined; Host.onClear = undefined
+    w.unmount()
+  })
+})
+
+describe('FileCard 데스크톱', () => {
+  it('mobile 아니면 행 클릭이 그대로 선택을 토글하고 체크박스 모양이 없다', async () => {
+    const w = mount(FileCard, { props: { file: files[0] }, global: { plugins: [i18n] } })
+    await w.find('.file-row').trigger('click')
+    expect(w.emitted('toggle-selection')).toHaveLength(1)
+    expect(w.find('[data-testid="select-box"]').exists()).toBe(false)
+  })
+})
