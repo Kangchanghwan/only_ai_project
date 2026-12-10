@@ -416,7 +416,7 @@ function mobileInviteQr() {
       />
       <p v-if="peerOffline" class="m-0 mb-2 text-xs text-text-secondary" role="status">{{ t('pair.offlineUploadNote') }}</p>
       <FileGallery
-        :files="files" :room-id="roomId" :is-loading="isLoading" :has-more="hasMore" :scope="scope" :uploads="uploads" :texts="texts" :loading-hint="listHint"
+        :files="files" :room-id="roomId" :is-loading="isLoading" :has-more="hasMore" :scope="scope" :uploads="uploads" :texts="texts" :loading-hint="listHint" mobile
         @remove-text="$emit('remove-text', $event)"
         @cancel-text="$emit('cancel-text', $event)"
         @unlock-text="$emit('unlock-text', $event)"

@@ -18,6 +18,8 @@ const folderShare = inject(FOLDER_SHARE_KEY, null)
 const folderTopState = computed(() => folderShare?.state.value || 'idle')
 
 const props = defineProps({
+  /** 모바일 셸 전용: 선택 바에서 자동 저장·전체 삭제를 ⋯ 메뉴로 옮긴다 */
+  mobile: { type: Boolean, default: false },
   /** 받은 텍스트: 파일과 한 목록에 시간순(최신 먼저)으로 섞어 보여 준다. 선택·일괄 작업 대상은 아니다 */
   texts: {
     type: Array,
@@ -242,6 +244,7 @@ onUnmounted(() => {
       :all-selected="allFilesSelected"
       :scope="scope"
       :private-mode="isPrivate"
+      :mobile="mobile"
       @download-parallel="downloadParallel"
       @toggle-select-all="toggleSelectAll"
       @delete-selected="$emit('delete-selected', selectedFilesArray)"

@@ -58,6 +58,7 @@ import { isValidIdentity, sameIdentity, identityName, describeConnected, animalE
 import { t } from './i18n/translate'
 
 import RoomScreen from './components/RoomScreen.vue'
+import ConfirmSheet from './components/mobile/ConfirmSheet.vue'
 import NotificationToast from './components/NotificationToast.vue'
 import { useQrHost } from './composables/useQrHost'
 import { useQrArrival } from './composables/useQrArrival'
@@ -1487,10 +1488,34 @@ async function handleDeleteFile(file) {
   }
 }
 
+// 좁은 화면(모바일 셸)에서는 window.confirm 대신 앱 확인 시트, 그 밖에는 기존 window.confirm
+const confirmSheet = ref(null)
+let confirmResolve = null
+function askConfirm(kind, count, legacyText) {
+  const narrowNow = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 639.98px)').matches
+  if (!narrowNow) return Promise.resolve(window.confirm(legacyText))
+  return new Promise((resolve) => {
+    confirmResolve?.(false)
+    confirmResolve = resolve
+    confirmSheet.value = {
+      title: t(kind === 'clear' ? 'mobile.confirmClearTitle' : 'mobile.confirmDeleteTitle'),
+      body: t(kind === 'clear' ? 'mobile.confirmClearBody' : 'mobile.confirmDeleteBody', { n: count }),
+      ok: t(kind === 'clear' ? 'mobile.confirmClearOk' : 'mobile.confirmDeleteOk'),
+      cancel: t('mobile.confirmCancel')
+    }
+  })
+}
+function answerConfirm(ok) {
+  confirmSheet.value = null
+  const r = confirmResolve
+  confirmResolve = null
+  r?.(ok)
+}
+
 async function handleDeleteSelected(files) {
   if (!files || files.length === 0) return
 
-  if (!window.confirm(t('notification.confirmDeleteSelected', { count: files.length }))) return
+  if (!(await askConfirm('delete', files.length, t('notification.confirmDeleteSelected', { count: files.length })))) return
 
   let successCount = 0
   let failCount = 0
@@ -1518,7 +1543,8 @@ async function handleClearStorage() {
   const targetRoomId = activeRoomId.value
   if (!targetRoomId) return
 
-  if (!window.confirm(t('notification.confirmClearStorage'))) return
+  const clearCount = (fileManager.files.value || []).filter((f) => f.roomId === targetRoomId).length
+  if (!(await askConfirm('clear', clearCount, t('notification.confirmClearStorage')))) return
 
   try {
     await fileManager.deleteAllFiles(targetRoomId)
@@ -1801,6 +1827,7 @@ onUnmounted(() => {
 
 <template>
   <div id="app">
+    <ConfirmSheet :open="!!confirmSheet" :title="confirmSheet?.title || ''" :body="confirmSheet?.body || ''" :ok-label="confirmSheet?.ok || ''" :cancel-label="confirmSheet?.cancel || ''" @ok="answerConfirm(true)" @cancel="answerConfirm(false)" />
     <div class="app-frame" :class="{ 'app-frame--narrow': currentRoute.type === 'download' }">
       <!-- 잠긴 파일 QR·링크 받기 -->
       <LockedLinkPage

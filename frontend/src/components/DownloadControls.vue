@@ -1,10 +1,11 @@
 <script setup>
-import { computed, inject, watch } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScopeAccent } from '../composables/useScopeAccent'
 import NewMark from './NewMark.vue'
 import { useNewMarks } from '../composables/useNewMarks'
 import { RECEIVE_FOLDER_KEY } from '../utils/receiveFolderContext'
+import { useEscapeClose } from '../composables/useEscapeClose'
 
 const { t } = useI18n()
 
@@ -32,6 +33,11 @@ const props = defineProps({
   privateMode: {
     type: Boolean,
     default: false
+  },
+  /** 모바일 셸 전용: 자동 저장·모든 파일 삭제 버튼을 빼고 오른쪽 끝 ⋯ 메뉴(시트)로 모은다 */
+  mobile: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -41,7 +47,7 @@ const { text: accentText } = useScopeAccent(() => props.scope)
 
 // 자동 저장(PC 전용): 이 방의 파일을 내 폴더에 받고, 열려 있는 동안 새 파일도 자동으로 저장한다
 const receiveFolder = inject(RECEIVE_FOLDER_KEY, null)
-const autoOn = computed(() => !!receiveFolder && (!!receiveFolder.usable || receiveFolder.state.value === 'running'))
+const autoOn = computed(() => !props.mobile && !!receiveFolder && (!!receiveFolder.usable || receiveFolder.state.value === 'running'))
 const autoRunning = computed(() => !!receiveFolder && receiveFolder.state.value === 'running')
 const autoSaved = computed(() => receiveFolder?.done.value || 0)
 const autoFailed = computed(() => receiveFolder?.failed.value || 0)
@@ -66,9 +72,17 @@ function onAutoSave() {
 // 버튼 개수만큼 열을 나눈다 (Tailwind 가 읽도록 클래스는 통째로 적는다)
 const COLS = ['grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4', 'grid-cols-5']
 const colsClass = computed(() => {
-  const n = 1 + (props.selectedCount > 0 ? 2 : 0) + (autoOn.value ? 1 : 0) + (props.privateMode ? 0 : 1)
+  const n = 1 + (props.selectedCount > 0 ? 2 : 0) + (autoOn.value ? 1 : 0) + (props.mobile ? (props.privateMode ? 0 : 1) : (props.privateMode ? 0 : 1))
   return COLS[n - 1]
 })
+
+// 모바일 ⋯ 메뉴 시트
+const moreOpen = ref(false)
+useEscapeClose(() => moreOpen.value, () => { moreOpen.value = false })
+function onClearFromMenu() {
+  moreOpen.value = false
+  emit('clear-storage')
+}
 </script>
 
 <template>
@@ -153,7 +167,7 @@ const colsClass = computed(() => {
     </button>
     <button
       class="dc-btn flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 text-text-secondary disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-black/5 transition-colors"
-      v-if="!privateMode"
+      v-if="!privateMode && !mobile"
       :disabled="totalCount === 0"
       @click="$emit('clear-storage')"
     >
@@ -165,6 +179,28 @@ const colsClass = computed(() => {
       </svg>
       <span class="dc-label text-[11px] leading-tight text-center">{{ t('file.clearStorage') }}</span>
     </button>
+    <button
+      v-if="mobile && !privateMode"
+      type="button"
+      class="dc-btn flex flex-col items-center justify-center py-2.5 px-1 text-ink hover:not-disabled:bg-black/5 transition-colors"
+      :aria-label="t('mobile.fileMenuMore')"
+      aria-haspopup="dialog"
+      data-testid="dc-more"
+      @click="moreOpen = true"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
+    </button>
+    <Teleport v-if="mobile" to="body">
+      <div v-if="moreOpen" class="fixed inset-0 z-[55] flex flex-col justify-end bg-black/40" data-testid="dc-more-sheet" @click.self="moreOpen = false">
+        <div class="mx-auto w-full max-w-[28rem] bg-surface rounded-t-2xl pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.fileMenuMore')">
+          <button type="button" class="w-full min-h-[52px] px-4 flex items-center gap-3 bg-transparent rounded-none text-danger font-bold text-base text-left disabled:opacity-40" :disabled="totalCount === 0" data-testid="dc-clear-all" @click="onClearFromMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0" aria-hidden="true"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /></svg>
+            {{ t('file.clearStorage') }}
+          </button>
+          <button type="button" class="w-full min-h-[52px] px-4 border-t border-border bg-transparent rounded-none text-ink font-bold text-base" data-testid="dc-more-close" @click="moreOpen = false">{{ t('mobile.confirmCancel') }}</button>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 

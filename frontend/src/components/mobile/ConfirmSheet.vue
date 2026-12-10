@@ -1,0 +1,28 @@
+<script setup>
+/** 모바일 확인 시트(window.confirm 대체): 제목 + 설명 + [취소] [확인] */
+import { useEscapeClose } from '../../composables/useEscapeClose'
+const props = defineProps({
+  open: { type: Boolean, default: false },
+  title: { type: String, default: '' },
+  body: { type: String, default: '' },
+  okLabel: { type: String, default: '' },
+  cancelLabel: { type: String, default: '' }
+})
+const emit = defineEmits(['ok', 'cancel'])
+useEscapeClose(() => props.open, () => emit('cancel'))
+</script>
+
+<template>
+  <Teleport to="body">
+    <div v-if="open" class="fixed inset-0 z-[60] flex flex-col justify-end bg-black/40" data-testid="confirm-sheet" @click.self="emit('cancel')">
+      <div class="mx-auto w-full max-w-[28rem] bg-surface rounded-t-2xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]" role="alertdialog" aria-modal="true" :aria-label="title">
+        <h2 class="m-0 text-base font-extrabold text-ink" data-testid="confirm-title">{{ title }}</h2>
+        <p class="mt-2 mb-4 text-sm text-text-secondary" data-testid="confirm-body">{{ body }}</p>
+        <div class="flex gap-2">
+          <button type="button" class="flex-1 min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm" data-testid="confirm-cancel" @click="emit('cancel')">{{ cancelLabel }}</button>
+          <button type="button" class="flex-1 min-h-[48px] rounded-none border-2 border-danger bg-danger text-on-accent font-extrabold text-sm" data-testid="confirm-ok" @click="emit('ok')">{{ okLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </Teleport>
+</template>

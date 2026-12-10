@@ -890,6 +890,14 @@
     "pairOneToOne": "1:1 connect",
     "pairAria": "Send 1:1 connection request to {name}",
     "waitingAccept": "Waiting for them to accept",
-    "helpHint": "How to use ›"
+    "helpHint": "How to use ›",
+    "fileMenuMore": "More file actions",
+    "confirmClearTitle": "Delete all files?",
+    "confirmClearBody": "{n} files in this room will disappear from every device. This can't be undone.",
+    "confirmClearOk": "Delete all",
+    "confirmDeleteTitle": "Delete the selected files?",
+    "confirmDeleteBody": "{n} selected files will disappear from every device. This can't be undone.",
+    "confirmDeleteOk": "Delete",
+    "confirmCancel": "Cancel"
   }
 }

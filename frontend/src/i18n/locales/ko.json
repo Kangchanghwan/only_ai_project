@@ -890,6 +890,14 @@
     "pairOneToOne": "1:1 연결",
     "pairAria": "1:1 연결 요청 {name}",
     "waitingAccept": "수락 기다리는 중",
-    "helpHint": "사용법 보기 ›"
+    "helpHint": "사용법 보기 ›",
+    "fileMenuMore": "파일 메뉴 더 보기",
+    "confirmClearTitle": "모든 파일을 삭제할까요?",
+    "confirmClearBody": "이 방의 파일 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
+    "confirmClearOk": "모두 삭제",
+    "confirmDeleteTitle": "선택한 파일을 삭제할까요?",
+    "confirmDeleteBody": "선택한 파일 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
+    "confirmDeleteOk": "삭제",
+    "confirmCancel": "취소"
   }
 }
