@@ -229,8 +229,10 @@ function handleKeydown(event) {
 }
 
 // ── 모바일 셸: 선택 모드(상태는 셸과 공유) ──
-const mSel = inject(MOBILE_SELECT_KEY, null)
-const selecting = computed(() => !!props.mobile && !!mSel && mSel.mode.value)
+// 모바일 셸은 상태를 셸과 공유하고, 데스크톱은 이 목록 안에서 자체로 갖는다
+const injectedSel = inject(MOBILE_SELECT_KEY, null)
+const mSel = injectedSel || { mode: ref(false), barEl: ref(null) }
+const selecting = computed(() => !!props.mobile && mSel.mode.value)
 let pushedHistory = false
 let deleteWatch = false
 let deleteTimer = null
@@ -336,14 +338,16 @@ onUnmounted(() => {
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
     <div v-else class="flex flex-col gap-2" :class="{ 'mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
-      <Teleport v-if="mobile && mSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
+      <Teleport v-if="mobile && injectedSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
         <SelectionBar :count="selectedCount" :all-selected="allFilesSelected" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       </Teleport>
+      <SelectionBar v-if="mobile && !injectedSel && selecting && files.length > 0" :count="selectedCount" :all-selected="allFilesSelected" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       <FileListHeader
-        v-if="mobile && files.length > 0"
+        v-if="mobile && files.length > 0 && (injectedSel || !selecting)"
         :count="files.length"
         :selecting="selecting"
         :can-clear-all="!isPrivate"
+        :private-mode="isPrivate"
         @toggle-select="selecting ? exitSelection() : enterSelection()"
         @download-all="downloadAll"
         @clear-all="$emit('clear-storage')"

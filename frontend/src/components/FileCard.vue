@@ -110,7 +110,10 @@ function isFromAction(event) {
 
 function onRowClick(event) {
   if (props.mobile && press.swallowClick()) return
-  if (props.mobile && !props.selectMode) return
+  if (props.mobile && !props.selectMode) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) emit('long-press', props.file)
+    return
+  }
   if (!(props.mobile && props.selectMode) && isFromAction(event)) return
   emit('toggle-selection', props.file)
 }

@@ -476,7 +476,7 @@ function mobileInviteQr() {
       </div>
     </template>
   </MobileShell>
-  <div v-else :class="['text-text-primary', files.length > 0 && !isLoading ? 'pb-24' : 'pb-6']">
+  <div v-else class="text-text-primary pb-6">
     <AppHeader ref="headerRef" :user-count="userCount" :is-connecting="isConnecting">
       <!-- 소개·푸터: 도움말 창 안에 두고 화면에서는 숨김(DOM 유지, SEO). 목록이 비면 메인 화면 아래로 옮긴다 -->
       <Teleport :to="extraTarget" :disabled="!showExtraInMain || !extraTarget">
@@ -585,6 +585,7 @@ function mobileInviteQr() {
                 :uploads="uploads"
                 :texts="texts"
                 :loading-hint="listHint"
+                mobile
                 @remove-text="$emit('remove-text', $event)"
                 @cancel-text="$emit('cancel-text', $event)"
                 @unlock-text="$emit('unlock-text', $event)"
