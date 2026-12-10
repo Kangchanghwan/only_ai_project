@@ -11,7 +11,7 @@ const IC = 'min-h-[44px] min-w-[44px] inline-flex items-center justify-center ro
 </script>
 
 <template>
-  <div class="shrink-0 flex items-center gap-1 px-2 min-h-[52px] bg-primary text-white" data-testid="selection-bar">
+  <div class="shrink-0 flex items-center gap-1 px-2 min-h-[52px] bg-surface text-white border-b-2 border-white" data-testid="selection-bar">
     <button type="button" :class="IC" :aria-label="t('mobile.exitSelect')" data-testid="sel-exit" @click="emit('exit')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="w-5 h-5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>

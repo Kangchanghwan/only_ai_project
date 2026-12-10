@@ -225,7 +225,7 @@ async function handleShare(event) {
   <!-- 행 전체 클릭으로 복사하지 않는다. 받기(primary)와 더보기(복사/QR/공유/삭제)를 명시 버튼으로 둔다. -->
   <div
     class="group file-row flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
-    :class="[isSelected ? (mobile ? 'border-white outline outline-[3px] outline-white -outline-offset-[3px]' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
+    :class="[isSelected ? (mobile ? 'border-white outline outline-2 outline-white -outline-offset-2' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     :role="mobile && selectMode ? 'checkbox' : undefined"
     :aria-checked="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
@@ -266,7 +266,7 @@ async function handleShare(event) {
         >
           <FileTypeIcon :name="file.name" :mime="file.type" :title="fileMetadata.type" />
         </div>
-      <span v-if="mobile && selectMode" class="absolute inset-0 flex items-center justify-center rounded-none bg-primary text-white transition-opacity duration-[120ms] motion-reduce:transition-none pointer-events-none" :class="isSelected ? 'opacity-100' : 'opacity-0'" data-testid="select-check" aria-hidden="true">
+      <span v-if="mobile && selectMode" class="absolute inset-0 flex items-center justify-center rounded-none bg-white text-[#0B1F4D] transition-opacity duration-[120ms] motion-reduce:transition-none pointer-events-none" :class="isSelected ? 'opacity-100' : 'opacity-0'" data-testid="select-check" aria-hidden="true">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7" /></svg>
       </span>
     </div>
