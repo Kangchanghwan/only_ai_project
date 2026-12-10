@@ -246,17 +246,20 @@
     "pasteDescription": "Поделиться текстом/изображениями из буфера обмена"
   },
   "helpMobile": {
-    "connect3": "To connect a device on a different Wi-Fi or on mobile data, make a room. Open the 'Rooms' tab below, tap '＋ Add room', and bring in the other device with a QR code, pictures, or a link. An invite QR code works for 10 minutes.",
+    "connect3": "To connect a device on a different Wi-Fi or on mobile data, make a room. Open the 'Rooms' tab below, choose Create a new room, and bring in the other device with a QR code, pictures, or a link. An invite QR code works for 10 minutes.",
     "connect5": "Tap 'Connect' on a device in the device list to open a room just for the two of you. You connect after checking that both screens show the same picture.",
     "connect6": "To check that you're connected, look at the animal name on the other device's own row and find that name in your device list.",
     "send1": "Press and hold the text box and choose 'Paste', or tap the 'Paste' button, to send copied text or images.",
     "send3": "Text you type in the box is sent with the 'Send' button.",
     "more2": "Arrival alerts: turn them on in the 'Settings' tab below to get notified about new files and text even when the app is in the background.",
-    "more3": "Paste: press and hold the text box or tap 'Paste' · Send: the 'Send' button · Pick files: tap 'Select', then choose several files"
+    "more3": "Paste: press and hold the text box or tap 'Paste' · Send: the 'Send' button · Pick files: tap 'Select', then choose several files",
+    "send2": "Tap 'Choose files' to upload files.",
+    "send5": "For photos, tap 'Choose files' and pick from your photo library.",
+    "more1": "Install the app: open it straight from your home screen. On Android and PC (Chrome, Edge) use the install icon in the address bar; on iPhone (Safari) tap Share → 'Add to Home Screen'."
   },
   "landingMobile": {
     "how2": "Paste what you want to move (the 'Paste' button) or pick a file.",
-    "faq3a": "Yes. Open the \"Rooms\" tab → \"＋ Add room\" → \"Create a new room\", then scan the invite QR code on the other device or join with the 4 pictures. It works even on different Wi-Fi or mobile data. Files and text you share inside a room are encrypted on your device. The \"Everyone\" tab also works across networks, but anyone who has the service open can see what you share there, so send sensitive files in a room."
+    "faq3a": "Yes. Open the \"Rooms\" tab → \"Create a new room\", then scan the invite QR code on the other device or join with the 4 pictures. It works even on different Wi-Fi or mobile data. Files and text you share inside a room are encrypted on your device. The \"Everyone\" tab also works across networks, but anyone who has the service open can see what you share there, so send sensitive files in a room."
   },
   "footer": {
     "privacyPolicy": "Политика Конфиденциальности",

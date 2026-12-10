@@ -40,9 +40,9 @@ describe('QA 2: 1:1 연결 요청 쪽이 그림 확인 화면을 본다', () => 
   it('상대가 수락해 그림이 오면 기기 줄 아래에 그림 확인 패널이 뜬다', () => {
     const ctx = { states: ref({ s1: { state: 'pending', sessionId: 'x', expiresAt: Date.now() + 9000, sas: [1, 2, 3, 4], confirmed: false } }), invite: vi.fn(), cancel: vi.fn(), confirm: vi.fn(), incoming: ref(null), open: vi.fn() }
     const w = mount(DeviceListRow, { props: { device: dev }, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: ctx } } })
-    expect(w.find('[data-testid="pair-pending-panel"]').exists()).toBe(true)
-    expect(w.find('[data-testid="pair-same-inline"]').exists()).toBe(true)
-    expect(w.find('[data-testid="chip-waiting"]').exists()).toBe(false)
+    // 줄은 제자리에서 "확인 기다리는 중"만, 확인 블록은 시트 맨 위에 고정(아래 DevicesSheet 테스트)
+    expect(w.find('[data-testid="pair-pending-panel"]').exists()).toBe(false)
+    expect(w.get('[data-testid="chip-waiting"]').text()).toBe('확인 기다리는 중')
   })
   it('수락 전(그림 없음)에는 기다리는 중 문구만', () => {
     const ctx = { states: ref({ s1: { state: 'pending', sessionId: 'x', expiresAt: Date.now() + 9000 } }), invite: vi.fn(), cancel: vi.fn(), confirm: vi.fn(), incoming: ref(null), open: vi.fn() }
@@ -96,8 +96,10 @@ describe('QA 6: 모바일 도움말', () => {
     const mo = mount(HelpModal, { props: { isOpen: true, mobile: true }, global: { plugins: [i18n] }, attachTo: document.body })
     const text = document.body.textContent
     expect(text).not.toMatch(/Ctrl\+V|Ctrl\+Enter|'＋ 방'|알림: ⋯ 메뉴/)
+    for (const bad of ['끌어다', '＋ 방 추가', 'Ctrl']) expect(text).not.toContain(bad)
     expect(text).toContain('붙여넣기')
-    expect(text).toContain("'＋ 방 추가'")
+    expect(text).toContain("'방' 탭")
+    expect(text).toContain('파일 선택')
     mo.unmount()
   })
 })
@@ -185,5 +187,100 @@ describe('QA 13: 초대 버튼 이름', () => {
     expect(document.body.textContent).toContain('초대하기')
     expect(document.body.textContent).not.toContain('휴대폰 초대')
     w.unmount()
+  })
+})
+
+describe('1:1 확인 블록이 기기 목록 맨 위에 고정', () => {
+  it('진행 중이면 목록 위(스크롤 밖)에 그림+같아요/아니에요, 줄은 제자리', async () => {
+    const ctx = { states: ref({ s7: { state: 'pending', sessionId: 'x', expiresAt: Date.now() + 9000, sas: [1, 2, 3, 4], confirmed: false } }), invite: vi.fn(), cancel: vi.fn(), confirm: vi.fn(), incoming: ref(null), open: vi.fn() }
+    const devs = Array.from({ length: 35 }, (_, i) => ({ socketId: 's' + i, identity: { adj: 0, animal: i % 20, suffix: i }, deviceLabel: 'mac', browser: 'Chrome' }))
+    const w = mount(DevicesSheet, { props: { open: true, devices: devs }, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: ctx } }, attachTo: document.body })
+    const pin = w.get('[data-testid="pair-pinned"]')
+    expect(pin.text()).toContain('연결 중')
+    expect(pin.text()).toContain('상대 화면의 그림과 같나요?')
+    expect(w.get('[data-testid="devices-list"]').element.contains(pin.element)).toBe(false)
+    await pin.get('[data-testid="pair-not-same"]').trigger('click')
+    expect(ctx.cancel).toHaveBeenCalledWith('x')
+    expect(w.findAll('[data-testid="chip-waiting"]')).toHaveLength(1)
+    w.unmount()
+  })
+})
+
+describe('모바일 도움말 소개 글에도 PC 표현이 없다', () => {
+  it('끌어다 / ＋ 방 추가 / Ctrl 없음', async () => {
+    const { default: LandingContent } = await import('./LandingContent.vue')
+    const w = mount(LandingContent, { props: { mobile: true }, global: { plugins: [i18n] } })
+    for (const bad of ['끌어다', '＋ 방 추가', 'Ctrl']) expect(w.text()).not.toContain(bad)
+    w.unmount()
+  })
+})
+
+describe('파일 ⋯ 시트: 포커스·Esc', () => {
+  const file = { name: 'a.pdf', url: 'https://x/a.pdf', roomId: 'r', size: 10, type: 'application/pdf', created: Date.now() }
+  it('열면 첫 항목에 포커스, Esc로 닫고 ⋯ 버튼으로 포커스 복귀', async () => {
+    const w = mount(FileCard, { props: { file }, global: { plugins: [i18n] }, attachTo: document.body })
+    const more = w.get('.more-btn')
+    more.element.focus()
+    await more.trigger('click')
+    await nextTick(); await nextTick()
+    const sheet = document.querySelector('.file-actions-sheet')
+    expect(sheet).not.toBeNull()
+    expect(sheet.contains(document.activeElement)).toBe(true)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await nextTick(); await nextTick(); await nextTick()
+    expect(document.querySelector('.file-actions-sheet')).toBeNull()
+    expect(document.activeElement).toBe(more.element)
+    w.unmount()
+  })
+  it('바깥(배경) 클릭으로 닫힌다', async () => {
+    const w = mount(FileCard, { props: { file }, global: { plugins: [i18n] }, attachTo: document.body })
+    await w.get('.more-btn').trigger('click')
+    await nextTick()
+    document.querySelector('.file-actions-sheet').dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await nextTick(); await nextTick()
+    expect(document.querySelector('.file-actions-sheet')).toBeNull()
+    w.unmount()
+  })
+})
+
+describe('잠금 꺼짐 안내는 켜진 채 새로고침했을 때만', () => {
+  it('켬 → 새로고침: 안내, 켬 → 끔 → 새로고침: 없음, 안내 본 뒤 다시 새로고침: 없음', async () => {
+    const load = async () => { vi.resetModules(); return (await import('../composables/useLockState.js')).useLockState() }
+    sessionStorage.clear()
+    let ls = await load()
+    await ls.setLock('ip', 'abcd', { iterations: 1000 })
+    expect(sessionStorage.getItem('lock-was-on:ip')).toBe('1')
+    ls = await load()
+    expect(ls.lapsed.ip).toBe(true)
+    ls = await load()
+    expect(ls.lapsed.ip).toBe(false)
+    await ls.setLock('ip', 'abcd', { iterations: 1000 })
+    ls.clearLock('ip')
+    expect(sessionStorage.getItem('lock-was-on:ip')).toBeNull()
+    ls = await load()
+    expect(ls.lapsed.ip).toBe(false)
+  })
+})
+
+describe('썸네일: 읽혔어도 빈 이미지면 아이콘', () => {
+  const file = { name: 'a.jpg', url: 'https://x/a.jpg', roomId: 'r', size: 1000, type: 'image/jpeg', created: Date.now() }
+  it('로드 전에는 아이콘, naturalWidth 0이면 실패로 처리(원본 폴백 뒤에도 0이면 아이콘만)', async () => {
+    const w = mount(FileCard, { props: { file }, global: { plugins: [i18n] } })
+    expect(w.find('[data-testid="file-type-icon"]').exists()).toBe(true)
+    const img = w.get('img')
+    Object.defineProperty(img.element, 'naturalWidth', { value: 0 })
+    await img.trigger('load') // 썸네일: 빈 이미지 → 원본으로
+    expect(w.get('img').attributes('src')).toBe(file.url)
+    Object.defineProperty(w.get('img').element, 'naturalWidth', { value: 0 })
+    await w.get('img').trigger('load')
+    expect(w.find('img').exists()).toBe(false)
+    expect(w.find('[data-testid="file-type-icon"]').exists()).toBe(true)
+  })
+  it('정상 로드 후에는 이미지가 아이콘을 대신한다', async () => {
+    const w = mount(FileCard, { props: { file }, global: { plugins: [i18n] } })
+    const img = w.get('img')
+    Object.defineProperty(img.element, 'naturalWidth', { value: 40 })
+    await img.trigger('load')
+    expect(w.find('[data-testid="file-type-icon"]').exists()).toBe(false)
   })
 })

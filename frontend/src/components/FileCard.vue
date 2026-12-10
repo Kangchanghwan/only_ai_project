@@ -1,4 +1,5 @@
 <script setup>
+import { useDialogFocus } from '../composables/useDialogFocus'
 import { useLongPress } from '../composables/useLongPress'
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -67,10 +68,12 @@ const fileMetadata = computed(() => {
 const thumbFailed = ref(false)
 // 원본까지 못 불러오면(또는 썸네일만 시도하다 실패) 깨진 이미지 대신 파일 형식 아이콘을 보여 준다
 const imageBroken = ref(false)
+const imgLoaded = ref(false)
 
 watch(() => `${props.file.roomId}::${props.file.name}`, () => {
   thumbFailed.value = false
   imageBroken.value = false
+  imgLoaded.value = false
 })
 
 // 원본이 이 크기보다 크면 썸네일 실패 시 원본으로 폴백하지 않고 아이콘을 보여준다
@@ -90,7 +93,14 @@ const previewSrc = computed(() => {
   return props.file.url
 })
 
+// 읽혔어도 그림이 비어 있으면(200이지만 이미지가 아님, naturalWidth 0) 실패로 본다
+function handleThumbLoad(event) {
+  if ((event?.target?.naturalWidth ?? 1) > 0) imgLoaded.value = true
+  else handleThumbError()
+}
+
 function handleThumbError() {
+  imgLoaded.value = false
   if (!thumbFailed.value && previewSrc.value !== props.file.url) {
     thumbFailed.value = true
     if (showImagePreview.value) trackStoreFallback('preview', props.file.size, 'thumb_failed')
@@ -153,6 +163,7 @@ function closeQRModal() {
 
 // 모바일 더보기 액션 시트 상태 관리
 const isActionsSheetOpen = ref(false)
+const actionsSheetEl = ref(null)
 
 function openActionsSheet(event) {
   event.stopPropagation()
@@ -162,6 +173,8 @@ function openActionsSheet(event) {
 function closeActionsSheet() {
   isActionsSheetOpen.value = false
 }
+// 열면 첫 항목으로 포커스, Esc로 닫기, 닫으면 ⋯ 버튼으로 포커스 복귀 (공통 처리)
+useDialogFocus(() => isActionsSheetOpen.value, () => actionsSheetEl.value, closeActionsSheet)
 
 function handleActionsSheetBackdropClick(event) {
   if (event.target === event.currentTarget) {
@@ -253,24 +266,28 @@ async function handleShare(event) {
     />
     <!-- 썸네일 칸: 선택돼도 그대로 둔다. 선택 표시는 행 테두리를 두껍게 하는 것뿐 -->
     <div class="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0">
+        <!-- 형식 아이콘을 먼저 보여 주고, 이미지가 실제로 읽힌 뒤에만 그 위를 덮는다 (오류·빈 이미지면 아이콘 그대로) -->
+        <div
+          v-if="!showImagePreview || !imgLoaded"
+          class="w-8 h-8 sm:w-10 sm:h-10 rounded-none flex items-center justify-center"
+          :class="accentBgSoft10"
+          data-testid="file-type-icon"
+        >
+          <FileTypeIcon :name="file.name" :mime="file.type" :title="fileMetadata.type" />
+        </div>
         <img
           v-if="showImagePreview"
           :src="previewSrc"
-          :alt="file.name"
+          :alt="imgLoaded ? file.name : ''"
           loading="lazy"
           decoding="async"
           width="40"
           height="40"
           class="w-8 h-8 sm:w-10 sm:h-10 rounded-none object-cover"
+          :class="imgLoaded ? '' : 'absolute inset-0 opacity-0'"
+          @load="handleThumbLoad"
           @error="handleThumbError"
         />
-        <div
-          v-else
-          class="w-8 h-8 sm:w-10 sm:h-10 rounded-none flex items-center justify-center"
-          :class="accentBgSoft10"
-        >
-          <FileTypeIcon :name="file.name" :mime="file.type" :title="fileMetadata.type" />
-        </div>
       <span v-if="mobile && selectMode" class="absolute inset-0 flex items-center justify-center rounded-none bg-ink text-on-ink transition-opacity duration-[120ms] motion-reduce:transition-none pointer-events-none" :class="isSelected ? 'opacity-100' : 'opacity-0'" data-testid="select-check" aria-hidden="true">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7" /></svg>
       </span>
@@ -331,6 +348,7 @@ async function handleShare(event) {
       <Transition name="sheet">
         <div
           v-if="isActionsSheetOpen"
+          ref="actionsSheetEl"
           class="file-actions-sheet fixed inset-0 bg-black/70 z-50 flex items-end sm:items-center sm:justify-center"
           role="dialog"
           aria-modal="true"

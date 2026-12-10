@@ -34,6 +34,9 @@ function markRemove(scope) {
   try { sessionStorage.removeItem(MARK + scope) } catch { /* 저장소를 못 쓰는 환경 */ }
 }
 const lapsed = reactive({ ip: markGet('ip'), global: markGet('global') })
+// 표시는 한 번만 쓴다: 이번 로드에서 읽었으면 지운다. 그래서 잠금이 켜진 채 새로고침했을 때만 안내가 뜨고,
+// 안내를 본 뒤 다시 새로고침하거나 직접 끈 뒤 새로고침하면 뜨지 않는다
+for (const k of ['ip', 'global']) markRemove(k)
 // 칩의 비밀번호 입력창을 다른 곳(막대)에서 열어 달라는 신호
 const editRequest = reactive({ ip: 0, global: 0 })
 
@@ -78,6 +81,7 @@ function clearLock(scope) {
   secrets[scope] = null
   scopes[scope] = null
   markRemove(scope)
+  if (scope in lapsed) lapsed[scope] = false
 }
 
 /** 새로고침으로 꺼졌다는 안내를 닫는다 */
