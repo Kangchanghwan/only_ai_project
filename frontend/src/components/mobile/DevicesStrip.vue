@@ -6,14 +6,21 @@
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DeviceMiniCard from './DeviceMiniCard.vue'
+import AnimalAvatar from '../AnimalAvatar.vue'
+import { isValidIdentity } from '../../utils/identity'
 const { t } = useI18n()
 const props = defineProps({
   devices: { type: Array, default: () => [] },
   /** 내 기기 { socketId, identity, deviceLabel?, browser? } (없으면 내 카드는 없음) */
   me: { type: Object, default: null },
-  pairable: { type: Boolean, default: true }
+  pairable: { type: Boolean, default: true },
+  /** 피드를 내리면 한 줄(아바타 겹침 + 기기 N대 + 펼치기)로 접힌다 */
+  collapsed: { type: Boolean, default: false }
 })
-const emit = defineEmits(['connect'])
+const emit = defineEmits(['connect', 'expand'])
+const all = computed(() => [props.me, ...props.devices].filter(Boolean))
+const total = computed(() => all.value.length)
+const miniAvatars = computed(() => all.value.filter((d) => isValidIdentity(d.identity)).slice(0, 5))
 
 const scroller = ref(null)
 const hidden = ref(0)
@@ -58,7 +65,10 @@ watch(() => [props.devices.length, !!props.me], () => nextTick(measure))
 </script>
 
 <template>
-  <div class="shrink-0 relative border-b border-border bg-surface" data-testid="devices-strip">
+  <div class="shrink-0 relative border-b border-border bg-surface" data-testid="devices-strip" :data-collapsed="collapsed ? 'true' : 'false'">
+    <!-- 펼친 줄: grid 행 높이(1fr↔0fr)로 접고 편다 -->
+    <div class="strip-rows" :class="collapsed ? 'is-closed' : ''" :inert="collapsed" :aria-hidden="collapsed ? 'true' : undefined">
+      <div class="strip-inner relative">
     <div ref="scroller" class="flex items-stretch gap-2 overflow-x-auto px-3 py-2 no-scrollbar" style="scrollbar-width: none" data-testid="devices-chips" @scroll.passive="measure">
       <DeviceMiniCard v-if="me" :device="me" is-me :pairable="false" />
       <DeviceMiniCard v-for="d in devices" :key="d.socketId || d.browser" :device="d" :pairable="pairable" />
@@ -83,8 +93,33 @@ watch(() => [props.devices.length, !!props.me], () => nextTick(measure))
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       <span class="tabular-nums">+{{ hidden }}</span>
     </button>
+      </div>
+    </div>
+    <!-- 접힌 줄 -->
+    <div class="strip-rows strip-mini" :class="collapsed ? '' : 'is-closed'" :inert="!collapsed" :aria-hidden="collapsed ? undefined : 'true'">
+      <div class="strip-inner">
+        <button
+          type="button"
+          class="w-full h-10 px-3 flex items-center gap-2 rounded-none bg-transparent text-left"
+          :aria-expanded="collapsed ? 'false' : 'true'"
+          :aria-label="t('mobile.expandAria')"
+          data-testid="devices-expand"
+          @click="emit('expand')"
+        >
+          <span class="flex items-center shrink-0">
+            <span v-for="(d, i) in miniAvatars" :key="d.socketId || i" class="inline-flex rounded-full ring-2" :class="[i ? '-ml-2' : '', d === me ? 'ring-primary' : 'ring-surface']" data-testid="mini-avatar" :data-me="d === me ? 'true' : undefined"><AnimalAvatar :identity="d.identity" size="xs" /></span>
+          </span>
+          <span class="flex-1 min-w-0 text-sm font-bold text-ink truncate" data-testid="devices-total">{{ t('mobile.deviceTotal', { n: total }) }}</span>
+          <span class="shrink-0 inline-flex items-center gap-0.5 text-sm font-bold text-ink">{{ t('mobile.expand') }}<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 <style scoped>
 .no-scrollbar::-webkit-scrollbar { display: none; }
+.strip-rows { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 150ms ease; }
+.strip-rows.is-closed { grid-template-rows: 0fr; }
+.strip-inner { overflow: hidden; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .strip-rows { transition: none; } }
 </style>

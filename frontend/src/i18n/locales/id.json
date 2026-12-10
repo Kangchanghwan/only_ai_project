@@ -881,6 +881,9 @@
     "folderShare": "Share a folder",
     "navTabAria": "{name} tab",
     "rerollWait": "You can reroll again in a moment",
-    "moreDevices": "Show {n} more devices"
+    "moreDevices": "Show {n} more devices",
+    "deviceTotal": "{n} devices",
+    "expand": "Expand",
+    "expandAria": "Expand device list"
   }
 }

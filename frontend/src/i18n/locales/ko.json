@@ -881,6 +881,9 @@
     "folderShare": "폴더 공유",
     "navTabAria": "{name} 탭",
     "rerollWait": "잠시 후 다시 뽑을 수 있어요",
-    "moreDevices": "기기 {n}대 더 보기"
+    "moreDevices": "기기 {n}대 더 보기",
+    "deviceTotal": "기기 {n}대",
+    "expand": "펼치기",
+    "expandAria": "기기 목록 펼치기"
   }
 }
