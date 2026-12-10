@@ -84,7 +84,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :kind="scopeKind" :count="deviceCount" @open="switcherOpen = true" />
-      <DevicesStrip :devices="others" @connect="emit('invite-qr')" />
+      <DevicesStrip :devices="others" :pairable="scopeKind !== 'private'" @connect="emit('invite-qr')" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 pb-4" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty" @paste="emit('paste-content')" @add-files="composerRef?.openFilePicker()" />

@@ -1,31 +1,28 @@
 <script setup>
-/** 공유 탭 2행: 현재 방에 접속한 "다른" 기기 칩(아바타 + 동물 이름 + 기기·브라우저). 혼자면 안내와 "기기 연결" 버튼 */
+/** 공유 탭 2행: 다른 기기 세로 카드(가로 스크롤) + 맨 끝 "기기 연결" 카드(항상 마지막, 혼자면 이것만) */
 import { useI18n } from 'vue-i18n'
-import AnimalAvatar from '../AnimalAvatar.vue'
-import { isValidIdentity, identityName, deviceAndBrowser } from '../../utils/identity'
+import DeviceMiniCard from './DeviceMiniCard.vue'
 const { t } = useI18n()
-defineProps({ devices: { type: Array, default: () => [] } })
+defineProps({ devices: { type: Array, default: () => [] }, pairable: { type: Boolean, default: true } })
 const emit = defineEmits(['connect'])
-const label = (d) => (isValidIdentity(d.identity) ? identityName(d.identity, t) : `${d.browser || ''} ${d.os || ''}`.trim())
 </script>
 
 <template>
-  <div class="shrink-0 flex items-center min-h-[40px] border-b border-border bg-surface px-3" data-testid="devices-strip">
-    <div v-if="devices.length" class="flex items-center gap-2 overflow-x-auto py-1 w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-testid="devices-chips">
-      <span
-        v-for="d in devices"
-        :key="d.socketId || label(d)"
-        class="shrink-0 inline-flex items-center gap-1.5 min-h-[32px] pl-1 pr-2.5 border border-border bg-surface rounded-none"
-        data-testid="device-chip"
+  <div class="shrink-0 border-b border-border bg-surface" data-testid="devices-strip">
+    <div class="flex items-stretch gap-2 overflow-x-auto px-3 py-2 no-scrollbar" style="scrollbar-width: none" data-testid="devices-chips">
+      <DeviceMiniCard v-for="d in devices" :key="d.socketId || d.browser" :device="d" :pairable="pairable" />
+      <button
+        type="button"
+        class="shrink-0 w-[84px] min-h-[96px] flex flex-col items-center justify-center gap-1 rounded-none border-2 border-ink bg-surface text-ink"
+        data-testid="devices-connect"
+        @click="emit('connect')"
       >
-        <AnimalAvatar v-if="isValidIdentity(d.identity)" :identity="d.identity" size="xs" />
-        <span class="text-sm font-bold text-ink whitespace-nowrap">{{ label(d) }}</span>
-        <span class="text-xs text-text-secondary whitespace-nowrap">{{ deviceAndBrowser(d, t) }}</span>
-      </span>
-    </div>
-    <div v-else class="flex items-center justify-between gap-2 w-full" data-testid="devices-alone">
-      <span class="text-sm text-text-secondary">{{ t('mobile.noOtherDevices') }}</span>
-      <button type="button" class="min-h-[32px] px-2 rounded-none bg-transparent text-ink text-sm font-bold underline" data-testid="devices-connect" @click="emit('connect')">{{ t('mobile.connectDevice') }}</button>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="text-xs font-extrabold px-1 leading-tight text-center">{{ t('mobile.connectDevice') }}</span>
+      </button>
     </div>
   </div>
 </template>
+<style scoped>
+.no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
