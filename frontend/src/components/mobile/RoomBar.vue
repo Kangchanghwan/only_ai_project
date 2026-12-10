@@ -11,11 +11,13 @@ const props = defineProps({
   kind: { type: String, default: 'ip' },
   /** 나를 뺀 접속 기기 [{identity}] */
   others: { type: Array, default: () => [] },
+  /** 내 정체성(맨 앞에 함께 보인다) */
+  me: { type: Object, default: null },
   count: { type: Number, default: 1 }
 })
 const emit = defineEmits(['open'])
 const square = computed(() => (props.kind === 'global' ? 'bg-scope-global' : props.kind === 'private' ? 'bg-scope-private' : 'bg-primary'))
-const shown = computed(() => props.others.filter((d) => isValidIdentity(d?.identity)).slice(0, 4))
+const shown = computed(() => [props.me ? { identity: props.me } : null, ...props.others].filter((d) => d && isValidIdentity(d.identity)).slice(0, 4))
 </script>
 
 <template>

@@ -857,6 +857,10 @@
     "settingsNotify": "Arrival alerts",
     "settingsHowTo": "How to use",
     "settingsLinks": "About",
-    "settingsLanguage": "Language & display"
+    "settingsLanguage": "Language & display",
+    "placeholder": "Type or paste",
+    "lockOn": "On",
+    "lockOff": "Off",
+    "theme": "Theme"
   }
 }

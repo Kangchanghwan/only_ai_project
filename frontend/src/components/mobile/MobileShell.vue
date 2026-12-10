@@ -44,21 +44,27 @@ function onSelect(sel) {
   emit('select', sel)
   tab.value = 'share'
 }
-function onFocusChange(focused) { keyboardOpen.value = focused }
+// 포커스가 빠져도 바로 하단 메뉴를 되살리지 않는다: 공유 버튼을 누르는 사이 입력줄이 밀려 첫 탭이 빗나가는 문제 방지
+let blurTimer = null
+function onFocusChange(focused) {
+  clearTimeout(blurTimer)
+  if (focused) keyboardOpen.value = true
+  else blurTimer = setTimeout(() => { keyboardOpen.value = false }, 350)
+}
 
 // 소프트 키보드: visualViewport가 크게 줄면 열린 것으로 본다 (입력 포커스와 함께 하단 메뉴를 숨긴다)
 let vv = null
 function onVv() {
   if (!vv) return
   const shrunk = window.innerHeight - vv.height > 120
-  if (!shrunk && !document.activeElement?.matches?.('textarea,input')) keyboardOpen.value = false
+  if (!shrunk && !document.activeElement?.matches?.('textarea,input')) onFocusChange(false)
   else if (shrunk) keyboardOpen.value = true
 }
 onMounted(() => {
   vv = typeof window !== 'undefined' ? window.visualViewport : null
   vv?.addEventListener('resize', onVv)
 })
-onBeforeUnmount(() => vv?.removeEventListener('resize', onVv))
+onBeforeUnmount(() => { vv?.removeEventListener('resize', onVv); clearTimeout(blurTimer) })
 watch(tab, () => { switcherOpen.value = false })
 useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
 </script>
@@ -67,7 +73,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <RoomBar :label="roomLabel" :kind="scopeKind" :others="others" :count="deviceCount" @open="switcherOpen = true" />
+      <RoomBar :label="roomLabel" :kind="scopeKind" :others="others" :me="myIdentity" :count="deviceCount" @open="switcherOpen = true" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 pb-4" data-testid="mobile-feed">
         <slot name="feed" />
       </div>

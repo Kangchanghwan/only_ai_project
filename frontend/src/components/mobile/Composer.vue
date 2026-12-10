@@ -6,7 +6,7 @@
 import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/useShareScope'
-import LockChip from '../LockChip.vue'
+import { useLockState, MIN_LOCK_PASSWORD } from '../../composables/useLockState'
 import LockBar from '../LockBar.vue'
 
 const { t } = useI18n()
@@ -26,6 +26,24 @@ const inputRef = ref(null)
 const photoRef = ref(null)
 const fileRef = ref(null)
 const isPrivate = computed(() => isPrivateScope(props.scope))
+const lockState = useLockState()
+const locked = computed(() => !isPrivate.value && lockState.isLocked(props.scope))
+const lockEditing = ref(false)
+const lockPw = ref('')
+const lockErr = ref('')
+function onLockRow() {
+  if (isPrivate.value) return
+  if (locked.value) { lockState.clearLock(props.scope); return }
+  lockEditing.value = !lockEditing.value
+  lockErr.value = ''
+}
+async function applyLock() {
+  if (lockPw.value.length < MIN_LOCK_PASSWORD) { lockErr.value = t('lock.passwordTooShort', { min: MIN_LOCK_PASSWORD }); return }
+  try {
+    await lockState.setLock(props.scope, lockPw.value)
+    lockPw.value = ''; lockEditing.value = false; lockErr.value = ''
+  } catch { lockErr.value = t('lock.errors.setFailed') }
+}
 
 watch(() => props.prefill, async (v) => {
   if (!v || draft.value.trim()) return
@@ -84,11 +102,16 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border" data-testid="menu-file" @click="fileRef?.click()">
         <span class="w-3 h-3 bg-primary shrink-0" aria-hidden="true"></span>{{ t('mobile.addFile') }}
       </button>
-      <div class="border-t border-border p-2" data-testid="menu-lock">
-        <p class="m-0 mb-1 px-1 text-xs text-text-secondary">{{ t('mobile.addLock') }}</p>
-        <LockChip v-if="!isPrivate" :scope="scope" />
-        <p v-else class="m-0 px-1 text-xs font-semibold text-scope-private">{{ t('mobile.privateAutoLocked') }}</p>
-      </div>
+      <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border disabled:opacity-60" :disabled="isPrivate" :aria-pressed="locked ? 'true' : 'false'" data-testid="menu-lock" @click="onLockRow">
+        <span class="w-3 h-3 bg-lock shrink-0" aria-hidden="true"></span>
+        <span class="flex-1">{{ t('mobile.addLock') }}</span>
+        <span class="px-2 py-0.5 text-xs font-extrabold" :class="locked || isPrivate ? 'bg-ink text-on-ink' : 'border border-border text-text-secondary'" data-testid="menu-lock-state">{{ locked || isPrivate ? t('mobile.lockOn') : t('mobile.lockOff') }}</span>
+      </button>
+      <form v-if="lockEditing && !locked && !isPrivate" class="border-t border-border p-2 flex flex-col gap-2" data-testid="menu-lock-form" @submit.prevent="applyLock">
+        <input v-model="lockPw" type="password" autocomplete="off" data-1p-ignore data-lpignore="true" class="min-h-[44px] rounded-none border-2 border-ink bg-surface px-3 text-base text-text-primary" :placeholder="t('lock.passwordPlaceholder')" :aria-label="t('lock.passwordPlaceholder')" data-testid="lock-password" />
+        <button type="submit" class="min-h-[44px] rounded-none bg-ink text-on-ink font-extrabold text-sm" data-testid="lock-apply">{{ t('lock.apply') }}</button>
+        <p v-if="lockErr" class="m-0 text-xs text-primary">{{ lockErr }}</p>
+      </form>
     </div>
 
     <input ref="photoRef" type="file" multiple accept="image/*,video/*" class="sr-only" tabindex="-1" :aria-label="t('mobile.addPhotoVideo')" data-testid="photo-input" @change="onPick" />
@@ -111,7 +134,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
         v-model="draft"
         rows="1"
         class="flex-1 min-w-0 min-h-[44px] max-h-[96px] resize-none rounded-none border-2 border-ink bg-surface text-text-primary text-base px-3 py-[9px] leading-6 outline-none placeholder:text-text-secondary"
-        :placeholder="t('send.placeholder')"
+        :placeholder="t('mobile.placeholder')"
         :aria-label="t('mobile.composerLabel')"
         :disabled="disabled"
         data-testid="text-input"
@@ -123,6 +146,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
       <button
         type="submit"
         class="shrink-0 min-h-[44px] px-4 rounded-none bg-ink text-on-ink font-extrabold text-sm disabled:opacity-50"
+        @mousedown.prevent
         :disabled="disabled || !draft.trim() || sending"
         data-testid="text-share-button"
       >{{ t('file.share') }}</button>

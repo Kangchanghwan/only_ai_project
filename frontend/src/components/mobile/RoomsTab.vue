@@ -18,6 +18,7 @@ const rowCls = (cur) => ['w-full min-h-[56px] px-3 flex items-center gap-3 text-
 
 <template>
   <div class="flex flex-col" data-testid="rooms-tab">
+    <h1 v-if="!compact" class="m-0 px-3 py-3 text-xl font-extrabold text-ink border-b border-border" data-testid="page-title">{{ t('mobile.navRooms') }}</h1>
     <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.myRooms') }}</h2>
     <p v-if="!rows.length" class="m-0 px-3 pb-3 text-sm text-text-secondary">{{ t('mobile.noMyRooms') }}</p>
     <button

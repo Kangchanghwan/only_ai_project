@@ -57,6 +57,7 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
 
 <template>
   <div class="flex flex-col" data-testid="settings-tab">
+    <h1 class="m-0 px-3 py-3 text-xl font-extrabold text-ink border-b border-border" data-testid="page-title">{{ t('mobile.navSettings') }}</h1>
     <section class="px-3 py-4 border-b border-border" data-testid="settings-name">
       <h2 class="m-0 mb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.settingsName') }}</h2>
       <div class="flex items-center gap-3">
@@ -79,7 +80,10 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
     <section class="px-3 py-4 border-b border-border flex flex-col gap-3" data-testid="settings-display">
       <h2 class="m-0 text-xs font-extrabold text-text-secondary">{{ t('mobile.settingsLanguage') }}</h2>
       <LanguageSelector />
-      <ThemeToggleButton />
+      <div class="flex items-center justify-between gap-3" data-testid="settings-theme">
+        <span class="text-sm font-bold text-ink">{{ t('mobile.theme') }}</span>
+        <ThemeToggleButton />
+      </div>
     </section>
 
     <section class="px-3 py-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" data-testid="settings-links">

@@ -857,6 +857,10 @@
     "settingsNotify": "도착 알림",
     "settingsHowTo": "사용법",
     "settingsLinks": "정보",
-    "settingsLanguage": "언어·화면"
+    "settingsLanguage": "언어·화면",
+    "placeholder": "입력하거나 붙여넣기",
+    "lockOn": "켜짐",
+    "lockOff": "꺼짐",
+    "theme": "화면 밝기"
   }
 }

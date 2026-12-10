@@ -1,0 +1,46 @@
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { createI18n } from 'vue-i18n'
+import ko from '../../i18n/locales/ko.json'
+import MobileShell from './MobileShell.vue'
+import Composer from './Composer.vue'
+
+const i18n = createI18n({ legacy: false, locale: 'ko', messages: { ko } })
+afterEach(() => vi.useRealTimers())
+
+describe('모바일 공유 버튼: 한 번 탭으로 전송', () => {
+  it('공유 버튼 mousedown은 기본 동작을 막아 입력 포커스를 유지한다', async () => {
+    const w = mount(Composer, { global: { plugins: [i18n] } })
+    await w.get('[data-testid="text-input"]').setValue('hi')
+    const ev = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    w.get('[data-testid="text-share-button"]').element.dispatchEvent(ev)
+    expect(ev.defaultPrevented).toBe(true)
+    await w.get('[data-testid="mobile-compose-form"]').trigger('submit')
+    expect(w.emitted('share-text')[0][0].content).toBe('hi')
+  })
+  it('placeholder는 짧은 한 줄이다', () => {
+    const w = mount(Composer, { global: { plugins: [i18n] } })
+    expect(w.get('[data-testid="text-input"]').attributes('placeholder')).toBe('입력하거나 붙여넣기')
+  })
+  it('입력 blur 직후에는 하단 메뉴를 바로 되살리지 않는다(350ms 뒤)', async () => {
+    vi.useFakeTimers()
+    const w = mount(MobileShell, { global: { plugins: [i18n] } })
+    const nav = () => ({ isVisible: () => w.get('[data-testid="bottom-nav"]').element.style.display !== 'none' })
+    const input = w.get('[data-testid="text-input"]')
+    await input.trigger('focus')
+    expect(nav().isVisible()).toBe(false)
+    await input.trigger('blur')
+    expect(nav().isVisible()).toBe(false)
+    vi.advanceTimersByTime(400)
+    await w.vm.$nextTick()
+    expect(nav().isVisible()).toBe(true)
+  })
+  it('비밀번호 걸기는 라벨이 있는 메뉴 행이고 켜짐/꺼짐을 보인다', async () => {
+    const w = mount(Composer, { attachTo: document.body, global: { plugins: [i18n] } })
+    await w.get('[data-testid="composer-plus"]').trigger('click')
+    const row = w.get('[data-testid="menu-lock"]')
+    expect(row.text()).toContain('비밀번호 걸기')
+    expect(w.get('[data-testid="menu-lock-state"]').text()).toBe('꺼짐')
+    w.unmount()
+  })
+})
