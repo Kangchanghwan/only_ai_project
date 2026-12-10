@@ -115,3 +115,30 @@ describe('방 이름 머리줄 = 방 바꾸기 버튼', () => {
     w.unmount()
   })
 })
+
+describe('방 탭 → 공유 탭 자동 전환', () => {
+  const shown = (w, id) => w.get(`[data-testid="${id}"]`).element.style.display !== 'none'
+  it('방 행을 고르면 공유 탭으로 바뀌고 select가 올라간다', async () => {
+    for (const row of ['rooms-row-global', 'rooms-row-ip']) {
+      const w = mount(MobileShell, { props: {}, global: g, attachTo: document.body })
+      await w.get('[data-testid="bottom-nav"] [data-testid="nav-rooms"]').trigger('click')
+      expect(shown(w, 'tab-rooms')).toBe(true)
+      await w.get(`[data-testid="tab-rooms"] [data-testid="${row}"]`).trigger('click')
+      expect(w.emitted('select')).toHaveLength(1)
+      expect(shown(w, 'tab-share')).toBe(true)
+      expect(shown(w, 'tab-rooms')).toBe(false)
+      w.unmount()
+    }
+  })
+  it('새 방 만들기·코드 입력·QR은 방 탭에 머문다', async () => {
+    const w = mount(MobileShell, { props: { pairEnabled: true }, global: g, attachTo: document.body })
+    await w.get('[data-testid="bottom-nav"] [data-testid="nav-rooms"]').trigger('click')
+    for (const id of ['rooms-create', 'rooms-enter-code', 'rooms-qr']) {
+      const b = w.find(`[data-testid="${id}"]`)
+      if (b.exists()) await b.trigger('click')
+    }
+    expect(shown(w, 'tab-rooms')).toBe(true)
+    expect(w.emitted('select')).toBeUndefined()
+    w.unmount()
+  })
+})
