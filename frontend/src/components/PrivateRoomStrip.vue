@@ -35,6 +35,11 @@ const otherNames = computed(() =>
 )
 // 다른 기기가 0대면 "아직 나만 있어요", 1대 이상이면 "기기 N대 · 이름 · 이름" (N은 나 포함)
 const hasOthers = computed(() => (props.memberCount != null && props.memberCount > 1) || props.others.length > 0)
+// 모바일(<640px)은 이름 없이 "기기 N대"만 보인다
+const groupCountOnly = computed(() => {
+  const n = props.memberCount != null ? props.memberCount : props.others.length + 1
+  return hasOthers.value ? t('group.members', { n }) : t('group.alone')
+})
 const groupStatus = computed(() => {
   if (!hasOthers.value) return t('group.alone')
   const n = props.memberCount != null ? props.memberCount : props.others.length + 1
@@ -115,10 +120,16 @@ function doLeave() {
           >✎</button>
           <span
             v-if="isGroup"
-            class="inline-flex items-center gap-1 text-xs"
+            class="hidden sm:inline-flex items-center gap-1 text-xs"
             :class="hasOthers ? 'text-scope-private' : 'text-text-secondary'"
             data-testid="group-members"
           >{{ groupStatus }}</span>
+          <span
+            v-if="isGroup"
+            class="sm:hidden inline-flex items-center gap-1 text-xs"
+            :class="hasOthers ? 'text-scope-private' : 'text-text-secondary'"
+            data-testid="group-members-short"
+          >{{ groupCountOnly }}</span>
           <span
             v-else
             class="inline-flex items-center gap-1 text-xs"
