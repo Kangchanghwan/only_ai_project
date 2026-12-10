@@ -43,6 +43,18 @@ const emit = defineEmits(['select', 'invite-qr', 'create', 'enter-code', 'reroll
 const tab = ref('share')
 const composerRef = ref(null)
 const draft = ref('')
+// 전송 성공 시 공유 입력을 여기서 비운다: 빈 화면 입력이 이미 사라진(화면 전환) 뒤에 done이 불려도 지워지도록
+function onShareText(payload) {
+  const sent = payload.content
+  const done = payload.done
+  emit('share-text', {
+    ...payload,
+    done: (ok) => {
+      if (ok && draft.value.trim() === sent) draft.value = ''
+      done?.(ok)
+    }
+  })
+}
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
 const keyboardOpen = ref(false)
@@ -88,7 +100,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
       <DevicesStrip :devices="others" :pairable="scopeKind !== 'private'" @connect="emit('invite-qr')" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 pb-4 flex flex-col" data-testid="mobile-feed">
         <slot name="feed" />
-        <EmptyState v-if="showEmpty" v-model="draft" :scope="scope" :disabled="composeDisabled" @paste="emit('paste-content')" @add-files="composerRef?.openFilePicker()" @share-text="emit('share-text', $event)" />
+        <EmptyState v-if="showEmpty" v-model="draft" :scope="scope" :disabled="composeDisabled" @paste="emit('paste-content')" @add-files="composerRef?.openFilePicker()" @share-text="onShareText" />
       </div>
       <Composer
         v-if="!hideComposer"
@@ -100,7 +112,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
         :note="composeNote"
         :prefill="prefillText"
         :storage-mode="storageMode"
-        @share-text="emit('share-text', $event)"
+        @share-text="onShareText"
         @upload-files="emit('upload-files', $event)"
       />
     </section>

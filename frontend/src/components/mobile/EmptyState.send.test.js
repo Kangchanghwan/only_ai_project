@@ -62,3 +62,30 @@ describe('빈 방: 가운데 입력 화면', () => {
     w.unmount()
   })
 })
+
+describe('전송 성공 후 공유 입력 비우기', () => {
+  it('빈 화면에서 보내고 화면이 목록으로 바뀐 뒤 done(true)가 와도 Composer 입력이 비워진다', async () => {
+    const w = shell()
+    await w.get('[data-testid="empty-input"]').setValue('보낼 글')
+    await w.get('[data-testid="empty-share"]').trigger('click')
+    const [payload] = w.emitted('share-text')[0]
+    await w.setProps({ showEmpty: false }) // 항목이 생겨 목록 화면으로 전환
+    expect(w.get('[data-testid="mobile-composer"] [data-testid="text-input"]').element.value).toBe('보낼 글')
+    payload.done(true)
+    await w.vm.$nextTick()
+    expect(w.get('[data-testid="mobile-composer"] [data-testid="text-input"]').element.value).toBe('')
+    w.unmount()
+  })
+  it('실패(done(false))면 입력을 남기고, Composer에서 보낸 경우도 성공하면 비운다', async () => {
+    const w = shell({ showEmpty: false })
+    const input = w.get('[data-testid="mobile-composer"] [data-testid="text-input"]')
+    await input.setValue('abc')
+    await w.get('[data-testid="mobile-compose-form"]').trigger('submit')
+    const [p1] = w.emitted('share-text')[0]
+    p1.done(false); await w.vm.$nextTick()
+    expect(input.element.value).toBe('abc')
+    p1.done(true); await w.vm.$nextTick()
+    expect(input.element.value).toBe('')
+    w.unmount()
+  })
+})
