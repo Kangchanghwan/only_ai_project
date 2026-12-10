@@ -949,6 +949,12 @@
     "devicesList": "View device list",
     "devicesCountDesc": "{n} connected devices",
     "confirmDeleteBodyNames": "{names} ({n}) will disappear from every device. This can't be undone.",
-    "deleting": "Deleting…"
+    "deleting": "Deleting…",
+    "scanTitle": "Scan QR",
+    "scanHint": "Point the camera at the invite QR",
+    "scanDenied": "Camera is unavailable. Scan the QR with your phone camera app instead.",
+    "scanUnsupported": "This browser cannot scan in the app. Scan the QR with your phone camera app instead.",
+    "scanClose": "Close",
+    "scanUnknown": "This is not a QR invite for this app"
   }
 }

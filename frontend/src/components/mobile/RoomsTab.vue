@@ -3,6 +3,8 @@
 import { useI18n } from 'vue-i18n'
 import RoomAvatars from '../RoomAvatars.vue'
 import NavIcon from './NavIcon.vue'
+import QrScanner from './QrScanner.vue'
+import { ref } from 'vue'
 const { t } = useI18n()
 defineProps({
   rows: { type: Array, default: () => [] },
@@ -16,7 +18,9 @@ defineProps({
   /** 시트 안에서는 아래 버튼을 숨긴다 */
   compact: { type: Boolean, default: false }
 })
-const emit = defineEmits(['select', 'invite-qr', 'create', 'enter-code'])
+const emit = defineEmits(['select', 'invite-qr', 'scan-result', 'create', 'enter-code'])
+const scanOpen = ref(false)
+function onScanned(text) { scanOpen.value = false; emit('scan-result', text) }
 const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex items-center gap-3 text-left rounded-none border-b border-border border-l-4', cur ? 'bg-tint border-l-ink' : 'bg-surface border-l-transparent']
 </script>
 
@@ -52,11 +56,12 @@ const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex 
     </button>
 
     <div v-if="!compact" class="p-3 flex flex-col gap-2">
-      <button type="button" class="min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm" data-testid="rooms-qr" @click="emit('invite-qr')">{{ t('mobile.joinByQr') }}</button>
+      <button type="button" class="min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm" data-testid="rooms-qr" @click="scanOpen = true">{{ t('mobile.joinByQr') }}</button>
       <template v-if="pairEnabled">
         <button type="button" class="min-h-[48px] rounded-none bg-ink text-on-ink font-extrabold text-sm" data-testid="rooms-create" @click="emit('create')">{{ t('mobile.newRoom') }}</button>
         <button type="button" class="min-h-[44px] rounded-none bg-transparent text-ink font-bold text-sm underline" data-testid="rooms-enter-code" @click="emit('enter-code')">{{ t('mobile.enterCode') }}</button>
       </template>
     </div>
-  </div>
+    <QrScanner v-if="scanOpen" @close="scanOpen = false" @result="onScanned" />
+</div>
 </template>

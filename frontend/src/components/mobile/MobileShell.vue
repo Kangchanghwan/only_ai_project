@@ -43,7 +43,7 @@ const props = defineProps({
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' }
 })
-const emit = defineEmits(['select', 'invite-qr', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['select', 'invite-qr', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
 
 const tab = ref('share')
 const composerRef = ref(null)
@@ -165,6 +165,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
         :pair-enabled="pairEnabled"
         @select="onSelect"
         @invite-qr="emit('invite-qr')"
+        @scan-result="emit('scan-result', $event)"
         @create="emit('create')"
         @enter-code="emit('enter-code')"
       />
@@ -184,7 +185,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     </div>
 
     <!-- 연결된 기기 창 -->
-    <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
+    <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
 
     <HelpModal mobile :is-open="helpOpen" @close="helpOpen = false">
       <slot name="help" />

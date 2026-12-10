@@ -428,8 +428,17 @@ const visibleFiles = computed(() =>
 // 보관 남은 시간 표시·만료 정리용 시계 (15초마다)
 const nowTick = ref(Date.now())
 let nowTimer = null
+let lastListSync = 0
+/** 방 목록을 서버와 다시 맞춘다. 올린 직후·탭이 다시 보일 때 (모바일 브라우저가 파일 고르는 사이 탭을 멈춰도 목록이 어긋나지 않게) */
+function syncFileList(minGapMs = 4000) {
+  const now = Date.now()
+  if (now - lastListSync < minGapMs || roomManager.roomIds.value.length === 0) return
+  lastListSync = now
+  Promise.resolve(fileManager.loadFilesFromRooms(allRoomIds.value, { limit: FILE_PAGE_SIZE })).catch(() => {})
+}
 function onNowVisibility() {
   if (document.hidden) return
+  syncFileList()
   nowTick.value = Date.now()
   textQueue.expire(nowTick.value)
 }
@@ -1018,6 +1027,7 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
   if (summary.successCount > 0) {
     // GA4 주요 이벤트: 실제로 업로드에 성공한 파일 수만 집계한다
     const viaParam = extra.via === 'edit' ? { via: 'edit' } : {}
+    if (isPrv) setTimeout(() => syncFileList(0), 1500)
     if (isPrv) trackEvent('private_upload', { file_count: summary.successCount, ...viaParam })
     else trackEvent('file_upload', { file_count: summary.successCount, scope: targetScope, ...viaParam })
     trackUploadFileInfo(uploadedForMeta, isPrv ? 'prv' : targetScope, trackEvent, viaParam)
@@ -1735,6 +1745,20 @@ const onQrCodeEvent = () => takeQrCode()
 // 방 탭 QR: 지금 보고 있는 방의 꼬리표를 QR에 담는다
 watch(() => privateRoomIdOfScope(shareScope.scope.value), (id) => qrHost.setRoom(id), { immediate: true })
 
+/** 방 탭 QR 스캔 결과: 그룹 초대·QR 링크면 기존 입장 흐름으로 잇는다 */
+function handleScanResult(text) {
+  const raw = String(text || '')
+  const at = raw.indexOf('#')
+  const hash = at >= 0 ? raw.slice(at) : ''
+  if (hash.startsWith('#/pv?')) {
+    const inv = parseInvite(hash)
+    if (inv) { groupRooms.acceptInvite(inv); return }
+  }
+  const link = hash ? parseQrLink(hash) : null
+  if (link) { qrArrival.start(link); return }
+  notification.showError(t('mobile.scanUnknown'))
+}
+
 /** 이미 열린 탭에서 주소의 # 뒤만 #/pv?... 로 바뀐 경우 (index.html이 옮겨 두고 이벤트로 알린다) */
 function onGroupInviteEvent() {
   const h = window.__csGroupInvite
@@ -1899,6 +1923,7 @@ onUnmounted(() => {
         @leave-private="handlePrivateLeave"
         @leave-rooms="handleLeaveRooms"
         @rename-room="handleRenameRoom"
+        @scan-result="handleScanResult"
         @group-create="groupRooms.createRoom"
         @group-add="groupRooms.openChoice"
         @code-enter="groupRooms.openEnter"

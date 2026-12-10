@@ -132,6 +132,7 @@ const emit = defineEmits([
   'load-more',
   'select-scope',
   'reroll-identity',
+  'scan-result',
   'share-text',
   'cancel-upload',
   'cancel-all',
@@ -402,6 +403,7 @@ function mobileInviteQr() {
     :storage-mode="textStorageMode"
     @select="mobileSelect"
     @invite-qr="mobileInviteQr"
+    @scan-result="$emit('scan-result', $event)"
     @create="$emit('group-create')"
     @enter-code="$emit('code-enter')"
     @reroll="$emit('reroll-identity')"

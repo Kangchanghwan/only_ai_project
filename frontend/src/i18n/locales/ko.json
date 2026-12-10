@@ -949,6 +949,12 @@
     "devicesList": "기기 목록 보기",
     "devicesCountDesc": "연결된 기기 {n}대",
     "confirmDeleteBodyNames": "{names} {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
-    "deleting": "삭제하는 중…"
+    "deleting": "삭제하는 중…",
+    "scanTitle": "QR 스캔",
+    "scanHint": "초대 QR을 화면 가운데에 맞춰 주세요",
+    "scanDenied": "카메라를 쓸 수 없어요. 폰 기본 카메라 앱으로 QR을 찍어 주세요.",
+    "scanUnsupported": "이 브라우저는 앱 안 스캔을 지원하지 않아요. 폰 기본 카메라 앱으로 QR을 찍어 주세요.",
+    "scanClose": "닫기",
+    "scanUnknown": "이 앱의 초대 QR이 아니에요"
   }
 }
