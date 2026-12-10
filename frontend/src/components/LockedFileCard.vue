@@ -339,7 +339,7 @@ onUnmounted(() => clearInterval(revealTimer))
 <template>
   <div
     class="group file-row relative overflow-hidden flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200"
-    :class="[isSelected ? (mobile ? 'border-primary border-2 bg-primary/20' : 'border-ink file-row-selected') : 'border-border', selectable ? 'cursor-pointer select-none' : '']"
+    :class="[isSelected ? (mobile ? 'border-primary border-2 !bg-primary/20' : 'border-ink file-row-selected') : 'border-border', selectable ? 'cursor-pointer select-none' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     :aria-selected="mobile && selectMode && selectable ? (isSelected ? 'true' : 'false') : undefined"
     :aria-pressed="mobile && selectMode && selectable ? (isSelected ? 'true' : 'false') : undefined"
