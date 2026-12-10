@@ -16,7 +16,7 @@ defineProps({
   compact: { type: Boolean, default: false }
 })
 const emit = defineEmits(['select', 'invite-qr', 'create', 'enter-code'])
-const rowCls = (cur) => ['w-full min-h-[56px] px-3 flex items-center gap-3 text-left rounded-none border-b border-border', cur ? 'bg-tint border-l-4 border-l-ink' : 'bg-surface']
+const rowCls = (cur) => ['w-full min-h-[56px] px-3 flex items-center gap-3 text-left rounded-none border-b border-border border-l-4', cur ? 'bg-tint border-l-ink' : 'bg-surface border-l-transparent']
 </script>
 
 <template>
