@@ -171,11 +171,11 @@ describe('RoomBar 머리줄', () => {
     await btn.trigger('click')
     expect(bar.emitted('devices')).toHaveLength(1)
   })
-  it('아바타는 방 목록과 같은 RoomAvatars: 최대 3개 + …, 숫자 없음, 내 아바타 첫째(코랄 링)', () => {
+  it('아바타는 방 목록과 같은 RoomAvatars: 최대 5개 + …, 숫자 없음, 내 아바타 첫째(코랄 링)', () => {
     const others = Array.from({ length: 8 }, (_, i) => ({ socketId: `s${i}`, identity: { adj: 0, animal: i, suffix: 1 } }))
     const bar = mount(RoomBar, { props: { label: 'x', me: { socketId: 'm', identity: { adj: 0, animal: 9, suffix: 1 } }, others }, global: { plugins: [i18n] } })
     const av = bar.findAll('[data-testid="room-avatar"]')
-    expect(av).toHaveLength(3)
+    expect(av).toHaveLength(5)
     expect(av[0].classes()).toContain('ring-primary')
     expect(av[1].classes()).not.toContain('ring-primary')
     expect(bar.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)

@@ -17,12 +17,13 @@ const props = defineProps({
   /** true면 첫 아바타(내 기기)에 코랄 링을 둔다(모바일 헤더) */
   highlightFirst: { type: Boolean, default: false },
   /** true면 겹침을 줄여 아바타가 더 보이게 한다(모바일 헤더) */
-  loose: { type: Boolean, default: false }
+  loose: { type: Boolean, default: false },
+  /** 보여 줄 아바타 최대 개수(기본 3, 모바일 헤더는 5) */
+  max: { type: Number, default: 3 }
 })
-const MAX = 3
 // 3개일 때 +N 원까지 4개가 겹쳐도 탭이 넓어지지 않게 xs는 더 깊게 겹친다
-const shown = computed(() => props.members.slice(0, MAX))
-const more = computed(() => Math.max(0, props.members.length - MAX))
+const shown = computed(() => props.members.slice(0, props.max))
+const more = computed(() => Math.max(0, props.members.length - props.max))
 const box = computed(() => (props.size === 'md' ? 'w-10 h-10' : props.size === 'xs' ? 'w-5 h-5' : 'w-8 h-8'))
 const overlap = computed(() => (props.size === 'md' ? '-ml-4' : props.size === 'xs' ? (props.loose ? '-ml-1' : '-ml-2.5') : '-ml-3'))
 const ring = computed(() => (props.size === 'xs' ? 'ring-[1.5px]' : 'ring-2'))
@@ -31,7 +32,7 @@ const STEP = { md: 24, sm: 20, xs: 10 } // 겹친 뒤 아바타 하나가 더 �
 const ELLIPSIS_W = 14
 const slotPx = computed(() => {
   const a = AV[props.size] ?? 20
-  return a + 2 * (STEP[props.size] ?? 10) + ELLIPSIS_W
+  return a + (props.max - 1) * (STEP[props.size] ?? 10) + ELLIPSIS_W
 })
 const slotStyle = computed(() => (props.fixed ? { width: `${slotPx.value}px` } : null))
 const showEllipsis = computed(() => props.overflow === 'ellipsis' && more.value > 0)
@@ -48,7 +49,7 @@ const moreText = computed(() => (props.size === 'xs' ? 'text-[9px]' : 'text-[11p
       </svg>
     </span>
     <template v-else>
-      <span v-for="(m, i) in shown" :key="i" :class="['inline-flex rounded-full', highlightFirst && i === 0 ? 'ring-primary' : 'ring-surface', ring, i > 0 ? overlap : '']" :style="{ zIndex: MAX + 1 - i }" data-testid="room-avatar">
+      <span v-for="(m, i) in shown" :key="i" :class="['inline-flex rounded-full', highlightFirst && i === 0 ? 'ring-primary' : 'ring-surface', ring, i > 0 ? overlap : '']" :style="{ zIndex: max + 1 - i }" data-testid="room-avatar">
         <AnimalAvatar :identity="m.identity" :size="size" />
       </span>
       <span v-if="showEllipsis" class="ml-0.5 inline-flex items-center text-text-secondary font-bold leading-none text-sm" data-testid="room-avatars-ellipsis">…</span>

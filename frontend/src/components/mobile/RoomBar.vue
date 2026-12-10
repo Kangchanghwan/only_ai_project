@@ -40,7 +40,7 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       data-testid="room-bar-devices-button"
       @click="emit('devices')"
     >
-      <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose />
+      <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
     </button>
   </header>
 </template>
