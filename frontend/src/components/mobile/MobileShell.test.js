@@ -52,7 +52,8 @@ describe('방 이름 앞 아바타', () => {
   it('RoomBar: 최대 3개 겹침 + N, 혼자면 회색 방 아이콘', () => {
     const many = mount(RoomBar, { props: { label: 'x', others: [id(0), id(1), id(2), id(3), id(4)] }, global: { plugins: [i18n] } })
     expect(many.findAll('[data-testid="room-avatar"]').length).toBe(3)
-    expect(many.get('[data-testid="room-avatars-more"]').text()).toBe('+2')
+    expect(many.find('[data-testid="room-avatars-more"]').exists()).toBe(false)
+    expect(many.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
     const alone = mount(RoomBar, { props: { label: 'x', others: [] }, global: { plugins: [i18n] } })
     expect(alone.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
   })
@@ -60,5 +61,29 @@ describe('방 이름 앞 아바타', () => {
     const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [id(1)], online: 1, connected: true }], ipMembers: [], globalMembers: [id(2)] }, global: { plugins: [i18n] } })
     expect(w.findAll('[data-testid="room-avatars"]').length).toBe(3)
     expect(w.find('span.w-3.h-3').exists()).toBe(false)
+  })
+})
+
+import RoomAvatars from '../RoomAvatars.vue'
+describe('RoomAvatars 모바일 모드(ellipsis + fixed)', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ identity: { adj: 0, animal: i, suffix: 1 } }))
+  const mountM = (n, extra = {}) => mount(RoomAvatars, { props: { members: mk(n), size: 'xs', overflow: 'ellipsis', fixed: true, ...extra } })
+  it('…은 3개 초과일 때만, +N 원은 없다', () => {
+    for (const n of [0, 1, 3]) expect(mountM(n).find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(false)
+    const w = mountM(5)
+    expect(w.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
+    expect(w.findAll('[data-testid="room-avatar"]').length).toBe(3)
+    expect(w.find('[data-testid="room-avatars-more"]').exists()).toBe(false)
+  })
+  it('칸 폭은 0/1/3/5대에서 같다', () => {
+    const widths = [0, 1, 3, 5].map((n) => mountM(n).get('[data-testid="room-avatars"]').attributes('style'))
+    expect(new Set(widths).size).toBe(1)
+    expect(widths[0]).toMatch(/width: \d+px/)
+  })
+  it('기본(데스크톱)은 그대로 +N 원이고 폭 고정이 없다', () => {
+    const w = mount(RoomAvatars, { props: { members: mk(5) } })
+    expect(w.get('[data-testid="room-avatars-more"]').text()).toBe('+2')
+    expect(w.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(false)
+    expect(w.get('[data-testid="room-avatars"]').attributes('style')).toBeUndefined()
   })
 })

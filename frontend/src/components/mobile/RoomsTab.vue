@@ -33,19 +33,19 @@ const rowCls = (cur) => ['w-full min-h-[56px] px-3 flex items-center gap-3 text-
       data-testid="rooms-row-private"
       @click="emit('select', { kind: 'private', roomId: r.roomId })"
     >
-      <RoomAvatars :members="r.members || []" size="sm" />
+      <RoomAvatars :members="r.members || []" size="xs" overflow="ellipsis" fixed />
       <span class="flex-1 min-w-0 truncate font-bold text-ink">{{ r.label }}</span>
       <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: r.online + (r.connected ? 1 : 0) }) }}</span>
     </button>
 
     <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.autoRooms') }}</h2>
     <button type="button" :class="rowCls(scope === 'ip')" :aria-current="scope === 'ip' ? 'true' : undefined" data-testid="rooms-row-ip" @click="emit('select', { kind: 'ip' })">
-      <RoomAvatars :members="ipMembers" size="sm" />
+      <RoomAvatars :members="ipMembers" size="xs" overflow="ellipsis" fixed />
       <span class="flex-1 min-w-0 truncate font-bold text-ink">{{ t('shareScope.ip') }}</span>
       <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: ipCount }) }}</span>
     </button>
     <button type="button" :class="rowCls(scope === 'global')" :aria-current="scope === 'global' ? 'true' : undefined" data-testid="rooms-row-global" @click="emit('select', { kind: 'global' })">
-      <RoomAvatars :members="globalMembers" size="sm" />
+      <RoomAvatars :members="globalMembers" size="xs" overflow="ellipsis" fixed />
       <span class="flex-1 min-w-0 truncate font-bold text-ink">{{ t('shareScope.global') }}</span>
       <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: globalCount }) }}</span>
     </button>

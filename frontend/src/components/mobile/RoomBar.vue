@@ -28,7 +28,7 @@ const emit = defineEmits(['open'])
       data-testid="room-bar-switch"
       @click="emit('open')"
     >
-      <RoomAvatars :members="others" size="sm" :data-kind="kind" />
+      <RoomAvatars :members="others" size="xs" overflow="ellipsis" fixed :data-kind="kind" />
       <span class="truncate font-extrabold text-ink text-base">{{ label }}</span>
       <span class="text-ink text-xs shrink-0" aria-hidden="true">▾</span>
     </button>
