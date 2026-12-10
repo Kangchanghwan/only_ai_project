@@ -959,6 +959,7 @@
     "scanUnknown": "이 앱의 초대 QR이 아니에요",
     "listCount": "텍스트 {m}개 · 파일 {n}개",
     "textsCount": "텍스트 {n}개",
-    "selectionBar": "선택 동작"
+    "selectionBar": "선택 동작",
+    "clearAllShort": "모두 삭제"
   }
 }
