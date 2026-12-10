@@ -100,7 +100,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
       <DevicesStrip :devices="others" :pairable="scopeKind !== 'private'" @connect="emit('invite-qr')" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 pb-4 flex flex-col" data-testid="mobile-feed">
         <slot name="feed" />
-        <EmptyState v-if="showEmpty" v-model="draft" :scope="scope" :disabled="composeDisabled" @paste="emit('paste-content')" @add-files="composerRef?.openFilePicker()" @share-text="onShareText" />
+        <EmptyState v-if="showEmpty"><slot name="empty" /></EmptyState>
       </div>
       <Composer
         v-if="!hideComposer"

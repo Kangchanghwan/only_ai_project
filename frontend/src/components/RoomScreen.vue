@@ -439,6 +439,22 @@ function mobileInviteQr() {
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
       <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />
     </template>
+    <template #empty>
+      <TextShareBox
+        :scope="scope"
+        :prefill="prefillText"
+        :receiver-count="textReceiverCount"
+        :receiver-hint="receiverHint"
+        :storage-mode="textStorageMode"
+        :has-items="false"
+        :placeholder="t('mobile.placeholder')"
+        :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
+        :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
+        @share-text="$emit('share-text', $event)"
+        @upload-files="$emit('upload-files', $event)"
+        @paste-content="$emit('paste-content')"
+      />
+    </template>
     <template #help>
       <div class="help-extra" data-testid="help-extra">
         <div class="landing-separator border-t border-border pt-6" data-testid="landing-separator"><LandingContent /></div>

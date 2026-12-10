@@ -39,7 +39,9 @@ const props = defineProps({
   /** 보내는 텍스트의 보관 방식: private(1:1 방 키) | locked(범위 잠금) | plain(평문) | none(보관 안 함) */
   storageMode: { type: String, default: 'none' },
   /** 이 범위의 한 목록(파일+텍스트)에 항목이 있는지: 없으면 입력 영역을 크게 */
-  hasItems: { type: Boolean, default: false }
+  hasItems: { type: Boolean, default: false },
+  /** 입력란 안내 문구 (비우면 기본 문구). 모바일 빈 화면에서만 짧은 문구를 넘긴다 */
+  placeholder: { type: String, default: '' }
 })
 
 const emit = defineEmits(['share-text', 'upload-files', 'paste-content'])
@@ -229,7 +231,7 @@ function onKeydown(event) {
           rows="1"
           class="block w-full min-w-0 max-h-[150px] resize-none overflow-y-auto rounded-none border-0 outline-none text-text-primary text-sm px-3 py-3 leading-5 placeholder:text-text-secondary"
           :class="hasItems ? 'min-h-[48px] bg-surface' : 'min-h-[100px] sm:min-h-[140px] bg-tint'"
-          :placeholder="t('send.placeholder')"
+          :placeholder="placeholder || t('send.placeholder')"
           :title="t('text.autoShareHint')"
           :aria-label="t('text.share')"
           data-testid="text-input"
