@@ -303,3 +303,20 @@ describe('전체 삭제·선택 삭제 확인 문구', () => {
     for (const k of ['confirmClearBodyLocked', 'clearDone', 'clearDoneLocked', 'clearNothing', 'lockedFilesCount', 'confirmDeleteBodyList']) expect(en[k]).toBeTruthy()
   })
 })
+
+describe('선택 삭제 확인 이름 (그룹 방 포함)', () => {
+  it('풀린 잠긴/그룹 방 파일은 실제 이름, 안 풀렸으면 잠긴 파일(해시 금지)', async () => {
+    const { deleteConfirmNames } = await import('../utils/deleteConfirmNames.js')
+    const hash = '2071f29c' + 'a'.repeat(40) + 'b2'
+    const nameFor = (room, id) => (id === 'h1' ? '비밀문서.pdf' : null)
+    const r = deleteConfirmNames([
+      { roomId: 'prv-g-x', name: 'h1', locked: true },
+      { roomId: 'prv-g-x', name: hash, locked: true },
+      { roomId: 'prv-g-x', name: 'zzz', locked: true },
+      { roomId: 'ip', name: '회의록.docx' }
+    ], nameFor)
+    expect(r.known).toEqual(['비밀문서.pdf', '회의록.docx'])
+    expect(r.unknown).toBe(2)
+    expect(r.known.join()).not.toContain('2071f29c')
+  })
+})

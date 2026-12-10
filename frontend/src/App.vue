@@ -5,6 +5,7 @@
  * 전체 공유 룸(room-shared)과 IP 격리 룸에 동시 입장합니다.
  * 업로드 시 공유 대상을 선택할 수 있습니다.
  */
+import { deleteConfirmNames } from './utils/deleteConfirmNames'
 import { onMounted, onUnmounted, ref, computed, watch, nextTick, defineAsyncComponent, provide } from 'vue'
 import { useRoomManager } from './composables/useRoomManager'
 import { useFileManager } from './composables/useFileManager'
@@ -1525,13 +1526,7 @@ async function handleDeleteSelected(files) {
   if (!files || files.length === 0) return
 
   // 실제 이름을 모르는 파일(아직 풀지 않은 잠긴 파일)은 해시 대신 "잠긴 파일"로 부른다
-  const known = []
-  let unknown = 0
-  for (const f of files) {
-    const real = f.locked ? lockState.nameFor(f.roomId, f.name) : f.name
-    if (real) known.push(real)
-    else unknown++
-  }
+  const { known, unknown } = deleteConfirmNames(files, lockState.nameFor)
   let body
   if (unknown > 0 && files.length <= 3) {
     const list = [...known, t('mobile.lockedFilesCount', { n: unknown })].join(', ')
