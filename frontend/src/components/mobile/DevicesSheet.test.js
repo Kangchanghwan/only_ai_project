@@ -39,12 +39,12 @@ describe('DevicesSheet', () => {
     expect(c.cancel).toHaveBeenCalledWith('x1')
     w.unmount()
   })
-  it('연결 버튼은 "1:1 연결"(aria: 1:1 연결 요청 이름), 대기 중에는 "수락 기다리는 중" 줄과 취소 (N초)', async () => {
+  it('연결 버튼은 "연결하기"(aria: 이름에게 연결 요청하기), 대기 중에는 "수락 기다리는 중" 줄과 취소 (N초)', async () => {
     const { w } = mk({ devices: [dev(1), dev(2)] }, ctx({ s2: { state: 'pending', sessionId: 'q', expiresAt: Date.now() + 9000 } }))
     const rows = w.findAll('[data-testid="device-row"]')
     const btn = rows[0].get('[data-testid="pair-invite-button"]')
-    expect(btn.text()).toBe('1:1 연결')
-    expect(btn.attributes('aria-label')).toMatch(/^1:1 연결 요청 .+/)
+    expect(btn.text()).toBe('연결하기')
+    expect(btn.attributes('aria-label')).toMatch(/.+에게 연결 요청하기$/)
     expect(rows[1].get('[data-testid="chip-waiting"]').text()).toBe('수락 기다리는 중')
     expect(rows[1].find('[data-testid="chip-sub"]').exists()).toBe(false) // 같은 자리에서 바뀌어 줄 수가 늘지 않는다
     expect(rows[1].get('[data-testid="card-cancel"]').text()).toMatch(/^취소\s*\(\d+초\)$/)

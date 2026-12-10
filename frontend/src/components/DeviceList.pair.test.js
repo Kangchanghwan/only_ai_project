@@ -28,15 +28,15 @@ describe('DeviceList 1:1 버튼', () => {
     const { wrapper, ctx } = build()
     const buttons = wrapper.findAll('[data-testid="pair-invite-button"]')
     expect(buttons).toHaveLength(1)
-    expect(buttons[0].attributes('aria-label')).toMatch(/1:1 연결 요청/)
-    expect(buttons[0].text()).toBe('1:1 연결')
+    expect(buttons[0].attributes('aria-label')).toMatch(/에게 연결 요청하기/)
+    expect(buttons[0].text()).toBe('연결하기')
     await buttons[0].trigger('click')
     expect(ctx.invite).toHaveBeenCalledWith(peer)
   })
 
   it('넓은 패널(wide)은 짧은 "연결"', () => {
     const { wrapper } = build({}, { wide: true })
-    expect(wrapper.find('[data-testid="pair-invite-button"]').text()).toBe('1:1 연결')
+    expect(wrapper.find('[data-testid="pair-invite-button"]').text()).toBe('연결하기')
   })
 
   it('수락 대기 중이면 안내 문구와 취소 버튼, 취소하면 cancel(sessionId)', async () => {
