@@ -952,10 +952,10 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
             ...(result.h ? { h: result.h } : {}),
             ...(result.ep ? { folder: { id: f.id, ep: result.ep, status: 'live' } } : {})
           })
-          if (uploader) fileManager.addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}), ...(result.ep ? { folder: plainFolder } : {}) })
+          fileManager.addFile({ name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, ...(uploader ? { uploader } : {}), ...(result.h ? { h: result.h } : {}), ...(result.ep ? { folder: plainFolder } : {}) })
         } else {
           folderBatch.push({ fileName: result.fileName, url: result.url, size: result.size, created: result.created, ...(result.h ? { h: result.h } : {}), folder: plainFolder })
-          if (uploader) fileManager.addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}) })
+          fileManager.addFile({ name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, ...(uploader ? { uploader } : {}), ...(result.h ? { h: result.h } : {}) })
         }
         progress.complete(file)
         return
@@ -993,11 +993,9 @@ async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
         lockState.rememberDeleteKey(targetRoomId, result.fileName, result.deleteKey)
       }
       const uploader = socket.getSelfSender()
-      if (uploader) {
-        fileManager.addFile(result.locked
-          ? { name: result.fileName, locked: true, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}) }
-          : { name: result.fileName, url: result.url, size: result.size, created: result.created, roomId: targetRoomId, uploader, ...(result.h ? { h: result.h } : {}) })
-      }
+      // 보낸 사람 표시를 못 만들어도 내 파일은 목록에 넣는다
+      const own = { size: result.size, created: result.created, roomId: targetRoomId, ...(uploader ? { uploader } : {}), ...(result.h ? { h: result.h } : {}) }
+      fileManager.addFile(result.locked ? { name: result.fileName, locked: true, ...own } : { name: result.fileName, url: result.url, ...own })
 
       progress.complete(file)
     },

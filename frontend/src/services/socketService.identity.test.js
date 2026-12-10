@@ -145,3 +145,13 @@ describe('다시 뽑기: 화면이 서버 결과와 일치', () => {
     socketService.socket = null
   })
 })
+
+describe('getSelfSender 폴백', () => {
+  it('명단에 내 줄이 없어도 내 이름표로 보낸 사람을 만든다', () => {
+    socketService.ipRoomDevices.value = []
+    socketService.globalRoomDevices.value = []
+    socketService.mySocketId.value = 'me2'
+    socketService.myIdentity.value = { adj: 1, animal: 2, suffix: 3 }
+    expect(socketService.getSelfSender()).toEqual({ socketId: 'me2', identity: { adj: 1, animal: 2, suffix: 3 } })
+  })
+})

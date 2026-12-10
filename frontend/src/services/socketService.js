@@ -716,7 +716,11 @@ class SocketService {
     const me = [...this.ipRoomDevices.value, ...this.globalRoomDevices.value].find(
       (d) => d.socketId === this.mySocketId.value
     )
-    if (!me?.identity) return undefined
+    if (!me?.identity) {
+      // 내 줄이 목록에 아직 없어도(명단이 늦거나 잘려도) 내 이름표로 보낸 사람을 만든다: 내가 올린 파일이 목록에서 빠지지 않게 한다
+      const id = this.myIdentity.value
+      return id && isValidIdentity(id) && this.mySocketId.value ? { socketId: this.mySocketId.value, identity: id } : undefined
+    }
     const { socketId, identity, deviceLabel, browser, model } = me
     return { socketId, identity, deviceLabel, browser, ...(model ? { model } : {}) }
   }

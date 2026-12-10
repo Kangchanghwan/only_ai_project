@@ -30,8 +30,9 @@ describe('그룹 방 초대 링크', () => {
     expect(p.roomId).toBe(ROOM)
     expect(p.ticket).toBe(TICKET)
     expect(Array.from(p.secret)).toEqual(Array.from(secret()))
-    expect(p.name).toBe('') // 링크에 이름을 싣지 않는다 (입장할 때 서버의 암호문으로 받는다)
+    expect(p.name).toBe('내 방 & 친구들') // 확인 시트에 먼저 보여 주려고 짧은 이름(nb)을 싣는다
     expect(url).not.toMatch(/[?&#]n=/)
+    expect(url).toContain('nb=')
   })
 
   it('예전 링크의 n은 계속 읽는다', () => {
@@ -90,5 +91,16 @@ describe('roomId 형식 검사 지점: 그룹 방 ID도 받는다', () => {
 
   it('router는 초대 링크(#/pv?)를 일반 화면(home)으로 둔다: 주소창에서 이미 지워져 있어야 한다', () => {
     expect(parseRoute(hashOf(buildInviteUrl('https://x.test', { roomId: ROOM, ticket: TICKET, secret: secret() }))).type).toBe('home')
+  })
+})
+
+describe('초대 링크의 이름(nb)', () => {
+  it('한글 이름이 20자까지 왕복되고, 깨진 nb는 무시한다', () => {
+    const long = '가'.repeat(30)
+    const url = buildInviteUrl('https://x.test', { roomId: ROOM, ticket: TICKET, secret: secret(), name: long })
+    expect(parseInvite(url.slice(url.indexOf('#'))).name).toBe('가'.repeat(20))
+    expect(url.length).toBeLessThan(330)
+    const bad = parseInvite(`${GROUP_INVITE_PREFIX}r=${ROOM}&t=${TICKET}&k=${b64u(secret())}&nb=_w`)
+    expect(bad.name).toBe('')
   })
 })

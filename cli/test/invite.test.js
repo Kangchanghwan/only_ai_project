@@ -16,8 +16,8 @@ describe('초대 링크 읽기', () => {
     expect(p.roomId).toBe(roomId)
     expect(p.ticket).toBe(ticket)
     expect(b64u(p.secret)).toBe(b64u(secret))
-    expect(url).not.toContain('n=') // 이름은 링크에 싣지 않는다
-    expect(p.name).toBe('')
+    expect(url).not.toMatch(/[?&#]n=/) // 이름은 짧은 nb로 싣는다
+    expect(p.name).toBe('우리 방')
   })
 
   it('# 뒤 부분만, 앞뒤 공백이 있어도 읽는다', () => {

@@ -33,9 +33,12 @@ export function sanitizeRoomName(name, max = ROOM_NAME_MAX) {
  * @param {string} origin
  * @param {{roomId: string, ticket: string, secret: Uint8Array, name?: string}} p
  */
-export function buildInviteUrl(origin, { roomId, ticket, secret }) {
-  // 이름(n)은 싣지 않는다: QR이 빽빽해지지 않게, 이름은 입장할 때 서버의 암호문으로 받는다. (예전 링크의 n은 읽기만 한다)
+export function buildInviteUrl(origin, { roomId, ticket, secret, name }) {
+  // 이름은 확인 시트("'○○'에 들어갈까요?")에 먼저 보여 주려고 짧게(20자) 싣는다. 한글이 퍼센트 인코딩으로 3배가 되지 않게
+  // UTF-8 base64url(nb)로 싣는다. 입장한 뒤에는 서버의 암호문 이름이 우선한다. (예전 링크의 n도 읽는다)
   const q = new URLSearchParams({ r: roomId, t: ticket, k: b64u(secret) })
+  const short = sanitizeRoomName(name, INVITE_NAME_MAX)
+  if (short) q.set('nb', b64u(new TextEncoder().encode(short)))
   return `${origin}/${GROUP_INVITE_PREFIX}${q.toString()}`
 }
 
@@ -58,5 +61,10 @@ export function parseInvite(hash) {
   let secret
   try { secret = fromB64u(k) } catch { return null }
   if (secret.length !== 32) return null
-  return { roomId, ticket, secret, name: sanitizeRoomName(q.get('n') || '') }
+  let name = sanitizeRoomName(q.get('n') || '')
+  const nb = q.get('nb')
+  if (nb && /^[A-Za-z0-9_-]{1,120}$/.test(nb)) {
+    try { name = sanitizeRoomName(new TextDecoder('utf-8', { fatal: true }).decode(fromB64u(nb)), INVITE_NAME_MAX) } catch { /* 깨진 이름은 무시 */ }
+  }
+  return { roomId, ticket, secret, name }
 }
