@@ -15,8 +15,12 @@ const props = defineProps({
   /** 비공개 방 안에서는 연결 버튼을 숨긴다(데스크톱 DeviceCards와 같음) */
   pairable: { type: Boolean, default: true },
   /** 내 기기 카드: 코랄 2px 테두리 + '나' 표시, 연결 버튼 없음 */
-  isMe: { type: Boolean, default: false }
+  isMe: { type: Boolean, default: false },
+  /** 내 줄: 이름 아래 둘째 줄(다시 뽑기 안내·대기 사유)과 오른쪽 다시 뽑기 버튼 */
+  meHint: { type: String, default: '' },
+  rerollDisabled: { type: Boolean, default: false }
 })
+const emit = defineEmits(['reroll'])
 const pair = inject(PAIR_CONTEXT_KEY, null)
 const st = computed(() => pair?.states?.value?.[props.device.socketId] || null)
 const valid = computed(() => isValidIdentity(props.device.identity))
@@ -54,7 +58,11 @@ const BTN = 'min-h-[44px] w-full min-w-0 inline-flex items-center justify-center
         <span v-if="isMe" class="shrink-0 px-1 text-[10px] leading-4 font-extrabold bg-primary text-on-accent" data-testid="me-label">{{ t('identity.me') }}</span>
       </div>
       <div v-if="!isMe && stateName === 'pending' && !incoming" class="text-xs font-bold text-scope-private truncate" role="status" data-testid="chip-waiting">{{ t('mobile.waitingAccept') }}</div>
+      <div v-else-if="isMe && meHint" class="text-xs text-text-secondary truncate" data-testid="reroll-hint">{{ meHint }}</div>
       <div v-else class="text-xs text-text-secondary truncate" data-testid="chip-sub">{{ sub }}</div>
+    </div>
+    <div v-if="isMe && meHint" class="shrink-0 w-[104px]" data-testid="chip-actions">
+      <button type="button" :class="[BTN, 'border-[1.5px] border-ink text-ink bg-transparent font-extrabold disabled:opacity-50']" :disabled="rerollDisabled" :title="t('identity.rerollTitle')" data-testid="settings-reroll" @click="emit('reroll')">{{ t('identity.reroll') }}</button>
     </div>
     <div v-if="!isMe && showBottom" class="shrink-0 w-[104px]" data-testid="chip-actions">
       <span v-if="incoming" :class="[BTN, 'bg-scope-private text-on-accent font-bold truncate']" role="status" data-testid="card-incoming">{{ t('pair.request.title') }}</span>

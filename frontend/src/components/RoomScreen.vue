@@ -305,11 +305,8 @@ provide(SENDER_CONTEXT_KEY, {
 // 공개 범위(ip/전체)에서 목록이 "비어 있음"으로 확정되면 안내·소개·푸터를 메인 화면 목록 아래에 보인다
 const extraTarget = ref(null)
 const isPrerender = typeof window !== 'undefined' && !!window.__PRERENDER__
-const showExtraInMain = computed(() =>
-  (props.scope === 'ip' || props.scope === 'global') &&
-  props.files.length === 0 && props.texts.length === 0 &&
-  (!props.isLoading || isPrerender)
-)
+// 소개·푸터는 사용법 창 안에만 둔다(홈 화면에는 보이지 않음). DOM은 유지
+const showExtraInMain = computed(() => false)
 const { bg: accentBg } = useScopeAccent(() => props.scope)
 
 // ── 지난번 목록 배치 기억: 로딩 중 입력 칸 높이와 자리 표시 줄 수를 지난번과 같게 잡아 목록이 움직이지 않게 한다 ──
