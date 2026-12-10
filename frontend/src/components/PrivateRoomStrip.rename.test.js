@@ -22,13 +22,16 @@ describe('PrivateRoomStrip 이름 바꾸기', () => {
     const w = mount(PrivateRoomStrip, { ...opts, props: { room: { roomId: 'prv-' + 'cd34'.repeat(6), status: 'online', peer: { socketId: 'x', identity: { adj: 1, animal: 1 } } } } })
     expect(w.find('[data-testid="room-rename"]').exists()).toBe(false)
   })
-  it('방 앞 아바타: 접속 중인 기기가 없으면 회색 방 아이콘, 있으면 최대 3개', () => {
+  it('방 앞 아바타: 접속 중인 기기가 없으면 회색 방 아이콘, 있으면 최대 5개(넘으면 …)', () => {
     const empty = mount(PrivateRoomStrip, { ...opts, props: { room, members: [] } })
     expect(empty.find('[data-testid="group-tab-icon"]').exists()).toBe(true)
     const m = (n) => ({ identity: { adj: n, animal: n } })
-    const some = mount(PrivateRoomStrip, { ...opts, props: { room, members: [m(1), m(2), m(3), m(4)] } })
-    expect(some.findAll('[data-testid="room-avatar"]')).toHaveLength(3)
-    expect(some.find('[data-testid="room-avatars-more"]').text()).toBe('+1')
+    const some = mount(PrivateRoomStrip, { ...opts, props: { room, members: [m(1), m(2), m(3), m(4), m(5), m(6)] } })
+    expect(some.findAll('[data-testid="room-avatar"]')).toHaveLength(5)
+    expect(some.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
+    // 나는 맨 앞에 온다(머리글과 같은 규칙)
+    const withMe = mount(PrivateRoomStrip, { ...opts, props: { room, members: [m(2), m(3)], me: { socketId: 's1', identity: { adj: 1, animal: 1 } } } })
+    expect(withMe.findAll('[data-testid="room-avatar"]')).toHaveLength(3)
   })
 })
 

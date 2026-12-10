@@ -22,7 +22,9 @@ const props = defineProps({
   /** 지금 방에 있는 다른 기기들(나 제외). 상태 줄 이름과 아바타에 쓴다 */
   others: { type: Array, default: () => [] },
   /** 지금 접속 중인 다른 기기 [{identity}]. 없으면 others로 만든다 */
-  members: { type: Array, default: null }
+  members: { type: Array, default: null },
+  /** 내 기기 {socketId?, identity}. 있으면 아바타 맨 앞에 둔다(코랄 링) */
+  me: { type: Object, default: null }
 })
 const emit = defineEmits(['leave', 'invite', 'rename'])
 
@@ -38,9 +40,14 @@ const groupStatus = computed(() => {
   const n = props.memberCount != null ? props.memberCount : props.others.length + 1
   return [t('group.members', { n }), ...otherNames.value].join(' · ')
 })
-const avatarMembers = computed(() =>
-  props.members ?? props.others.filter((d) => isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
-)
+// 모바일 머리글과 같은 규칙: 나를 맨 앞에 두고 다른 기기를 잇는다
+const avatarMembers = computed(() => {
+  const others = props.members ?? props.others.filter((d) => isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
+  const meId = props.me && isValidIdentity(props.me.identity) ? props.me : null
+  if (!meId) return others
+  const rest = others.filter((d) => !(d.socketId && meId.socketId && d.socketId === meId.socketId))
+  return [{ socketId: meId.socketId, identity: meId.identity }, ...rest]
+})
 
 const menuOpen = ref(false)
 const confirming = ref(false)
@@ -92,7 +99,7 @@ function doLeave() {
     @keydown.esc="closeAll"
   >
     <div class="flex items-center gap-3 min-w-0">
-      <RoomAvatars v-if="isGroup" :members="avatarMembers" size="md" data-testid="group-avatars" />
+      <RoomAvatars v-if="isGroup" :members="avatarMembers" size="md" overflow="ellipsis" highlight-first loose :max="5" data-testid="group-avatars" />
       <PairPeerAvatar v-else :device="room.peer" />
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 min-w-0 flex-wrap">
