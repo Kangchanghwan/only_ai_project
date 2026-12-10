@@ -74,6 +74,30 @@ describe('DevicesStrip 더 보기 상자', () => {
     expect(sc.scrollTo).toHaveBeenCalledWith({ left: 900, behavior: 'smooth' })
     w.unmount()
   })
+  it('부드러운 스크롤이 중간에 멈춰도 끝에 닿을 때까지 다시 보낸다', async () => {
+    vi.useFakeTimers()
+    const w = await mk()
+    const sc = mockLayout(w)
+    const calls = []
+    sc.scrollTo = vi.fn((o) => { calls.push(o.behavior); if (o.behavior === 'auto') sc.scrollLeft = 600 }) // smooth는 중간에 멈춘 것처럼 무시
+    sc.dispatchEvent(new Event('scroll'))
+    await nextTick()
+    await w.get('[data-testid="devices-more"]').trigger('click')
+    vi.advanceTimersByTime(1500)
+    expect(calls[0]).toBe('smooth')
+    expect(calls).toContain('auto')
+    expect(sc.scrollLeft).toBe(600)
+    w.unmount()
+    vi.useRealTimers()
+  })
+  it('상자 배경은 테마와 무관하게 짙은 남색(#0B1F4D) + 흰 글자', async () => {
+    const w = await mk()
+    mockLayout(w).dispatchEvent(new Event('scroll'))
+    await nextTick()
+    const c = w.get('[data-testid="devices-more"]').classes().join(' ')
+    expect(c).toContain('bg-[#0B1F4D]'); expect(c).toContain('text-white'); expect(c).toContain('border-white/70')
+    w.unmount()
+  })
   it('끝까지 스크롤되면 상자는 사라진다', async () => {
     const w = await mk()
     const sc = mockLayout(w)

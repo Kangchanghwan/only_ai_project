@@ -31,10 +31,21 @@ function measure() {
   hidden.value = n
   atEnd.value = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1
 }
+let endTimer = null
+/** 끝까지 간다: 부드러운 스크롤이 레이아웃 변화로 중간에 멈추면 끝에 닿을 때까지 다시 보낸다 */
 function scrollToEnd() {
   const el = scroller.value
   if (!el) return
-  el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' })
+  clearTimeout(endTimer)
+  let tries = 0
+  const go = (smooth) => {
+    el.scrollTo({ left: el.scrollWidth, behavior: smooth ? 'smooth' : 'auto' })
+    endTimer = setTimeout(() => {
+      measure()
+      if (!atEnd.value && tries++ < 6) go(false)
+    }, smooth ? 450 : 120)
+  }
+  go(true)
 }
 let ro = null
 onMounted(() => {
@@ -42,7 +53,7 @@ onMounted(() => {
   window.addEventListener('resize', measure)
   if (typeof ResizeObserver !== 'undefined' && scroller.value) { ro = new ResizeObserver(measure); ro.observe(scroller.value) }
 })
-onBeforeUnmount(() => { window.removeEventListener('resize', measure); ro?.disconnect() })
+onBeforeUnmount(() => { window.removeEventListener('resize', measure); ro?.disconnect(); clearTimeout(endTimer) })
 watch(() => [props.devices.length, !!props.me], () => nextTick(measure))
 </script>
 
@@ -64,7 +75,7 @@ watch(() => [props.devices.length, !!props.me], () => nextTick(measure))
     <button
       v-if="showMore"
       type="button"
-      class="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] px-2 flex items-center justify-center gap-0.5 rounded-none border border-on-ink/60 bg-ink text-on-ink font-extrabold text-sm"
+      class="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] px-2 flex items-center justify-center gap-0.5 rounded-none border border-white/70 bg-[#0B1F4D] text-white font-extrabold text-sm"
       :aria-label="t('mobile.moreDevices', { n: hidden })"
       data-testid="devices-more"
       @click="scrollToEnd"
