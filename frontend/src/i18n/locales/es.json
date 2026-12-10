@@ -867,6 +867,10 @@
     "addFiles": "Add files",
     "noOtherDevices": "No other devices",
     "connectDevice": "Connect a device",
-    "cancelPairAria": "Cancel connection request, {n}s left"
+    "cancelPairAria": "Cancel connection request, {n}s left",
+    "sendTitle": "What do you want to send?",
+    "sendHint": "Anything you send appears on the other devices in this room",
+    "addFilesPhotos": "Add files or photos",
+    "brandTagline": "Copy & paste between phone and PC"
   }
 }

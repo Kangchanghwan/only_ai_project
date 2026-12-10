@@ -6,8 +6,9 @@
 import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/useShareScope'
-import { useLockState, MIN_LOCK_PASSWORD } from '../../composables/useLockState'
 import LockBar from '../LockBar.vue'
+import LockRow from './LockRow.vue'
+import { useSendDraft } from './useSendDraft'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -15,37 +16,23 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   note: { type: String, default: '' },
   prefill: { type: String, default: '' },
+  /** 입력 내용을 빈 화면 입력과 공유할 때 v-model */
+  modelValue: { type: String, default: undefined },
   storageMode: { type: String, default: 'none' }
 })
-const emit = defineEmits(['share-text', 'upload-files', 'focus-change'])
+const emit = defineEmits(['share-text', 'upload-files', 'focus-change', 'update:modelValue'])
 defineExpose({ openFilePicker: () => fileRef.value?.click() })
 
-const draft = ref('')
-const sending = ref(false)
+const local = ref('')
+const draft = computed({
+  get: () => (props.modelValue !== undefined ? props.modelValue : local.value),
+  set: (v) => { local.value = v; emit('update:modelValue', v) }
+})
 const menuOpen = ref(false)
 const inputRef = ref(null)
 const photoRef = ref(null)
 const fileRef = ref(null)
 const isPrivate = computed(() => isPrivateScope(props.scope))
-const lockState = useLockState()
-const locked = computed(() => !isPrivate.value && lockState.isLocked(props.scope))
-const lockEditing = ref(false)
-const lockPw = ref('')
-const lockErr = ref('')
-function onLockRow() {
-  if (isPrivate.value) return
-  if (locked.value) { lockState.clearLock(props.scope); return }
-  lockEditing.value = !lockEditing.value
-  lockErr.value = ''
-}
-async function applyLock() {
-  if (lockPw.value.length < MIN_LOCK_PASSWORD) { lockErr.value = t('lock.passwordTooShort', { min: MIN_LOCK_PASSWORD }); return }
-  try {
-    await lockState.setLock(props.scope, lockPw.value)
-    lockPw.value = ''; lockEditing.value = false; lockErr.value = ''
-  } catch { lockErr.value = t('lock.errors.setFailed') }
-}
-
 watch(() => props.prefill, async (v) => {
   if (!v || draft.value.trim()) return
   draft.value = v
@@ -61,19 +48,7 @@ function autoGrow() {
 }
 watch(draft, () => nextTick(autoGrow))
 
-function submit() {
-  const content = draft.value.trim()
-  if (!content || sending.value || props.disabled) return
-  sending.value = true
-  let settled = false
-  const done = (ok) => {
-    if (settled) return
-    settled = true
-    sending.value = false
-    if (ok) draft.value = ''
-  }
-  emit('share-text', { content, done })
-}
+const { sending, submit } = useSendDraft({ draft, isDisabled: () => props.disabled, send: (p) => emit('share-text', p) })
 function onKeydown(e) {
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); submit() }
 }
@@ -103,16 +78,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border" data-testid="menu-file" @click="fileRef?.click()">
         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>{{ t('mobile.addFile') }}
       </button>
-      <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none border-t border-border disabled:opacity-60" :disabled="isPrivate" :aria-pressed="locked ? 'true' : 'false'" data-testid="menu-lock" @click="onLockRow">
-        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span class="flex-1">{{ t('mobile.addLock') }}</span>
-        <span class="px-2 py-0.5 text-xs font-extrabold" :class="locked || isPrivate ? 'bg-ink text-on-ink' : 'border border-border text-text-secondary'" data-testid="menu-lock-state">{{ locked || isPrivate ? t('mobile.lockOn') : t('mobile.lockOff') }}</span>
-      </button>
-      <form v-if="lockEditing && !locked && !isPrivate" class="border-t border-border p-2 flex flex-col gap-2" data-testid="menu-lock-form" @submit.prevent="applyLock">
-        <input v-model="lockPw" type="password" autocomplete="off" data-1p-ignore data-lpignore="true" class="min-h-[44px] rounded-none border-2 border-ink bg-surface px-3 text-base text-text-primary" :placeholder="t('lock.passwordPlaceholder')" :aria-label="t('lock.passwordPlaceholder')" data-testid="lock-password" />
-        <button type="submit" class="min-h-[44px] rounded-none bg-ink text-on-ink font-extrabold text-sm" data-testid="lock-apply">{{ t('lock.apply') }}</button>
-        <p v-if="lockErr" class="m-0 text-xs text-primary">{{ lockErr }}</p>
-      </form>
+      <LockRow :scope="scope" variant="menu" prefix="menu" />
     </div>
 
     <input ref="photoRef" type="file" multiple accept="image/*,video/*" class="sr-only" tabindex="-1" :aria-label="t('mobile.addPhotoVideo')" data-testid="photo-input" @change="onPick" />

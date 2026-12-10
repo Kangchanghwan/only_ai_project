@@ -867,6 +867,10 @@
     "addFiles": "파일 추가",
     "noOtherDevices": "연결된 다른 기기가 없어요",
     "connectDevice": "기기 연결",
-    "cancelPairAria": "연결 요청 취소, {n}초 남음"
+    "cancelPairAria": "연결 요청 취소, {n}초 남음",
+    "sendTitle": "무엇을 보낼까요?",
+    "sendHint": "보낸 것은 이 방의 다른 기기에 바로 나타나요",
+    "addFilesPhotos": "파일·사진 추가",
+    "brandTagline": "PC와 폰 사이 복사·붙여넣기"
   }
 }
