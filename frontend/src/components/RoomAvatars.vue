@@ -15,14 +15,16 @@ const props = defineProps({
   /** true면 아바타 3개 + …이 들어가는 고정 폭 칸(왼쪽 정렬): 방 이름 시작 위치를 모든 행에서 같게 */
   fixed: { type: Boolean, default: false },
   /** true면 첫 아바타(내 기기)에 코랄 링을 둔다(모바일 헤더) */
-  highlightFirst: { type: Boolean, default: false }
+  highlightFirst: { type: Boolean, default: false },
+  /** true면 겹침을 줄여 아바타가 더 보이게 한다(모바일 헤더) */
+  loose: { type: Boolean, default: false }
 })
 const MAX = 3
 // 3개일 때 +N 원까지 4개가 겹쳐도 탭이 넓어지지 않게 xs는 더 깊게 겹친다
 const shown = computed(() => props.members.slice(0, MAX))
 const more = computed(() => Math.max(0, props.members.length - MAX))
 const box = computed(() => (props.size === 'md' ? 'w-10 h-10' : props.size === 'xs' ? 'w-5 h-5' : 'w-8 h-8'))
-const overlap = computed(() => (props.size === 'md' ? '-ml-4' : props.size === 'xs' ? '-ml-2.5' : '-ml-3'))
+const overlap = computed(() => (props.size === 'md' ? '-ml-4' : props.size === 'xs' ? (props.loose ? '-ml-1' : '-ml-2.5') : '-ml-3'))
 const ring = computed(() => (props.size === 'xs' ? 'ring-[1.5px]' : 'ring-2'))
 const AV = { md: 40, sm: 32, xs: 20 }
 const STEP = { md: 24, sm: 20, xs: 10 } // 겹친 뒤 아바타 하나가 더 차지하는 폭

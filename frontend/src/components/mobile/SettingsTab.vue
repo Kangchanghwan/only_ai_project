@@ -75,7 +75,7 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
 
 <template>
   <div class="flex flex-col" data-testid="settings-tab">
-    <h1 class="m-0 px-3 min-h-[52px] flex items-center gap-2 text-base font-extrabold text-ink border-b border-border" data-testid="page-title"><NavIcon name="settings" data-testid="header-icon" />{{ t('mobile.navSettings') }}</h1>
+    <h1 class="m-0 px-4 min-h-[52px] flex items-center gap-2 text-base font-extrabold text-ink border-b border-border" data-testid="page-title"><NavIcon name="settings" data-testid="header-icon" />{{ t('mobile.navSettings') }}</h1>
     <section class="px-3 py-4 border-b border-border" data-testid="settings-name">
       <h2 class="m-0 mb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.settingsName') }}</h2>
       <div class="flex items-center gap-3">

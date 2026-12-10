@@ -20,10 +20,10 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
 </script>
 
 <template>
-  <header class="shrink-0 flex items-center gap-2 px-3 min-h-[52px] border-b border-border bg-surface" data-testid="room-bar">
+  <header class="shrink-0 flex items-center gap-2 px-4 min-h-[52px] border-b border-border bg-surface" data-testid="room-bar">
     <button
       type="button"
-      class="flex-1 min-w-0 -ml-3 pl-3 min-h-[52px] flex items-center gap-2 text-left rounded-none bg-transparent"
+      class="flex-1 min-w-0 -ml-4 pl-4 min-h-[52px] flex items-center gap-2 text-left rounded-none bg-transparent"
       :aria-label="t('mobile.switchRoom')"
       aria-haspopup="dialog"
       data-testid="room-bar-switch"
@@ -34,13 +34,13 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
     </button>
     <button
       type="button"
-      class="shrink-0 min-w-[44px] min-h-[44px] -mr-1 px-1 flex items-center gap-1 rounded-none bg-transparent"
+      class="shrink-0 min-w-[44px] min-h-[44px] pl-2 flex items-center gap-1 rounded-none bg-transparent"
       :aria-label="t('mobile.devicesAria', { n: total })"
       aria-haspopup="dialog"
       data-testid="room-bar-devices-button"
       @click="emit('devices')"
     >
-      <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first />
+      <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose />
     </button>
   </header>
 </template>

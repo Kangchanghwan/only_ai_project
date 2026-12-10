@@ -149,7 +149,7 @@ describe('탭 머리줄 아이콘 = 하단 내비 아이콘', () => {
     expect(settings.get('[data-testid="page-title"] path').attributes('d')).toBe(navD('settings'))
     expect(bar.find('img').exists()).toBe(false)
     for (const el of [bar.get('[data-testid="room-bar"]'), rooms.get('[data-testid="page-title"]'), settings.get('[data-testid="page-title"]')]) {
-      expect(el.classes()).toContain('min-h-[52px]'); expect(el.classes()).toContain('px-3'); expect(el.classes()).toContain('gap-2')
+      expect(el.classes()).toContain('min-h-[52px]'); expect(el.classes()).toContain('px-4'); expect(el.classes()).toContain('gap-2')
     }
   })
 })

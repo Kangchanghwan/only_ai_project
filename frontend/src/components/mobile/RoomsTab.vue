@@ -22,7 +22,7 @@ const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex 
 
 <template>
   <div class="flex flex-col" data-testid="rooms-tab">
-    <h1 v-if="!compact" class="m-0 px-3 min-h-[52px] flex items-center gap-2 text-base font-extrabold text-ink border-b border-border" data-testid="page-title"><NavIcon name="rooms" data-testid="header-icon" />{{ t('mobile.navRooms') }}</h1>
+    <h1 v-if="!compact" class="m-0 px-4 min-h-[52px] flex items-center gap-2 text-base font-extrabold text-ink border-b border-border" data-testid="page-title"><NavIcon name="rooms" data-testid="header-icon" />{{ t('mobile.navRooms') }}</h1>
     <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.myRooms') }}</h2>
     <p v-if="!rows.length" class="m-0 px-3 pb-3 text-sm text-text-secondary">{{ t('mobile.noMyRooms') }}</p>
     <button
