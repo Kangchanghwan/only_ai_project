@@ -13,7 +13,9 @@ const props = defineProps({
   /** 'count'(기본, +N 원) | 'ellipsis'(3개 뒤에 … 만 표시, +N 없음) */
   overflow: { type: String, default: 'count' },
   /** true면 아바타 3개 + …이 들어가는 고정 폭 칸(왼쪽 정렬): 방 이름 시작 위치를 모든 행에서 같게 */
-  fixed: { type: Boolean, default: false }
+  fixed: { type: Boolean, default: false },
+  /** true면 첫 아바타(내 기기)에 코랄 링을 둔다(모바일 헤더) */
+  highlightFirst: { type: Boolean, default: false }
 })
 const MAX = 3
 // 3개일 때 +N 원까지 4개가 겹쳐도 탭이 넓어지지 않게 xs는 더 깊게 겹친다
@@ -44,7 +46,7 @@ const moreText = computed(() => (props.size === 'xs' ? 'text-[9px]' : 'text-[11p
       </svg>
     </span>
     <template v-else>
-      <span v-for="(m, i) in shown" :key="i" :class="['inline-flex rounded-full ring-surface', ring, i > 0 ? overlap : '']" :style="{ zIndex: MAX + 1 - i }" data-testid="room-avatar">
+      <span v-for="(m, i) in shown" :key="i" :class="['inline-flex rounded-full', highlightFirst && i === 0 ? 'ring-primary' : 'ring-surface', ring, i > 0 ? overlap : '']" :style="{ zIndex: MAX + 1 - i }" data-testid="room-avatar">
         <AnimalAvatar :identity="m.identity" :size="size" />
       </span>
       <span v-if="showEllipsis" class="ml-0.5 inline-flex items-center text-text-secondary font-bold leading-none text-sm" data-testid="room-avatars-ellipsis">…</span>

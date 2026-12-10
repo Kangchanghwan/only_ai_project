@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NavIcon from './NavIcon.vue'
-import AnimalAvatar from '../AnimalAvatar.vue'
+import RoomAvatars from '../RoomAvatars.vue'
 import { isValidIdentity } from '../../utils/identity'
 const { t } = useI18n()
 const props = defineProps({
@@ -14,10 +14,9 @@ const props = defineProps({
   me: { type: Object, default: null }
 })
 const emit = defineEmits(['devices', 'open'])
-const MAX = 5
 const all = computed(() => [props.me, ...props.others].filter(Boolean))
 const total = computed(() => all.value.length)
-const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)).slice(0, MAX))
+const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)))
 </script>
 
 <template>
@@ -41,10 +40,7 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       data-testid="room-bar-devices-button"
       @click="emit('devices')"
     >
-      <span class="flex items-center">
-        <span v-for="(d, i) in shown" :key="d.socketId || i" class="inline-flex rounded-full ring-2" :class="[i ? '-ml-2' : '', d === me ? 'ring-primary' : 'ring-surface']" data-testid="header-avatar" :data-me="d === me ? 'true' : undefined"><AnimalAvatar :identity="d.identity" size="xs" /></span>
-      </span>
-      <span class="text-sm font-extrabold text-ink tabular-nums" data-testid="header-total">{{ total }}</span>
+      <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first />
     </button>
   </header>
 </template>

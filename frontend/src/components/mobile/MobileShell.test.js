@@ -94,15 +94,13 @@ import RoomBar from './RoomBar.vue'
 import RoomsTab from './RoomsTab.vue'
 describe('방 이름 앞 아바타', () => {
   const id = (n) => ({ identity: { adj: 0, animal: n, suffix: 1 } })
-  it('RoomsTab 행: 최대 3개 겹침 + …, 혼자면 회색 방 아이콘 (RoomBar에는 아바타 없음)', () => {
+  it('RoomsTab 행: 최대 3개 겹침 + …, 혼자면 회색 방 아이콘', () => {
     const rows = [{ roomId: 'a', label: 'A', members: [id(0), id(1), id(2), id(3), id(4)], online: 5, connected: true }, { roomId: 'b', label: 'B', members: [], online: 0, connected: true }]
     const w = mount(RoomsTab, { props: { rows, ipMembers: [], globalMembers: [] }, global: { plugins: [i18n] } })
     expect(w.findAll('[data-testid="room-avatar"]').length).toBe(3)
     expect(w.find('[data-testid="room-avatars-more"]').exists()).toBe(false)
     expect(w.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
     expect(w.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
-    const bar = mount(RoomBar, { props: { label: 'x' }, global: { plugins: [i18n] } })
-    expect(bar.find('[data-testid="room-avatars"]').exists()).toBe(false)
   })
   it('RoomsTab: 행마다 아바타/방 아이콘이 있고 색 네모는 없다', () => {
     const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [id(1)], online: 1, connected: true }], ipMembers: [], globalMembers: [id(2)] }, global: { plugins: [i18n] } })
@@ -167,19 +165,22 @@ describe('RoomBar 머리줄', () => {
     const btn = bar.get('[data-testid="room-bar-devices-button"]')
     expect(btn.attributes('aria-label')).toBe('기기 2대 보기')
     expect(btn.classes()).toContain('min-h-[44px]')
-    const av = bar.findAll('[data-testid="header-avatar"]')
+    const av = bar.findAll('[data-testid="room-avatar"]')
     expect(av).toHaveLength(2)
-    expect(av[0].attributes('data-me')).toBe('true')
     expect(av[0].classes()).toContain('ring-primary')
     await btn.trigger('click')
     expect(bar.emitted('devices')).toHaveLength(1)
   })
-  it('아바타는 최대 5개, 숫자는 +N이 아니라 전체 기기 수(나 포함)', () => {
+  it('아바타는 방 목록과 같은 RoomAvatars: 최대 3개 + …, 숫자 없음, 내 아바타 첫째(코랄 링)', () => {
     const others = Array.from({ length: 8 }, (_, i) => ({ socketId: `s${i}`, identity: { adj: 0, animal: i, suffix: 1 } }))
     const bar = mount(RoomBar, { props: { label: 'x', me: { socketId: 'm', identity: { adj: 0, animal: 9, suffix: 1 } }, others }, global: { plugins: [i18n] } })
-    expect(bar.findAll('[data-testid="header-avatar"]')).toHaveLength(5)
-    expect(bar.find('[data-testid="header-avatars-more"]').exists()).toBe(false)
-    expect(bar.get('[data-testid="header-total"]').text()).toBe('9')
+    const av = bar.findAll('[data-testid="room-avatar"]')
+    expect(av).toHaveLength(3)
+    expect(av[0].classes()).toContain('ring-primary')
+    expect(av[1].classes()).not.toContain('ring-primary')
+    expect(bar.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
+    expect(bar.find('[data-testid="header-total"]').exists()).toBe(false)
+    expect(bar.find('[data-testid="room-avatars-more"]').exists()).toBe(false)
     expect(bar.get('[data-testid="room-bar-devices-button"]').attributes('aria-label')).toBe('기기 9대 보기')
   })
 })
