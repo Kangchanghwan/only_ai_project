@@ -214,7 +214,7 @@ async function handleShare(event) {
   <!-- 행 전체 클릭으로 복사하지 않는다. 받기(primary)와 더보기(복사/QR/공유/삭제)를 명시 버튼으로 둔다. -->
   <div
     class="group file-row flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
-    :class="[isSelected ? (mobile ? 'border-[3px] border-white' : 'border-ink file-row-selected') : (mobile && selectMode ? 'border-[3px] border-border' : 'border-border'), mobile ? 'cursor-default' : '']"
+    :class="[isSelected ? (mobile ? 'border-white outline outline-[3px] outline-white -outline-offset-[3px]' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     :aria-selected="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
     :aria-pressed="mobile && selectMode ? (isSelected ? 'true' : 'false') : undefined"
