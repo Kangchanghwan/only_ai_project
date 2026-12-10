@@ -2,8 +2,7 @@
 /** 공유 탭 상단: 로고 + 현재 방(범위 색 네모 + 이름 ▾) + 연결된 기기 아바타·수 */
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AnimalAvatar from '../AnimalAvatar.vue'
-import { isValidIdentity } from '../../utils/identity'
+import RoomAvatars from '../RoomAvatars.vue'
 const { t } = useI18n()
 const props = defineProps({
   label: { type: String, default: '' },
@@ -16,8 +15,6 @@ const props = defineProps({
   count: { type: Number, default: 1 }
 })
 const emit = defineEmits(['open'])
-const square = computed(() => (props.kind === 'global' ? 'bg-scope-global' : props.kind === 'private' ? 'bg-scope-private' : 'bg-primary'))
-const shown = computed(() => [props.me ? { identity: props.me } : null, ...props.others].filter((d) => d && isValidIdentity(d.identity)).slice(0, 4))
 </script>
 
 <template>
@@ -31,17 +28,10 @@ const shown = computed(() => [props.me ? { identity: props.me } : null, ...props
       data-testid="room-bar-switch"
       @click="emit('open')"
     >
-      <span class="w-3 h-3 shrink-0" :class="square" aria-hidden="true"></span>
+      <RoomAvatars :members="others" size="sm" :data-kind="kind" />
       <span class="truncate font-extrabold text-ink text-base">{{ label }}</span>
       <span class="text-ink text-xs shrink-0" aria-hidden="true">▾</span>
     </button>
-    <div class="shrink-0 flex items-center gap-1.5" :title="t('mobile.devicesCount', { count })" data-testid="room-bar-devices">
-      <span class="flex items-center">
-        <span v-for="(d, i) in shown" :key="i" :class="i ? '-ml-2' : ''" class="rounded-full ring-2 ring-surface inline-flex">
-          <AnimalAvatar :identity="d.identity" size="xs" />
-        </span>
-      </span>
-      <span class="text-sm font-bold text-ink tabular-nums">{{ count }}</span>
-    </div>
+    <span class="sr-only" data-testid="room-bar-devices">{{ t('mobile.devicesCount', { count }) }}</span>
   </header>
 </template>

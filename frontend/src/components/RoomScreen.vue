@@ -349,6 +349,8 @@ const mobileRoomLabel = computed(() => {
   return props.scope === 'global' ? t('shareScope.global') : t('shareScope.ip')
 })
 const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
+const mobileIpMembers = computed(() => props.ipRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
+const mobileGlobalMembers = computed(() => props.globalRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
 const mobileDeviceCount = computed(() => Math.max(1, activeDevices.value.length))
 function mobileSelect(sel) {
   if (sel.kind === 'private') emit('select-scope', scopeForPrivateRoom(sel.roomId))
@@ -370,6 +372,8 @@ function mobileInviteQr() {
     :device-count="mobileDeviceCount"
     :room-rows="roomRows"
     :ip-count="ipRoomDevices.length"
+    :ip-members="mobileIpMembers"
+    :global-members="mobileGlobalMembers"
     :global-count="globalRoomDevices.length"
     :pair-enabled="pairEnabled"
     :my-identity="myIdentity"

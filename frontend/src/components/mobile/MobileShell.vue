@@ -22,6 +22,8 @@ const props = defineProps({
   deviceCount: { type: Number, default: 1 },
   roomRows: { type: Array, default: () => [] },
   ipCount: { type: Number, default: 0 },
+  ipMembers: { type: Array, default: () => [] },
+  globalMembers: { type: Array, default: () => [] },
   globalCount: { type: Number, default: 0 },
   pairEnabled: { type: Boolean, default: false },
   myIdentity: { type: Object, default: null },
@@ -73,7 +75,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <RoomBar :label="roomLabel" :kind="scopeKind" :others="others" :me="myIdentity" :count="deviceCount" @open="switcherOpen = true" />
+      <RoomBar :label="roomLabel" :kind="scopeKind" :others="others" :count="deviceCount" @open="switcherOpen = true" />
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-3 pb-4" data-testid="mobile-feed">
         <slot name="feed" />
       </div>
@@ -94,7 +96,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
       <RoomsTab
         :rows="roomRows"
         :scope="scope"
-        :ip-count="ipCount"
+        :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers"
         :global-count="globalCount"
         :pair-enabled="pairEnabled"
         @select="onSelect"
@@ -113,7 +115,7 @@ useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
     <!-- 방 바꾸기 시트 -->
     <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
       <div class="bg-surface rounded-t-2xl max-h-[75%] overflow-y-auto pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.switchRoom')">
-        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :global-count="globalCount" @select="onSelect" />
+        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers" :global-count="globalCount" @select="onSelect" />
       </div>
     </div>
 

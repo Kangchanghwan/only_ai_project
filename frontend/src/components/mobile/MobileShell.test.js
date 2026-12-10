@@ -44,3 +44,21 @@ describe('모바일 공유 버튼: 한 번 탭으로 전송', () => {
     w.unmount()
   })
 })
+
+import RoomBar from './RoomBar.vue'
+import RoomsTab from './RoomsTab.vue'
+describe('방 이름 앞 아바타', () => {
+  const id = (n) => ({ identity: { adj: 0, animal: n, suffix: 1 } })
+  it('RoomBar: 최대 3개 겹침 + N, 혼자면 회색 방 아이콘', () => {
+    const many = mount(RoomBar, { props: { label: 'x', others: [id(0), id(1), id(2), id(3), id(4)] }, global: { plugins: [i18n] } })
+    expect(many.findAll('[data-testid="room-avatar"]').length).toBe(3)
+    expect(many.get('[data-testid="room-avatars-more"]').text()).toBe('+2')
+    const alone = mount(RoomBar, { props: { label: 'x', others: [] }, global: { plugins: [i18n] } })
+    expect(alone.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
+  })
+  it('RoomsTab: 행마다 아바타/방 아이콘이 있고 색 네모는 없다', () => {
+    const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [id(1)], online: 1, connected: true }], ipMembers: [], globalMembers: [id(2)] }, global: { plugins: [i18n] } })
+    expect(w.findAll('[data-testid="room-avatars"]').length).toBe(3)
+    expect(w.find('span.w-3.h-3').exists()).toBe(false)
+  })
+})
