@@ -6,7 +6,7 @@ const privateDevices = ref({})
 const ipDevices = ref([])
 let userLeftCb = null
 
-vi.mock('./composables/useSocket', () => ({
+vi.mock('./composables/room/useSocket', () => ({
   useSocket: () => ({
     isConnected: ref(true), usersInRoom: ref(1), ipRoomDevices: ipDevices, globalRoomDevices: ref([]), privateRoomDevices: privateDevices,
     myIdentity: ref({ adj: 1, animal: 1 }), mySocketId: ref('me'), rerollAvailableAt: ref(0),
@@ -17,7 +17,7 @@ vi.mock('./composables/useSocket', () => ({
     joinPrivate: vi.fn(async () => ({ ok: true, rooms: [], invalid: [] })), createPrivate: vi.fn(), invitePrivate: vi.fn()
   })
 }))
-vi.mock('./composables/useFileManager', () => ({
+vi.mock('./composables/items/useFileManager', () => ({
   useFileManager: () => ({
     files: ref([]), isLoading: ref(false), clearFiles: vi.fn(), loadFilesFromRooms: vi.fn(async () => {}), roomSize: () => 0,
     uploadFiles: vi.fn(), hasMoreForRoom: () => false, addFile: vi.fn(), removeFile: vi.fn(), clearRoomFiles: vi.fn()
@@ -25,11 +25,11 @@ vi.mock('./composables/useFileManager', () => ({
 }))
 vi.mock('./services/p2pProbe', () => ({ startP2pProbe: vi.fn() }))
 vi.mock('./services/socketService', () => ({ socketService: {} }))
-vi.mock('./composables/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
+vi.mock('./composables/ui/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
 
 import App from './App.vue'
 import i18n from './i18n/index.js'
-import { usePrivateRooms } from './composables/usePrivateRooms.js'
+import { usePrivateRooms } from './composables/room/usePrivateRooms.js'
 import { notificationService } from './services/notificationService.js'
 import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { newRoomSecret } from './utils/pairCrypto.js'

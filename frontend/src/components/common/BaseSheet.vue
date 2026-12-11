@@ -4,7 +4,7 @@
  * 배경 클래스(색·정렬·z-index)와 data-testid 는 쓰는 쪽이 그대로 넘긴다 (화면은 시트마다 다르다).
  * 쓰는 쪽은 내용(role="dialog" 상자)만 슬롯에 둔다.
  */
-import { useOverlay } from '../../composables/useOverlay'
+import { useOverlay } from '../../composables/ui/useOverlay'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps({

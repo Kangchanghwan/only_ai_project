@@ -4,7 +4,7 @@
  * 없으면(또는 카메라를 못 쓰면) 폰 기본 카메라 앱으로 찍어 달라고 안내한다.
  */
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { useOverlay } from '../../composables/useOverlay'
+import { useOverlay } from '../../composables/ui/useOverlay'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const emit = defineEmits(['close', 'result'])

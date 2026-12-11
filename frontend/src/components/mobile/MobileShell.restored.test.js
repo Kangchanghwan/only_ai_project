@@ -8,7 +8,7 @@ import RoomsTab from './RoomsTab.vue'
 import SettingsTab from './SettingsTab.vue'
 import MobileShell from './MobileShell.vue'
 import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
-import FileGallery from '../FileGallery.vue'
+import FileGallery from '../items/FileGallery.vue'
 import { RECEIVE_FOLDER_KEY } from '../../utils/receiveFolderContext'
 
 const g = { plugins: [i18n] }

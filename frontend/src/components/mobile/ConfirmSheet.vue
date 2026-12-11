@@ -1,7 +1,7 @@
 <script setup>
 /** 모바일 확인 시트(window.confirm 대체): 제목 + 설명 + [취소] [확인] */
 import { watch, onBeforeUnmount } from 'vue'
-import { useOverlay } from '../../composables/useOverlay'
+import { useOverlay } from '../../composables/ui/useOverlay'
 import { useEventListener } from '@vueuse/core'
 const props = defineProps({
   open: { type: Boolean, default: false },

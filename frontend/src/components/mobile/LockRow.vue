@@ -2,8 +2,8 @@
 /** 비밀번호 걸기 행/버튼 + 인라인 비밀번호 입력. [+] 메뉴 행(variant=menu)과 빈 화면 버튼(variant=button)이 같은 잠금 로직을 쓴다 */
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { isPrivateScope } from '../../composables/useShareScope'
-import { useLockState, MIN_LOCK_PASSWORD } from '../../composables/useLockState'
+import { isPrivateScope } from '../../composables/room/useShareScope'
+import { useLockState, MIN_LOCK_PASSWORD } from '../../composables/items/useLockState'
 
 const { t } = useI18n()
 const props = defineProps({

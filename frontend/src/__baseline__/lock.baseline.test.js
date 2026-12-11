@@ -1,6 +1,6 @@
 // 구조 정리 전 기준선: 비밀번호로 잠금을 켠 뒤의 상태와 풀린 열쇠가 이번 접속 동안 유지되는 방식.
 import { describe, it, expect, beforeEach } from 'vitest'
-import { useLockState } from '../composables/useLockState.js'
+import { useLockState } from '../composables/items/useLockState.js'
 
 const L = useLockState()
 beforeEach(() => L.resetLockState())

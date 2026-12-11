@@ -3,12 +3,12 @@
 import { computed, ref, watch, onBeforeUnmount, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DeviceListRow from './DeviceListRow.vue'
-import { useRerollCooldown } from '../../composables/useDevicesPanel'
-import PairSasTiles from '../PairSasTiles.vue'
+import { useRerollCooldown } from '../../composables/devices/useDevicesPanel'
+import PairSasTiles from '../devices/PairSasTiles.vue'
 import { sasImages } from '../../utils/sasImages'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
 import { isValidIdentity, identityName } from '../../utils/identity'
-import { useEscapeClose } from '../../composables/useEscapeClose'
+import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 const { t } = useI18n()
 const props = defineProps({
   open: { type: Boolean, default: false },

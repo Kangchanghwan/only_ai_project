@@ -4,7 +4,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref, provide, defineComponent, h, nextTick } from 'vue'
 import i18n from '../i18n/index.js'
-import FileGallery from '../components/FileGallery.vue'
+import FileGallery from '../components/items/FileGallery.vue'
 import ConfirmSheet from '../components/mobile/ConfirmSheet.vue'
 import { MOBILE_SELECT_KEY } from '../utils/mobileSelectContext'
 

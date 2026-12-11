@@ -1,10 +1,10 @@
 // App.vue 에서 옮겨 온 "useRoomRouting" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { watch } from 'vue'
-import { scopeForPrivateRoom } from '../../composables/useShareScope'
+import { scopeForPrivateRoom } from '../room/useShareScope'
 import { parseInvite } from '../../utils/groupInvite'
 import { trackEvent } from '../../utils/analytics'
 import { t } from '../../i18n/translate'
-import { useQrArrival } from '../../composables/useQrArrival'
+import { useQrArrival } from '../room/useQrArrival'
 import { parseQrLink } from '../../utils/qrLink'
 
 export function useRoomRouting(ctx) {

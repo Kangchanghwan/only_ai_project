@@ -2,8 +2,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref, provide, defineComponent, h } from 'vue'
 import i18n from '../../i18n/index.js'
-import FileGallery from '../FileGallery.vue'
-import FileCard from '../FileCard.vue'
+import FileGallery from '../items/FileGallery.vue'
+import FileCard from '../items/FileCard.vue'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 
 const files = [1, 2, 3].map((n) => ({ name: `f${n}.pdf`, size: 1000, type: 'application/pdf', roomId: 'r', created: 1000 - n, url: 'http://x/' + n }))

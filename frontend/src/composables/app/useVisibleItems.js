@@ -1,6 +1,6 @@
 // App.vue 에서 옮겨 온 "useVisibleItems" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { ref, computed, watch } from 'vue'
-import { isPrivateScope } from '../../composables/useShareScope'
+import { isPrivateScope } from '../room/useShareScope'
 
 export function useVisibleItems(ctx) {
   // 현재 선택된 scope('ip'|'global')에 대응하는 룸 ID — 피드 필터링/업로드 대상 공통 기준

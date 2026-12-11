@@ -1,7 +1,7 @@
 import { computed, markRaw } from 'vue'
 import { defineStore } from 'pinia'
-import { useRoomManager } from '../composables/useRoomManager'
-import { useShareScope, privateRoomIdOfScope } from '../composables/useShareScope'
+import { useRoomManager } from '../composables/room/useRoomManager'
+import { useShareScope, privateRoomIdOfScope } from '../composables/room/useShareScope'
 
 /**
  * 방 저장소: ip/global 방 ID(useRoomManager), 공유 범위(useShareScope), 지금 보고 있는 방(activeRoomId)을 한곳에 둔다.

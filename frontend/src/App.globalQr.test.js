@@ -5,12 +5,12 @@ import { createPinia, setActivePinia } from 'pinia'
 
 const track = vi.hoisted(() => vi.fn())
 const confirmed = vi.hoisted(() => vi.fn())
-vi.mock('./composables/usePublicShareGuard.js', async (orig) => {
+vi.mock('./composables/items/usePublicShareGuard.js', async (orig) => {
   const m = await orig()
   return { ...m, usePublicShareGuard: () => { const g = m.usePublicShareGuard(); const mc = g.markConfirmed; return { ...g, markConfirmed: (...a) => { confirmed(); return mc(...a) } } } }
 })
 vi.mock('./utils/analytics', () => ({ trackEvent: track, trackPageView: vi.fn(), setUserProperty: vi.fn() }))
-vi.mock('./composables/useSocket', () => ({
+vi.mock('./composables/room/useSocket', () => ({
   useSocket: () => ({
     isConnected: ref(false), usersInRoom: ref(1), ipRoomDevices: ref([]), globalRoomDevices: ref([]), privateRoomDevices: ref({}),
     myIdentity: ref(null), mySocketId: ref('me'), rerollAvailableAt: ref(0),
@@ -20,7 +20,7 @@ vi.mock('./composables/useSocket', () => ({
     publishMessage: vi.fn(), getSelfSender: () => ({ socketId: 'me' }), rerollIdentity: vi.fn(), leavePrivate: vi.fn(async () => ({ ok: true }))
   })
 }))
-vi.mock('./composables/useFileManager', () => ({
+vi.mock('./composables/items/useFileManager', () => ({
   useFileManager: () => ({
     files: ref([]), isLoading: ref(false), clearFiles: vi.fn(), loadFilesFromRooms: vi.fn(), roomSize: () => 0,
     uploadFiles: vi.fn(async () => ({ successCount: 0 })), hasMoreForRoom: () => false, addFile: vi.fn(), removeFile: vi.fn(), clearRoomFiles: vi.fn()
@@ -28,7 +28,7 @@ vi.mock('./composables/useFileManager', () => ({
 }))
 vi.mock('./services/p2pProbe', () => ({ startP2pProbe: vi.fn() }))
 vi.mock('./services/socketService', () => ({ socketService: {} }))
-vi.mock('./composables/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
+vi.mock('./composables/ui/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
 
 import App from './App.vue'
 import i18n from './i18n/index.js'

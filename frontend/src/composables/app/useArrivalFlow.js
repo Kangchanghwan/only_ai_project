@@ -1,13 +1,13 @@
 // App.vue 에서 옮겨 온 "useArrivalFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { watch } from 'vue'
 import { roomDisplayName } from '../../utils/roomDisplayName'
-import { scopeForPrivateRoom } from '../../composables/useShareScope'
+import { scopeForPrivateRoom } from '../room/useShareScope'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { applyFileMessage } from '../../utils/applyFileMessage'
 import { hasEncFolder, resolveFolderMessage } from '../../utils/privateFolder'
 import { trackEvent } from '../../utils/analytics'
 import { attachSocketBridge, subscribeUserLeft } from '../../services/socketBridge'
-import { usePush } from '../../composables/usePush'
+import { usePush } from '../ui/usePush'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
 

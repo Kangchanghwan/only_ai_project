@@ -1,6 +1,6 @@
 // App.vue 에서 옮겨 온 "usePrivateRoomSync" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { watch } from 'vue'
-import { scopeForPrivateRoom } from '../../composables/useShareScope'
+import { scopeForPrivateRoom } from '../room/useShareScope'
 import { checkReturn as checkReturnVisit } from '../../utils/activationMetrics'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { trackEvent } from '../../utils/analytics'

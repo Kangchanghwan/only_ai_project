@@ -182,7 +182,7 @@ async function downloadLocked(job) {
  * @param {string} p.roomId
  * @param {string} p.id 서버 파일 id
  * @param {string} [p.password] 없으면 이번 접속에서 같은 salt를 푼 적이 있을 때만 성공 (아니면 NEED_PASSWORD)
- * @param {ReturnType<import('../composables/useLockState').useLockState>} p.lockState
+ * @param {ReturnType<import('../composables/items/useLockState').useLockState>} p.lockState
  * @param {(name:string)=>void} [p.onName] 파일명을 푼 순간
  * @param {(percent:number)=>void} [p.onProgress]
  * @param {boolean} [p.download=true]

@@ -1,8 +1,8 @@
 import { computed } from 'vue'
 import { defineStore } from 'pinia'
-import { useSocket } from '../composables/useSocket'
+import { useSocket } from '../composables/room/useSocket'
 import { useRoomStore } from './room'
-import { privateRoomIdOfScope } from '../composables/useShareScope'
+import { privateRoomIdOfScope } from '../composables/room/useShareScope'
 
 /**
  * 기기 저장소: 방별 접속 기기 목록과 내 식별자를 한곳에서 노출한다.

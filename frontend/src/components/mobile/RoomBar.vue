@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NavIcon from './NavIcon.vue'
-import RoomAvatars from '../RoomAvatars.vue'
+import RoomAvatars from '../room/RoomAvatars.vue'
 import { isValidIdentity } from '../../utils/identity'
 const { t } = useI18n()
 const props = defineProps({

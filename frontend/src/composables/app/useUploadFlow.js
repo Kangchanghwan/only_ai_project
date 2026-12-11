@@ -1,5 +1,5 @@
 // App.vue 에서 옮겨 온 "useUploadFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
-import { isPrivateScope } from '../../composables/useShareScope'
+import { isPrivateScope } from '../room/useShareScope'
 import { isEditableTarget } from '../../utils/editable'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { trackEvent } from '../../utils/analytics'

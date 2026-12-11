@@ -1,7 +1,7 @@
 import { computed, ref, markRaw } from 'vue'
 import { defineStore } from 'pinia'
-import { useFileManager } from '../composables/useFileManager'
-import { useTextShare } from '../composables/useTextShare'
+import { useFileManager } from '../composables/items/useFileManager'
+import { useTextShare } from '../composables/items/useTextShare'
 import { useRoomStore } from './room'
 
 /**

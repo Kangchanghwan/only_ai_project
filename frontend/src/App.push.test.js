@@ -7,7 +7,7 @@ const pushInit = vi.fn(async () => true)
 const pushSync = vi.fn(async () => {})
 const pushSyncSoon = vi.fn()
 
-vi.mock('./composables/useSocket', () => ({
+vi.mock('./composables/room/useSocket', () => ({
   useSocket: () => ({
     isConnected: ref(true), usersInRoom: ref(1), ipRoomDevices: ref([]), globalRoomDevices: ref([]), privateRoomDevices: ref({}),
     myIdentity: ref(null), mySocketId: ref('me'), rerollAvailableAt: ref(0),
@@ -18,13 +18,13 @@ vi.mock('./composables/useSocket', () => ({
     joinPrivate: vi.fn(async () => ({ ok: true, rooms: [], invalid: [] }))
   })
 }))
-vi.mock('./composables/useFileManager', () => ({
+vi.mock('./composables/items/useFileManager', () => ({
   useFileManager: () => ({
     files: ref([]), isLoading: ref(false), clearFiles: vi.fn(), loadFilesFromRooms: vi.fn(), roomSize: () => 0,
     uploadFiles: vi.fn(), hasMoreForRoom: () => false, addFile: vi.fn(), removeFile: vi.fn(), clearRoomFiles: vi.fn()
   })
 }))
-vi.mock('./composables/usePush', () => ({
+vi.mock('./composables/ui/usePush', () => ({
   usePush: () => ({
     supported: ref(false), enabled: ref(false), permission: ref('default'),
     init: pushInit, sync: pushSync, syncSoon: pushSyncSoon, isSupported: vi.fn(async () => false), enable: vi.fn(), disable: vi.fn()
@@ -32,12 +32,12 @@ vi.mock('./composables/usePush', () => ({
 }))
 vi.mock('./services/p2pProbe', () => ({ startP2pProbe: vi.fn() }))
 vi.mock('./services/socketService', () => ({ socketService: {} }))
-vi.mock('./composables/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
+vi.mock('./composables/ui/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
 vi.mock('./utils/analytics', async (orig) => ({ ...(await orig()), trackEvent: (...a) => track(...a) }))
 
 import App from './App.vue'
 import i18n from './i18n/index.js'
-import { usePrivateRooms } from './composables/usePrivateRooms.js'
+import { usePrivateRooms } from './composables/room/usePrivateRooms.js'
 import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { newRoomSecret } from './utils/pairCrypto.js'
 

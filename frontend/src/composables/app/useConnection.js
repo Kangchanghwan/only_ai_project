@@ -1,9 +1,9 @@
 // App.vue 에서 옮겨 온 "useConnection" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { computed } from 'vue'
 import { reportError } from '../../utils/userErrors.js'
-import { useArrivalBadge } from '../../composables/useArrivalBadge'
+import { useArrivalBadge } from '../ui/useArrivalBadge'
 import { useUnreadStore } from '../../stores/unread'
-import { useNextTimeHint, pickPairTarget } from '../../composables/useNextTimeHint'
+import { useNextTimeHint, pickPairTarget } from '../devices/useNextTimeHint'
 import { socketService } from '../../services/socketService'
 import { startP2pProbe } from '../../services/p2pProbe'
 import { isValidIdentity, identityName } from '../../utils/identity'

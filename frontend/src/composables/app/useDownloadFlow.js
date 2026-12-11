@@ -1,8 +1,8 @@
 // App.vue 에서 옮겨 온 "useDownloadFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { ref, watch, defineAsyncComponent } from 'vue'
-import { useMultiDownload } from '../../composables/useMultiDownload'
+import { useMultiDownload } from '../items/useMultiDownload'
 import { prepareLockedEntry, lockedNameOf, openLockedFile } from '../../services/lockedDownloader.js'
-import { isPrivateScope, privateRoomIdOfScope } from '../../composables/useShareScope'
+import { isPrivateScope, privateRoomIdOfScope } from '../room/useShareScope'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { withVia } from '../../utils/folderMetrics'
 import { trackEvent } from '../../utils/analytics'
@@ -17,7 +17,7 @@ export function useDownloadFlow(ctx) {
   // ========================================
   // 한글·오피스 파일 수정 시트: 방 파일을 이 페이지 안에서 편집기 iframe 으로 수정하고 방에 다시 올린다 (수정을 누를 때까지 아무것도 불러오지 않는다)
   // ========================================
-  const FileEditSheet = defineAsyncComponent(() => import('../../components/FileEditSheet.vue'))
+  const FileEditSheet = defineAsyncComponent(() => import('../../components/sheets/FileEditSheet.vue'))
   const editSheet = ref(null)
 
   function onSelectScope(scope) {

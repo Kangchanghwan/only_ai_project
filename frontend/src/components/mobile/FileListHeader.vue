@@ -4,7 +4,7 @@ import { ref, computed, inject } from 'vue'
 import { useFolderStore } from '../../stores/folder'
 import { RECEIVE_FOLDER_KEY } from '../../utils/receiveFolderContext'
 import { useI18n } from 'vue-i18n'
-import { useEscapeClose } from '../../composables/useEscapeClose'
+import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 const { t } = useI18n()
 const props = defineProps({
   count: { type: Number, default: 0 },

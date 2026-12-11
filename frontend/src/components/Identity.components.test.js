@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import i18n from '../i18n/index.js'
-import SenderLabel from './SenderLabel.vue'
+import SenderLabel from './devices/SenderLabel.vue'
 import { SENDER_CONTEXT_KEY } from '../utils/senderContext'
 
 const global = { plugins: [i18n] }

@@ -3,7 +3,7 @@ import { createPinia } from 'pinia'
 import './style.css'
 import App from './App.vue'
 import i18n, { i18nReady } from './i18n'
-import { useTheme } from './composables/useTheme'
+import { useTheme } from './composables/ui/useTheme'
 import { initActivationMetrics } from './utils/activationMetrics'
 import { initInappMetric } from './utils/uploadMeta'
 

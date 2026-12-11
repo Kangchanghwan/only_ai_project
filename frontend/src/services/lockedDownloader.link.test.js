@@ -6,7 +6,7 @@ vi.mock('./r2Service.js', () => ({ r2Service: r2 }))
 import { createLockedShareLink, openLockedLink } from './lockedDownloader.js'
 import { deriveLock, prepareLockedFile, encryptPart, ctSize, fromB64u, b64u } from '../utils/lockCrypto.js'
 import { parseLockedLink } from '../utils/lockedLink.js'
-import { useLockState } from '../composables/useLockState.js'
+import { useLockState } from '../composables/items/useLockState.js'
 
 const ROOM = 'room-2ecd26527838'
 const ID = '0123456789abcdef0123456789abcdef'

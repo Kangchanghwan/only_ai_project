@@ -8,12 +8,12 @@ import { useDevicesStore } from './devices'
 import { attachSocketBridge } from '../services/socketBridge'
 
 const mockDevices = { ip: ref([]), global: ref([]), prv: ref({}), me: ref('me') }
-vi.mock('../composables/useSocket', () => ({
+vi.mock('../composables/room/useSocket', () => ({
   useSocket: () => ({ ipRoomDevices: mockDevices.ip, globalRoomDevices: mockDevices.global, privateRoomDevices: mockDevices.prv, mySocketId: mockDevices.me, myIdentity: ref(null) })
 }))
 
 // 목록을 시험에서 직접 채우기 위해 useFileManager 를 가짜로 바꾼다
-vi.mock('../composables/useFileManager', () => ({ useFileManager: () => ({ files: ref([]) }) }))
+vi.mock('../composables/items/useFileManager', () => ({ useFileManager: () => ({ files: ref([]) }) }))
 
 beforeEach(() => { sessionStorage.clear(); localStorage.removeItem('share-scope') })
 

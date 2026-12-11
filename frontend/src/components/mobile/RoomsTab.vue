@@ -1,7 +1,7 @@
 <script setup>
 /** 방 목록: 내 방 + 자동으로 묶이는 방. 탭하면 방을 바꾼다. 시트(방 바꾸기)에서도 같은 목록을 쓴다 */
 import { useI18n } from 'vue-i18n'
-import RoomAvatars from '../RoomAvatars.vue'
+import RoomAvatars from '../room/RoomAvatars.vue'
 import NavIcon from './NavIcon.vue'
 import QrScanner from './QrScanner.vue'
 import { ref } from 'vue'

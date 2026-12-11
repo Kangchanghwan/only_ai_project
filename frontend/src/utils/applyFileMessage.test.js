@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { applyFileMessage } from './applyFileMessage'
-import { useFileManager } from '../composables/useFileManager'
+import { useFileManager } from '../composables/items/useFileManager'
 
 vi.mock('../services/r2Service', () => ({
   r2Service: {

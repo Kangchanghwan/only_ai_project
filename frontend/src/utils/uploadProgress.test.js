@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createUploadProgress, FAILED_UPLOAD_REMOVE_DELAY_MS } from './uploadProgress.js'
 import { notificationService } from '../services/notificationService.js'
-import { useNotification } from '../composables/useNotification.js'
-import { useFileManager } from '../composables/useFileManager.js'
+import { useNotification } from '../composables/ui/useNotification.js'
+import { useFileManager } from '../composables/items/useFileManager.js'
 import { r2Service } from '../services/r2Service.js'
 import i18n from '../i18n/index.js'
 

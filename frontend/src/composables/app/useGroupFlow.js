@@ -1,8 +1,8 @@
 // App.vue 에서 옮겨 온 "useGroupFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { computed } from 'vue'
-import { scopeForPrivateRoom } from '../../composables/useShareScope'
-import { useGroupRooms } from '../../composables/useGroupRooms'
-import { useRoomNames } from '../../composables/useRoomNames'
+import { scopeForPrivateRoom } from '../room/useShareScope'
+import { useGroupRooms } from '../room/useGroupRooms'
+import { useRoomNames } from '../room/useRoomNames'
 import { trackEvent } from '../../utils/analytics'
 import { socketService } from '../../services/socketService'
 import { isValidIdentity, sameIdentity, identityName, animalEmoji } from '../../utils/identity'

@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { webcrypto } from 'node:crypto'
 import { createPairing } from './pairing.js'
-import { useQrHost } from '../composables/useQrHost.js'
+import { useQrHost } from '../composables/room/useQrHost.js'
 import { parseQrLink, QR_ROTATE_MS, QR_MAX_AGE_MS } from '../utils/qrLink.js'
 import { generateEphemeral } from '../utils/pairCrypto.js'
 

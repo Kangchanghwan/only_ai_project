@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import RoomScreen from './RoomScreenView.vue'
+import RoomScreen from './room/RoomScreenView.vue'
 import { mountRoomView } from '../test/mountRoomView'
 import i18n from '../i18n/index.js'
-import { useLockState } from '../composables/useLockState'
+import { useLockState } from '../composables/items/useLockState'
 
 const stubs = { AppHeader: true, AppFooter: true, LandingContent: true, TransferProgress: true, ConnectionCard: true }
 const G = 'prv-g-' + 'ab12'.repeat(6)

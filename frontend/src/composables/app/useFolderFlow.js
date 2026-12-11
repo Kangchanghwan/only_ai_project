@@ -1,17 +1,17 @@
 // App.vue 에서 옮겨 온 "useFolderFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { watch } from 'vue'
 import { prepareLockedEntry, decryptToWriter } from '../../services/lockedDownloader.js'
-import { privateRoomIdOfScope } from '../../composables/useShareScope'
+import { privateRoomIdOfScope } from '../room/useShareScope'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { roomKindOfScope } from '../../utils/folderMetrics'
 import { makeFolderEr } from '../../utils/privateFolder'
 import { trackEvent } from '../../utils/analytics'
 import { socketService } from '../../services/socketService'
 import { r2Service } from '../../services/r2Service'
-import { useFolderShare } from '../../composables/useFolderShare'
+import { useFolderShare } from '../items/useFolderShare'
 import { roomHashOf } from '../../utils/contentFingerprint'
 import { useFolderStore } from '../../stores/folder'
-import { useReceiveFolder } from '../../composables/useReceiveFolder'
+import { useReceiveFolder } from '../items/useReceiveFolder'
 
 export function useFolderFlow(ctx) {
   // ========================================

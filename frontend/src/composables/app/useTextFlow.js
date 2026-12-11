@@ -1,7 +1,7 @@
 // App.vue 에서 옮겨 온 "useTextFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { ref, nextTick } from 'vue'
-import { textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from '../../composables/useTextQueue'
-import { isPrivateScope } from '../../composables/useShareScope'
+import { textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from '../items/useTextQueue'
+import { isPrivateScope } from '../room/useShareScope'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { trackEvent } from '../../utils/analytics'
 import { textMetaParams } from '../../utils/uploadMeta'

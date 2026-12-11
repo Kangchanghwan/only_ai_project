@@ -11,11 +11,11 @@ import BottomNav from './BottomNav.vue'
 import RoomBar from './RoomBar.vue'
 import Composer from './Composer.vue'
 import DevicesSheet from './DevicesSheet.vue'
-import { useEscapeClose } from '../../composables/useEscapeClose'
+import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import EmptyState from './EmptyState.vue'
 import RoomsTab from './RoomsTab.vue'
 import SettingsTab from './SettingsTab.vue'
-import HelpModal from '../HelpModal.vue'
+import HelpModal from '../sheets/HelpModal.vue'
 
 const { t } = useI18n()
 const props = defineProps({

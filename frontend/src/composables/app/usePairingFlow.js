@@ -1,13 +1,13 @@
 // App.vue 에서 옮겨 온 "usePairingFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { computed } from 'vue'
-import { privateRoomIdOfScope, scopeForPrivateRoom } from '../../composables/useShareScope'
-import { usePairFlow } from '../../composables/usePairFlow'
+import { privateRoomIdOfScope, scopeForPrivateRoom } from '../room/useShareScope'
+import { usePairFlow } from '../devices/usePairFlow'
 import { trackEvent } from '../../utils/analytics'
 import { socketService } from '../../services/socketService'
 import { presenceKey } from '../../utils/roomPresence'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
-import { useQrHost } from '../../composables/useQrHost'
+import { useQrHost } from '../room/useQrHost'
 
 export function usePairingFlow(ctx) {
   // 룸별 목록 페이지 크기. 백엔드가 최신순으로 정렬해 주므로 첫 페이지가 곧 최신 파일들이다.

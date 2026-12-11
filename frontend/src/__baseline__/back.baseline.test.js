@@ -3,8 +3,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref, provide, defineComponent, h } from 'vue'
 import i18n from '../i18n/index.js'
-import FileGallery from '../components/FileGallery.vue'
-import FileEditSheet from '../components/FileEditSheet.vue'
+import FileGallery from '../components/items/FileGallery.vue'
+import FileEditSheet from '../components/sheets/FileEditSheet.vue'
 import { MOBILE_SELECT_KEY } from '../utils/mobileSelectContext'
 
 const pop = () => window.dispatchEvent(new PopStateEvent('popstate'))

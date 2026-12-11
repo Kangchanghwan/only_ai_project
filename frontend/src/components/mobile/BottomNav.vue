@@ -2,7 +2,7 @@
 /** 모바일 하단 내비게이션: 공유 / 방 / 설정. 키보드가 열리면 숨긴다 */
 import { useI18n } from 'vue-i18n'
 import NavIcon from './NavIcon.vue'
-import AnimalAvatar from '../AnimalAvatar.vue'
+import AnimalAvatar from '../devices/AnimalAvatar.vue'
 import { isValidIdentity } from '../../utils/identity'
 const { t } = useI18n()
 const props = defineProps({

@@ -8,12 +8,12 @@ import DeviceListRow from './mobile/DeviceListRow.vue'
 import DevicesSheet from './mobile/DevicesSheet.vue'
 import SelectionBar from './mobile/SelectionBar.vue'
 import MobileShell from './mobile/MobileShell.vue'
-import PrivateRoomStrip from './PrivateRoomStrip.vue'
-import HelpModal from './HelpModal.vue'
-import SenderLabel from './SenderLabel.vue'
-import FileCard from './FileCard.vue'
-import { useShareScope } from '../composables/useShareScope'
-import { useLockState } from '../composables/useLockState'
+import PrivateRoomStrip from './room/PrivateRoomStrip.vue'
+import HelpModal from './sheets/HelpModal.vue'
+import SenderLabel from './devices/SenderLabel.vue'
+import FileCard from './items/FileCard.vue'
+import { useShareScope } from '../composables/room/useShareScope'
+import { useLockState } from '../composables/items/useLockState'
 
 const dev = { socketId: 's1', identity: { adj: 0, animal: 1, suffix: 1 }, deviceLabel: 'mac', browser: 'Chrome' }
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
@@ -30,7 +30,7 @@ describe('QA 1: 라이트 테마에서 선택 표시가 보인다 (테마 토큰
   })
   it('체크 칸과 행 테두리가 토큰을 쓴다', () => {
     for (const f of ['FileCard.vue', 'LockedFileCard.vue']) {
-      const src = read('./' + f)
+      const src = read('./items/' + f)
       expect(src).toContain('bg-ink text-on-ink')
       expect(src).toContain('outline-2 outline-ink')
       expect(src).not.toMatch(/outline-white|bg-white text-\[#0B1F4D\]/)
@@ -108,7 +108,7 @@ describe('QA 6: 모바일 도움말', () => {
 
 describe('QA 7: 텍스트 메타 줄은 잘리지 않고 줄바꿈', () => {
   it('메타 줄이 flex-wrap이고 보낸 사람 라벨이 wrap', () => {
-    const src = read('./TextItemRow.vue')
+    const src = read('./items/TextItemRow.vue')
     expect(src).toMatch(/file-meta flex flex-wrap/)
     expect(src).not.toMatch(/file-meta flex flex-nowrap[^"]*truncate/)
     const w = mount(SenderLabel, { props: { sender: { identity: { adj: 0, animal: 1, suffix: 1 } }, wrap: true }, global: { plugins: [i18n] } })
@@ -210,7 +210,7 @@ describe('1:1 확인 블록이 기기 목록 맨 위에 고정', () => {
 
 describe('모바일 도움말 소개 글에도 PC 표현이 없다', () => {
   it('끌어다 / ＋ 방 추가 / Ctrl 없음', async () => {
-    const { default: LandingContent } = await import('./LandingContent.vue')
+    const { default: LandingContent } = await import('../layouts/LandingContent.vue')
     const w = mount(LandingContent, { props: { mobile: true }, global: { plugins: [i18n] } })
     for (const bad of ['끌어다', '＋ 방 추가', 'Ctrl']) expect(w.text()).not.toContain(bad)
     w.unmount()
@@ -247,7 +247,7 @@ describe('파일 ⋯ 시트: 포커스·Esc', () => {
 
 describe('잠금 꺼짐 안내는 켜진 채 새로고침했을 때만', () => {
   it('켬 → 새로고침: 안내, 켬 → 끔 → 새로고침: 없음, 안내 본 뒤 다시 새로고침: 없음', async () => {
-    const load = async () => { vi.resetModules(); const { createPinia, setActivePinia } = await import('pinia'); setActivePinia(createPinia()); return (await import('../composables/useLockState.js')).useLockState() }
+    const load = async () => { vi.resetModules(); const { createPinia, setActivePinia } = await import('pinia'); setActivePinia(createPinia()); return (await import('../composables/items/useLockState.js')).useLockState() }
     sessionStorage.clear()
     let ls = await load()
     await ls.setLock('ip', 'abcd', { iterations: 1000 })

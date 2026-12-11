@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import RoomScreen from '../RoomScreenView.vue'
+import RoomScreen from '../room/RoomScreenView.vue'
 import { mountRoomView } from '../../test/mountRoomView'
 import i18n from '../../i18n/index.js'
 

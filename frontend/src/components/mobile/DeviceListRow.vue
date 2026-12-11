@@ -4,11 +4,11 @@
  */
 import { computed, inject, watch, onBeforeUnmount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AnimalAvatar from '../AnimalAvatar.vue'
+import AnimalAvatar from '../devices/AnimalAvatar.vue'
 import { sasImages } from '../../utils/sasImages'
 import { isValidIdentity, identityName, deviceAndBrowser } from '../../utils/identity'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
-import { usePairRowState, deviceDisplayName } from '../../composables/useDevicesPanel'
+import { usePairRowState, deviceDisplayName } from '../../composables/devices/useDevicesPanel'
 
 const { t } = useI18n()
 const props = defineProps({

@@ -6,7 +6,7 @@ vi.mock('./r2Service.js', () => ({ r2Service: r2 }))
 
 import { deleteLockedWithProof } from './lockedDownloader.js'
 import { newRoomSecret, deriveRoomLock } from '../utils/pairCrypto.js'
-import { useLockState } from '../composables/useLockState.js'
+import { useLockState } from '../composables/items/useLockState.js'
 
 beforeAll(() => { if (!globalThis.crypto?.subtle) globalThis.crypto = webcrypto })
 

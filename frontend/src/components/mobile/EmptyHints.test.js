@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import RoomScreen from '../RoomScreenView.vue'
+import RoomScreen from '../room/RoomScreenView.vue'
 import { mountRoomView } from '../../test/mountRoomView'
-import TextShareBox from '../TextShareBox.vue'
+import TextShareBox from '../items/TextShareBox.vue'
 import Composer from './Composer.vue'
 import i18n from '../../i18n/index.js'
 

@@ -109,7 +109,7 @@ describe('방 이름 앞 아바타', () => {
   })
 })
 
-import RoomAvatars from '../RoomAvatars.vue'
+import RoomAvatars from '../room/RoomAvatars.vue'
 describe('RoomAvatars 모바일 모드(ellipsis + fixed)', () => {
   const mk = (n) => Array.from({ length: n }, (_, i) => ({ identity: { adj: 0, animal: i, suffix: 1 } }))
   const mountM = (n, extra = {}) => mount(RoomAvatars, { props: { members: mk(n), size: 'xs', overflow: 'ellipsis', fixed: true, ...extra } })

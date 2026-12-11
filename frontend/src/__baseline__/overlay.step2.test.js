@@ -3,10 +3,10 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, ref, nextTick } from 'vue'
 import i18n from '../i18n/index.js'
-import { useOverlay } from '../composables/useOverlay'
+import { useOverlay } from '../composables/ui/useOverlay'
 import { useOverlayStore } from '../stores/overlay'
 import ConfirmSheet from '../components/mobile/ConfirmSheet.vue'
-import { useLockState } from '../composables/useLockState.js'
+import { useLockState } from '../composables/items/useLockState.js'
 
 const pop = () => window.dispatchEvent(new PopStateEvent('popstate'))
 afterEach(() => { vi.restoreAllMocks(); document.body.innerHTML = '' })

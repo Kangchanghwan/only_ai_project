@@ -7,8 +7,8 @@ vi.mock('./analytics.js', () => ({ trackEvent: vi.fn() }))
 
 import { fetchOriginal, fileFromStoreUrl } from './storeFallback.js'
 import { openFileInNewTab } from './openFile.js'
-import { useDownload } from '../composables/useDownload.js'
-import { useClipboard } from '../composables/useClipboard.js'
+import { useDownload } from '../composables/items/useDownload.js'
+import { useClipboard } from '../composables/items/useClipboard.js'
 import { r2Service } from '../services/r2Service.js'
 import { trackEvent } from './analytics.js'
 
