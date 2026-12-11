@@ -3,7 +3,8 @@
  * 모바일(<640px) 앱형 셸. 상태·이벤트는 RoomScreen이 소유하고, 여기는 탭/시트/키보드 상태만 갖는다.
  * 피드(받은·보낸 항목)는 feed 슬롯, 도움말 안의 소개·푸터는 help 슬롯으로 받는다.
  */
-import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, provide } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, provide, toRefs } from 'vue'
+import { useRoomViewStore } from '../../stores/roomView'
 import { useUnreadStore } from '../../stores/unread'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 import { useI18n } from 'vue-i18n'
@@ -18,6 +19,9 @@ import SettingsTab from './SettingsTab.vue'
 import HelpModal from '../sheets/HelpModal.vue'
 
 const { t } = useI18n()
+// 연결·기기·방 상태는 props 대신 방 화면 저장소에서 읽는다 (RoomScreen 컨테이너가 채운다)
+const { pairEnabled, myIdentity, rerollAvailableAt, navActiveRoomId, navPending } = toRefs(useRoomViewStore().view)
+
 const props = defineProps({
   scope: { type: String, default: 'ip' },
   scopeKind: { type: String, default: 'ip' },
@@ -28,20 +32,15 @@ const props = defineProps({
   ipMembers: { type: Array, default: () => [] },
   globalMembers: { type: Array, default: () => [] },
   globalCount: { type: Number, default: 0 },
-  pairEnabled: { type: Boolean, default: false },
-  myIdentity: { type: Object, default: null },
   /** 내 기기 카드용 { socketId, identity, deviceLabel?, browser? } */
   meDevice: { type: Object, default: null },
-  rerollAvailableAt: { type: Number, default: 0 },
   composeDisabled: { type: Boolean, default: false },
   composeNote: { type: String, default: '' },
   /** 이 방에 주고받은 항목이 없고 불러오는 중도 아닐 때 빈 화면을 보인다 */
   showEmpty: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
-  storageMode: { type: String, default: 'none' },
-  navActiveRoomId: { type: String, default: '' },
-  navPending: { type: Boolean, default: false }
+  storageMode: { type: String, default: 'none' }
 })
 const emit = defineEmits(['select', 'invite-qr', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
 
@@ -49,10 +48,10 @@ const tab = ref('share')
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
 // 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다
 const unreadStore = useUnreadStore()
-const shareUnread = computed(() => unreadStore.countFor(props.navActiveRoomId))
-const otherRoomsUnread = computed(() => unreadStore.hasOthers(props.navActiveRoomId) || props.navPending)
+const shareUnread = computed(() => unreadStore.countFor(navActiveRoomId.value))
+const otherRoomsUnread = computed(() => unreadStore.hasOthers(navActiveRoomId.value) || navPending.value)
 // 공유 탭을 보고 있으면 그 방은 본 것으로 친다
-watch([tab, () => props.navActiveRoomId, shareUnread], () => { if (tab.value === 'share' && shareUnread.value > 0) unreadStore.clear(props.navActiveRoomId) }, { immediate: true })
+watch([tab, () => navActiveRoomId.value, shareUnread], () => { if (tab.value === 'share' && shareUnread.value > 0) unreadStore.clear(navActiveRoomId.value) }, { immediate: true })
 const composerRef = ref(null)
 const draft = ref('')
 // 전송 성공 시 공유 입력을 여기서 비운다: 빈 화면 입력이 이미 사라진(화면 전환) 뒤에 done이 불려도 지워지도록

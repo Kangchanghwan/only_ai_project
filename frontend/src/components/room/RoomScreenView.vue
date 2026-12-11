@@ -36,7 +36,7 @@ const { t } = useI18n()
 
 const roomView = useRoomViewStore().view
 // 연결·기기·방·1:1 상태는 props 대신 저장소(stores/roomView.js)에서 읽는다 (RoomScreen 컨테이너가 채운다)
-const { textReceiverCount, textStorageMode, userCount, isConnecting, hasMore, ipRoomDevices, globalRoomDevices, qrUrl, qrPinnedDevice, myIdentity, mySocketId, rerollAvailableAt, pairEnabled, privateRooms, privateDevices, pairStates, pairIncoming, navActiveRoomId, navPending, highlightRoomId } = toRefs(roomView)
+const { textReceiverCount, textStorageMode, userCount, isConnecting, hasMore, ipRoomDevices, globalRoomDevices, qrUrl, qrPinnedDevice, myIdentity, mySocketId, rerollAvailableAt, pairEnabled, privateRooms, privateDevices, pairStates, pairIncoming, highlightRoomId } = toRefs(roomView)
 
 const props = defineProps({
   /** #/send?t= 링크로 받은 텍스트: 텍스트 탭을 열고 입력란을 채운다 */
@@ -301,10 +301,7 @@ function mobileInviteQr() {
     :ip-members="mobileIpMembers"
     :global-members="mobileGlobalMembers"
     :global-count="globalRoomDevices.length"
-    :pair-enabled="pairEnabled"
-    :my-identity="myIdentity"
     :me-device="mobileMeDevice"
-    :reroll-available-at="rerollAvailableAt"
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
     :hide-composer="peerLeft"
@@ -314,7 +311,7 @@ function mobileInviteQr() {
     @select="mobileSelect"
     @invite-qr="mobileInviteQr"
     @scan-result="$emit('scan-result', $event)"
-    :nav-active-room-id="navActiveRoomId" :nav-pending="navPending"
+   
     @create="$emit('group-create')"
     @enter-code="$emit('code-enter')"
     @reroll="$emit('reroll-identity')"

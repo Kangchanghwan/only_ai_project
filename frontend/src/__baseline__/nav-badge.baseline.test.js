@@ -1,3 +1,4 @@
+import { useRoomViewStore } from '../stores/roomView'
 // 구조 정리 전 기준선: 하단 배지. 세는 규칙(내 전송 제외)은 App.vue 메시지 처리에 있어 소스 규칙으로 함께 고정한다.
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
@@ -22,7 +23,7 @@ describe('기준선: 하단 배지', () => {
   it('공유 탭 밖에서는 현재 방의 안 본 수가 공유 탭 배지로 보이고, 공유 탭을 열면 seen 을 내 0이 된다', async () => {
     const store = useUnreadStore()
     store.bump('r1', 3); store.bump('r2', 1)
-    const w = mount(MobileShell, { props: { navActiveRoomId: 'r1' }, global: { plugins: [i18n] }, attachTo: document.body })
+    const w = (useRoomViewStore().setView({ navActiveRoomId: 'r1' }), mount(MobileShell, { global: { plugins: [i18n] }, attachTo: document.body }))
     // 시작 탭은 공유 탭: 이미 본 것으로 치고 0 으로 지운다
     expect(store.countFor('r1')).toBe(0)
     store.bump('r1', 3)

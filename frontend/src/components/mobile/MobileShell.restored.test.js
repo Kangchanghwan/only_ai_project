@@ -1,3 +1,4 @@
+import { useRoomViewStore } from '../../stores/roomView'
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
@@ -131,7 +132,7 @@ describe('방 탭 → 공유 탭 자동 전환', () => {
     }
   })
   it('새 방 만들기·코드 입력·QR은 방 탭에 머문다', async () => {
-    const w = mount(MobileShell, { props: { pairEnabled: true }, global: g, attachTo: document.body })
+    const w = (useRoomViewStore().setView({ pairEnabled: true }), mount(MobileShell, { global: g, attachTo: document.body }))
     await w.get('[data-testid="bottom-nav"] [data-testid="nav-rooms"]').trigger('click')
     for (const id of ['rooms-create', 'rooms-enter-code', 'rooms-qr']) {
       const b = w.find(`[data-testid="${id}"]`)
