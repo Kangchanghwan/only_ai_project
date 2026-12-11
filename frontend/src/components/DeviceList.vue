@@ -6,6 +6,7 @@
 import { computed, ref, watch, inject, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DeviceRow from './DeviceRow.vue'
+import { useRerollCooldown } from '../composables/useDevicesPanel'
 import { isMeDevice, sortDevices } from '../utils/devices'
 import { PAIR_CONTEXT_KEY } from '../utils/pairContext'
 import { isPrivateScope } from '../composables/useShareScope'
@@ -29,24 +30,7 @@ const props = defineProps({
 const emit = defineEmits(['reroll'])
 
 // 쿨다운 표시: 남은 시간 동안만 다시 뽑기 버튼을 막는다
-const now = ref(Date.now())
-let timer = null
-const cooling = computed(() => now.value < props.rerollAvailableAt)
-watch(
-  () => props.rerollAvailableAt,
-  (until) => {
-    clearInterval(timer)
-    now.value = Date.now()
-    if (until > now.value) {
-      timer = setInterval(() => {
-        now.value = Date.now()
-        if (now.value >= until) clearInterval(timer)
-      }, 250)
-    }
-  },
-  { immediate: true }
-)
-onBeforeUnmount(() => clearInterval(timer))
+const cooling = useRerollCooldown(() => props.rerollAvailableAt, 250)
 
 // 1:1 연결 (RoomScreen이 제공. 없으면 버튼을 그리지 않는다)
 const pair = inject(PAIR_CONTEXT_KEY, null)

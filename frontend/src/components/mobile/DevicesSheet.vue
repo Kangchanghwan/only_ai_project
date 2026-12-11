@@ -3,6 +3,7 @@
 import { computed, ref, watch, onBeforeUnmount, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DeviceListRow from './DeviceListRow.vue'
+import { useRerollCooldown } from '../../composables/useDevicesPanel'
 import PairSasTiles from '../PairSasTiles.vue'
 import { sasImages } from '../../utils/sasImages'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
@@ -21,15 +22,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['close', 'connect', 'reroll'])
 const { t: tr } = useI18n()
-const nowMs = ref(Date.now())
-let timer = null
-watch(() => props.rerollAvailableAt, (at) => {
-  clearInterval(timer); timer = null
-  nowMs.value = Date.now()
-  if (at > nowMs.value) timer = setInterval(() => { nowMs.value = Date.now(); if (nowMs.value >= at) { clearInterval(timer); timer = null } }, 1000)
-}, { immediate: true })
-onBeforeUnmount(() => clearInterval(timer))
-const rerollWait = computed(() => props.rerollAvailableAt > nowMs.value)
+const rerollWait = useRerollCooldown(() => props.rerollAvailableAt, 1000)
 const otherOpen = ref(false)
 // 1:1 연결 확인 블록: 연결이 진행 중이면 목록 맨 위(스크롤 밖)에 고정한다. 기기 줄은 제자리에서 "확인 기다리는 중"만 보여 준다
 const pair = inject(PAIR_CONTEXT_KEY, null)

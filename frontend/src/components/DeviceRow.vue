@@ -9,7 +9,7 @@ import { useI18n } from 'vue-i18n'
 import AnimalAvatar from './AnimalAvatar.vue'
 import DeviceTypeIcon from './icons/DeviceTypeIcon.vue'
 import { isValidIdentity, identityName, deviceAndBrowser, formatRelativeTime } from '../utils/identity'
-import { useSharedNow } from '../composables/useSharedNow'
+import { usePairRowState, deviceDisplayName } from '../composables/useDevicesPanel'
 import { PAIR_CONTEXT_KEY } from '../utils/pairContext'
 import { sasImages } from '../utils/sasImages'
 import PairSasTiles from './PairSasTiles.vue'
@@ -26,31 +26,12 @@ const props = defineProps({
 })
 const emit = defineEmits(['reroll'])
 
-const pair = inject(PAIR_CONTEXT_KEY, null)
-const st = computed(() => pair?.states?.value?.[props.device.socketId] || null)
+const { pair, st, pending, seconds, images, confirmed, viaQr } = usePairRowState(() => props.device)
 const legacyLabel = (d) => `${d.browser} · ${d.os}`
-const pairName = computed(() => (isValidIdentity(props.device.identity) ? identityName(props.device.identity, t) : legacyLabel(props.device)))
-
-const { now: tick, acquireNow } = useSharedNow()
-let releaseClock = null
-const pending = computed(() => !!pair && st.value?.state === 'pending')
-watch(pending, (on) => {
-  releaseClock?.()
-  releaseClock = on ? acquireNow() : null
-}, { immediate: true })
-onBeforeUnmount(() => { releaseClock?.(); releaseClock = null })
-const seconds = computed(() => {
-  const at = st.value?.expiresAt
-  return at ? Math.max(0, Math.ceil((at - tick.value) / 1000)) : null
-})
-
-const images = computed(() => sasImages(st.value?.sas))
+const pairName = computed(() => deviceDisplayName(props.device, t))
 const tilesReady = ref(false)
 const sasReady = computed(() => images.value.length === 4 && tilesReady.value)
 const isPending = computed(() => !!pair && st.value?.state === 'pending')
-const confirmed = computed(() => !!st.value?.confirmed)
-/** QR로 보낸 요청: 그림 비교가 없고 PC 수락만 기다린다 */
-const viaQr = computed(() => !!st.value?.viaQr)
 
 /** 연결이 잠시 끊겨 복구를 기다리는 기기 */
 const isAway = computed(() => !props.isMe && props.device.away === true)

@@ -8,7 +8,7 @@ import AnimalAvatar from '../AnimalAvatar.vue'
 import { sasImages } from '../../utils/sasImages'
 import { isValidIdentity, identityName, deviceAndBrowser } from '../../utils/identity'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
-import { useSharedNow } from '../../composables/useSharedNow'
+import { usePairRowState, deviceDisplayName } from '../../composables/useDevicesPanel'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -22,10 +22,9 @@ const props = defineProps({
   rerollDisabled: { type: Boolean, default: false }
 })
 const emit = defineEmits(['reroll'])
-const pair = inject(PAIR_CONTEXT_KEY, null)
-const st = computed(() => pair?.states?.value?.[props.device.socketId] || null)
+const { pair, st, pending, seconds, images, confirmed, viaQr } = usePairRowState(() => props.device)
 const valid = computed(() => isValidIdentity(props.device.identity))
-const name = computed(() => (valid.value ? identityName(props.device.identity, t) : `${props.device.browser} · ${props.device.os}`))
+const name = computed(() => deviceDisplayName(props.device, t))
 const sub = computed(() => (valid.value ? deviceAndBrowser(props.device, t) : ''))
 const incoming = computed(() => {
   if (props.isMe || !pair?.incoming) return null
@@ -37,19 +36,6 @@ const stateName = computed(() => st.value?.state || null)
 const canPair = computed(() => !!pair && props.pairable && !props.isMe)
 const showBottom = computed(() => canPair.value || !!incoming.value)
 
-const { now: tick, acquireNow } = useSharedNow()
-let release = null
-const pending = computed(() => stateName.value === 'pending')
-watch(pending, (on) => { release?.(); release = on ? acquireNow() : null }, { immediate: true })
-onBeforeUnmount(() => release?.())
-const seconds = computed(() => {
-  const at = st.value?.expiresAt
-  return at ? Math.max(0, Math.ceil((at - (tick?.value ?? Date.now())) / 1000)) : null
-})
-// 보낸 쪽 그림 확인: 상대가 수락해 그림이 오면 이 줄 아래에 그림 4장과 '같아요'를 보여 준다 (옛 DeviceRow와 같은 흐름)
-const images = computed(() => sasImages(st.value?.sas))
-const confirmed = computed(() => !!st.value?.confirmed)
-const viaQr = computed(() => !!st.value?.viaQr)
 const showPanel = computed(() => !props.isMe && stateName.value === 'pending' && !incoming.value && (images.value.length > 0 || confirmed.value || viaQr.value))
 const BTN = 'min-h-[44px] w-full min-w-0 inline-flex items-center justify-center rounded-none text-xs leading-none whitespace-nowrap'
 </script>
