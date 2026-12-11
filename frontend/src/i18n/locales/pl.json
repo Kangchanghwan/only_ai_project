@@ -205,7 +205,9 @@
     "deliverOnJoin": "dotrze, gdy ktoś dołączy",
     "notDelivered": "nie dotrze",
     "showMore": "Pokaż więcej",
-    "collapse": "Zwiń"
+    "collapse": "Zwiń",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} plik(ów) przesłano!",

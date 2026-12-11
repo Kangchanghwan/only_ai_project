@@ -205,7 +205,9 @@
     "deliverOnJoin": "doručí se, až se někdo připojí",
     "notDelivered": "nedorazí",
     "showMore": "Zobrazit více",
-    "collapse": "Sbalit"
+    "collapse": "Sbalit",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} soubor(ů) nahráno!",

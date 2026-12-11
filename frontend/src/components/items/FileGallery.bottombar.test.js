@@ -117,7 +117,7 @@ describe('모바일: 아이콘 칸 점선 + 처음 한 번 안내 줄', () => {
     const w = mount(Host, { global: { plugins: [i18n] }, attachTo: document.body })
     expect(w.get('[data-testid="select-tile"]').classes().join(' ')).not.toContain('border-dashed')
     expect(w.get('[data-testid="select-hint"]').classes().join(' ')).toContain('border-primary')
-    expect(w.get('[data-testid="select-hint"]').text()).toContain('여러 개를 한 번에')
+    expect(w.get('[data-testid="select-hint"]').text()).toContain('항목을 눌러 여러 개를 선택할 수 있어요')
     await w.get('[data-testid="select-hint-close"]').trigger('click')
     expect(w.find('[data-testid="select-hint"]').exists()).toBe(false)
     expect(localStorage.getItem('oap-select-hint-done')).toBe('true')

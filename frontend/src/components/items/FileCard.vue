@@ -205,7 +205,7 @@ async function handleShare(event) {
 <template>
   <!-- 행 전체 클릭으로 복사하지 않는다. 받기(primary)와 더보기(복사/QR/공유/삭제)를 명시 버튼으로 둔다. -->
   <div
-    class="group file-row flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
+    class="group file-row min-h-[62px] sm:min-h-[70px] flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200 cursor-pointer select-none"
     :class="[isSelected ? (mobile ? 'border-ink outline outline-2 outline-ink -outline-offset-2' : 'border-ink file-row-selected') : 'border-border', mobile ? 'cursor-default' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     :role="mobile && selectMode ? 'checkbox' : undefined"
@@ -259,7 +259,7 @@ async function handleShare(event) {
     <!-- 파일명(ellipsis, 전체는 title) + 2행 "보낸 사람 · 용량 · 시간" (시간은 한 번만) -->
     <div class="file-info flex-1 min-w-0">
       <p class="file-name text-sm font-medium text-text-primary truncate m-0" :title="file.name" data-testid="file-name">{{ file.name }}</p>
-      <p class="file-meta flex flex-nowrap items-center gap-x-1 truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="file-meta">
+      <p class="file-meta flex flex-nowrap items-center gap-x-1 whitespace-nowrap truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="file-meta">
         <SenderLabel v-if="file.uploader" :sender="file.uploader" class="shrink min-w-0" />
         <span v-if="file.uploader" aria-hidden="true">·</span>
         <span class="whitespace-nowrap">{{ fileMetadata.size }}</span>

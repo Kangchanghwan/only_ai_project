@@ -205,7 +205,9 @@
     "deliverOnJoin": "들어오면 전달",
     "notDelivered": "전달 안 됨",
     "showMore": "더보기",
-    "collapse": "접기"
+    "collapse": "접기",
+    "timeLeft": "{minutes}분 남음",
+    "sentAt": "보낸 시각 {time}"
   },
   "notification": {
     "uploadComplete": "{count}개 파일 업로드 완료!",
@@ -970,7 +972,7 @@
     "selBarEnd": "끝내기",
     "navNewItems": "새 항목 {n}개",
     "navNewNews": "새 소식 있음",
-    "selectHint": "여러 개를 한 번에 받거나 지우려면 항목을 눌러 선택하세요",
+    "selectHint": "항목을 눌러 여러 개를 선택할 수 있어요",
     "selectHintClose": "안내 닫기",
     "clearChoiceFiles": "파일만",
     "clearChoiceTexts": "텍스트까지",

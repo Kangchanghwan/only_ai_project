@@ -205,7 +205,9 @@
     "deliverOnJoin": "доставимо, коли хтось під'єднається",
     "notDelivered": "не буде доставлено",
     "showMore": "Показати більше",
-    "collapse": "Згорнути"
+    "collapse": "Згорнути",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} файл(ів) завантажено!",

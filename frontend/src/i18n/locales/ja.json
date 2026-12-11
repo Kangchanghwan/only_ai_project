@@ -205,7 +205,9 @@
     "deliverOnJoin": "入ったら届けます",
     "notDelivered": "届きません",
     "showMore": "もっと見る",
-    "collapse": "閉じる"
+    "collapse": "閉じる",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} 個のファイルをアップロードしました！",

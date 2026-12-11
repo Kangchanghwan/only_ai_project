@@ -205,7 +205,9 @@
     "deliverOnJoin": "kommt an, sobald eins beitritt",
     "notDelivered": "kommt nicht an",
     "showMore": "Mehr anzeigen",
-    "collapse": "Zuklappen"
+    "collapse": "Zuklappen",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} Datei(en) hochgeladen!",
@@ -970,7 +972,7 @@
     "selBarEnd": "Done",
     "navNewItems": "{n} new items",
     "navNewNews": "new activity",
-    "selectHint": "Tap items to select several and get or delete them at once",
+    "selectHint": "Tap items to select several",
     "selectHintClose": "Close tip",
     "clearChoiceFiles": "Files only",
     "clearChoiceTexts": "Files and texts",

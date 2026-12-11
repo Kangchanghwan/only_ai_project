@@ -317,7 +317,7 @@ onUnmounted(() => clearInterval(revealTimer))
 
 <template>
   <div
-    class="group file-row relative overflow-hidden flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200"
+    class="group file-row min-h-[62px] sm:min-h-[70px] relative overflow-hidden flex flex-nowrap items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border bg-surface transition-colors duration-200"
     :class="[isSelected ? (mobile ? 'border-ink outline outline-2 outline-ink -outline-offset-2' : 'border-ink file-row-selected') : 'border-border', selectable ? 'cursor-pointer select-none' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     :role="mobile && selectMode && selectable ? 'checkbox' : undefined"
@@ -366,7 +366,7 @@ onUnmounted(() => clearInterval(revealTimer))
         :title="isPlain ? displayName : t('lock.hiddenName')"
         data-testid="locked-name"
       >{{ displayName }}</p>
-      <p class="file-meta flex flex-nowrap items-center gap-x-1 truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="locked-meta">
+      <p class="file-meta flex flex-nowrap items-center gap-x-1 whitespace-nowrap truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="locked-meta">
         <span v-if="isPlain" data-testid="locked-lock-tag" class="max-[359px]:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
         <SenderLabel v-if="file.uploader" :sender="file.uploader" class="shrink min-w-0" />
         <span v-if="file.uploader" aria-hidden="true">·</span>

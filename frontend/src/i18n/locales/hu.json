@@ -205,7 +205,9 @@
     "deliverOnJoin": "megérkezik, ha valaki belép",
     "notDelivered": "nem érkezik meg",
     "showMore": "Több",
-    "collapse": "Összecsukás"
+    "collapse": "Összecsukás",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} fájl feltöltve!",

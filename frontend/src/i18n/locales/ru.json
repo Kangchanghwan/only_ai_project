@@ -205,7 +205,9 @@
     "deliverOnJoin": "доставим, когда кто-то подключится",
     "notDelivered": "не будет доставлен",
     "showMore": "Показать ещё",
-    "collapse": "Свернуть"
+    "collapse": "Свернуть",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} файл(ов) загружено!",

@@ -106,13 +106,13 @@ describe('QA 6: 모바일 도움말', () => {
   })
 })
 
-describe('QA 7: 텍스트 메타 줄은 잘리지 않고 줄바꿈', () => {
-  it('메타 줄이 flex-wrap이고 보낸 사람 라벨이 wrap', () => {
-    const src = read('./items/TextItemRow.vue')
-    expect(src).toMatch(/file-meta flex flex-wrap/)
-    expect(src).not.toMatch(/file-meta flex flex-nowrap[^"]*truncate/)
-    const w = mount(SenderLabel, { props: { sender: { identity: { adj: 0, animal: 1, suffix: 1 } }, wrap: true }, global: { plugins: [i18n] } })
-    expect(w.find('span.truncate').exists()).toBe(false)
+describe('QA 7: 행 메타는 한 줄 고정, 이름만 말줄임', () => {
+  it('텍스트·파일·잠금 행 메타 줄이 nowrap이고 보낸 사람 이름만 truncate(나간 기기 글자 없음)', () => {
+    for (const f of ['./items/TextItemRow.vue', './items/FileCard.vue', './items/LockedFileCard.vue']) {
+      expect(read(f)).toMatch(/file-meta flex flex-nowrap[^"]*whitespace-nowrap/)
+    }
+    const w = mount(SenderLabel, { props: { sender: { identity: { adj: 0, animal: 1, suffix: 1 } } }, global: { plugins: [i18n] } })
+    expect(w.find('span.truncate').exists()).toBe(true)
   })
 })
 

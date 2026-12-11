@@ -10,6 +10,7 @@ import { ref, computed, watch, nextTick, onMounted, onUpdated, onUnmounted, onBe
 import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import SenderLabel from '../devices/SenderLabel.vue'
+import { formatUploadTime } from '../../utils/fileUtils'
 import { useFileRow } from '../../composables/items/useFileRow'
 
 const { t } = useI18n()
@@ -60,7 +61,7 @@ const canExpand = computed(() => props.text.content != null && (hasMoreLines.val
 
 function expiresLabel(text) {
   const minutes = Math.min(10, Math.ceil((text.remainingMs || 0) / 60000))
-  return minutes <= 1 ? t('text.expiresSoon') : t('text.expiresIn', { minutes })
+  return minutes <= 1 ? t('text.expiresSoon') : t('text.timeLeft', { minutes })
 }
 
 const unlocking = ref(false)
@@ -102,16 +103,12 @@ function submitUnlock() {
   })
 }
 
-function formatTime(timestamp) {
-  const date = new Date(timestamp)
-  return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`
-}
 </script>
 
 <template>
   <!-- 접힌 행은 FileCard의 행과 같은 모양: 더보기를 눌러야 아래로 늘어난다 -->
   <article
-    class="text-row file-row flex items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border border-border bg-surface transition-colors duration-200"
+    class="text-row file-row min-h-[62px] sm:min-h-[70px] flex items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border border-border bg-surface transition-colors duration-200"
     :class="[expanded || unlocking ? 'flex-wrap' : 'flex-nowrap', selectable ? (expanded ? 'cursor-default' : 'cursor-default select-none') : '', isSelected ? 'border-ink outline outline-2 outline-ink -outline-offset-2' : '']"
     :data-selected="isSelected ? 'true' : undefined"
     :role="selectable && selectMode ? 'checkbox' : undefined"
@@ -142,19 +139,20 @@ function formatTime(timestamp) {
         <span class="truncate">{{ t('text.lockedTitle') }}</span>
         <span class="sr-only">{{ t('text.lockedHint') }}</span>
       </p>
-      <p class="file-meta flex flex-wrap items-center gap-x-1 gap-y-0 text-xs text-text-secondary mt-0.5 m-0 min-w-0" data-testid="text-meta">
+      <p class="file-meta flex flex-nowrap items-center gap-x-1 whitespace-nowrap overflow-hidden text-xs text-text-secondary mt-0.5 m-0 min-w-0" data-testid="text-meta">
         <span v-if="text.locked && text.content != null" data-testid="text-lock-tag" class="max-[359px]:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
-        <SenderLabel v-if="text.sender" :sender="text.sender" :time="text.timestamp" wrap class="shrink min-w-0" />
-        <span v-else class="whitespace-nowrap" data-testid="text-time">{{ formatTime(text.timestamp) }}</span>
+        <SenderLabel v-if="text.sender" :sender="text.sender" class="shrink min-w-0" />
+        <span v-if="text.sender && !text.expiresAt" aria-hidden="true" class="shrink-0">·</span>
+        <span v-if="!text.expiresAt" class="shrink-0 whitespace-nowrap" data-testid="text-time">{{ formatUploadTime(text.timestamp) }}</span>
         <template v-if="text.expiresAt">
-          <span aria-hidden="true">·</span>
-          <span class="whitespace-nowrap tabular-nums" data-testid="text-expires">{{ expiresLabel(text) }}</span>
+          <span v-if="text.sender" aria-hidden="true" class="shrink-0">·</span>
+          <span class="shrink-0 whitespace-nowrap tabular-nums" data-testid="text-expires">{{ expiresLabel(text) }}</span>
         </template>
         <template v-if="canExpand && !expanded">
           <span aria-hidden="true">·</span>
           <button
             type="button"
-            class="p-0 bg-transparent border-0 text-xs font-bold text-ink cursor-pointer whitespace-nowrap"
+            class="shrink-0 p-0 bg-transparent border-0 text-xs font-bold text-ink cursor-pointer whitespace-nowrap"
             :aria-expanded="false"
             data-testid="text-expand"
             @click="expanded = true"
@@ -192,6 +190,7 @@ function formatTime(timestamp) {
           @click="openMenu = !openMenu"
         ><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg></button>
         <div v-if="openMenu" role="menu" data-testid="text-menu" class="absolute right-0 top-full z-20 bg-surface border-2 border-ink min-w-[8rem]">
+          <p class="m-0 px-4 py-2 text-xs text-text-secondary whitespace-nowrap border-b border-border" data-testid="text-sent-at">{{ t('text.sentAt', { time: formatUploadTime(text.timestamp) }) }}</p>
           <button
             v-if="text.expiresAt && text.canCancel"
             type="button"

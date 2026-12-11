@@ -205,7 +205,9 @@
     "deliverOnJoin": "जब कोई शामिल होता है तो वितरित किया जाता है",
     "notDelivered": "वितरित नहीं किया जाएगा",
     "showMore": "और दिखाएँ",
-    "collapse": "गिर जाना"
+    "collapse": "गिर जाना",
+    "timeLeft": "{minutes} min left",
+    "sentAt": "Sent {time}"
   },
   "notification": {
     "uploadComplete": "{count} फ़ाइल(फ़ाइलें) अपलोड की गईं!",
@@ -970,7 +972,7 @@
     "selBarEnd": "Done",
     "navNewItems": "{n} new items",
     "navNewNews": "new activity",
-    "selectHint": "Tap items to select several and get or delete them at once",
+    "selectHint": "Tap items to select several",
     "selectHintClose": "Close tip",
     "clearChoiceFiles": "Files only",
     "clearChoiceTexts": "Files and texts",

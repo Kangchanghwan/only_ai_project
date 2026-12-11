@@ -30,7 +30,6 @@ const state = computed(() =>
 
 const label = computed(() => {
   if (state.value === 'me') return t('identity.me')
-  if (state.value === 'left') return `${identityName(props.sender.identity, t)} (${t('identity.senderLeft')})`
   return identityName(props.sender.identity, t)
 })
 
@@ -45,7 +44,7 @@ const timeText = computed(() => {
 <template>
   <span
     v-if="state"
-    class="inline-flex items-center gap-1 text-xs text-text-secondary min-w-0"
+    class="inline-flex items-center gap-1 text-xs text-text-secondary min-w-0 whitespace-nowrap"
     :class="{ 'text-text-secondary/70': state === 'left' }"
     data-testid="sender-label"
     :data-state="state"
@@ -54,5 +53,6 @@ const timeText = computed(() => {
       <AnimalAvatar :identity="sender.identity" :gray="state === 'left'" class="w-4! h-4!" />
     </span>
     <span :class="wrap ? 'break-words min-w-0' : 'truncate'">{{ label }}<template v-if="timeText"> · {{ timeText }}</template></span>
+    <span v-if="state === 'left'" class="sr-only">({{ t('identity.senderLeft') }})</span>
   </span>
 </template>

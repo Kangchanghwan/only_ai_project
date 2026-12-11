@@ -17,7 +17,7 @@ describe('TextItemRow 받은 텍스트', () => {
     const w = mountRow({ id: '1', content: 'hi', timestamp: time, sender })
     const entry = w.find('[data-testid="text-entry"]')
     expect(entry.findAll('[data-testid="sender-label"]')).toHaveLength(1)
-    expect(entry.find('[data-testid="text-time"]').exists()).toBe(false)
+    expect(entry.findAll('[data-testid="text-time"]')).toHaveLength(1) // 보관 시간이 없으면 보낸 시각을 메타에
     expect(entry.text().match(/3분 전/g)).toHaveLength(1)
     const copy = entry.find('[data-testid="text-copy"]')
     expect(copy.classes().join(' ')).not.toContain('opacity-0')
@@ -46,7 +46,7 @@ describe('TextItemRow 보관 중·잠긴 텍스트 카드', () => {
 
   it('보관 중이면 남은 시간과 보관 취소 버튼, 누르면 cancel-text', async () => {
     const w = mountRow(queued)
-    expect(w.find('[data-testid="text-expires"]').text()).toBe('8분 뒤 삭제')
+    expect(w.find('[data-testid="text-expires"]').text()).toBe('8분 남음')
     await w.find('[data-testid="text-more"]').trigger('click')
     await w.find('[data-testid="text-cancel-keep"]').trigger('click')
     expect(w.emitted('cancel-text')[0]).toEqual(['q1'])
@@ -172,7 +172,7 @@ describe('TextItemRow 접힌 행은 파일 행과 같은 모양', () => {
     expect(title.classes()).toContain('truncate')
     expect(w.html()).not.toContain('line-clamp')
     expect(title.classes()).toEqual(expect.arrayContaining(['text-sm', 'font-medium']))
-    expect(w.find('[data-testid="text-meta"] [data-testid="text-expires"]').text()).toBe('5분 뒤 삭제')
+    expect(w.find('[data-testid="text-meta"] [data-testid="text-expires"]').text()).toBe('5분 남음')
     expect(w.find('[data-testid="text-queued"]').exists()).toBe(false)
     // 복사/더보기 버튼: FileCard의 받기/더보기와 같은 크기 클래스
     expect(w.find('[data-testid="text-copy"]').classes()).toEqual(expect.arrayContaining(['bg-ink', 'min-h-[44px]', 'min-w-[44px]', 'px-3', 'sm:px-4']))
@@ -290,5 +290,26 @@ describe('TextItemRow 잠금 표시', () => {
     // 폼은 행의 직계 자식이며 제목 줄(file-info) 뒤에 온다
     const kids = Array.from(w.find('[data-testid="text-entry"]').element.children)
     expect(kids.indexOf(form.element)).toBeGreaterThan(kids.findIndex((el) => el.classList.contains('file-info')))
+  })
+})
+
+describe('TextItemRow 메타 한 줄 · 남은 시간만 · 보낸 시각은 ⋯ 메뉴', () => {
+  const t0 = { id: 'k', content: 'hello', timestamp: Date.now() - 4 * 60_000, expiresAt: Date.now() + 6 * 60_000, remainingMs: 6 * 60_000, sender }
+  it('메타는 nowrap 한 줄이고 "N분 전"은 없고 "M분 남음"만 있다, 행 최소 높이 클래스', () => {
+    const w = mountRow(t0)
+    const meta = w.get('[data-testid="text-meta"]')
+    expect(meta.classes()).toEqual(expect.arrayContaining(['flex-nowrap', 'whitespace-nowrap']))
+    expect(meta.classes()).not.toContain('flex-wrap')
+    expect(meta.text()).toContain('6분 남음')
+    expect(meta.text()).not.toContain('전')
+    expect(meta.text()).not.toContain('뒤 삭제')
+    expect(w.get('[data-testid="text-entry"]').classes().join(' ')).toContain('min-h-[62px]')
+  })
+  it('⋯ 메뉴 맨 위에 "보낸 시각 N분 전"', async () => {
+    const w = mountRow(t0)
+    await w.get('[data-testid="text-more"]').trigger('click')
+    const menu = w.get('[data-testid="text-menu"]')
+    expect(menu.get('[data-testid="text-sent-at"]').text()).toBe('보낸 시각 4분 전')
+    expect(menu.element.firstElementChild.getAttribute('data-testid')).toBe('text-sent-at')
   })
 })
