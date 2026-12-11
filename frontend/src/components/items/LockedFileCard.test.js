@@ -220,15 +220,15 @@ describe('LockedFileCard 수정(편집기) 진입', () => {
     Object.defineProperty(window, 'screen', { value: { width: v ? 390 : 1440, height: v ? 844 : 900 }, configurable: true })
   }
 
-  it('원래 이름을 알고 대상 확장자면 이름 누르기·메뉴로 edit-file', async () => {
+  it('원래 이름을 알고 대상 확장자면 ⋯ 메뉴로만 edit-file (이름을 눌러도 열리지 않는다)', async () => {
     setPhone(false)
     useLockState().rememberName('room-1', 'abc123', '계획서.HWPX')
     const w = mountCard()
     await w.find('[data-testid="locked-name"]').trigger('click')
-    expect(w.emitted('edit-file')).toHaveLength(1)
+    expect(w.emitted('edit-file')).toBeUndefined()
     await w.find('[data-testid="locked-more"]').trigger('click')
     await w.find('[data-testid="locked-edit-file"]').trigger('click')
-    expect(w.emitted('edit-file')).toHaveLength(2)
+    expect(w.emitted('edit-file')).toHaveLength(1)
   })
   it('이름을 모르면(잠긴 그대로) 수정 없음', async () => {
     setPhone(false)

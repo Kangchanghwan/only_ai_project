@@ -114,5 +114,37 @@ export function useSelection(props) {
       selectedFiles.value = new Set(selectableFiles.value.map(fileKey))
     }
   }
-  return { selectedFiles, isPrivate, fileKey, selectableFiles, selectedFilesArray, selectedCount, allFilesSelected, toggleFileSelection, isFrameAllSelected, toggleFrameSelection, toggleSelectAll }
+  // ── 텍스트 행도 같이 고른다 (id 로 구분). 받기·QR·복사는 파일만, 삭제는 둘 다 ──
+  const selectedTexts = ref(new Set())
+  const selectedTextIds = computed(() => (props.texts || []).filter((x) => selectedTexts.value.has(x.id)).map((x) => x.id))
+  const selectedTextCount = computed(() => selectedTextIds.value.length)
+  const textTotal = computed(() => (props.texts || []).length)
+  /** 파일 + 텍스트 합계 (선택 줄 "N개 선택"·전체 선택에 쓴다) */
+  const selectedTotal = computed(() => selectedCount.value + selectedTextCount.value)
+  const selectableTotal = computed(() => selectableFiles.value.length + textTotal.value)
+  const everythingSelected = computed(() => selectableTotal.value > 0 && selectedTotal.value === selectableTotal.value)
+  function toggleTextSelection(text) {
+    const next = new Set(selectedTexts.value)
+    if (next.has(text.id)) next.delete(text.id)
+    else next.add(text.id)
+    selectedTexts.value = next
+  }
+  watch(() => (props.texts || []).map((x) => x.id).join('|'), () => {
+    if (selectedTexts.value.size === 0) return
+    const alive = new Set((props.texts || []).map((x) => x.id))
+    const next = new Set([...selectedTexts.value].filter((id) => alive.has(id)))
+    if (next.size !== selectedTexts.value.size) selectedTexts.value = next
+  })
+  watch(() => props.scope, () => { selectedTexts.value = new Set() })
+  /** 파일·텍스트 모두 선택 / 모두 해제 */
+  function toggleSelectEverything() {
+    if (everythingSelected.value) {
+      selectedFiles.value = new Set()
+      selectedTexts.value = new Set()
+    } else {
+      selectedFiles.value = new Set(selectableFiles.value.map(fileKey))
+      selectedTexts.value = new Set((props.texts || []).map((x) => x.id))
+    }
+  }
+  return { selectedTexts, selectedTextIds, selectedTextCount, selectedTotal, selectableTotal, everythingSelected, toggleTextSelection, toggleSelectEverything, selectedFiles, isPrivate, fileKey, selectableFiles, selectedFilesArray, selectedCount, allFilesSelected, toggleFileSelection, isFrameAllSelected, toggleFrameSelection, toggleSelectAll }
 }

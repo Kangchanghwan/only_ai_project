@@ -8,6 +8,8 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const props = defineProps({
   count: { type: Number, default: 0 },
+  /** 받을 수 있는 선택(파일) 수. 텍스트만 골랐으면 0이라 받기가 꺼진다. 없으면 count */
+  downloadCount: { type: Number, default: null },
   /** 고를 수 있는 파일 수 */
   total: { type: Number, default: 0 },
   allSelected: { type: Boolean, default: false },
@@ -20,6 +22,7 @@ const emit = defineEmits(['exit', 'toggle-all', 'download', 'delete', 'clear-all
 const fmt = (n) => (n > 99 ? '99+' : String(n))
 const CELL = 'flex-1 min-w-0 min-h-[56px] touch-manipulation flex flex-col items-center justify-center gap-0.5 rounded-none bg-surface px-1 disabled:opacity-40'
 const BADGE = 'absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface'
+const dlCount = computed(() => (props.downloadCount ?? props.count))
 const allLabel = computed(() => (props.allSelected ? t('mobile.selBarNone') : t('mobile.selBarAll')))
 </script>
 
@@ -40,10 +43,10 @@ const allLabel = computed(() => (props.allSelected ? t('mobile.selBarNone') : t(
         </span>
         <span class="text-xs font-bold leading-tight whitespace-nowrap">{{ allLabel }}</span>
       </button>
-      <button type="button" :class="[CELL, 'text-ink']" :disabled="count === 0" :aria-label="`${t('mobile.selBarGet')} (${count})`" data-testid="sel-download" @click="emit('download')">
+      <button type="button" :class="[CELL, 'text-ink']" :disabled="dlCount === 0" :aria-label="`${t('mobile.selBarGet')} (${dlCount})`" data-testid="sel-download" @click="emit('download')">
         <span class="relative inline-flex">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-          <span v-if="count > 0" :class="[BADGE, 'bg-ink text-on-ink']" aria-hidden="true">{{ fmt(count) }}</span>
+          <span v-if="dlCount > 0" :class="[BADGE, 'bg-ink text-on-ink']" aria-hidden="true">{{ fmt(dlCount) }}</span>
         </span>
         <span class="text-xs font-bold leading-tight whitespace-nowrap">{{ t('mobile.selBarGet') }}</span>
       </button>

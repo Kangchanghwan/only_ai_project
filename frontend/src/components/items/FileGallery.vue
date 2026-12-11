@@ -3,6 +3,7 @@ import { isEditableTarget } from '../../utils/editable'
 import { ref, computed, watch, onMounted, onUnmounted, inject, nextTick } from 'vue'
 import { useFolderStore } from '../../stores/folder'
 import { useEventListener } from '@vueuse/core'
+import DownloadControls from './DownloadControls.vue'
 import FileListHeader from '../mobile/FileListHeader.vue'
 import SelectionBar from '../mobile/SelectionBar.vue'
 import { useSelection } from '../../composables/items/useSelection'
@@ -16,7 +17,6 @@ import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
 import { groupFolderItems } from '../../utils/groupFolderItems'
 import { useI18n } from 'vue-i18n'
 import TransferProgress from './TransferProgress.vue'
-import DownloadControls from './DownloadControls.vue'
 import { createEnterStagger } from '../../utils/enterStagger'
 
 // 폴더 공유 엔진 (App 이 provide. 없으면 폴더 공유 UI 는 전혀 나오지 않는다)
@@ -115,7 +115,7 @@ const hasItems = computed(() => props.files.length > 0 || props.texts.length > 0
 /** 로딩 자리 표시 줄 수: 지난번 목록을 기억하면 그만큼(비어 있었으면 0), 모르면 두 줄 */
 const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : 2))
 
-const { selectedFiles, isPrivate, fileKey, selectableFiles, selectedFilesArray, selectedCount, allFilesSelected, toggleFileSelection, isFrameAllSelected, toggleFrameSelection, toggleSelectAll } = useSelection(props)
+const { selectedTexts, selectedTextIds, selectedTextCount, selectedTotal, selectableTotal, everythingSelected, toggleTextSelection, toggleSelectEverything, selectedFiles, isPrivate, fileKey, selectableFiles, selectedFilesArray, selectedCount, allFilesSelected, toggleFileSelection, isFrameAllSelected, toggleFrameSelection, toggleSelectAll } = useSelection(props)
 
 const nextEnterDelay = createEnterStagger()
 
@@ -146,7 +146,7 @@ function handleKeydown(event) {
 // ── 모바일 셸: 선택 모드(상태는 셸과 공유) ──
 // 모바일 셸은 상태를 셸과 공유하고, 데스크톱은 이 목록 안에서 자체로 갖는다
 const injectedSel = inject(MOBILE_SELECT_KEY, null)
-const mSel = injectedSel || { mode: ref(false), barEl: ref(null) }
+const mSel = injectedSel || { mode: ref(false), barEl: ref(null), listBarEl: ref(null) }
 const selecting = computed(() => !!props.mobile && mSel.mode.value)
 let deleteWatch = false
 let deleteTimer = null
@@ -157,18 +157,24 @@ function enterSelection(file, ev) {
   }
   if (file && selectableFiles.value.some((f) => fileKey(f) === fileKey(file)) && (!selectedFiles.value.has(fileKey(file)) || (ev && ev.shiftKey))) toggleFileSelection(file, ev)
 }
+function enterTextSelection(text) {
+  if (!props.mobile) return
+  mSel.mode.value = true
+  if (!selectedTexts.value.has(text.id)) toggleTextSelection(text)
+}
 function exitSelection() {
   if (mSel) mSel.mode.value = false
 }
 watch(selecting, (on) => {
   if (on) return
   selectedFiles.value = new Set()
+  selectedTexts.value = new Set()
   deleteWatch = false
   clearTimeout(deleteTimer)
 })
 // 선택 모드는 오버레이 스택의 맨 아래층(modal 아님): 뒤로 가기·Esc 는 위에 열린 시트를 먼저 닫는다
 useEscapeClose(() => selecting.value, exitSelection, { modal: false })
-watch(() => props.files.length, (n, o) => {
+watch(() => props.files.length + props.texts.length, (n, o) => {
   if (!selecting.value) return
   if (n === 0 || (deleteWatch && n < o)) exitSelection()
 })
@@ -176,7 +182,7 @@ function onSelectedDelete() {
   deleteWatch = true
   clearTimeout(deleteTimer)
   deleteTimer = setTimeout(() => { deleteWatch = false }, 30000)
-  emit('delete-selected', selectedFilesArray.value)
+  emit('delete-selected', selectedFilesArray.value, selectedTextIds.value)
 }
 function downloadAll() { if (selectableFiles.value.length) emit('download-parallel', selectableFiles.value) }
 function downloadSelectedMobile() { if (selectedCount.value > 0) { emit('download-parallel', selectedFilesArray.value) } }
@@ -192,7 +198,7 @@ onUnmounted(() => {
 
 <template>
   <div>
-    <!-- 다운로드 컨트롤 버튼 (파일이 있고 로딩 중이 아닐 때) -->
+    <!-- 다운로드 컨트롤 버튼 (파일이 있고 로딩 중이 아닐 때, mobile 아닌 임베드 모양) -->
     <DownloadControls
       v-if="files.length > 0 && !isLoading && !mobile"
       :selected-count="selectedCount"
@@ -241,23 +247,24 @@ onUnmounted(() => {
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
     <div v-else class="flex flex-col gap-2" :class="{ 'mt-0 sm:mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
+      <!-- 모바일: 선택 모드면 하단 내비 자리의 선택 바, 아니면 입력줄 바로 위 얇은 줄(셸이 자리를 준다) -->
       <Teleport v-if="mobile && injectedSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
-        <SelectionBar :count="selectedCount" :all-selected="allFilesSelected" :total="selectableFiles.length" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
+        <SelectionBar :count="selectedTotal" :download-count="selectedCount" :all-selected="everythingSelected" :total="selectableTotal" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectEverything" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       </Teleport>
-      <SelectionBar v-if="mobile && !injectedSel && selecting && files.length > 0" :count="selectedCount" :all-selected="allFilesSelected" :total="selectableFiles.length" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectAll" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
-      <FileListHeader
-        v-if="mobile && (files.length > 0 || texts.length > 0) && (injectedSel || !selecting)"
-        :count="files.length"
-        :text-count="texts.length"
-        :selecting="selecting"
-        :can-clear-all="!isPrivate"
-        :private-mode="isPrivate"
-        :scope="scope"
-        @toggle-select="selecting ? exitSelection() : enterSelection()"
-        @download-all="downloadAll"
-        @clear-all="$emit('clear-storage')"
-        @clear-texts="$emit('clear-all-texts')"
-      />
+      <Teleport v-if="mobile && injectedSel && mSel.listBarEl.value && !selecting && hasItems" :to="mSel.listBarEl.value">
+        <FileListHeader
+          :count="files.length"
+          :text-count="texts.length"
+          :selecting="false"
+          :can-clear-all="!isPrivate"
+          :private-mode="isPrivate"
+          :scope="scope"
+          @toggle-select="enterSelection()"
+          @download-all="downloadAll"
+          @clear-all="$emit('clear-storage')"
+          @clear-texts="$emit('clear-all-texts')"
+        />
+      </Teleport>
       <div v-if="texts.length > 0 && !mobile" class="flex justify-end -mb-1">
         <button
           type="button"
@@ -272,6 +279,9 @@ onUnmounted(() => {
             v-if="item.kind === 'text'"
             :key="item.key"
             :text="item.text"
+            :selectable="!!mobile" :select-mode="selecting" :is-selected="selectedTexts.has(item.text.id)"
+            @long-press="enterTextSelection"
+            @toggle-selection="toggleTextSelection"
             @remove-text="$emit('remove-text', $event)"
             @cancel-text="$emit('cancel-text', $event)"
             @unlock-text="$emit('unlock-text', $event)"
@@ -352,6 +362,24 @@ onUnmounted(() => {
       >
         {{ $t('fileGallery.loadMore') }}
       </button>
+    </div>
+
+    <!-- PC: 화면 아래에 붙는 한 줄 (선택 모드 중에는 선택 바로 바뀐다). 모바일은 위 Teleport 로 셸이 자리를 준다 -->
+    <div v-if="mobile && !injectedSel && !isLoading && hasItems" class="sticky bottom-0 z-30 mt-2 bg-surface" data-testid="list-bottom-bar">
+      <SelectionBar v-if="selecting" :count="selectedTotal" :download-count="selectedCount" :all-selected="everythingSelected" :total="selectableTotal" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectEverything" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
+      <FileListHeader
+        v-else
+        :count="files.length"
+        :text-count="texts.length"
+        :selecting="false"
+        :can-clear-all="!isPrivate"
+        :private-mode="isPrivate"
+        :scope="scope"
+        @toggle-select="enterSelection()"
+        @download-all="downloadAll"
+        @clear-all="$emit('clear-storage')"
+        @clear-texts="$emit('clear-all-texts')"
+      />
     </div>
 
   </div>

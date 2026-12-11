@@ -10,14 +10,21 @@ import { ref, computed, watch, nextTick, onMounted, onUpdated, onUnmounted, onBe
 import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import SenderLabel from '../devices/SenderLabel.vue'
+import { useFileRow } from '../../composables/items/useFileRow'
 
 const { t } = useI18n()
 
 const props = defineProps({
-  text: { type: Object, required: true }
+  text: { type: Object, required: true },
+  /** 선택 모드 상태(FileGallery 가 내려 준다). 행 본문을 누르면 선택 모드로 들어가며 이 항목이 선택된다 */
+  isSelected: { type: Boolean, default: false },
+  selectMode: { type: Boolean, default: false },
+  selectable: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['remove-text', 'cancel-text', 'unlock-text', 'send-as-file', 'copy-text'])
+const emit = defineEmits(['remove-text', 'cancel-text', 'unlock-text', 'send-as-file', 'copy-text', 'toggle-selection', 'long-press'])
+// 길게 누르기·행 본문 누르기 → 선택 모드 (파일 행과 같은 처리)
+const { press, markActionClick, onRowKey, onRowClick } = useFileRow({ get mobile() { return props.selectable }, get selectMode() { return props.selectMode }, get file() { return props.text } }, emit, { selectable: () => props.selectable })
 
 const openMenu = ref(false)
 const menuRoot = ref(null)
@@ -50,16 +57,6 @@ onMounted(() => {
 onUpdated(measureOverflow)
 onUnmounted(() => window.removeEventListener('resize', measureOverflow))
 const canExpand = computed(() => props.text.content != null && (hasMoreLines.value || truncated.value))
-
-const toggleable = computed(() => props.text.content != null && (canExpand.value || expanded.value))
-function onRowClick(event) {
-  if (!toggleable.value) return
-  const el = event.target
-  if (el.closest && el.closest('button, a, input, textarea, select, form, footer, [role="menu"], [data-testid="text-expanded"], [data-testid="text-menu"]')) return
-  const sel = typeof window !== 'undefined' && window.getSelection ? window.getSelection() : null
-  if (sel && sel.toString().length > 0) return
-  expanded.value = !expanded.value
-}
 
 function expiresLabel(text) {
   const minutes = Math.min(10, Math.ceil((text.remainingMs || 0) / 60000))
@@ -115,15 +112,22 @@ function formatTime(timestamp) {
   <!-- 접힌 행은 FileCard의 행과 같은 모양: 더보기를 눌러야 아래로 늘어난다 -->
   <article
     class="text-row file-row flex items-center gap-1.5 p-2 sm:gap-3 sm:p-3 rounded-none border border-border bg-surface transition-colors duration-200"
-    :class="[expanded || unlocking ? 'flex-wrap' : 'flex-nowrap', toggleable ? 'cursor-pointer' : '']"
+    :class="[expanded || unlocking ? 'flex-wrap' : 'flex-nowrap', selectable ? (expanded ? 'cursor-default' : 'cursor-default select-none') : '', isSelected ? 'border-ink outline outline-2 outline-ink -outline-offset-2' : '']"
+    :data-selected="isSelected ? 'true' : undefined"
+    :role="selectable && selectMode ? 'checkbox' : undefined"
+    :aria-checked="selectable && selectMode ? (isSelected ? 'true' : 'false') : undefined"
+    :tabindex="selectable && selectMode ? 0 : undefined"
     data-testid="text-entry"
+    @keydown="onRowKey"
+    @click.capture="markActionClick"
     @click="onRowClick"
+    v-on="selectable ? { pointerdown: press.onPointerdown, pointermove: press.onPointermove, pointerup: press.onPointerup, pointercancel: press.onPointercancel, pointerleave: press.onPointerleave, contextmenu: (e) => e.preventDefault() } : {}"
   >
     <div
-      class="w-8 h-8 sm:w-10 sm:h-10 rounded-none flex items-center justify-center flex-shrink-0 bg-tint text-ink"
+      class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-none flex items-center justify-center flex-shrink-0 bg-tint text-ink"
       :data-locked="text.locked ? 'true' : undefined"
       data-testid="text-tag"
-    ><svg v-if="text.locked" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><svg v-else class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/></svg><span class="sr-only">{{ t('room.textTab') }}</span></div>
+    ><svg v-if="text.locked" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><svg v-else class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/></svg><span class="sr-only">{{ t('room.textTab') }}</span><span v-if="selectable && selectMode" class="absolute inset-0 flex items-center justify-center rounded-none bg-ink text-on-ink transition-opacity duration-[120ms] motion-reduce:transition-none pointer-events-none" :class="isSelected ? 'opacity-100' : 'opacity-0'" data-testid="select-check" aria-hidden="true"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7" /></svg></span></div>
 
     <div class="file-info flex-1 min-w-0">
       <p

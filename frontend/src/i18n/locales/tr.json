@@ -958,6 +958,7 @@
     "scanClose": "Close",
     "scanUnknown": "This is not a QR invite for this app",
     "listCount": "{m} texts · {n} files",
+    "barCount": "Texts {m} · Files {n}",
     "textsCount": "{n} texts",
     "selectionBar": "Selection actions",
     "clearAllShort": "Delete all",

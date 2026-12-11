@@ -215,12 +215,12 @@ describe('수정(편집기) 진입', () => {
   }
   afterEach(() => { setPhone(false) })
 
-  it('대상 확장자 이름을 누르면 edit-file 이 나가고 행 선택 토글은 안 일어난다', async () => {
+  it('대상 확장자여도 이름(행 본문)을 누르면 편집이 열리지 않고 행 탭(선택)으로만 동작한다', async () => {
     setPhone(false)
     mountCard({ file: doc })
     await wrapper.get('[data-testid="file-name"]').trigger('click')
-    expect(wrapper.emitted('edit-file')).toHaveLength(1)
-    expect(wrapper.emitted('toggle-selection')).toBeUndefined()
+    expect(wrapper.emitted('edit-file')).toBeUndefined()
+    expect(wrapper.emitted('toggle-selection')).toHaveLength(1)
   })
   it('대상이 아니면 지금 동작 그대로 (선택 토글)', async () => {
     setPhone(false)

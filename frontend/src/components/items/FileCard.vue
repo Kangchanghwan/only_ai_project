@@ -108,7 +108,7 @@ function handleThumbError() {
   }
 }
 
-const { press, markActionClick, onRowKey, onRowClick } = useFileRow(props, emit, { idleModifier: true })
+const { press, markActionClick, onRowKey, onRowClick } = useFileRow(props, emit, { selectable: () => true })
 
 function handleDownload(event) {
   event.stopPropagation()
@@ -176,12 +176,6 @@ const phone = isPhone()
 const canEdit = computed(() => canEditOn(props.file.name, phone))
 const showNewBadge = computed(() => canEdit.value && mediaBadgeFor(props.file.name))
 const editLabel = computed(() => (String(locale?.value ?? '').startsWith('ko') ? '수정' : 'Edit'))
-function onNameClick(event) {
-  if (props.mobile && props.selectMode) return
-  if (!canEdit.value) return
-  event.stopPropagation()
-  emit('edit-file', props.file, 'name')
-}
 function handleSheetEdit() {
   emit('edit-file', props.file, 'menu')
   closeActionsSheet()
@@ -264,7 +258,7 @@ async function handleShare(event) {
 
     <!-- 파일명(ellipsis, 전체는 title) + 2행 "보낸 사람 · 용량 · 시간" (시간은 한 번만) -->
     <div class="file-info flex-1 min-w-0">
-      <p class="file-name text-sm font-medium text-text-primary truncate m-0" :class="canEdit ? 'cursor-pointer' : ''" :title="file.name" data-testid="file-name" @click="onNameClick">{{ file.name }}</p>
+      <p class="file-name text-sm font-medium text-text-primary truncate m-0" :title="file.name" data-testid="file-name">{{ file.name }}</p>
       <p class="file-meta flex flex-nowrap items-center gap-x-1 truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="file-meta">
         <SenderLabel v-if="file.uploader" :sender="file.uploader" class="shrink min-w-0" />
         <span v-if="file.uploader" aria-hidden="true">·</span>

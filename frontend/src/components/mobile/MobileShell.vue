@@ -34,6 +34,8 @@ const props = defineProps({
   globalCount: { type: Number, default: 0 },
   /** 내 기기 카드용 { socketId, identity, deviceLabel?, browser? } */
   meDevice: { type: Object, default: null },
+  /** 이 방의 전체 항목 수(텍스트 + 파일): 공유 탭 숫자 배지 */
+  itemCount: { type: Number, default: 0 },
   composeDisabled: { type: Boolean, default: false },
   composeNote: { type: String, default: '' },
   /** 이 방에 주고받은 항목이 없고 불러오는 중도 아닐 때 빈 화면을 보인다 */
@@ -69,7 +71,8 @@ function onShareText(payload) {
 // 파일 선택 모드(FileGallery가 켜고 끈다): 켜지면 헤더 자리에 선택 바, 입력줄은 숨긴다
 const selectMode = ref(false)
 const selectBarEl = ref(null)
-provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl })
+const listBarEl = ref(null) // 입력줄 바로 위 얇은 줄("텍스트 N · 파일 M" [선택] [⋯]) 자리
+provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl, listBarEl })
 const devicesOpen = ref(false)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
@@ -203,6 +206,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
+      <div ref="listBarEl" class="shrink-0 empty:hidden" data-testid="list-bar-slot"></div>
       <Composer
         v-if="!hideComposer && !showEmpty && !selectMode"
         ref="composerRef"
@@ -236,7 +240,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       <SettingsTab :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
     </section>
 
-    <BottomNav :tab="tab" :share-badge="tab === 'share' ? 0 : shareUnread" :rooms-dot="tab !== 'rooms' && otherRoomsUnread" :my-identity="myIdentity" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />
+    <BottomNav :tab="tab" :share-badge="tab === 'share' ? 0 : shareUnread" :item-count="itemCount" :rooms-dot="tab !== 'rooms' && otherRoomsUnread" :my-identity="myIdentity" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />
     <!-- 선택 모드: 하단 내비게이션 자리에 선택 동작 바를 둔다 (위 머리글은 그대로) -->
     <div ref="selectBarEl" :class="selectMode ? 'nav-fade' : 'hidden'" data-testid="selection-bar-slot"></div>
 

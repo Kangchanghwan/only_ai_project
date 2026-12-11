@@ -32,13 +32,14 @@ describe('기준선: FileGallery 선택 모드 뒤로 가기', () => {
   it('선택 모드 진입 시 history 를 쌓고, popstate 가 오면 선택 모드가 꺼진다', async () => {
     const mode = ref(false)
     const barEl = ref(null)
+    const listBarEl = ref(null)
     const Host = defineComponent({
-      setup() { provide(MOBILE_SELECT_KEY, { mode, barEl }); return () => h('div', [h('div', { ref: (e) => { barEl.value = e } }), h(FileGallery, { files, roomId: 'r', mobile: true })]) }
+      setup() { provide(MOBILE_SELECT_KEY, { mode, barEl, listBarEl }); return () => h('div', [h('div', { ref: (e) => { barEl.value = e } }), h('div', { ref: (e) => { listBarEl.value = e } }), h(FileGallery, { files, roomId: 'r', mobile: true })]) }
     })
     const push = vi.spyOn(history, 'pushState')
     const w = mount(Host, { global: { plugins: [i18n] }, attachTo: document.body })
     await w.vm.$nextTick()
-    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    document.querySelector('[data-testid="file-select-toggle"]').click(); await w.vm.$nextTick()
     expect(mode.value).toBe(true)
     expect(push).toHaveBeenCalled()
     pop(); await w.vm.$nextTick()

@@ -302,11 +302,6 @@ const phone = isPhone()
 const canEdit = computed(() => canEditOn(knownName.value, phone) && canReceiveDirectly.value)
 const showNewBadge = computed(() => canEdit.value && mediaBadgeFor(knownName.value))
 const editLabel = computed(() => (String(locale?.value ?? '').startsWith('ko') ? '수정' : 'Edit'))
-function onNameClick(event) {
-  if (!canEdit.value) return
-  event.stopPropagation()
-  emit('edit-file', props.file, 'name')
-}
 function handleSheetEdit() {
   closeActionsSheet()
   emit('edit-file', props.file, 'menu')
@@ -366,8 +361,8 @@ onUnmounted(() => clearInterval(revealTimer))
     <div class="file-info flex-1 min-w-0">
       <p
         class="file-name text-sm font-medium truncate m-0"
-        :class="[isPlain ? 'text-text-primary' : 'text-text-secondary', canEdit ? 'cursor-pointer' : '']"
-        @click="onNameClick"
+        :class="[isPlain ? 'text-text-primary' : 'text-text-secondary']"
+       
         :title="isPlain ? displayName : t('lock.hiddenName')"
         data-testid="locked-name"
       >{{ displayName }}</p>

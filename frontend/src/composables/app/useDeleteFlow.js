@@ -207,8 +207,11 @@ export function useDeleteFlow(ctx) {
     r?.(ok)
   }
 
-  async function handleDeleteSelected(files) {
-    if (!files || files.length === 0) return
+  async function handleDeleteSelected(files, textIds = []) {
+    files = files || []
+    textIds = Array.isArray(textIds) ? textIds : []
+    if (files.length === 0 && textIds.length === 0) return
+    const total = files.length + textIds.length
 
     // 실제 이름을 모르는 파일(아직 풀지 않은 잠긴 파일)은 해시 대신 "잠긴 파일"로 부른다
     const { known, unknown } = deleteConfirmNames(files, ctx.lockState.nameFor)
@@ -217,7 +220,7 @@ export function useDeleteFlow(ctx) {
       const list = [...known, t('mobile.lockedFilesCount', { n: unknown })].join(', ')
       body = t('mobile.confirmDeleteBodyList', { list })
     }
-    if (!(await askConfirm('delete', files.length, t('notification.confirmDeleteSelected', { count: files.length }), known.length === files.length ? known : [], { body }))) return
+    if (!(await askConfirm('delete', total, t('notification.confirmDeleteSelected', { count: total }), textIds.length === 0 && known.length === files.length ? known : [], { body: textIds.length ? undefined : body }))) return
     // 확인 창은 이미 닫혔다: 진행 중임을 알림으로 보여 준다
     ctx.notification.showInfo(t('mobile.deleting'))
 
@@ -233,6 +236,12 @@ export function useDeleteFlow(ctx) {
         failCount++
         console.error(`[App] 파일 삭제 실패: ${file.name}`, error)
       }
+    }
+
+    // 고른 텍스트는 한 줄씩 기존 텍스트 삭제 흐름(되돌리기 알림 포함)으로 지운다
+    for (const id of textIds) {
+      await handleRemoveText(id)
+      successCount++
     }
 
     if (successCount > 0) {

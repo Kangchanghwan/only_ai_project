@@ -30,10 +30,10 @@ describe('기준선: 하단 배지', () => {
     await w.vm.$nextTick()
     expect(store.countFor('r1')).toBe(0) // 공유 탭을 보는 동안 온 것도 바로 본 것
     store.bump('r2', 0)
-    expect(w.find('[data-testid="nav-share-badge"]').exists()).toBe(false)
+    expect(w.find('[data-testid="nav-share-dot"]').exists()).toBe(false)
     await w.get('[data-testid="nav-rooms"]').trigger('click')
     store.bump('r1', 3); await w.vm.$nextTick()
-    expect(w.get('[data-testid="nav-share-badge"]').text()).toBe('3')
+    expect(w.get('[data-testid="nav-share-dot"]').exists()).toBe(true) // 새 항목은 숫자 대신 코랄 점
     expect(w.find('[data-testid="nav-rooms-dot"]').exists()).toBe(false) // 방 탭을 보고 있으면 점 없음
     await w.get('[data-testid="nav-settings"]').trigger('click')
     expect(w.find('[data-testid="nav-rooms-dot"]').exists()).toBe(true) // 다른 방(r2)에 새 항목
@@ -44,7 +44,8 @@ describe('기준선: 하단 배지', () => {
   })
   it('BottomNav: 99+ 상한, 접근성 라벨에 개수', () => {
     const w = mount(BottomNav, { props: { tab: 'rooms', shareBadge: 120 }, global: { plugins: [i18n] } })
-    expect(w.get('[data-testid="nav-share-badge"]').text()).toBe('99+')
+    expect(w.find('[data-testid="nav-share-count"]').exists()).toBe(false) // 전체 개수(itemCount)는 따로 받는다
+    expect(w.get('[data-testid="nav-share-dot"]').exists()).toBe(true)
     expect(w.get('[data-testid="nav-share"]').attributes('aria-label')).toContain('새 항목 120개')
   })
 })

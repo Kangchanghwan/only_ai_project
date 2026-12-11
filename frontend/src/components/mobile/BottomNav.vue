@@ -10,6 +10,8 @@ const props = defineProps({
   hidden: { type: Boolean, default: false },
   /** 공유 탭 새 항목 수(0이면 없음) / 방 탭 새 소식 점 / 설정 탭에 보일 내 동물 */
   shareBadge: { type: Number, default: 0 },
+  /** 공유 탭 아이콘 숫자 배지: 이 방의 전체 항목 수(텍스트 + 파일). 0이면 없음 */
+  itemCount: { type: Number, default: 0 },
   roomsDot: { type: Boolean, default: false },
   myIdentity: { type: Object, default: null }
 })
@@ -49,7 +51,8 @@ const TABS = [
       <span class="relative inline-flex">
         <span v-if="tb.id === 'settings' && isValidIdentity(myIdentity)" class="inline-flex rounded-full ring-2 ring-primary" data-testid="nav-settings-avatar"><AnimalAvatar :identity="myIdentity" size="xs" /></span>
         <NavIcon v-else :name="tb.id" />
-        <span v-if="tb.id === 'share' && shareBadge > 0" class="absolute left-[14px] -top-[7px] min-w-4 h-4 px-1 bg-primary text-on-accent text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface" aria-hidden="true" data-testid="nav-share-badge">{{ fmt(shareBadge) }}</span>
+        <span v-if="tb.id === 'share' && itemCount > 0" class="absolute left-[14px] -top-[7px] min-w-4 h-4 px-1 bg-ink text-on-ink text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-surface" aria-hidden="true" data-testid="nav-share-count">{{ fmt(itemCount) }}</span>
+        <span v-if="tb.id === 'share' && shareBadge > 0" class="absolute -left-1 -top-1 w-2.5 h-2.5 bg-primary rounded-[2px] ring-[1.5px] ring-surface" aria-hidden="true" data-testid="nav-share-dot"></span>
         <span v-if="tb.id === 'rooms' && roomsDot" class="absolute -right-1 -top-1 w-2.5 h-2.5 bg-primary rounded-[2px] ring-[1.5px] ring-surface" aria-hidden="true" data-testid="nav-rooms-dot"></span>
       </span>
       <span>{{ t(tb.key) }}</span>

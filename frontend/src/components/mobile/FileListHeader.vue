@@ -1,5 +1,5 @@
 <script setup>
-/** 파일 목록 머리줄: 왼쪽 "파일 N개", 오른쪽 [선택/완료] [⋯](→ 모두 다운로드 / 모든 파일 삭제 시트) */
+/** 목록 아래 얇은 줄(모바일은 입력줄 바로 위, PC는 화면 아래 고정): 왼쪽 "텍스트 N · 파일 M", 오른쪽 [선택] [⋯](→ 모두 다운로드 / 모든 파일 삭제 시트). 선택 모드 중에는 SelectionBar 로 대체된다 */
 import { ref, computed, inject } from 'vue'
 import { useFolderStore } from '../../stores/folder'
 import { RECEIVE_FOLDER_KEY } from '../../utils/receiveFolderContext'
@@ -17,11 +17,7 @@ const props = defineProps({
   scope: { type: String, default: 'ip' }
 })
 const emit = defineEmits(['toggle-select', 'download-all', 'clear-all', 'clear-texts'])
-const label = computed(() => {
-  if (props.textCount > 0 && props.count > 0) return t('mobile.listCount', { m: props.textCount, n: props.count })
-  if (props.textCount > 0) return t('mobile.textsCount', { n: props.textCount })
-  return t('mobile.filesCount', { n: props.count })
-})
+const label = computed(() => t('mobile.barCount', { m: props.textCount, n: props.count }))
 const open = ref(false)
 // 자동 저장(PC 전용, 기존 동작·상태 그대로)
 const rf = inject(RECEIVE_FOLDER_KEY, null) ?? useFolderStore().receiveFolder
@@ -43,11 +39,11 @@ function pick(ev) { open.value = false; emit(ev) }
 </script>
 
 <template>
-  <div class="flex items-center gap-1 -mb-1" data-testid="file-list-header">
-    <span class="flex-1 min-w-0 text-sm font-extrabold text-ink" data-testid="file-count">{{ label }}</span>
-    <button v-if="count > 0" type="button" class="min-h-[44px] min-w-[44px] px-3 rounded-none bg-transparent text-sm font-extrabold text-ink" data-testid="file-select-toggle" @click="emit('toggle-select')">{{ selecting ? t('mobile.done') : t('mobile.select') }}</button>
-    <button type="button" class="min-h-[44px] min-w-[44px] px-2 rounded-none bg-transparent text-ink inline-flex items-center justify-center" :aria-label="t('mobile.fileMenuMore')" aria-haspopup="dialog" data-testid="file-more" @click="open = true">
-      <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
+  <div class="flex items-center gap-1 h-8 min-h-[32px] px-3 bg-surface border-t border-border" data-testid="file-list-bar">
+    <span class="flex-1 min-w-0 truncate text-xs font-extrabold text-ink tabular-nums" data-testid="file-count">{{ label }}</span>
+    <button v-if="count + textCount > 0" type="button" class="h-8 min-w-[44px] px-2 rounded-none bg-transparent text-xs font-extrabold text-ink" data-testid="file-select-toggle" @click="emit('toggle-select')">{{ selecting ? t('mobile.done') : t('mobile.select') }}</button>
+    <button type="button" class="h-8 min-w-[44px] px-2 rounded-none bg-transparent text-ink inline-flex items-center justify-center" :aria-label="t('mobile.fileMenuMore')" aria-haspopup="dialog" data-testid="file-more" @click="open = true">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
     </button>
     <span class="relative">
       <template v-if="true">
@@ -55,7 +51,7 @@ function pick(ev) { open.value = false; emit(ev) }
         <div v-if="open" class="fixed inset-0 z-[54] bg-black/40 sm:bg-transparent" data-testid="file-more-backdrop" @click="open = false"></div>
         </Transition>
         <Transition name="sheet-panel">
-        <div v-if="open" class="fixed inset-x-0 bottom-0 z-[55] mx-auto w-full max-w-[28rem] bg-surface rounded-t-2xl pb-[env(safe-area-inset-bottom)] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-1 sm:w-64 sm:max-w-none sm:rounded-none sm:border-2 sm:border-ink sm:pb-0" role="dialog" :aria-label="t('mobile.fileMenuMore')" data-testid="file-more-sheet">
+        <div v-if="open" class="fixed inset-x-0 bottom-0 z-[55] mx-auto w-full max-w-[28rem] bg-surface rounded-t-2xl pb-[env(safe-area-inset-bottom)] sm:absolute sm:inset-auto sm:right-0 sm:bottom-full sm:mt-1 sm:w-64 sm:max-w-none sm:rounded-none sm:border-2 sm:border-ink sm:pb-0" role="dialog" :aria-label="t('mobile.fileMenuMore')" data-testid="file-more-sheet">
           <button v-if="canDownloadAll && count > 0" type="button" class="w-full min-h-[52px] px-4 flex items-center gap-3 bg-transparent rounded-none text-ink font-bold text-base text-left" data-testid="file-download-all" @click="pick('download-all')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
             {{ t('mobile.downloadAll') }}

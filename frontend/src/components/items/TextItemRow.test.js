@@ -9,7 +9,7 @@ import { SENDER_CONTEXT_KEY } from '../../utils/senderContext'
 const fox = { adj: 1, animal: 1 }
 const sender = { socketId: 'me', identity: fox, deviceLabel: 'mac', browser: 'Chrome' }
 const provide = { [SENDER_CONTEXT_KEY]: { mySocketId: ref('me'), myIdentity: ref(fox), devices: ref([sender]) } }
-const mountRow = (text) => mount(TextItemRow, { props: { text }, global: { plugins: [i18n], provide } })
+const mountRow = (text, props = {}) => mount(TextItemRow, { props: { text, ...props }, global: { plugins: [i18n], provide } })
 
 describe('TextItemRow 받은 텍스트', () => {
   const time = Date.now() - 3 * 60_000
@@ -180,34 +180,44 @@ describe('TextItemRow 접힌 행은 파일 행과 같은 모양', () => {
   })
 })
 
-describe('TextItemRow 빈 곳 눌러 더보기', () => {
+describe('TextItemRow 행 탭 = 선택, 더보기는 버튼으로만', () => {
   const multi = { id: 'm', content: '첫 줄\n둘째 줄', timestamp: Date.now() }
   it('체크박스·빈 자리가 없다', () => {
     const w = mountRow(multi)
     expect(w.find('input[type="checkbox"]').exists()).toBe(false)
     expect(w.find('[data-testid="text-spacer"]').exists()).toBe(false)
   })
-  it('펼칠 수 있는 행의 빈 곳을 누르면 펼쳐지고 다시 누르면 접힌다', async () => {
-    const w = mountRow(multi)
+  it('행 본문을 누르면 펼치지 않고 선택 모드로 들어가며 이 텍스트가 선택된다(long-press 이벤트)', async () => {
+    const w = mountRow(multi, { selectable: true })
     await w.find('[data-testid="text-entry"]').trigger('click')
-    expect(w.find('[data-testid="text-body"]').exists()).toBe(true)
-    await w.find('[data-testid="text-entry"]').trigger('click')
+    expect(w.emitted('long-press')).toHaveLength(1)
+    expect(w.emitted('long-press')[0][0].id).toBe('m')
     expect(w.find('[data-testid="text-body"]').exists()).toBe(false)
   })
-  it('한 줄짜리(펼칠 수 없는) 행은 눌러도 변하지 않는다', async () => {
-    const w = mountRow({ id: 's', content: 'hi', timestamp: Date.now() })
+  it('선택 모드에서는 행 탭이 토글, 선택된 행은 테두리와 아이콘칸 체크로 표시', async () => {
+    const w = mountRow(multi, { selectable: true, selectMode: true, isSelected: true })
     await w.find('[data-testid="text-entry"]').trigger('click')
-    expect(w.find('[data-testid="text-body"]').exists()).toBe(false)
+    expect(w.emitted('toggle-selection')).toHaveLength(1)
+    expect(w.emitted('long-press')).toBeUndefined()
+    expect(w.get('[data-testid="text-entry"]').attributes('data-selected')).toBe('true')
+    expect(w.get('[data-testid="select-check"]').classes()).toContain('opacity-100')
+    expect(w.find('input[type="checkbox"]').exists()).toBe(false)
   })
-  it('펼친 본문 안을 눌러도 접히지 않는다', async () => {
-    const w = mountRow(multi)
-    await w.find('[data-testid="text-entry"]').trigger('click')
-    await w.find('[data-testid="text-body"]').trigger('click')
-    expect(w.find('[data-testid="text-body"]').exists()).toBe(true)
-  })
-  it('복사 버튼을 눌러도 펼쳐지지 않는다', async () => {
-    const w = mountRow(multi)
+  it('복사·⋯·더보기 버튼은 선택 모드로 들어가지 않는다', async () => {
+    const w = mountRow(multi, { selectable: true })
     await w.find('[data-testid="text-copy"]').trigger('click')
+    await w.find('[data-testid="text-more"]').trigger('click')
+    expect(w.emitted('long-press')).toBeUndefined()
+    await w.find('[data-testid="text-expand"]').trigger('click')
+    expect(w.emitted('long-press')).toBeUndefined()
+    expect(w.find('[data-testid="text-body"]').exists()).toBe(true) // 더보기 버튼으로 펼침
+  })
+  it('펼친 본문 안을 눌러도 선택되지 않고, 접기 버튼으로 접는다', async () => {
+    const w = mountRow(multi, { selectable: true })
+    await w.find('[data-testid="text-expand"]').trigger('click')
+    await w.find('[data-testid="text-body"]').trigger('click')
+    expect(w.emitted('long-press')).toBeUndefined()
+    await w.find('[data-testid="text-collapse"]').trigger('click')
     expect(w.find('[data-testid="text-body"]').exists()).toBe(false)
   })
 })

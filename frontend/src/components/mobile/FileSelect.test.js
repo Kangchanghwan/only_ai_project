@@ -9,30 +9,37 @@ import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 const files = [1, 2, 3].map((n) => ({ name: `f${n}.pdf`, size: 1000, type: 'application/pdf', roomId: 'r', created: 1000 - n, url: 'http://x/' + n }))
 const mode = ref(false)
 const barEl = ref(null)
+const listBarEl = ref(null)
 const Host = defineComponent({
-  setup() { provide(MOBILE_SELECT_KEY, { mode, barEl }); return () => h('div', [h('div', { id: 'bar', ref: (e) => { barEl.value = e } }), h(FileGallery, { files, roomId: 'r', mobile: true, onDeleteSelected: Host.onDel, onClearStorage: Host.onClear, onDownloadParallel: Host.onDl })]) }
+  setup() { provide(MOBILE_SELECT_KEY, { mode, barEl, listBarEl }); return () => h('div', [h('div', { id: 'bar', ref: (e) => { barEl.value = e } }), h('div', { id: 'listbar', ref: (e) => { listBarEl.value = e } }), h(FileGallery, { files, roomId: 'r', mobile: true, onDeleteSelected: Host.onDel, onClearStorage: Host.onClear, onDownloadParallel: Host.onDl })]) }
 })
+// 하단 줄(셸이 입력줄 위에 두는 자리)로 옮겨 그려지므로 문서에서 찾는다
+const bar$ = (id) => document.querySelector(`#listbar [data-testid="${id}"]`)
+const click$ = async (w, id) => { bar$(id).click(); await w.vm.$nextTick() }
 const mk = () => mount(Host, { global: { plugins: [i18n] }, attachTo: document.body })
 afterEach(() => { mode.value = false; vi.useRealTimers(); document.body.innerHTML = '' })
 
 describe('모바일 파일 목록 머리줄·선택 모드', () => {
-  it('머리줄: 파일 N개 · 선택 · ⋯, DownloadControls 바 없음, 평소 행 탭은 선택하지 않음', async () => {
+  it('하단 줄: "텍스트 0 · 파일 3" · 선택 · ⋯ (목록 머리줄은 없다), 행 본문을 누르면 선택 모드로 들어가며 그 행이 선택된다', async () => {
     const w = mk(); await w.vm.$nextTick()
-    expect(w.get('[data-testid="file-count"]').text()).toBe('파일 3개')
-    expect(w.get('[data-testid="file-select-toggle"]').text()).toBe('선택')
-    expect(w.get('[data-testid="file-more"]').attributes('aria-label')).toBe('파일 메뉴 더 보기')
+    expect(w.find('[data-testid="file-list-header"]').exists()).toBe(false)
+    expect(bar$('file-count').textContent).toBe('텍스트 0 · 파일 3')
+    expect(bar$('file-select-toggle').textContent).toBe('선택')
+    expect(bar$('file-more').getAttribute('aria-label')).toBe('파일 메뉴 더 보기')
     expect(w.find('[data-testid="download-controls"]').exists()).toBe(false)
-    await w.findAll('.file-row')[0].trigger('click')
-    expect(w.find('[data-selected="true"]').exists()).toBe(false)
     expect(mode.value).toBe(false)
+    await w.findAll('.file-row')[0].trigger('click')
+    expect(mode.value).toBe(true)
+    expect(w.findAll('[data-selected="true"]')).toHaveLength(1)
+    expect(w.findAll('.file-row')[0].attributes('data-selected')).toBe('true')
     w.unmount()
   })
   it('[선택] → 체크박스 없이 행 스타일·행 탭 토글·선택 바(N개 선택, 0이면 다운로드·삭제 비활성)·[완료]', async () => {
     const w = mk(); await w.vm.$nextTick()
-    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    await click$(w, 'file-select-toggle')
     expect(mode.value).toBe(true)
     await w.vm.$nextTick(); await w.vm.$nextTick()
-    expect(w.get('[data-testid="file-select-toggle"]').text()).toBe('완료')
+    expect(document.querySelector('#listbar [data-testid="file-list-bar"]')).toBeNull() // 선택 모드 중에는 이 줄 대신 선택 바
     expect(w.findAll('[data-testid="select-box"]')).toHaveLength(0)
     expect(w.findAll('.file-row')[0].attributes('aria-checked')).toBe('false')
     expect(w.findAll('.file-row')[0].attributes('role')).toBe('checkbox')
@@ -62,7 +69,7 @@ describe('모바일 파일 목록 머리줄·선택 모드', () => {
   it('Esc로 선택 모드 종료, 선택 삭제는 delete-selected', async () => {
     const del = vi.fn(); Host.onDel = del
     const w = mk(); await w.vm.$nextTick()
-    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    await click$(w, 'file-select-toggle')
     await w.vm.$nextTick(); await w.vm.$nextTick()
     await w.findAll('.file-row')[0].trigger('click')
     document.querySelector('[data-testid="sel-delete"]').click()
@@ -99,12 +106,12 @@ describe('모바일 파일 목록 머리줄·선택 모드', () => {
   it('⋯ 시트: 모두 다운로드 / 모든 파일 삭제(빨강) / 취소', async () => {
     const dl = vi.fn(); const clr = vi.fn(); Host.onDl = dl; Host.onClear = clr
     const w = mk(); await w.vm.$nextTick()
-    await w.get('[data-testid="file-more"]').trigger('click')
+    await click$(w, 'file-more')
     const sheet = document.querySelector('[data-testid="file-more-sheet"]')
     expect(sheet.querySelector('[data-testid="dc-clear-all"]').className).toContain('text-danger')
     sheet.querySelector('[data-testid="file-download-all"]').click(); await w.vm.$nextTick()
     expect(dl.mock.calls[0][0]).toHaveLength(3)
-    await w.get('[data-testid="file-more"]').trigger('click')
+    await click$(w, 'file-more')
     document.querySelector('[data-testid="dc-clear-all"]').click(); await w.vm.$nextTick()
     expect(clr).toHaveBeenCalledTimes(1)
     Host.onDl = undefined; Host.onClear = undefined
@@ -136,7 +143,7 @@ describe('확인 창 Esc / 취소 / 중복 토글', () => {
   it('같은 클릭 이벤트가 두 번 들어와도 한 번만 토글한다', async () => {
     const w = mk()
     await w.vm.$nextTick()
-    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    await click$(w, 'file-select-toggle')
     const row = w.findAll('.file-row')[0]
     const ev = new MouseEvent('click', { bubbles: true })
     row.element.dispatchEvent(ev)

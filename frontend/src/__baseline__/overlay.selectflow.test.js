@@ -13,12 +13,13 @@ const pop = () => window.dispatchEvent(new PopStateEvent('popstate'))
 afterEach(() => { vi.restoreAllMocks(); document.body.innerHTML = '' })
 
 function setup() {
-  const mode = ref(false), barEl = ref(null), confirm = ref(false)
+  const mode = ref(false), barEl = ref(null), listBarEl = ref(null), confirm = ref(false)
   const Host = defineComponent({
     setup() {
-      provide(MOBILE_SELECT_KEY, { mode, barEl })
+      provide(MOBILE_SELECT_KEY, { mode, barEl, listBarEl })
       return () => h('div', [
         h('div', { ref: (e) => { barEl.value = e } }),
+        h('div', { ref: (e) => { listBarEl.value = e } }),
         h(FileGallery, { files, roomId: 'r', mobile: true, onDeleteSelected: () => { confirm.value = true } }),
         h(ConfirmSheet, { open: confirm.value, title: '삭제', body: '지울까요?', okLabel: '삭제', cancelLabel: '취소', onCancel: () => { confirm.value = false } })
       ])
@@ -33,7 +34,7 @@ describe('선택 모드 뒤로 가기 연속', () => {
     const { w, mode, confirm } = setup()
     await nextTick()
     const push = vi.spyOn(history, 'pushState')
-    await w.get('[data-testid="file-select-toggle"]').trigger('click')
+    document.querySelector('[data-testid="file-select-toggle"]').click(); await nextTick()
     await w.findAll('.file-row')[0].trigger('click')
     expect(mode.value).toBe(true)
     document.querySelector('[data-testid="sel-delete"]').click()
@@ -48,20 +49,17 @@ describe('선택 모드 뒤로 가기 연속', () => {
     expect(mode.value).toBe(false)
     w.unmount()
   })
-  it('⋯ 시트 → BACK(시트만) → BACK(선택 모드 해제)', async () => {
+  it('⋯ 시트 → BACK(시트만, 선택 모드는 켜지지 않고 페이지도 그대로)', async () => {
     const { w, mode } = setup()
     await nextTick()
     const push = vi.spyOn(history, 'pushState')
-    await w.get('[data-testid="file-select-toggle"]').trigger('click')
-    await w.get('[data-testid="file-more"]').trigger('click')
-    expect(w.find('[data-testid="file-more-sheet"]').exists()).toBe(true)
-    expect(push).toHaveBeenCalledTimes(2)
+    document.querySelector('[data-testid="file-more"]').click(); await nextTick()
+    expect(document.querySelector('[data-testid="file-more-sheet"]')).not.toBeNull()
+    expect(push).toHaveBeenCalledTimes(1)
     pop(); await nextTick(); await nextTick()
-    expect(w.find('[data-testid="file-more-sheet"]').exists()).toBe(false)
-    expect(mode.value).toBe(true)
-    expect(push).toHaveBeenCalledTimes(2)
-    pop(); await nextTick(); await nextTick()
+    expect(document.querySelector('[data-testid="file-more-sheet"]')).toBeNull()
     expect(mode.value).toBe(false)
+    expect(push).toHaveBeenCalledTimes(1)
     w.unmount()
   })
 })
