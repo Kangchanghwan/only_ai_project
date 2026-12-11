@@ -8,14 +8,14 @@
 import { deleteConfirmNames } from './utils/deleteConfirmNames'
 import { onMounted, onUnmounted, ref, computed, watch, nextTick, defineAsyncComponent, provide } from 'vue'
 import { useRoomStore } from './stores/room'
-import { useFileManager } from './composables/useFileManager'
+import { useItemsStore } from './stores/items'
+import { useDevicesStore } from './stores/devices'
 import { useClipboard } from './composables/useClipboard'
 import { useSocket } from './composables/useSocket'
 import { useNotification } from './composables/useNotification'
 import { useDownload } from './composables/useDownload'
 import { useMultiDownload } from './composables/useMultiDownload'
 import { prepareLockedEntry, lockedNameOf, openLockedFile, decryptToWriter } from './services/lockedDownloader.js'
-import { useTextShare } from './composables/useTextShare'
 import { useTextQueue, textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from './composables/useTextQueue'
 import { roomDisplayName } from './utils/roomDisplayName'
 import { isPrivateScope, privateRoomIdOfScope, scopeForPrivateRoom } from './composables/useShareScope'
@@ -87,12 +87,14 @@ const ShareConfirmSheet = defineAsyncComponent(() => import('./components/ShareC
 
 const roomStore = useRoomStore() // 방 ID·공유 범위·지금 방은 저장소 하나에서 (stores/room.js)
 const roomManager = roomStore.roomManager
-const fileManager = useFileManager()
+const itemsStore = useItemsStore() // 파일·텍스트 목록과 지금 방 개수 (stores/items.js)
+const devicesStore = useDevicesStore() // 방별 접속 기기 (stores/devices.js)
+const fileManager = itemsStore.fileManager
 const clipboard = useClipboard()
 const socket = useSocket()
 const notification = useNotification()
 const download = useDownload()
-const textShare = useTextShare()
+const textShare = itemsStore.textShare
 const shareScope = roomStore.shareScope
 // 전체 공유로 처음 보낼 때 한 번 확인 (파일 선택/드롭/전역 붙여넣기/텍스트 공유 공통)
 const publicGuard = usePublicShareGuard()
@@ -425,9 +427,7 @@ const activeRoomId = computed(() => roomStore.activeRoomId)
 // 화면에 표시할 파일/텍스트를 활성 scope로 필터링한다.
 // 실제 데이터 로딩(loadFilesFromRooms, 소켓 수신)은 두 룸 모두 백그라운드로 계속 진행되며,
 // 필터링은 표시 시점에만 적용되므로 탭 전환은 네트워크 요청 없이 즉시 반영된다.
-const visibleFiles = computed(() =>
-  fileManager.files.value.filter(f => f.roomId === activeRoomId.value)
-)
+const visibleFiles = computed(() => itemsStore.visibleFiles)
 // 보관 남은 시간 표시·만료 정리용 시계 (15초마다)
 const nowTick = ref(Date.now())
 let nowTimer = null
@@ -446,12 +446,10 @@ function onNowVisibility() {
   textQueue.expire(nowTick.value)
 }
 /** 삭제 되돌리기 대기 중이라 화면에서만 숨긴 글 id */
-const hiddenTextIds = ref(new Set())
 const visibleTexts = computed(() => {
   void nowTick.value // 15초마다 다시 계산 (텍스트가 바뀔 때도 다시 계산되므로 시각은 지금 값을 쓴다)
   const now = Date.now()
-  return textShare.sharedTexts.value
-    .filter(t => t.roomId === activeRoomId.value && !hiddenTextIds.value.has(t.id))
+  return itemsStore.visibleTextItems
     .map((t) => {
       const queued = textQueue.isQueued(t, now)
       return { ...t, expiresAt: queued ? t.expiresAt : undefined, remainingMs: queued ? t.expiresAt - now : 0, canCancel: textQueue.canCancel(t, now) }
@@ -459,15 +457,7 @@ const visibleTexts = computed(() => {
 })
 
 /** 현재 범위에서 텍스트를 받을 수 있는 다른 기기 수 (나 제외) */
-const textReceiverCount = computed(() => {
-  const me = socket.mySocketId?.value
-  const scope = shareScope.scope.value
-  const prvId = privateRoomIdOfScope(scope)
-  const devices = prvId
-    ? socket.privateRoomDevices?.value?.[prvId] || []
-    : scope === 'global' ? socket.globalRoomDevices.value : socket.ipRoomDevices.value
-  return (devices || []).filter((d) => d.socketId !== me).length
-})
+const textReceiverCount = computed(() => devicesStore.textReceiverCount)
 
 /**
  * 지금 범위로 보내는 텍스트를 어떻게 보관하는지:
@@ -1340,7 +1330,7 @@ function endPendingDelete(p) {
   clearTimeout(p.timer)
   pendingDelete = null
   undoToast.value = null
-  hiddenTextIds.value = new Set()
+  itemsStore.setHiddenTextIds([])
 }
 
 /** 대기 중인 삭제를 즉시 실제로 실행한다 */
@@ -1361,7 +1351,7 @@ function startPendingDelete(ids, message, commit) {
   const p = { commit, timer: null }
   p.timer = setTimeout(() => { if (pendingDelete === p) commitPendingDelete() }, UNDO_MS)
   pendingDelete = p
-  hiddenTextIds.value = new Set(ids)
+  itemsStore.setHiddenTextIds(ids)
   undoToast.value = { message, label: t('notification.undo') }
 }
 
