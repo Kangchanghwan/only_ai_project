@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref, nextTick, defineComponent, h } from 'vue'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import i18n from '../i18n/index.js'
 import { PAIR_CONTEXT_KEY } from '../utils/pairContext'
 import DeviceListRow from './mobile/DeviceListRow.vue'
@@ -17,6 +17,8 @@ import { useLockState } from '../composables/useLockState'
 
 const dev = { socketId: 's1', identity: { adj: 0, animal: 1, suffix: 1 }, deviceLabel: 'mac', browser: 'Chrome' }
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
+// 4단계: App.vue 의 처리 코드는 composables/app/ 구간으로 옮겨져 있어 App.vue 와 구간 파일을 함께 본다
+const readApp = () => [read('../App.vue'), ...readdirSync(process.cwd() + '/src/composables/app').map((f) => read('../composables/app/' + f))].join('\n')
 
 describe('QA 1: 라이트 테마에서 선택 표시가 보인다 (테마 토큰)', () => {
   it('선택 바는 머리줄 표면 + 전경색 글자 + 2px 전경색 아래 줄 (흰색 고정 아님)', () => {
@@ -176,7 +178,7 @@ describe('QA 12: 잠금 키 만드는 중에 보내면 평문으로 나가지 �
     expect(await ready).toBe(false)
   })
   it('App의 텍스트·파일 보내기가 busy면 기다린다', () => {
-    const src = read('../App.vue')
+    const src = readApp()
     expect(src.match(/lockState\.whenLockReady/g)?.length).toBeGreaterThanOrEqual(2)
   })
 })
@@ -287,7 +289,7 @@ describe('썸네일: 읽혔어도 빈 이미지면 아이콘', () => {
 
 describe('전체 삭제·선택 삭제 확인 문구', () => {
   it('App이 잠긴 파일 수를 반영한다 (소스 확인)', () => {
-    const src = read('../App.vue')
+    const src = readApp()
     expect(src).toContain('mobile.confirmClearBodyLocked')
     expect(src).toContain('mobile.clearNothing')
     expect(src).toContain('mobile.clearDoneLocked')
