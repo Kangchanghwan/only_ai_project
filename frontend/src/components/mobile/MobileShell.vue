@@ -117,6 +117,28 @@ function measure() {
   if (keyboardOpen.value && (window.scrollY !== 0 || window.scrollX !== 0)) window.scrollTo(0, 0)
 }
 // 키보드가 열리면 목록의 맨 위(가장 새 항목)가 입력줄 바로 위에 보이게 하고, 닫히면 사용자가 보던 위치로 되돌린다
+// 아래로 스크롤해 둔 상태에서 맨 위에 새 항목이 들어오면 늘어난 높이만큼 scrollTop을 같이 올려 보던 줄이 움직이지 않게 한다
+let feedMo = null
+let lastTopEl = null
+let lastListH = 0
+function anchorOnTopInsert() {
+  const feed = feedEl.value
+  const list = feed?.querySelector('[data-testid="unified-list"]')
+  if (!list) { lastTopEl = null; return }
+  const top = list.firstElementChild
+  const h = list.offsetHeight
+  const inserted = lastTopEl && top && top !== lastTopEl && lastListH > 0 && h > lastListH
+  if (inserted && feed.scrollTop > 8) feed.scrollTop += h - lastListH
+  lastTopEl = top
+  lastListH = h
+}
+onMounted(() => {
+  if (typeof MutationObserver === 'undefined' || !feedEl.value) return
+  anchorOnTopInsert()
+  feedMo = new MutationObserver(anchorOnTopInsert)
+  feedMo.observe(feedEl.value, { childList: true, subtree: true })
+})
+onBeforeUnmount(() => feedMo?.disconnect())
 function scrollFeedToNewest() {
   const feed = feedEl.value
   if (!feed) return
@@ -179,7 +201,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="tab-fade flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
-      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
+      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>

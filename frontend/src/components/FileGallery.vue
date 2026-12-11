@@ -382,7 +382,7 @@ onUnmounted(() => {
           @click="$emit('clear-all-texts')"
         ><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>{{ t('text.clearAll') }}</button>
       </div>
-      <TransitionGroup name="card-land" @before-enter="onCardBeforeEnter">
+      <TransitionGroup name="card-land" :move-class="renderItems.length > 100 ? 'card-nomove' : 'card-move'" @before-enter="onCardBeforeEnter">
         <template v-for="item in renderItems">
           <TextItemRow
             v-if="item.kind === 'text'"
@@ -475,17 +475,20 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* 새 항목이 맨 위에 들어오면 기존 줄은 transform만으로 미끄러져 내려가고(FLIP, 200ms), 새 줄은 투명도로 나타난다 */
 .card-land-enter-active {
-  transition: transform 350ms cubic-bezier(.34, 1.56, .64, 1), opacity 350ms cubic-bezier(.34, 1.56, .64, 1);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
 }
-
 .card-land-enter-from {
   opacity: 0;
-  transform: translateY(24px) scale(0.85);
+  transform: translateY(-8px);
+}
+.card-move {
+  transition: transform 200ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-land-enter-active {
+  .card-land-enter-active, .card-move {
     transition: none;
   }
 }
