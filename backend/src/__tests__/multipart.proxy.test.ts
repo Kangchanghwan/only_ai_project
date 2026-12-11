@@ -154,4 +154,34 @@ describe('멀티파트 파트 프록시 업로드 (R2 직접 접속 차단망 �
     release();
     expect((await Promise.all(inflight)).every((r) => r.status === 200)).toBe(true);
   });
+
+  test('본문을 소비하지 않고 업로드가 실패해도 유휴 타이머가 uncaughtException을 만들지 않는다', async () => {
+    process.env.PROXY_PART_IDLE_MS_OVERRIDE = '150';
+    const uncaught: Error[] = [];
+    const onUncaught = (e: Error) => { uncaught.push(e); };
+    process.on('uncaughtException', onUncaught);
+    try {
+      const size = MB;
+      const c = await create(size);
+      spies.part.mockImplementation(async () => { throw new Error('ECONNRESET'); });
+      const q = { roomId: 'room-a', uploadId: c.uploadId, key: c.key, partNumber: 1, size };
+      const res = await put(q, Buffer.alloc(size));
+      expect(res.status).toBe(502);
+      expect((await readJson(res)).code).toBe('PROXY_PART_FAILED');
+      // 유휴 시간(150ms)을 충분히 넘겨 기다린다
+      await new Promise((r) => setTimeout(r, 500));
+      expect(uncaught).toEqual([]);
+
+      // 슬롯이 복구되어 이후 요청이 정상 처리된다 (동시 상한 6 초과 시 429)
+      spies.part.mockImplementation(async (_k, _i, _n, body: NodeJS.ReadableStream) => {
+        for await (const _ of body as Readable) { /* drain */ }
+        return '"e"';
+      });
+      const results = await Promise.all(Array.from({ length: 6 }, () => put(q, Buffer.alloc(size))));
+      expect(results.every((r) => r.status === 200)).toBe(true);
+    } finally {
+      process.off('uncaughtException', onUncaught);
+      delete process.env.PROXY_PART_IDLE_MS_OVERRIDE;
+    }
+  });
 });

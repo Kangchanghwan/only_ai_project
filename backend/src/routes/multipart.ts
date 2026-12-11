@@ -1,6 +1,6 @@
 import type { Express, Request, RequestHandler, Response } from 'express';
 import { randomBytes } from 'crypto';
-import { Transform } from 'stream';
+import { Transform, pipeline } from 'stream';
 import { getR2Service } from '../services/r2Service';
 import { rejectPrivateRoom } from '../middleware/rejectPrivateRoom';
 import { hasPrivateRoomPrefix } from '../utils/privateRoom';
@@ -61,6 +61,8 @@ export const PROXY_PART_MAX_CONCURRENT = 16;
 export const PROXY_PART_MAX_CONCURRENT_PER_IP = 6;
 /** 파트 본문이 이 시간 동안 한 바이트도 안 오면 끊는다 */
 export const PROXY_PART_IDLE_MS = 30_000;
+/** 테스트에서 PROXY_PART_IDLE_MS_OVERRIDE로 짧게 줄일 수 있다 (요청 시점에 읽음) */
+const proxyPartIdleMs = (): number => Number(process.env.PROXY_PART_IDLE_MS_OVERRIDE) || PROXY_PART_IDLE_MS;
 let proxyInFlight = 0;
 const proxyInFlightByIp = new Map<string, number>();
 export const resetProxyPartLimiter = (): void => { proxyInFlight = 0; proxyInFlightByIp.clear(); };
@@ -409,6 +411,9 @@ export function registerMultipartRoutes(
         next();
     }, partAuth, async (req: Request, res: Response) => {
         let counted: string | null = null;
+        let cleanup: (() => void) | undefined;
+        let received = 0;
+        let expectedBytes = 0;
         try {
             const ctx = resolveRecord(req, res, { requireSize: true }, variant);
             if (!ctx || !ctx.record) return;
@@ -419,6 +424,7 @@ export function registerMultipartRoutes(
                 return;
             }
             const expected = partLength(record.size, record.partSize, partNumber);
+            expectedBytes = expected;
             const header = req.headers['content-length'];
             const declared = typeof header === 'string' && /^\d+$/.test(header) ? Number(header) : NaN;
             if (!Number.isFinite(declared) || req.headers['transfer-encoding']) {
@@ -442,7 +448,6 @@ export function registerMultipartRoutes(
 
             // 받은 바이트가 선언 길이를 넘으면 끊는다 (Node가 이미 Content-Length로 제한하지만 방어적으로 한 번 더)
             // req에 'data' 리스너를 직접 달면 SDK가 읽기 전에 흘러가 버리므로 Transform으로 세면서 넘긴다
-            let received = 0;
             const counter = new Transform({
                 transform(chunk: Buffer, _enc, cb) {
                     received += chunk.length;
@@ -450,21 +455,21 @@ export function registerMultipartRoutes(
                     cb(null, chunk);
                 },
             });
+            // 에러는 uploadPartStream의 reject(→ catch)로 전달된다. 리스너가 없으면 uncaughtException이 되므로 항상 하나 둔다
+            counter.on('error', () => {});
             // 느린 연결이 프록시 슬롯을 오래 붙잡지 못하게: 데이터가 PROXY_PART_IDLE_MS 동안 안 오면 끊는다
             let idle: NodeJS.Timeout | undefined;
+            const stop = (e: Error) => { if (!counter.destroyed) counter.destroy(e); if (!req.destroyed) req.destroy(); };
             const kick = () => {
                 if (idle) clearTimeout(idle);
-                idle = setTimeout(() => {
-                    const e = new Error('파트 본문 수신이 멈췄습니다');
-                    req.destroy(e); counter.destroy(e);
-                }, PROXY_PART_IDLE_MS);
+                idle = setTimeout(() => stop(new Error('파트 본문 수신이 멈췄습니다')), proxyPartIdleMs());
             };
+            cleanup = () => { if (idle) clearTimeout(idle); idle = undefined; req.off('data', kick); };
             kick();
             req.on('data', kick);
-            req.on('error', (e) => counter.destroy(e));
             // 클라이언트가 중간에 끊으면(에러 없이 close) 업로드도 멈춘다
-            req.on('close', () => { if (idle) clearTimeout(idle); if (!req.complete) counter.destroy(new Error('클라이언트 연결 종료')); });
-            req.pipe(counter);
+            req.on('close', () => { cleanup?.(); if (!req.complete) stop(new Error('클라이언트 연결 종료')); });
+            pipeline(req, counter, () => { /* 에러는 counter 'error' → uploadPartStream reject로 처리 */ });
             const etag = await getR2Service().uploadPartStream(ctx.key, ctx.uploadId, partNumber, counter, expected, ...bucketArg(variant));
             res.json({ etag, partNumber });
         } catch (error) {
@@ -472,9 +477,12 @@ export function registerMultipartRoutes(
                 if (!res.headersSent) fail(res, 404, '업로드 정보를 찾을 수 없습니다', 'UPLOAD_NOT_FOUND');
                 return;
             }
-            logger.error('[API] 파트 프록시 업로드 오류:', error);
+            logger.error(`[API] 파트 프록시 업로드 오류 (받음 ${received}/${expectedBytes} bytes):`, error);
             if (!res.headersSent) res.status(502).json({ error: '파트 업로드 실패', code: 'PROXY_PART_FAILED' });
+            // 본문을 다 못 받았으면 응답을 보낸 뒤 연결을 정리한다
+            if (!req.complete) res.once('finish', () => { if (!req.destroyed) req.destroy(); });
         } finally {
+            cleanup?.();
             if (counted !== null) {
                 proxyInFlight--;
                 const left = (proxyInFlightByIp.get(counted) ?? 1) - 1;
