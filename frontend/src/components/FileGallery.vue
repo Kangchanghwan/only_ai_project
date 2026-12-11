@@ -253,34 +253,26 @@ function handleKeydown(event) {
 const injectedSel = inject(MOBILE_SELECT_KEY, null)
 const mSel = injectedSel || { mode: ref(false), barEl: ref(null) }
 const selecting = computed(() => !!props.mobile && mSel.mode.value)
-let pushedHistory = false
 let deleteWatch = false
 let deleteTimer = null
 function enterSelection(file, ev) {
   if (!props.mobile || !mSel) return
   if (!mSel.mode.value) {
     mSel.mode.value = true
-    try { history.pushState(history.state, ''); pushedHistory = true } catch { pushedHistory = false }
   }
   if (file && selectableFiles.value.some((f) => fileKey(f) === fileKey(file)) && (!selectedFiles.value.has(fileKey(file)) || (ev && ev.shiftKey))) toggleFileSelection(file, ev)
 }
 function exitSelection() {
   if (mSel) mSel.mode.value = false
 }
-function onPop() {
-  if (!selecting.value) return
-  pushedHistory = false
-  exitSelection()
-}
 watch(selecting, (on) => {
   if (on) return
   selectedFiles.value = new Set()
   deleteWatch = false
   clearTimeout(deleteTimer)
-  if (pushedHistory) { pushedHistory = false; window.removeEventListener('popstate', onPop); history.back(); return }
 })
-watch(selecting, (on) => { if (on) window.addEventListener('popstate', onPop) }, { immediate: true })
-useEscapeClose(() => selecting.value, exitSelection)
+// 선택 모드는 오버레이 스택의 맨 아래층(modal 아님): 뒤로 가기·Esc 는 위에 열린 시트를 먼저 닫는다
+useEscapeClose(() => selecting.value, exitSelection, { modal: false })
 watch(() => props.files.length, (n, o) => {
   if (!selecting.value) return
   if (n === 0 || (deleteWatch && n < o)) exitSelection()
@@ -298,7 +290,6 @@ function downloadSelectedMobile() { if (selectedCount.value > 0) { emit('downloa
 useEventListener(document, 'keydown', handleKeydown)
 
 onUnmounted(() => {
-  window.removeEventListener('popstate', onPop)
   if (selecting.value) exitSelection()
   clearTimeout(deleteTimer)
 })

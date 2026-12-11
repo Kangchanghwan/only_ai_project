@@ -200,6 +200,8 @@ describe('FileEditSheet', () => {
     conf.mockReturnValue(true)
     await wrapper.get('[data-testid=edit-close]').trigger('click')
     expect(wrapper.emitted('close')).toHaveLength(1)
+    // 부모가 시트를 치우면(unmount) 오버레이 스택이 history 한 칸을 되돌린다
+    wrapper.unmount(); await Promise.resolve()
     expect(back).toHaveBeenCalled()
   })
   it('깨끗하면 confirm 없이 닫힌다', async () => {

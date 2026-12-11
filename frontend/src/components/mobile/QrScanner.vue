@@ -4,9 +4,11 @@
  * 없으면(또는 카메라를 못 쓰면) 폰 기본 카메라 앱으로 찍어 달라고 안내한다.
  */
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useOverlay } from '../../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const emit = defineEmits(['close', 'result'])
+useOverlay('qr-scanner', { open: () => true, onClose: () => emit('close'), esc: false }) // 마운트된 동안 열림
 const video = ref(null)
 const problem = ref('') // '' | 'unsupported' | 'denied'
 let stream = null

@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { useScopeAccent } from '../composables/useScopeAccent'
 import { scopeForPrivateRoom } from '../composables/useShareScope'
@@ -32,6 +33,7 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['confirm', 'cancel'])
+useOverlay('share-confirm', { open: () => props.isOpen, onClose: () => emit('cancel'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const { t } = useI18n()
 

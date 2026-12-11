@@ -4,6 +4,7 @@
  * 열 때마다 새 초대 입장권이 들어 있는 QR이다. 좁은 화면은 하단 시트, 넓은 화면은 가운데 대화상자. Esc = 닫기.
  */
 import { ref, watch, nextTick } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
 import PictureCodeShow from './PictureCodeShow.vue'
@@ -18,6 +19,7 @@ const props = defineProps({
   codeState: { type: Object, default: null }
 })
 const emit = defineEmits(['close', 'copy', 'tab', 'code-renew', 'code-decide', 'copy-command'])
+useOverlay('group-invite', { open: () => !!props.sheet, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 const TABS = ['picture', 'qr', 'link', 'terminal']
 const tabLabel = (k) => (k === 'picture' ? t('code.tabPicture') : k === 'qr' ? t('code.tabQr') : k === 'link' ? t('code.tabLink') : t('code.tabTerminal'))
 const isCodeTab = (k) => k === 'picture' || k === 'terminal'

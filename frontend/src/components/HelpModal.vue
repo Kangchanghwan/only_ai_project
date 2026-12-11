@@ -5,6 +5,7 @@
  * 애플리케이션의 주요 기능과 사용 방법을 설명하는 모달 컴포넌트
  */
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { FEEDBACK_FORM_URL } from '../constants/feedback.js'
@@ -23,6 +24,7 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close'])
+useOverlay('help', { open: () => props.isOpen, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const dialogRef = ref(null)
 const closeBtnRef = ref(null)

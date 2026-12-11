@@ -6,6 +6,7 @@
  * 한 번에 하나만 보여 준다(대기열은 부모가 첫 요청만 내려준다). 첫 포커스는 "거절", Esc = 거절.
  */
 import { ref, watch, nextTick, computed } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import PairSasTiles from './PairSasTiles.vue'
 import PairPeerAvatar from './PairPeerAvatar.vue'
@@ -21,6 +22,7 @@ const props = defineProps({
   announcement: { type: String, default: '' }
 })
 const emit = defineEmits(['respond', 'cancel'])
+useOverlay('pair-request', { open: () => !!props.session, onClose: () => emit('cancel'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const root = ref(null)
 const declineBtn = ref(null)

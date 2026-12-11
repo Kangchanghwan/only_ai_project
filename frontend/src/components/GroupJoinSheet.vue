@@ -4,6 +4,7 @@
  * 첫 포커스는 "취소", Esc = 취소.
  */
 import { ref, watch, nextTick } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
 
@@ -13,6 +14,7 @@ const props = defineProps({
   sheet: { type: Object, default: null }
 })
 const emit = defineEmits(['confirm', 'cancel'])
+useOverlay('group-join', { open: () => !!props.sheet, onClose: () => emit('cancel'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const root = ref(null)
 const cancelBtn = ref(null)

@@ -27,13 +27,12 @@ describe('기준선: DevicesSheet', () => {
     expect(w.find('[data-testid="devices-sheet"]').exists()).toBe(false)
     w.unmount()
   })
-  it('현재 상태: popstate(뒤로 가기)를 처리하지 않는다 → 2단계 목표: 뒤로 가기로 닫기', () => {
+  it('2단계: 뒤로 가기(popstate)로 close 를 낸다', () => {
     const w = mount(DevicesSheet, { props: { open: true, devices: [], me: null }, global: gl, attachTo: document.body })
     pop()
-    expect(w.emitted('close')).toBeUndefined()
+    expect(w.emitted('close')).toHaveLength(1)
     w.unmount()
   })
-  it.todo('2단계 목표: DevicesSheet 가 뒤로 가기(popstate)로 닫힌다')
 })
 
 describe('기준선: ConfirmSheet', () => {
@@ -47,30 +46,34 @@ describe('기준선: ConfirmSheet', () => {
     expect(w.emitted('cancel')).toHaveLength(2)
     w.unmount()
   })
-  it('현재 상태: popstate 처리 없음', () => {
+  it('2단계: 뒤로 가기(popstate)는 cancel 이다', () => {
     const w = mount(ConfirmSheet, { props: { open: true, title: 'T', body: 'B' }, global: gl, attachTo: document.body })
     pop()
-    expect(w.emitted('cancel')).toBeUndefined()
+    expect(w.emitted('cancel')).toHaveLength(1)
     w.unmount()
   })
 })
 
 describe('기준선: 파일 목록 ⋯ 시트 / 방 바꾸기 시트', () => {
-  it('⋯ 시트: 눌러서 열고 Esc 로 닫힌다, popstate 로는 닫히지 않는다(현재)', async () => {
+  it('⋯ 시트: 눌러서 열고 popstate(2단계)와 Esc 로 닫힌다', async () => {
     const w = mount(FileListHeader, { props: { count: 2 }, global: gl, attachTo: document.body })
     await w.get('[data-testid="file-more"]').trigger('click')
     expect(w.find('[data-testid="file-more-sheet"]').exists()).toBe(true)
     pop(); await w.vm.$nextTick()
+    expect(w.find('[data-testid="file-more-sheet"]').exists()).toBe(false)
+    await w.get('[data-testid="file-more"]').trigger('click')
     expect(w.find('[data-testid="file-more-sheet"]').exists()).toBe(true)
     esc(); await w.vm.$nextTick()
     expect(w.find('[data-testid="file-more-sheet"]').exists()).toBe(false)
     w.unmount()
   })
-  it('방 바꾸기 시트: 헤더 탭으로 열고 Esc 로 닫힌다, popstate 로는 닫히지 않는다(현재)', async () => {
+  it('방 바꾸기 시트: 헤더 탭으로 열고 popstate(2단계)와 Esc 로 닫힌다', async () => {
     const w = mount(MobileShell, { global: gl, attachTo: document.body })
     await w.get('[data-testid="room-bar-switch"]').trigger('click')
     expect(w.find('[data-testid="room-switcher"]').exists()).toBe(true)
     pop(); await w.vm.$nextTick()
+    expect(w.find('[data-testid="room-switcher"]').exists()).toBe(false)
+    await w.get('[data-testid="room-bar-switch"]').trigger('click')
     expect(w.find('[data-testid="room-switcher"]').exists()).toBe(true)
     esc(); await w.vm.$nextTick()
     expect(w.find('[data-testid="room-switcher"]').exists()).toBe(false)

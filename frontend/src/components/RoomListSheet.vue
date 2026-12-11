@@ -4,6 +4,7 @@
  * 오래 비어 있는 방 정리, 맨 아래 '새 방 만들기'. 나가기는 확인을 한 번 거친다.
  */
 import { ref, computed, watch, nextTick } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
 import RoomAvatars from './RoomAvatars.vue'
@@ -16,6 +17,7 @@ const props = defineProps({
   rooms: { type: Array, default: () => [] }
 })
 const emit = defineEmits(['close', 'select', 'rename', 'leave', 'create'])
+useOverlay('room-list', { open: () => props.open, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const root = ref(null)
 const closeBtn = ref(null)

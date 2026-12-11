@@ -1,12 +1,14 @@
 <script setup>
 /** 전체 공유로 처음 보내기 전 확인. 공개 범위에만 동의하며 개별 기기 수신 선택이 아니다. */
 import { watch, ref, nextTick, computed } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { useLockState, MIN_LOCK_PASSWORD } from '../composables/useLockState'
 
 const { t } = useI18n()
 const props = defineProps({ isOpen: { type: Boolean, default: false } })
 const emit = defineEmits(['confirm', 'cancel'])
+useOverlay('public-share', { open: () => props.isOpen, onClose: () => emit('cancel'), esc: false }) // 마운트된 동안 열림
 const cancelBtn = ref(null)
 const lockState = useLockState()
 

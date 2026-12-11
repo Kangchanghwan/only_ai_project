@@ -1,4 +1,4 @@
-// 구조 정리 전 기준선: 뒤로 가기(popstate)로 닫히는 것은 FileEditSheet 와 FileGallery 선택 모드뿐이다(현재 동작).
+// 기준선(2단계에서 갱신): 뒤로 가기(popstate)는 오버레이 스택(stores/overlay.js)이 처리한다. FileEditSheet 와 선택 모드의 동작은 그대로.
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref, provide, defineComponent, h } from 'vue'
@@ -20,7 +20,7 @@ describe('기준선: FileEditSheet 뒤로 가기', () => {
       global: { plugins: [i18n] }, attachTo: document.body
     })
     await flushPromises()
-    expect(push).toHaveBeenCalledWith({ cbEditSheet: 1 }, '', expect.any(String))
+    expect(push).toHaveBeenCalledWith(expect.objectContaining({ __overlay: 1 }), '', expect.any(String)) // 2단계: 오버레이 스택이 쌓는 칸
     pop()
     expect(w.emitted('close')).toHaveLength(1)
     w.unmount()

@@ -4,6 +4,7 @@
  * 코드를 직접 입력했으므로 승인되면 확인 시트 없이 바로 들어간다(부모가 처리). Esc = 닫기.
  */
 import { ref, watch, nextTick } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import PictureCodeEnter from './PictureCodeEnter.vue'
 import { trapTab } from '../utils/focusTrap'
@@ -16,6 +17,7 @@ const props = defineProps({
   retryAfterSec: { type: Number, default: 0 }
 })
 const emit = defineEmits(['close', 'submit', 'cancel'])
+useOverlay('picture-code-enter', { open: () => props.open, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const root = ref(null)
 const closeBtn = ref(null)

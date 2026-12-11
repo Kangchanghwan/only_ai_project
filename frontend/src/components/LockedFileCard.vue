@@ -14,6 +14,7 @@ import { useLongPress } from '../composables/useLongPress'
  * 미리보기·썸네일은 없다.
  */
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { formatFileSize, formatUploadTime } from '../utils/fileUtils'
 import SenderLabel from './SenderLabel.vue'
@@ -98,6 +99,9 @@ const lockedOut = ref(false)
 const revealing = ref('') // 이름 복원 애니메이션 중 표시 문자열
 const isPasswordSheetOpen = ref(false)
 const isActionsSheetOpen = ref(false)
+// 비밀번호 시트·더보기 시트: 뒤로 가기는 맨 위 시트 하나만 닫는다
+useOverlay('locked-password', { open: () => isPasswordSheetOpen.value, onClose: () => closePasswordSheet(), esc: false })
+useOverlay('locked-actions', { open: () => isActionsSheetOpen.value, onClose: () => closeActionsSheet(), esc: false })
 const passwordInput = ref(null)
 let revealTimer = null
 

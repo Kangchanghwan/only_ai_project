@@ -3,6 +3,7 @@
  * "＋ 방" 선택 시트: 새 방 만들기 / 그림으로 들어가기. 좁은 화면은 하단 시트, 넓은 화면은 가운데 대화상자. Esc = 닫기.
  */
 import { ref, watch, nextTick } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
 import { sanitizeRoomName, ROOM_NAME_MAX } from '../utils/groupInvite'
@@ -12,6 +13,7 @@ const props = defineProps({
   open: { type: Boolean, default: false }
 })
 const emit = defineEmits(['close', 'create', 'enter'])
+useOverlay('room-add', { open: () => props.open, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const root = ref(null)
 const createBtn = ref(null)

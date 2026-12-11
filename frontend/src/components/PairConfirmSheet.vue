@@ -4,6 +4,7 @@
  * 그림 아래에는 글자를 두지 않는다. 대체 텍스트는 이모지 문자 자체.
  */
 import { ref, watch, nextTick, computed } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import PairSasTiles from './PairSasTiles.vue'
 import PairPeerAvatar from './PairPeerAvatar.vue'
@@ -18,6 +19,7 @@ const props = defineProps({
   me: { type: Object, default: null }
 })
 const emit = defineEmits(['confirm', 'cancel'])
+useOverlay('pair-confirm', { open: () => !!props.session, onClose: () => emit('cancel'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const root = ref(null)
 const diffBtn = ref(null)

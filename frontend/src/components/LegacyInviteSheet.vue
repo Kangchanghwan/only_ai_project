@@ -4,6 +4,7 @@
  * 이런 방은 초대할 수 없으므로 "새 방 만들기"로 안내한다. Esc = 닫기.
  */
 import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
 import WakeQrPanel from './WakeQrPanel.vue'
@@ -20,6 +21,7 @@ const props = defineProps({
   mineQrUrl: { type: String, default: '' }
 })
 const emit = defineEmits(['close', 'create', 'mine-shown', 'arrived'])
+useOverlay('legacy-invite', { open: () => !!props.sheet, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 // 연결 중은 잠깐 지나가는 경우가 많아 3초 넘게 이어질 때만 보인다
 const connectingLong = ref(false)

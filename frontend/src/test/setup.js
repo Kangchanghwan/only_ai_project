@@ -18,3 +18,10 @@ if (typeof globalThis.localStorage === 'undefined') {
 // 기존 테스트는 한국어 문구를 기준으로 작성되어 있으므로 기본 UI 언어를 ko로 고정한다.
 // (i18n/index.js가 저장된 'user-locale'을 최우선으로 사용한다. 다른 언어 검증은 각 테스트에서 locale을 바꾼다.)
 globalThis.localStorage.setItem('user-locale', 'ko')
+
+// 오버레이 스택(Pinia 저장소)은 테스트마다 새로 만들고, 끝나면 popstate 리스너·스택을 비운다.
+import { beforeEach, afterEach } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
+import { useOverlayStore } from '../stores/overlay'
+beforeEach(() => { setActivePinia(createPinia()) })
+afterEach(() => { try { useOverlayStore().reset() } catch { /* 저장소를 못 만드는 환경 */ } })

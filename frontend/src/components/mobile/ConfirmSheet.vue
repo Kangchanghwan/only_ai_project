@@ -1,6 +1,7 @@
 <script setup>
 /** 모바일 확인 시트(window.confirm 대체): 제목 + 설명 + [취소] [확인] */
 import { watch, onBeforeUnmount } from 'vue'
+import { useOverlay } from '../../composables/useOverlay'
 import { useEventListener } from '@vueuse/core'
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -10,6 +11,7 @@ const props = defineProps({
   cancelLabel: { type: String, default: '' }
 })
 const emit = defineEmits(['ok', 'cancel'])
+useOverlay('confirm', { open: () => props.open, onClose: () => emit('cancel'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 // Esc는 가장 위 층인 이 창만 닫는다: window 캡처 단계에서 먼저 받아 아래 층(선택 모드 등)으로 전달하지 않는다
 const onKey = (e) => {
   if (e.key !== 'Escape') return

@@ -4,6 +4,7 @@
  * Esc 닫기, Tab 포커스 가두기, 첫 포커스는 "닫기".
  */
 import { ref, watch, nextTick, computed } from 'vue'
+import { useOverlay } from '../composables/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
 import { isIPad } from '../composables/usePWAInstall'
@@ -13,6 +14,7 @@ const props = defineProps({
   isOpen: { type: Boolean, default: false }
 })
 const emit = defineEmits(['close'])
+useOverlay('install-guide', { open: () => props.isOpen, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
 const root = ref(null)
 const closeBtn = ref(null)

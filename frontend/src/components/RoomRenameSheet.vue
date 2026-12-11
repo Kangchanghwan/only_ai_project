@@ -4,6 +4,7 @@
  * 좁은 화면은 하단 시트, 넓은 화면은 가운데 대화상자. Esc = 닫기.
  */
 import { ref, watch, nextTick, computed } from 'vue'
+import BaseSheet from './common/BaseSheet.vue'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../utils/focusTrap'
 import { sanitizeRoomName, ROOM_NAME_MAX } from '../utils/groupInvite'
@@ -45,8 +46,7 @@ function onKeydown(event) {
 </script>
 
 <template>
-  <Teleport to="body">
-    <div v-if="open" class="fixed inset-0 z-[80] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" data-testid="room-rename-sheet" @click.self="emit('close')">
+  <BaseSheet :open="open" overlay-id="room-rename" backdrop-class="fixed inset-0 z-[80] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" data-testid="room-rename-sheet" @close="emit('close')">
       <form
         ref="root"
         role="dialog"
@@ -74,6 +74,5 @@ function onKeydown(event) {
           <button type="submit" :disabled="!canSave" class="min-h-[44px] px-4 rounded-none bg-scope-private text-on-accent text-sm font-extrabold disabled:opacity-50" data-testid="room-rename-save">{{ t('roomList.save') }}</button>
         </div>
       </form>
-    </div>
-  </Teleport>
+  </BaseSheet>
 </template>

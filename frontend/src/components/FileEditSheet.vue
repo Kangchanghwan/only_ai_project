@@ -8,6 +8,7 @@
  */
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useOverlay } from '../composables/useOverlay'
 import { useTheme } from '../composables/useTheme'
 import { editorKindOf, mediaToolOf, markMediaEditSeen, extOf, baseNameOf, savedName, storedNameOf } from '../utils/editTarget'
 import { createEditorClient } from '../services/editorClient'
@@ -88,8 +89,6 @@ const frameEl = ref(null)
 
 let client = null
 let msgTimer = null
-let pushed = false
-let skipConfirm = false
 let unsubs = []
 
 const setMsg = (m) => { barMsg.value = m; clearTimeout(msgTimer); if (m && !/…$/.test(m)) msgTimer = setTimeout(() => { barMsg.value = '' }, 6000) }
@@ -339,23 +338,18 @@ async function downloadAs(format) {
 const confirmLeave = () => !dirty.value || window.confirm(s.value.confirm)
 function requestClose() {
   if (!confirmLeave()) return
-  skipConfirm = true
-  if (pushed) history.back()
-  else finish()
+  finish()
 }
-function onPop() {
-  if (!skipConfirm && !confirmLeave()) {
-    history.pushState({ cbEditSheet: 1 }, '', location.href) // 취소: 시트에 머문다
-    return
-  }
-  pushed = false
+// 뒤로 가기: 오버레이 스택이 맨 위일 때 부른다. 변경이 있어 사용자가 취소하면 false 로 닫기를 거부해 시트에 머문다
+function onBack() {
+  if (!confirmLeave()) return false
   finish()
 }
 function finish() {
-  skipConfirm = false
   metrics.close(dirty.value)
   emit('close')
 }
+useOverlay('file-edit', { open: () => true, onClose: requestClose, onBack, esc: false })
 function onKey(e) {
   if (e.key !== 'Escape') return
   if (menuOpen.value) menuOpen.value = false
@@ -363,16 +357,12 @@ function onKey(e) {
 }
 
 onMounted(() => {
-  history.pushState({ cbEditSheet: 1 }, '', location.href) // 주소는 그대로, 뒤로 가기는 시트만 닫는다
-  pushed = true
-  window.addEventListener('popstate', onPop)
   document.addEventListener('keydown', onKey)
   metrics.open()
   if (tooBig) metrics.fail('too_large', 'SIZE')
   else setup()
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('popstate', onPop)
   document.removeEventListener('keydown', onKey)
   clearTimeout(msgTimer)
   unsubs.forEach((u) => u())
