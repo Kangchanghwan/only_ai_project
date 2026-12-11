@@ -20,6 +20,9 @@ export const useOverlayStore = defineStore('overlay', () => {
   let pendingBack = 0 // 코드로 history.back() 을 부른 횟수 (그 popstate 는 무시한다)
   let pendingTimer = null
   let listening = false
+  let entries = 0 // 우리가 쌓은 칸 중 아직 남은 수
+  let toRemove = 0 // 이번 틱에 코드로 닫은 수 (모아서 한 번에 치운다)
+  let flushing = false
 
   const topId = computed(() => stack.value[stack.value.length - 1]?.id || null)
   const modalCount = computed(() => stack.value.filter((o) => o.modal).length)
@@ -35,13 +38,26 @@ export const useOverlayStore = defineStore('overlay', () => {
     } catch { /* history 를 못 쓰는 환경 */ }
   }
   function pushEntry() {
+    entries++
     try { history.pushState({ ...(history.state && typeof history.state === 'object' ? history.state : {}), [MARK]: 1 }, '', location.href) } catch { /* history 를 못 쓰는 환경 */ }
   }
   function backEntry() {
-    pendingBack++
+    toRemove++
+    if (flushing) return
+    flushing = true
+    queueMicrotask(flushBack)
+  }
+  // 같은 틱에 여러 개를 코드로 닫으면 history.go(-n) 한 번으로 치운다. n 은 실제 남은 칸 수를 넘지 않는다
+  function flushBack() {
+    flushing = false
+    const n = Math.min(toRemove, entries)
+    toRemove = 0
+    if (n <= 0) return
+    entries -= n
+    pendingBack++ // go(-n) 은 popstate 한 번
     clearTimeout(pendingTimer)
-    pendingTimer = setTimeout(() => { pendingBack = 0 }, PENDING_MS) // popstate 가 끝내 안 오는 환경 대비
-    try { history.back() } catch { pendingBack = Math.max(0, pendingBack - 1) }
+    pendingTimer = setTimeout(() => { pendingBack = 0 }, PENDING_MS)
+    try { if (n === 1) history.back(); else history.go(-n) } catch { pendingBack = Math.max(0, pendingBack - 1) }
   }
   function syncBody() {
     if (typeof document === 'undefined') return
@@ -52,6 +68,7 @@ export const useOverlayStore = defineStore('overlay', () => {
     if (pendingBack > 0) { pendingBack--; if (pendingBack === 0) clearTimeout(pendingTimer); return }
     const top = stack.value[stack.value.length - 1]
     if (!top) return
+    entries = Math.max(0, entries - 1)
     // 먼저 스택에서 빼 둔다: onBack 이 부모의 상태를 바꿔 컴포넌트의 watch 가 remove 를 부르더라도 칸을 또 치우지 않게
     stack.value = stack.value.filter((o) => o !== top)
     syncBody()
@@ -93,6 +110,8 @@ export const useOverlayStore = defineStore('overlay', () => {
     listening = false
     stack.value = []
     pendingBack = 0
+    entries = 0
+    toRemove = 0
     clearTimeout(pendingTimer)
     syncBody()
   }
