@@ -57,7 +57,7 @@ function copy() { groupRooms?.copyUrl?.(url.value) }
 </script>
 
 <template>
-  <section class="flex flex-col items-center text-center rounded-none border p-6" :class="accent === 'ip' ? 'border-primary bg-primary/10' : 'border-scope-private bg-scope-private/10'" data-testid="invite-panel" :data-accent="accent">
+  <section class="flex flex-col items-center text-center rounded-none border p-6" :class="accent === 'ip' ? 'border-ink bg-surface' : 'border-scope-private bg-scope-private/10'" data-testid="invite-panel" :data-accent="accent">
     <h2 class="m-0 text-base font-extrabold text-ink" data-testid="invite-panel-title">{{ t('group.panelTitle') }}</h2>
     <div class="mt-4 w-[220px] h-[220px] bg-white border border-border flex items-center justify-center">
       <img v-if="qr" :src="qr" width="220" height="220" alt="QR" class="w-full h-full" data-testid="invite-panel-qr" />

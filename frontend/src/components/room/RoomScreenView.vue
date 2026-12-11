@@ -425,7 +425,7 @@ function mobileInviteQr() {
 
     <div class="page-shell px-4 sm:px-6">
       <!-- 방 + 기기 줄: 어느 방인지, 누가 있는지 한 줄에 -->
-      <div class="bleed-line-b relative flex items-stretch border-b border-border mb-3" data-testid="room-row">
+      <div class="bleed-line-b room-row-sticky relative flex items-stretch border-b border-border mb-3 sm:sticky sm:top-0 sm:z-20" data-testid="room-row">
         <ShareScopeTabs
           :scope="scope"
           :private-rooms="privateRooms"
@@ -462,27 +462,31 @@ function mobileInviteQr() {
         </button>
       </div>
       <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" :reroll-available-at="rerollAvailableAt" :other-network="scope === 'ip' ? otherNetworkDevices : []" :other-more="otherNetworkMore" @reroll="$emit('reroll-identity')" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
-      <div class="mb-3 flex items-center justify-between gap-3">
-        <p class="m-0 text-xs text-text-secondary min-w-0" data-testid="room-who-line" dir="auto">{{ scope === 'ip' ? t('mobile.descIp') : scope === 'global' ? t('mobile.descGlobal') : t('mobile.descPrivate') }}</p>
-        <button
-          v-if="scope === 'ip' || scope === 'global'"
-          type="button"
-          class="hidden sm:inline-flex items-center justify-center shrink-0 min-h-[44px] px-4 rounded-none bg-surface border text-sm font-semibold"
-          :class="scope === 'global' ? 'border-scope-global text-scope-global' : 'border-primary text-primary'"
-          data-testid="scope-open-phone"
-          @click="openPhoneSheet"
-        >{{ scope === 'global' ? t('globalQr.open') : t('group.inviteShort') }}</button>
+      <!-- 방 탭만 한 줄 안내. 같은 네트워크·전체 공유는 아래 안내 상자 -->
+      <p v-if="scope !== 'ip' && scope !== 'global'" class="m-0 mb-3 text-xs text-text-secondary min-w-0" data-testid="room-who-line" dir="auto">{{ t('mobile.descPrivate') }}</p>
+
+      <!-- 같은 네트워크 안내 상자: 전체 공유 경고와 같은 구조, 오른쪽에 초대 -->
+      <div
+        v-if="scope === 'ip'"
+        class="mb-4 flex items-center gap-3 rounded-none border border-ink bg-ink/5 p-3 text-sm text-text-primary"
+        role="note"
+        dir="auto"
+        data-testid="ip-notice-box"
+      >
+        <span class="flex-1 min-w-0">{{ t('mobile.descIp') }}</span>
+        <button type="button" class="shrink-0 min-h-[44px] px-4 rounded-none bg-surface border border-primary text-primary text-sm font-semibold" data-testid="scope-open-phone" @click="openPhoneSheet">{{ t('group.inviteShort') }}</button>
       </div>
 
       <!-- 전체 공유 경고: 항상 상단에 분명하게 -->
       <div
         v-if="scope === 'global'"
-        class="global-warning mb-4 rounded-none border border-scope-global bg-scope-global/10 p-3 text-sm text-text-primary"
+        class="global-warning mb-4 flex items-center gap-3 rounded-none border border-scope-global bg-scope-global/10 p-3 text-sm text-text-primary"
         role="note"
         dir="auto"
         data-testid="global-warning"
       >
-        {{ t('identity.globalWarning', { lock: t('lock.chipStart') }) }}
+        <span class="flex-1 min-w-0">{{ t('identity.globalWarning', { lock: t('lock.chipStart') }) }}</span>
+        <button type="button" class="shrink-0 min-h-[44px] px-4 rounded-none bg-surface border border-scope-global text-scope-global text-sm font-semibold" data-testid="scope-open-phone" @click="openPhoneSheet">{{ t('globalQr.open') }}</button>
       </div>
 
       <!-- 1:1 안내 띠: 전체 공유 경고와 같은 자리 -->

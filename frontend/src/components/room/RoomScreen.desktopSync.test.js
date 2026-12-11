@@ -54,8 +54,12 @@ describe('데스크톱: 방 메뉴와 설명', () => {
     expect(mk({ pairEnabled: false }).find('[data-testid="room-add-button"]').exists()).toBe(false)
   })
   it('누가 볼 수 있는지 한 줄 설명', () => {
-    expect(mk().get('[data-testid="room-who-line"]').text()).toMatch(/와이파이/)
-    expect(mk({ scope: 'global' }).get('[data-testid="room-who-line"]').text()).toMatch(/누구나|공개|볼 수 있/)
+    const ip = mk()
+    expect(ip.find('[data-testid="room-who-line"]').exists()).toBe(false) // 한 줄 설명은 안내 상자로 바뀌었다
+    expect(ip.get('[data-testid="ip-notice-box"]').text()).toMatch(/와이파이/)
+    const gl = mk({ scope: 'global' })
+    expect(gl.find('[data-testid="room-who-line"]').exists()).toBe(false)
+    expect(gl.get('[data-testid="global-warning"]').text()).toMatch(/모두|누구나|공개|볼 수 있/)
   })
 })
 
@@ -68,5 +72,24 @@ describe('Shift+클릭 범위 선택', () => {
     await rows()[2].trigger('click', { shiftKey: true })
     expect(w.findAll('[data-selected="true"]')).toHaveLength(3)
     w.unmount()
+  })
+})
+
+describe('PC 안내 상자 · 탭 줄 고정', () => {
+  it('같은 네트워크 상자: 네이비 테두리·bg-ink/5·"+ 초대"(흰 바탕 코랄 테두리), 전체 공유 상자는 flex + "휴대폰에서 열기"(sage 테두리)', () => {
+    const ip = mk().get('[data-testid="ip-notice-box"]')
+    expect(ip.classes()).toEqual(expect.arrayContaining(['flex', 'items-center', 'gap-3', 'border', 'border-ink', 'bg-ink/5', 'rounded-none', 'p-3', 'text-sm', 'mb-4']))
+    const b = ip.get('[data-testid="scope-open-phone"]')
+    expect(b.text()).toBe('+ 초대')
+    expect(b.classes()).toEqual(expect.arrayContaining(['bg-surface', 'border', 'border-primary', 'text-primary', 'min-h-[44px]', 'rounded-none']))
+    const g = mk({ scope: 'global' }).get('[data-testid="global-warning"]')
+    expect(g.classes()).toEqual(expect.arrayContaining(['flex', 'items-center', 'gap-3']))
+    const gb = g.get('[data-testid="scope-open-phone"]')
+    expect(gb.text()).toBe('휴대폰에서 열기')
+    expect(gb.classes()).toEqual(expect.arrayContaining(['bg-surface', 'border-scope-global', 'text-scope-global', 'min-h-[44px]']))
+  })
+  it('방 탭 줄은 PC에서 sticky(top-0, 시트·메뉴보다 아래 z-20)이고 배경용 클래스를 갖는다', () => {
+    const row = mk().get('[data-testid="room-row"]')
+    expect(row.classes()).toEqual(expect.arrayContaining(['sm:sticky', 'sm:top-0', 'sm:z-20', 'room-row-sticky']))
   })
 })

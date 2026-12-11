@@ -90,7 +90,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-surface border-b border-border mb-4">
+  <header class="max-sm:sticky max-sm:top-0 z-40 bg-surface border-b border-border mb-4">
    <div class="mx-auto w-full max-w-[880px] box-border px-4 sm:px-6 py-2 flex justify-between items-center flex-nowrap gap-x-2 sm:gap-x-4">
     <div class="flex items-center gap-2 sm:gap-3 text-2xl min-w-0">
       <img src="/favicon.svg" alt="" aria-hidden="true" width="36" height="36" class="hidden min-[360px]:inline-block w-8 h-8 sm:w-9 sm:h-9 shrink-0" />

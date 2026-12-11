@@ -87,11 +87,12 @@ describe('AppHeader.vue', () => {
     expect(heading.text()).toBe('app.title')
   })
 
-  it('헤더는 스크롤 시 상단에 고정되도록 sticky 클래스를 갖는다', async () => {
+  it('헤더는 모바일에서만 상단에 고정(max-sm:sticky), PC에서는 고정하지 않는다', async () => {
     const wrapper = await mountReady()
     const header = wrapper.find('header')
-    expect(header.classes()).toContain('sticky')
-    expect(header.classes()).toContain('top-0')
+    expect(header.classes()).toContain('max-sm:sticky')
+    expect(header.classes()).toContain('max-sm:top-0')
+    expect(header.classes()).not.toContain('sticky')
     expect(header.classes()).toContain('z-40')
     expect(header.classes()).toContain('bg-surface')
   })

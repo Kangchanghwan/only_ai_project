@@ -61,7 +61,8 @@ describe('InvitePanel 같은 네트워크 모양', () => {
     useAppStore().ctx = { groupRooms: { copyUrl: vi.fn() } }
     const w = mount(InvitePanel, { props: { roomId: 'ip', legacyUrl: 'https://a.example/?qr=1', accent: 'ip', hint: '폰 카메라', note: '메모' }, global: { plugins: [i18n] } })
     await flushPromises()
-    expect(w.get('[data-testid="invite-panel"]').classes()).toContain('border-primary')
+    expect(w.get('[data-testid="invite-panel"]').classes()).toEqual(expect.arrayContaining(['border-ink', 'bg-surface']))
+    expect(w.get('[data-testid="invite-panel"]').classes()).not.toContain('bg-primary/10')
     expect(w.get('[data-testid="invite-panel-copy"]').classes()).toContain('text-primary')
     expect(w.get('[data-testid="invite-panel-hint"]').text()).toBe('폰 카메라')
     const first = w.get('[data-testid="invite-panel-qr"]').attributes('src')
@@ -123,7 +124,7 @@ describe('같은 네트워크·전체 공유 (PC)', () => {
     const ip = mountS('ip', { ipRoomDevices: [me, other] })
     const b = ip.get('[data-testid="scope-open-phone"]')
     expect(b.text()).toBe('+ 초대')
-    expect(b.classes()).toEqual(expect.arrayContaining(['bg-surface', 'border', 'border-primary', 'text-primary', 'hidden', 'sm:inline-flex']))
+    expect(b.classes()).toEqual(expect.arrayContaining(['bg-surface', 'border', 'border-primary', 'text-primary']))
     await b.trigger('click')
     const gl = mountS('global')
     const g = gl.get('[data-testid="scope-open-phone"]')
