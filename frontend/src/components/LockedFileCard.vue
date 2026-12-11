@@ -1,5 +1,5 @@
 <script setup>
-import { useLongPress } from '../composables/useLongPress'
+import { useFileRow } from '../composables/useFileRow'
 /**
  * 비밀번호로 잠긴 파일 카드.
  * 일반 파일 카드(FileCard)와 같은 칸 구성·크기를 쓴다: 체크박스 · 아이콘 · 이름/메타 2줄 · 주 버튼 · 더보기.
@@ -42,7 +42,6 @@ const props = defineProps({
   mobile: { type: Boolean, default: false }
 })
 const emit = defineEmits(['delete-file', 'toggle-selection', 'edit-file', 'long-press'])
-const press = useLongPress(() => { if (props.mobile && !props.selectMode) emit('long-press', props.file) })
 const {
   bg: accentBg,
   text: accentText,
@@ -55,34 +54,7 @@ const {
 const lockState = useLockState()
 const notification = useNotification()
 
-/**
- * 버튼·링크 등에서 온 클릭인지. 눌린 버튼 안의 요소가 다시 그려지며 떼어지면(받기 → 진행률 등)
- * 버블링 단계의 event.target.closest가 버튼을 못 찾아 선택이 켜지므로, 어떤 핸들러보다 먼저
- * 도는 캡처 단계에서 미리 기록해 둔다.
- */
-const ACTION_SEL = 'button, a, input, textarea, select, [role="menu"], [role="dialog"]'
-let clickFromAction = false
-function markActionClick(event) {
-  clickFromAction = !!(event.target.closest && event.target.closest(ACTION_SEL))
-}
-function isFromAction(event) {
-  return clickFromAction || !!(event.target.closest && event.target.closest(ACTION_SEL))
-}
-
-function onRowKey(event) {
-  if (!(props.mobile && props.selectMode && props.selectable) || event.target !== event.currentTarget) return
-  if (event.key === ' ' || event.key === 'Enter') {
-    event.preventDefault()
-    emit('toggle-selection', props.file)
-  }
-}
-
-function onRowClick(event) {
-  if (props.mobile && press.swallowClick()) return
-  if (!props.selectable) return
-  if (!(props.mobile && props.selectMode) && isFromAction(event)) return
-  emit('toggle-selection', props.file)
-}
+const { press, markActionClick, onRowKey, onRowClick } = useFileRow(props, emit, { selectable: () => props.selectable })
 
 const HEX = '0123456789abcdef'
 const scramble = (n) => Array.from({ length: n }, () => HEX[Math.floor(Math.random() * 16)]).join('')
