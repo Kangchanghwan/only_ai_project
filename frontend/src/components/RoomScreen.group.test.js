@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import RoomScreen from './RoomScreenView.vue'
+import { mountRoomView } from '../test/mountRoomView'
 import i18n from '../i18n/index.js'
 
 const stubs = {
@@ -16,7 +17,7 @@ const base = {
   pairEnabled: true, ipRoomDevices: [], globalRoomDevices: []
 }
 const room = (status = 'online') => [{ roomId: G, name: '우리 방', peer: null, status }]
-const mountWith = (props) => mount(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
+const mountWith = (props) => mountRoomView(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
 
 describe('RoomScreen 그룹 방', () => {
 

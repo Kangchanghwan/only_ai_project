@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import RoomScreen from './RoomScreenView.vue'
+import { mountRoomView } from '../test/mountRoomView'
 import FileGallery from './FileGallery.vue'
 import i18n from '../i18n/index.js'
 
@@ -10,7 +11,7 @@ const me = { socketId: 'me', identity: { adj: 1, animal: 1, suffix: 0 } }
 const o1 = { socketId: 'o1', identity: { adj: 2, animal: 2, suffix: 0 } }
 const far = { socketId: 'f1', identity: { adj: 3, animal: 3, suffix: 0 } }
 const base = { roomId: 'r', files: [], texts: [], scope: 'ip', mySocketId: 'me', myIdentity: me.identity, ipRoomDevices: [me, o1], globalRoomDevices: [me, o1, far], pairEnabled: true, rerollAvailableAt: 0 }
-const mk = (props = {}) => mount(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs }, attachTo: document.body })
+const mk = (props = {}) => mountRoomView(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs }, attachTo: document.body })
 afterEach(() => { document.body.innerHTML = '' })
 
 describe('데스크톱: 기기 모달에 복원된 기능', () => {

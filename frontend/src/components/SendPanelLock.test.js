@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import RoomScreen from './RoomScreenView.vue'
+import { mountRoomView } from '../test/mountRoomView'
 import i18n from '../i18n/index.js'
 import { useLockState } from '../composables/useLockState'
 
@@ -8,7 +9,7 @@ const stubs = { AppHeader: true, AppFooter: true, LandingContent: true, Transfer
 const G = 'prv-g-' + 'ab12'.repeat(6)
 const me = { socketId: 'me', identity: { adj: 0, animal: 0 } }
 const base = { roomId: 'r', files: [], texts: [], scope: 'ip', mySocketId: 'me', myIdentity: me.identity, pairEnabled: true, privateRooms: [], ipRoomDevices: [], globalRoomDevices: [] }
-const mountScreen = (props) => mount(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
+const mountScreen = (props) => mountRoomView(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
 
 describe('통합 보내기 상자: 잠금 칩은 도구 줄에 하나', () => {
   beforeEach(() => { const l = useLockState(); l.clearLock('ip'); l.clearLock('global') })

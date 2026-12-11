@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { useRoomViewStore } from './stores/roomView'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref } from 'vue'
 
@@ -87,8 +88,8 @@ describe('App 텍스트 10분 보관', () => {
     w = await mountApp()
     const lock = await lockState.setLock('ip', 'pass1234', { iterations: 1000 })
     await flush()
-    expect(room(w).props('textStorageMode')).toBe('locked')
-    expect(room(w).props('textReceiverCount')).toBe(1)
+    expect(useRoomViewStore().view.textStorageMode).toBe('locked')
+    expect(useRoomViewStore().view.textReceiverCount).toBe(1)
 
     expect(await textEmit(w, '비밀 메모')).toBe(true)
     const [msg, target] = publish.mock.calls[0]
@@ -115,7 +116,7 @@ describe('App 텍스트 10분 보관', () => {
 
   it('잠금이 꺼져 있으면(기본) 평문으로 보내고 평문 보관 모드로 표시, 서버 만료 시각을 카드에 반영한다', async () => {
     w = await mountApp()
-    expect(room(w).props('textStorageMode')).toBe('plain')
+    expect(useRoomViewStore().view.textStorageMode).toBe('plain')
     const expiresAt = Date.now() + 600000
     ack.mockResolvedValueOnce({ success: true, expiresAt })
     expect(await textEmit(w, 'hello')).toBe(true)
@@ -127,7 +128,7 @@ describe('App 텍스트 10분 보관', () => {
   it('구버전 서버(목록 404)면 보관 안 함 모드', async () => {
     service.list.mockResolvedValueOnce(null).mockResolvedValueOnce(null)
     w = await mountApp()
-    expect(room(w).props('textStorageMode')).toBe('none')
+    expect(useRoomViewStore().view.textStorageMode).toBe('none')
   })
 
   it('속도 제한에 걸리면 목록에서 빼고 입력을 남기며(false) 알린다', async () => {

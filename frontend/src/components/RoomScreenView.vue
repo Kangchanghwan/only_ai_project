@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, provide, toRef, watch, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, provide, toRefs, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import AppHeader from './AppHeader.vue'
@@ -18,6 +18,7 @@ import PrivateRoomStrip from './PrivateRoomStrip.vue'
 import PhoneConnectSheet from './PhoneConnectSheet.vue'
 import RoomListSheet from './RoomListSheet.vue'
 import RoomRenameSheet from './RoomRenameSheet.vue'
+import { useRoomViewStore } from '../stores/roomView'
 import { useRoomSwitcher } from '../composables/useRoomSwitcher'
 import { isValidIdentity, identityName } from '../utils/identity'
 import { trackEvent } from '../utils/analytics'
@@ -32,6 +33,10 @@ import { isGroupRoomId } from '../utils/groupRoom'
 import MobileShell from './mobile/MobileShell.vue'
 
 const { t } = useI18n()
+
+const roomView = useRoomViewStore().view
+// 연결·기기·방·1:1 상태는 props 대신 저장소(stores/roomView.js)에서 읽는다 (RoomScreen 컨테이너가 채운다)
+const { textReceiverCount, textStorageMode, userCount, isConnecting, hasMore, ipRoomDevices, globalRoomDevices, qrUrl, qrPinnedDevice, myIdentity, mySocketId, rerollAvailableAt, pairEnabled, privateRooms, privateDevices, pairStates, pairIncoming, navActiveRoomId, navPending, highlightRoomId } = toRefs(roomView)
 
 const props = defineProps({
   /** #/send?t= 링크로 받은 텍스트: 텍스트 탭을 열고 입력란을 채운다 */
@@ -49,22 +54,8 @@ const props = defineProps({
     default: () => []
   },
   /** 현재 범위에서 텍스트를 받을 수 있는 다른 기기 수 */
-  textReceiverCount: { type: Number, default: null },
   /** 지금 범위로 보내는 텍스트의 보관 방식: private | locked | plain | none(보관 안 함) */
-  textStorageMode: { type: String, default: 'none' },
   isLoading: {
-    type: Boolean,
-    default: false
-  },
-  userCount: {
-    type: Number,
-    default: 1
-  },
-  isConnecting: {
-    type: Boolean,
-    default: false
-  },
-  hasMore: {
     type: Boolean,
     default: false
   },
@@ -72,42 +63,14 @@ const props = defineProps({
     type: String,
     default: 'ip'
   },
-  ipRoomDevices: {
-    type: Array,
-    default: () => []
-  },
-  globalRoomDevices: {
-    type: Array,
-    default: () => []
-  },
   /** 빈 화면 QR에 담을 주소 (ConnectionCard로 전달) */
-  qrUrl: { type: String, default: undefined },
   /** QR로 찾은 다른 네트워크의 PC (ConnectionCard로 전달) */
-  qrPinnedDevice: { type: Object, default: null },
   /** 내 정체성/소켓 ID (구버전 백엔드면 null → 기존 아이콘 표시로 폴백) */
-  myIdentity: {
-    type: Object,
-    default: null
-  },
-  mySocketId: {
-    type: String,
-    default: null
-  },
-  rerollAvailableAt: {
-    type: Number,
-    default: 0
-  },
   /** 1:1 연결: 비공개 방 목록 [{roomId, peer, status}] / 방별 접속 기기 / 기기 행 상태 / 방금 연결된 방 */
-  pairEnabled: { type: Boolean, default: false },
-  privateRooms: { type: Array, default: () => [] },
   privateDevices: { type: Object, default: () => ({}) },
   pairStates: { type: Object, default: () => ({}) },
   /** 받은 1:1 요청 세션(state === 'incoming') 또는 null: 보낸 기기 카드에서 수락/거절 */
-  pairIncoming: { type: Object, default: null },
   /** 하단 내비 배지: { [roomId]: 새 항목 수 }, 지금 보는 방, 대기 중인 참여·연결 요청 */
-  navActiveRoomId: { type: String, default: '' },
-  navPending: { type: Boolean, default: false },
-  highlightRoomId: { type: String, default: null },
   /** 진행 중인 업로드/다운로드 (App.vue 상태) */
   uploads: {
     type: Map,
@@ -157,30 +120,36 @@ const emit = defineEmits([
 // 1:1 탭이면 그 방의 접속 기기(나 + 상대)를 보여 준다
 const currentRoom = computed(() => {
   const id = privateRoomIdOfScope(props.scope)
-  return id ? props.privateRooms.find((r) => r.roomId === id) || null : null
+  return id ? privateRooms.value.find((r) => r.roomId === id) || null : null
 })
 const activeDevices = computed(() => {
   if (isPrivateScope(props.scope)) {
     const room = currentRoom.value
-    return props.privateDevices[room?.roomId] ?? (room?.peer ? [room.peer] : [])
+    return privateDevices.value[room?.roomId] ?? (room?.peer ? [room.peer] : [])
   }
-  return props.scope === 'global' ? props.globalRoomDevices : props.ipRoomDevices
+  return props.scope === 'global' ? globalRoomDevices.value : ipRoomDevices.value
 })
 
 // 방 바꾸기(PC 방 목록 시트 + 모바일 방 전환)가 함께 쓰는 데이터·동작
-const { peerLabel, roomMembersApi, roomMembers, roomRows, roomListOpen, renameTarget, pickRoom, openRename, saveRename, leaveRooms, createFromList } = useRoomSwitcher(props, emit)
+const { peerLabel, roomMembersApi, roomMembers, roomRows, roomListOpen, renameTarget, pickRoom, openRename, saveRename, leaveRooms, createFromList } = useRoomSwitcher({
+  get privateRooms() { return privateRooms.value },
+  get privateDevices() { return privateDevices.value },
+  get mySocketId() { return mySocketId.value },
+  get myIdentity() { return myIdentity.value },
+  get scope() { return props.scope }
+}, emit)
 
 // 그룹 방은 "상대" 한 명이 없다: 나갔어요/오프라인/다시 연결 안내를 쓰지 않는다
 const isGroupRoom = computed(() => isGroupRoomId(currentRoom.value?.roomId))
 const groupMemberCount = computed(() => {
   const id = currentRoom.value?.roomId
-  const devs = id ? props.privateDevices[id] : null
+  const devs = id ? privateDevices.value[id] : null
   return Array.isArray(devs) ? devs.length : null
 })
 const groupOthers = computed(() => {
   const id = currentRoom.value?.roomId
-  const devs = id ? props.privateDevices[id] : null
-  return Array.isArray(devs) ? devs.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)) : []
+  const devs = id ? privateDevices.value[id] : null
+  return Array.isArray(devs) ? devs.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)) : []
 })
 // 같은 네트워크 탭: 다른 기기가 있어 빈 화면 QR이 숨은 동안에도 접힌 QR 줄을 둔다
 // 같은 네트워크 탭 "휴대폰 초대" 시트 (측정은 접속당 한 번: 방 초대 창과 같은 세션 플래그)
@@ -213,42 +182,42 @@ const peerConnecting = computed(() => currentRoom.value?.status === 'connecting'
 
 // 다른 네트워크 기기: 전체 공유 방에는 있고 내 IP 방에는 없는 기기 (socketId 기준)
 const otherNetworkDevices = computed(() => {
-  const inIp = new Set(props.ipRoomDevices.map((d) => d.socketId))
-  return props.globalRoomDevices.filter((d) => !inIp.has(d.socketId) && !isMeDevice(d, props.mySocketId, props.myIdentity))
+  const inIp = new Set(ipRoomDevices.value.map((d) => d.socketId))
+  return globalRoomDevices.value.filter((d) => !inIp.has(d.socketId) && !isMeDevice(d, mySocketId.value, myIdentity.value))
 })
 
 /** 전체 공유 방이 기준 인원을 넘었을 때, 같은 네트워크 탭에서 목록에 안 보이는 다른 네트워크 기기 수 */
 const rosterRef = ref(null)
 const otherNetworkMore = computed(() => {
   if (props.scope !== 'ip' || !socketService.globalRoomTruncated.value) return 0
-  return Math.max(0, socketService.globalRoomTotal.value - props.ipRoomDevices.length - otherNetworkDevices.value.length)
+  return Math.max(0, socketService.globalRoomTotal.value - ipRoomDevices.value.length - otherNetworkDevices.value.length)
 })
 const reinviteDevice = computed(() => {
   const peer = isGroupRoom.value ? null : currentRoom.value?.peer
   if (!peer || !peerLeft.value) return null
-  return [...props.ipRoomDevices, ...props.globalRoomDevices].find((d) =>
-    !isMeDevice(d, props.mySocketId, props.myIdentity) &&
+  return [...ipRoomDevices.value, ...globalRoomDevices.value].find((d) =>
+    !isMeDevice(d, mySocketId.value, myIdentity.value) &&
     (d.socketId === peer.socketId || sameIdentity(d.identity, peer.identity))
   ) || null
 })
-const reinviteState = computed(() => (reinviteDevice.value ? props.pairStates[reinviteDevice.value.socketId] || null : null))
+const reinviteState = computed(() => (reinviteDevice.value ? pairStates.value[reinviteDevice.value.socketId] || null : null))
 
 // 1:1 연결 동작을 기기 목록(DeviceList)에 내려준다. pairEnabled가 아니면 제공하지 않아 버튼이 나타나지 않는다
-if (props.pairEnabled) {
+if (pairEnabled.value) {
   provide(PAIR_CONTEXT_KEY, {
-    states: computed(() => props.pairStates),
+    states: computed(() => pairStates.value),
     invite: (device) => emit('pair-invite', device),
     cancel: (sessionId) => emit('pair-cancel', sessionId),
     confirm: (sessionId) => emit('pair-confirm', sessionId),
-    incoming: computed(() => props.pairIncoming),
+    incoming: computed(() => pairIncoming.value),
     open: (roomId) => emit('select-scope', scopeForPrivateRoom(roomId))
   })
 }
 
 // 파일 카드/텍스트 항목의 보낸 사람 표시(나/타인/나간 기기)에 쓰이는 문맥
 provide(SENDER_CONTEXT_KEY, {
-  mySocketId: toRef(props, 'mySocketId'),
-  myIdentity: toRef(props, 'myIdentity'),
+  mySocketId: mySocketId,
+  myIdentity: myIdentity,
   devices: activeDevices
 })
 
@@ -294,22 +263,22 @@ function toggleRoomMenu(e) {
 const narrow = useMediaQuery(NARROW_QUERY)
 const mobileScopeKind = computed(() => (isPrivateScope(props.scope) ? 'private' : props.scope === 'global' ? 'global' : 'ip'))
 const mobileRoomLabel = computed(() => {
-  if (currentRoom.value) return roomDisplayName(props.privateRooms, currentRoom.value.roomId, t('group.unnamed'), peerLabel) || t('group.unnamed')
+  if (currentRoom.value) return roomDisplayName(privateRooms.value, currentRoom.value.roomId, t('group.unnamed'), peerLabel) || t('group.unnamed')
   return props.scope === 'global' ? t('shareScope.global') : t('shareScope.ip')
 })
 // PC 탭 앞 아바타: 나를 맨 앞에, 그 뒤에 그 범위의 다른 기기
 const scopeAvatars = (list) => {
-  const others = (list || []).filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity) && isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
-  return isValidIdentity(props.myIdentity) ? [{ identity: props.myIdentity }, ...others] : others
+  const others = (list || []).filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value) && isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
+  return isValidIdentity(myIdentity.value) ? [{ identity: myIdentity.value }, ...others] : others
 }
-const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
-const mobileIpMembers = computed(() => props.ipRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
-const mobileGlobalMembers = computed(() => props.globalRoomDevices.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)))
+const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
+const mobileIpMembers = computed(() => ipRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
+const mobileGlobalMembers = computed(() => globalRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
 // 내 기기 카드: 명단에 내 기기가 있으면 그것, 아직 없으면(연결 전 등) 내 정체성으로 만든다
 const mobileMeDevice = computed(() => {
-  const mine = activeDevices.value.find((d) => isMeDevice(d, props.mySocketId, props.myIdentity))
+  const mine = activeDevices.value.find((d) => isMeDevice(d, mySocketId.value, myIdentity.value))
   if (mine) return mine
-  return isValidIdentity(props.myIdentity) ? { socketId: props.mySocketId || 'me', identity: props.myIdentity } : null
+  return isValidIdentity(myIdentity.value) ? { socketId: mySocketId.value || 'me', identity: myIdentity.value } : null
 })
 const mobileDeviceCount = computed(() => Math.max(1, activeDevices.value.length))
 function mobileSelect(sel) {

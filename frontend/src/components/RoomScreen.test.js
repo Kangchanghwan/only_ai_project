@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import RoomScreen from './RoomScreenView.vue'
+import { mountRoomView } from '../test/mountRoomView'
 import i18n from '../i18n/index.js'
 import { createI18n } from 'vue-i18n'
 import koMsgs from '../i18n/locales/ko.json'
@@ -60,14 +61,14 @@ describe('RoomScreen.vue', () => {
     const stubCC = { ...stubs, ConnectionCard: { name: 'ConnectionCard', template: '<button data-testid="cc" @click="$emit(\'invite-phone\')"></button>', props: ['devices'], emits: ['invite-phone'] } }
     it('예전 "QR로 휴대폰 연결하기" 접힌 줄은 더 이상 없다', () => {
       i18n.global.locale.value = 'ko'
-      const w = mount(RoomScreen, { props: { ...defaultProps, mySocketId: 'me', myIdentity: me.identity, ipRoomDevices: [me, other] }, global: { plugins: [i18n], stubs } })
+      const w = mountRoomView(RoomScreen, { props: { ...defaultProps, mySocketId: 'me', myIdentity: me.identity, ipRoomDevices: [me, other] }, global: { plugins: [i18n], stubs } })
       expect(w.findAll('[data-testid="room-wake-qr-toggle"]').filter((b) => b.text() === 'QR로 휴대폰 연결하기').length).toBe(0)
     })
   })
 
   describe('도움말 창 안의 안내·소개·푸터', () => {
     it('more-info 블록은 더 이상 없고 안내·랜딩·푸터는 AppHeader 슬롯으로 전달된다', () => {
-      const w = mount(RoomScreen, { props: defaultProps, global: { plugins: [i18n], stubs } })
+      const w = mountRoomView(RoomScreen, { props: defaultProps, global: { plugins: [i18n], stubs } })
       expect(w.find('[data-testid="more-info"]').exists()).toBe(false)
       const h = w.find('.app-header-stub')
       expect(h.find('[data-testid="usage-notes"]').exists()).toBe(false)
@@ -77,7 +78,7 @@ describe('RoomScreen.vue', () => {
 
     it('모달이 닫혀 있어도 landing-content·FAQ·푸터 링크가 DOM에 있고 숨겨져 있다가 ?를 누르면 보인다', async () => {
       const koI18n = createI18n({ legacy: false, locale: 'ko', fallbackLocale: 'en', messages: { ko: koMsgs, en: enMsgs } })
-      const w = mount(RoomScreen, {
+      const w = mountRoomView(RoomScreen, {
         props: defaultProps,
         attachTo: document.body,
         global: { plugins: [koI18n], stubs: { ...stubs, AppHeader: false, AppFooter: false, LandingContent: false } }
@@ -99,7 +100,7 @@ describe('RoomScreen.vue', () => {
   })
 
   describe('방·기기 줄', () => {
-    const mountScope = (scope, extra = {}) => mount(RoomScreen, {
+    const mountScope = (scope, extra = {}) => mountRoomView(RoomScreen, {
       props: { ...defaultProps, scope, ...extra },
       global: { plugins: [i18n], stubs }
     })
@@ -115,7 +116,7 @@ describe('RoomScreen.vue', () => {
 
   describe('컴포넌트 렌더링', () => {
     it('모든 하위 컴포넌트가 렌더링되어야 한다', () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -126,7 +127,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('props가 하위 컴포넌트에 올바르게 전달되어야 한다', () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: {
           ...defaultProps,
           userCount: 5,
@@ -144,7 +145,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('ShareScopeTabs가 렌더링되고 scope props를 전달받는다', () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: { ...defaultProps, scope: 'global' },
         global: { plugins: [i18n], stubs }
       })
@@ -155,7 +156,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('LandingContent가 렌더링되어야 한다', () => {
-      const wrapper = mount(RoomScreen, { props: defaultProps, global: { plugins: [i18n], stubs } })
+      const wrapper = mountRoomView(RoomScreen, { props: defaultProps, global: { plugins: [i18n], stubs } })
       expect(wrapper.find('.landing-content-stub').exists()).toBe(true)
     })
   })
@@ -164,7 +165,7 @@ describe('RoomScreen.vue', () => {
 
 
     it('현재 scope의 기기 목록이 비어있으면 배지가 렌더링되지 않는다', () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: { ...defaultProps, scope: 'ip', ipRoomDevices: [], globalRoomDevices: [{ socketId: 'b' }] },
         global: { plugins: [i18n], stubs }
       })
@@ -175,7 +176,7 @@ describe('RoomScreen.vue', () => {
 
   describe('이벤트 전파', () => {
     it('FileGallery에서 copy-image 이벤트가 전파되어야 한다', async () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -189,7 +190,7 @@ describe('RoomScreen.vue', () => {
 
     it('FileGallery에서 download-file 이벤트가 전파되어야 한다', async () => {
       const file = { name: 'test.png', url: 'https://example.com/test.png' }
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -203,7 +204,7 @@ describe('RoomScreen.vue', () => {
 
     it('FileGallery에서 download-parallel 이벤트가 전파되어야 한다', async () => {
       const files = [{ name: 'test.png', url: 'https://example.com/test.png' }]
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -217,7 +218,7 @@ describe('RoomScreen.vue', () => {
 
     it('FileGallery에서 copy-selected-to-clipboard 이벤트가 전파되어야 한다', async () => {
       const files = [{ name: 'test.png', url: 'https://example.com/test.png' }]
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -231,7 +232,7 @@ describe('RoomScreen.vue', () => {
 
     it('통합 보내기 상자의 upload-files 이벤트가 전파되어야 한다', async () => {
       const files = [new File(['test'], 'test.png', { type: 'image/png' })]
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -244,7 +245,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('FileGallery(통합 목록)에서 remove-text 이벤트가 전파되어야 한다', async () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -257,7 +258,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('FileGallery(통합 목록)에서 clear-all-texts 이벤트가 전파되어야 한다', async () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -269,7 +270,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('FileGallery(통합 목록)에서 copy-text 이벤트가 전파되어야 한다', async () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -282,7 +283,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('ShareScopeTabs에서 select 이벤트가 select-scope로 전파되어야 한다', async () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -301,7 +302,7 @@ describe('RoomScreen.vue', () => {
       const files = [
         { name: 'test1.png', url: 'https://example.com/test1.png', created: new Date().toISOString() }
       ]
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: { ...defaultProps, files },
         global: { plugins: [i18n], stubs }
       })
@@ -314,7 +315,7 @@ describe('RoomScreen.vue', () => {
       const texts = [
         { id: '1', content: 'Hello', timestamp: Date.now() }
       ]
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: { ...defaultProps, texts },
         global: { plugins: [i18n], stubs }
       })
@@ -324,7 +325,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('isLoading props가 FileGallery에 전달되어야 한다', () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: { ...defaultProps, isLoading: true },
         global: { plugins: [i18n], stubs }
       })
@@ -336,7 +337,7 @@ describe('RoomScreen.vue', () => {
 
   describe('한 화면 작업 영역 (파일/텍스트 탭 없음)', () => {
     it('파일/텍스트 전환 tablist·tab이 렌더링되지 않는다', () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })
@@ -347,7 +348,7 @@ describe('RoomScreen.vue', () => {
     })
 
     it('텍스트 입력(composer)이 FileGallery의 composer 슬롯에 항상 있고 share-text가 올라간다', async () => {
-      const wrapper = mount(RoomScreen, {
+      const wrapper = mountRoomView(RoomScreen, {
         props: defaultProps,
         global: { plugins: [i18n], stubs }
       })

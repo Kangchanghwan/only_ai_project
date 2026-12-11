@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { useRoomViewStore } from './stores/roomView'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref } from 'vue'
 
@@ -75,7 +76,7 @@ describe('App 1:1 방 다시 입장 (30일 유지)', () => {
     w = await mountApp()
     expect(joinPrivate).toHaveBeenCalledTimes(1)
     expect(joinPrivate.mock.calls[0][0].sort()).toEqual(['T1', 'T2'])
-    expect(room(w).props('privateRooms').map((r) => [r.roomId, r.status])).toEqual([['prv-1', 'connecting'], ['prv-2', 'connecting']])
+    expect(useRoomViewStore().view.privateRooms.map((r) => [r.roomId, r.status])).toEqual([['prv-1', 'connecting'], ['prv-2', 'connecting']])
     finish({ ok: true, rooms: [], invalid: [] })
     await flush()
   })
@@ -87,7 +88,7 @@ describe('App 1:1 방 다시 입장 (30일 유지)', () => {
       invalid: ['T2']
     })
     w = await mountApp()
-    const rooms = room(w).props('privateRooms')
+    const rooms = useRoomViewStore().view.privateRooms
     expect(rooms.map((r) => r.roomId)).toEqual(['prv-1'])
     expect(rooms[0]).toMatchObject({ status: 'online', ticket: 'T1-new' })
     expect(rooms[0].peer.socketId).toBe('peerNew')
@@ -100,7 +101,7 @@ describe('App 1:1 방 다시 입장 (30일 유지)', () => {
   it('방에 상대가 없으면 offline이고(나갔다가 아님), 이후 상대가 들어오면 online이 된다', async () => {
     joinPrivate.mockResolvedValue({ ok: true, rooms: [{ roomId: 'prv-1', ticket: 'T1b', devices: [{ socketId: 'me' }] }], invalid: [] })
     w = await mountApp()
-    const status = () => room(w).props('privateRooms').find((r) => r.roomId === 'prv-1').status
+    const status = () => useRoomViewStore().view.privateRooms.find((r) => r.roomId === 'prv-1').status
     expect(status()).toBe('offline')
     privateDevices.value = { 'prv-1': [{ socketId: 'me' }, peerDev] }
     await flush()
@@ -115,12 +116,12 @@ describe('App 1:1 방 다시 입장 (30일 유지)', () => {
     w = await mountApp()
     messageHandler({ type: 'private-left', roomId: 'prv-1' })
     await flush()
-    expect(room(w).props('privateRooms').find((r) => r.roomId === 'prv-1').status).toBe('left')
+    expect(useRoomViewStore().view.privateRooms.find((r) => r.roomId === 'prv-1').status).toBe('left')
     expect((await store.load()).map((r) => r.roomId)).not.toContain('prv-1')
     // 방 인원 갱신이 와도 left는 되살아나지 않는다
     privateDevices.value = { 'prv-1': [{ socketId: 'me' }, peerDev] }
     await flush()
-    expect(room(w).props('privateRooms').find((r) => r.roomId === 'prv-1').status).toBe('left')
+    expect(useRoomViewStore().view.privateRooms.find((r) => r.roomId === 'prv-1').status).toBe('left')
   })
 
   it('재연결(또는 연결 복구) 뒤에도 다시 private:join을 보낸다', async () => {
@@ -132,6 +133,6 @@ describe('App 1:1 방 다시 입장 (30일 유지)', () => {
     reconnectCb()
     await flush()
     expect(joinPrivate).toHaveBeenCalledWith(['T1b'])
-    expect(room(w).props('privateRooms')[0]).toMatchObject({ status: 'offline', ticket: 'T1c' })
+    expect(useRoomViewStore().view.privateRooms[0]).toMatchObject({ status: 'offline', ticket: 'T1c' })
   })
 })

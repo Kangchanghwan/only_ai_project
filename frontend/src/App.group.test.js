@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { useRoomViewStore } from './stores/roomView'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref } from 'vue'
 
@@ -222,7 +223,7 @@ describe('App 그룹 방', () => {
       await seedGroup()
       joinPrivate.mockResolvedValue({ ok: true, rooms: [{ roomId: G, ticket: 'T2', devices: [{ socketId: 'me' }] }], invalid: [] })
       w = await mountApp()
-      const status = () => room(w).props('privateRooms').find((r) => r.roomId === G).status
+      const status = () => useRoomViewStore().view.privateRooms.find((r) => r.roomId === G).status
       expect(status()).toBe('offline')
       privateDevices.value = { [G]: [{ socketId: 'me' }, peerDev, { socketId: 'third' }] }
       await flush()

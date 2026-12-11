@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import RoomScreen from '../RoomScreenView.vue'
+import { mountRoomView } from '../../test/mountRoomView'
 import TextShareBox from '../TextShareBox.vue'
 import Composer from './Composer.vue'
 import i18n from '../../i18n/index.js'
@@ -13,7 +14,7 @@ afterEach(() => vi.unstubAllGlobals())
 describe('모바일 빈 화면 입력 카드', () => {
   const setup = async () => {
     vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
-    const w = mount(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
+    const w = mountRoomView(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
     await nextTick(); await nextTick()
     return w
   }

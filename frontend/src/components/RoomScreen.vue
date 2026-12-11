@@ -6,6 +6,8 @@
 import { t } from '../i18n/translate'
 import { cancelUpload, cancelAllUploads } from '../utils/uploadProgress'
 import { useAppStore } from '../stores/app'
+import { watchEffect, unref } from 'vue'
+import { useRoomViewStore } from '../stores/roomView'
 import RoomScreenView from './RoomScreenView.vue'
 
 const {
@@ -17,36 +19,44 @@ const {
   initialTextsLoading, isConnecting, notification, onSelectScope, pairFlow, prefillText, privateRooms,
   qrArrival, qrHost, shareScope, socket, textReceiverCount, textStorageMode, visibleFiles, visibleTexts
 } = useAppStore().ctx
+
+// 연결·기기·방·1:1 상태는 props 로 내리지 않고 저장소(stores/roomView.js)에 맞춰 둔다. 화면(RoomScreenView)이 거기서 읽는다
+const { setView } = useRoomViewStore()
+watchEffect(() => {
+  setView({
+    textReceiverCount: unref(textReceiverCount),
+    textStorageMode: unref(textStorageMode),
+    userCount: socket.usersInRoom.value,
+    isConnecting: unref(isConnecting),
+    hasMore: fileManager.hasMoreForRoom(unref(activeRoomId)),
+    ipRoomDevices: socket.ipRoomDevices.value,
+    globalRoomDevices: socket.globalRoomDevices.value,
+    qrUrl: qrHost.qrUrl.value,
+    qrPinnedDevice: qrArrival.pinned.value,
+    myIdentity: socket.myIdentity.value,
+    mySocketId: socket.mySocketId.value,
+    rerollAvailableAt: socket.rerollAvailableAt.value,
+    pairEnabled: pairFlow.enabled,
+    privateRooms: privateRooms.rooms,
+    privateDevices: socket.privateRoomDevices?.value ?? {},
+    pairStates: pairFlow.pairStates.value,
+    pairIncoming: pairFlow.incoming.value,
+    navActiveRoomId: unref(activeRoomId),
+    navPending: !!pairFlow.incoming.value || !!groupRooms.joinSheet.value,
+    highlightRoomId: pairFlow.highlightRoomId.value
+  })
+})
 </script>
 
 <template>
   <RoomScreenView
-    :is-connecting="isConnecting"
     :room-id="activeRoomId"
     :files="visibleFiles"
     :texts="visibleTexts"
-    :text-receiver-count="textReceiverCount"
-    :text-storage-mode="textStorageMode"
     :is-loading="fileManager.isLoading.value || isConnecting || initialTextsLoading"
-    :user-count="socket.usersInRoom.value"
     :scope="shareScope.scope.value"
-    :ip-room-devices="socket.ipRoomDevices.value"
-    :global-room-devices="socket.globalRoomDevices.value"
-    :qr-url="qrHost.qrUrl.value"
-    :qr-pinned-device="qrArrival.pinned.value"
-    :my-identity="socket.myIdentity.value"
-    :my-socket-id="socket.mySocketId.value"
-    :reroll-available-at="socket.rerollAvailableAt.value"
-    :pair-enabled="pairFlow.enabled"
-    :private-rooms="privateRooms.rooms"
-    :private-devices="socket.privateRoomDevices?.value ?? {}"
-    :pair-states="pairFlow.pairStates.value"
-    :highlight-room-id="pairFlow.highlightRoomId.value"
     @pair-invite="pairFlow.invite"
     @pair-cancel="pairFlow.cancel"
-    :pair-incoming="pairFlow.incoming.value"
-    :nav-active-room-id="activeRoomId"
-    :nav-pending="!!pairFlow.incoming.value || !!groupRooms.joinSheet.value"
     @pair-confirm="pairFlow.confirmInvite"
     @leave-private="handlePrivateLeave"
     @leave-rooms="handleLeaveRooms"
@@ -58,7 +68,6 @@ const {
     @group-invite="groupRooms.openInvite"
     @reroll-identity="handleRerollIdentity"
     @hint-copied="notification.showSuccess(t('file.copied'))"
-    :has-more="fileManager.hasMoreForRoom(activeRoomId)"
     @copy-image="handleCopyImage"
     @upload-files="handleUploadFiles"
     @select-scope="onSelectScope"

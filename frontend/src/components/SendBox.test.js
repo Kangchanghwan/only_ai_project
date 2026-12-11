@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import RoomScreen from './RoomScreenView.vue'
+import { mountRoomView } from '../test/mountRoomView'
 import TextShareBox from './TextShareBox.vue'
 import i18n from '../i18n/index.js'
 import { SENDER_CONTEXT_KEY } from '../utils/senderContext'
@@ -9,7 +10,7 @@ import { SENDER_CONTEXT_KEY } from '../utils/senderContext'
 const stubs = { AppHeader: true, AppFooter: true, LandingContent: true, TransferProgress: true, ConnectionCard: true }
 const me = { socketId: 'me', identity: { adj: 0, animal: 0 } }
 const base = { roomId: 'r', files: [], texts: [], scope: 'ip', mySocketId: 'me', myIdentity: me.identity, pairEnabled: true, privateRooms: [], ipRoomDevices: [], globalRoomDevices: [] }
-const mountScreen = (props) => mount(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
+const mountScreen = (props) => mountRoomView(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
 const provide = { [SENDER_CONTEXT_KEY]: { mySocketId: ref('me'), myIdentity: ref(null), devices: ref([]) } }
 const mountBox = (props = {}) => mount(TextShareBox, { props: { scope: 'ip', ...props }, global: { plugins: [i18n], provide } })
 const file = new File(['x'], 'a.png', { type: 'image/png' })

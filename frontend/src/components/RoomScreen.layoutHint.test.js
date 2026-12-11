@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import RoomScreen from './RoomScreenView.vue'
+import { mountRoomView } from '../test/mountRoomView'
 import i18n from '../i18n/index.js'
 import { saveListHint, readListHint, saveDeviceHint, resetLayoutHintCache } from '../utils/layoutHint'
 
@@ -15,7 +16,7 @@ const stubs = {
   ConnectionCard: { name: 'ConnectionCard', template: '<div></div>' }
 }
 const base = { roomId: 'room-shared', files: [], texts: [], isLoading: false, userCount: 1, isConnecting: false, scope: 'ip', ipRoomDevices: [], globalRoomDevices: [] }
-const mk = (props = {}) => mount(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
+const mk = (props = {}) => mountRoomView(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
 const box = (w) => w.findComponent({ name: 'TextShareBox' })
 const gallery = (w) => w.findComponent({ name: 'FileGallery' })
 const file = (name) => ({ name, size: 1, created: 1 })

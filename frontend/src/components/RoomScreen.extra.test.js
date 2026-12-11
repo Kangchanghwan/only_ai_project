@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import RoomScreen from './RoomScreenView.vue'
+import { mountRoomView } from '../test/mountRoomView'
 import i18n from '../i18n/index.js'
 
 const stubs = {
@@ -9,7 +10,7 @@ const stubs = {
   TransferProgress: true, FileGallery: true, ConnectionCard: true, TextShareBox: true, ShareScopeTabs: true
 }
 const base = { files: [], texts: [], scope: 'ip', mySocketId: 'me', myIdentity: { adj: 0, animal: 0 }, ipRoomDevices: [], globalRoomDevices: [] }
-const mountWith = (props) => mount(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs }, attachTo: document.body })
+const mountWith = (props) => mountRoomView(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs }, attachTo: document.body })
 const insideHelp = (el) => !!el.closest('[role="dialog"], .help-modal, [data-testid="help-modal"]')
 
 describe('RoomScreen 소개 본문 위치', () => {
