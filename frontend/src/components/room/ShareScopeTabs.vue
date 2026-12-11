@@ -4,6 +4,8 @@ import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PairPeerAvatar from '../devices/PairPeerAvatar.vue'
 import RoomAvatars from './RoomAvatars.vue'
+import WifiIcon from '../icons/WifiIcon.vue'
+import GlobeIcon from '../icons/GlobeIcon.vue'
 import { privateRoomIdOfScope, scopeForPrivateRoom } from '../../composables/room/useShareScope'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { isGroupRoomId } from '../../utils/groupRoom'
@@ -36,10 +38,7 @@ const props = defineProps({
   roomMembers: {
     type: Object,
     default: () => ({})
-  },
-  /** 같은 네트워크·전체 공유 탭 앞 아바타(나 먼저) [{identity}] */
-  ipMembers: { type: Array, default: () => [] },
-  globalMembers: { type: Array, default: () => [] }
+  }
 })
 
 const emit = defineEmits(['select', 'group-create', 'rooms-open'])
@@ -163,7 +162,7 @@ const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink'
         :title="t('shareScope.ipDescription')"
         data-testid="scope-option-ip"
         @click="emit('select', 'ip')"
-      ><svg v-if="lockState.isLocked('ip')" class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="scope-lock-ip"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span v-if="lockState.isLocked('ip')" class="sr-only">{{ t('lock.chipOn') }}</span><RoomAvatars v-if="ipMembers.length" :members="ipMembers" size="xs" overflow="ellipsis" highlight-first loose :max="3" data-testid="scope-avatars-ip" /><span class="truncate">{{ t('shareScope.ip') }}</span></button>
+      ><svg v-if="lockState.isLocked('ip')" class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="scope-lock-ip"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span v-if="lockState.isLocked('ip')" class="sr-only">{{ t('lock.chipOn') }}</span><WifiIcon data-testid="scope-icon-ip" /><span class="truncate">{{ t('shareScope.ip') }}</span></button>
       <button
         type="button"
         role="tab"
@@ -174,9 +173,8 @@ const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink'
         data-testid="scope-option-global"
         @click="emit('select', 'global')"
       >
-        <span v-if="!globalMembers.length" class="shrink-0 w-2 h-2 bg-scope-global" aria-hidden="true" data-testid="scope-mark-global"></span>
         <svg v-if="lockState.isLocked('global')" class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="scope-lock-global"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span v-if="lockState.isLocked('global')" class="sr-only">{{ t('lock.chipOn') }}</span>
-        <RoomAvatars v-if="globalMembers.length" :members="globalMembers" size="xs" overflow="ellipsis" highlight-first loose :max="3" data-testid="scope-avatars-global" />
+        <GlobeIcon data-testid="scope-icon-global" />
         <span class="truncate">{{ t('shareScope.global') }}</span>
       </button>
     <div class="flex min-w-0 flex-initial max-sm:basis-full">

@@ -63,7 +63,9 @@ describe('ShareScopeTabs (늘 보이는 방 탭 바)', () => {
     const w = mount(ShareScopeTabs, { ...opts, props: { scope: 'ip', privateRooms: [one()] } })
     const t = tabs(w)
     expect(t[0].find('span.w-2.h-2').exists()).toBe(false)
-    expect(t[1].find('[data-testid="scope-mark-global"]').classes()).toContain('bg-scope-global')
+    expect(t[0].find('[data-testid="scope-icon-ip"]').exists()).toBe(true) // 같은 네트워크: 와이파이 아이콘
+    expect(t[1].find('[data-testid="scope-icon-global"]').exists()).toBe(true) // 전체 공유: 지구본 아이콘
+    expect(t[0].find('[data-testid="scope-avatars-ip"]').exists()).toBe(false)
     expect(t[2].find('[data-testid="scope-mark-private"]').classes()).toContain('bg-scope-private')
   })
 

@@ -418,8 +418,6 @@ function mobileInviteQr() {
           :highlight-room-id="highlightRoomId"
           :group-create="pairEnabled"
           :room-members="roomMembers"
-          :ip-members="scopeAvatars(ipRoomDevices)"
-          :global-members="scopeAvatars(globalRoomDevices)"
           @select="$emit('select-scope', $event)"
           @group-create="$emit('group-add')"
           @rooms-open="roomListOpen = true"
