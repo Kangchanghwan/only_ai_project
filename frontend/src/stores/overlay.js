@@ -21,8 +21,7 @@ export const useOverlayStore = defineStore('overlay', () => {
   let pendingTimer = null
   let listening = false
   let entries = 0 // 우리가 쌓은 칸 중 아직 남은 수
-  let toRemove = 0 // 이번 틱에 코드로 닫은 수 (모아서 한 번에 치운다)
-  let flushing = false
+  let settling = false
 
   const topId = computed(() => stack.value[stack.value.length - 1]?.id || null)
   const modalCount = computed(() => stack.value.filter((o) => o.modal).length)
@@ -41,23 +40,28 @@ export const useOverlayStore = defineStore('overlay', () => {
     entries++
     try { history.pushState({ ...(history.state && typeof history.state === 'object' ? history.state : {}), [MARK]: 1 }, '', location.href) } catch { /* history 를 못 쓰는 환경 */ }
   }
-  function backEntry() {
-    toRemove++
-    if (flushing) return
-    flushing = true
-    queueMicrotask(flushBack)
+  // 정산: 스택 길이(목표 칸 수)와 실제 남은 칸 수(entries)의 순변화만 history 에 적용한다.
+  // 같은 틱의 닫기 1 + 열기 1 은 0 이라 history 를 건드리지 않고 칸을 재사용한다.
+  // back/go 는 비동기라, popstate 가 오기 전에는 정산을 미룬다(그 사이 pushState 가 끼면 back 이 새 칸을 지운다).
+  function scheduleSettle() {
+    if (settling) return
+    settling = true
+    queueMicrotask(settle)
   }
-  // 같은 틱에 여러 개를 코드로 닫으면 history.go(-n) 한 번으로 치운다. n 은 실제 남은 칸 수를 넘지 않는다
-  function flushBack() {
-    flushing = false
-    const n = Math.min(toRemove, entries)
-    toRemove = 0
-    if (n <= 0) return
-    entries -= n
-    pendingBack++ // go(-n) 은 popstate 한 번
-    clearTimeout(pendingTimer)
-    pendingTimer = setTimeout(() => { pendingBack = 0 }, PENDING_MS)
-    try { if (n === 1) history.back(); else history.go(-n) } catch { pendingBack = Math.max(0, pendingBack - 1) }
+  function settle() {
+    settling = false
+    if (pendingBack > 0) return // popstate(또는 타임아웃) 뒤에 다시 정산한다
+    const diff = stack.value.length - entries
+    if (diff > 0) {
+      for (let i = 0; i < diff; i++) pushEntry()
+    } else if (diff < 0) {
+      const n = -diff
+      entries -= n
+      pendingBack++ // go(-n) 은 popstate 한 번
+      clearTimeout(pendingTimer)
+      pendingTimer = setTimeout(() => { pendingBack = 0; scheduleSettle() }, PENDING_MS)
+      try { if (n === 1) history.back(); else history.go(-n) } catch { pendingBack = 0 }
+    }
   }
   function syncBody() {
     if (typeof document === 'undefined') return
@@ -65,7 +69,7 @@ export const useOverlayStore = defineStore('overlay', () => {
     else document.body.removeAttribute('data-overlay-count')
   }
   function onPop() {
-    if (pendingBack > 0) { pendingBack--; if (pendingBack === 0) clearTimeout(pendingTimer); return }
+    if (pendingBack > 0) { pendingBack--; if (pendingBack === 0) { clearTimeout(pendingTimer); scheduleSettle() } return }
     const top = stack.value[stack.value.length - 1]
     if (!top) return
     entries = Math.max(0, entries - 1)
@@ -77,7 +81,7 @@ export const useOverlayStore = defineStore('overlay', () => {
     if (res === false) { // 닫기 거부: 스택과 칸을 되돌려 그 자리에 머문다
       stack.value = [...stack.value, top]
       syncBody()
-      pushEntry()
+      scheduleSettle()
     }
   }
   function listen() {
@@ -92,15 +96,15 @@ export const useOverlayStore = defineStore('overlay', () => {
     listen()
     if (stack.value.some((o) => o.id === item.id)) return
     stack.value = [...stack.value, { modal: true, ...item }]
-    pushEntry()
     syncBody()
+    scheduleSettle()
   }
   /** 코드로 닫는다 (뒤로 가기로 이미 닫힌 것은 없으니 무시) */
   function remove(id) {
     if (!stack.value.some((o) => o.id === id)) return
     stack.value = stack.value.filter((o) => o.id !== id)
     syncBody()
-    backEntry() // 그 오버레이의 칸을 치운다
+    scheduleSettle() // 칸 정리는 정산 단계에서
   }
   const isTop = (id) => topId.value === id
 
@@ -111,7 +115,6 @@ export const useOverlayStore = defineStore('overlay', () => {
     stack.value = []
     pendingBack = 0
     entries = 0
-    toRemove = 0
     clearTimeout(pendingTimer)
     syncBody()
   }
