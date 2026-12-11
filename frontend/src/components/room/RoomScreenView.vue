@@ -544,6 +544,7 @@ function mobileInviteQr() {
                   </div>
                 </template>
                 <template v-if="!peerLeft" #composer>
+                  <InvitePanel v-if="showInvitePanel" class="mt-4 mb-4" :room-id="currentRoom.roomId" :group="isGroupRoom" :legacy-url="roomView.roomQrUrl || ''" />
                   <TextShareBox
                     :scope="scope"
                     :prefill="prefillText"
@@ -563,7 +564,6 @@ function mobileInviteQr() {
                   />
                 </template>
               </FileGallery>
-              <InvitePanel v-if="showInvitePanel" :room-id="currentRoom.roomId" :group="isGroupRoom" :legacy-url="roomView.roomQrUrl || ''" />
             </section>
 
           </div>

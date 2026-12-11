@@ -13,7 +13,7 @@ const me = { socketId: 'me', identity: { adj: 0, animal: 0 } }
 const other = { socketId: 'o', identity: { adj: 1, animal: 1 } }
 const PanelStub = { name: 'InvitePanel', template: '<div data-testid="invite-panel" />', props: ['roomId', 'group', 'legacyUrl'] }
 const stubs = { AppHeader: true, AppFooter: true, LandingContent: true, TransferProgress: true, InvitePanel: PanelStub,
-  FileGallery: { name: 'FileGallery', template: '<div class="gallery" />', props: ['files'] } }
+  FileGallery: { name: 'FileGallery', template: '<div class="gallery"><slot name="composer" /><div data-testid="composer-mark" /></div>', props: ['files'] } }
 const base = { files: [], texts: [], mySocketId: 'me', myIdentity: me.identity, pairEnabled: true, ipRoomDevices: [], globalRoomDevices: [] }
 const mountG = (over = {}, rooms = [{ roomId: G, name: '우리 방', peer: null, status: 'online' }], id = G) =>
   mountRoomView(RoomScreen, { props: { ...base, roomId: id, scope: 'prv:' + id, privateRooms: rooms, privateDevices: { [id]: [me] }, ...over }, global: { plugins: [i18n], stubs } })
@@ -41,6 +41,17 @@ describe('PC 빈 방 초대 패널 표시 조건', () => {
     const rooms = (status) => [{ roomId: P, name: '', peer: null, status }]
     expect(mountG({}, rooms('offline'), P).find('[data-testid="invite-panel"]').exists()).toBe(true)
     expect(mountG({}, rooms('online'), P).find('[data-testid="invite-panel"]').exists()).toBe(false)
+  })
+})
+
+describe('초대 패널은 입력 상자(composer) 바로 위, 간격 mt-4 mb-4', () => {
+  it('패널이 composer 슬롯 안 맨 앞에 있고 여백 클래스가 있다', () => {
+    const w = mountG()
+    const panel = w.get('[data-testid="invite-panel"]')
+    expect(panel.classes()).toEqual(expect.arrayContaining(['mt-4', 'mb-4']))
+    expect(panel.element.closest('.gallery')).not.toBeNull()
+    const html = w.html()
+    expect(html.indexOf('data-testid="invite-panel"')).toBeLessThan(html.indexOf('data-testid="composer-mark"'))
   })
 })
 

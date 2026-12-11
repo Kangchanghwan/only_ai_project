@@ -51,7 +51,7 @@ function copy() { groupRooms?.copyUrl?.(url.value) }
 </script>
 
 <template>
-  <section class="mt-6 flex flex-col items-center text-center rounded-none border border-scope-private bg-scope-private/10 p-6" data-testid="invite-panel">
+  <section class="flex flex-col items-center text-center rounded-none border border-scope-private bg-scope-private/10 p-6" data-testid="invite-panel">
     <h2 class="m-0 text-base font-extrabold text-ink" data-testid="invite-panel-title">{{ t('group.panelTitle') }}</h2>
     <div class="mt-4 w-[220px] h-[220px] bg-white border border-border flex items-center justify-center">
       <img v-if="qr" :src="qr" width="220" height="220" alt="QR" class="w-full h-full" data-testid="invite-panel-qr" />
