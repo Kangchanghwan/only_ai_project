@@ -4,6 +4,7 @@
  * [+] 메뉴: 사진·동영상 / 파일 / 비밀번호 걸기(기존 LockChip 재사용)
  */
 import { ref, computed, watch, nextTick, onBeforeUnmount, inject } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/useShareScope'
 import LockBar from '../LockBar.vue'
@@ -84,11 +85,7 @@ const onDocDown = (e) => { if (menuOpen.value && !e.target.closest?.('[data-comp
 // 비밀번호 잠금이 켜지면 [+] 메뉴를 닫아, 잠금 상태 줄과 알림이 메뉴에 겹치지 않게 한다
 const lockStateRef = useLockState()
 watch(() => lockStateRef.isLocked(props.scope), (on) => { if (on) menuOpen.value = false })
-watch(menuOpen, (o) => {
-  if (o) document.addEventListener('pointerdown', onDocDown)
-  else document.removeEventListener('pointerdown', onDocDown)
-})
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocDown))
+useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocDown)
 </script>
 
 <template>

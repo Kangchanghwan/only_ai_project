@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 import './style.css'
 import App from './App.vue'
 import i18n, { i18nReady } from './i18n'
@@ -17,6 +18,7 @@ initInappMetric()
 i18nReady().then(() => {
   // 로드 완료 후 locale 적용은 i18n 모듈이 하지만, 마운트 전에 확실히 맞춘다
   createApp(App)
+    .use(createPinia())
     .use(i18n)
     .mount('#app')
 })

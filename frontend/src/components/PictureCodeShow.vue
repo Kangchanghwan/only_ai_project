@@ -4,6 +4,7 @@
  * 상태는 부모가 createCodeHost()의 ref를 내려 준다. 이 컴포넌트는 화면 연결 전(1단계)이라 어디에도 붙어 있지 않다.
  */
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useIntervalFn } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import PairPeerAvatar from './PairPeerAvatar.vue'
 import { pictureOf, pictureKey, codeToDigits } from '../utils/pictureCode'
@@ -41,9 +42,7 @@ function copyCommand() {
 onBeforeUnmount(() => { if (copiedTimer) clearTimeout(copiedTimer) })
 
 const now = ref(Date.now())
-let timer = null
-onMounted(() => { timer = setInterval(() => { now.value = Date.now() }, 1000) })
-onBeforeUnmount(() => { if (timer) clearInterval(timer) })
+useIntervalFn(() => { now.value = Date.now() }, 1000)
 
 const tiles = computed(() =>
   (props.code || []).map((index) => ({ index, ...pictureOf(index), name: t(pictureKey(index)) }))

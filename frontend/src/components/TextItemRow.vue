@@ -7,6 +7,7 @@
  * - 보관 중(10분) 남은 시간/보관 취소, 보관 안 된 내 텍스트 안내, 잠긴 텍스트 풀기는 기존 흐름 그대로
  */
 import { ref, computed, watch, nextTick, onMounted, onUpdated, onUnmounted, onBeforeUnmount } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import SenderLabel from './SenderLabel.vue'
 
@@ -28,19 +29,8 @@ const onMenuKey = (e) => {
   openMenu.value = false
   moreBtn.value?.focus()
 }
-watch(openMenu, (isOpen) => {
-  if (isOpen) {
-    document.addEventListener('pointerdown', onMenuDown)
-    document.addEventListener('keydown', onMenuKey)
-  } else {
-    document.removeEventListener('pointerdown', onMenuDown)
-    document.removeEventListener('keydown', onMenuKey)
-  }
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onMenuDown)
-  document.removeEventListener('keydown', onMenuKey)
-})
+useEventListener(() => (openMenu.value ? document : null), 'pointerdown', onMenuDown)
+useEventListener(() => (openMenu.value ? document : null), 'keydown', onMenuKey)
 const expanded = ref(false)
 const lines = computed(() => (typeof props.text.content === 'string' ? props.text.content.split(/\r\n|\r|\n/) : []))
 /** 제목 줄: 비어 있지 않은 첫 줄 */

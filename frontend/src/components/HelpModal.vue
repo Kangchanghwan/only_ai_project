@@ -5,6 +5,7 @@
  * 애플리케이션의 주요 기능과 사용 방법을 설명하는 모달 컴포넌트
  */
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { FEEDBACK_FORM_URL } from '../constants/feedback.js'
 import { trapTab } from '../utils/focusTrap'
@@ -92,13 +93,7 @@ function handleBackdropClick(event) {
   }
 }
 
-onMounted(() => {
-  document.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  document.removeEventListener('keydown', handleKeydown)
-})
+useEventListener(document, 'keydown', handleKeydown)
 </script>
 
 <template>

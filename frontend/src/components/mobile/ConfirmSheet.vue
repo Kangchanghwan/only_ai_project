@@ -1,6 +1,7 @@
 <script setup>
 /** 모바일 확인 시트(window.confirm 대체): 제목 + 설명 + [취소] [확인] */
 import { watch, onBeforeUnmount } from 'vue'
+import { useEventListener } from '@vueuse/core'
 const props = defineProps({
   open: { type: Boolean, default: false },
   title: { type: String, default: '' },
@@ -16,11 +17,7 @@ const onKey = (e) => {
   e.stopImmediatePropagation()
   emit('cancel')
 }
-watch(() => props.open, (open, was) => {
-  if (open && !was) window.addEventListener('keydown', onKey, true)
-  else if (!open && was) window.removeEventListener('keydown', onKey, true)
-}, { immediate: true })
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey, true))
+useEventListener(() => (props.open ? window : null), 'keydown', onKey, { capture: true })
 </script>
 
 <template>

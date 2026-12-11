@@ -6,6 +6,7 @@
  * - 업로드 카드 위 drop은 카드가 직접 처리하므로 여기서는 올리지 않고 닫기·측정만 한다(중복 업로드 방지)
  */
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { trackEvent } from '../utils/analytics'
 
@@ -82,22 +83,12 @@ function onDrop(e) {
 }
 function onKey(e) { if (e.key === 'Escape' && visible.value) close() }
 
-onMounted(() => {
-  window.addEventListener('dragenter', onDragEnter)
-  window.addEventListener('dragover', onDragOver)
-  window.addEventListener('dragleave', onDragLeave)
-  window.addEventListener('drop', onDrop)
-  window.addEventListener('dragend', close)
-  window.addEventListener('keydown', onKey)
-})
-onUnmounted(() => {
-  window.removeEventListener('dragenter', onDragEnter)
-  window.removeEventListener('dragover', onDragOver)
-  window.removeEventListener('dragleave', onDragLeave)
-  window.removeEventListener('drop', onDrop)
-  window.removeEventListener('dragend', close)
-  window.removeEventListener('keydown', onKey)
-})
+useEventListener(window, 'dragenter', onDragEnter)
+useEventListener(window, 'dragover', onDragOver)
+useEventListener(window, 'dragleave', onDragLeave)
+useEventListener(window, 'drop', onDrop)
+useEventListener(window, 'dragend', close)
+useEventListener(window, 'keydown', onKey)
 </script>
 
 <template>

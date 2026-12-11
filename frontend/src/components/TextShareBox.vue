@@ -10,6 +10,7 @@ import { FOLDER_MAX_FILES } from '../utils/folderSource'
  * - 받은 텍스트 목록은 TextItemRow가 파일과 같은 한 목록(FileGallery)에서 그린다
  */
 import { ref, computed, watch, nextTick, inject, onMounted, onBeforeUnmount } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../composables/useShareScope'
 import { useScopeAccent } from '../composables/useScopeAccent'
@@ -93,8 +94,7 @@ const folderErrorText = computed(() => {
 function onDocClick(e) {
   if (folderMenuOpen.value && folderMenuRef.value && !folderMenuRef.value.contains(e.target)) folderMenuOpen.value = false
 }
-onMounted(() => document.addEventListener('click', onDocClick))
-onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
+useEventListener(document, 'click', onDocClick)
 function chooseFilesFromMenu() {
   folderMenuOpen.value = false
   openFileDialog()

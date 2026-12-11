@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, provide, toRef, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import AppHeader from './AppHeader.vue'
 import AppFooter from './AppFooter.vue'
@@ -347,16 +348,7 @@ function toggleRoomMenu(e) {
   }
   roomMenuOpen.value = !roomMenuOpen.value
 }
-const narrow = ref(typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_QUERY).matches : false)
-let narrowMql = null
-const onNarrowChange = (e) => { narrow.value = e.matches }
-onMounted(() => {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
-  narrowMql = window.matchMedia(NARROW_QUERY)
-  narrow.value = narrowMql.matches
-  narrowMql.addEventListener?.('change', onNarrowChange)
-})
-onBeforeUnmount(() => narrowMql?.removeEventListener?.('change', onNarrowChange))
+const narrow = useMediaQuery(NARROW_QUERY)
 const mobileScopeKind = computed(() => (isPrivateScope(props.scope) ? 'private' : props.scope === 'global' ? 'global' : 'ip'))
 const mobileRoomLabel = computed(() => {
   if (currentRoom.value) return roomDisplayName(props.privateRooms, currentRoom.value.roomId, t('group.unnamed'), peerLabel) || t('group.unnamed')

@@ -1,6 +1,7 @@
 <script setup>
 import { isEditableTarget } from '../utils/editable'
 import { ref, computed, watch, onMounted, onUnmounted, inject, nextTick } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import FileListHeader from './mobile/FileListHeader.vue'
 import SelectionBar from './mobile/SelectionBar.vue'
 import { MOBILE_SELECT_KEY } from '../utils/mobileSelectContext'
@@ -294,12 +295,9 @@ function downloadAll() { if (selectableFiles.value.length) emit('download-parall
 function downloadSelectedMobile() { if (selectedCount.value > 0) { emit('download-parallel', selectedFilesArray.value) } }
 
 // 라이프사이클 훅
-onMounted(() => {
-  document.addEventListener('keydown', handleKeydown)
-})
+useEventListener(document, 'keydown', handleKeydown)
 
 onUnmounted(() => {
-  document.removeEventListener('keydown', handleKeydown)
   window.removeEventListener('popstate', onPop)
   if (selecting.value) exitSelection()
   clearTimeout(deleteTimer)

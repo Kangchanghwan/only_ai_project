@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch, onBeforeUnmount } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import HelpModal from './HelpModal.vue'
 import LanguageSelector from './LanguageSelector.vue'
@@ -69,19 +70,8 @@ const moreOpen = ref(false)
 const moreRoot = ref(null)
 const onMoreDown = (e) => { if (moreRoot.value && !moreRoot.value.contains(e.target)) moreOpen.value = false }
 const onMoreKey = (e) => { if (e.key === 'Escape') moreOpen.value = false }
-watch(moreOpen, (isOpen) => {
-  if (isOpen) {
-    document.addEventListener('pointerdown', onMoreDown)
-    document.addEventListener('keydown', onMoreKey)
-  } else {
-    document.removeEventListener('pointerdown', onMoreDown)
-    document.removeEventListener('keydown', onMoreKey)
-  }
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onMoreDown)
-  document.removeEventListener('keydown', onMoreKey)
-})
+useEventListener(() => (moreOpen.value ? document : null), 'pointerdown', onMoreDown)
+useEventListener(() => (moreOpen.value ? document : null), 'keydown', onMoreKey)
 
 function openHelpModal() {
   isHelpModalOpen.value = true

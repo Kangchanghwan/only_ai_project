@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { languages, setSavedLocale, setLocale } from '../i18n'
 
@@ -29,15 +30,7 @@ function handleClickOutside(event) {
   }
 }
 
-// 마운트 시 이벤트 리스너 등록
-onMounted(() => {
-  document.addEventListener('click', handleClickOutside)
-})
-
-// 언마운트 시 이벤트 리스너 제거
-onUnmounted(() => {
-  document.removeEventListener('click', handleClickOutside)
-})
+useEventListener(document, 'click', handleClickOutside)
 </script>
 
 <template>
