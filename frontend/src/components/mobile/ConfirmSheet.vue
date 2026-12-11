@@ -25,6 +25,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey, true))
 
 <template>
   <Teleport to="body">
+    <Transition name="sheet">
     <div v-if="open" class="fixed inset-0 z-[60] flex flex-col justify-end sm:justify-center sm:items-center bg-black/40" data-testid="confirm-sheet" @click.self="emit('cancel')">
       <div class="mx-auto w-full max-w-[28rem] bg-surface rounded-t-2xl sm:rounded-none sm:border-2 sm:border-ink sm:max-w-[420px] sm:w-[420px] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]" role="alertdialog" aria-modal="true" :aria-label="title">
         <h2 class="m-0 text-base font-extrabold text-ink" data-testid="confirm-title">{{ title }}</h2>
@@ -35,5 +36,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey, true))
         </div>
       </div>
     </div>
+    </Transition>
   </Teleport>
 </template>

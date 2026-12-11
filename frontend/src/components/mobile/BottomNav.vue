@@ -31,7 +31,7 @@ const TABS = [
 <template>
   <nav
     v-show="!hidden"
-    class="shrink-0 flex border-t-2 border-ink bg-surface pb-[env(safe-area-inset-bottom)]"
+    class="nav-fade shrink-0 flex border-t-2 border-ink bg-surface pb-[env(safe-area-inset-bottom)]"
     :aria-label="t('mobile.navLabel')"
     data-testid="bottom-nav"
   >

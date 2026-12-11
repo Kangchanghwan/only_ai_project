@@ -49,9 +49,12 @@ function pick(ev) { open.value = false; emit(ev) }
       <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
     </button>
     <span class="relative">
-      <template v-if="open">
-        <div class="fixed inset-0 z-[54] bg-black/40 sm:bg-transparent" data-testid="file-more-backdrop" @click="open = false"></div>
-        <div class="fixed inset-x-0 bottom-0 z-[55] mx-auto w-full max-w-[28rem] bg-surface rounded-t-2xl pb-[env(safe-area-inset-bottom)] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-1 sm:w-64 sm:max-w-none sm:rounded-none sm:border-2 sm:border-ink sm:pb-0" role="dialog" :aria-label="t('mobile.fileMenuMore')" data-testid="file-more-sheet">
+      <template v-if="true">
+        <Transition name="sheet-bd">
+        <div v-if="open" class="fixed inset-0 z-[54] bg-black/40 sm:bg-transparent" data-testid="file-more-backdrop" @click="open = false"></div>
+        </Transition>
+        <Transition name="sheet-panel">
+        <div v-if="open" class="fixed inset-x-0 bottom-0 z-[55] mx-auto w-full max-w-[28rem] bg-surface rounded-t-2xl pb-[env(safe-area-inset-bottom)] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-1 sm:w-64 sm:max-w-none sm:rounded-none sm:border-2 sm:border-ink sm:pb-0" role="dialog" :aria-label="t('mobile.fileMenuMore')" data-testid="file-more-sheet">
           <button v-if="canDownloadAll && count > 0" type="button" class="w-full min-h-[52px] px-4 flex items-center gap-3 bg-transparent rounded-none text-ink font-bold text-base text-left" data-testid="file-download-all" @click="pick('download-all')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
             {{ t('mobile.downloadAll') }}
@@ -71,6 +74,7 @@ function pick(ev) { open.value = false; emit(ev) }
           </button>
           <button type="button" class="sm:hidden w-full min-h-[52px] px-4 border-t border-border bg-transparent rounded-none text-ink font-bold text-base" data-testid="file-more-close" @click="open = false">{{ t('mobile.confirmCancel') }}</button>
         </div>
+        </Transition>
       </template>
     </span>
   </div>

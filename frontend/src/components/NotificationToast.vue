@@ -52,8 +52,12 @@ const emit = defineEmits(['cancel-upload', 'cancel-all', 'undo'])
   text-align: center;
   font-size: 0.875rem;
 }
-.fade-enter-active,
+.fade-enter-active { transition: opacity 0.18s ease-out, transform 0.18s ease-out; }
 .fade-leave-active { transition: opacity 0.3s ease; }
-.fade-enter-from,
+.fade-enter-from { opacity: 0; transform: translate(-50%, 12px); }
 .fade-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-enter-active, .fade-leave-active { transition: none; }
+  .fade-enter-from { transform: translateX(-50%); }
+}
 </style>

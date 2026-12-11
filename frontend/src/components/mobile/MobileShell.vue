@@ -177,7 +177,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
 <template>
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" :style="appH ? { height: appH + 'px', bottom: 'auto' } : undefined" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
-    <section v-show="tab === 'share'" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
+    <section v-show="tab === 'share'" class="tab-fade flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
       <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
@@ -197,7 +197,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       />
     </section>
 
-    <section v-show="tab === 'rooms'" class="flex-1 min-h-0 overflow-y-auto" data-testid="tab-rooms">
+    <section v-show="tab === 'rooms'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-rooms">
       <RoomsTab
         :rows="roomRows"
         :scope="scope"
@@ -212,20 +212,22 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       />
     </section>
 
-    <section v-show="tab === 'settings'" class="flex-1 min-h-0 overflow-y-auto" data-testid="tab-settings">
+    <section v-show="tab === 'settings'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-settings">
       <SettingsTab :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
     </section>
 
     <BottomNav :tab="tab" :share-badge="tab === 'share' ? 0 : shareUnread" :rooms-dot="tab !== 'rooms' && otherRoomsUnread" :my-identity="myIdentity" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />
     <!-- 선택 모드: 하단 내비게이션 자리에 선택 동작 바를 둔다 (위 머리글은 그대로) -->
-    <div ref="selectBarEl" :class="selectMode ? '' : 'hidden'" data-testid="selection-bar-slot"></div>
+    <div ref="selectBarEl" :class="selectMode ? 'nav-fade' : 'hidden'" data-testid="selection-bar-slot"></div>
 
     <!-- 방 바꾸기 시트 -->
+    <Transition name="sheet">
     <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
       <div class="bg-surface rounded-t-2xl max-h-[75%] overflow-y-auto pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.switchRoom')">
         <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers" :global-count="globalCount" @select="onSelect" />
       </div>
     </div>
+    </Transition>
 
     <!-- 연결된 기기 창 -->
     <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />

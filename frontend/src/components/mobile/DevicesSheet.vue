@@ -52,6 +52,7 @@ useEscapeClose(() => props.open, () => emit('close'))
 </script>
 
 <template>
+  <Transition name="sheet">
   <div v-if="open" class="fixed inset-0 z-40 flex flex-col justify-end sm:justify-center sm:items-center bg-black/40" data-testid="devices-sheet" @click.self="emit('close')">
     <div class="bg-surface rounded-t-2xl sm:rounded-none sm:border-2 sm:border-ink sm:w-full sm:max-w-md max-h-[80%] flex flex-col pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.devicesSheetTitle', { n: total })">
       <div class="shrink-0 flex items-center gap-2 px-3 min-h-[52px] border-b border-border">
@@ -88,4 +89,5 @@ useEscapeClose(() => props.open, () => emit('close'))
       </div>
     </div>
   </div>
+  </Transition>
 </template>

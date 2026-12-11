@@ -174,3 +174,22 @@ body.dark {
   outline: 2px solid var(--color-scope-private);
   outline-offset: 2px;
 }
+
+/* 모바일 움직임: 시트는 아래에서 올라오고(열 때 200ms ease-out, 닫을 때 160ms), 탭·하단 바 전환은 불투명도만 120-140ms.
+   움직임 줄이기를 켠 기기에서는 전부 끈다. */
+.sheet-enter-active, .sheet-bd-enter-active { transition: background-color 0.2s ease-out; }
+.sheet-leave-active, .sheet-bd-leave-active { transition: background-color 0.16s ease-in; }
+.sheet-enter-from, .sheet-leave-to, .sheet-bd-enter-from, .sheet-bd-leave-to { background-color: transparent !important; }
+.sheet-enter-active > *, .sheet-panel-enter-active { transition: transform 0.2s ease-out; }
+.sheet-leave-active > *, .sheet-panel-leave-active { transition: transform 0.16s ease-in; }
+@media (max-width: 639px) {
+  .sheet-enter-from > *, .sheet-leave-to > *, .sheet-panel-enter-from, .sheet-panel-leave-to { transform: translateY(100%); }
+}
+@keyframes tab-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.tab-fade { animation: tab-fade-in 140ms ease-out; }
+.nav-fade { animation: tab-fade-in 130ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-enter-active, .sheet-leave-active, .sheet-bd-enter-active, .sheet-bd-leave-active,
+  .sheet-enter-active > *, .sheet-leave-active > *, .sheet-panel-enter-active, .sheet-panel-leave-active { transition: none !important; }
+  .tab-fade, .nav-fade, .nav-fade-in { animation: none !important; }
+}

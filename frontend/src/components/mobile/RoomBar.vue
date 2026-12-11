@@ -42,7 +42,7 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       @click="emit('devices')"
     >
       <span id="room-devices-count" class="sr-only">{{ t('mobile.devicesCountDesc', { n: total }) }}</span>
-      <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
+      <span class="inline-flex justify-end w-[104px]" data-testid="room-bar-avatar-slot"><RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose :max="5" /></span>
     </button>
   </header>
 </template>
