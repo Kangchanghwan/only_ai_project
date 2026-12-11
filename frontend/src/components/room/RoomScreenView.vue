@@ -16,6 +16,7 @@ import LandingContent from '../../layouts/LandingContent.vue'
 import { roomDisplayName } from '../../utils/roomDisplayName'
 import PrivateRoomStrip from './PrivateRoomStrip.vue'
 import InvitePanel from './InvitePanel.vue'
+import { EMPTY_STATE_QR_URL } from '../../utils/emptyState'
 import PhoneConnectSheet from '../sheets/PhoneConnectSheet.vue'
 import RoomListSheet from '../sheets/RoomListSheet.vue'
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
@@ -182,6 +183,9 @@ const showInvitePanel = computed(() => {
   if (isGroupRoom.value) return groupOthers.value.length === 0
   return r.status === 'offline' || r.status === 'connecting'
 })
+// 같은 네트워크 빈 화면(PC): 나 말고 같은 네트워크 기기가 없고 목록이 비면 입력 상자 위에 초대 패널 (QR 은 시트와 같은 qrUrl)
+const ipOthers = computed(() => ipRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
+const showIpPanel = computed(() => props.scope === 'ip' && isWide.value && !props.isLoading && props.files.length === 0 && props.texts.length === 0 && ipOthers.value.length === 0)
 const peerLeft = computed(() => !isGroupRoom.value && currentRoom.value?.status === 'left')
 // 상대 오프라인: 파일은 올릴 수 있고(상대가 나중에 받음), 텍스트도 10분 보관되므로 보낼 수 있다
 // (보관을 지원하지 않는 구버전 서버면 접속 중인 상대에게만 가므로 막는다)
@@ -458,7 +462,17 @@ function mobileInviteQr() {
         </button>
       </div>
       <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" :reroll-available-at="rerollAvailableAt" :other-network="scope === 'ip' ? otherNetworkDevices : []" :other-more="otherNetworkMore" @reroll="$emit('reroll-identity')" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
-      <p class="m-0 mb-3 text-xs text-text-secondary" data-testid="room-who-line" dir="auto">{{ scope === 'ip' ? t('mobile.descIp') : scope === 'global' ? t('mobile.descGlobal') : t('mobile.descPrivate') }}</p>
+      <div class="mb-3 flex items-center justify-between gap-3">
+        <p class="m-0 text-xs text-text-secondary min-w-0" data-testid="room-who-line" dir="auto">{{ scope === 'ip' ? t('mobile.descIp') : scope === 'global' ? t('mobile.descGlobal') : t('mobile.descPrivate') }}</p>
+        <button
+          v-if="scope === 'ip' || scope === 'global'"
+          type="button"
+          class="hidden sm:inline-flex items-center justify-center shrink-0 min-h-[44px] px-4 rounded-none bg-surface border text-sm font-semibold"
+          :class="scope === 'global' ? 'border-scope-global text-scope-global' : 'border-primary text-primary'"
+          data-testid="scope-open-phone"
+          @click="openPhoneSheet"
+        >{{ scope === 'global' ? t('globalQr.open') : t('group.inviteShort') }}</button>
+      </div>
 
       <!-- 전체 공유 경고: 항상 상단에 분명하게 -->
       <div
@@ -544,6 +558,7 @@ function mobileInviteQr() {
                   </div>
                 </template>
                 <template v-if="!peerLeft" #composer>
+                  <InvitePanel v-if="showIpPanel" class="mt-4 mb-4" accent="ip" :room-id="'ip'" :legacy-url="qrUrl || EMPTY_STATE_QR_URL" :hint="t('room.emptyState.qrLine')" :note="t('roomQr.line2Ip')" />
                   <InvitePanel v-if="showInvitePanel" class="mt-4 mb-4" :room-id="currentRoom.roomId" :group="isGroupRoom" :legacy-url="roomView.roomQrUrl || ''" />
                   <TextShareBox
                     :scope="scope"
