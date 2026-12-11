@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Real-time file/image sharing web app ("ClipboardApp") using Socket.IO. All clients auto-join a single shared room (`room-shared`) and exchange files, images, and text in real time. Production domain: `www.clipboardapp.org`.
+Real-time file/image sharing web app ("ClipboardApp") using Socket.IO. Devices on the same network auto-join an IP-scoped room (HMAC of the normalized IP; IPv6 grouped by /64) and exchange files, images, and text in real time. Users can also share in the 전체 공유 (everyone) tab, or create 1:1 and group rooms (always end-to-end encrypted, picture-code/QR entry). Files are stored on Cloudflare R2. Production domain: `www.clipboardapp.org`.
 
 ## Monorepo Structure
 
@@ -60,7 +60,7 @@ Socket.IO handles real-time events (file publish, user join/leave). File uploads
 ### Backend Key Modules (`backend/src/`)
 - `server.ts` — Express + Socket.IO setup, REST API endpoints, graceful shutdown
 - `managers/RoomManager.ts` — In-memory room state singleton, auto-cleanup of empty rooms via StorageService
-- `handlers/socketHandlers.ts` — Socket event handlers (connection auto-joins `room-shared`, publish, disconnect)
+- `handlers/socketHandlers.ts` — Socket event handlers (connection auto-joins the IP-scoped room, room join/leave, publish, disconnect)
 - `services/r2Service.ts` — CloudFlare R2 wrapper (S3-compatible SDK)
 - `services/StorageService.ts` — Wraps r2Service for room cleanup on last user leave
 - `types/index.ts` — TypeScript interfaces for all Socket.IO events
@@ -156,5 +156,5 @@ VITE_MAX_ROOM_SIZE_MB=500
 
 - `backend/src/config/supabase.ts` is a legacy Supabase reference — R2 is the current storage.
 - `frontend/ARCHITECTURE.md` is outdated (still references Supabase).
-- **`backend/CLAUDE.md` is significantly outdated**: describes 6-digit room numbers (100000-999999) and `room-${roomNumber}` format, but the current architecture uses a single shared room (`room-shared`). Trust the root CLAUDE.md over `backend/CLAUDE.md` when they conflict.
+- **`backend/CLAUDE.md` is significantly outdated**: describes 6-digit room numbers (100000-999999) and `room-${roomNumber}` format, but the current architecture uses IP-scoped rooms plus 1:1 and group rooms. Trust the root CLAUDE.md over `backend/CLAUDE.md` when they conflict.
 - Root `README.md` is also outdated (describes the old 6-digit room model in Korean).
