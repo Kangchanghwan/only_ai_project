@@ -548,7 +548,11 @@
     "leaveFailed": "No se pudo salir de la sala. Inténtalo de nuevo",
     "failed": "Algo salió mal. Inténtalo de nuevo",
     "dropTo": "Se envía a los dispositivos de la sala",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Imágenes",

@@ -548,7 +548,11 @@
     "leaveFailed": "Der Raum konnte nicht verlassen werden. Bitte versuche es erneut",
     "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut",
     "dropTo": "Wird an die Geräte im Raum gesendet",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Bilder",

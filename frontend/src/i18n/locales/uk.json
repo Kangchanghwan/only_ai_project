@@ -481,7 +481,11 @@
     "leaveFailed": "Не вдалося вийти з кімнати. Спробуйте ще раз",
     "failed": "Щось пішло не так. Спробуйте ще раз",
     "dropTo": "Надсилається пристроям у кімнаті",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Картинки",

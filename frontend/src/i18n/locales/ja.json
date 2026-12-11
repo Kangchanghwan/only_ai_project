@@ -485,7 +485,11 @@
     "leaveFailed": "ルームを退出できませんでした。もう一度試してください",
     "failed": "処理できませんでした。もう一度試してください",
     "dropTo": "ルームにいる端末に送信",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "絵",

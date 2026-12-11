@@ -548,7 +548,11 @@
     "leaveFailed": "Gagal keluar dari ruang. Coba lagi",
     "failed": "Terjadi kesalahan. Coba lagi",
     "dropTo": "Dikirim ke perangkat di ruang ini",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Gambar",

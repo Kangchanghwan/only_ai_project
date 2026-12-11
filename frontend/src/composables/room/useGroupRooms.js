@@ -90,6 +90,31 @@ export function useGroupRooms({
     }
   }
 
+  /** 새 초대 입장권으로 초대 링크와 QR 그림을 만든다 (초대 시트와 PC 빈 방 초대 패널이 함께 쓴다). 실패하면 던진다 */
+  async function issueInvite(roomId, roomArg) {
+    const room = roomArg || privateRooms.rooms.find((r) => r.roomId === roomId)
+    const secret = await privateRooms.inviteSecretFor(roomId)
+    const res = secret ? await socket.invitePrivate?.(roomId) : null
+    if (!secret || !res?.ok) throw new Error('INVITE_FAILED')
+    const url = buildInviteUrl(getOrigin(), { roomId, ticket: res.ticket, secret, name: room?.name })
+    const qrDataUrl = await QRCode.toDataURL(url, { errorCorrectionLevel: 'M', margin: 2, width: 320, color: { dark: '#000000', light: '#FFFFFF' } })
+    return { url, qrDataUrl }
+  }
+
+  /** 링크를 클립보드에 복사 (초대 시트·패널 공용) */
+  async function copyUrl(url) {
+    if (!url) return false
+    try {
+      await navigator.clipboard.writeText(url)
+      safeTrack('group_invite_copy')
+      notify.showSuccess(t('group.inviteCopied'))
+      return true
+    } catch {
+      notify.showError(t('group.failed'))
+      return false
+    }
+  }
+
   /** 초대 시트 열기: 열 때마다 새 초대 입장권을 받아 QR을 만든다 */
   async function openInvite(roomId) {
     const room = privateRooms.rooms.find((r) => r.roomId === roomId)
@@ -107,11 +132,7 @@ export function useGroupRooms({
     inviteTab.value = isMobile ? 'picture' : 'qr'
     if (inviteTab.value === 'picture') startCode(roomId)
     try {
-      const secret = await privateRooms.inviteSecretFor(roomId)
-      const res = secret ? await socket.invitePrivate?.(roomId) : null
-      if (!secret || !res?.ok) throw new Error('INVITE_FAILED')
-      const url = buildInviteUrl(getOrigin(), { roomId, ticket: res.ticket, secret, name: room.name })
-      const qrDataUrl = await QRCode.toDataURL(url, { errorCorrectionLevel: 'M', margin: 2, width: 320, color: { dark: '#000000', light: '#FFFFFF' } })
+      const { url, qrDataUrl } = await issueInvite(roomId, room)
       if (inviteSheet.value?.roomId !== roomId) return // 그 사이 닫혔다
       inviteSheet.value = { roomId, name, url, qrDataUrl, loading: false }
       safeTrack('group_invite_open')
@@ -309,15 +330,7 @@ export function useGroupRooms({
   }
 
   async function copyInviteLink() {
-    const url = inviteSheet.value?.url
-    if (!url) return
-    try {
-      await navigator.clipboard.writeText(url)
-      safeTrack('group_invite_copy')
-      notify.showSuccess(t('group.inviteCopied'))
-    } catch {
-      notify.showError(t('group.failed'))
-    }
+    await copyUrl(inviteSheet.value?.url)
   }
 
   /**
@@ -417,5 +430,5 @@ export function useGroupRooms({
   return {
     choiceSheet, enterSheet, inviteTab, codeState, enterState, selectInviteTab, renewCode, decideCode,
     openChoice, closeChoice, createFromChoice, openEnter, closeEnter, cancelEnter, submitCode,
-    inviteSheet, joinSheet, legacySheet, creating, createRoom, openInvite, closeInvite, closeLegacy, legacyArrived, trackRoomQrOpen, createFromLegacy, copyInviteLink, copyTerminalCommand, handleRoomDevices, recentlyAnnounced, acceptInvite, cancelJoin, confirmJoin, defaultName }
+    inviteSheet, joinSheet, legacySheet, creating, createRoom, openInvite, issueInvite, copyUrl, closeInvite, closeLegacy, legacyArrived, trackRoomQrOpen, createFromLegacy, copyInviteLink, copyTerminalCommand, handleRoomDevices, recentlyAnnounced, acceptInvite, cancelJoin, confirmJoin, defaultName }
 }

@@ -548,7 +548,11 @@
     "leaveFailed": "无法退出房间，请重试",
     "failed": "操作失败，请重试",
     "dropTo": "发送给房间里的设备",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "图片",

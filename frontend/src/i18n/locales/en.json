@@ -611,7 +611,11 @@
     "leaveFailed": "Couldn't leave the room. Please try again",
     "failed": "Something went wrong. Please try again",
     "dropTo": "Sent to the devices in this room",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Pictures",

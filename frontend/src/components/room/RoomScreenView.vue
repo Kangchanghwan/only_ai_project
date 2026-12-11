@@ -15,6 +15,7 @@ import { SENDER_CONTEXT_KEY } from '../../utils/senderContext'
 import LandingContent from '../../layouts/LandingContent.vue'
 import { roomDisplayName } from '../../utils/roomDisplayName'
 import PrivateRoomStrip from './PrivateRoomStrip.vue'
+import InvitePanel from './InvitePanel.vue'
 import PhoneConnectSheet from '../sheets/PhoneConnectSheet.vue'
 import RoomListSheet from '../sheets/RoomListSheet.vue'
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
@@ -173,6 +174,14 @@ watch([() => groupOthers.value.length, () => props.scope], ([n, sc]) => {
   if (n >= 1 && isPrivateScope(sc)) onRoomConnected()
 }, { immediate: true })
 // 상대가 나갔을 때 "다시 연결": 같은 상대가 ip/전체 공유 목록에 보이면 다시 초대할 수 있다
+// PC 빈 방: 나뿐이고 목록이 비면 목록 자리에 초대 패널 (항목이 생기거나 다른 기기가 들어오면 사라진다)
+const isWide = useMediaQuery('(min-width: 640px)')
+const showInvitePanel = computed(() => {
+  const r = currentRoom.value
+  if (!r || !isWide.value || props.isLoading || props.files.length > 0 || props.texts.length > 0) return false
+  if (isGroupRoom.value) return groupOthers.value.length === 0
+  return r.status === 'offline' || r.status === 'connecting'
+})
 const peerLeft = computed(() => !isGroupRoom.value && currentRoom.value?.status === 'left')
 // 상대 오프라인: 파일은 올릴 수 있고(상대가 나중에 받음), 텍스트도 10분 보관되므로 보낼 수 있다
 // (보관을 지원하지 않는 구버전 서버면 접속 중인 상대에게만 가므로 막는다)
@@ -554,6 +563,7 @@ function mobileInviteQr() {
                   />
                 </template>
               </FileGallery>
+              <InvitePanel v-if="showInvitePanel" :room-id="currentRoom.roomId" :group="isGroupRoom" :legacy-url="roomView.roomQrUrl || ''" />
             </section>
 
           </div>

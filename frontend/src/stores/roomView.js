@@ -21,6 +21,7 @@ export const roomViewDefaults = () => ({
   pairStates: {},
   pairIncoming: null,
   navActiveRoomId: '',
+  roomQrUrl: '',
   navPending: false,
   highlightRoomId: null
 })

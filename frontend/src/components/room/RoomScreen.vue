@@ -32,6 +32,7 @@ watchEffect(() => {
     ipRoomDevices: socket.ipRoomDevices.value,
     globalRoomDevices: socket.globalRoomDevices.value,
     qrUrl: qrHost.qrUrl.value,
+    roomQrUrl: qrHost.roomQrUrl.value || '',
     qrPinnedDevice: qrArrival.pinned.value,
     myIdentity: socket.myIdentity.value,
     mySocketId: socket.mySocketId.value,

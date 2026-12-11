@@ -611,7 +611,11 @@
     "leaveFailed": "कमरे से बाहर नहीं जा सकते थे. कृपया पुन: प्रयास करें",
     "failed": "कुछ गलत हो गया। कृपया पुन: प्रयास करें",
     "dropTo": "इस कमरे में उपकरणों के लिए भेजा गया",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "चित्र",

@@ -548,7 +548,11 @@
     "leaveFailed": "Không thể rời phòng. Hãy thử lại",
     "failed": "Đã xảy ra lỗi. Hãy thử lại",
     "dropTo": "Gửi cho các thiết bị trong phòng",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Hình",

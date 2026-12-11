@@ -481,7 +481,11 @@
     "leaveFailed": "Nu s-a putut ieși din cameră. Încearcă din nou",
     "failed": "Ceva nu a mers. Încearcă din nou",
     "dropTo": "Trimis dispozitivelor din cameră",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Imagini",

@@ -12,7 +12,7 @@ describe('PrivateRoomStrip 그룹 방', () => {
     const w = mount(PrivateRoomStrip, { ...opts, props: { room: grp(), memberCount: 3 } })
     expect(w.find('[data-testid="private-strip-title"]').text()).toBe('우리 방')
     expect(w.find('[data-testid="group-members"]').text()).toBe('기기 3대')
-    expect(w.find('[data-testid="group-invite"]').text()).toBe('초대')
+    expect(w.find('[data-testid="group-invite"]').text()).toBe('초대+ 초대')
     expect(w.find('[data-testid="private-status"]').exists()).toBe(false) // 1:1 상태 점이 없다
     expect(w.text()).toContain('방에 있는 모든 기기가 볼 수 있어요')
   })
@@ -82,3 +82,13 @@ describe('PrivateRoomStrip 상태 줄과 아바타 (방 합치기)', () => {
   })
 })
 
+
+describe('PrivateRoomStrip 초대 버튼 모양', () => {
+  it('PC: 흰 배경 + 1px 파랑 테두리 + 파랑 글자 "+ 초대", 모바일: 꽉 찬 파랑 "초대" 그대로', () => {
+    const w = mount(PrivateRoomStrip, { ...opts, props: { room: grp(), memberCount: 1 } })
+    const b = w.get('[data-testid="group-invite"]')
+    expect(b.classes()).toEqual(expect.arrayContaining(['bg-scope-private', 'text-on-accent', 'sm:bg-surface', 'sm:border', 'sm:border-scope-private', 'sm:text-scope-private']))
+    expect(b.get('span.sm\\:hidden').text()).toBe('초대')
+    expect(b.get('span.hidden').text()).toBe('+ 초대')
+  })
+})

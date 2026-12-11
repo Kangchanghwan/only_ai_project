@@ -152,10 +152,10 @@ function doLeave() {
       </div>
       <button
         type="button"
-        class="shrink-0 min-h-[44px] px-4 rounded-none bg-scope-private text-on-accent text-sm font-semibold"
+        class="shrink-0 min-h-[44px] px-4 rounded-none text-sm font-semibold bg-scope-private text-on-accent sm:bg-surface sm:border sm:border-scope-private sm:text-scope-private"
         data-testid="group-invite"
         @click="emit('invite', room.roomId)"
-      >{{ t('group.invite') }}</button>
+      ><span class="sm:hidden">{{ t('group.invite') }}</span><span class="hidden sm:inline">{{ t('group.inviteShort') }}</span></button>
       <div class="relative shrink-0">
         <button
           type="button"

@@ -481,7 +481,11 @@
     "leaveFailed": "Je kon de ruimte niet verlaten. Probeer het opnieuw",
     "failed": "Er ging iets mis. Probeer het opnieuw",
     "dropTo": "Wordt naar de apparaten in de ruimte gestuurd",
-    "joinBodyShort": "Only devices in this room can see it"
+    "joinBodyShort": "Only devices in this room can see it",
+    "panelTitle": "Bring in another device",
+    "panelHint": "Scan with a phone camera to join right away",
+    "panelCopy": "Copy link",
+    "inviteShort": "+ Invite"
   },
   "code": {
     "tabPicture": "Plaatjes",
