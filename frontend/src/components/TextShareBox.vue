@@ -10,6 +10,7 @@ import { FOLDER_MAX_FILES } from '../utils/folderSource'
  * - 받은 텍스트 목록은 TextItemRow가 파일과 같은 한 목록(FileGallery)에서 그린다
  */
 import { ref, computed, watch, nextTick, inject, onMounted, onBeforeUnmount } from 'vue'
+import { useFolderStore } from '../stores/folder'
 import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../composables/useShareScope'
@@ -64,7 +65,7 @@ const showLockHelper = computed(() => isPrivate.value || !lockStateRef.isLocked(
 const maxFileSizeMB = computed(() => import.meta.env.VITE_MAX_FILE_SIZE_MB || 5120)
 
 // 폴더 공유(실험): 플래그가 켜지고 지원 브라우저일 때만 "파일 선택" 옆에 ▾ 메뉴가 붙는다. 아니면 버튼은 그대로
-const folderShare = inject(FOLDER_SHARE_KEY, null)
+const folderShare = inject(FOLDER_SHARE_KEY, null) ?? useFolderStore().folderShare
 const folderMenuOn = computed(() => !!folderShare && !!folderShare.enabled?.value)
 const folderMenuOpen = ref(false)
 const newMarks = useNewMarks()

@@ -28,3 +28,13 @@ export function attachSocketBridge({ socket, isMyRoom, unread, handlers, beforeR
     run(message)
   })
 }
+
+// ── 메시지 말고 연결·방 변화 구독도 이 파일 한 곳에서 한다 ──
+/** 재연결 성공 ({ recovered }). 해제 함수를 돌려준다 */
+export const subscribeReconnected = (socket, fn) => socket.onReconnected(fn)
+/** 복구된 연결에서 같은 네트워크 방이 바뀜 (와이파이 전환 등). 없는 소켓이면 undefined */
+export const subscribeIpRoomChanged = (socket, fn) => socket.onIpRoomChanged?.(fn)
+/** 인원수 갱신 구독 (useSocket 이 usersInRoom 을 맞춘다). 화면 동작은 없고, 해제 함수를 돌려준다 */
+export const subscribeUserLeft = (socket) => socket.onUserLeft(() => {})
+/** 서버가 보낸 방 이름 변경 ({ roomId, name }) */
+export const subscribeRoomName = (socketService, fn) => socketService.onPair?.('room-name', (p) => { if (p && typeof p.roomId === 'string') fn(p.roomId, p.name) })

@@ -4,6 +4,7 @@
  * [+] 메뉴: 사진·동영상 / 파일 / 비밀번호 걸기(기존 LockChip 재사용)
  */
 import { ref, computed, watch, nextTick, onBeforeUnmount, inject } from 'vue'
+import { useFolderStore } from '../../stores/folder'
 import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/useShareScope'
@@ -29,7 +30,7 @@ defineExpose({ openFilePicker: () => fileRef.value?.click() })
 
 const local = ref('')
 // 폴더 공유(실험 플래그 뒤): 데스크톱 TextShareBox의 ▾ 메뉴와 같은 조건·동작
-const folderShare = inject(FOLDER_SHARE_KEY, null)
+const folderShare = inject(FOLDER_SHARE_KEY, null) ?? useFolderStore().folderShare
 const folderOn = computed(() => !!folderShare && !!folderShare.enabled?.value)
 const folderAvail = computed(() => (folderShare ? folderShare.scopeAvailability(props.scope) : 'off'))
 const folderBusy = computed(() => !!folderShare && (folderShare.state.value === 'scanning' || folderShare.state.value === 'pending'))

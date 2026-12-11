@@ -1,5 +1,6 @@
 <script setup>
 import { computed, inject, watch } from 'vue'
+import { useFolderStore } from '../stores/folder'
 import { useI18n } from 'vue-i18n'
 import { useScopeAccent } from '../composables/useScopeAccent'
 import NewMark from './NewMark.vue'
@@ -40,7 +41,7 @@ const emit = defineEmits(['download-parallel', 'toggle-select-all', 'delete-sele
 const { text: accentText } = useScopeAccent(() => props.scope)
 
 // 자동 저장(PC 전용): 이 방의 파일을 내 폴더에 받고, 열려 있는 동안 새 파일도 자동으로 저장한다
-const receiveFolder = inject(RECEIVE_FOLDER_KEY, null)
+const receiveFolder = inject(RECEIVE_FOLDER_KEY, null) ?? useFolderStore().receiveFolder
 const autoOn = computed(() => !!receiveFolder && (!!receiveFolder.usable || receiveFolder.state.value === 'running'))
 const autoRunning = computed(() => !!receiveFolder && receiveFolder.state.value === 'running')
 const autoSaved = computed(() => receiveFolder?.done.value || 0)

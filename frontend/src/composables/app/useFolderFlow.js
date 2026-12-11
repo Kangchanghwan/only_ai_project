@@ -1,5 +1,5 @@
 // App.vue 에서 옮겨 온 "useFolderFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
-import { watch, provide } from 'vue'
+import { watch } from 'vue'
 import { prepareLockedEntry, decryptToWriter } from '../../services/lockedDownloader.js'
 import { privateRoomIdOfScope } from '../../composables/useShareScope'
 import { isGroupRoomId } from '../../utils/groupRoom'
@@ -10,8 +10,7 @@ import { socketService } from '../../services/socketService'
 import { r2Service } from '../../services/r2Service'
 import { useFolderShare } from '../../composables/useFolderShare'
 import { roomHashOf } from '../../utils/contentFingerprint'
-import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
-import { RECEIVE_FOLDER_KEY } from '../../utils/receiveFolderContext'
+import { useFolderStore } from '../../stores/folder'
 import { useReceiveFolder } from '../../composables/useReceiveFolder'
 
 export function useFolderFlow(ctx) {
@@ -71,7 +70,7 @@ export function useFolderFlow(ctx) {
     getDailyRemaining: () => null, // 서버에 남은 한도를 묻는 API가 아직 없다
     track: trackEvent
   })
-  provide(FOLDER_SHARE_KEY, folderShare)
+  useFolderStore().setFolderShare(folderShare) // 화면은 저장소(stores/folder.js)에서 읽는다
   // 받기 폴더: 이 방의 파일을 내 폴더에 같은 구조로 저장 (탭이 열려 있는 동안만)
   const receiveFolder = useReceiveFolder({
     roomKindOf: folderRoomKind,
@@ -104,7 +103,7 @@ export function useFolderFlow(ctx) {
     decryptToWriter: (entry, write) => decryptToWriter({ ...entry, write }),
     track: trackEvent
   })
-  provide(RECEIVE_FOLDER_KEY, receiveFolder)
+  useFolderStore().setReceiveFolder(receiveFolder)
   // 같은 네트워크 방을 알게 되면 지난번 공유를 이어 간다 (플래그가 꺼져 있으면 아무 일도 없다)
   watch(() => ctx.roomManager.ipRoomId.value, (id) => { if (id) folderShare.restore() }, { immediate: true })
 

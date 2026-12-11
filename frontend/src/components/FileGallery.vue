@@ -1,6 +1,7 @@
 <script setup>
 import { isEditableTarget } from '../utils/editable'
 import { ref, computed, watch, onMounted, onUnmounted, inject, nextTick } from 'vue'
+import { useFolderStore } from '../stores/folder'
 import { useEventListener } from '@vueuse/core'
 import FileListHeader from './mobile/FileListHeader.vue'
 import SelectionBar from './mobile/SelectionBar.vue'
@@ -19,7 +20,7 @@ import { createEnterStagger } from '../utils/enterStagger'
 import { isPrivateScope } from '../composables/useShareScope'
 
 // 폴더 공유 엔진 (App 이 provide. 없으면 폴더 공유 UI 는 전혀 나오지 않는다)
-const folderShare = inject(FOLDER_SHARE_KEY, null)
+const folderShare = inject(FOLDER_SHARE_KEY, null) ?? useFolderStore().folderShare
 const folderTopState = computed(() => folderShare?.state.value || 'idle')
 
 const props = defineProps({

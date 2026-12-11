@@ -1,6 +1,7 @@
 <script setup>
 /** 파일 목록 머리줄: 왼쪽 "파일 N개", 오른쪽 [선택/완료] [⋯](→ 모두 다운로드 / 모든 파일 삭제 시트) */
 import { ref, computed, inject } from 'vue'
+import { useFolderStore } from '../../stores/folder'
 import { RECEIVE_FOLDER_KEY } from '../../utils/receiveFolderContext'
 import { useI18n } from 'vue-i18n'
 import { useEscapeClose } from '../../composables/useEscapeClose'
@@ -23,7 +24,7 @@ const label = computed(() => {
 })
 const open = ref(false)
 // 자동 저장(PC 전용, 기존 동작·상태 그대로)
-const rf = inject(RECEIVE_FOLDER_KEY, null)
+const rf = inject(RECEIVE_FOLDER_KEY, null) ?? useFolderStore().receiveFolder
 const autoRunning = computed(() => !!rf && rf.state.value === 'running')
 const autoOn = computed(() => !!rf && !props.privateMode)
 const autoDisabled = computed(() => !autoRunning.value && !rf?.available.value)

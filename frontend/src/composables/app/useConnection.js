@@ -8,13 +8,14 @@ import { socketService } from '../../services/socketService'
 import { startP2pProbe } from '../../services/p2pProbe'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
+import { subscribeReconnected, subscribeIpRoomChanged } from '../../services/socketBridge'
 
 export function useConnection(ctx) {
   // ========================================
   // 재연결 콜백 등록
   // ========================================
 
-  const offReconnected = ctx.socket.onReconnected(({ recovered = false } = {}) => {
+  const offReconnected = subscribeReconnected(ctx.socket, ({ recovered = false } = {}) => {
     // 재접속 후 처음 받는 목록은 초기 목록으로 취급해 토스트를 띄우지 않는다
     ctx.presence.markInitial()
     console.log('[App] 재연결 완료')
@@ -52,7 +53,7 @@ export function useConnection(ctx) {
   })
 
   // 복구된 연결에서 같은 네트워크 방이 바뀌면(와이파이 전환 등) 새 방 기준으로 목록·접속 기기를 다시 맞춘다
-  const offIpRoomChanged = ctx.socket.onIpRoomChanged?.(() => {
+  const offIpRoomChanged = subscribeIpRoomChanged(ctx.socket, () => {
     ctx.presence.markInitial()
     ctx.roomManager.setRooms({
       globalRoomId: ctx.socket.globalRoomId.value,

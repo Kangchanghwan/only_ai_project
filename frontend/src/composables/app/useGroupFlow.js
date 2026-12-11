@@ -8,10 +8,12 @@ import { socketService } from '../../services/socketService'
 import { isValidIdentity, sameIdentity, identityName, animalEmoji } from '../../utils/identity'
 import { t } from '../../i18n/translate'
 
+import { subscribeRoomName } from '../../services/socketBridge'
+
 export function useGroupFlow(ctx) {
   // 방 이름 바꾸기(방 전원 공유): 방 키로 암호화해 서버를 거쳐 전한다. 서버가 보내는 새 이름은 복호화에 실패하면 무시한다
   const roomNames = useRoomNames({ privateRooms: ctx.privateRooms, socket: ctx.socket })
-  socketService.onPair?.('room-name', (p) => { if (p && typeof p.roomId === 'string') roomNames.applyRemote(p.roomId, p.name) })
+  subscribeRoomName(socketService, (roomId, name) => roomNames.applyRemote(roomId, name))
   async function handleRenameRoom({ roomId, name }) {
     const result = await roomNames.renameRoom(roomId, name)
     if (result === 'ok') ctx.notification.showSuccess(t('roomList.renamed'))
