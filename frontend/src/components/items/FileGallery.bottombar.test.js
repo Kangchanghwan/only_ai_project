@@ -115,7 +115,7 @@ describe('모바일: 아이콘 칸 점선 + 처음 한 번 안내 줄', () => {
     const mode = ref(false)
     const Host = defineComponent({ setup() { prov(MOBILE_SELECT_KEY, { mode, barEl: ref(null) }); return () => h(FileGallery, { files, texts, roomId: 'r', mobile: true }) } })
     const w = mount(Host, { global: { plugins: [i18n] }, attachTo: document.body })
-    expect(w.get('[data-testid="select-tile"]').classes().join(' ')).toContain('max-sm:after:border-dashed')
+    expect(w.get('[data-testid="select-tile"]').classes().join(' ')).not.toContain('border-dashed')
     expect(w.get('[data-testid="select-hint"]').classes().join(' ')).toContain('border-primary')
     expect(w.get('[data-testid="select-hint"]').text()).toContain('여러 개를 한 번에')
     await w.get('[data-testid="select-hint-close"]').trigger('click')
