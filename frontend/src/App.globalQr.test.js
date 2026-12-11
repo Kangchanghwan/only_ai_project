@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref } from 'vue'
+import { createPinia, setActivePinia } from 'pinia'
 
 const track = vi.hoisted(() => vi.fn())
 const confirmed = vi.hoisted(() => vi.fn())
@@ -84,6 +85,7 @@ describe('App ?open=global (전체 공유 QR 도착)', () => {
   it('새로고침(저장값만 있는 새 마운트)하면 기억된 스코프로 돌아간다', async () => {
     w = await mountAt('/?open=global', 'ip')
     w.unmount()
+    setActivePinia(createPinia()) // 새로고침 = 저장소도 새로
     w = await mountAt('/', 'ip')
     expect(w.findComponent({ name: 'RoomScreen' }).props('scope')).toBe('ip')
   })

@@ -7,7 +7,7 @@
  */
 import { deleteConfirmNames } from './utils/deleteConfirmNames'
 import { onMounted, onUnmounted, ref, computed, watch, nextTick, defineAsyncComponent, provide } from 'vue'
-import { useRoomManager } from './composables/useRoomManager'
+import { useRoomStore } from './stores/room'
 import { useFileManager } from './composables/useFileManager'
 import { useClipboard } from './composables/useClipboard'
 import { useSocket } from './composables/useSocket'
@@ -18,7 +18,7 @@ import { prepareLockedEntry, lockedNameOf, openLockedFile, decryptToWriter } fro
 import { useTextShare } from './composables/useTextShare'
 import { useTextQueue, textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from './composables/useTextQueue'
 import { roomDisplayName } from './utils/roomDisplayName'
-import { useShareScope, isPrivateScope, privateRoomIdOfScope, scopeForPrivateRoom } from './composables/useShareScope'
+import { isPrivateScope, privateRoomIdOfScope, scopeForPrivateRoom } from './composables/useShareScope'
 import { usePrivateRooms } from './composables/usePrivateRooms'
 import { checkReturn as checkReturnVisit } from './utils/activationMetrics'
 import { usePairFlow } from './composables/usePairFlow'
@@ -84,14 +84,15 @@ const ShareConfirmSheet = defineAsyncComponent(() => import('./components/ShareC
 // Composables 초기화
 // ========================================
 
-const roomManager = useRoomManager()
+const roomStore = useRoomStore() // 방 ID·공유 범위·지금 방은 저장소 하나에서 (stores/room.js)
+const roomManager = roomStore.roomManager
 const fileManager = useFileManager()
 const clipboard = useClipboard()
 const socket = useSocket()
 const notification = useNotification()
 const download = useDownload()
 const textShare = useTextShare()
-const shareScope = useShareScope()
+const shareScope = roomStore.shareScope
 // 전체 공유로 처음 보낼 때 한 번 확인 (파일 선택/드롭/전역 붙여넣기/텍스트 공유 공통)
 const publicGuard = usePublicShareGuard()
 const lockState = useLockState()
@@ -418,7 +419,7 @@ function handlePrivateLeftMessage(message) {
 }
 
 // 현재 선택된 scope('ip'|'global')에 대응하는 룸 ID — 피드 필터링/업로드 대상 공통 기준
-const activeRoomId = computed(() => roomManager.roomIdForScope(shareScope.scope.value))
+const activeRoomId = computed(() => roomStore.activeRoomId)
 
 // 화면에 표시할 파일/텍스트를 활성 scope로 필터링한다.
 // 실제 데이터 로딩(loadFilesFromRooms, 소켓 수신)은 두 룸 모두 백그라운드로 계속 진행되며,
@@ -1748,7 +1749,7 @@ function takeQrCode() {
 }
 const onQrCodeEvent = () => takeQrCode()
 // 방 탭 QR: 지금 보고 있는 방의 꼬리표를 QR에 담는다
-watch(() => privateRoomIdOfScope(shareScope.scope.value), (id) => qrHost.setRoom(id), { immediate: true })
+watch(() => roomStore.activePrivateRoomId, (id) => qrHost.setRoom(id), { immediate: true })
 
 /** 방 탭 QR 스캔 결과: 그룹 초대·QR 링크면 기존 입장 흐름으로 잇는다 */
 function handleScanResult(text) {
