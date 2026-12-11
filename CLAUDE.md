@@ -156,5 +156,5 @@ VITE_MAX_ROOM_SIZE_MB=500
 
 - `backend/src/config/supabase.ts` is a legacy Supabase reference — R2 is the current storage.
 - `frontend/ARCHITECTURE.md` is outdated (still references Supabase).
-- **`backend/CLAUDE.md` is significantly outdated**: describes 6-digit room numbers (100000-999999) and `room-${roomNumber}` format, but the current architecture uses a single shared room (`room-shared`). Trust the root CLAUDE.md over `backend/CLAUDE.md` when they conflict.
+- **`backend/CLAUDE.md` is significantly outdated**: describes 6-digit room numbers (100000-999999) and `room-${roomNumber}` format, but the current architecture uses IP-scoped rooms plus 1:1 and group rooms. Trust the root CLAUDE.md over `backend/CLAUDE.md` when they conflict.
 - Root `README.md` is also outdated (describes the old 6-digit room model in Korean).
