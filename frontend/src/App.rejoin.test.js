@@ -37,15 +37,15 @@ import { usePrivateRooms } from './composables/usePrivateRooms.js'
 import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { newRoomSecret } from './utils/pairCrypto.js'
 
-const RoomScreenStub = { name: 'RoomScreen', template: '<div />', props: ['scope', 'privateRooms'] }
+const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'privateRooms'] }
 const flush = async () => { for (let i = 0; i < 6; i++) await flushPromises() }
-const room = (w) => w.findComponent({ name: 'RoomScreen' })
+const room = (w) => w.findComponent({ name: 'RoomScreenView' })
 const peerDev = { socketId: 'peerNew', identity: { adj: 1, animal: 1 }, deviceType: 'mobile', browser: 'Safari', os: 'iOS' }
 
 async function mountApp() {
   localStorage.setItem('share-scope', 'ip')
   const wrapper = mount(App, {
-    global: { plugins: [i18n], stubs: { RoomScreen: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
+    global: { plugins: [i18n], stubs: { RoomScreenView: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
     attachTo: document.body
   })
   await new Promise((r) => setTimeout(r, 300))

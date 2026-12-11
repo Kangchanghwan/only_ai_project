@@ -34,7 +34,7 @@ import App from './App.vue'
 import i18n from './i18n/index.js'
 import { notificationService } from './services/notificationService.js'
 
-const RoomScreenStub = { name: 'RoomScreen', template: '<div />', props: ['scope'] }
+const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope'] }
 const flush = async () => { for (let i = 0; i < 5; i++) await flushPromises() }
 
 async function mountAt(url, stored) {
@@ -43,7 +43,7 @@ async function mountAt(url, stored) {
   if (stored) localStorage.setItem('share-scope', stored)
   window.history.replaceState.mockClear?.()
   const w = mount(App, {
-    global: { plugins: [i18n], stubs: { RoomScreen: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
+    global: { plugins: [i18n], stubs: { RoomScreenView: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
     attachTo: document.body
   })
   await new Promise((r) => setTimeout(r, 300))
@@ -63,7 +63,7 @@ describe('App ?open=global (전체 공유 QR 도착)', () => {
 
   it('전체 공유 탭으로 열고, 저장하지 않으며, 토스트·이벤트를 한 번 보낸다', async () => {
     w = await mountAt('/?utm_source=qr&open=global', 'ip')
-    expect(w.findComponent({ name: 'RoomScreen' }).props('scope')).toBe('global')
+    expect(w.findComponent({ name: 'RoomScreenView' }).props('scope')).toBe('global')
     expect(localStorage.getItem('share-scope')).toBe('ip')
     expect(toastSpy.mock.calls.filter(([m]) => String(m).includes('전체 공유 탭으로 열었어요'))).toHaveLength(1)
     expect(track.mock.calls.filter(([n]) => n === 'global_qr_arrive')).toHaveLength(1)
@@ -87,12 +87,12 @@ describe('App ?open=global (전체 공유 QR 도착)', () => {
     w.unmount()
     setActivePinia(createPinia()) // 새로고침 = 저장소도 새로
     w = await mountAt('/', 'ip')
-    expect(w.findComponent({ name: 'RoomScreen' }).props('scope')).toBe('ip')
+    expect(w.findComponent({ name: 'RoomScreenView' }).props('scope')).toBe('ip')
   })
 
   it('open 파라미터가 없으면 아무 일도 없다', async () => {
     w = await mountAt('/?utm_source=qr', 'ip')
-    expect(w.findComponent({ name: 'RoomScreen' }).props('scope')).toBe('ip')
+    expect(w.findComponent({ name: 'RoomScreenView' }).props('scope')).toBe('ip')
     expect(track.mock.calls.some(([n]) => n === 'global_qr_arrive')).toBe(false)
   })
 })

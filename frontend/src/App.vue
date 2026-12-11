@@ -15,6 +15,7 @@ import RoomScreen from './components/RoomScreen.vue'
 import ConfirmSheet from './components/mobile/ConfirmSheet.vue'
 import NotificationToast from './components/NotificationToast.vue'
 import { runAppSections } from './composables/app'
+import { useAppStore } from './stores/app'
 
 const DownloadPage = defineAsyncComponent(() => import('./components/DownloadPage.vue'))
 const LockedLinkPage = defineAsyncComponent(() => import('./components/LockedLinkPage.vue'))
@@ -30,68 +31,12 @@ const PictureCodeEnterSheet = defineAsyncComponent(() => import('./components/Pi
 const ShareConfirmSheet = defineAsyncComponent(() => import('./components/ShareConfirmSheet.vue'))
 
 const ctx = runAppSections({})
+useAppStore().setContext(ctx)
 const {
-  roomManager,
-  fileManager,
-  clipboard,
-  socket,
-  notification,
-  download,
-  shareScope,
-  publicGuard,
-  isConnecting,
-  initialTextsLoading,
-  privateRooms,
-  handleRerollIdentity,
-  currentRoute,
-  qrHost,
-  pairFlow,
-  incomingSession,
-  isMobile,
-  handleRenameRoom,
-  handleLeaveRooms,
-  groupRooms,
-  legacyStatus,
-  legacyPeerName,
-  handlePrivateLeave,
-  activeRoomId,
-  visibleFiles,
-  visibleTexts,
-  textReceiverCount,
-  textStorageMode,
-  handleUploadFiles,
-  handleCopyImage,
-  FileEditSheet,
-  editSheet,
-  onSelectScope,
-  handleEditFile,
-  handleDownloadFile,
-  multiDownload,
-  handleDownloadParallel,
-  handleCopySelectedToClipboard,
-  prefillText,
-  handleShareText,
-  undoToast,
-  undoPendingDelete,
-  handleRemoveText,
-  handleCancelQueuedText,
-  handleSendTextAsFile,
-  handleUnlockText,
-  handleClearAllTexts,
-  handleCopyText,
-  handlePasteContent,
-  handleDeleteFile,
-  confirmSheet,
-  answerConfirm,
-  handleDeleteSelected,
-  handleClearStorage,
-  handleLoadMore,
-  isShareConfirmOpen,
-  shareConfirmSummary,
-  handleShareConfirm,
-  handleShareCancel,
-  qrArrival,
-  handleScanResult
+  roomManager, socket, notification, download, shareScope, publicGuard, privateRooms, currentRoute, qrHost, pairFlow,
+  incomingSession, isMobile, groupRooms, legacyStatus, legacyPeerName, handleUploadFiles, FileEditSheet, editSheet,
+  multiDownload, undoToast, undoPendingDelete, confirmSheet, answerConfirm, isShareConfirmOpen, shareConfirmSummary,
+  handleShareConfirm, handleShareCancel
 } = ctx
 </script>
 
@@ -114,70 +59,7 @@ const {
       />
 
       <!-- 일반 룸 화면 -->
-      <RoomScreen
-        v-else
-        :is-connecting="isConnecting"
-        :room-id="activeRoomId"
-        :files="visibleFiles"
-        :texts="visibleTexts"
-        :text-receiver-count="textReceiverCount"
-        :text-storage-mode="textStorageMode"
-        :is-loading="fileManager.isLoading.value || isConnecting || initialTextsLoading"
-        :user-count="socket.usersInRoom.value"
-        :scope="shareScope.scope.value"
-        :ip-room-devices="socket.ipRoomDevices.value"
-        :global-room-devices="socket.globalRoomDevices.value"
-        :qr-url="qrHost.qrUrl.value"
-        :qr-pinned-device="qrArrival.pinned.value"
-        :my-identity="socket.myIdentity.value"
-        :my-socket-id="socket.mySocketId.value"
-        :reroll-available-at="socket.rerollAvailableAt.value"
-        :pair-enabled="pairFlow.enabled"
-        :private-rooms="privateRooms.rooms"
-        :private-devices="socket.privateRoomDevices?.value ?? {}"
-        :pair-states="pairFlow.pairStates.value"
-        :highlight-room-id="pairFlow.highlightRoomId.value"
-        @pair-invite="pairFlow.invite"
-        @pair-cancel="pairFlow.cancel"
-        :pair-incoming="pairFlow.incoming.value"
-        :nav-active-room-id="activeRoomId"
-        :nav-pending="!!pairFlow.incoming.value || !!groupRooms.joinSheet.value"
-        @pair-confirm="pairFlow.confirmInvite"
-        @leave-private="handlePrivateLeave"
-        @leave-rooms="handleLeaveRooms"
-        @rename-room="handleRenameRoom"
-        @scan-result="handleScanResult"
-        @group-create="groupRooms.createRoom"
-        @group-add="groupRooms.openChoice"
-        @code-enter="groupRooms.openEnter"
-        @group-invite="groupRooms.openInvite"
-        @reroll-identity="handleRerollIdentity"
-        @hint-copied="notification.showSuccess(t('file.copied'))"
-        :has-more="fileManager.hasMoreForRoom(activeRoomId)"
-        @copy-image="handleCopyImage"
-        @upload-files="handleUploadFiles"
-        @select-scope="onSelectScope"
-        @download-file="handleDownloadFile"
-        @edit-file="handleEditFile"
-        @download-parallel="handleDownloadParallel"
-        @copy-selected-to-clipboard="handleCopySelectedToClipboard"
-        @delete-file="handleDeleteFile"
-        @delete-selected="handleDeleteSelected"
-        @clear-storage="handleClearStorage"
-        @remove-text="handleRemoveText"
-        @cancel-text="handleCancelQueuedText"
-        @unlock-text="handleUnlockText"
-        @send-text-as-file="handleSendTextAsFile"
-        @clear-all-texts="handleClearAllTexts"
-        @copy-text="handleCopyText"
-        @paste-content="handlePasteContent"
-        :prefill-text="prefillText"
-        @share-text="handleShareText"
-        :uploads="notification.uploads.value"
-        @cancel-upload="cancelUpload"
-        @cancel-all="cancelAllUploads"
-        @load-more="handleLoadMore"
-      />
+      <RoomScreen v-else />
 
       <!-- 창 전체 드롭 -->
       <WindowDropOverlay

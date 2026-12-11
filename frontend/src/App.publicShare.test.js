@@ -28,13 +28,13 @@ vi.mock('./composables/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
 import App from './App.vue'
 import i18n from './i18n/index.js'
 
-const RoomScreenStub = { name: 'RoomScreen', template: '<div />', props: ['scope', 'uploads'] }
+const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'uploads'] }
 const flush = async () => { for (let i = 0; i < 5; i++) await flushPromises() }
 
 async function mountApp() {
   localStorage.setItem('share-scope', 'ip')
   const wrapper = mount(App, {
-    global: { plugins: [i18n], stubs: { RoomScreen: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
+    global: { plugins: [i18n], stubs: { RoomScreenView: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
     attachTo: document.body
   })
   await vi.waitFor(() => expect(document.querySelector('[data-testid="public-share-confirm"]')).toBeNull())
@@ -43,7 +43,7 @@ async function mountApp() {
   return wrapper
 }
 
-const room = (w) => w.findComponent({ name: 'RoomScreen' })
+const room = (w) => w.findComponent({ name: 'RoomScreenView' })
 const textEmit = (w, content) => new Promise((resolve) => room(w).vm.$emit('share-text', { content, done: resolve }))
 const pasteEvent = (target, text) => {
   const ev = new Event('paste', { bubbles: true })

@@ -35,7 +35,7 @@ import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { newRoomSecret } from './utils/pairCrypto.js'
 
 const G = 'prv-g-' + 'ab12'.repeat(6)
-const RoomScreenStub = { name: 'RoomScreen', template: '<div />', props: ['scope', 'privateRooms'] }
+const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'privateRooms'] }
 const flush = async () => { for (let i = 0; i < 6; i++) await flushPromises() }
 const me = { socketId: 'me', identity: { adj: 1, animal: 1 } }
 const octo = (socketId = 'o1') => ({ socketId, identity: { adj: 3, animal: 5 }, deviceType: 'desktop', browser: 'Chrome', os: 'macOS' })
@@ -54,7 +54,7 @@ describe('App 입장·퇴장 토스트 (어느 방인지 표시)', () => {
     notificationService.hideNotification()
     toastSpy = vi.spyOn(notificationService, 'showNotification')
     localStorage.setItem('share-scope', 'ip')
-    w = mount(App, { global: { plugins: [i18n], stubs: { RoomScreen: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } }, attachTo: document.body })
+    w = mount(App, { global: { plugins: [i18n], stubs: { RoomScreenView: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } }, attachTo: document.body })
     await vi.advanceTimersByTimeAsync(300)
     await flush()
   })

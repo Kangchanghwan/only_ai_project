@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import RoomScreen from './RoomScreen.vue'
+import RoomScreen from './RoomScreenView.vue'
 import i18n from '../i18n/index.js'
 import { createI18n } from 'vue-i18n'
 import koMsgs from '../i18n/locales/ko.json'

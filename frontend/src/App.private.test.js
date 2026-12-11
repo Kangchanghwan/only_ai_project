@@ -32,15 +32,15 @@ import i18n from './i18n/index.js'
 import { usePrivateRooms } from './composables/usePrivateRooms.js'
 import { newRoomSecret } from './utils/pairCrypto.js'
 
-const RoomScreenStub = { name: 'RoomScreen', template: '<div />', props: ['scope', 'uploads', 'texts', 'privateRooms'] }
+const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'uploads', 'texts', 'privateRooms'] }
 const flush = async () => { for (let i = 0; i < 5; i++) await flushPromises() }
-const room = (w) => w.findComponent({ name: 'RoomScreen' })
+const room = (w) => w.findComponent({ name: 'RoomScreenView' })
 const textEmit = (w, content) => new Promise((resolve) => room(w).vm.$emit('share-text', { content, done: resolve }))
 
 async function mountApp() {
   localStorage.setItem('share-scope', 'ip')
   const wrapper = mount(App, {
-    global: { plugins: [i18n], stubs: { RoomScreen: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
+    global: { plugins: [i18n], stubs: { RoomScreenView: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
     attachTo: document.body
   })
   await new Promise((r) => setTimeout(r, 300))

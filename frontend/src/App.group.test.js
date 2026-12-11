@@ -44,9 +44,9 @@ import { buildInviteUrl } from './utils/groupInvite.js'
 
 const G = 'prv-g-' + 'ab12'.repeat(6)
 const G2 = 'prv-g-' + 'cd34'.repeat(6)
-const RoomScreenStub = { name: 'RoomScreen', template: '<div />', props: ['scope', 'privateRooms'], emits: ['group-create', 'group-invite', 'leave-private'] }
+const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'privateRooms'], emits: ['group-create', 'group-invite', 'leave-private'] }
 const flush = async () => { for (let i = 0; i < 6; i++) await flushPromises() }
-const room = (w) => w.findComponent({ name: 'RoomScreen' })
+const room = (w) => w.findComponent({ name: 'RoomScreenView' })
 const hashOf = (url) => url.slice(url.indexOf('#'))
 const q = (id) => document.body.querySelector(`[data-testid="${id}"]`)
 const peerDev = { socketId: 'other', identity: { adj: 2, animal: 2 }, deviceType: 'mobile', browser: 'Safari', os: 'iOS' }
@@ -55,7 +55,7 @@ const inviteHash = (over = {}) => hashOf(buildInviteUrl('https://app.test', { ro
 async function mountApp() {
   localStorage.setItem('share-scope', 'ip')
   const wrapper = mount(App, {
-    global: { plugins: [i18n], stubs: { RoomScreen: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
+    global: { plugins: [i18n], stubs: { RoomScreenView: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
     attachTo: document.body
   })
   await new Promise((r) => setTimeout(r, 300))

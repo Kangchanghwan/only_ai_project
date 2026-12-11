@@ -48,21 +48,21 @@ import { notificationService } from './services/notificationService'
 const shown = vi.spyOn(notificationService, 'showNotification')
 const notifications = () => shown.mock.calls.map((c) => c[0])
 
-const RoomScreenStub = { name: 'RoomScreen', template: '<div />', props: ['scope', 'uploads', 'texts', 'textReceiverCount', 'textStorageMode'] }
+const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'uploads', 'texts', 'textReceiverCount', 'textStorageMode'] }
 const flush = async () => { for (let i = 0; i < 5; i++) await flushPromises() }
 const lockState = useLockState()
 
 async function mountApp() {
   localStorage.setItem('share-scope', 'ip')
   const w = mount(App, {
-    global: { plugins: [i18n], stubs: { RoomScreen: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
+    global: { plugins: [i18n], stubs: { RoomScreenView: RoomScreenStub, DownloadPage: true, NotificationToast: true, ShareConfirmSheet: true } },
     attachTo: document.body
   })
   await new Promise((r) => setTimeout(r, 300))
   await flush()
   return w
 }
-const room = (w) => w.findComponent({ name: 'RoomScreen' })
+const room = (w) => w.findComponent({ name: 'RoomScreenView' })
 const textEmit = (w, content) => new Promise((resolve) => room(w).vm.$emit('share-text', { content, done: resolve }))
 
 describe('App 텍스트 10분 보관', () => {
