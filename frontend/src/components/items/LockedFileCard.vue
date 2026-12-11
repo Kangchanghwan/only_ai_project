@@ -341,7 +341,7 @@ onUnmounted(() => clearInterval(revealTimer))
       @keydown.enter.prevent="emit('toggle-selection', file)"
     />
     <!-- 아이콘 칸: 자물쇠 (풀리면 열린 자물쇠). 선택 표시는 행 테두리만 두껍게 -->
-    <div class="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0">
+    <div class="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0" :class="[mobile && !selectMode && selectable ? 'max-sm:after:content-[\'\'] max-sm:after:absolute max-sm:after:inset-0 max-sm:after:border max-sm:after:border-dashed max-sm:after:border-text-secondary max-sm:after:pointer-events-none' : '']" data-testid="select-tile">
         <div
           class="w-8 h-8 sm:w-10 sm:h-10 rounded-none flex items-center justify-center"
           :class="[accentBgSoft10, accentText]"

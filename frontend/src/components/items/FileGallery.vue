@@ -2,9 +2,9 @@
 import { isEditableTarget } from '../../utils/editable'
 import { ref, computed, watch, onMounted, onUnmounted, inject, nextTick } from 'vue'
 import { useFolderStore } from '../../stores/folder'
-import { useEventListener } from '@vueuse/core'
+import { useEventListener, useStorage } from '@vueuse/core'
 import DownloadControls from './DownloadControls.vue'
-import FileListHeader from '../mobile/FileListHeader.vue'
+import PcBottomBar from './PcBottomBar.vue'
 import SelectionBar from '../mobile/SelectionBar.vue'
 import { useSelection } from '../../composables/items/useSelection'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
@@ -146,7 +146,7 @@ function handleKeydown(event) {
 // ── 모바일 셸: 선택 모드(상태는 셸과 공유) ──
 // 모바일 셸은 상태를 셸과 공유하고, 데스크톱은 이 목록 안에서 자체로 갖는다
 const injectedSel = inject(MOBILE_SELECT_KEY, null)
-const mSel = injectedSel || { mode: ref(false), barEl: ref(null), listBarEl: ref(null) }
+const mSel = injectedSel || { mode: ref(false), barEl: ref(null) }
 const selecting = computed(() => !!props.mobile && mSel.mode.value)
 let deleteWatch = false
 let deleteTimer = null
@@ -184,6 +184,13 @@ function onSelectedDelete() {
   deleteTimer = setTimeout(() => { deleteWatch = false }, 30000)
   emit('delete-selected', selectedFilesArray.value, selectedTextIds.value)
 }
+function onBarSelectAll() {
+  if (!selecting.value) mSel.mode.value = true
+  toggleSelectEverything()
+}
+// 모바일 안내 줄: 선택 모드를 한 번이라도 쓰면 다시 안 뜬다
+const selectHintDone = useStorage('oap-select-hint-done', false)
+watch(selecting, (on) => { if (on && injectedSel) selectHintDone.value = true })
 function downloadAll() { if (selectableFiles.value.length) emit('download-parallel', selectableFiles.value) }
 function downloadSelectedMobile() { if (selectedCount.value > 0) { emit('download-parallel', selectedFilesArray.value) } }
 
@@ -251,20 +258,13 @@ onUnmounted(() => {
       <Teleport v-if="mobile && injectedSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
         <SelectionBar :count="selectedTotal" :download-count="selectedCount" :all-selected="everythingSelected" :total="selectableTotal" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectEverything" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
       </Teleport>
-      <Teleport v-if="mobile && injectedSel && mSel.listBarEl.value && !selecting && hasItems" :to="mSel.listBarEl.value">
-        <FileListHeader
-          :count="files.length"
-          :text-count="texts.length"
-          :selecting="false"
-          :can-clear-all="!isPrivate"
-          :private-mode="isPrivate"
-          :scope="scope"
-          @toggle-select="enterSelection()"
-          @download-all="downloadAll"
-          @clear-all="$emit('clear-storage')"
-          @clear-texts="$emit('clear-all-texts')"
-        />
-      </Teleport>
+      <!-- 모바일 처음 한 번 안내: 항목이 2개 이상일 때 목록 맨 위. 선택 모드를 쓰거나 ✕ 를 누르면 다시 안 뜬다 -->
+      <div v-if="mobile && injectedSel && !selecting && !selectHintDone && files.length + texts.length >= 2" class="sm:hidden flex items-center gap-2 pl-3 border border-primary rounded-none bg-surface text-ink" data-testid="select-hint">
+        <p class="flex-1 min-w-0 m-0 py-2 text-xs font-bold leading-snug">{{ $t('mobile.selectHint') }}</p>
+        <button type="button" class="shrink-0 w-11 min-h-[44px] inline-flex items-center justify-center bg-transparent text-ink" :aria-label="$t('mobile.selectHintClose')" data-testid="select-hint-close" @click="selectHintDone = true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="w-4 h-4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
       <div v-if="texts.length > 0 && !mobile" class="flex justify-end -mb-1">
         <button
           type="button"
@@ -364,23 +364,23 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <!-- PC: 화면 아래에 붙는 한 줄 (선택 모드 중에는 선택 바로 바뀐다). 모바일은 위 Teleport 로 셸이 자리를 준다 -->
-    <div v-if="mobile && !injectedSel && !isLoading && hasItems" class="sticky bottom-0 z-30 mt-2 bg-surface" data-testid="list-bottom-bar">
-      <SelectionBar v-if="selecting" :count="selectedTotal" :download-count="selectedCount" :all-selected="everythingSelected" :total="selectableTotal" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectEverything" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
-      <FileListHeader
-        v-else
-        :count="files.length"
-        :text-count="texts.length"
-        :selecting="false"
-        :can-clear-all="!isPrivate"
-        :private-mode="isPrivate"
-        :scope="scope"
-        @toggle-select="enterSelection()"
-        @download-all="downloadAll"
-        @clear-all="$emit('clear-storage')"
-        @clear-texts="$emit('clear-all-texts')"
-      />
-    </div>
+    <!-- PC: 카드 안쪽 아래에 붙는 아이콘+라벨 바 (선택 모드면 선택 칸으로 바뀐다). 모바일은 위 Teleport 로 셸이 자리를 준다 -->
+    <PcBottomBar
+      v-if="mobile && !injectedSel && !isLoading && hasItems"
+      :selecting="selecting"
+      :total="files.length + texts.length"
+      :selected-total="selectedTotal"
+      :selectable-total="selectableTotal"
+      :download-count="selecting ? selectedCount : selectableFiles.length"
+      :all-selected="selecting && everythingSelected"
+      :scope="scope"
+      :private-mode="isPrivate"
+      @select-all="onBarSelectAll"
+      @download="selecting ? downloadSelectedMobile() : downloadAll()"
+      @delete-selected="onSelectedDelete"
+      @clear-all="$emit('clear-storage')"
+      @release="exitSelection"
+    />
 
   </div>
 </template>

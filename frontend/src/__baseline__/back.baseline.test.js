@@ -39,7 +39,7 @@ describe('기준선: FileGallery 선택 모드 뒤로 가기', () => {
     const push = vi.spyOn(history, 'pushState')
     const w = mount(Host, { global: { plugins: [i18n] }, attachTo: document.body })
     await w.vm.$nextTick()
-    document.querySelector('[data-testid="file-select-toggle"]').click(); await w.vm.$nextTick()
+    document.querySelector('.file-row').click(); await w.vm.$nextTick() // 행 본문을 누르면 선택 모드
     expect(mode.value).toBe(true)
     expect(push).toHaveBeenCalled()
     pop(); await w.vm.$nextTick()

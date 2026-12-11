@@ -63,9 +63,8 @@ describe('Shift+클릭 범위 선택', () => {
   const files = [1, 2, 3, 4].map((n) => ({ name: `f${n}.pdf`, size: 1, type: 'application/pdf', roomId: 'r', created: 100 - n, url: 'http://x/' + n }))
   it('앵커부터 Shift+클릭한 파일까지 선택', async () => {
     const w = mount(FileGallery, { props: { files, roomId: 'r', mobile: true }, global: { plugins: [i18n] }, attachTo: document.body })
-    await w.get('[data-testid="file-select-toggle"]').trigger('click')
     const rows = () => w.findAll('.file-row')
-    await rows()[0].trigger('click')
+    await rows()[0].trigger('click') // 행 탭 = 선택 모드 진입 + 선택
     await rows()[2].trigger('click', { shiftKey: true })
     expect(w.findAll('[data-selected="true"]')).toHaveLength(3)
     w.unmount()

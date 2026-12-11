@@ -969,6 +969,14 @@
     "selBarClearAll": "모두 삭제",
     "selBarEnd": "끝내기",
     "navNewItems": "새 항목 {n}개",
-    "navNewNews": "새 소식 있음"
+    "navNewNews": "새 소식 있음",
+    "selectHint": "여러 개를 한 번에 받거나 지우려면 항목을 눌러 선택하세요",
+    "selectHintClose": "안내 닫기",
+    "clearChoiceFiles": "파일만",
+    "clearChoiceTexts": "텍스트까지",
+    "barGetAll": "모두 받기",
+    "barRelease": "선택 해제",
+    "confirmClearBodyTexts": "이 방의 파일 {n}개와 텍스트 {m}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
+    "confirmClearTitleTexts": "모든 파일과 텍스트를 삭제할까요?"
   }
 }

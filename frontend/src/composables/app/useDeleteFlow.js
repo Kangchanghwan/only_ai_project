@@ -196,15 +196,16 @@ export function useDeleteFlow(ctx) {
         title: t(kind === 'clear' ? 'mobile.confirmClearTitle' : 'mobile.confirmDeleteTitle'),
         body: extra.body ? extra.body : kind === 'delete' && names.length > 0 && names.length <= 3 ? t('mobile.confirmDeleteBodyNames', { names: names.join(', '), n: count }) : t(kind === 'clear' ? 'mobile.confirmClearBody' : 'mobile.confirmDeleteBody', { n: count }),
         ok: t(kind === 'clear' ? 'mobile.confirmClearOk' : 'mobile.confirmDeleteOk'),
-        cancel: t('mobile.confirmCancel')
+        cancel: t('mobile.confirmCancel'),
+        choices: extra.choices || null
       }
     })
   }
-  function answerConfirm(ok) {
+  function answerConfirm(ok, choice) {
     confirmSheet.value = null
     const r = confirmResolve
     confirmResolve = null
-    r?.(ok)
+    r?.(ok ? (choice || true) : false)
   }
 
   async function handleDeleteSelected(files, textIds = []) {
@@ -260,12 +261,22 @@ export function useDeleteFlow(ctx) {
     const inRoom = (ctx.fileManager.files.value || []).filter((f) => f.roomId === targetRoomId)
     const lockedCount = inRoom.filter((f) => f.locked).length
     const clearCount = inRoom.length - lockedCount
-    if (clearCount === 0 && lockedCount > 0) {
+    const textCount = (ctx.textShare.sharedTexts.value || []).filter((x) => x.roomId === targetRoomId).length
+    if (clearCount === 0 && lockedCount > 0 && textCount === 0) {
       ctx.notification.showInfo(t('mobile.clearNothing'))
       return
     }
     const clearBody = lockedCount > 0 ? t('mobile.confirmClearBodyLocked', { n: clearCount, m: lockedCount }) : undefined
-    if (!(await askConfirm('clear', clearCount, t('notification.confirmClearStorage'), [], { body: clearBody }))) return
+    // 텍스트가 있으면 "파일만 / 텍스트까지" 를 고르게 한다 (기본은 파일만)
+    const choices = textCount > 0 ? [
+      { value: 'files', label: t('mobile.clearChoiceFiles') },
+      { value: 'texts', label: t('mobile.clearChoiceTexts'), title: t('mobile.confirmClearTitleTexts'), body: t('mobile.confirmClearBodyTexts', { n: clearCount, m: textCount }) }
+    ] : null
+    const answer = await askConfirm('clear', clearCount, t('notification.confirmClearStorage'), [], { body: clearBody, choices })
+    if (!answer) return
+    const alsoTexts = answer === 'texts'
+    if (alsoTexts) handleClearAllTexts()
+    if (clearCount === 0) return
 
     try {
       const res = await ctx.fileManager.deleteAllFiles(targetRoomId)

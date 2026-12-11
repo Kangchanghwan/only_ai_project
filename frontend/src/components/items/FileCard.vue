@@ -228,7 +228,7 @@ async function handleShare(event) {
       @keydown.enter.prevent="emit('toggle-selection', file)"
     />
     <!-- 썸네일 칸: 선택돼도 그대로 둔다. 선택 표시는 행 테두리를 두껍게 하는 것뿐 -->
-    <div class="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0">
+    <div class="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0" :class="[mobile && !selectMode ? 'max-sm:after:content-[\'\'] max-sm:after:absolute max-sm:after:inset-0 max-sm:after:border max-sm:after:border-dashed max-sm:after:border-text-secondary max-sm:after:pointer-events-none' : '']" data-testid="select-tile">
         <!-- 형식 아이콘을 먼저 보여 주고, 이미지가 실제로 읽힌 뒤에만 그 위를 덮는다 (오류·빈 이미지면 아이콘 그대로) -->
         <div
           v-if="!showImagePreview || !imgLoaded"

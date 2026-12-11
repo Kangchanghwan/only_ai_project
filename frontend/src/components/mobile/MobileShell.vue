@@ -71,8 +71,7 @@ function onShareText(payload) {
 // 파일 선택 모드(FileGallery가 켜고 끈다): 켜지면 헤더 자리에 선택 바, 입력줄은 숨긴다
 const selectMode = ref(false)
 const selectBarEl = ref(null)
-const listBarEl = ref(null) // 입력줄 바로 위 얇은 줄("텍스트 N · 파일 M" [선택] [⋯]) 자리
-provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl, listBarEl })
+provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl })
 const devicesOpen = ref(false)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
@@ -206,7 +205,6 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
         <slot name="feed" />
         <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
-      <div ref="listBarEl" class="shrink-0 empty:hidden" data-testid="list-bar-slot"></div>
       <Composer
         v-if="!hideComposer && !showEmpty && !selectMode"
         ref="composerRef"

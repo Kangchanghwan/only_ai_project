@@ -43,7 +43,7 @@ const {
 
 <template>
   <div id="app">
-    <ConfirmSheet :open="!!confirmSheet" :title="confirmSheet?.title || ''" :body="confirmSheet?.body || ''" :ok-label="confirmSheet?.ok || ''" :cancel-label="confirmSheet?.cancel || ''" @ok="answerConfirm(true)" @cancel="answerConfirm(false)" />
+    <ConfirmSheet :open="!!confirmSheet" :title="confirmSheet?.title || ''" :body="confirmSheet?.body || ''" :ok-label="confirmSheet?.ok || ''" :cancel-label="confirmSheet?.cancel || ''" :choices="confirmSheet?.choices || null" @ok="answerConfirm(true, $event)" @cancel="answerConfirm(false)" />
     <div class="app-frame" :class="{ 'app-frame--narrow': currentRoute.type === 'download' }">
       <!-- 잠긴 파일 QR·링크 받기 -->
       <LockedLinkPage

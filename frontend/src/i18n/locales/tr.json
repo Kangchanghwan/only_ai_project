@@ -969,6 +969,14 @@
     "selBarClearAll": "Delete all",
     "selBarEnd": "Done",
     "navNewItems": "{n} new items",
-    "navNewNews": "new activity"
+    "navNewNews": "new activity",
+    "selectHint": "Tap items to select several and get or delete them at once",
+    "selectHintClose": "Close tip",
+    "clearChoiceFiles": "Files only",
+    "clearChoiceTexts": "Files and texts",
+    "barGetAll": "Get all",
+    "barRelease": "Clear selection",
+    "confirmClearBodyTexts": "{n} files and {m} texts in this room will disappear from every device. This cannot be undone.",
+    "confirmClearTitleTexts": "Delete all files and texts?"
   }
 }
