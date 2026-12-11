@@ -139,8 +139,6 @@ describe('RoomScreen.vue', () => {
       const appHeader = wrapper.findComponent({ name: 'AppHeader' })
       const fileGallery = wrapper.findComponent({ name: 'FileGallery' })
 
-      expect(appHeader.props('userCount')).toBe(5)
-      expect(appHeader.props('isConnecting')).toBe(true)
       expect(fileGallery.props('isLoading')).toBe(false)
     })
 

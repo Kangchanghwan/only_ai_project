@@ -89,7 +89,6 @@ function onKeydown(event) {
           :code="codeState?.code ?? null"
           :expires-at="codeState?.expiresAt ?? 0"
           :request="codeState?.request ?? null"
-          :request-count="codeState?.requestCount ?? 0"
           :mode="tab"
           @copy-command="emit('copy-command', $event)"
           @renew="emit('code-renew')"

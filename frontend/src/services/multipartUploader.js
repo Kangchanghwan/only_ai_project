@@ -13,12 +13,12 @@ const MB = 1024 * 1024
 export const MULTIPART_THRESHOLD = 100 * MB
 export const DEFAULT_PART_SIZE = 64 * MB
 export const MAX_SIGN_BATCH = 20
-export const MAX_PART_RETRIES = 4
-export const RETRY_BASE_DELAY_MS = 1000
+const MAX_PART_RETRIES = 4
+const RETRY_BASE_DELAY_MS = 1000
 /** 서명 URL은 1시간 유효 — 50분이 지나면 재서명 */
 export const SIGN_TTL_MS = 50 * 60 * 1000
-export const RESUME_MAX_AGE_MS = 24 * 60 * 60 * 1000
-export const STORAGE_PREFIX = 'mpu:'
+const RESUME_MAX_AGE_MS = 24 * 60 * 60 * 1000
+const STORAGE_PREFIX = 'mpu:'
 
 export const isMultipartFile = (size) => size > MULTIPART_THRESHOLD
 

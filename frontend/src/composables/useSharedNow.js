@@ -25,7 +25,7 @@ function onVisibility() {
 }
 
 /** 시계 사용을 시작한다. 반환된 함수를 부르면 해제(여러 번 불러도 한 번만 반영) */
-export function acquireNow() {
+function acquireNow() {
   users++
   tick()
   if (!listening && typeof document !== 'undefined') {

@@ -18,8 +18,6 @@ const props = defineProps({
   expiresAt: { type: Number, default: 0 },
   /** 맨 앞 승인 요청 { sessionId, from } 또는 null */
   request: { type: Object, default: null },
-  /** 승인 대기 중인 요청 수 */
-  requestCount: { type: Number, default: 0 },
   /** 'picture'(그림 타일) | 'terminal'(리눅스 터미널에서 칠 숫자 명령. 같은 코드를 숫자로 적는다) */
   mode: { type: String, default: 'picture' }
 })

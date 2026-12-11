@@ -67,7 +67,6 @@ watchEffect(() => {
     @code-enter="groupRooms.openEnter"
     @group-invite="groupRooms.openInvite"
     @reroll-identity="handleRerollIdentity"
-    @hint-copied="notification.showSuccess(t('file.copied'))"
     @copy-image="handleCopyImage"
     @upload-files="handleUploadFiles"
     @select-scope="onSelectScope"

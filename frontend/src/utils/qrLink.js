@@ -14,7 +14,7 @@ import { b64u, fromB64u } from './lockCrypto.js'
 
 export const QR_HASH_PREFIX = '#/qc?'
 /** 짧은 형식: #q.s.k.g.x.f[.r] (점으로 이어 붙여 QR 칸 수를 줄인다) */
-export const QR_SHORT_PREFIX = '#q.'
+const QR_SHORT_PREFIX = '#q.'
 /** QR이 가리키는 짧은 주소. index.html이 ?qr을 utm(source=qr, medium=empty_state)으로 바꿔 둔다 */
 export const QR_SHORT_BASE = 'https://www.clipboardapp.org/?qr'
 /** 회차 교체 주기 */

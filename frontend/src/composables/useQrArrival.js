@@ -14,8 +14,8 @@ import { inviteErrorText } from './usePairFlow.js'
 export const QR_FALLBACK_FLAG = 'cs_qr_fallback_sent'
 export const QR_ROSTER_TIMEOUT_MS = 5000
 // ALREADY_PAIRED일 때 저장된 방이 다시 붙기를 기다리는 간격과 최대 횟수
-export const QR_PAIRED_POLL_MS = 500
-export const QR_PAIRED_POLL_MAX = 8
+const QR_PAIRED_POLL_MS = 500
+const QR_PAIRED_POLL_MAX = 8
 
 /** 연결 세션 종료 사유 → 측정 값 */
 export function resultOfReason(reason) {

@@ -80,7 +80,6 @@ const props = defineProps({
 
 const emit = defineEmits([
   'copy-image',
-  'hint-copied',
   'upload-files',
   'download-file',
   'edit-file',
@@ -280,7 +279,6 @@ const mobileMeDevice = computed(() => {
   if (mine) return mine
   return isValidIdentity(myIdentity.value) ? { socketId: mySocketId.value || 'me', identity: myIdentity.value } : null
 })
-const mobileDeviceCount = computed(() => Math.max(1, activeDevices.value.length))
 function mobileSelect(sel) {
   if (sel.kind === 'private') emit('select-scope', scopeForPrivateRoom(sel.roomId))
   else emit('select-scope', sel.kind)
@@ -298,7 +296,6 @@ function mobileInviteQr() {
     :scope-kind="mobileScopeKind"
     :room-label="mobileRoomLabel"
     :others="mobileOthers"
-    :device-count="mobileDeviceCount"
     :room-rows="roomRows"
     :ip-count="ipRoomDevices.length"
     :ip-members="mobileIpMembers"
@@ -311,7 +308,6 @@ function mobileInviteQr() {
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
     :hide-composer="peerLeft"
-    :has-files="files.length > 0"
     :show-empty="files.length === 0 && texts.length === 0 && !isLoading && !peerLeft"
     :prefill-text="prefillText"
     :storage-mode="textStorageMode"
@@ -402,7 +398,7 @@ function mobileInviteQr() {
     </template>
   </MobileShell>
   <div v-else class="text-text-primary pb-6">
-    <AppHeader ref="headerRef" :user-count="userCount" :is-connecting="isConnecting">
+    <AppHeader ref="headerRef">
       <!-- 소개·푸터: 도움말 창 안에 두고 화면에서는 숨김(DOM 유지, SEO). 목록이 비면 메인 화면 아래로 옮긴다 -->
       <Teleport :to="extraTarget" :disabled="!showExtraInMain || !extraTarget">
       <div class="help-extra" data-testid="help-extra">

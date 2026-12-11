@@ -23,7 +23,6 @@ const props = defineProps({
   scopeKind: { type: String, default: 'ip' },
   roomLabel: { type: String, default: '' },
   others: { type: Array, default: () => [] },
-  deviceCount: { type: Number, default: 1 },
   roomRows: { type: Array, default: () => [] },
   ipCount: { type: Number, default: 0 },
   ipMembers: { type: Array, default: () => [] },
@@ -38,8 +37,6 @@ const props = defineProps({
   composeNote: { type: String, default: '' },
   /** 이 방에 주고받은 항목이 없고 불러오는 중도 아닐 때 빈 화면을 보인다 */
   showEmpty: { type: Boolean, default: false },
-  /** 파일이 있으면 하단 선택 바(DownloadControls)가 떠 있으므로 목록 아래를 비워 둔다 */
-  hasFiles: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' },

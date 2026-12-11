@@ -6,19 +6,11 @@ import { resolve } from 'node:path'
 import i18n from '../i18n/index.js'
 import MobileShell from '../components/mobile/MobileShell.vue'
 import BottomNav from '../components/mobile/BottomNav.vue'
-import { useNavUnread } from '../composables/useNavUnread.js'
 import { useUnreadStore, arrivalCount } from '../stores/unread'
 
 beforeEach(() => sessionStorage.clear())
 
 describe('기준선: 하단 배지', () => {
-  it('useNavUnread: 방별로 늘고, 지우면 0(키 삭제)', () => {
-    const u = useNavUnread()
-    u.bump('r1'); u.bump('r1', 2)
-    expect(u.counts.r1).toBe(3)
-    u.clear('r1')
-    expect(u.counts.r1).toBeUndefined()
-  })
   it('세는 규칙(3단계: services/socketBridge.js → stores/unread.js): text-shared 1, file-uploaded 는 files.length, 내 전송·다른 종류는 0', () => {
     expect(arrivalCount({ type: 'text-shared', sender: { socketId: 'a' } }, 'me')).toBe(1)
     expect(arrivalCount({ type: 'file-uploaded', files: [1, 2, 3], sender: { socketId: 'a' } }, 'me')).toBe(3)

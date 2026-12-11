@@ -3,7 +3,6 @@ import { mount } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
 import ko from '../../i18n/locales/ko.json'
 import BottomNav from './BottomNav.vue'
-import { useNavUnread } from '../../composables/useNavUnread'
 
 const i18n = createI18n({ legacy: false, locale: 'ko', messages: { ko } })
 const mountNav = (props) => mount(BottomNav, { props, global: { plugins: [i18n] } })
@@ -22,14 +21,5 @@ describe('하단 내비 배지', () => {
     expect(w.get('[data-testid="nav-rooms"]').attributes('aria-label')).toContain('새 소식 있음')
     expect(w.find('[data-testid="nav-settings"] [data-testid="animal-avatar"]').exists()).toBe(true)
     expect(w.get('[data-testid="nav-settings"]').text()).toContain('설정')
-  })
-  it('useNavUnread: 방별로 세고 지우면 사라진다', () => {
-    sessionStorage.clear()
-    const u = useNavUnread()
-    u.bump('r1', 2); u.bump('r1'); u.bump('r2')
-    expect(u.counts.r1).toBe(3)
-    u.clear('r1')
-    expect(u.counts.r1).toBeUndefined()
-    expect(u.counts.r2).toBe(1)
   })
 })

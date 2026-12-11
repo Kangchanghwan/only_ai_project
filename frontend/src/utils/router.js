@@ -63,7 +63,7 @@ export function parseRoute(hash) {
  * @param {string[]} fileNames - 파일명 배열
  * @returns {string} URL-safe Base64 인코딩된 문자열
  */
-export function encodeFileNames(fileNames) {
+function encodeFileNames(fileNames) {
   if (!Array.isArray(fileNames) || fileNames.length === 0) {
     return ''
   }
@@ -151,7 +151,7 @@ export function decodeFileNames(base64) {
  * @param {string[]} fileNames - 파일명 배열
  * @returns {string} 완전한 다운로드 페이지 URL
  */
-export function generateDownloadUrl(roomId, fileNames) {
+function generateDownloadUrl(roomId, fileNames) {
   if (!roomId || !Array.isArray(fileNames) || fileNames.length === 0) {
     console.warn('[router] generateDownloadUrl: 잘못된 파라미터')
     return ''
@@ -174,20 +174,3 @@ export function generateDownloadUrl(roomId, fileNames) {
   return url
 }
 
-/**
- * URL 길이 검증
- *
- * @param {string} url - 검증할 URL
- * @returns {Object} { isValid: boolean, length: number, maxLength: number }
- */
-export function validateUrlLength(url) {
-  const MAX_LENGTH = 2000
-  const length = url ? url.length : 0
-
-  return {
-    isValid: length <= MAX_LENGTH,
-    length,
-    maxLength: MAX_LENGTH,
-    isTooLong: length > MAX_LENGTH
-  }
-}

@@ -18,8 +18,6 @@
 import { generateEphemeral, deriveSession, newRoomSecret, wrapSecret, unwrapSecret } from '../utils/pairCrypto.js'
 import { packQrPk, unpackQrPk, qrProof, keyFingerprint, sameString, QR_MAX_PENDING } from '../utils/qrLink.js'
 
-export const PAIR_EVENTS = ['pair:incoming', 'pair:accepted', 'pair:signal', 'pair:ended', 'pair:done']
-
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v)
 const isStr = (v) => typeof v === 'string' && v.length > 0
 const QR_REASONS = new Set(['expired', 'invalid', 'busy'])

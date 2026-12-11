@@ -11,7 +11,7 @@ import { usePush } from './usePush'
 
 export const NOTIFY_PREF_KEY = 'cs_arrival_notify'
 const MAX_HIDDEN_EVENTS = 20
-export const NOTIFY_ICON = '/icon-192.png'
+const NOTIFY_ICON = '/icon-192.png'
 
 function safeTrack(name, params) {
   try { trackEvent(name, params) } catch { /* 측정 실패 무시 */ }

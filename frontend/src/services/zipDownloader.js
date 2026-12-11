@@ -133,10 +133,10 @@ function saveBlob(blob, name) {
 }
 
 /** 메모리로 ZIP을 모을 때의 상한. 넘으면 기기가 멈추기 전에 안내한다 (묶음 한도 300MB보다 여유 있게) */
-export const ZIP_MEMORY_HARD_LIMIT = 400 * 1024 * 1024
+const ZIP_MEMORY_HARD_LIMIT = 400 * 1024 * 1024
 
 /** 파일 저장 창(showSaveFilePicker)으로 디스크에 바로 쓸 수 있는지 */
-export const canSaveToFile = () => typeof window !== 'undefined' && typeof window.showSaveFilePicker === 'function'
+const canSaveToFile = () => typeof window !== 'undefined' && typeof window.showSaveFilePicker === 'function'
 
 /** 항목 하나를 받아 조각마다 sink(chunk)로 넘기고, 받은 바이트 수를 돌려준다 */
 async function pumpEntry(entry, { getLockedEntry, fetchImpl, getUrl, report, sink }) {

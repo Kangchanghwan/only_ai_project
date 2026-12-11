@@ -36,7 +36,7 @@ export function resetR2DirectBlocked() {
 export const looksBlocked = () => typeof navigator === 'undefined' || navigator.onLine !== false
 
 /** 프록시 파트 URL 판별 (`.../multipart/part?...`, 잠금은 `/locked/multipart/part`) */
-export const PROXY_PART_PATH = '/multipart/part?'
+const PROXY_PART_PATH = '/multipart/part?'
 export const isProxyPartUrl = (url) => typeof url === 'string' && url.includes(PROXY_PART_PATH)
 
 let proxyHeaders = async () => ({})

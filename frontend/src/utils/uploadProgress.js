@@ -6,7 +6,7 @@ import { trackEvent } from './analytics.js'
 /** 실패 항목을 목록에 남겨 두는 시간(ms) */
 export const FAILED_UPLOAD_REMOVE_DELAY_MS = 3000
 /** 완료 항목을 목록에 남겨 두는 시간(ms) */
-export const COMPLETED_UPLOAD_REMOVE_DELAY_MS = 1500
+const COMPLETED_UPLOAD_REMOVE_DELAY_MS = 1500
 /** 취소 토스트/GA4 이벤트를 한 번에 묶는 시간(ms). "모두 취소" 시 개수를 합치기 위함 */
 export const CANCEL_BATCH_DELAY_MS = 150
 

@@ -16,12 +16,12 @@ export const RECORD_SIZE = 1024 * 1024
 /** AES-GCM 인증 태그 */
 export const TAG_SIZE = 16
 /** 업로드 파트 하나에 들어가는 레코드 수 (평문 64MiB) */
-export const RECORDS_PER_PART = 64
+const RECORDS_PER_PART = 64
 /** 암호문 파트 크기 = 64 × (1MiB + 16) — 서버 partSize와 같아야 한다 */
 export const CT_PART_SIZE = RECORDS_PER_PART * (RECORD_SIZE + TAG_SIZE)
-export const PBKDF2_ITERATIONS = 600000
+const PBKDF2_ITERATIONS = 600000
 /** 암호화된 파일명 평문 상한 (UTF-8 바이트) */
-export const MAX_NAME_BYTES = 180
+const MAX_NAME_BYTES = 180
 
 const enc = new TextEncoder()
 const dec = new TextDecoder()
@@ -207,7 +207,7 @@ function writeU64(view, offset, n) {
 }
 
 /** 레코드 i의 iv (12B) */
-export function recordIv(np, index) {
+function recordIv(np, index) {
   const iv = new Uint8Array(12)
   iv.set(np, 0)
   writeU64(new DataView(iv.buffer), 4, index)
@@ -215,7 +215,7 @@ export function recordIv(np, index) {
 }
 
 /** 레코드 i의 AAD */
-export function recordAad(index, isLast) {
+function recordAad(index, isLast) {
   const aad = new Uint8Array(AAD_RECORD_PREFIX.length + 9)
   aad.set(AAD_RECORD_PREFIX, 0)
   const view = new DataView(aad.buffer)
@@ -229,7 +229,7 @@ export async function encryptRecord(dk, np, index, plain, isLast) {
   return new Uint8Array(ct)
 }
 
-export async function decryptRecord(dk, np, index, cipher, isLast) {
+async function decryptRecord(dk, np, index, cipher, isLast) {
   const pt = await subtle().decrypt({ name: 'AES-GCM', iv: recordIv(np, index), additionalData: recordAad(index, isLast) }, dk, cipher)
   return new Uint8Array(pt)
 }

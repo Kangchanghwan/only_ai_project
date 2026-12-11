@@ -9,9 +9,9 @@ export const FOLDER_MAX_FILES = 1000
 /** 경로 깊이 상한(루트 이름 포함). 백엔드 검증(MAX_PATH_DEPTH)과 같다 */
 export const FOLDER_MAX_DEPTH = 8
 /** 경로 한 칸의 길이 상한. 백엔드 검증과 같다 */
-export const FOLDER_MAX_SEGMENT = 100
-export const FOLDER_POLL_MS = 3000
-export const FOLDER_DEBOUNCE_MS = 500
+const FOLDER_MAX_SEGMENT = 100
+const FOLDER_POLL_MS = 3000
+const FOLDER_DEBOUNCE_MS = 500
 
 const EXCLUDED_NAME = [/^~\$/, /\.(tmp|part|crdownload|key|pem)$/i, /^thumbs\.db$/i, /^desktop\.ini$/i]
 

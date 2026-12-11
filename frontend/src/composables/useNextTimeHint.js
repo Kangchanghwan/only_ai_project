@@ -11,7 +11,7 @@ import { usePWAInstall, isIOS, isStandalone } from './usePWAInstall'
 import { sameIdentity } from '../utils/identity'
 
 export const NEXT_TIME_KEY = 'cs_next_time_hint'
-export const MAX_SHOWS = 3
+const MAX_SHOWS = 3
 export const SHOW_DELAY_MS = 1200
 export const AUTO_HIDE_MS = 20000
 
@@ -33,12 +33,6 @@ function load() {
 
 function save(state) {
   try { localStorage.setItem(NEXT_TIME_KEY, JSON.stringify(state)) } catch { /* 무시 */ }
-}
-
-/** Mac은 ⌘D, 그 외는 Ctrl+D */
-export function bookmarkKey() {
-  if (typeof navigator === 'undefined') return 'Ctrl+D'
-  return /Mac/i.test(navigator.platform || navigator.userAgent || '') ? '⌘D' : 'Ctrl+D'
 }
 
 /** 예전 변형(설치·단축어·즐겨찾기)을 다시 보여 줄 때 true로 바꾼다 */

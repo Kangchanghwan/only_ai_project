@@ -6,8 +6,8 @@ import { trackEvent } from './analytics'
 const EXT_WHITELIST = new Set(('jpg jpeg png heic heif webp gif bmp svg mp4 mov avi mkv mp3 m4a wav pdf hwp hwpx ' +
   'doc docx xls xlsx ppt pptx txt csv md zip 7z rar apk').split(' '))
 
-export const MAX_FILE_INFO_PER_BATCH = 20
-export const INAPP_KEY = 'cs_inapp_sent'
+const MAX_FILE_INFO_PER_BATCH = 20
+const INAPP_KEY = 'cs_inapp_sent'
 
 /** 확장자: 목록에 있으면 그대로, 확장자가 없으면 none, 그 외 other */
 export function extOf(fileName) {

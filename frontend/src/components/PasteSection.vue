@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 defineProps({
-  scope: { type: String, default: 'ip' },
   /** 모바일 셸 전용: (Ctrl+V…) 단축키 안내를 뺀다 */
   hideKeyHints: { type: Boolean, default: false }
 })

@@ -35,7 +35,7 @@ export const languages = [
 const SUPPORTED = new Set(languages.map((lang) => lang.code))
 
 /** 언어별 정적 경로가 있는 로케일. `/en`, `/ja/...`, `/zh/`처럼 경로가 시작하면 그 언어 */
-export const PATH_LOCALES = ['en', 'ja', 'ru', 'zh', 'vi', 'es', 'pt', 'it', 'id', 'de', 'fr', 'tr', 'hi', 'th']
+const PATH_LOCALES = ['en', 'ja', 'ru', 'zh', 'vi', 'es', 'pt', 'it', 'id', 'de', 'fr', 'tr', 'hi', 'th']
 
 const PATH_RE = new RegExp(`^/(${PATH_LOCALES.join('|')})(/|$)`)
 
@@ -69,7 +69,7 @@ export function localeNoticeTarget({ savedLocale, pathname, browserLanguage }) {
 }
 
 /** 저장소 접근이 막힌 환경(사파리 사생활 보호 모드 등)에서 부팅이 깨지지 않도록 감싼다. 접근이 막히면 null */
-export function readSavedLocale() {
+function readSavedLocale() {
   try {
     return localStorage.getItem('user-locale')
   } catch {

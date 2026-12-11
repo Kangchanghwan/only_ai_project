@@ -12,15 +12,15 @@ import { watch } from 'vue'
 import { trackEvent } from '../utils/analytics'
 import { mbpsBucket } from '../utils/mbpsBucket'
 
-export const ICE_SERVERS = [
+const ICE_SERVERS = [
   { urls: 'stun:stun.cloudflare.com:3478' },
   { urls: 'stun:stun.l.google.com:19302' },
 ]
 export const CONNECT_TIMEOUT_MS = 8000
-export const PROBE_VERSION = 2
-export const MIN_TRANSFER_TIMEOUT_MS = 8000
+const PROBE_VERSION = 2
+const MIN_TRANSFER_TIMEOUT_MS = 8000
 export const MAX_TRANSFER_TIMEOUT_MS = 30000
-export const MIN_ASSUMED_MBPS = 1.5
+const MIN_ASSUMED_MBPS = 1.5
 /** 크기에 비례한 전송 타임아웃: max(8초, bytes / 1.5Mbit/s), 상한 30초 */
 export function transferTimeoutFor(bytes) {
   const ms = (bytes * 8) / (MIN_ASSUMED_MBPS * 1e6) * 1000
@@ -32,7 +32,7 @@ export const CHUNK_BYTES = 16 * 1024
 export const PROBE_BYTES_LAN = 8 * 1024 * 1024
 export const PROBE_BYTES_NAT = 2 * 1024 * 1024
 /** 결과별 측정 크기 */
-export function probeBytesFor(result) {
+function probeBytesFor(result) {
   return result === 'direct_lan' ? PROBE_BYTES_LAN : PROBE_BYTES_NAT
 }
 /** 청크 i: 첫 4바이트에 i(Uint32 LE), 나머지는 (i*31+j)&0xff */

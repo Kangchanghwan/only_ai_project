@@ -4,7 +4,7 @@
  * 받는 쪽 검사: event.origin === 편집기 출처 && event.source === iframe.contentWindow 일 때만 받는다.
  * 바이트(ArrayBuffer)는 transfer 목록으로 넘긴다.
  */
-export const TIMEOUTS = { ready: 120000, open: 120000, export: 60000, other: 10000 }
+const TIMEOUTS = { ready: 120000, open: 120000, export: 60000, other: 10000 }
 
 export class EditorError extends Error {
   constructor(code, message) {

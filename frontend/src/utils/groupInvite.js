@@ -13,7 +13,7 @@ import { isGroupRoomId } from './groupRoom.js'
 
 export const GROUP_INVITE_PREFIX = '#/pv?'
 /** 초대 링크에 싣는 이름 길이(QR이 커지지 않게 짧게) */
-export const INVITE_NAME_MAX = 20
+const INVITE_NAME_MAX = 20
 /** 방 이름 최대 길이(글자 수) */
 export const ROOM_NAME_MAX = 30
 const TICKET_MAX = 200

@@ -3,7 +3,6 @@
  */
 import { computeFingerprint, hmacFingerprint } from './contentFingerprintCore.js'
 
-export { computeFingerprint, hmacFingerprint }
 
 let worker = null
 let workerBroken = false
@@ -37,7 +36,7 @@ function getWorker() {
 }
 
 /** @param {Blob} file @returns {Promise<string>} 64자 hex. 실패하면 예외 */
-export async function fingerprintOf(file) {
+async function fingerprintOf(file) {
   const w = getWorker()
   if (!w) return computeFingerprint(file)
   try {

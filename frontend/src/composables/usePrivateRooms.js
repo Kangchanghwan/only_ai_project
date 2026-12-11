@@ -2,14 +2,13 @@ import { reactive } from 'vue'
 import { useLockState } from './useLockState.js'
 import { deriveRoomLock, deriveRoomHashKey, importRoomSecretKey } from '../utils/pairCrypto.js'
 import { encryptText, decryptText } from '../utils/privateText.js'
-import { createPrivateRoomStore, createMemoryPrivateRoomStore, ROOM_TTL_MS } from '../utils/privateRoomDb.js'
+import { createPrivateRoomStore, ROOM_TTL_MS } from '../utils/privateRoomDb.js'
 import { isGroupRoomId } from '../utils/groupRoom.js'
 import { sanitizeRoomName } from '../utils/groupInvite.js'
 
 /** 방 이름 암호문(서버로 오가는 값): { v:1, iv, ct } */
 const isEnc = (e) => !!e && e.v === 1 && typeof e.iv === 'string' && typeof e.ct === 'string'
 
-export { createMemoryPrivateRoomStore }
 
 /** 상대 상태: online 접속 중 | offline 오프라인 | connecting 연결 중 | left 상대가 연결을 끊음 */
 const STATUSES = ['online', 'offline', 'connecting', 'left']

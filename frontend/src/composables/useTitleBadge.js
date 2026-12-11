@@ -26,12 +26,6 @@ export function setTitleBadge(source, count) {
   apply()
 }
 
-export function getTitleBadgeTotal() {
-  let sum = 0
-  for (const n of counts.values()) sum += n
-  return sum
-}
-
 /** 테스트용 초기화 */
 export function resetTitleBadge() {
   counts.clear()

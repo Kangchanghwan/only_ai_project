@@ -13,7 +13,7 @@ export const DEVICE_HINT_TTL = 24 * HOUR
 export const FILE_HINT_TTL = 24 * HOUR
 export const TEXT_HINT_TTL = 10 * 60 * 1000
 /** 목록 자리 표시 줄 수 상한 */
-export const MAX_HINT_ROWS = 3
+const MAX_HINT_ROWS = 3
 
 let cache = null
 

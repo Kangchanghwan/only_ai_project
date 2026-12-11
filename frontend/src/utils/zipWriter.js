@@ -9,8 +9,6 @@
  * src/services/sw.zip.test.js가 검사한다. 한쪽을 고치면 다른 쪽도 같이 고친다.
  */
 
-export const ZIP_MAX_BYTES = 0xffffffff - 1024 * 1024 // Zip64 없이 담을 수 있는 한도(여유 1MB)
-
 const LOCAL_SIG = 0x04034b50
 const DESCRIPTOR_SIG = 0x08074b50
 const CENTRAL_SIG = 0x02014b50

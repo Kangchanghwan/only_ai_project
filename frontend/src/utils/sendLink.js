@@ -5,7 +5,7 @@
  * - 공유 범위(같은 네트워크/전체 공유)는 링크로 바꿀 수 없다. 지금 고른 탭 그대로.
  * - '#' 뒤라 서버로 가지 않고, index.html이 분석 스크립트보다 먼저 주소창·기록에서 지운다.
  */
-export const SEND_LINK_PREFIX = '#/send?'
+const SEND_LINK_PREFIX = '#/send?'
 export const SEND_LINK_MAX_CHARS = 20000
 
 /** @returns {string|null} 미리 채울 텍스트 (형식이 틀리거나 비어 있으면 null) */

@@ -19,14 +19,14 @@ export { decryptToWriter }
 
 const MB = 1024 * 1024
 /** 메모리 복호화 상한 (평문). 넘으면 다른 기기에서 받도록 안내한다 */
-export const MEMORY_DECRYPT_LIMIT = 500 * MB
+const MEMORY_DECRYPT_LIMIT = 500 * MB
 const SW_REGISTER_TIMEOUT_MS = 3000
 const SW_STALL_TIMEOUT_MS = 60000
 
 const lockError = (code, extra = {}) => Object.assign(new Error(code), { code, ...extra })
 
 /** iOS(아이패드 데스크톱 모드 포함)는 서비스워커 스트리밍 다운로드가 불안정해 메모리 방식으로 받는다 */
-export function isIOS(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '', touchPoints = typeof navigator !== 'undefined' ? navigator.maxTouchPoints : 0) {
+function isIOS(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '', touchPoints = typeof navigator !== 'undefined' ? navigator.maxTouchPoints : 0) {
   return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1)
 }
 
@@ -100,7 +100,7 @@ export function withLockedFallback(fetchImpl, fallbackUrl) {
 const SW_RETRYABLE = new Set(['LOCK_DOWNLOAD_NETWORK', 'LOCK_DOWNLOAD_FAILED'])
 
 /** 파일 저장 창(showSaveFilePicker)으로 디스크에 바로 쓸 수 있는지 */
-export const canSaveToFile = () => typeof window !== 'undefined' && typeof window.showSaveFilePicker === 'function'
+const canSaveToFile = () => typeof window !== 'undefined' && typeof window.showSaveFilePicker === 'function'
 
 /** 서비스워커 스트리밍이나 저장 창 스트리밍으로 큰 파일도 메모리에 모으지 않고 받을 수 있는지 */
 const canStreamToDisk = () => canStreamViaServiceWorker() || canSaveToFile()
@@ -153,7 +153,7 @@ function saveBlob(blob, name) {
 }
 
 /** 받으면서 풀어 저장한다 */
-export async function downloadLocked(job) {
+async function downloadLocked(job) {
   if (canStreamViaServiceWorker()) {
     try {
       return await streamViaServiceWorker(job)

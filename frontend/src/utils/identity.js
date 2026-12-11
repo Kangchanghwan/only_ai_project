@@ -80,7 +80,7 @@ const BROWSER_KEYS = {
 }
 
 /** 서버가 준 브라우저 이름의 현지화된 표기 */
-export function browserName(browser, t) {
+function browserName(browser, t) {
   return t(`identity.browser.${BROWSER_KEYS[browser] || 'Unknown'}`)
 }
 
@@ -136,7 +136,7 @@ export function formatRelativeTime(timestamp, locale, now = Date.now()) {
 }
 
 /** 좁은 딱지용 짧은 상대 시간 ("5m", "4h", "5 Min."). 방금은 초 단위 */
-export function formatCompactRelativeTime(timestamp, locale, now = Date.now()) {
+function formatCompactRelativeTime(timestamp, locale, now = Date.now()) {
   const diffSec = Math.round((now - timestamp) / 1000)
   const abs = Math.abs(diffSec)
   let unit, value

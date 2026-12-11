@@ -5,7 +5,7 @@
  */
 
 /** 썸네일을 만들 수 있는 래스터 이미지 MIME 타입 */
-export const THUMBNAIL_SOURCE_TYPES = new Set([
+const THUMBNAIL_SOURCE_TYPES = new Set([
   'image/jpeg',
   'image/png',
   'image/webp',

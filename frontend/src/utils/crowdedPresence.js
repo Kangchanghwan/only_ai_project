@@ -5,7 +5,7 @@
 import { trackEvent } from './analytics'
 
 // 개인이 가진 기기는 보통 4대 이하다. 나를 뺀 다른 기기가 5대 이상이면 여러 사람이 모인 네트워크로 본다.
-export const CROWDED_PRESENCE_THRESHOLD = 5
+const CROWDED_PRESENCE_THRESHOLD = 5
 const SKIP_FLAG = 'cs_presence_skip_tracked'
 
 export function othersBucket(n) {

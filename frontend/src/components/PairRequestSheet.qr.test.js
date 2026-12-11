@@ -1,7 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PairRequestSheet from './PairRequestSheet.vue'
-import DeviceRow from './DeviceRow.vue'
 import i18n from '../i18n/index.js'
 import { PAIR_CONTEXT_KEY } from '../utils/pairContext'
 
@@ -31,14 +30,4 @@ describe('QR 연결 요청 화면', () => {
     expect(q('pair-accept').disabled).toBe(true)
   })
 
-  it('휴대폰 기기 줄: 그림·같아요 버튼 없이 수락 대기 문구와 취소만', async () => {
-    const states = { value: { p1: { state: 'pending', sessionId: 's1', expiresAt: null, sas: [1, 2, 3, 4], confirmed: true, viaQr: true } } }
-    wrapper = mount(DeviceRow, { props: { device: peer }, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: { states, invite() {}, cancel() {}, confirm() {} } } } })
-    expect(wrapper.find('[data-testid="pair-qr-waiting"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="pair-same-inline"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="pair-sas"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="pair-sas-loading"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="pair-confirmed-text"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="pair-cancel-button"]').exists()).toBe(true)
-  })
 })

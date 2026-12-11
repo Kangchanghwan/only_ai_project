@@ -11,8 +11,6 @@ const props = defineProps({
   allSelected: { type: Boolean, default: false },
   /** 내가 공유 중인 폴더인지 (상태 옆 보낸 사람 이름을 생략) */
   mine: { type: Boolean, default: false },
-  /** 내 공유 상태: live | paused | needsPermission | otherTab */
-  shareState: { type: String, default: '' },
   /** 방에 이미 같은 내용이 있어 건너뛴 파일 수 (내 폴더일 때만 표시) */
   skippedDup: { type: Number, default: 0 }
 })

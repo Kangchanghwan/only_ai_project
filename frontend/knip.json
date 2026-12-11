@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/main.js",
+    "public/sw.js",
+    "scripts/*.mjs",
+    "src/test/*.js",
+    "src/utils/spake2.rfcVectors.js"
+  ],
+  "project": ["src/**/*.{js,vue}", "public/sw.js", "scripts/*.mjs"],
+  "ignoreDependencies": ["esbuild", "@supabase/supabase-js"]
+}

@@ -7,7 +7,7 @@ import { r2Service } from './r2Service.js'
 import { lockedUploadCore } from './lockedUploadCore.js'
 
 /** 잠그는 동안 파트(평문 64MiB + 암호문)가 메모리에 올라가므로 동시 업로드를 줄인다: 모바일 1, 그 외 2 */
-export function lockedUploadConcurrency(userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
+function lockedUploadConcurrency(userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
   return uploadConcurrency(userAgent) <= 2 ? 1 : 2
 }
 

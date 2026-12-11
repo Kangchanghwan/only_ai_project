@@ -12,9 +12,8 @@ import { trackEvent } from '../utils/analytics.js'
 import { SERVER_ERROR_MESSAGES } from '../utils/apiErrors.js'
 import { multipartUpload, isMultipartFile } from './multipartUploader.js'
 import { socketService } from './socketService.js'
-import { UPLOAD_PERF_MIN_BYTES, perfNow, shouldMeasureUpload, trackUploadPerf, trackUploadPerfFail } from '../utils/uploadPerf.js'
+import { perfNow, shouldMeasureUpload, trackUploadPerf, trackUploadPerfFail } from '../utils/uploadPerf.js'
 
-export { UPLOAD_PERF_MIN_BYTES }
 
 // 프록시 파트 업로드 요청에 룸 토큰을 붙인다 (multipartUploader.putPartXhr가 사용)
 setProxyHeadersProvider((roomId) => roomAuthHeaders(roomId))
@@ -30,7 +29,7 @@ const socketIdField = () => {
  * @param {Response} response
  * @param {string} fallbackKey - code가 없을 때 쓸 errors.* 키 (인자: {status})
  */
-export async function buildApiError(response, fallbackKey) {
+async function buildApiError(response, fallbackKey) {
   let body = {}
   try { body = (await response.json()) || {} } catch { /* 본문 없음 */ }
   const entry = SERVER_ERROR_MESSAGES[body?.code]

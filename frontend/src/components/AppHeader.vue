@@ -17,14 +17,6 @@ const { t } = useI18n()
 const { qrCodeDataUrl, generateQRCodeForUrl } = useQRCode()
 
 const props = defineProps({
-  userCount: {
-    type: Number,
-    default: 1
-  },
-  isConnecting: {
-    type: Boolean,
-    default: false
-  }
 })
 
 const isHelpModalOpen = ref(false)

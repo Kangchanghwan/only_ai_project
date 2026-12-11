@@ -11,17 +11,17 @@ import { mbpsBucket } from './mbpsBucket.js'
 export const UPLOAD_PERF_MIN_BYTES = 8 * 1024 * 1024
 
 export const perfNow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now())
-export const perfMobile = () => {
+const perfMobile = () => {
   try { return /iPhone|iPad|iPod|Android|Mobi/i.test(navigator.userAgent || '') } catch { return false }
 }
-export const perfConn = () => {
+const perfConn = () => {
   try { return navigator.connection?.effectiveType || undefined } catch { return undefined }
 }
 const perfClean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null))
-export function safeTrack(name, params) {
+function safeTrack(name, params) {
   try { trackEvent(name, perfClean(params)) } catch { /* noop */ }
 }
-export function failReason(err) {
+function failReason(err) {
   try {
     if (err?.code === 'UPLOAD_CANCELED' || err?.name === 'AbortError') return 'canceled'
     if (typeof err?.status === 'number' || /\b[1-5]\d\d\b/.test(String(err?.message || ''))) return 'http'
