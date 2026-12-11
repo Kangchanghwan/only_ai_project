@@ -136,7 +136,7 @@ onUnmounted(() => clearTimeout(savedTimer))
 const hasKey = ref(false)
 let saltCache = null
 async function checkKnownKey() {
-  if (hasKey.value || lockState.version.value === 0) return
+  if (hasKey.value || lockState.version === 0) return
   try {
     if (!saltCache) saltCache = (await r2Service.lockedMeta(props.file.roomId, props.file.name))?.salt || null
     hasKey.value = !!(saltCache && lockState.keyFor(saltCache))
@@ -161,7 +161,7 @@ async function autoRevealName() {
   }
 }
 onMounted(autoRevealName)
-watch(() => lockState.version.value, checkKnownKey)
+watch(() => lockState.version, checkKnownKey)
 
 // 삭제는 지울 수 있는 증명이 있을 때만: 내가 올린 파일(삭제 키) 또는 이번 접속에서 같은 비밀번호를 확인한 경우
 const canDelete = computed(() =>

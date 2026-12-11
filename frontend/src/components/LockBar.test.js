@@ -94,6 +94,8 @@ describe('LockBar lapsed', () => {
   it('새로고침 흉내: 표시가 있으면 lapsed가 true로 시작하고 막대가 보인다', async () => {
     sessionStorage.setItem('lock-was-on:ip', '1')
     vi.resetModules()
+    const { createPinia, setActivePinia } = await import('pinia') // 새로고침 = 저장소도 새로
+    setActivePinia(createPinia())
     const fresh = await import('../composables/useLockState')
     const f = fresh.useLockState()
     expect(f.lapsed.ip).toBe(true)

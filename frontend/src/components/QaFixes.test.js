@@ -245,7 +245,7 @@ describe('파일 ⋯ 시트: 포커스·Esc', () => {
 
 describe('잠금 꺼짐 안내는 켜진 채 새로고침했을 때만', () => {
   it('켬 → 새로고침: 안내, 켬 → 끔 → 새로고침: 없음, 안내 본 뒤 다시 새로고침: 없음', async () => {
-    const load = async () => { vi.resetModules(); return (await import('../composables/useLockState.js')).useLockState() }
+    const load = async () => { vi.resetModules(); const { createPinia, setActivePinia } = await import('pinia'); setActivePinia(createPinia()); return (await import('../composables/useLockState.js')).useLockState() }
     sessionStorage.clear()
     let ls = await load()
     await ls.setLock('ip', 'abcd', { iterations: 1000 })

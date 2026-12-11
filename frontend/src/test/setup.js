@@ -20,8 +20,9 @@ if (typeof globalThis.localStorage === 'undefined') {
 globalThis.localStorage.setItem('user-locale', 'ko')
 
 // 오버레이 스택(Pinia 저장소)은 테스트마다 새로 만들고, 끝나면 popstate 리스너·스택을 비운다.
-import { beforeEach, afterEach } from 'vitest'
+import { afterEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useOverlayStore } from '../stores/overlay'
-beforeEach(() => { setActivePinia(createPinia()) })
+// 파일 하나당 Pinia 하나: import 시점에 `useXxxStore()` 를 부르는 시험도 돌아가게 처음에 만들어 둔다 (상태는 각 시험이 reset 한다)
+setActivePinia(createPinia())
 afterEach(() => { try { useOverlayStore().reset() } catch { /* 저장소를 못 만드는 환경 */ } })

@@ -446,7 +446,6 @@ function onNowVisibility() {
 /** 삭제 되돌리기 대기 중이라 화면에서만 숨긴 글 id */
 const hiddenTextIds = ref(new Set())
 const visibleTexts = computed(() => {
-  void lockState.version.value // 비밀번호를 확인하면 보관 취소 가능 여부가 바뀐다
   void nowTick.value // 15초마다 다시 계산 (텍스트가 바뀔 때도 다시 계산되므로 시각은 지금 값을 쓴다)
   const now = Date.now()
   return textShare.sharedTexts.value
@@ -480,7 +479,7 @@ const textStorageMode = computed(() => {
 })
 
 // 비밀번호를 확인하면(잠긴 파일을 풀었거나 잠금을 켬) 같은 묶음의 잠긴 텍스트도 푼다
-watch(() => lockState.version.value, () => textQueue.unlockKnown())
+watch(() => lockState.version, () => textQueue.unlockKnown())
 
 // 이벤트 리스너 cleanup 함수들을 저장
 let cleanupUserLeft = null
