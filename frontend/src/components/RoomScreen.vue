@@ -105,7 +105,6 @@ const props = defineProps({
   /** 받은 1:1 요청 세션(state === 'incoming') 또는 null: 보낸 기기 카드에서 수락/거절 */
   pairIncoming: { type: Object, default: null },
   /** 하단 내비 배지: { [roomId]: 새 항목 수 }, 지금 보는 방, 대기 중인 참여·연결 요청 */
-  navUnread: { type: Object, default: () => ({}) },
   navActiveRoomId: { type: String, default: '' },
   navPending: { type: Boolean, default: false },
   highlightRoomId: { type: String, default: null },
@@ -138,7 +137,6 @@ const emit = defineEmits([
   'select-scope',
   'reroll-identity',
   'scan-result',
-  'nav-seen',
   'share-text',
   'cancel-upload',
   'cancel-all',
@@ -406,8 +404,7 @@ function mobileInviteQr() {
     @select="mobileSelect"
     @invite-qr="mobileInviteQr"
     @scan-result="$emit('scan-result', $event)"
-    :unread="navUnread" :nav-active-room-id="navActiveRoomId" :nav-pending="navPending"
-    @seen="$emit('nav-seen', $event)"
+    :nav-active-room-id="navActiveRoomId" :nav-pending="navPending"
     @create="$emit('group-create')"
     @enter-code="$emit('code-enter')"
     @reroll="$emit('reroll-identity')"

@@ -38,7 +38,8 @@ import { trackEvent } from './utils/analytics'
 import { trackUploadFileInfo, textMetaParams } from './utils/uploadMeta'
 import { reportError } from './utils/userErrors.js'
 import { useArrivalBadge } from './composables/useArrivalBadge'
-import { useNavUnread } from './composables/useNavUnread'
+import { useUnreadStore } from './stores/unread'
+import { attachSocketBridge } from './services/socketBridge'
 import { usePush } from './composables/usePush'
 import { useNextTimeHint, pickPairTarget } from './composables/useNextTimeHint'
 import { shouldSkipPresenceToast, trackPresenceSkipped } from './utils/crowdedPresence'
@@ -598,7 +599,7 @@ async function connectToRoom() {
 }
 
 // 탭이 뒤에 있을 때 도착 표시 (제목 숫자·파비콘 점·선택 알림)
-const navUnread = useNavUnread()
+const unreadStore = useUnreadStore() // 새 항목 수 (stores/unread.js)
 const arrival = useArrivalBadge({ getMySocketId: () => socket.mySocketId?.value, isMobile })
 // 여러 파일 받기 시트가 열려 있으면 안내를 띄우지 않는다 (시트 버튼을 가린다)
 const nextTime = useNextTimeHint({
@@ -692,36 +693,31 @@ async function receiveText(message) {
  * 소켓 이벤트 리스너를 설정합니다.
  */
 function setupSocketListeners() {
-  cleanupOnMessage = socket.onMessage((message) => {
-    if (!message || typeof message !== 'object') return
-    if (message.type === 'private-left') {
-      handlePrivateLeftMessage(message)
-      return
+  // 소켓 메시지 진입점은 services/socketBridge.js 한 곳: 방 검사·새 항목 세기를 거친 뒤 종류별로 여기로 온다
+  cleanupOnMessage = attachSocketBridge({
+    socket,
+    isMyRoom,
+    unread: unreadStore,
+    handlers: {
+      'private-left': handlePrivateLeftMessage,
+      // 폴더 공유 상태(실시간/오프라인): folderId로 파일을 찾으므로 roomId 검사 전에 처리한다
+      'folder-status': (message) => { applyFileMessage(message, fileManager) },
+      'room-open': (message) => {
+        // QR을 찍은 휴대폰이 우리 1:1 방을 열었다: 나에게 온 것이면 PC도 그 방 탭으로 옮긴다
+        if (message.to && message.to === socket.mySocketId?.value && privateRooms.has(message.roomId)) {
+          shareScope.setScope(scopeForPrivateRoom(message.roomId))
+        }
+      },
+      'file-uploaded': (message) => {
+        if (hasEncFolder(message)) {
+          // 그룹·1:1 방 폴더 공유: 암호화된 경로를 방 열쇠로 푼 뒤(못 풀면 낱개 파일로) 같은 경로로 처리한다
+          resolveFolderMessage(message, (rid) => privateRooms.lockFor(rid)?.encKey || null).then(handleFileMessage).catch(() => {})
+          return
+        }
+        handleFileMessage(message)
+      },
+      default: (message) => handleFileMessage(message)
     }
-    // 폴더 공유 상태(실시간/오프라인): folderId로 파일을 찾으므로 roomId 검사 전에 처리한다
-    if (message.type === 'folder-status') {
-      applyFileMessage(message, fileManager)
-      return
-    }
-    // 내가 들어간 방(ip, global, 내 1:1 방)이 아닌 roomId의 메시지는 무시한다
-    if (!isMyRoom(message.roomId)) return
-    // 하단 내비 배지: 내가 보낸 것이 아닌 새 텍스트·파일을 방별로 센다
-    if ((message.type === 'text-shared' || message.type === 'file-uploaded') && !(message.sender?.socketId && message.sender.socketId === socket.mySocketId?.value)) {
-      navUnread.bump(message.roomId, message.type === 'file-uploaded' && Array.isArray(message.files) ? message.files.length || 1 : 1)
-    }
-    if (message.type === 'room-open') {
-      // QR을 찍은 휴대폰이 우리 1:1 방을 열었다: 나에게 온 것이면 PC도 그 방 탭으로 옮긴다
-      if (message.to && message.to === socket.mySocketId?.value && privateRooms.has(message.roomId)) {
-        shareScope.setScope(scopeForPrivateRoom(message.roomId))
-      }
-      return
-    }
-    if (message.type === 'file-uploaded' && hasEncFolder(message)) {
-      // 그룹·1:1 방 폴더 공유: 암호화된 경로를 방 열쇠로 푼 뒤(못 풀면 낱개 파일로) 같은 경로로 처리한다
-      resolveFolderMessage(message, (rid) => privateRooms.lockFor(rid)?.encKey || null).then(handleFileMessage).catch(() => {})
-      return
-    }
-    handleFileMessage(message)
   })
 
   function handleFileMessage(message) {
@@ -1925,10 +1921,8 @@ onUnmounted(() => {
         @pair-invite="pairFlow.invite"
         @pair-cancel="pairFlow.cancel"
         :pair-incoming="pairFlow.incoming.value"
-        :nav-unread="navUnread.counts"
         :nav-active-room-id="activeRoomId"
         :nav-pending="!!pairFlow.incoming.value || !!groupRooms.joinSheet.value"
-        @nav-seen="navUnread.clear"
         @pair-confirm="pairFlow.confirmInvite"
         @leave-private="handlePrivateLeave"
         @leave-rooms="handleLeaveRooms"

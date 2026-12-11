@@ -4,6 +4,7 @@
  * 피드(받은·보낸 항목)는 feed 슬롯, 도움말 안의 소개·푸터는 help 슬롯으로 받는다.
  */
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, provide } from 'vue'
+import { useUnreadStore } from '../../stores/unread'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 import { useI18n } from 'vue-i18n'
 import BottomNav from './BottomNav.vue'
@@ -42,18 +43,19 @@ const props = defineProps({
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' },
-  unread: { type: Object, default: () => ({}) },
   navActiveRoomId: { type: String, default: '' },
   navPending: { type: Boolean, default: false }
 })
-const emit = defineEmits(['seen', 'select', 'invite-qr', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['select', 'invite-qr', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
 
 const tab = ref('share')
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
-const shareUnread = computed(() => props.unread?.[props.navActiveRoomId] || 0)
-const otherRoomsUnread = computed(() => Object.entries(props.unread || {}).some(([id, n]) => id !== props.navActiveRoomId && n > 0) || props.navPending)
+// 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다
+const unreadStore = useUnreadStore()
+const shareUnread = computed(() => unreadStore.countFor(props.navActiveRoomId))
+const otherRoomsUnread = computed(() => unreadStore.hasOthers(props.navActiveRoomId) || props.navPending)
 // 공유 탭을 보고 있으면 그 방은 본 것으로 친다
-watch([tab, () => props.navActiveRoomId, shareUnread], () => { if (tab.value === 'share' && shareUnread.value > 0) emit('seen', props.navActiveRoomId) }, { immediate: true })
+watch([tab, () => props.navActiveRoomId, shareUnread], () => { if (tab.value === 'share' && shareUnread.value > 0) unreadStore.clear(props.navActiveRoomId) }, { immediate: true })
 const composerRef = ref(null)
 const draft = ref('')
 // 전송 성공 시 공유 입력을 여기서 비운다: 빈 화면 입력이 이미 사라진(화면 전환) 뒤에 done이 불려도 지워지도록
