@@ -23,10 +23,10 @@ describe('오버레이 스택·뒤로 가기', () => {
     const push = vi.spyOn(history, 'pushState'), back = vi.spyOn(history, 'back')
     const url = location.href
     a.value = true; await nextTick(); b.value = true; await nextTick()
-    expect(push).toHaveBeenCalledTimes(1) // 첫 오버레이 때만 한 칸
+    expect(push).toHaveBeenCalledTimes(2) // 오버레이마다 한 칸 (열린 그 순간, 사용자 활동이 있을 때)
     pop(); await nextTick()
     expect([a.value, b.value]).toEqual([true, false])
-    expect(push).toHaveBeenCalledTimes(2) // 남았으니 칸 복구
+    expect(push).toHaveBeenCalledTimes(2) // 뒤로 가기 처리 중에는 칸을 몰래 쌓지 않는다(삼성 인터넷이 건너뛴다)
     pop(); await nextTick()
     expect([a.value, b.value]).toEqual([false, false])
     expect(push).toHaveBeenCalledTimes(2)
@@ -57,7 +57,7 @@ describe('오버레이 스택·뒤로 가기', () => {
     const push = vi.spyOn(history, 'pushState')
     pop(); await nextTick()
     expect(a.value).toBe(true)
-    expect(push).toHaveBeenCalledTimes(1)
+    expect(push).toHaveBeenCalledTimes(1) // 거부할 때만 칸을 되돌려 쌓는다
     expect(useOverlayStore().stack).toHaveLength(1)
     w.unmount()
   })
