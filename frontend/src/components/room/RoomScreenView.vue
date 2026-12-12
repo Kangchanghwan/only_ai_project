@@ -463,7 +463,6 @@ function mobileInviteQr() {
       </div>
       <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" :reroll-available-at="rerollAvailableAt" :other-network="scope === 'ip' ? otherNetworkDevices : []" :other-more="otherNetworkMore" @reroll="$emit('reroll-identity')" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
       <!-- 방 탭만 한 줄 안내. 같은 네트워크·전체 공유는 아래 안내 상자 -->
-      <p v-if="scope !== 'ip' && scope !== 'global'" class="m-0 mb-3 text-xs text-text-secondary min-w-0" data-testid="room-who-line" dir="auto">{{ t('mobile.descPrivate') }}</p>
 
       <!-- 같은 네트워크 안내 상자: 전체 공유 경고와 같은 구조, 오른쪽에 초대 -->
       <div
