@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import i18n from '../../i18n/index.js'
 import Composer from './Composer.vue'
 import { useLockState } from '../../composables/items/useLockState'
-import { _resetNewMarks, NEW_MARKS_KEY } from '../../composables/items/useNewMarks'
+import { _resetNewMarks } from '../../composables/items/useNewMarks'
 
 const mk = (props = {}) => mount(Composer, { props: { scope: 'ip', ...props }, attachTo: document.body, global: { plugins: [i18n] } })
 beforeEach(() => {
@@ -55,17 +55,9 @@ describe('모바일 입력줄 잠금 버튼', () => {
     expect(w.get('[data-testid="composer-lock"]').attributes('disabled')).toBeDefined()
     w.unmount()
   })
-  it('N 표시: 처음엔 보이고, 한 번 누르면 사라진다(저장), 14일이 지나도 사라진다', async () => {
+  it('잠금 버튼에 N 표시가 없다', () => {
     const w = mk()
-    expect(w.find('[data-testid="new-mark"]').exists()).toBe(true)
-    await w.get('[data-testid="composer-lock"]').trigger('click')
     expect(w.find('[data-testid="new-mark"]').exists()).toBe(false)
-    expect(JSON.parse(localStorage.getItem(NEW_MARKS_KEY)).seen.lockButton).toBe(true)
-    w.unmount()
-    const old = { firstShownAt: Date.now() - 15 * 24 * 3600 * 1000, seen: {} }
-    localStorage.setItem(NEW_MARKS_KEY, JSON.stringify(old)); _resetNewMarks()
-    const w2 = mk()
-    expect(w2.find('[data-testid="new-mark"]').exists()).toBe(false)
-    w2.unmount()
   })
+
 })

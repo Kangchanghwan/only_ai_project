@@ -9,8 +9,6 @@ import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/room/useShareScope'
 import LockBar from '../items/LockBar.vue'
-import NewMark from '../items/NewMark.vue'
-import { useNewMarks } from '../../composables/items/useNewMarks'
 import { trackEvent } from '../../utils/analytics'
 import { useLockState, MIN_LOCK_PASSWORD } from '../../composables/items/useLockState'
 import { useSendDraft } from './useSendDraft'
@@ -94,12 +92,8 @@ const lockEditing = ref(false)
 const lockPw = ref('')
 const lockErr = ref('')
 const lockBusy = computed(() => !!lockStateRef.busy?.[props.scope])
-const newMarks = useNewMarks()
-const showLockNew = computed(() => !isPrivate.value && newMarks.isNew('lockButton'))
-watch(showLockNew, (v) => { if (v) newMarks.noteShown('lockButton') }, { immediate: true })
 function onLockButton() {
   if (isPrivate.value || props.disabled) return
-  newMarks.markSeen('lockButton')
   menuOpen.value = false
   if (locked.value) {
     lockStateRef.clearLock(props.scope)
@@ -174,8 +168,6 @@ useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocD
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="0"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </button>
-        <NewMark v-if="showLockNew && !locked" />
-        <span v-if="showLockNew && !locked" class="sr-only">{{ t('common.newFeature') }}</span>
       </div>
       <textarea
         id="mobile-share-input"
