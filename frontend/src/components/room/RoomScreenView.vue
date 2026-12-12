@@ -425,7 +425,7 @@ function mobileInviteQr() {
 
     <div class="page-shell px-4 sm:px-6">
       <!-- 방 + 기기 줄: 어느 방인지, 누가 있는지 한 줄에 -->
-      <div class="bleed-line-b room-row-sticky relative flex items-stretch mb-3 sm:sticky sm:top-0 sm:z-20" data-testid="room-row">
+      <div class="bleed-line-b room-row-sticky relative flex items-stretch mb-3 sm:sticky sm:top-0 sm:z-20 sm:bg-[var(--color-bar-bg)] sm:border sm:border-[var(--color-bar-line)] sm:px-2" data-testid="room-row">
         <ShareScopeTabs
           :scope="scope"
           :private-rooms="privateRooms"
@@ -438,7 +438,7 @@ function mobileInviteQr() {
         />
         <button
           type="button"
-          class="shrink-0 min-h-[44px] pl-3 ml-3 flex items-center gap-1 rounded-none bg-transparent border-0 border-l-2 border-[var(--color-bar-line)]"
+          class="shrink-0 min-h-[44px] pl-3 ml-3 flex items-center gap-1 rounded-none bg-transparent border-0 border-l border-[var(--color-bar-line)]"
           :aria-label="t('mobile.devicesList')"
           aria-describedby="room-devices-count"
           aria-haspopup="dialog"
@@ -455,7 +455,7 @@ function mobileInviteQr() {
       <!-- 같은 네트워크 안내 상자: 전체 공유 경고와 같은 구조, 오른쪽에 초대 -->
       <div
         v-if="scope === 'ip'"
-        class="mb-4 flex items-center gap-3 rounded-none border border-ink bg-ink/5 p-3 text-sm text-text-primary"
+        class="mb-4 flex items-center gap-3 rounded-none border border-[var(--color-bar-line)] bg-surface p-3 text-sm text-text-primary"
         role="note"
         dir="auto"
         data-testid="ip-notice-box"

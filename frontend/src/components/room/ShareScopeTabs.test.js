@@ -23,7 +23,7 @@ describe('ShareScopeTabs (PC 탭 줄: 같은 네트워크 · 전체 공유 · �
     expect(b.text()).toBe('+ 새 방 만들기')
     expect(b.attributes('role')).toBeUndefined()
     expect(b.classes()).toEqual(expect.arrayContaining(['border', 'rounded-none', 'min-h-[36px]']))
-    expect(b.classes().join(' ')).toContain('border-[var(--color-bar-text)]')
+    expect(b.classes().join(' ')).toContain('border-[var(--color-bar-new-border)]')
     expect(w.find('[data-testid="room-new-short"]').exists()).toBe(false)
     await b.trigger('click')
     expect(w.emitted('group-create')).toHaveLength(1)
@@ -82,7 +82,7 @@ describe('ShareScopeTabs (PC 탭 줄: 같은 네트워크 · 전체 공유 · �
     expect(room.classes().join(' ')).toContain('border-b-[3px]')
     expect(gl.get('[data-testid="scope-icon-global"]').classes().join(' ')).toContain('--color-bar-green')
     const ipSel = mount(ShareScopeTabs, { ...opts, props: { scope: 'ip', privateRooms: [] } })
-    expect(tabs(ipSel)[0].classes().join(' ')).toContain('border-[var(--color-bar-text)]')
+    expect(tabs(ipSel)[0].classes().join(' ')).toContain('border-[var(--color-bar-tab-sel)]')
     expect(tabs(ipSel)[0].classes()).toContain('font-extrabold')
   })
   it('탭을 누르면 select를 올린다 (ip/global/prv:)', async () => {

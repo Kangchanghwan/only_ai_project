@@ -14,14 +14,20 @@ body.light {
   --color-on-ink: #FFFFFF;
   --color-on-accent: #FFFFFF; /* 파랑·초록·빨강 같은 색 버튼 위 글자 */
   --color-danger: #DC2626;
-  --color-bar-danger: #FF8A80;
-  --color-bar-danger-on: #0B1F4D;
-  --color-bar-bg: #0B1F4D; /* 탭 줄·하단 바 바탕 */
-  --color-bar-line: #0B1F4D;
-  --color-bar-text: #E8ECF5;
-  --color-bar-dim: #B8C4E0;
-  --color-bar-green: #7FD1A0;
-  --color-bar-room: #8FB0FF;
+  --color-bar-danger: #C4320A;
+  --color-bar-danger-on: #FFFFFF;
+  --color-bar-bg: #E9EEF8; /* 탭 줄·하단 바 바탕 */
+  --color-bar-line: #C9D2E5;
+  --color-bar-text: #0B1F4D;
+  --color-bar-dim: #4A5878;
+  --color-bar-green: var(--color-scope-global);
+  --color-bar-room: var(--color-scope-private);
+  --color-bar-badge-bg: #0B1F4D;
+  --color-bar-badge-text: #FFFFFF;
+  --color-bar-tab-sel: #0B1F4D;
+  --color-bar-tab-fill: #FFFFFF;
+  --color-bar-hover: rgba(11,31,77,.06);
+  --color-bar-new-border: #0B1F4D;
   --color-tint: #F1F5FA;
   --color-scope-global: #4F8767;
   --color-scope-global-tint: #E4EEE7;
@@ -48,12 +54,18 @@ body.dark {
   --color-danger: #F87171;
   --color-bar-danger: #FF8A80;
   --color-bar-danger-on: #0B1F4D;
-  --color-bar-bg: #1E3A78; /* 탭 줄·하단 바 바탕 */
-  --color-bar-line: #6F86C2;
+  --color-bar-bg: #18264A; /* 탭 줄·하단 바 바탕 */
+  --color-bar-line: #2E3F66;
   --color-bar-text: #E8ECF5;
-  --color-bar-dim: #B8C4E0;
+  --color-bar-dim: #A9B6D6;
   --color-bar-green: #7FD1A0;
   --color-bar-room: #8FB0FF;
+  --color-bar-badge-bg: #E8ECF5;
+  --color-bar-badge-text: #0B1F4D;
+  --color-bar-tab-sel: #E8ECF5;
+  --color-bar-tab-fill: rgba(255,255,255,.06);
+  --color-bar-hover: rgba(255,255,255,.1);
+  --color-bar-new-border: #A9B6D6;
   --color-tint: #13234A;
   --color-scope-global: #6FAE8A;
   --color-scope-global-tint: #223026;
@@ -77,12 +89,18 @@ body.dark {
   --color-danger: #F87171;
   --color-bar-danger: #FF8A80;
   --color-bar-danger-on: #0B1F4D;
-  --color-bar-bg: #1E3A78; /* 탭 줄·하단 바 바탕 */
-  --color-bar-line: #6F86C2;
+  --color-bar-bg: #18264A; /* 탭 줄·하단 바 바탕 */
+  --color-bar-line: #2E3F66;
   --color-bar-text: #E8ECF5;
-  --color-bar-dim: #B8C4E0;
+  --color-bar-dim: #A9B6D6;
   --color-bar-green: #7FD1A0;
   --color-bar-room: #8FB0FF;
+  --color-bar-badge-bg: #E8ECF5;
+  --color-bar-badge-text: #0B1F4D;
+  --color-bar-tab-sel: #E8ECF5;
+  --color-bar-tab-fill: rgba(255,255,255,.06);
+  --color-bar-hover: rgba(255,255,255,.1);
+  --color-bar-new-border: #A9B6D6;
   --color-tint: #13234A;
   --color-scope-global: #6FAE8A;
   --color-scope-global-tint: #223026;
@@ -188,15 +206,18 @@ body.dark {
   .bleed-line-t-ink::before { top: 0; height: 2px; background: var(--color-ink); }
 }
 
-/* PC 탭 줄 고정: 줄 뒤 배경을 화면 끝까지 깐다(스크롤하는 목록이 비치지 않게) */
+/* PC 탭 줄: 본문 카드 폭에 맞춘 액자형 줄(화면 끝까지 늘리지 않는다) */
 @layer components {
   @media (min-width: 640px) {
-    .room-row-sticky::before {
-      content: ''; position: absolute; z-index: -1; left: 50%; width: 100vw; top: 0; bottom: 0;
-      transform: translateX(-50%); background: var(--color-bar-bg); pointer-events: none;
-    }
-    .room-row-sticky::after { height: 2px; bottom: -2px; background: var(--color-bar-line); }
+    .room-row-sticky::after { display: none; }
   }
+  /* 선택 중 떠 있는 하단 바는 라이트·다크 모두 남색 바: 바 색 변수를 덮어쓴다 */
+  .bar-selecting {
+    --color-bar-bg: #0B1F4D; --color-bar-line: #0B1F4D; --color-bar-text: #E8ECF5; --color-bar-dim: #B8C4E0;
+    --color-bar-danger: #FF8A80; --color-bar-danger-on: #0B1F4D; --color-bar-badge-bg: #E8ECF5; --color-bar-badge-text: #0B1F4D;
+    --color-bar-hover: rgba(255,255,255,.1);
+  }
+  [data-theme="dark"] .bar-selecting, :root:not([data-theme="light"]) .bar-selecting { --color-bar-bg: #1E3A78; --color-bar-line: #6F86C2; }
 }
 
 /* 파일/글 행: 선택은 안쪽 2px 남색 테두리(box-shadow inset), 키보드 포커스는 바깥 2px 파랑이라 둘이 함께 보인다.

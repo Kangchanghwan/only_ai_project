@@ -74,9 +74,9 @@ describe('Shift+클릭 범위 선택', () => {
 })
 
 describe('PC 안내 상자 · 탭 줄 고정', () => {
-  it('같은 네트워크 상자: 네이비 테두리·bg-ink/5·"+ 초대"(흰 바탕 코랄 테두리), 전체 공유 상자는 flex + "휴대폰에서 열기"(sage 테두리)', () => {
+  it('같은 네트워크 상자: 바 선 색 1px 테두리·bg-surface·"+ 초대"(흰 바탕 코랄 테두리), 전체 공유 상자는 flex + "휴대폰에서 열기"(sage 테두리)', () => {
     const ip = mk().get('[data-testid="ip-notice-box"]')
-    expect(ip.classes()).toEqual(expect.arrayContaining(['flex', 'items-center', 'gap-3', 'border', 'border-ink', 'bg-ink/5', 'rounded-none', 'p-3', 'text-sm', 'mb-4']))
+    expect(ip.classes()).toEqual(expect.arrayContaining(['flex', 'items-center', 'gap-3', 'border', 'border-[var(--color-bar-line)]', 'bg-surface', 'rounded-none', 'p-3', 'text-sm', 'mb-4']))
     const b = ip.get('[data-testid="scope-open-phone"]')
     expect(b.text()).toBe('+ 초대')
     expect(b.classes()).toEqual(expect.arrayContaining(['bg-surface', 'border', 'border-primary', 'text-primary', 'min-h-[44px]', 'rounded-none']))

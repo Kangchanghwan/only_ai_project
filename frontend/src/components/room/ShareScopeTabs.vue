@@ -80,12 +80,12 @@ function onTabKeydown(e) {
   els[next].click()
 }
 
-// 탭 줄은 어두운 바(--color-bar-bg) 위: 글자 13px, 선택 탭은 밝은 글자 + 3px 밑줄 + 옅은 바탕 (방 탭은 파랑 계열)
-const TAB = 'shrink-0 min-h-[44px] max-w-[15rem] inline-flex items-center gap-2 px-4 rounded-none bg-transparent border-0 border-b-[3px] whitespace-nowrap text-[13px] cursor-pointer hover:bg-white/10'
+// 탭 줄은 바(--color-bar-bg) 위: 글자 13px, 선택 탭은 굵은 글자 + 3px 밑줄 + 옅은 바탕 (방 탭은 파랑 밑줄)
+const TAB = 'shrink-0 min-h-[44px] max-w-[15rem] inline-flex items-center gap-2 px-4 rounded-none bg-transparent border-0 border-b-[3px] whitespace-nowrap text-[13px] cursor-pointer hover:bg-[var(--color-bar-hover)]'
 const tabClass = (active, room = false) => [TAB, active
-  ? (room ? 'text-[var(--color-bar-text)] font-extrabold border-[var(--color-bar-room)] bg-[rgba(143,176,255,.12)]' : 'text-[var(--color-bar-text)] font-extrabold border-[var(--color-bar-text)] bg-white/[.08]')
+  ? (room ? 'text-[var(--color-bar-text)] font-extrabold border-[var(--color-bar-room)] bg-[var(--color-bar-tab-fill)]' : 'text-[var(--color-bar-text)] font-extrabold border-[var(--color-bar-tab-sel)] bg-[var(--color-bar-tab-fill)]')
   : 'text-[var(--color-bar-dim)] font-semibold border-transparent']
-const NEW_BTN = 'shrink-0 self-center min-h-[36px] touch-manipulation inline-flex items-center px-3 rounded-none bg-transparent border border-[var(--color-bar-text)] text-[var(--color-bar-text)] text-[13px] font-semibold whitespace-nowrap cursor-pointer hover:bg-white/10'
+const NEW_BTN = 'shrink-0 self-center min-h-[36px] touch-manipulation inline-flex items-center px-3 rounded-none bg-transparent border border-[var(--color-bar-new-border)] text-[var(--color-bar-text)] text-[13px] font-semibold whitespace-nowrap cursor-pointer hover:bg-[var(--color-bar-hover)]'
 </script>
 
 <template>
