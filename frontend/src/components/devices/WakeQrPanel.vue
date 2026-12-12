@@ -10,6 +10,8 @@ const props = defineProps({
   /** QR에 담을 주소. 없으면 고정 주소 */
   qrUrl: { type: String, default: '' },
   line1: { type: String, default: '' },
+  /** 모바일에서 안내 두 줄 숨김(시트가 자체 안내를 보여 줄 때) */
+  hideLinesOnMobile: { type: Boolean, default: false },
   line2: { type: String, default: '' },
   /** 둘째 줄 글자색 클래스 (기본 보조색) */
   line2Class: { type: String, default: 'text-text-secondary' },
@@ -37,7 +39,7 @@ watch(() => props.qrUrl, () => { makeQr() }, { immediate: true })
   <div class="flex flex-col items-center gap-1.5 text-center" data-testid="wake-qr-panel">
     <img v-if="qrDataUrl" :src="qrDataUrl" :data-qr-value="qrValue" :width="large ? 280 : 140" :height="large ? 280 : 140" alt="QR" :class="['block mb-1 rounded-none bg-white border border-border', large ? 'w-[min(70vw,280px)] h-auto aspect-square [image-rendering:pixelated]' : '']" data-testid="wake-qr-img" />
     <div v-else :class="['mb-1 rounded-none bg-tint border border-border', large ? 'w-[min(70vw,280px)] aspect-square' : 'w-[140px] h-[140px]']" aria-hidden="true"></div>
-    <p class="m-0 text-sm font-bold text-ink">{{ line1 }}</p>
-    <p class="m-0 text-xs" :class="line2Class" data-testid="wake-qr-line2">{{ line2 }}</p>
+    <p class="m-0 text-sm font-bold text-ink" :class="hideLinesOnMobile ? 'max-sm:hidden' : ''" data-testid="wake-qr-line1">{{ line1 }}</p>
+    <p class="m-0 text-xs" :class="[line2Class, hideLinesOnMobile ? 'max-sm:hidden' : '']" data-testid="wake-qr-line2">{{ line2 }}</p>
   </div>
 </template>

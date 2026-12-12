@@ -46,12 +46,10 @@ describe('모바일 초대 입구', () => {
       w.unmount()
     }
   })
-  it('그룹 빈 방: 같은 카드, 안내 문구는 그룹용, 공유하기는 그룹 초대 시트(invite-qr)를 연다', async () => {
+  it('그룹 빈 방: 초대 카드는 띄우지 않는다(방 띠에 초대 입구가 있음)', () => {
     const w = mk({ inviteMode: 'group', showEmpty: true, otherRoomId: 'g1' })
-    expect(w.get('[data-testid="invite-card-hint"]').text()).toBe('찍거나 링크를 열면 이 방으로 들어와요')
-    await w.get('[data-testid="invite-card-share"]').trigger('click')
-    expect(w.emitted('invite-qr')).toHaveLength(1)
-    expect(w.emitted('invite-share')).toBeUndefined()
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
+    expect(w.find('[data-testid="invite-card-share"]').exists()).toBe(false)
     w.unmount()
   })
   it('카드의 "다른 네트워크 기기 N대 보기"는 기기 창을 열고 그 안에 다른 네트워크 칸이 있다', async () => {

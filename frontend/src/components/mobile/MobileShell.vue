@@ -57,7 +57,8 @@ const tab = ref('share')
 const inviteEnabled = computed(() => props.inviteMode === 'ip' || props.inviteMode === 'group')
 const alone = computed(() => props.others.length === 0)
 const showInviteChip = computed(() => inviteEnabled.value && alone.value)
-const showInviteCard = computed(() => showInviteChip.value && props.showEmpty)
+// 그룹 방은 방 띠에 초대 입구가 있어 카드를 띄우지 않는다(사용자 결정)
+const showInviteCard = computed(() => showInviteChip.value && props.showEmpty && props.inviteMode !== 'group')
 const otherNetworkTotal = computed(() => props.otherNetwork.length + props.otherMore)
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
 // 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다

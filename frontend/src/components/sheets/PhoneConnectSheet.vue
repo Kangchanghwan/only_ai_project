@@ -79,6 +79,7 @@ function onKeydown(event) {
           :line1="isGlobalMode ? t('globalQr.line1') : t('room.emptyState.qrLine')"
           :line2="isGlobalMode ? t('globalQr.line2') : t('roomQr.line2Ip')"
           :line2-class="isGlobalMode ? globalText + ' font-semibold' : undefined"
+          :hide-lines-on-mobile="!isGlobalMode"
         />
         <div v-if="!isGlobalMode" class="sm:hidden mt-3 flex flex-col gap-2" data-testid="phone-connect-mobile-share">
           <p class="m-0 text-xs text-text-secondary text-center leading-relaxed" data-testid="phone-connect-scan-line">{{ t('invite.scanLine') }}</p>
