@@ -179,15 +179,20 @@ watch([() => groupOthers.value.length, () => props.scope], ([n, sc]) => {
 // 상대가 나갔을 때 "다시 연결": 같은 상대가 ip/전체 공유 목록에 보이면 다시 초대할 수 있다
 // PC 빈 방: 나뿐이고 목록이 비면 목록 자리에 초대 패널 (항목이 생기거나 다른 기기가 들어오면 사라진다)
 const isWide = useMediaQuery('(min-width: 640px)')
+// 처음 목록을 받는 동안만 "불러오는 중"이다. 화면 복귀·재연결 때의 재조회는 빈 방 입력 카드와 file input을 다시 그리지 않는다
+// (안드로이드 파일 선택창에서 돌아올 때 input이 사라져 change가 오지 않던 문제)
+const listLoadedOnce = ref(!props.isLoading)
+watch(() => props.isLoading, (v) => { if (!v) listLoadedOnce.value = true })
+const listLoading = computed(() => props.isLoading && !listLoadedOnce.value)
 const showInvitePanel = computed(() => {
   const r = currentRoom.value
-  if (!r || !isWide.value || props.isLoading || props.files.length > 0 || props.texts.length > 0) return false
+  if (!r || !isWide.value || listLoading.value || props.files.length > 0 || props.texts.length > 0) return false
   if (isGroupRoom.value) return groupOthers.value.length === 0
   return r.status === 'offline' || r.status === 'connecting'
 })
 // 같은 네트워크 빈 화면(PC): 나 말고 같은 네트워크 기기가 없고 목록이 비면 입력 상자 위에 초대 패널 (QR 은 시트와 같은 qrUrl)
 const ipOthers = computed(() => ipRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
-const showIpPanel = computed(() => props.scope === 'ip' && isWide.value && !props.isLoading && props.files.length === 0 && props.texts.length === 0 && ipOthers.value.length === 0)
+const showIpPanel = computed(() => props.scope === 'ip' && isWide.value && !listLoading.value && props.files.length === 0 && props.texts.length === 0 && ipOthers.value.length === 0)
 const peerLeft = computed(() => !isGroupRoom.value && currentRoom.value?.status === 'left')
 // 상대 오프라인: 파일은 올릴 수 있고(상대가 나중에 받음), 텍스트도 10분 보관되므로 보낼 수 있다
 // (보관을 지원하지 않는 구버전 서버면 접속 중인 상대에게만 가므로 막는다)
@@ -342,7 +347,7 @@ function mobileInviteQr() {
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
     :hide-composer="peerLeft"
     :item-count="files.length + texts.length"
-    :show-empty="files.length === 0 && texts.length === 0 && !isLoading && !peerLeft"
+    :show-empty="files.length === 0 && texts.length === 0 && !listLoading && !peerLeft"
     :prefill-text="prefillText"
     :storage-mode="textStorageMode"
     @select="mobileSelect"
