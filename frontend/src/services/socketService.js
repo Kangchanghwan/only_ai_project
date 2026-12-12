@@ -40,7 +40,9 @@ const PAIR_EVENTS = ['pair:incoming', 'pair:accepted', 'pair:signal', 'pair:ende
   // 그림 코드 입장(code:*)도 같은 등록 방식을 쓴다. 'connect'는 재연결 뒤 코드를 다시 열 때 쓴다
   'code:incoming', 'code:signal', 'code:request', 'code:end', 'connect',
   // 방 이름 바뀜 알림(암호문)
-  'room-name']
+  'room-name',
+  // 그룹 방 특정 기기 초대 (다른 네트워크 기기 목록에서 "이 방에 초대")
+  'group:invite-request', 'group:invite-accepted', 'group:invite-ended', 'group:invite-payload']
 
 /** 룸 토큰 재발급 ack 대기 시간 */
 const ROOM_TOKEN_REQUEST_TIMEOUT_MS = 5000

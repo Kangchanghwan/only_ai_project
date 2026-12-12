@@ -43,3 +43,16 @@ describe('GroupInviteSheet', () => {
     w.unmount()
   })
 })
+
+describe('GroupInviteSheet 다른 네트워크 목록', () => {
+  it('QR 아래에 group 모드 목록이 있고, 비면 없다', async () => {
+    const mkS = (otherNetwork) => mount(GroupInviteSheet, { props: { sheet: { roomId: 'prv-g-x', name: '우리 집', url: 'https://x/#/pv?r=1', qrDataUrl: 'data:image/png;base64,AA', loading: false }, tab: 'qr', otherNetwork }, attachTo: document.body, global: { plugins: [i18n] } })
+    const dev = { socketId: 'o1', identity: { adj: 2, animal: 2, suffix: 0 }, browser: 'chrome', os: 'mac', deviceLabel: 'mac', deviceType: 'mobile', joinedAt: Date.now() }
+    const w = mkS([dev])
+    expect(document.body.querySelector('[data-testid="other-network-list"]').getAttribute('data-mode')).toBe('group')
+    w.unmount()
+    const w2 = mkS([])
+    expect(document.body.querySelector('[data-testid="other-network-list"]')).toBeNull()
+    w2.unmount()
+  })
+})

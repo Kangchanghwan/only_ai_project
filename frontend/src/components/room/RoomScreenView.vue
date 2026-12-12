@@ -204,6 +204,18 @@ const otherNetworkMore = computed(() => {
   if (props.scope !== 'ip' || !socketService.globalRoomTruncated.value) return 0
   return Math.max(0, socketService.globalRoomTotal.value - ipRoomDevices.value.length - otherNetworkDevices.value.length)
 })
+// 같은 네트워크 "+ 초대" 창의 다른 네트워크 목록 (같은 네트워크 탭에서만)
+const phoneOtherNetwork = computed(() => (props.scope === 'ip' ? otherNetworkDevices.value : []))
+// 기기 목록 창: 같은 네트워크 탭 = 연결 요청, 그룹 방 = 이 방에 초대(이미 방에 있는 기기는 뺀다). 1:1 방·전체 공유에는 없다
+const sheetOtherNetwork = computed(() => {
+  if (props.scope === 'ip') return otherNetworkDevices.value
+  if (isGroupRoom.value) {
+    const inRoom = new Set((privateDevices.value[currentRoom.value?.roomId] || []).map((d) => d.socketId))
+    return otherNetworkDevices.value.filter((d) => !inRoom.has(d.socketId))
+  }
+  return []
+})
+const sheetOtherMore = computed(() => (props.scope === 'ip' ? otherNetworkMore.value : 0))
 const reinviteDevice = computed(() => {
   const peer = isGroupRoom.value ? null : currentRoom.value?.peer
   if (!peer || !peerLeft.value) return null
@@ -378,7 +390,7 @@ function mobileInviteQr() {
       </FileGallery>
       <!-- 목록이 비면 소개·FAQ를 메인 화면에 둔다(검색엔진용 DOM 유지). 아니면 설정 > 사용법 안에 있다 -->
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
-      <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />
+      <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" :other-network="phoneOtherNetwork" :other-more="otherNetworkMore" @close="phoneSheetOpen = false" />
     </template>
     <template #empty="{ openHelp }">
       <TextShareBox
@@ -449,7 +461,7 @@ function mobileInviteQr() {
           <RoomAvatars :members="[mobileMeDevice, ...mobileOthers].filter((d) => d && isValidIdentity(d.identity))" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
         </button>
       </div>
-      <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" :reroll-available-at="rerollAvailableAt" :other-network="scope === 'ip' ? otherNetworkDevices : []" :other-more="otherNetworkMore" @reroll="$emit('reroll-identity')" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
+      <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" :reroll-available-at="rerollAvailableAt" :other-network="sheetOtherNetwork" :other-more="sheetOtherMore" :other-mode="isGroupRoom ? 'group' : 'pair'" :other-room-id="isGroupRoom ? currentRoom?.roomId : ''" @reroll="$emit('reroll-identity')" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
       <!-- 방 탭만 한 줄 안내. 같은 네트워크·전체 공유는 아래 안내 상자 -->
 
       <!-- 같은 네트워크 안내 상자: 전체 공유 경고와 같은 구조, 오른쪽에 초대 -->
@@ -497,7 +509,7 @@ function mobileInviteQr() {
         @enter-code="roomListOpen = false; $emit('code-enter')"
       />
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
-      <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />
+      <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" :other-network="phoneOtherNetwork" :other-more="otherNetworkMore" @close="phoneSheetOpen = false" />
 
       <div class="workspace">
         <main class="ws-main sm:bg-surface sm:rounded-none p-0 sm:p-6 sm:border sm:border-border min-w-0">

@@ -8,6 +8,7 @@ import { useOverlay } from '../../composables/ui/useOverlay'
 import { useI18n } from 'vue-i18n'
 import { trapTab } from '../../utils/focusTrap'
 import PictureCodeShow from '../devices/PictureCodeShow.vue'
+import OtherNetworkList from '../devices/OtherNetworkList.vue'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -16,7 +17,10 @@ const props = defineProps({
   /** 'picture' | 'qr' | 'link' | 'terminal'(리눅스 터미널 명령, 그림 코드와 같은 코드를 숫자로) (폰은 그림, PC는 QR이 기본: 부모가 정한다) */
   tab: { type: String, default: 'qr' },
   /** 그림 탭 상태 { code, expiresAt, request, requestCount } 또는 null */
-  codeState: { type: Object, default: null }
+  codeState: { type: Object, default: null },
+  /** 이 방에 없는 다른 네트워크 기기 (QR 아래 "이 방에 초대" 목록) */
+  otherNetwork: { type: Array, default: () => [] },
+  otherMore: { type: Number, default: 0 }
 })
 const emit = defineEmits(['close', 'copy', 'tab', 'code-renew', 'code-decide', 'copy-command'])
 useOverlay('group-invite', { open: () => !!props.sheet, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
@@ -115,6 +119,7 @@ function onKeydown(event) {
         >{{ sheet.url || '…' }}</p>
         <p class="m-0 mt-4 text-sm text-text-primary" data-testid="group-invite-expiry">{{ t('group.inviteExpiry') }}</p>
         <p class="m-0 mt-1 text-xs text-text-secondary leading-relaxed" data-testid="group-invite-warning">{{ t('group.inviteWarning') }}</p>
+        <OtherNetworkList class="mt-4" mode="group" :room-id="sheet.roomId" :devices="otherNetwork" :more="otherMore" />
         </template>
         <div class="mt-4 flex gap-2 justify-end">
           <button

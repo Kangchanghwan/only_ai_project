@@ -60,3 +60,22 @@ describe('PhoneConnectSheet', () => {
     w.unmount()
   })
 })
+
+describe('PhoneConnectSheet 다른 네트워크 목록', () => {
+  const others = [{ socketId: 'o1', identity: { adj: 2, animal: 2, suffix: 0 }, browser: 'chrome', os: 'mac', deviceLabel: 'mac', deviceType: 'desktop', joinedAt: Date.now() - 60000 }]
+  it('같은 네트워크 모드: QR 아래에 접힌 "다른 네트워크 기기 N대" 목록(pair)', async () => {
+    const w = mk({ otherNetwork: others })
+    await flushQr()
+    const list = q('other-network-list')
+    expect(list.getAttribute('data-mode')).toBe('pair')
+    expect(q('other-network-title').textContent).toBe('다른 네트워크 기기 1대')
+    expect(q('other-network-body')).toBeNull()
+    w.unmount()
+  })
+  it('목록이 비었거나 전체 공유 모드면 없다', async () => {
+    const a = mk({ otherNetwork: [] }); await flushQr()
+    expect(q('other-network-list')).toBeNull(); a.unmount()
+    const b = mk({ mode: 'global', otherNetwork: others }); await flushQr()
+    expect(q('other-network-list')).toBeNull(); b.unmount()
+  })
+})

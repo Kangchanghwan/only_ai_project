@@ -730,5 +730,42 @@
     "addNameLabel": "نام اتاق (خالی بگذارید تا خودکار انتخاب شود)",
     "addNamePlaceholder": "مثلاً: رایانهٔ خانه",
     "invitePhone": "دعوت گوشی"
+  },
+  "otherNet": {
+    "title": "{n} devices on other networks",
+    "kindPhone": "Phone",
+    "kindTablet": "Tablet",
+    "kindPc": "Computer",
+    "seen": "Active {when}",
+    "more": "{n} more are not shown in the list",
+    "requestPair": "Request link",
+    "inviteGroup": "Invite to this room",
+    "waiting": "Waiting for a reply",
+    "connecting": "Connecting",
+    "cancel": "Cancel",
+    "openRoom": "Open room",
+    "pairHint": "If they accept, a private room for just the two of you opens",
+    "groupHint": "If they accept, they join this room"
+  },
+  "groupInvite": {
+    "requestTitle": "Group room invitation",
+    "body": "You are invited to join \"{room}\"",
+    "bodyNoName": "You are invited to join a group room",
+    "from": "Sent from",
+    "accept": "Accept",
+    "decline": "Decline",
+    "getting": "Getting the room details…",
+    "errors": {
+      "ALREADY_IN": "This device is already in the room",
+      "NOT_ALLOWED": "You cannot invite from this room",
+      "DUPLICATE": "You already sent an invitation",
+      "generic": "Could not send the invitation. Please try again",
+      "expired": "The invitation ended. Ask them to send it again"
+    },
+    "ended": {
+      "declined": "They declined the invitation",
+      "expired": "The invitation timed out",
+      "peerLeft": "They disconnected"
+    }
   }
 }

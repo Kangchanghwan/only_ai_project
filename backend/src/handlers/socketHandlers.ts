@@ -8,6 +8,7 @@ import { toSender } from '../utils/uploaderStore';
 import { isValidEncMeta, isValidFolderId, registerFolderOwner, markFolderOffline, markOwnerOffline } from '../utils/folderStore';
 import { issueRoomTokens, getRoomTokenTtlSec } from '../utils/roomToken';
 import { PairSessionManager, PairSession } from '../managers/PairSessionManager';
+import { GroupInviteManager, GroupInvite } from '../managers/GroupInviteManager';
 import { hasPrivateRoomPrefix, newGroupRoomId, isPrivateRoomId, isGroupRoomId } from '../utils/privateRoom';
 import { getRoomName, setRoomName, isValidEncName } from '../utils/roomNameStore';
 import { issueTicket, verifyTicket, getPrivateInviteTtlSec } from '../utils/privateTicket';
@@ -323,6 +324,122 @@ const admitToGroupRoom = (joiner: ExtendedSocket, io: Server, roomManager: RoomM
     return enterPrivateRoom(joiner, io, roomManager, roomId, info);
 };
 
+
+// === 그룹 방 특정 기기 초대 (다른 네트워크 기기 목록에서 "이 방에 초대") ===
+
+/** group:invite-* 문자열 필드 길이 상한 (공개키 / 암호문 조각) */
+export const GROUP_INVITE_PK_MAX_CHARS = 200;
+export const GROUP_INVITE_PAYLOAD_IV_MAX = 40;
+export const GROUP_INVITE_PAYLOAD_CT_MAX = 2048;
+/** 요청에 싣는 방 이름(표시용) 최대 글자 수. 서버는 저장하지 않고 로그에도 남기지 않는다 */
+export const GROUP_INVITE_NAME_MAX = 20;
+// eslint-disable-next-line no-control-regex
+const NAME_STRIP = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/g;
+
+const endGroupInvite = (io: Server, v: GroupInvite, reason: string, targets: string[]) => {
+    for (const id of targets) io.to(id).emit('group:invite-ended', { inviteId: v.id, reason });
+};
+
+const isStr = (v: unknown, max: number): v is string => typeof v === 'string' && v.length > 0 && v.length <= max;
+
+const setupGroupInviteHandlers = (socket: ExtendedSocket, io: Server, roomManager: RoomManager, invites: GroupInviteManager) => {
+    // 초대자(그 방의 멤버)가 특정 기기에 초대를 보낸다
+    socket.on('group:invite-device', (payload: unknown, ack?: Ack) => {
+        try {
+            if (!pairAllowed(socket, ack)) return;
+            const p = (payload && typeof payload === 'object' ? payload : {}) as { roomId?: unknown; targetSocketId?: unknown; roomName?: unknown };
+            if (!isGroupRoomId(p.roomId) || !isStr(p.targetSocketId, 64)) return reply(ack, { ok: false, code: 'INVALID_PAYLOAD' });
+            if (p.roomName !== undefined && typeof p.roomName !== 'string') return reply(ack, { ok: false, code: 'INVALID_PAYLOAD' });
+            const roomId = p.roomId;
+            if (p.targetSocketId === socket.id) return reply(ack, { ok: false, code: 'SELF' });
+            // 보낸 사람이 그 방의 멤버여야 한다 (열쇠를 가진 사람만 초대할 수 있다)
+            if (!getPrivateRooms(socket).includes(roomId)) return reply(ack, { ok: false, code: 'NOT_ALLOWED' });
+            if (!roomManager.getUser(SHARED_ROOM_ID, socket.id)) return reply(ack, { ok: false, code: 'NOT_ALLOWED' });
+
+            const target = io.sockets.sockets.get(p.targetSocketId) as ExtendedSocket | undefined;
+            const targetConnected = !!target && !!roomManager.getUser(SHARED_ROOM_ID, p.targetSocketId);
+            if (targetConnected && getPrivateRooms(target!).includes(roomId)) return reply(ack, { ok: false, code: 'ALREADY_IN' });
+            if (roomManager.getRoomUserCount(roomId) >= getGroupMaxMembers()) return reply(ack, { ok: false, code: 'FULL' });
+
+            const result = invites.invite(socket.id, p.targetSocketId, roomId, { targetConnected });
+            if (!result.ok) return reply(ack, { ok: false, code: result.code });
+            const { invite } = result;
+            const roomName = typeof p.roomName === 'string' ? Array.from(p.roomName.replace(NAME_STRIP, '').trim()).slice(0, GROUP_INVITE_NAME_MAX).join('') : '';
+            target!.emit('group:invite-request', {
+                inviteId: invite.id,
+                roomId,
+                roomName,
+                from: roomManager.getUser(SHARED_ROOM_ID, socket.id),
+                sameNetwork: !!socket.ipRoomId && socket.ipRoomId === target!.ipRoomId,
+                expiresAt: invite.expiresAt,
+            });
+            reply(ack, { ok: true, inviteId: invite.id, expiresAt: invite.expiresAt });
+        } catch (error) {
+            logger.error(`group:invite-device 처리 에러 [${socket.id}]:`, error);
+        }
+    });
+
+    // 대상의 응답. 수락하면 임시 공개키를 초대자에게 전한다 (입장 정보를 그 키로 암호화해 받기 위해)
+    socket.on('group:invite-respond', (payload: unknown, ack?: Ack) => {
+        try {
+            if (!pairAllowed(socket, ack)) return;
+            const p = (payload && typeof payload === 'object' ? payload : {}) as { inviteId?: unknown; accept?: unknown; pk?: unknown };
+            if (typeof p.inviteId !== 'string' || typeof p.accept !== 'boolean') return reply(ack, { ok: false, code: 'INVALID_PAYLOAD' });
+            if (p.accept && !isStr(p.pk, GROUP_INVITE_PK_MAX_CHARS)) return reply(ack, { ok: false, code: 'INVALID_PAYLOAD' });
+            const v = invites.respond(p.inviteId, socket.id, p.accept, p.accept ? (p.pk as string) : undefined);
+            if (!v) return reply(ack, { ok: false, code: 'INVITE_NOT_FOUND' });
+            if (!p.accept) {
+                endGroupInvite(io, v, 'declined', [v.inviter]);
+                return reply(ack, { ok: true });
+            }
+            io.to(v.inviter).emit('group:invite-accepted', { inviteId: v.id, roomId: v.roomId, pk: v.targetPk });
+            reply(ack, { ok: true, expiresAt: v.expiresAt });
+        } catch (error) {
+            logger.error(`group:invite-respond 처리 에러 [${socket.id}]:`, error);
+        }
+    });
+
+    // 초대자가 암호화한 입장 정보를 대상에게 그대로 전달한다 (서버는 내용을 알 수 없다). 한 번만
+    socket.on('group:invite-deliver', (payload: unknown, ack?: Ack) => {
+        try {
+            if (!pairAllowed(socket, ack)) return;
+            const p = (payload && typeof payload === 'object' ? payload : {}) as { inviteId?: unknown; payload?: unknown };
+            const enc = (p.payload && typeof p.payload === 'object' ? p.payload : {}) as { epk?: unknown; iv?: unknown; ct?: unknown };
+            if (typeof p.inviteId !== 'string' || !isStr(enc.epk, GROUP_INVITE_PK_MAX_CHARS) || !isStr(enc.iv, GROUP_INVITE_PAYLOAD_IV_MAX) || !isStr(enc.ct, GROUP_INVITE_PAYLOAD_CT_MAX)) {
+                return reply(ack, { ok: false, code: 'INVALID_PAYLOAD' });
+            }
+            const cur = invites.get(p.inviteId);
+            // 초대자가 아직 그 방의 멤버인지 다시 확인 (그 사이 나갔다면 전달하지 않는다)
+            if (cur && cur.inviter === socket.id && !getPrivateRooms(socket).includes(cur.roomId)) {
+                const gone = invites.cancel(p.inviteId, socket.id);
+                if (gone) endGroupInvite(io, gone, 'cancelled', [gone.target]);
+                return reply(ack, { ok: false, code: 'NOT_ALLOWED' });
+            }
+            const v = invites.takeForDelivery(p.inviteId, socket.id);
+            if (!v) return reply(ack, { ok: false, code: 'INVITE_NOT_FOUND' });
+            io.to(v.target).emit('group:invite-payload', { inviteId: v.id, roomId: v.roomId, payload: { epk: enc.epk, iv: enc.iv, ct: enc.ct } });
+            reply(ack, { ok: true });
+        } catch (error) {
+            logger.error(`group:invite-deliver 처리 에러 [${socket.id}]:`, error);
+        }
+    });
+
+    // 초대자·대상 누구든 취소
+    socket.on('group:invite-cancel', (payload: unknown, ack?: Ack) => {
+        try {
+            if (!pairAllowed(socket, ack)) return;
+            const id = payload && typeof payload === 'object' ? (payload as { inviteId?: unknown }).inviteId : undefined;
+            if (typeof id !== 'string') return reply(ack, { ok: false, code: 'INVALID_PAYLOAD' });
+            const v = invites.cancel(id, socket.id);
+            if (!v) return reply(ack, { ok: false, code: 'INVITE_NOT_FOUND' });
+            endGroupInvite(io, v, 'cancelled', [v.inviter === socket.id ? v.target : v.inviter]);
+            reply(ack, { ok: true });
+        } catch (error) {
+            logger.error(`group:invite-cancel 처리 에러 [${socket.id}]:`, error);
+        }
+    });
+};
+
 const setupPairHandlers = (socket: ExtendedSocket, io: Server, roomManager: RoomManager, pairs: PairSessionManager) => {
     socket.on('pair:invite', (payload: unknown, ack?: Ack) => {
         try {
@@ -600,6 +717,7 @@ const handleIdentityReroll = (
 
 export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQueue: TextQueue = getTextQueue()) => {
     const pairs = new PairSessionManager();
+    const groupInvites = new GroupInviteManager();
     // 보관 텍스트 10분 만료 주기 정리 (목록 조회 때도 만료분을 거른다)
     textQueue.startSweeper();
     // 도착 알림: 접속 중인 기기(pid)를 푸시 대상에서 빼기 위해 소켓 목록을 본다
@@ -607,6 +725,7 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
     // 만료된 연결 세션 정리 (요청 60초 미응답, 수락 후 확인 2분)
     const sweeper = setInterval(() => {
         for (const s of pairs.expireDue()) endSession(io, s, 'expired', [s.initiator, s.responder]);
+        for (const v of groupInvites.expireDue()) endGroupInvite(io, v, 'expired', [v.inviter, v.target]);
     }, PAIR_SWEEP_INTERVAL_MS);
     sweeper.unref();
 
@@ -649,10 +768,11 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
             }
             if (clientId && clientSockets.get(clientId) === socket.id) clientSockets.delete(clientId);
             logger.info(`[conn] disconnect sid=${short(socket.id)} reason=${reason} secs=${Math.round((Date.now() - connectedAt) / 1000)}`);
-            handleDisconnect(socket, io, roomManager, pairs, reason, clientId);
+            handleDisconnect(socket, io, roomManager, pairs, groupInvites, reason, clientId);
         });
 
         setupPairHandlers(socket, io, roomManager, pairs);
+        setupGroupInviteHandlers(socket, io, roomManager, groupInvites);
         setupCodeHandlers(socket, io, roomManager, (joiner, roomId) => admitToGroupRoom(joiner, io, roomManager, roomId));
         setupRosterHandlers(socket, roomManager);
 
@@ -907,11 +1027,13 @@ const handleDisconnect = async (
     io: Server,
     roomManager: RoomManager,
     pairs: PairSessionManager,
+    groupInvites: GroupInviteManager,
     reason?: string,
     clientId?: string
 ) => {
     // 진행 중인 연결 세션 정리: 상대에게 peer-left
     for (const s of pairs.removeBySocket(socket.id)) endSession(io, s, 'peer-left', [otherOf(s, socket.id)]);
+    for (const v of groupInvites.removeBySocket(socket.id)) endGroupInvite(io, v, 'peer-left', [v.inviter === socket.id ? v.target : v.inviter]);
 
     const privateRooms = [...getPrivateRooms(socket)];
     const graceMs = getAwayGraceMs();

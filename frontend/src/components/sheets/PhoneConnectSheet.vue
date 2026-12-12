@@ -11,13 +11,17 @@ import { EMPTY_STATE_QR_URL, GLOBAL_TAB_QR_URL } from '../../utils/emptyState'
 import { trackEvent } from '../../utils/analytics'
 import { useScopeAccent } from '../../composables/ui/useScopeAccent'
 import WakeQrPanel from '../devices/WakeQrPanel.vue'
+import OtherNetworkList from '../devices/OtherNetworkList.vue'
 
 const { t } = useI18n()
 const props = defineProps({
   open: { type: Boolean, default: false },
   qrUrl: { type: String, default: '' },
   /** 'ip' = 같은 네트워크 초대, 'global' = 전체 공유 탭으로 사이트 열기 */
-  mode: { type: String, default: 'ip', validator: (v) => v === 'ip' || v === 'global' }
+  mode: { type: String, default: 'ip', validator: (v) => v === 'ip' || v === 'global' },
+  /** 같은 네트워크 모드: 전체 공유 방에는 있고 이 네트워크엔 없는 기기 (QR 아래 "연결 요청" 목록) */
+  otherNetwork: { type: Array, default: () => [] },
+  otherMore: { type: Number, default: 0 }
 })
 const isGlobalMode = computed(() => props.mode === 'global')
 const { text: globalText } = useScopeAccent(() => 'global')
@@ -69,6 +73,7 @@ function onKeydown(event) {
           :line2="isGlobalMode ? t('globalQr.line2') : t('roomQr.line2Ip')"
           :line2-class="isGlobalMode ? globalText + ' font-semibold' : undefined"
         />
+        <OtherNetworkList v-if="!isGlobalMode" class="mt-4" mode="pair" inline-confirm :devices="otherNetwork" :more="otherMore" />
         <div class="mt-4 flex justify-end">
           <button
             ref="closeBtn"

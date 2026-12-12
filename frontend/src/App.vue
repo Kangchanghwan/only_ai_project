@@ -5,7 +5,8 @@
  * 처리 함수와 watch 는 composables/app/ 의 기능별 구간(useXxx)으로 나눴다. 구간들은 ctx(앱 컨텍스트 객체)로
  * 이름을 주고받으며 위에서 아래 순서로 한 번씩 실행된다 (원래 한 파일에 있던 순서 그대로).
  */
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, provide } from 'vue'
+import { GROUP_INVITE_CONTEXT_KEY } from './utils/groupInviteContext'
 import { isPrivateScope, privateRoomIdOfScope } from './composables/room/useShareScope'
 import { isGroupRoomId } from './utils/groupRoom'
 import WindowDropOverlay from './components/items/WindowDropOverlay.vue'
@@ -23,6 +24,7 @@ const PublicShareConfirm = defineAsyncComponent(() => import('./components/sheet
 const PairRequestSheet = defineAsyncComponent(() => import('./components/sheets/PairRequestSheet.vue'))
 const PairConfirmSheet = defineAsyncComponent(() => import('./components/sheets/PairConfirmSheet.vue'))
 const GroupInviteSheet = defineAsyncComponent(() => import('./components/sheets/GroupInviteSheet.vue'))
+const GroupInviteRequestSheet = defineAsyncComponent(() => import('./components/sheets/GroupInviteRequestSheet.vue'))
 const LegacyInviteSheet = defineAsyncComponent(() => import('./components/sheets/LegacyInviteSheet.vue'))
 const MultiDownloadSheet = defineAsyncComponent(() => import('./components/sheets/MultiDownloadSheet.vue'))
 const GroupJoinSheet = defineAsyncComponent(() => import('./components/sheets/GroupJoinSheet.vue'))
@@ -34,10 +36,11 @@ const ctx = runAppSections({})
 useAppStore().setContext(ctx)
 const {
   roomManager, socket, notification, download, shareScope, publicGuard, privateRooms, currentRoute, qrHost, pairFlow,
-  incomingSession, isMobile, groupRooms, legacyStatus, legacyPeerName, handleUploadFiles, FileEditSheet, editSheet,
+  incomingSession, isMobile, groupRooms, groupInvite, groupInviteCandidates, groupInviteContext, legacyStatus, legacyPeerName, handleUploadFiles, FileEditSheet, editSheet,
   multiDownload, undoToast, undoPendingDelete, confirmSheet, answerConfirm, isShareConfirmOpen, shareConfirmSummary,
   handleShareConfirm, handleShareCancel
 } = ctx
+provide(GROUP_INVITE_CONTEXT_KEY, groupInviteContext)
 </script>
 
 
@@ -98,6 +101,7 @@ const {
         :sheet="groupRooms.inviteSheet.value"
         :tab="groupRooms.inviteTab.value"
         :code-state="groupRooms.codeState.value"
+        :other-network="groupInviteCandidates"
         @close="groupRooms.closeInvite"
         @copy="groupRooms.copyInviteLink"
         @copy-command="groupRooms.copyTerminalCommand"
@@ -105,6 +109,8 @@ const {
         @code-renew="groupRooms.renewCode"
         @code-decide="groupRooms.decideCode"
       />
+      <!-- 그룹 방 초대를 받았을 때(다른 네트워크 기기가 "이 방에 초대"를 눌렀다) -->
+      <GroupInviteRequestSheet :request="groupInvite.incoming.value" @respond="groupInvite.respond" @cancel="groupInvite.cancel" />
       <RoomAddSheet :open="groupRooms.choiceSheet.value" @close="groupRooms.closeChoice" @create="groupRooms.createFromChoice" @enter="groupRooms.openEnter" />
       <PictureCodeEnterSheet
         :open="groupRooms.enterSheet.value"

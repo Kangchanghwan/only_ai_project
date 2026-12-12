@@ -30,13 +30,15 @@ describe('데스크톱: 기기 모달에 복원된 기능', () => {
   it('같은 네트워크에서만 "다른 네트워크 기기" 줄과 보기 토글', async () => {
     const w = mk()
     await w.get('[data-testid="room-bar-devices-button"]').trigger('click')
-    expect(document.querySelector('[data-testid="other-network"]').textContent).toContain('1대')
+    expect(document.querySelector('[data-testid="other-network-title"]').textContent).toContain('1대')
+    expect(document.querySelector('[data-testid="other-network-list"]').getAttribute('data-mode')).toBe('pair')
+    expect(document.querySelectorAll('[data-testid="other-network-item"]')).toHaveLength(0) // 기본 접힘
     document.querySelector('[data-testid="other-network-toggle"]').click(); await nextTick()
-    expect(document.querySelectorAll('[data-testid="device-row"]').length).toBeGreaterThanOrEqual(3)
+    expect(document.querySelectorAll('[data-testid="other-network-item"]')).toHaveLength(1)
     w.unmount()
     const g = mk({ scope: 'global' })
     await g.get('[data-testid="room-bar-devices-button"]').trigger('click')
-    expect(document.querySelector('[data-testid="other-network"]')).toBeNull()
+    expect(document.querySelector('[data-testid="other-network-list"]')).toBeNull()
   })
 })
 

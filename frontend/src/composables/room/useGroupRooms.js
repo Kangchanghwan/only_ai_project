@@ -430,5 +430,5 @@ export function useGroupRooms({
   return {
     choiceSheet, enterSheet, inviteTab, codeState, enterState, selectInviteTab, renewCode, decideCode,
     openChoice, closeChoice, createFromChoice, openEnter, closeEnter, cancelEnter, submitCode,
-    inviteSheet, joinSheet, legacySheet, creating, createRoom, openInvite, issueInvite, copyUrl, closeInvite, closeLegacy, legacyArrived, trackRoomQrOpen, createFromLegacy, copyInviteLink, copyTerminalCommand, handleRoomDevices, recentlyAnnounced, acceptInvite, cancelJoin, confirmJoin, defaultName }
+    runJoin, inviteSheet, joinSheet, legacySheet, creating, createRoom, openInvite, issueInvite, copyUrl, closeInvite, closeLegacy, legacyArrived, trackRoomQrOpen, createFromLegacy, copyInviteLink, copyTerminalCommand, handleRoomDevices, recentlyAnnounced, acceptInvite, cancelJoin, confirmJoin, defaultName }
 }

@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import DeviceListRow from './DeviceListRow.vue'
 import { useRerollCooldown } from '../../composables/devices/useDevicesPanel'
 import PairSasTiles from '../devices/PairSasTiles.vue'
+import OtherNetworkList from '../devices/OtherNetworkList.vue'
 import { sasImages } from '../../utils/sasImages'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
 import { isValidIdentity, identityName } from '../../utils/identity'
@@ -18,12 +19,14 @@ const props = defineProps({
   rerollAvailableAt: { type: Number, default: 0 },
   /** 같은 네트워크 방에서만: 전체 공유 방에는 있고 이 네트워크엔 없는 기기 */
   otherNetwork: { type: Array, default: () => [] },
-  otherMore: { type: Number, default: 0 }
+  otherMore: { type: Number, default: 0 },
+  /** 다른 네트워크 목록의 버튼: 'pair' = 연결 요청, 'group' = 이 방에 초대(otherRoomId 필요) */
+  otherMode: { type: String, default: 'pair' },
+  otherRoomId: { type: String, default: '' }
 })
 const emit = defineEmits(['close', 'connect', 'reroll'])
 const { t: tr } = useI18n()
 const rerollWait = useRerollCooldown(() => props.rerollAvailableAt, 1000)
-const otherOpen = ref(false)
 // 1:1 연결 확인 블록: 연결이 진행 중이면 목록 맨 위(스크롤 밖)에 고정한다. 기기 줄은 제자리에서 "확인 기다리는 중"만 보여 준다
 const pair = inject(PAIR_CONTEXT_KEY, null)
 const pinned = computed(() => {
@@ -67,14 +70,8 @@ useEscapeClose(() => props.open, () => emit('close'))
       <ul class="m-0 p-3 flex flex-col gap-2 overflow-y-auto min-h-0" data-testid="devices-list">
         <DeviceListRow v-if="me" :device="me" is-me :pairable="false" :me-hint="tr('mobile.rerollHint')" :reroll-disabled="rerollWait" @reroll="emit('reroll')" />
         <DeviceListRow v-for="d in devices" :key="d.socketId || d.browser" :device="d" :pairable="pairable" />
-        <li v-if="otherCount > 0" class="list-none flex items-center gap-2 px-1" data-testid="other-network">
-          <span class="flex-1 min-w-0 text-sm text-text-secondary">{{ tr('pair.otherNetworkLine', { n: otherCount }) }}</span>
-          <button v-if="otherNetwork.length" type="button" class="shrink-0 min-h-[44px] px-2 bg-transparent text-ink font-bold text-sm underline" :aria-expanded="otherOpen ? 'true' : 'false'" data-testid="other-network-toggle" @click="otherOpen = !otherOpen">{{ otherOpen ? tr('pair.otherNetworkHide') : tr('pair.otherNetworkShow') }}</button>
-        </li>
-        <template v-if="otherOpen">
-          <DeviceListRow v-for="d in otherNetwork" :key="'o' + (d.socketId || d.browser)" :device="d" :pairable="pairable" />
-        </template>
       </ul>
+      <OtherNetworkList v-if="otherCount > 0" class="shrink-0 px-3 pb-3" :mode="otherMode" :room-id="otherRoomId" :devices="otherNetwork" :more="otherMore" />
       <div class="shrink-0 p-3 border-t border-border">
         <button type="button" class="w-full min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm inline-flex items-center justify-center gap-2" data-testid="devices-connect" @click="emit('connect')">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t('mobile.connectDevice') }}
