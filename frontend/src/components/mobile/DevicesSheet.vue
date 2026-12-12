@@ -67,11 +67,13 @@ useEscapeClose(() => props.open, () => emit('close'))
           </div>
         </template>
       </div>
-      <ul class="m-0 p-3 flex flex-col gap-2 overflow-y-auto min-h-0" data-testid="devices-list">
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain" data-testid="devices-scroll">
+      <ul class="m-0 p-3 flex flex-col gap-2" data-testid="devices-list">
         <DeviceListRow v-if="me" :device="me" is-me :pairable="false" :me-hint="tr('mobile.rerollHint')" :reroll-disabled="rerollWait" @reroll="emit('reroll')" />
         <DeviceListRow v-for="d in devices" :key="d.socketId || d.browser" :device="d" :pairable="pairable" />
       </ul>
-      <OtherNetworkList v-if="otherCount > 0" class="shrink-0 px-3 pb-3" :mode="otherMode" :room-id="otherRoomId" :devices="otherNetwork" :more="otherMore" />
+      <OtherNetworkList v-if="otherCount > 0" class="px-3 pb-3" :mode="otherMode" :room-id="otherRoomId" :devices="otherNetwork" :more="otherMore" />
+      </div>
       <div class="shrink-0 p-3 border-t border-border">
         <button type="button" class="w-full min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm inline-flex items-center justify-center gap-2" data-testid="devices-connect" @click="emit('connect')">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t('mobile.connectDevice') }}

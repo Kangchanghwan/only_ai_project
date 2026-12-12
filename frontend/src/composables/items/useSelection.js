@@ -6,7 +6,7 @@ import { isPrivateScope } from '../room/useShareScope'
  * 선택 목록, 개별/Shift 범위/폴더 묶음/전체 선택. 받기·삭제 같은 실제 동작은 선택 배열을 받아 부모가 낸다.
  * 화면 모양(PC 막대·모바일 SelectionBar)은 이 상태를 읽어 그리기만 한다.
  */
-export function useSelection(props) {
+export function useSelection(props, getOrder = null) {
   const isPrivate = computed(() => isPrivateScope(props.scope))
   const selectedFiles = ref(new Set())
 
@@ -55,28 +55,48 @@ export function useSelection(props) {
     return selectableFiles.value.length > 0 && selectedCount.value === selectableFiles.value.length
   })
 
-  // 파일 선택/해제
+  // 파일·텍스트 선택/해제. Shift+클릭은 "화면에 보이는 한 줄 목록"(파일·텍스트 섞인 순서) 기준 범위 선택이다.
+  // 통합 키: 파일 'file:'+roomId::name, 텍스트 'text:'+id. getOrder(): 화면 순서의 통합 키 배열 (없으면 파일 → 텍스트 순)
   let anchorKey = null
   let lastToggleEvent = null
+  const textKey = (text) => 'text:' + text.id
+  const fileUKey = (file) => 'file:' + fileKey(file)
+  function orderedKeys() {
+    const given = typeof getOrder === 'function' ? getOrder() : null
+    if (Array.isArray(given) && given.length) return given
+    return [...selectableFiles.value.map(fileUKey), ...(props.texts || []).map(textKey)]
+  }
+  /** 범위 안에서 지금 선택할 수 있는 항목만 추가 (잠겨서 선택 못 하는 파일은 건너뛴다) */
+  function addRange(keys) {
+    const okFiles = new Set(selectableFiles.value.map(fileUKey))
+    const textIds = new Set((props.texts || []).map(textKey))
+    const nf = new Set(selectedFiles.value)
+    const nt = new Set(selectedTexts.value)
+    for (const k of keys) {
+      if (k.startsWith('file:')) { if (okFiles.has(k)) nf.add(k.slice(5)) }
+      else if (textIds.has(k)) nt.add(k.slice(5))
+    }
+    selectedFiles.value = nf
+    selectedTexts.value = nt
+  }
+  /** @returns {boolean} 범위 선택으로 처리했으면 true */
+  function tryRange(ukey, ev) {
+    if (!(ev && ev.shiftKey && anchorKey && anchorKey !== ukey)) return false
+    const keys = orderedKeys()
+    const a = keys.indexOf(anchorKey)
+    const b = keys.indexOf(ukey)
+    if (a < 0 || b < 0) return false
+    addRange(keys.slice(Math.min(a, b), Math.max(a, b) + 1))
+    anchorKey = ukey
+    return true
+  }
   function toggleFileSelection(file, ev) {
     // 같은 클릭 이벤트가 겹쳐 두 번 처리돼도 한 번만 바꾼다
     if (ev && ev === lastToggleEvent) return
     if (ev) lastToggleEvent = ev
     const key = fileKey(file)
-    // Shift+클릭: 마지막으로 누른 파일부터 이 파일까지 범위를 모두 고른다
-    if (ev && ev.shiftKey && anchorKey && anchorKey !== key) {
-      const keys = selectableFiles.value.map(fileKey)
-      const a = keys.indexOf(anchorKey)
-      const b = keys.indexOf(key)
-      if (a >= 0 && b >= 0) {
-        const next = new Set(selectedFiles.value)
-        for (const k of keys.slice(Math.min(a, b), Math.max(a, b) + 1)) next.add(k)
-        selectedFiles.value = next
-        anchorKey = key
-        return
-      }
-    }
-    anchorKey = key
+    if (tryRange(fileUKey(file), ev)) return
+    anchorKey = fileUKey(file)
     if (selectedFiles.value.has(key)) {
       selectedFiles.value.delete(key)
     } else {
@@ -123,7 +143,11 @@ export function useSelection(props) {
   const selectedTotal = computed(() => selectedCount.value + selectedTextCount.value)
   const selectableTotal = computed(() => selectableFiles.value.length + textTotal.value)
   const everythingSelected = computed(() => selectableTotal.value > 0 && selectedTotal.value === selectableTotal.value)
-  function toggleTextSelection(text) {
+  function toggleTextSelection(text, ev) {
+    if (ev && ev === lastToggleEvent) return
+    if (ev) lastToggleEvent = ev
+    if (tryRange(textKey(text), ev)) return
+    anchorKey = textKey(text)
     const next = new Set(selectedTexts.value)
     if (next.has(text.id)) next.delete(text.id)
     else next.add(text.id)

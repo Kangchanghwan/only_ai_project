@@ -86,4 +86,13 @@ describe('DevicesSheet', () => {
     expect(document.body.classList.contains('ms-sheet-open')).toBe(false)
     w.unmount()
   })
+  it('기기 목록·다른 네트워크 목록은 한 스크롤 영역 안에 있고, 위 내 기기 카드는 줄지 않는다', () => {
+    const many = Array.from({ length: 12 }, (_, i) => dev(i + 1))
+    const { w } = mk({ me: dev(99), devices: many })
+    const scroll = w.get('[data-testid="devices-scroll"]')
+    expect(scroll.classes()).toEqual(expect.arrayContaining(['flex-1', 'min-h-0', 'overflow-y-auto']))
+    expect(scroll.find('[data-testid="devices-list"]').exists()).toBe(true)
+    expect(w.get('[data-testid="devices-sheet"]').classes()).toContain('flex-col')
+    w.unmount()
+  })
 })

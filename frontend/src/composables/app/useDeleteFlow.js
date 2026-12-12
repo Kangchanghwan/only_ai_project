@@ -193,8 +193,8 @@ export function useDeleteFlow(ctx) {
       confirmResolve?.(false)
       confirmResolve = resolve
       confirmSheet.value = {
-        title: t(kind === 'clear' ? 'mobile.confirmClearTitle' : 'mobile.confirmDeleteTitle'),
-        body: extra.body ? extra.body : kind === 'delete' && names.length > 0 && names.length <= 3 ? t('mobile.confirmDeleteBodyNames', { names: names.join(', '), n: count }) : t(kind === 'clear' ? 'mobile.confirmClearBody' : 'mobile.confirmDeleteBody', { n: count }),
+        title: t(kind === 'clear' ? 'mobile.confirmClearTitle' : extra.sel === 'texts' ? 'mobile.confirmDeleteTitleTexts' : extra.sel === 'items' ? 'mobile.confirmDeleteTitleItems' : 'mobile.confirmDeleteTitle'),
+        body: extra.body ? extra.body : kind === 'delete' && names.length > 0 && names.length <= 3 ? t('mobile.confirmDeleteBodyNames', { names: names.join(', '), n: count }) : t(kind === 'clear' ? 'mobile.confirmClearBody' : extra.sel === 'texts' ? 'mobile.confirmDeleteBodyTexts' : extra.sel === 'items' ? 'mobile.confirmDeleteBodyItems' : 'mobile.confirmDeleteBody', { n: count }),
         ok: t(kind === 'clear' ? 'mobile.confirmClearOk' : 'mobile.confirmDeleteOk'),
         cancel: t('mobile.confirmCancel'),
         choices: extra.choices || null
@@ -221,7 +221,7 @@ export function useDeleteFlow(ctx) {
       const list = [...known, t('mobile.lockedFilesCount', { n: unknown })].join(', ')
       body = t('mobile.confirmDeleteBodyList', { list })
     }
-    if (!(await askConfirm('delete', total, t('notification.confirmDeleteSelected', { count: total }), textIds.length === 0 && known.length === files.length ? known : [], { body: textIds.length ? undefined : body }))) return
+    if (!(await askConfirm('delete', total, t('notification.confirmDeleteSelected', { count: total }), textIds.length === 0 && known.length === files.length ? known : [], { body: textIds.length ? undefined : body, sel: files.length && textIds.length ? 'items' : textIds.length ? 'texts' : 'files' }))) return
     // 확인 창은 이미 닫혔다: 진행 중임을 알림으로 보여 준다
     ctx.notification.showInfo(t('mobile.deleting'))
 

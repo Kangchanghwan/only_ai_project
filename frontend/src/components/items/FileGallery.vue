@@ -115,7 +115,10 @@ const hasItems = computed(() => props.files.length > 0 || props.texts.length > 0
 /** 로딩 자리 표시 줄 수: 지난번 목록을 기억하면 그만큼(비어 있었으면 0), 모르면 두 줄 */
 const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : 2))
 
-const { selectedTexts, selectedTextIds, selectedTextCount, selectedTotal, selectableTotal, everythingSelected, toggleTextSelection, toggleSelectEverything, selectedFiles, isPrivate, fileKey, selectableFiles, selectedFilesArray, selectedCount, allFilesSelected, toggleFileSelection, isFrameAllSelected, toggleFrameSelection, toggleSelectAll } = useSelection(props)
+/** 화면에 그려지는 순서의 통합 키(파일·텍스트 섞임, 폴더 묶음 안 파일 포함): Shift 범위 선택 기준 */
+const displayOrder = () => renderItems.value.flatMap((it) => (it.kind === 'folder-frame' ? it.items.map((x) => 'file:' + fileKey(x.file)) : [it.key]))
+
+const { selectedTexts, selectedTextIds, selectedTextCount, selectedTotal, selectableTotal, everythingSelected, toggleTextSelection, toggleSelectEverything, selectedFiles, isPrivate, fileKey, selectableFiles, selectedFilesArray, selectedCount, allFilesSelected, toggleFileSelection, isFrameAllSelected, toggleFrameSelection, toggleSelectAll } = useSelection(props, displayOrder)
 
 const nextEnterDelay = createEnterStagger()
 

@@ -940,7 +940,7 @@
     "confirmClearBody": "{n} files in this room will disappear from every device. This can't be undone.",
     "confirmClearOk": "Delete all",
     "confirmDeleteTitle": "Delete the selected files?",
-    "confirmDeleteBody": "{n} selected files will disappear from every device. This can't be undone.",
+    "confirmDeleteBody": "{n} files will be removed from every device. This can't be undone.",
     "confirmDeleteOk": "Delete",
     "confirmCancel": "Cancel",
     "filesCount": "{n} files",
@@ -988,7 +988,11 @@
     "barGetAll": "Get all",
     "barRelease": "Clear selection",
     "confirmClearBodyTexts": "{n} files and {m} texts in this room will disappear from every device. This cannot be undone.",
-    "confirmClearTitleTexts": "Delete all files and texts?"
+    "confirmClearTitleTexts": "Delete all files and texts?",
+    "confirmDeleteBodyTexts": "{n} texts will be removed from every device. This can't be undone.",
+    "confirmDeleteBodyItems": "{n} items will be removed from every device. This can't be undone.",
+    "confirmDeleteTitleTexts": "Delete the selected texts?",
+    "confirmDeleteTitleItems": "Delete the selected items?"
   },
   "otherNet": {
     "title": "{n} devices on other networks",

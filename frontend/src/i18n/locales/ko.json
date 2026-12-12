@@ -940,7 +940,7 @@
     "confirmClearBody": "이 방의 파일 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
     "confirmClearOk": "모두 삭제",
     "confirmDeleteTitle": "선택한 파일을 삭제할까요?",
-    "confirmDeleteBody": "선택한 파일 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
+    "confirmDeleteBody": "파일 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
     "confirmDeleteOk": "삭제",
     "confirmCancel": "취소",
     "filesCount": "파일 {n}개",
@@ -988,7 +988,11 @@
     "barGetAll": "모두 받기",
     "barRelease": "선택 해제",
     "confirmClearBodyTexts": "이 방의 파일 {n}개와 텍스트 {m}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
-    "confirmClearTitleTexts": "모든 파일과 텍스트를 삭제할까요?"
+    "confirmClearTitleTexts": "모든 파일과 텍스트를 삭제할까요?",
+    "confirmDeleteBodyTexts": "텍스트 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
+    "confirmDeleteBodyItems": "항목 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
+    "confirmDeleteTitleTexts": "선택한 텍스트를 삭제할까요?",
+    "confirmDeleteTitleItems": "선택한 항목을 삭제할까요?"
   },
   "otherNet": {
     "title": "다른 네트워크 기기 {n}대",
