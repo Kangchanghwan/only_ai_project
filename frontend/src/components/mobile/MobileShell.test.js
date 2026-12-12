@@ -80,12 +80,11 @@ describe('모바일 공유 버튼: 한 번 탭으로 전송', () => {
       cleanup()
     })
   })
-  it('비밀번호 걸기는 라벨이 있는 메뉴 행이고 켜짐/꺼짐을 보인다', async () => {
+  it('[+] 메뉴에는 잠금 항목이 없다', async () => {
     const w = mount(Composer, { attachTo: document.body, global: { plugins: [i18n] } })
     await w.get('[data-testid="composer-plus"]').trigger('click')
-    const row = w.get('[data-testid="menu-lock"]')
-    expect(row.text()).toContain('비밀번호 걸기')
-    expect(w.get('[data-testid="menu-lock-state"]').text()).toBe('꺼짐')
+    expect(w.find('[data-testid="menu-lock"]').exists()).toBe(false)
+    expect(w.get('[data-testid="composer-menu"]').text()).not.toContain('비밀번호')
     w.unmount()
   })
 })

@@ -1,7 +1,7 @@
 <script setup>
 /**
  * 메신저형 한 줄 보내기 입력. 텍스트 전송·파일 업로드는 기존 이벤트(share-text, upload-files)를 그대로 올려 보낸다.
- * [+] 메뉴: 사진·동영상 / 파일 / 비밀번호 걸기(기존 LockChip 재사용)
+ * [+] 메뉴: 사진·동영상 / 파일. 줄 구성: [+] [잠금] [입력칸] [보내기]. 잠금 버튼은 같은 네트워크·전체 공유에서만(1:1·그룹 방은 이미 잠겨 있다)
  */
 import { ref, computed, watch, nextTick, onBeforeUnmount, inject } from 'vue'
 import { useFolderStore } from '../../stores/folder'
@@ -9,8 +9,10 @@ import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { isPrivateScope } from '../../composables/room/useShareScope'
 import LockBar from '../items/LockBar.vue'
-import LockRow from './LockRow.vue'
-import { useLockState } from '../../composables/items/useLockState'
+import NewMark from '../items/NewMark.vue'
+import { useNewMarks } from '../../composables/items/useNewMarks'
+import { trackEvent } from '../../utils/analytics'
+import { useLockState, MIN_LOCK_PASSWORD } from '../../composables/items/useLockState'
 import { useSendDraft } from './useSendDraft'
 import { useLiveDraft } from '../../composables/ui/useLiveDraft'
 import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
@@ -86,6 +88,36 @@ const onDocDown = (e) => { if (menuOpen.value && !e.target.closest?.('[data-comp
 // 비밀번호 잠금이 켜지면 [+] 메뉴를 닫아, 잠금 상태 줄과 알림이 메뉴에 겹치지 않게 한다
 const lockStateRef = useLockState()
 watch(() => lockStateRef.isLocked(props.scope), (on) => { if (on) menuOpen.value = false })
+// 잠금 버튼: 꺼짐 → 비밀번호 입력줄 열기, 켜짐 → 끄기 (켜진 동안 위에 LockBar 상태 줄)
+const locked = computed(() => !isPrivate.value && lockStateRef.isLocked(props.scope))
+const lockEditing = ref(false)
+const lockPw = ref('')
+const lockErr = ref('')
+const lockBusy = computed(() => !!lockStateRef.busy?.[props.scope])
+const newMarks = useNewMarks()
+const showLockNew = computed(() => !isPrivate.value && newMarks.isNew('lockButton'))
+watch(showLockNew, (v) => { if (v) newMarks.noteShown('lockButton') }, { immediate: true })
+function onLockButton() {
+  if (isPrivate.value || props.disabled) return
+  newMarks.markSeen('lockButton')
+  menuOpen.value = false
+  if (locked.value) {
+    lockStateRef.clearLock(props.scope)
+    trackEvent('lock_toggle', { on: false, scope: props.scope })
+    return
+  }
+  lockEditing.value = !lockEditing.value
+  lockErr.value = ''
+}
+async function applyLock() {
+  if (lockPw.value.length < MIN_LOCK_PASSWORD) { lockErr.value = t('lock.passwordTooShort', { min: MIN_LOCK_PASSWORD }); return }
+  try {
+    await lockStateRef.setLock(props.scope, lockPw.value)
+    trackEvent('lock_toggle', { on: true, scope: props.scope })
+    lockPw.value = ''; lockEditing.value = false; lockErr.value = ''
+  } catch { lockErr.value = t('lock.errors.setFailed') }
+}
+watch(() => props.scope, () => { lockEditing.value = false; lockPw.value = ''; lockErr.value = '' })
 useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocDown)
 </script>
 
@@ -105,11 +137,18 @@ useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocD
         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>{{ t('folderShare.menuFolder') }}
       </button>
       <p v-if="folderOn && folderReason" class="m-0 px-3 pb-2 text-xs text-text-secondary" data-testid="menu-folder-reason">{{ folderReason }}</p>
-      <LockRow :scope="scope" variant="menu" prefix="menu" />
     </div>
 
     <input ref="photoRef" type="file" multiple accept="image/*,video/*" class="sr-only" tabindex="-1" aria-hidden="true" :aria-label="t('mobile.addPhotoVideo')" data-testid="photo-input" @change="onPick" />
     <input ref="fileRef" type="file" multiple class="sr-only" tabindex="-1" aria-hidden="true" :aria-label="t('file.inputLabel')" data-testid="file-input" @change="onPick" />
+
+    <form v-if="lockEditing && !locked && !isPrivate" class="flex flex-col gap-2 px-2 pt-2" data-testid="lock-form" @submit.prevent="applyLock">
+      <div class="flex gap-2">
+        <input v-model="lockPw" type="password" autocomplete="off" data-1p-ignore data-lpignore="true" class="flex-1 min-w-0 min-h-[44px] rounded-none border-2 border-ink bg-surface px-3 text-base text-text-primary" :placeholder="t('lock.passwordPlaceholder')" :aria-label="t('lock.passwordPlaceholder')" data-testid="lock-password" />
+        <button type="submit" class="shrink-0 min-h-[44px] px-4 rounded-none bg-ink text-on-ink font-extrabold text-sm disabled:opacity-50" :disabled="lockBusy" data-testid="lock-apply">{{ t('lock.apply') }}</button>
+      </div>
+      <p class="m-0 text-xs" :class="lockErr ? 'text-primary' : 'text-text-secondary'" data-testid="lock-form-hint">{{ lockErr || t('lock.chipHint') }}</p>
+    </form>
 
     <form class="flex items-end gap-2 p-2" data-testid="mobile-compose-form" @submit.prevent="submit">
       <button
@@ -122,6 +161,22 @@ useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocD
         data-testid="composer-plus"
         @click="menuOpen = !menuOpen"
       >+</button>
+      <div v-if="!isPrivate" class="relative shrink-0">
+        <button
+          type="button"
+          class="w-11 h-11 rounded-none flex items-center justify-center disabled:opacity-50"
+          :class="locked ? 'bg-lock text-[#0B1F4D]' : 'bg-transparent border border-text-primary text-text-primary'"
+          :aria-label="t('lock.chipStart')"
+          :aria-pressed="locked ? 'true' : 'false'"
+          :disabled="disabled"
+          data-testid="composer-lock"
+          @click="onLockButton"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="0"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+        <NewMark v-if="showLockNew && !locked" />
+        <span v-if="showLockNew && !locked" class="sr-only">{{ t('common.newFeature') }}</span>
+      </div>
       <textarea
         id="mobile-share-input"
         ref="inputRef"
@@ -140,7 +195,8 @@ useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocD
       ></textarea>
       <button
         type="submit"
-        class="shrink-0 min-h-[44px] px-4 rounded-none bg-ink text-on-ink font-extrabold text-sm disabled:opacity-50"
+        class="shrink-0 min-h-[44px] px-4 rounded-none font-extrabold text-sm disabled:opacity-50"
+        :class="locked ? 'bg-lock text-[#0B1F4D]' : 'bg-ink text-on-ink'"
         @mousedown.prevent
         :disabled="disabled || !draft.trim() || sending"
         data-testid="text-share-button"
