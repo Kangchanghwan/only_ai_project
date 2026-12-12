@@ -40,7 +40,7 @@ describe('Socket.IO - 명단 증분(room-delta)', () => {
       c.on('registered', (reg: Registered) => resolve({ c, reg, log }));
     });
   const wait = (ms = 200) => new Promise((r) => setTimeout(r, ms));
-  const emitAck = (c: Client, ev: string, payload: unknown): Promise<any> => new Promise((res) => c.emit(ev, payload, res));
+  const emitAck = (c: Client, ev: string, payload: unknown): Promise<any> => new Promise((res) => (payload === undefined ? c.emit(ev, res) : c.emit(ev, payload, res)));
 
   test('들어옴: 본인 스냅샷, 다른 v2 add delta, legacy 전체', async () => {
     const ip = freshIp();
@@ -134,7 +134,26 @@ describe('Socket.IO - 명단 증분(room-delta)', () => {
     expect(ok.ok).toBe(true);
     expect(ok.snapshot.devices.some((d: any) => d.socketId === a.c.id)).toBe(true);
     expect((await emitAck(a.c, 'room-snapshot', { roomId: b.reg.ipRoomId })).ok).toBe(false);
-    expect((await emitAck(a.c, 'room-snapshot', { roomId: 'prv-x' })).ok).toBe(false);
+    expect((await emitAck(a.c, 'room-snapshot', { roomId: 'prv-x' })).ok).toBe(false); // 비멤버 prv 거부
+  });
+
+  test('room-snapshot: 같은 방 5초 안 재요청은 RATE_LIMITED, 다른 방은 영향 없음', async () => {
+    const a = await connect(freshIp());
+    expect((await emitAck(a.c, 'room-snapshot', { roomId: a.reg.ipRoomId })).ok).toBe(true);
+    expect(await emitAck(a.c, 'room-snapshot', { roomId: a.reg.ipRoomId })).toMatchObject({ ok: false, code: 'RATE_LIMITED' });
+    expect((await emitAck(a.c, 'room-snapshot', { roomId: a.reg.globalRoomId })).ok).toBe(true);
+  });
+
+  test('room-snapshot: prv 방은 멤버만 (room-users와 같은 devices 형태), 비멤버 거부', async () => {
+    const a = await connect(freshIp());
+    const b = await connect(freshIp());
+    const created = await emitAck(a.c, 'private:create', undefined as unknown);
+    const roomId = created.roomId as string;
+    const ok = await emitAck(a.c, 'room-snapshot', { roomId });
+    expect(ok.ok).toBe(true);
+    expect(ok.snapshot.roomId).toBe(roomId);
+    expect(ok.snapshot.devices.some((d: any) => d.socketId === a.c.id)).toBe(true);
+    expect((await emitAck(b.c, 'room-snapshot', { roomId })).ok).toBe(false);
   });
 
   test('devices:find: 찾음/자기 제외/NOT_FOUND/INVALID/11번째 RATE_LIMITED', async () => {

@@ -250,11 +250,25 @@ const rosterUpdated = (io: Server, roomManager: RoomManager, roomId: string, soc
 /** room-snapshot / devices:find 이벤트 등록 */
 const setupRosterHandlers = (socket: ExtendedSocket, roomManager: RoomManager) => {
     const finds: number[] = [];
+    // 소켓당 방별 5초 1회 (놓친 delta 복구용 재요청이 서버를 두드리지 못하게)
+    const lastSnap = new Map<string, number>();
     socket.on('room-snapshot', (payload: unknown, ack?: Ack) => {
         const roomId = (payload as { roomId?: unknown } | null)?.roomId;
         if (typeof ack !== 'function') return;
-        if (typeof roomId !== 'string' || (roomId !== socket.globalRoomId && roomId !== socket.ipRoomId)) {
+        const isPrv = typeof roomId === 'string' && hasPrivateRoomPrefix(roomId) && socket.rooms.has(roomId);
+        if (typeof roomId !== 'string' || !(roomId === socket.globalRoomId || roomId === socket.ipRoomId || isPrv)) {
             ack({ ok: false });
+            return;
+        }
+        const now = Date.now();
+        const last = lastSnap.get(roomId);
+        if (last !== undefined && now - last < 5000) {
+            ack({ ok: false, code: 'RATE_LIMITED' });
+            return;
+        }
+        lastSnap.set(roomId, now);
+        if (isPrv) {
+            ack({ ok: true, snapshot: { roomId, devices: roomManager.getRoomUsers(roomId) } });
             return;
         }
         ack({ ok: true, snapshot: buildSnapshot(roomId, roomManager.getRoomUsers(roomId), socket.id) });

@@ -10,6 +10,7 @@ import { sasImages } from '../../utils/sasImages'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { useEscapeClose } from '../../composables/ui/useEscapeClose'
+import { useRosterPolling } from '../../composables/devices/useRosterPolling'
 const { t } = useI18n()
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -46,6 +47,7 @@ const pinImages = computed(() => sasImages(pinned.value?.st?.sas))
 const pinReady = ref(false)
 const otherCount = computed(() => props.otherNetwork.length + props.otherMore)
 const total = computed(() => props.devices.length + (props.me ? 1 : 0))
+useRosterPolling(() => props.open)
 useEscapeClose(() => props.open, () => emit('close'))
 </script>
 

@@ -15,6 +15,7 @@ import OtherNetworkList from '../devices/OtherNetworkList.vue'
 import { shareInvite } from '../../utils/shareInvite'
 import { useNotification } from '../../composables/ui/useNotification'
 
+import { useRosterPolling } from '../../composables/devices/useRosterPolling'
 const { t } = useI18n()
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -30,6 +31,7 @@ const { text: globalText } = useScopeAccent(() => 'global')
 const emit = defineEmits(['close'])
 useOverlay('phone-connect', { open: () => props.open, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
+useRosterPolling(() => props.open)
 const notification = useNotification()
 // 모바일(<640px)만: 시스템 공유창으로 초대 링크 보내기 (취소는 조용히, 없거나 실패하면 복사)
 function share() {

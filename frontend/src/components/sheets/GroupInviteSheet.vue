@@ -12,6 +12,7 @@ import OtherNetworkList from '../devices/OtherNetworkList.vue'
 import { shareInvite } from '../../utils/shareInvite'
 import { useNotification } from '../../composables/ui/useNotification'
 
+import { useRosterPolling } from '../../composables/devices/useRosterPolling'
 const { t } = useI18n()
 const props = defineProps({
   /** { roomId, name, url, qrDataUrl, loading } 또는 null */
@@ -38,6 +39,7 @@ function onTabKey(event, i) {
   emit('tab', next)
 }
 
+useRosterPolling(() => !!props.sheet)
 const notification = useNotification()
 function share() {
   return shareInvite({ url: props.sheet?.url, text: t('invite.shareText'), scope: 'group', t, notify: notification })

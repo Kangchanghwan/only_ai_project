@@ -24,6 +24,8 @@ function createClientId() {
 
 /** 전체 공유 방이 잘렸을 때 들고 있을 최근 기기 수 (서버 ROSTER_RECENT와 같다) */
 export const ROSTER_RECENT = 20
+/** 이만큼(ms) 넘게 가려졌다 돌아오면 명단을 다시 받는다 */
+const ROSTER_RESYNC_AFTER_HIDDEN_MS = 3000
 /** room-snapshot / devices:find ack 대기 시간 */
 const ROSTER_ACK_TIMEOUT_MS = 5000
 
@@ -140,7 +142,19 @@ class SocketService {
       this._hiddenAt = Date.now()
       return
     }
-    if (document.visibilityState === 'visible') this.resumeNow('visible')
+    if (document.visibilityState === 'visible') {
+      const hiddenFor = this._hiddenAt ? Date.now() - this._hiddenAt : 0
+      this.resumeNow('visible')
+      // 가려진 동안 놓친 room-delta 복구: 3초 넘게 가려졌다 돌아오면 명단을 다시 받는다
+      if (hiddenFor >= ROSTER_RESYNC_AFTER_HIDDEN_MS) this.refreshRosters()
+    }
+  }
+
+  /** ip·전체 공유·참여 중인 비공개 방의 명단 스냅샷을 다시 요청한다 (연결돼 있을 때만, 실패·제한은 조용히 무시) */
+  refreshRosters() {
+    if (!this.socket?.connected) return
+    const ids = [this.ipRoomId.value, this.globalRoomId.value, ...Object.keys(this.privateRoomDevices.value || {})]
+    for (const id of new Set(ids)) if (typeof id === 'string' && id) this._requestRoomSnapshot(id)
   }
 
   /**
