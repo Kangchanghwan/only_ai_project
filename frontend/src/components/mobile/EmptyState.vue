@@ -12,7 +12,7 @@ const { t } = useI18n()
     <div class="flex-1 flex flex-col justify-start gap-3 pt-4 pb-4 min-w-0">
       <slot />
     </div>
-    <div class="shrink-0 flex items-center gap-3 border-t border-border pt-3 pb-1" data-testid="brand-row">
+    <div class="shrink-0 mt-auto flex items-center gap-3 border-t border-border pt-3 pb-3" data-testid="brand-row">
       <img src="/favicon.svg" alt="" class="w-8 h-8 shrink-0" width="32" height="32" />
       <div class="min-w-0">
         <p class="m-0 text-sm font-extrabold text-ink">{{ t('app.title') }}</p>

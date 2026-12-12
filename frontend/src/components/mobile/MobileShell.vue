@@ -214,7 +214,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="tab-fade flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :others="others" :me="meDevice" :invite-chip="showInviteChip" @open="switcherOpen = true" @devices="devicesOpen = true" @invite="emit('invite-qr')" />
-      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
+      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="showEmpty ? 'pb-0' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="showEmpty">
           <InviteCard v-if="showInviteCard" :mode="inviteMode" :other-count="otherNetworkTotal" @share="inviteMode === 'group' ? emit('invite-qr') : emit('invite-share')" @qr="emit('invite-qr')" @others="devicesOpen = true" />
