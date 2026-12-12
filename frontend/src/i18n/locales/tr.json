@@ -764,7 +764,8 @@
     "waiting": "QR ile bağlantı isteği gönderildi. Bilgisayar kabul edince yalnızca ikiniz için bir oda açılır.",
     "expired": "QR kodunun süresi doldu. Bilgisayar ekranındaki QR kodunu yeniden tarayın.",
     "busy": "Bilgisayarda çok fazla istek var. Biraz sonra yeniden tarayın.",
-    "notFound": "Bilgisayar bulunamadı. Bilgisayar ekranındaki QR kodunu yeniden tarayın."
+    "notFound": "Bilgisayar bulunamadı. Bilgisayar ekranındaki QR kodunu yeniden tarayın.",
+    "expiredSoft": "Davet bağlantısının süresi doldu. Aynı Wi-Fi’da cihazlar otomatik görünür"
   },
   "roomQr": {
     "line1": "Odayı açmak için telefon kamerasıyla tarayın",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} metin tüm cihazlardan kaldırılacak. Bu işlem geri alınamaz.",
     "confirmDeleteBodyItems": "{n} öğe tüm cihazlardan kaldırılacak. Bu işlem geri alınamaz.",
     "confirmDeleteTitleTexts": "Seçili metinler silinsin mi?",
-    "confirmDeleteTitleItems": "Seçili öğeler silinsin mi?"
+    "confirmDeleteTitleItems": "Seçili öğeler silinsin mi?",
+    "inviteOtherDevice": "Başka bir cihazı davet et",
+    "inviteChip": "+ Davet et"
   },
   "otherNet": {
     "title": "Diğer ağlarda {n} cihaz",
@@ -1030,5 +1033,18 @@
       "expired": "Davetin süresi doldu",
       "peerLeft": "Cihazın bağlantısı kesildi"
     }
+  },
+  "inviteCard": {
+    "title": "Başka bir cihaz ekleyin",
+    "share": "Paylaş",
+    "showQr": "QR göster",
+    "hintIp": "Bilgisayarda aynı Wi-Fi’da clipboardapp.org’u açın, burada otomatik olarak görünür",
+    "hintGroup": "Bu odaya katılmak için QR kodunu tarayın veya bağlantıyı açın",
+    "otherNetwork": "Diğer ağlardaki {n} cihazı gör ›"
+  },
+  "invite": {
+    "shareText": "Clipboard Share ile cihazlar arasında anında dosya ve metin gönderin",
+    "linkCopied": "Bağlantı kopyalandı",
+    "scanLine": "Başka bir telefonun kamerasıyla tarayın · Farklı ağdaysanız bağlantı isteği gelir"
   }
 }

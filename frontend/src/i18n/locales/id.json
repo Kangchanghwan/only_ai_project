@@ -764,7 +764,8 @@
     "waiting": "Permintaan sambung lewat QR terkirim. Ruang khusus kalian berdua terbuka setelah PC menerima.",
     "expired": "Kode QR sudah kedaluwarsa. Pindai lagi kode QR di layar PC.",
     "busy": "PC menerima terlalu banyak permintaan. Pindai lagi sebentar lagi.",
-    "notFound": "PC tidak ditemukan. Pindai lagi kode QR di layar PC."
+    "notFound": "PC tidak ditemukan. Pindai lagi kode QR di layar PC.",
+    "expiredSoft": "Tautan undangan sudah kedaluwarsa. Di Wi-Fi yang sama, perangkat muncul otomatis"
   },
   "roomQr": {
     "line1": "Pindai dengan kamera ponsel untuk membuka ruang ini",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} teks akan dihapus dari semua perangkat. Tindakan ini tidak dapat dibatalkan.",
     "confirmDeleteBodyItems": "{n} item akan dihapus dari semua perangkat. Tindakan ini tidak dapat dibatalkan.",
     "confirmDeleteTitleTexts": "Hapus teks yang dipilih?",
-    "confirmDeleteTitleItems": "Hapus item yang dipilih?"
+    "confirmDeleteTitleItems": "Hapus item yang dipilih?",
+    "inviteOtherDevice": "Undang perangkat lain",
+    "inviteChip": "+ Undang"
   },
   "otherNet": {
     "title": "{n} perangkat di jaringan lain",
@@ -1030,5 +1033,18 @@
       "expired": "Undangan telah kedaluwarsa",
       "peerLeft": "Mereka terputus"
     }
+  },
+  "inviteCard": {
+    "title": "Ajak perangkat lain",
+    "share": "Bagikan",
+    "showQr": "Tampilkan QR",
+    "hintIp": "Di PC, buka clipboardapp.org di Wi-Fi yang sama dan perangkat akan muncul di sini otomatis",
+    "hintGroup": "Pindai QR atau buka tautan untuk bergabung ke ruang ini",
+    "otherNetwork": "Lihat {n} perangkat di jaringan lain ›"
+  },
+  "invite": {
+    "shareText": "Kirim file dan teks antarperangkat seketika dengan Clipboard Share",
+    "linkCopied": "Tautan disalin",
+    "scanLine": "Pindai dengan kamera ponsel lain · Di jaringan lain, akan datang permintaan koneksi"
   }
 }

@@ -643,7 +643,8 @@
     "waiting": "Anslutningsbegäran skickad via QR. När datorn godkänner öppnas ett rum bara för er två.",
     "expired": "QR-koden har gått ut. Skanna QR-koden på datorns skärm igen.",
     "busy": "Datorn har för många begäranden. Skanna igen om en stund.",
-    "notFound": "Datorn hittades inte. Skanna QR-koden på datorns skärm igen."
+    "notFound": "Datorn hittades inte. Skanna QR-koden på datorns skärm igen.",
+    "expiredSoft": "Inbjudningslänken har gått ut. På samma Wi-Fi dyker enheter upp automatiskt"
   },
   "roomQr": {
     "line1": "Skanna med mobilkameran för att öppna rummet",
@@ -897,6 +898,21 @@
     "switchRoom": "Byt rum",
     "textsCount": "{n} texter",
     "theme": "Tema",
-    "waitingAccept": "Väntar på att de ska godkänna"
+    "waitingAccept": "Väntar på att de ska godkänna",
+    "inviteOtherDevice": "Bjud in en annan enhet",
+    "inviteChip": "+ Bjud in"
+  },
+  "inviteCard": {
+    "title": "Hämta in en annan enhet",
+    "share": "Dela",
+    "showQr": "Visa QR",
+    "hintIp": "Öppna clipboardapp.org på datorn på samma Wi-Fi så dyker den upp här automatiskt",
+    "hintGroup": "Skanna QR-koden eller öppna länken för att gå med i det här rummet",
+    "otherNetwork": "Visa {n} enheter på andra nätverk ›"
+  },
+  "invite": {
+    "shareText": "Skicka filer och text mellan enheter direkt med Clipboard Share",
+    "linkCopied": "Länken kopierades",
+    "scanLine": "Skanna med en annan telefons kamera · På ett annat nätverk får du en anslutningsbegäran"
   }
 }

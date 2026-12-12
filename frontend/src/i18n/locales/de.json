@@ -764,7 +764,8 @@
     "waiting": "Verbindungsanfrage per QR gesendet. Sobald der PC annimmt, öffnet sich ein Raum nur für euch beide.",
     "expired": "Dieser QR-Code ist abgelaufen. Scanne den QR-Code auf dem PC erneut.",
     "busy": "Der PC hat zu viele Anfragen. Scanne gleich noch einmal.",
-    "notFound": "PC nicht gefunden. Scanne den QR-Code auf dem PC erneut."
+    "notFound": "PC nicht gefunden. Scanne den QR-Code auf dem PC erneut.",
+    "expiredSoft": "Der Einladungslink ist abgelaufen. Im selben WLAN erscheinen Geräte automatisch"
   },
   "roomQr": {
     "line1": "Mit der Handykamera scannen, um diesen Raum zu öffnen",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} Texte werden von allen Geräten entfernt. Das lässt sich nicht rückgängig machen.",
     "confirmDeleteBodyItems": "{n} Elemente werden von allen Geräten entfernt. Das lässt sich nicht rückgängig machen.",
     "confirmDeleteTitleTexts": "Ausgewählte Texte löschen?",
-    "confirmDeleteTitleItems": "Ausgewählte Elemente löschen?"
+    "confirmDeleteTitleItems": "Ausgewählte Elemente löschen?",
+    "inviteOtherDevice": "Weiteres Gerät einladen",
+    "inviteChip": "+ Einladen"
   },
   "otherNet": {
     "title": "{n} Geräte in anderen Netzwerken",
@@ -1030,5 +1033,18 @@
       "expired": "Die Einladung ist abgelaufen",
       "peerLeft": "Das Gerät hat die Verbindung getrennt"
     }
+  },
+  "inviteCard": {
+    "title": "Weiteres Gerät holen",
+    "share": "Teilen",
+    "showQr": "QR anzeigen",
+    "hintIp": "Öffne am PC clipboardapp.org im selben WLAN, dann erscheint er automatisch hier",
+    "hintGroup": "Scanne den QR-Code oder öffne den Link, um diesem Raum beizutreten",
+    "otherNetwork": "{n} Geräte in anderen Netzwerken ansehen ›"
+  },
+  "invite": {
+    "shareText": "Mit Clipboard Share sofort Dateien und Text zwischen Geräten senden",
+    "linkCopied": "Link kopiert",
+    "scanLine": "Mit der Kamera eines anderen Handys scannen · In einem anderen Netzwerk kommt eine Verbindungsanfrage"
   }
 }

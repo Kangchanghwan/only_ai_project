@@ -643,7 +643,8 @@
     "waiting": "Cererea de conectare prin QR a fost trimisă. Când PC-ul acceptă, se deschide o cameră doar pentru voi doi.",
     "expired": "Codul QR a expirat. Scanează din nou codul QR de pe ecranul PC-ului.",
     "busy": "PC-ul are prea multe cereri. Scanează din nou peste puțin timp.",
-    "notFound": "PC-ul nu a fost găsit. Scanează din nou codul QR de pe ecranul PC-ului."
+    "notFound": "PC-ul nu a fost găsit. Scanează din nou codul QR de pe ecranul PC-ului.",
+    "expiredSoft": "Linkul de invitație a expirat. Pe același Wi-Fi, dispozitivele apar automat"
   },
   "roomQr": {
     "line1": "Scanează cu camera telefonului pentru a deschide camera",
@@ -897,6 +898,21 @@
     "switchRoom": "Schimbă camera",
     "textsCount": "{n} texte",
     "theme": "Temă",
-    "waitingAccept": "Se așteaptă să accepte"
+    "waitingAccept": "Se așteaptă să accepte",
+    "inviteOtherDevice": "Invită alt dispozitiv",
+    "inviteChip": "+ Invită"
+  },
+  "inviteCard": {
+    "title": "Adu un alt dispozitiv",
+    "share": "Distribuie",
+    "showQr": "Arată codul QR",
+    "hintIp": "Pe un PC, deschide clipboardapp.org pe același Wi-Fi și apare aici automat",
+    "hintGroup": "Scanează codul QR sau deschide linkul ca să intri în această cameră",
+    "otherNetwork": "Vezi {n} dispozitive din alte rețele ›"
+  },
+  "invite": {
+    "shareText": "Trimite fișiere și text între dispozitive pe loc, cu Clipboard Share",
+    "linkCopied": "Linkul a fost copiat",
+    "scanLine": "Scanează cu camera altui telefon · Din altă rețea, vei primi o cerere de conectare"
   }
 }

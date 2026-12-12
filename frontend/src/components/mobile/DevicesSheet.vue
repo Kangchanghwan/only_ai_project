@@ -22,7 +22,9 @@ const props = defineProps({
   otherMore: { type: Number, default: 0 },
   /** 다른 네트워크 목록의 버튼: 'pair' = 연결 요청, 'group' = 이 방에 초대(otherRoomId 필요) */
   otherMode: { type: String, default: 'pair' },
-  otherRoomId: { type: String, default: '' }
+  otherRoomId: { type: String, default: '' },
+  /** 맨 아래 "다른 기기 초대" 버튼 (1:1 방·전체 공유에서는 끈다) */
+  canInvite: { type: Boolean, default: true }
 })
 const emit = defineEmits(['close', 'connect', 'reroll'])
 const { t: tr } = useI18n()
@@ -74,9 +76,9 @@ useEscapeClose(() => props.open, () => emit('close'))
       </ul>
       <OtherNetworkList v-if="otherCount > 0" class="px-3 pb-3" :mode="otherMode" :room-id="otherRoomId" :devices="otherNetwork" :more="otherMore" />
       </div>
-      <div class="shrink-0 p-3 border-t border-border">
+      <div v-if="canInvite" class="shrink-0 p-3 border-t border-border">
         <button type="button" class="w-full min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm inline-flex items-center justify-center gap-2" data-testid="devices-connect" @click="emit('connect')">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t('mobile.connectDevice') }}
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t('mobile.inviteOtherDevice') }}
         </button>
       </div>
     </div>

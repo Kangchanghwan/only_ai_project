@@ -9,6 +9,8 @@ import { useI18n } from 'vue-i18n'
 import { trapTab } from '../../utils/focusTrap'
 import PictureCodeShow from '../devices/PictureCodeShow.vue'
 import OtherNetworkList from '../devices/OtherNetworkList.vue'
+import { shareInvite } from '../../utils/shareInvite'
+import { useNotification } from '../../composables/ui/useNotification'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -36,6 +38,10 @@ function onTabKey(event, i) {
   emit('tab', next)
 }
 
+const notification = useNotification()
+function share() {
+  return shareInvite({ url: props.sheet?.url, text: t('invite.shareText'), scope: 'group', t, notify: notification })
+}
 const root = ref(null)
 const closeBtn = ref(null)
 
@@ -119,6 +125,7 @@ function onKeydown(event) {
         >{{ sheet.url || '…' }}</p>
         <p class="m-0 mt-4 text-sm text-text-primary" data-testid="group-invite-expiry">{{ t('group.inviteExpiry') }}</p>
         <p class="m-0 mt-1 text-xs text-text-secondary leading-relaxed" data-testid="group-invite-warning">{{ t('group.inviteWarning') }}</p>
+        <button v-if="sheet.url" type="button" class="sm:hidden mt-4 w-full min-h-[48px] rounded-none bg-primary text-on-accent text-sm font-extrabold" data-testid="group-invite-share" @click="share">{{ t('inviteCard.share') }}</button>
         <OtherNetworkList class="mt-4" mode="group" :room-id="sheet.roomId" :devices="otherNetwork" :more="otherMore" />
         </template>
         <div class="mt-4 flex gap-2 justify-end">

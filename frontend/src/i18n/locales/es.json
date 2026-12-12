@@ -764,7 +764,8 @@
     "waiting": "Solicitud de conexión enviada por QR. Cuando el PC acepte se abrirá una sala solo para los dos.",
     "expired": "Este código QR caducó. Vuelve a escanear el código QR de la pantalla del PC.",
     "busy": "El PC tiene demasiadas solicitudes. Vuelve a escanear en un momento.",
-    "notFound": "No se encontró el PC. Vuelve a escanear el código QR de la pantalla del PC."
+    "notFound": "No se encontró el PC. Vuelve a escanear el código QR de la pantalla del PC.",
+    "expiredSoft": "El enlace de invitación caducó. En la misma red Wi-Fi, los dispositivos aparecen solos"
   },
   "roomQr": {
     "line1": "Escanea con la cámara del móvil para abrir esta sala",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} textos se quitarán de todos los dispositivos. No se puede deshacer.",
     "confirmDeleteBodyItems": "{n} elementos se quitarán de todos los dispositivos. No se puede deshacer.",
     "confirmDeleteTitleTexts": "¿Eliminar los textos seleccionados?",
-    "confirmDeleteTitleItems": "¿Eliminar los elementos seleccionados?"
+    "confirmDeleteTitleItems": "¿Eliminar los elementos seleccionados?",
+    "inviteOtherDevice": "Invitar otro dispositivo",
+    "inviteChip": "+ Invitar"
   },
   "otherNet": {
     "title": "{n} dispositivos en otras redes",
@@ -1030,5 +1033,18 @@
       "expired": "La invitación ha caducado",
       "peerLeft": "El dispositivo se ha desconectado"
     }
+  },
+  "inviteCard": {
+    "title": "Trae otro dispositivo",
+    "share": "Compartir",
+    "showQr": "Mostrar QR",
+    "hintIp": "En un PC, abre clipboardapp.org en la misma red Wi-Fi y aparecerá aquí automáticamente",
+    "hintGroup": "Escanea el QR o abre el enlace para entrar en esta sala",
+    "otherNetwork": "Ver {n} dispositivos de otras redes ›"
+  },
+  "invite": {
+    "shareText": "Envía archivos y texto entre dispositivos al instante con Clipboard Share",
+    "linkCopied": "Enlace copiado",
+    "scanLine": "Escanea con la cámara de otro móvil · Si está en otra red, recibirás una solicitud de conexión"
   }
 }

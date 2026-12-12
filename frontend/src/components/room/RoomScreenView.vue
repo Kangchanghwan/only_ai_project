@@ -24,6 +24,8 @@ import { useRoomViewStore } from '../../stores/roomView'
 import { useRoomSwitcher } from '../../composables/room/useRoomSwitcher'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { trackEvent } from '../../utils/analytics'
+import { shareInvite } from '../../utils/shareInvite'
+import { useNotification } from '../../composables/ui/useNotification'
 import { useScopeAccent } from '../../composables/ui/useScopeAccent'
 import { isPrivateScope, privateRoomIdOfScope, scopeForPrivateRoom } from '../../composables/room/useShareScope'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
@@ -308,6 +310,15 @@ function mobileSelect(sel) {
   if (sel.kind === 'private') emit('select-scope', scopeForPrivateRoom(sel.roomId))
   else emit('select-scope', sel.kind)
 }
+const mobileInviteMode = computed(() => {
+  if (props.scope === 'ip') return 'ip'
+  if (isGroupRoom.value) return 'group'
+  return 'none'
+})
+const inviteNotification = useNotification()
+function mobileInviteShare() {
+  return shareInvite({ url: qrUrl.value || EMPTY_STATE_QR_URL, text: t('invite.shareText'), scope: 'ip', t, notify: inviteNotification })
+}
 function mobileInviteQr() {
   if (currentRoom.value && isGroupRoom.value) emit('group-invite', currentRoom.value.roomId)
   else openPhoneSheet()
@@ -335,7 +346,12 @@ function mobileInviteQr() {
     :prefill-text="prefillText"
     :storage-mode="textStorageMode"
     @select="mobileSelect"
+    :invite-mode="mobileInviteMode"
+    :other-network="sheetOtherNetwork"
+    :other-more="sheetOtherMore"
+    :other-room-id="isGroupRoom ? currentRoom?.roomId : ''"
     @invite-qr="mobileInviteQr"
+    @invite-share="mobileInviteShare"
     @scan-result="$emit('scan-result', $event)"
    
     @create="$emit('group-create')"

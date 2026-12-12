@@ -764,7 +764,8 @@
     "waiting": "已通过二维码发送连接请求。电脑接受后会打开只属于你们两台设备的房间。",
     "expired": "二维码已过期。请重新扫描电脑屏幕上的二维码。",
     "busy": "电脑收到的请求太多。请稍后再扫描。",
-    "notFound": "找不到电脑。请重新扫描电脑屏幕上的二维码。"
+    "notFound": "找不到电脑。请重新扫描电脑屏幕上的二维码。",
+    "expiredSoft": "邀请链接已过期。同一 Wi-Fi 下设备会自动显示"
   },
   "roomQr": {
     "line1": "用手机相机扫码即可打开此房间",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n}条文本将从所有设备中移除，无法撤销。",
     "confirmDeleteBodyItems": "{n}个项目将从所有设备中移除，无法撤销。",
     "confirmDeleteTitleTexts": "删除所选文本？",
-    "confirmDeleteTitleItems": "删除所选项目？"
+    "confirmDeleteTitleItems": "删除所选项目？",
+    "inviteOtherDevice": "邀请其他设备",
+    "inviteChip": "+ 邀请"
   },
   "otherNet": {
     "title": "其他网络中的设备 {n}台",
@@ -1030,5 +1033,18 @@
       "expired": "邀请已超时",
       "peerLeft": "对方已断开连接"
     }
+  },
+  "inviteCard": {
+    "title": "邀请另一台设备",
+    "share": "分享",
+    "showQr": "显示二维码",
+    "hintIp": "在电脑上用同一 Wi-Fi 打开 clipboardapp.org，就会自动出现在这里",
+    "hintGroup": "扫描二维码或打开链接即可加入此房间",
+    "otherNetwork": "查看其他网络的{n}台设备 ›"
+  },
+  "invite": {
+    "shareText": "用 Clipboard Share 在设备之间立即传送文件和文本",
+    "linkCopied": "已复制链接",
+    "scanLine": "请用另一部手机的相机扫描 · 如果在其他网络，会收到连接请求"
   }
 }

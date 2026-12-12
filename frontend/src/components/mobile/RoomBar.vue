@@ -11,9 +11,11 @@ const props = defineProps({
   /** 나를 뺀 접속 기기 */
   others: { type: Array, default: () => [] },
   /** 내 기기 { identity, ... } (아바타 맨 앞, 코랄 링) */
-  me: { type: Object, default: null }
+  me: { type: Object, default: null },
+  /** 나 혼자일 때 아바타 자리에 "+ 초대" 칩을 보인다 */
+  inviteChip: { type: Boolean, default: false }
 })
-const emit = defineEmits(['devices', 'open'])
+const emit = defineEmits(['devices', 'open', 'invite'])
 const all = computed(() => [props.me, ...props.others].filter(Boolean))
 const total = computed(() => all.value.length)
 const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)))
@@ -33,6 +35,14 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       <h1 class="m-0 flex-1 min-w-0 truncate font-extrabold text-ink text-base" data-testid="room-bar-name">{{ label }}</h1>
     </button>
     <button
+      v-if="inviteChip"
+      type="button"
+      class="shrink-0 min-h-[44px] px-3 rounded-none border-[1.5px] border-primary bg-transparent text-primary text-sm font-extrabold whitespace-nowrap"
+      data-testid="room-bar-invite-chip"
+      @click="emit('invite')"
+    >{{ t('mobile.inviteChip') }}</button>
+    <button
+      v-else
       type="button"
       class="shrink-0 min-w-[44px] min-h-[44px] pl-2 flex items-center gap-1 rounded-none bg-transparent"
       :aria-label="t('mobile.devicesList')"

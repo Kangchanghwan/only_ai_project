@@ -12,6 +12,7 @@ import BottomNav from './BottomNav.vue'
 import RoomBar from './RoomBar.vue'
 import Composer from './Composer.vue'
 import DevicesSheet from './DevicesSheet.vue'
+import InviteCard from './InviteCard.vue'
 import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import EmptyState from './EmptyState.vue'
 import RoomsTab from './RoomsTab.vue'
@@ -42,11 +43,22 @@ const props = defineProps({
   showEmpty: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
-  storageMode: { type: String, default: 'none' }
+  storageMode: { type: String, default: 'none' },
+  /** 초대 입구: 'ip' 같은 네트워크, 'group' 그룹 방, 'none' 1:1·전체 공유(입구 없음), null = 지정 안 함(칩·카드 없이 예전대로) */
+  inviteMode: { type: String, default: null },
+  /** 기기 창의 다른 네트워크 칸 */
+  otherNetwork: { type: Array, default: () => [] },
+  otherMore: { type: Number, default: 0 },
+  otherRoomId: { type: String, default: '' }
 })
-const emit = defineEmits(['select', 'invite-qr', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['select', 'invite-qr', 'invite-share', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
 
 const tab = ref('share')
+const inviteEnabled = computed(() => props.inviteMode === 'ip' || props.inviteMode === 'group')
+const alone = computed(() => props.others.length === 0)
+const showInviteChip = computed(() => inviteEnabled.value && alone.value)
+const showInviteCard = computed(() => showInviteChip.value && props.showEmpty)
+const otherNetworkTotal = computed(() => props.otherNetwork.length + props.otherMore)
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
 // 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다
 const unreadStore = useUnreadStore()
@@ -200,10 +212,12 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" :style="appH ? { height: appH + 'px', bottom: 'auto' } : undefined" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="tab-fade flex-1 min-h-0 flex flex-col" data-testid="tab-share">
-      <RoomBar :label="roomLabel" :others="others" :me="meDevice" @open="switcherOpen = true" @devices="devicesOpen = true" />
+      <RoomBar :label="roomLabel" :others="others" :me="meDevice" :invite-chip="showInviteChip" @open="switcherOpen = true" @devices="devicesOpen = true" @invite="emit('invite-qr')" />
       <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
-        <EmptyState v-if="showEmpty"><slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
+        <EmptyState v-if="showEmpty">
+          <InviteCard v-if="showInviteCard" :mode="inviteMode" :other-count="otherNetworkTotal" @share="inviteMode === 'group' ? emit('invite-qr') : emit('invite-share')" @qr="emit('invite-qr')" @others="devicesOpen = true" />
+          <slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
       <Composer
         v-if="!hideComposer && !showEmpty && !selectMode"
@@ -252,7 +266,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     </Transition>
 
     <!-- 연결된 기기 창 -->
-    <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
+    <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" :reroll-available-at="rerollAvailableAt" :can-invite="inviteMode !== 'none'" :other-network="otherNetwork" :other-more="otherMore" :other-mode="inviteMode === 'group' ? 'group' : 'pair'" :other-room-id="inviteMode === 'group' ? otherRoomId : ''" @reroll="emit('reroll')" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
 
     <HelpModal mobile :is-open="helpOpen" @close="helpOpen = false">
       <slot name="help" />

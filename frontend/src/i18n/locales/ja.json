@@ -647,7 +647,8 @@
     "waiting": "QRで接続リクエストを送りました。PCで承認すると2台だけのルームが開きます。",
     "expired": "QRの有効期限が切れました。PC画面のQRをもう一度読み取ってください。",
     "busy": "PCへのリクエストが多すぎます。少し待ってからもう一度読み取ってください。",
-    "notFound": "PCが見つかりません。PC画面のQRをもう一度読み取ってください。"
+    "notFound": "PCが見つかりません。PC画面のQRをもう一度読み取ってください。",
+    "expiredSoft": "招待リンクの有効期限が切れました。同じWi-Fiなら自動で表示されます"
   },
   "roomQr": {
     "line1": "スマホのカメラで読み取るとこのルームが開きます",
@@ -901,6 +902,21 @@
     "switchRoom": "ルームを切り替え",
     "textsCount": "{n}件のテキスト",
     "theme": "テーマ",
-    "waitingAccept": "相手の承認を待っています"
+    "waitingAccept": "相手の承認を待っています",
+    "inviteOtherDevice": "ほかのデバイスを招待",
+    "inviteChip": "+ 招待"
+  },
+  "inviteCard": {
+    "title": "ほかのデバイスを呼びましょう",
+    "share": "共有",
+    "showQr": "QRを表示",
+    "hintIp": "PCで同じWi-Fiからclipboardapp.orgを開くと、自動でここに表示されます",
+    "hintGroup": "QRを読み取るかリンクを開くと、このルームに入れます",
+    "otherNetwork": "ほかのネットワークのデバイス{n}台を見る ›"
+  },
+  "invite": {
+    "shareText": "Clipboard Shareなら、デバイス間でファイルやテキストをすぐに送れます",
+    "linkCopied": "リンクをコピーしました",
+    "scanLine": "ほかのスマホのカメラで読み取ってください · 別のネットワークなら接続リクエストが届きます"
   }
 }

@@ -184,9 +184,9 @@ describe('QA 12: 잠금 키 만드는 중에 보내면 평문으로 나가지 �
 })
 
 describe('QA 13: 초대 버튼 이름', () => {
-  it('기기 창의 마지막 버튼은 "초대하기"', () => {
+  it('기기 창의 마지막 버튼은 "다른 기기 초대"', () => {
     const w = mount(DevicesSheet, { props: { open: true, devices: [] }, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: null } }, attachTo: document.body })
-    expect(document.body.textContent).toContain('초대하기')
+    expect(document.body.textContent).toContain('다른 기기 초대')
     expect(document.body.textContent).not.toContain('휴대폰 초대')
     w.unmount()
   })

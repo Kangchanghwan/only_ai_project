@@ -643,7 +643,8 @@
     "waiting": "Wysłano prośbę o połączenie przez QR. Gdy PC zaakceptuje, otworzy się pokój tylko dla was dwóch.",
     "expired": "Kod QR wygasł. Zeskanuj ponownie kod QR z ekranu PC.",
     "busy": "PC ma zbyt wiele próśb. Zeskanuj ponownie za chwilę.",
-    "notFound": "Nie znaleziono PC. Zeskanuj ponownie kod QR z ekranu PC."
+    "notFound": "Nie znaleziono PC. Zeskanuj ponownie kod QR z ekranu PC.",
+    "expiredSoft": "Link zaproszenia wygasł. W tej samej sieci Wi-Fi urządzenia pojawiają się automatycznie"
   },
   "roomQr": {
     "line1": "Zeskanuj aparatem telefonu, aby otworzyć ten pokój",
@@ -897,6 +898,21 @@
     "switchRoom": "Zmień pokój",
     "textsCount": "Teksty: {n}",
     "theme": "Motyw",
-    "waitingAccept": "Czekam, aż zaakceptują"
+    "waitingAccept": "Czekam, aż zaakceptują",
+    "inviteOtherDevice": "Zaproś inne urządzenie",
+    "inviteChip": "+ Zaproś"
+  },
+  "inviteCard": {
+    "title": "Dodaj kolejne urządzenie",
+    "share": "Udostępnij",
+    "showQr": "Pokaż QR",
+    "hintIp": "Na komputerze otwórz clipboardapp.org w tej samej sieci Wi-Fi, a pojawi się tu automatycznie",
+    "hintGroup": "Zeskanuj kod QR lub otwórz link, aby dołączyć do tego pokoju",
+    "otherNetwork": "Pokaż urządzenia z innych sieci ({n}) ›"
+  },
+  "invite": {
+    "shareText": "Wysyłaj pliki i tekst między urządzeniami od razu dzięki Clipboard Share",
+    "linkCopied": "Skopiowano link",
+    "scanLine": "Zeskanuj aparatem innego telefonu · W innej sieci dostaniesz prośbę o połączenie"
   }
 }

@@ -643,7 +643,8 @@
     "waiting": "Verbindingsverzoek via QR verstuurd. Zodra de pc accepteert, opent een kamer alleen voor jullie twee.",
     "expired": "Deze QR-code is verlopen. Scan de QR-code op het pc-scherm opnieuw.",
     "busy": "De pc heeft te veel verzoeken. Scan zo meteen opnieuw.",
-    "notFound": "Pc niet gevonden. Scan de QR-code op het pc-scherm opnieuw."
+    "notFound": "Pc niet gevonden. Scan de QR-code op het pc-scherm opnieuw.",
+    "expiredSoft": "De uitnodigingslink is verlopen. Op hetzelfde wifi verschijnen apparaten vanzelf"
   },
   "roomQr": {
     "line1": "Scan met je telefooncamera om deze kamer te openen",
@@ -897,6 +898,21 @@
     "switchRoom": "Van ruimte wisselen",
     "textsCount": "{n} teksten",
     "theme": "Thema",
-    "waitingAccept": "Wachten tot ze accepteren"
+    "waitingAccept": "Wachten tot ze accepteren",
+    "inviteOtherDevice": "Nog een apparaat uitnodigen",
+    "inviteChip": "+ Uitnodigen"
+  },
+  "inviteCard": {
+    "title": "Haal een ander apparaat erbij",
+    "share": "Delen",
+    "showQr": "QR tonen",
+    "hintIp": "Open op een pc clipboardapp.org op hetzelfde wifi en het verschijnt hier vanzelf",
+    "hintGroup": "Scan de QR-code of open de link om deel te nemen aan deze ruimte",
+    "otherNetwork": "{n} apparaten op andere netwerken bekijken ›"
+  },
+  "invite": {
+    "shareText": "Stuur met Clipboard Share direct bestanden en tekst tussen apparaten",
+    "linkCopied": "Link gekopieerd",
+    "scanLine": "Scan met de camera van een andere telefoon · Op een ander netwerk krijg je een verbindingsverzoek"
   }
 }

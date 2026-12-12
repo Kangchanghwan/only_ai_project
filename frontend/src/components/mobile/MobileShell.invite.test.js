@@ -1,0 +1,105 @@
+import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { ref } from 'vue'
+import i18n from '../../i18n/index.js'
+import MobileShell from './MobileShell.vue'
+import RoomBar from './RoomBar.vue'
+import PhoneConnectSheet from '../sheets/PhoneConnectSheet.vue'
+import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
+
+const dev = (n) => ({ socketId: `s${n}`, identity: { adj: 0, animal: n, suffix: 1 }, deviceLabel: 'mac', browser: 'Chrome' })
+const pairCtx = { states: ref({}), invite: () => {}, cancel: () => {}, confirm: () => {}, incoming: ref(null), open: () => {} }
+const mk = (props) => mount(MobileShell, { props: { meDevice: dev(9), ...props }, attachTo: document.body, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: pairCtx } } })
+
+describe('모바일 초대 입구', () => {
+  it('같은 네트워크 + 나 혼자 + 항목 0개: 카드 + 머리줄 칩, 칩 누르면 초대 시트(invite-qr)', async () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: true })
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(true)
+    expect(w.get('[data-testid="invite-card-title"]').text()).toBe('다른 기기를 불러오세요')
+    expect(w.get('[data-testid="invite-card-hint"]').text()).toMatch(/clipboardapp\.org/)
+    expect(w.find('[data-testid="room-bar-invite-chip"]').exists()).toBe(true)
+    expect(w.find('[data-testid="room-bar-devices-button"]').exists()).toBe(false)
+    await w.get('[data-testid="room-bar-invite-chip"]').trigger('click')
+    expect(w.emitted('invite-qr')).toHaveLength(1)
+    await w.get('[data-testid="invite-card-qr"]').trigger('click')
+    expect(w.emitted('invite-qr')).toHaveLength(2)
+    await w.get('[data-testid="invite-card-share"]').trigger('click')
+    expect(w.emitted('invite-share')).toHaveLength(1)
+    w.unmount()
+  })
+  it('항목이 있으면 카드 없음(칩은 유지), 다른 기기가 있으면 둘 다 없음 + 기존 아바타', () => {
+    const a = mk({ inviteMode: 'ip', showEmpty: false })
+    expect(a.find('[data-testid="invite-card"]').exists()).toBe(false)
+    expect(a.find('[data-testid="room-bar-invite-chip"]').exists()).toBe(true)
+    a.unmount()
+    const b = mk({ inviteMode: 'ip', showEmpty: true, others: [dev(1)] })
+    expect(b.find('[data-testid="invite-card"]').exists()).toBe(false)
+    expect(b.find('[data-testid="room-bar-invite-chip"]').exists()).toBe(false)
+    expect(b.find('[data-testid="room-bar-devices-button"]').exists()).toBe(true)
+    b.unmount()
+  })
+  it('지정 안 함(null)·1:1·전체 공유(none)에는 칩·카드가 없다', () => {
+    for (const inviteMode of [null, 'none']) {
+      const w = mk({ inviteMode, showEmpty: true })
+      expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
+      expect(w.find('[data-testid="room-bar-invite-chip"]').exists()).toBe(false)
+      w.unmount()
+    }
+  })
+  it('그룹 빈 방: 같은 카드, 안내 문구는 그룹용, 공유하기는 그룹 초대 시트(invite-qr)를 연다', async () => {
+    const w = mk({ inviteMode: 'group', showEmpty: true, otherRoomId: 'g1' })
+    expect(w.get('[data-testid="invite-card-hint"]').text()).toBe('찍거나 링크를 열면 이 방으로 들어와요')
+    await w.get('[data-testid="invite-card-share"]').trigger('click')
+    expect(w.emitted('invite-qr')).toHaveLength(1)
+    expect(w.emitted('invite-share')).toBeUndefined()
+    w.unmount()
+  })
+  it('카드의 "다른 네트워크 기기 N대 보기"는 기기 창을 열고 그 안에 다른 네트워크 칸이 있다', async () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: true, otherNetwork: [dev(1), dev(2)], otherMore: 1 })
+    expect(w.get('[data-testid="invite-card-others"]').text()).toBe('다른 네트워크 기기 3대 보기 ›')
+    await w.get('[data-testid="invite-card-others"]').trigger('click')
+    expect(w.get('[data-testid="devices-sheet"]').exists()).toBe(true)
+    const list = w.get('[data-testid="devices-scroll"] [data-testid="other-network-list"]')
+    expect(list.attributes('data-mode')).toBe('pair')
+    expect(w.get('[data-testid="devices-connect"]').text()).toMatch(/다른 기기 초대/)
+    w.unmount()
+  })
+  it('그룹 방 기기 창: 다른 네트워크 칸은 group 모드, 1:1(none)은 하단 초대 버튼이 없다', async () => {
+    const g = mk({ inviteMode: 'group', others: [dev(1)], otherNetwork: [dev(5)], otherRoomId: 'g1' })
+    await g.get('[data-testid="room-bar-devices-button"]').trigger('click')
+    expect(g.get('[data-testid="other-network-list"]').attributes('data-mode')).toBe('group')
+    g.unmount()
+    const n = mk({ inviteMode: 'none', others: [dev(1)] })
+    await n.get('[data-testid="room-bar-devices-button"]').trigger('click')
+    expect(n.find('[data-testid="devices-connect"]').exists()).toBe(false)
+    expect(n.find('[data-testid="other-network-list"]').exists()).toBe(false)
+    n.unmount()
+  })
+  it('기기 창 하단 초대 버튼 → invite-qr', async () => {
+    const w = mk({ inviteMode: 'ip', others: [dev(1)] })
+    await w.get('[data-testid="room-bar-devices-button"]').trigger('click')
+    await w.get('[data-testid="devices-connect"]').trigger('click')
+    expect(w.emitted('invite-qr')).toHaveLength(1)
+    w.unmount()
+  })
+})
+
+describe('초대 시트(모바일 공유하기)', () => {
+  it('PhoneConnectSheet: 안내 줄 + 공유하기, share 호출, 닫힘 상태면 없음', async () => {
+    const calls = []
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => { calls.push(d) } })
+    const w = mount(PhoneConnectSheet, { props: { open: true, qrUrl: 'https://clipboardapp.org/#q' }, attachTo: document.body, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: pairCtx } } })
+    expect(document.body.querySelector('[data-testid="phone-connect-scan-line"]').textContent).toBe('다른 휴대폰 카메라로 찍으세요 · 다른 네트워크면 연결 요청이 와요')
+    document.body.querySelector('[data-testid="phone-connect-share"]').click()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(calls[0]).toMatchObject({ title: 'Clipboard Share', url: 'https://clipboardapp.org/#q' })
+    w.unmount()
+    delete navigator.share
+  })
+  it('RoomBar 칩: 누르면 invite 이벤트', async () => {
+    const w = mount(RoomBar, { props: { label: 'x', me: dev(9), inviteChip: true }, global: { plugins: [i18n] } })
+    await w.get('[data-testid="room-bar-invite-chip"]').trigger('click')
+    expect(w.emitted('invite')).toHaveLength(1)
+    expect(w.get('[data-testid="room-bar-invite-chip"]').classes()).toEqual(expect.arrayContaining(['border-primary', 'rounded-none']))
+  })
+})

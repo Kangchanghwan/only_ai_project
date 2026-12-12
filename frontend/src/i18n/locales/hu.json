@@ -643,7 +643,8 @@
     "waiting": "Csatlakozási kérés elküldve QR-kóddal. Ha a PC elfogadja, megnyílik egy szoba csak kettőtöknek.",
     "expired": "A QR-kód lejárt. Olvasd be újra a PC képernyőjén lévő QR-kódot.",
     "busy": "A PC túl sok kérést kapott. Olvasd be újra egy kicsit később.",
-    "notFound": "A PC nem található. Olvasd be újra a PC képernyőjén lévő QR-kódot."
+    "notFound": "A PC nem található. Olvasd be újra a PC képernyőjén lévő QR-kódot.",
+    "expiredSoft": "A meghívó hivatkozása lejárt. Ugyanazon a Wi-Fi-n az eszközök maguktól megjelennek"
   },
   "roomQr": {
     "line1": "Olvasd be a telefon kamerájával a szoba megnyitásához",
@@ -897,6 +898,21 @@
     "switchRoom": "Szobaváltás",
     "textsCount": "{n} szöveg",
     "theme": "Téma",
-    "waitingAccept": "Várakozás az elfogadásra"
+    "waitingAccept": "Várakozás az elfogadásra",
+    "inviteOtherDevice": "Másik eszköz meghívása",
+    "inviteChip": "+ Meghívás"
+  },
+  "inviteCard": {
+    "title": "Újabb eszköz behívása",
+    "share": "Megosztás",
+    "showQr": "QR megjelenítése",
+    "hintIp": "Számítógépen nyisd meg a clipboardapp.org oldalt ugyanazon a Wi-Fi-n, és magától megjelenik itt",
+    "hintGroup": "Olvasd be a QR-kódot vagy nyisd meg a hivatkozást, és csatlakozol ehhez a szobához",
+    "otherNetwork": "{n} eszköz megtekintése más hálózatokról ›"
+  },
+  "invite": {
+    "shareText": "Küldj fájlokat és szöveget az eszközeid között azonnal a Clipboard Share segítségével",
+    "linkCopied": "Hivatkozás másolva",
+    "scanLine": "Olvasd be egy másik telefon kamerájával · Másik hálózaton csatlakozási kérés érkezik"
   }
 }

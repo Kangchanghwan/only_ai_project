@@ -124,7 +124,10 @@ export function usePairFlow({ adapter, privateRooms, notify, track = () => {}, t
       notify.showInfo(t('pair.ended.expired'))
     } else if (reason === 'peer-left') {
       notify.showInfo(t('pair.ended.peerLeft'))
-    } else if (reason === 'qr-expired' || reason === 'qr-invalid') {
+    } else if (reason === 'qr-expired') {
+      // 만료된 QR 링크: 오류 대신 사이트를 정상으로 열고 안내만 한다 (같은 와이파이면 기기가 자동으로 보인다)
+      notify.showInfo(t('qrLink.expiredSoft'))
+    } else if (reason === 'qr-invalid') {
       notify.showError(t('qrLink.expired'))
     } else if (reason === 'qr-busy') {
       notify.showInfo(t('qrLink.busy'))

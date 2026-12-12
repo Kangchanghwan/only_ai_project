@@ -764,7 +764,8 @@
     "waiting": "Pedido de conexão enviado por QR. Quando o PC aceitar, uma sala só para vocês dois será aberta.",
     "expired": "Este QR code expirou. Escaneie novamente o QR code na tela do PC.",
     "busy": "O PC tem pedidos demais. Escaneie de novo em instantes.",
-    "notFound": "PC não encontrado. Escaneie novamente o QR code na tela do PC."
+    "notFound": "PC não encontrado. Escaneie novamente o QR code na tela do PC.",
+    "expiredSoft": "O link do convite expirou. No mesmo Wi-Fi, os dispositivos aparecem automaticamente"
   },
   "roomQr": {
     "line1": "Escaneie com a câmera do celular para abrir esta sala",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} textos serão removidos de todos os dispositivos. Não dá para desfazer.",
     "confirmDeleteBodyItems": "{n} itens serão removidos de todos os dispositivos. Não dá para desfazer.",
     "confirmDeleteTitleTexts": "Excluir os textos selecionados?",
-    "confirmDeleteTitleItems": "Excluir os itens selecionados?"
+    "confirmDeleteTitleItems": "Excluir os itens selecionados?",
+    "inviteOtherDevice": "Convidar outro dispositivo",
+    "inviteChip": "+ Convidar"
   },
   "otherNet": {
     "title": "{n} dispositivos em outras redes",
@@ -1030,5 +1033,18 @@
       "expired": "O convite expirou",
       "peerLeft": "O dispositivo se desconectou"
     }
+  },
+  "inviteCard": {
+    "title": "Traga outro dispositivo",
+    "share": "Compartilhar",
+    "showQr": "Mostrar QR",
+    "hintIp": "No PC, abra clipboardapp.org no mesmo Wi-Fi e ele aparece aqui automaticamente",
+    "hintGroup": "Escaneie o QR ou abra o link para entrar nesta sala",
+    "otherNetwork": "Ver {n} dispositivos de outras redes ›"
+  },
+  "invite": {
+    "shareText": "Envie arquivos e texto entre dispositivos na hora com o Clipboard Share",
+    "linkCopied": "Link copiado",
+    "scanLine": "Escaneie com a câmera de outro celular · Em outra rede, chega um pedido de conexão"
   }
 }

@@ -775,7 +775,8 @@
     "waiting": "QR로 연결 요청을 보냈어요. PC에서 수락하면 둘만 쓰는 방이 열려요.",
     "expired": "QR 시간이 지났어요. PC 화면의 QR을 다시 찍어 주세요.",
     "busy": "PC에 요청이 많아요. 잠시 뒤에 다시 찍어 주세요.",
-    "notFound": "PC를 찾지 못했어요. PC 화면의 QR을 다시 찍어 주세요."
+    "notFound": "PC를 찾지 못했어요. PC 화면의 QR을 다시 찍어 주세요.",
+    "expiredSoft": "초대 링크가 만료됐어요. 같은 와이파이면 자동으로 보여요"
   },
   "roomQr": {
     "line1": "휴대폰 카메라로 찍으면 이 방이 열려요",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "텍스트 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
     "confirmDeleteBodyItems": "항목 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
     "confirmDeleteTitleTexts": "선택한 텍스트를 삭제할까요?",
-    "confirmDeleteTitleItems": "선택한 항목을 삭제할까요?"
+    "confirmDeleteTitleItems": "선택한 항목을 삭제할까요?",
+    "inviteOtherDevice": "다른 기기 초대",
+    "inviteChip": "+ 초대"
   },
   "otherNet": {
     "title": "다른 네트워크 기기 {n}대",
@@ -1030,5 +1033,18 @@
       "expired": "초대 시간이 지났어요",
       "peerLeft": "상대가 연결을 끊었어요"
     }
+  },
+  "inviteCard": {
+    "title": "다른 기기를 불러오세요",
+    "share": "공유하기",
+    "showQr": "QR 보여주기",
+    "hintIp": "PC는 같은 와이파이에서 clipboardapp.org 를 열면 자동으로 여기에 나타나요",
+    "hintGroup": "찍거나 링크를 열면 이 방으로 들어와요",
+    "otherNetwork": "다른 네트워크 기기 {n}대 보기 ›"
+  },
+  "invite": {
+    "shareText": "Clipboard Share로 기기끼리 파일과 텍스트를 바로 주고받아요",
+    "linkCopied": "링크를 복사했어요",
+    "scanLine": "다른 휴대폰 카메라로 찍으세요 · 다른 네트워크면 연결 요청이 와요"
   }
 }

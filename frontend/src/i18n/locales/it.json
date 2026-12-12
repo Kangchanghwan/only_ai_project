@@ -775,7 +775,8 @@
     "waiting": "Inviata una richiesta di connessione tramite QR. Una stanza per voi due si apre quando il PC accetta.",
     "expired": "Questo codice QR è scaduto. Scansiona nuovamente il codice QR sullo schermo del PC.",
     "busy": "Il PC ha troppe richieste. Scansiona di nuovo tra un attimo.",
-    "notFound": "Impossibile trovare il PC. Scansiona nuovamente il codice QR sullo schermo del PC."
+    "notFound": "Impossibile trovare il PC. Scansiona nuovamente il codice QR sullo schermo del PC.",
+    "expiredSoft": "Il link di invito è scaduto. Sullo stesso Wi-Fi i dispositivi compaiono in automatico"
   },
   "roomQr": {
     "line1": "Scansiona con la fotocamera del tuo telefono per aprire questa stanza",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} testi verranno rimossi da tutti i dispositivi. Non si può annullare.",
     "confirmDeleteBodyItems": "{n} elementi verranno rimossi da tutti i dispositivi. Non si può annullare.",
     "confirmDeleteTitleTexts": "Eliminare i testi selezionati?",
-    "confirmDeleteTitleItems": "Eliminare gli elementi selezionati?"
+    "confirmDeleteTitleItems": "Eliminare gli elementi selezionati?",
+    "inviteOtherDevice": "Invita un altro dispositivo",
+    "inviteChip": "+ Invita"
   },
   "otherNet": {
     "title": "{n} dispositivi su altre reti",
@@ -1030,5 +1033,18 @@
       "expired": "L’invito è scaduto",
       "peerLeft": "Il dispositivo si è disconnesso"
     }
+  },
+  "inviteCard": {
+    "title": "Porta un altro dispositivo",
+    "share": "Condividi",
+    "showQr": "Mostra QR",
+    "hintIp": "Su un PC, apri clipboardapp.org sullo stesso Wi-Fi e comparirà qui in automatico",
+    "hintGroup": "Inquadra il QR o apri il link per entrare in questa stanza",
+    "otherNetwork": "Vedi {n} dispositivi di altre reti ›"
+  },
+  "invite": {
+    "shareText": "Invia file e testo tra i dispositivi al volo con Clipboard Share",
+    "linkCopied": "Link copiato",
+    "scanLine": "Inquadra con la fotocamera di un altro telefono · Se è su un’altra rete, riceverai una richiesta di collegamento"
   }
 }

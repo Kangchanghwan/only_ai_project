@@ -68,6 +68,13 @@ describe('usePairFlow', () => {
     expect(document.title).toBe('Clipboard')
   })
 
+  it('만료된 QR 링크는 오류 대신 안내 토스트(사이트는 정상으로 열린다)', async () => {
+    await flow.invite({ socketId: 'B' })
+    adapter.fire('pair:ended', { sessionId: 'S1', reason: 'qr-expired' })
+    expect(notify.showInfo).toHaveBeenCalledWith('qrLink.expiredSoft')
+    expect(notify.showError).not.toHaveBeenCalledWith('qrLink.expired')
+  })
+
   it('상대가 거절/불일치로 끝나면 사유 토스트와 pair_mismatch 이벤트', async () => {
     await flow.invite({ socketId: 'B' })
     adapter.fire('pair:ended', { sessionId: 'S1', reason: 'declined' })

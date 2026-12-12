@@ -764,7 +764,8 @@
     "waiting": "Demande de connexion envoyée par QR. Un salon pour vous deux s'ouvre dès que le PC accepte.",
     "expired": "Ce QR code a expiré. Scannez à nouveau le QR code affiché sur le PC.",
     "busy": "Le PC a trop de demandes. Réessayez dans un instant.",
-    "notFound": "PC introuvable. Scannez à nouveau le QR code affiché sur le PC."
+    "notFound": "PC introuvable. Scannez à nouveau le QR code affiché sur le PC.",
+    "expiredSoft": "Le lien d’invitation a expiré. Sur le même Wi-Fi, les appareils apparaissent automatiquement"
   },
   "roomQr": {
     "line1": "Scannez avec l’appareil photo du téléphone pour ouvrir ce salon",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} textes seront retirés de tous les appareils. Cette action est irréversible.",
     "confirmDeleteBodyItems": "{n} éléments seront retirés de tous les appareils. Cette action est irréversible.",
     "confirmDeleteTitleTexts": "Supprimer les textes sélectionnés ?",
-    "confirmDeleteTitleItems": "Supprimer les éléments sélectionnés ?"
+    "confirmDeleteTitleItems": "Supprimer les éléments sélectionnés ?",
+    "inviteOtherDevice": "Inviter un autre appareil",
+    "inviteChip": "+ Inviter"
   },
   "otherNet": {
     "title": "{n} appareils sur d’autres réseaux",
@@ -1030,5 +1033,18 @@
       "expired": "L’invitation a expiré",
       "peerLeft": "L’appareil s’est déconnecté"
     }
+  },
+  "inviteCard": {
+    "title": "Ajouter un autre appareil",
+    "share": "Partager",
+    "showQr": "Afficher le QR",
+    "hintIp": "Sur un PC, ouvrez clipboardapp.org sur le même Wi-Fi et il apparaît ici automatiquement",
+    "hintGroup": "Scannez le QR code ou ouvrez le lien pour rejoindre cette salle",
+    "otherNetwork": "Voir {n} appareils d’autres réseaux ›"
+  },
+  "invite": {
+    "shareText": "Envoyez fichiers et texte entre vos appareils instantanément avec Clipboard Share",
+    "linkCopied": "Lien copié",
+    "scanLine": "Scannez avec l’appareil photo d’un autre téléphone · Sur un autre réseau, vous recevrez une demande de connexion"
   }
 }

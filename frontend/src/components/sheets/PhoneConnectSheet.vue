@@ -12,6 +12,8 @@ import { trackEvent } from '../../utils/analytics'
 import { useScopeAccent } from '../../composables/ui/useScopeAccent'
 import WakeQrPanel from '../devices/WakeQrPanel.vue'
 import OtherNetworkList from '../devices/OtherNetworkList.vue'
+import { shareInvite } from '../../utils/shareInvite'
+import { useNotification } from '../../composables/ui/useNotification'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -28,6 +30,11 @@ const { text: globalText } = useScopeAccent(() => 'global')
 const emit = defineEmits(['close'])
 useOverlay('phone-connect', { open: () => props.open, onClose: () => emit('close'), esc: false }) // 뒤로 가기는 맨 위 오버레이만 닫는다
 
+const notification = useNotification()
+// 모바일(<640px)만: 시스템 공유창으로 초대 링크 보내기 (취소는 조용히, 없거나 실패하면 복사)
+function share() {
+  return shareInvite({ url: props.qrUrl || EMPTY_STATE_QR_URL, text: t('invite.shareText'), scope: 'ip', t, notify: notification })
+}
 const root = ref(null)
 const closeBtn = ref(null)
 
@@ -73,6 +80,10 @@ function onKeydown(event) {
           :line2="isGlobalMode ? t('globalQr.line2') : t('roomQr.line2Ip')"
           :line2-class="isGlobalMode ? globalText + ' font-semibold' : undefined"
         />
+        <div v-if="!isGlobalMode" class="sm:hidden mt-3 flex flex-col gap-2" data-testid="phone-connect-mobile-share">
+          <p class="m-0 text-xs text-text-secondary text-center leading-relaxed" data-testid="phone-connect-scan-line">{{ t('invite.scanLine') }}</p>
+          <button type="button" class="min-h-[48px] rounded-none bg-primary text-on-accent text-sm font-extrabold" data-testid="phone-connect-share" @click="share">{{ t('inviteCard.share') }}</button>
+        </div>
         <OtherNetworkList v-if="!isGlobalMode" class="mt-4" mode="pair" inline-confirm :devices="otherNetwork" :more="otherMore" />
         <div class="mt-4 flex justify-end">
           <button

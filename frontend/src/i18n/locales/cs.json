@@ -643,7 +643,8 @@
     "waiting": "Žádost o propojení přes QR odeslána. Až ji PC přijme, otevře se místnost jen pro vás dva.",
     "expired": "Platnost QR kódu vypršela. Naskenujte znovu QR kód na obrazovce PC.",
     "busy": "PC má příliš mnoho žádostí. Naskenujte znovu za chvíli.",
-    "notFound": "PC se nepodařilo najít. Naskenujte znovu QR kód na obrazovce PC."
+    "notFound": "PC se nepodařilo najít. Naskenujte znovu QR kód na obrazovce PC.",
+    "expiredSoft": "Platnost odkazu pozvánky vypršela. Ve stejné Wi-Fi se zařízení zobrazí automaticky"
   },
   "roomQr": {
     "line1": "Naskenujte fotoaparátem telefonu a místnost se otevře",
@@ -897,6 +898,21 @@
     "switchRoom": "Přepnout místnost",
     "textsCount": "Texty: {n}",
     "theme": "Motiv",
-    "waitingAccept": "Čekání na přijetí"
+    "waitingAccept": "Čekání na přijetí",
+    "inviteOtherDevice": "Pozvat další zařízení",
+    "inviteChip": "+ Pozvat"
+  },
+  "inviteCard": {
+    "title": "Přidat další zařízení",
+    "share": "Sdílet",
+    "showQr": "Ukázat QR",
+    "hintIp": "Na PC otevřete clipboardapp.org ve stejné Wi-Fi a zobrazí se tady automaticky",
+    "hintGroup": "Naskenujte QR kód nebo otevřete odkaz a připojíte se do této místnosti",
+    "otherNetwork": "Zobrazit zařízení z jiných sítí ({n}) ›"
+  },
+  "invite": {
+    "shareText": "Posílejte soubory a text mezi zařízeními hned pomocí Clipboard Share",
+    "linkCopied": "Odkaz zkopírován",
+    "scanLine": "Naskenujte fotoaparátem jiného telefonu · V jiné síti přijde žádost o připojení"
   }
 }

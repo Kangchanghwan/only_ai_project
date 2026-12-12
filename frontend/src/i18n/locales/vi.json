@@ -764,7 +764,8 @@
     "waiting": "Đã gửi yêu cầu kết nối qua QR. Khi máy tính chấp nhận, phòng chỉ dành cho hai thiết bị sẽ mở.",
     "expired": "Mã QR đã hết hạn. Hãy quét lại mã QR trên màn hình máy tính.",
     "busy": "Máy tính có quá nhiều yêu cầu. Hãy quét lại sau ít phút.",
-    "notFound": "Không tìm thấy máy tính. Hãy quét lại mã QR trên màn hình máy tính."
+    "notFound": "Không tìm thấy máy tính. Hãy quét lại mã QR trên màn hình máy tính.",
+    "expiredSoft": "Liên kết mời đã hết hạn. Cùng Wi-Fi thì thiết bị sẽ tự hiện"
   },
   "roomQr": {
     "line1": "Quét bằng camera điện thoại để mở phòng này",
@@ -992,7 +993,9 @@
     "confirmDeleteBodyTexts": "{n} văn bản sẽ bị gỡ khỏi mọi thiết bị. Không thể hoàn tác.",
     "confirmDeleteBodyItems": "{n} mục sẽ bị gỡ khỏi mọi thiết bị. Không thể hoàn tác.",
     "confirmDeleteTitleTexts": "Xóa các văn bản đã chọn?",
-    "confirmDeleteTitleItems": "Xóa các mục đã chọn?"
+    "confirmDeleteTitleItems": "Xóa các mục đã chọn?",
+    "inviteOtherDevice": "Mời thiết bị khác",
+    "inviteChip": "+ Mời"
   },
   "otherNet": {
     "title": "{n} thiết bị ở mạng khác",
@@ -1030,5 +1033,18 @@
       "expired": "Lời mời đã hết hạn",
       "peerLeft": "Họ đã ngắt kết nối"
     }
+  },
+  "inviteCard": {
+    "title": "Đưa thêm thiết bị khác vào",
+    "share": "Chia sẻ",
+    "showQr": "Hiện mã QR",
+    "hintIp": "Trên máy tính, mở clipboardapp.org cùng Wi-Fi là nó tự hiện ở đây",
+    "hintGroup": "Quét mã QR hoặc mở liên kết để vào phòng này",
+    "otherNetwork": "Xem {n} thiết bị ở mạng khác ›"
+  },
+  "invite": {
+    "shareText": "Gửi tệp và văn bản giữa các thiết bị ngay lập tức với Clipboard Share",
+    "linkCopied": "Đã sao chép liên kết",
+    "scanLine": "Quét bằng camera của điện thoại khác · Ở mạng khác sẽ có yêu cầu kết nối gửi đến"
   }
 }
