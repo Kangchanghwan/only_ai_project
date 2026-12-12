@@ -65,7 +65,7 @@ const BADGE = 'dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[1
   <!-- PC 아래 고정 바: 운영 DownloadControls 와 같은 아이콘+라벨 칸. 카드 안쪽 아래에 붙고(sticky) 카드 좌우 끝까지 -->
   <div
     class="sticky z-30 bg-[var(--color-bar-bg)] text-[var(--color-bar-text)] download-controls transition-[margin,bottom,box-shadow] duration-200 motion-reduce:transition-none"
-      :class="selecting ? 'bar-selecting bottom-3 mt-6 mb-3 mx-0 flex items-stretch shadow-lg' : ['bottom-0 mt-6 sm:-mx-6 border-t border-[var(--color-bar-line)] grid', colsClass]"
+      :class="selecting ? 'bar-selecting bottom-3 mt-6 mb-3 mx-0 flex items-stretch shadow-lg' : ['bottom-0 mt-6 sm:-mx-6 sm:-mb-6 border-t border-[var(--color-bar-line)] grid', colsClass]"
     data-testid="pc-bottom-bar"
     :data-mode="selecting ? 'selecting' : 'normal'"
   >
