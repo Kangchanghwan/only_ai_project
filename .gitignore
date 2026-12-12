@@ -42,3 +42,6 @@ yarn-error.log*
 .superpowers/
 .gstack/
 .worktrees/
+
+# agent scratch
+tmp/
