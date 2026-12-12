@@ -40,7 +40,6 @@ export function useConnection(ctx) {
     ctx.setupSocketListeners()
 
     // 파일 목록 다시 로드
-    ctx.fileManager.clearFiles()
     ctx.textShare.clearAllTexts()
     ctx.fileManager.loadFilesFromRooms(ctx.allRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
     // 보관 중인 텍스트(10분)를 다시 받는다. 같은 textId는 한 번만 보인다
@@ -59,7 +58,6 @@ export function useConnection(ctx) {
       globalRoomId: ctx.socket.globalRoomId.value,
       ipRoomId: ctx.socket.ipRoomId.value
     })
-    ctx.fileManager.clearFiles()
     ctx.textShare.clearAllTexts()
     ctx.fileManager.loadFilesFromRooms(ctx.allRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
     ctx.textQueue.loadRooms(ctx.allRoomIds.value)

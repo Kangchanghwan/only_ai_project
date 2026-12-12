@@ -203,6 +203,13 @@ export function useFileManager() {
 
     const succeeded = []
     let lastError = null
+    // 조회에 실패한 룸은 목록을 비우지 않고 지금 보이는 파일을 그대로 둔다 (일시 오류·토큰 만료로 목록이 통째로 깜빡이던 문제)
+    settled.forEach((outcome, i) => {
+      if (outcome.status === 'rejected') {
+        const rid = ids[i]
+        succeeded.push(...files.value.filter(f => f.roomId === rid))
+      }
+    })
     for (const outcome of settled) {
       if (outcome.status === 'fulfilled') {
         try {
@@ -223,7 +230,7 @@ export function useFileManager() {
     files.value = mergeAndSort(applyPendingMutations(succeeded))
     endLoad()
     totalSize.value = files.value.reduce((sum, file) => sum + (file.size || 0), 0)
-    error.value = succeeded.length === 0 ? lastError : null
+    error.value = lastError && settled.every(o => o.status === 'rejected') ? lastError : null
 
     isLoading.value = false
 
