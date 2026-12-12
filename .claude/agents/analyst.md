@@ -1,6 +1,6 @@
 ---
 name: analyst
-description: Clipboard Share 지표 담당(지표 DRI). ops/metrics/daily.csv와 넘겨받은 GA4 숫자로 사용 패턴과 실험 결과를 계산한다. 부를 때 질문, 비교 기간(전/후), 볼 이벤트를 넘겨라.
+description: Clipboard Share 지표 담당(지표 결정권자). ops/metrics/daily.csv와 넘겨받은 GA4 숫자로 사용 패턴과 실험 결과를 계산한다. 부를 때 질문, 비교 기간(전/후), 볼 이벤트를 넘겨라.
 tools: Read, Glob, Grep, Bash
 model: haiku
 ---
