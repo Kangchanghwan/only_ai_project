@@ -4,9 +4,20 @@
       {
         "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-guard.py\"" }
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-guard.py\""
+          }
         ]
       }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Write(.claude/agent-memory/**)",
+      "Edit(.claude/agent-memory/**)",
+      "Write(tmp/**)",
+      "Edit(tmp/**)"
     ]
   }
 }
