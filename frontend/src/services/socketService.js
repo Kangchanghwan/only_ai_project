@@ -36,6 +36,7 @@ const HEARTBEAT_AFTER_HIDDEN_MS = 5000
 
 /** pair/private ack 대기 시간 */
 const PAIR_ACK_TIMEOUT_MS = 5000
+const PENDING_NOTICE_TTL_MS = 5 * 60 * 1000
 
 /** 1:1 연결 서버 이벤트 */
 const PAIR_EVENTS = ['pair:incoming', 'pair:accepted', 'pair:signal', 'pair:ended', 'pair:done',
@@ -320,6 +321,7 @@ class SocketService {
 
   _emitReconnected(recovered = false) {
     this._reportReconnect(recovered)
+    this._flushPendingNotices()
     for (const cb of this._onReconnectedCallbacks) {
       try { cb({ recovered }) } catch (e) { console.error('[SocketService] onReconnected 콜백 에러:', e) }
     }
@@ -781,6 +783,45 @@ class SocketService {
     }
     console.log('[SocketService] 메시지 전송:', message, 'target:', target)
     this.socket.emit('publish', message, target)
+  }
+
+  /**
+   * 파일 올림·삭제처럼 "놓치면 다른 기기 목록이 어긋나는" 알림용 발행.
+   * 끊겨 있거나(파일 선택창·백그라운드로 소켓이 죽은 경우) 서버 응답이 없으면 보관했다가 다시 붙은 뒤 보낸다.
+   * 받는 쪽은 같은 알림을 두 번 받아도 결과가 같다(addFile 중복 무시, 삭제는 멱등).
+   */
+  publishNotice(message, target) {
+    if (!this.socket?.connected) {
+      this._queueNotice(message, target)
+      return 'queued'
+    }
+    const sock = this.socket
+    sock.timeout(PAIR_ACK_TIMEOUT_MS).emit('publish', message, target, (timeoutErr) => {
+      if (!timeoutErr) return
+      // 응답이 없다: 죽은 연결일 수 있다. 보관해 두고 살아 있는지 확인한다(죽었으면 재연결 뒤 보낸다)
+      this._queueNotice(message, target)
+      this._heartbeat()
+      setTimeout(() => { if (this.socket?.connected) this._flushPendingNotices() }, 1500)
+    })
+    return 'sent'
+  }
+
+  _queueNotice(message, target) {
+    this._pendingNotices = this._pendingNotices || []
+    this._pendingNotices.push({ message, target, at: Date.now() })
+    if (this._pendingNotices.length > 100) this._pendingNotices.shift()
+  }
+
+  _flushPendingNotices() {
+    const list = this._pendingNotices || []
+    this._pendingNotices = []
+    if (list.length === 0) return
+    const now = Date.now()
+    for (const n of list) {
+      if (now - n.at > PENDING_NOTICE_TTL_MS) continue
+      if (!this.socket?.connected) { this._pendingNotices.push(n); continue }
+      this.socket.emit('publish', n.message, n.target)
+    }
   }
 
   /**

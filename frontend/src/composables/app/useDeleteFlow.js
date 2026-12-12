@@ -282,7 +282,7 @@ export function useDeleteFlow(ctx) {
       const res = await ctx.fileManager.deleteAllFiles(targetRoomId)
       const deleted = typeof res?.deletedCount === 'number' ? res.deletedCount : clearCount
       try {
-        ctx.socket.publishMessage({ type: 'files-cleared', roomId: targetRoomId }, ctx.scopeForRoom(targetRoomId))
+        ctx.socket.publishNotice({ type: 'files-cleared', roomId: targetRoomId }, ctx.scopeForRoom(targetRoomId))
       } catch (publishError) {
         console.warn('[App] 초기화 알림 전송 실패 (파일은 삭제됨):', publishError)
       }

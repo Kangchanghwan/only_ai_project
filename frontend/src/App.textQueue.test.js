@@ -23,7 +23,7 @@ vi.mock('./composables/room/useSocket', () => ({
     globalRoomId: ref('G'), ipRoomId: ref('I'),
     connect: vi.fn(async () => ({ globalRoomId: 'G', ipRoomId: 'I' })), disconnect: vi.fn(), destroy: vi.fn(),
     onReconnected: vi.fn(), onMessage: vi.fn((cb) => { onMessageCb = cb; return () => {} }), onUserLeft: vi.fn(() => () => {}),
-    publishMessage: (...a) => publish(...a),
+    publishMessage: (...a) => publish(...a), publishNotice: (...a) => publish(...a),
     publishWithAck: async (...a) => { publish(...a); return ack(...a) },
     getSelfSender: () => ({ socketId: 'me' }), rerollIdentity: vi.fn()
   })

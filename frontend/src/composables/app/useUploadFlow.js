@@ -143,7 +143,7 @@ export function useUploadFlow(ctx) {
         // size/created를 함께 보내 수신 측이 목록을 재조회하지 않고 바로 추가할 수 있게 한다
         try {
           if (isPrv && !result.locked) return
-          ctx.socket.publishMessage(result.locked
+          ctx.socket.publishNotice(result.locked
             ? {
                 // 잠긴 파일: 공개 URL·원래 이름은 보내지 않는다
                 type: 'file-uploaded',
@@ -187,7 +187,7 @@ export function useUploadFlow(ctx) {
       // file-uploaded 한 통에 최대 50개. 받는 쪽 applyFileMessage 가 파일별 folder 를 보존한다
       for (let i = 0; i < folderBatch.length; i += 50) {
         try {
-          ctx.socket.publishMessage({ type: 'file-uploaded', roomId: targetRoomId, files: folderBatch.slice(i, i + 50) }, target)
+          ctx.socket.publishNotice({ type: 'file-uploaded', roomId: targetRoomId, files: folderBatch.slice(i, i + 50) }, target)
         } catch (error) {
           console.warn('[App] 폴더 업로드 알림 전송 실패 (파일은 업로드됨):', error)
         }
@@ -216,7 +216,7 @@ export function useUploadFlow(ctx) {
   /** 같은 룸의 다른 클라이언트가 목록을 재조회하지 않고 삭제를 반영하도록 알린다 */
   function publishFileDeleted(file) {
     try {
-      ctx.socket.publishMessage({ type: 'file-deleted', fileName: file.name, roomId: file.roomId }, scopeForRoom(file.roomId))
+      ctx.socket.publishNotice({ type: 'file-deleted', fileName: file.name, roomId: file.roomId }, scopeForRoom(file.roomId))
     } catch (error) {
       console.warn('[App] 삭제 알림 전송 실패 (파일은 삭제됨):', error)
     }

@@ -14,7 +14,7 @@ vi.mock('./composables/room/useSocket', () => ({
     globalRoomId: ref('G'), ipRoomId: ref('I'),
     connect: vi.fn(async () => ({ globalRoomId: 'G', ipRoomId: 'I' })), disconnect: vi.fn(), destroy: vi.fn(),
     onReconnected: vi.fn(), onMessage: vi.fn((cb) => { messageHandler = cb; return () => {} }), onUserLeft: vi.fn(() => () => {}),
-    publishMessage: (...a) => publish(...a), getSelfSender: () => ({ socketId: 'me' }), rerollIdentity: vi.fn(), leavePrivate: vi.fn(async () => ({ ok: true }))
+    publishMessage: (...a) => publish(...a), publishNotice: (...a) => publish(...a), getSelfSender: () => ({ socketId: 'me' }), rerollIdentity: vi.fn(), leavePrivate: vi.fn(async () => ({ ok: true }))
   })
 }))
 vi.mock('./composables/items/useFileManager', () => ({
