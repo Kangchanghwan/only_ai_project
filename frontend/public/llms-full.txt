@@ -792,12 +792,12 @@ A shared clipboard fixes it. Open one browser tab on each device and whatever yo
 ## How to do it
 - Put both devices on the same Wi-Fi network.
 - Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) in a browser on each one. Devices on the same network are grouped automatically under the **Same network** tab. There is no code to type and no invite to send.
-- On the phone, tap the "Paste" card once and allow clipboard access; whatever you copied (text or an image) is shared right away. On a PC, press Ctrl+V / Cmd+V anywhere on the page.
-- To send a file instead, tap the **Upload File** card on a phone, or drag the files onto the page on a computer.
-- The item appears on the other device right away. Tap it to copy it to your clipboard, or use the download button to save it.
+- On the phone, tap **Paste** in the send box once (a clipboard icon on narrow screens) and allow clipboard access; whatever you copied (text or an image) is shared right away. On a PC, press Ctrl+V / Cmd+V anywhere on the page.
+- To send a file instead, tap **Choose files** in the send box on a phone, or drag the files onto the page on a computer.
+- The item appears on the other device right away. Tap **Copy** next to text to put it on that device's clipboard, or **Receive** next to a file to save it. For several files, check them and tap **Download** to get one ZIP (files over 200MB download separately).
 
 ## Good to know
-- If the two devices are on different networks, switch to the **Everyone** tab. Items there are visible to anyone with the service open, so keep personal files and one-time codes on the same network instead.
+- If the two devices are on different networks (for example a phone on mobile data), press **＋ Room** → **Create a new room**, then scan the invite QR code on the other device or join with the 4 pictures. Files and text shared inside a room are encrypted on your device, and the room key never goes to the server. The **Everyone** tab also works across networks, but items there are visible to anyone with the service open, so keep personal files and one-time codes out of it.
 - Items are deleted shortly after every device leaves the page, and files are kept for at most about a day, so download what you need before you close the tab.
 - Add the page to your home screen and it opens like an app, with a share button in other apps that sends straight to it.
 - Each file can be up to 5GB; split or compress anything larger.
@@ -1716,7 +1716,7 @@ Clipboard Share는 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 '�
 - HEIC 같은 형식을 JPG나 WEBP로 바꿔서 윈도우에서 열고 싶을 때
 
 ## 방법
-- **사진 보내기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 폰에서 '파일 업로드' 카드를 눌러 용량을 줄일 사진을 고르면 PC 화면에 올라옵니다.
+- **사진 보내기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 폰에서 '파일 선택'을 눌러 용량을 줄일 사진을 고르면 PC 화면에 올라옵니다.
 - **수정 열기.** 사진 파일의 ⋯ 메뉴에서 '수정'을 누릅니다. 편집 화면이 열리면 '압축·변환' 탭을 고릅니다. 같은 방법으로 폰 화면에서도 열 수 있습니다.
 - **목표 정하기.** 목표 크기(예: 10MB, 25MB)나 긴 변 길이(예: 2048, 1280)를 고르고, 필요하면 JPG, WEBP, AVIF 같은 파일 형식을 바꿉니다. 첨부할 곳의 한도에 맞춰 고르면 됩니다.
 - **새 파일로 저장.** 저장은 화면 위쪽 '저장 ▾'에서 '방에 새 파일로 올리기'를 누르면 방에 새 파일로 올라가고, '내려받기'를 누르면 그 기기에 저장됩니다. 원본을 덮어쓰지는 않습니다.
@@ -1758,7 +1758,7 @@ Clipboard Share로 사진을 PC에 보내면 파일의 ⋯ 메뉴 '수정'에서
 - PC에서 PDF로 바꿔 보관하거나 인쇄할 때
 
 ## 방법
-- **사진 보내기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 폰에서 '파일 업로드' 카드를 눌러 문서를 찍은 사진(jpg, png, webp)을 고릅니다.
+- **사진 보내기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 폰에서 '파일 선택'을 눌러 문서를 찍은 사진(jpg, png, webp)을 고릅니다.
 - **PC에서 수정 열기.** PC 화면에 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르고, 편집 화면에서 '문서 PDF' 탭을 고릅니다.
 - **PDF로 만들기.** '문서 PDF' 탭의 안내에 따라 PDF를 만듭니다. 탭 안의 세부 옵션은 화면에 나오는 설명을 따라 주세요.
 - **저장하기.** 저장은 화면 위쪽 '저장 ▾'에서 '방에 새 파일로 올리기'를 누르면 방에 새 파일로 올라가고, '내려받기'를 누르면 그 기기에 저장됩니다. 원본을 덮어쓰지는 않습니다.
@@ -2036,7 +2036,7 @@ Clipboard Share는 올라온 사진의 ⋯ 메뉴에서 '수정'을 누르면 '�
 - 스크린샷이나 사진 일부를 가려서 전달해야 할 때
 
 ## 방법
-- **사진 올리기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 가릴 사진을 '파일 업로드' 카드로 올립니다. 이미 올라와 있는 사진이면 이 단계는 건너뜁니다.
+- **사진 올리기.** 폰과 PC를 같은 와이파이에 두고 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 가릴 사진을 '파일 선택'으로 올립니다. 이미 올라와 있는 사진이면 이 단계는 건너뜁니다.
 - **수정 열기.** 사진 파일의 ⋯ 메뉴에서 '수정'을 누르고, 편집 화면에서 '모자이크' 탭을 고릅니다. 폰과 PC 어느 쪽에서든 됩니다.
 - **가릴 곳에 적용.** 얼굴이나 번호판처럼 가릴 부분에 모자이크를 적용합니다. 세부 조작은 '모자이크' 탭의 화면 안내를 따르세요.
 - **새 파일로 올리기.** 화면 위쪽 '저장 ▾'에서 '방에 새 파일로 올리기'를 누르면 모자이크한 사진이 새 파일로 올라옵니다. '내려받기'를 누르면 그 기기에 저장됩니다. 원본을 덮어쓰지는 않습니다.
