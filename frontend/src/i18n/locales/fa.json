@@ -137,7 +137,12 @@
     "ip": "شبکه یکسان",
     "ipDescription": "فقط برای دستگاه‌های همان شبکه دیده می‌شود",
     "global": "همه",
-    "globalDescription": "با همه کاربران به اشتراک گذاشته می‌شود"
+    "globalDescription": "با همه کاربران به اشتراک گذاشته می‌شود",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "اشتراک‌گذاری {count} فایل",

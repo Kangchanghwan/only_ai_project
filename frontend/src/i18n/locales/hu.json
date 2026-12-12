@@ -137,7 +137,12 @@
     "ip": "Azonos hálózat",
     "ipDescription": "Csak az azonos hálózaton lévő eszközök látják",
     "global": "Mindenki",
-    "globalDescription": "Minden felhasználóval megosztva"
+    "globalDescription": "Minden felhasználóval megosztva",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "{count} fájl megosztása",

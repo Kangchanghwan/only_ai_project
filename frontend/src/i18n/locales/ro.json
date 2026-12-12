@@ -137,7 +137,12 @@
     "ip": "Aceeași rețea",
     "ipDescription": "Vizibil doar pentru dispozitivele din aceeași rețea",
     "global": "Toată lumea",
-    "globalDescription": "Se distribuie tuturor utilizatorilor"
+    "globalDescription": "Se distribuie tuturor utilizatorilor",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "Distribuie {count} fișier(e)",

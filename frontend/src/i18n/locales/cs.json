@@ -137,7 +137,12 @@
     "ip": "Stejná síť",
     "ipDescription": "Vidí to jen zařízení ve stejné síti",
     "global": "Všichni",
-    "globalDescription": "Sdíleno se všemi uživateli"
+    "globalDescription": "Sdíleno se všemi uživateli",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "Sdílet {count} soubor(ů)",

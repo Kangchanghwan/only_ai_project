@@ -137,7 +137,12 @@
     "ip": "Aynı ağ",
     "ipDescription": "Yalnızca aynı ağdaki cihazlara görünür",
     "global": "Herkes",
-    "globalDescription": "Tüm kullanıcılarla paylaşılır"
+    "globalDescription": "Tüm kullanıcılarla paylaşılır",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "{count} dosya paylaş",

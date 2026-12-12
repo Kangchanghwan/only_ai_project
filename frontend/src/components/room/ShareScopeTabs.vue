@@ -10,6 +10,7 @@ import { privateRoomIdOfScope, scopeForPrivateRoom } from '../../composables/roo
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { useLockState } from '../../composables/items/useLockState'
+import { useUnreadStore } from '../../stores/unread'
 
 const { t } = useI18n()
 const lockState = useLockState()
@@ -29,7 +30,7 @@ const props = defineProps({
     type: String,
     default: null
   },
-  /** 탭 줄 끝에 방 버튼을 보인다: 방이 없으면 "＋ 방"(만들기), 있으면 "방 N ▾"(방 목록 시트) */
+  /** 새 방 버튼을 보인다: 방이 없으면 세 번째 칸에 "+ 새 방 만들기", 있으면 오른쪽에 "+ 새 방" */
   groupCreate: {
     type: Boolean,
     default: false
@@ -50,16 +51,15 @@ const peerName = (room) => (isValidIdentity(room.peer?.identity) ? identityName(
 const isGroup = (room) => isGroupRoomId(room?.roomId)
 const roomLabel = (room) => roomDisplayName(props.privateRooms, room.roomId, t('group.unnamed'), peerName) || t('group.unnamed')
 
-const bar = ref(null) // 방 탭만 담는 가로 스크롤 영역
-const tablist = ref(null) // 고정 탭 + 방 탭 전체
+const unread = useUnreadStore()
+const rooms = computed(() => props.privateRooms)
+// 방 2개 이상: "내 방 N ▾" 칸 (방 안이면 현재 방 이름). 지금 방이 아닌 다른 방에 새 항목이 있으면 점
+const activeRoom = computed(() => rooms.value.find((r) => r.roomId === activeRoomId.value) || null)
+const manyLabel = computed(() => (activeRoom.value ? roomLabel(activeRoom.value) : t('shareScope.myRooms', { n: rooms.value.length })))
+const otherUnread = computed(() => rooms.value.some((r) => r.roomId !== activeRoomId.value && unread.countFor(r.roomId) > 0))
 
-// roving tabindex: 고른 탭만 Tab 키로 닿는다. 고른 탭이 목록에 없으면(예: 사라진 방) 첫 탭이 대신 받는다
-const selectedIndex = computed(() => {
-  if (props.scope === 'ip') return 0
-  if (props.scope === 'global') return 1
-  const i = props.privateRooms.findIndex((r) => r.roomId === activeRoomId.value)
-  return i < 0 ? 0 : i + 2
-})
+const tablist = ref(null)
+const selectedIndex = computed(() => (props.scope === 'ip' ? 0 : props.scope === 'global' ? 1 : activeRoom.value ? 2 : 0))
 const tabIndexOf = (i) => (i === selectedIndex.value ? 0 : -1)
 
 function onTabKeydown(e) {
@@ -68,88 +68,33 @@ function onTabKeydown(e) {
   if (!els.length) return
   const cur = els.indexOf(e.target.closest?.('[role="tab"]'))
   if (cur < 0) return
-  const rtl = typeof document !== 'undefined' && (document.documentElement.dir === 'rtl' || getComputedStyle(tablist.value).direction === 'rtl')
   let next
-  if (e.key === 'ArrowRight') next = cur + (rtl ? -1 : 1)
-  else if (e.key === 'ArrowLeft') next = cur + (rtl ? 1 : -1)
+  if (e.key === 'ArrowRight') next = cur + 1
+  else if (e.key === 'ArrowLeft') next = cur - 1
   else if (e.key === 'Home') next = 0
   else if (e.key === 'End') next = els.length - 1
   else return
   e.preventDefault()
   next = (next + els.length) % els.length
-  const el = els[next]
-  el.focus()
-  scrollTabIntoArea(el)
-  el.click()
+  els[next].focus()
+  els[next].click()
 }
-/** 방 탭 영역 안에서만 가로 스크롤해 탭이 보이게 한다 (고정 탭·페이지는 움직이지 않는다) */
-function scrollTabIntoArea(el) {
-  const area = bar.value
-  if (!area || !el || !area.contains(el)) return
-  const a = area.getBoundingClientRect()
-  const r = el.getBoundingClientRect()
-  if (r.left < a.left) area.scrollLeft += r.left - a.left
-  else if (r.right > a.right) area.scrollLeft += r.right - a.right
-}
-/** 지금 고른 방 탭이 스크롤 영역 밖에 있으면 보이는 자리로 */
-async function revealActive() {
-  await nextTick()
-  scrollTabIntoArea(bar.value?.querySelector('[aria-selected="true"]'))
-}
-onMounted(revealActive)
 
-// 가로 넘침 표시: 오른쪽에 못 보이는 탭 수(+N)와 양쪽 가장자리 페이드
-const overflowRight = ref(false)
-const scrolledAway = ref(false)
-const hiddenRight = ref(0)
-function updateOverflow() {
-  const el = bar.value
-  if (!el) return
-  const max = el.scrollWidth - el.clientWidth
-  scrolledAway.value = el.scrollLeft > 1
-  overflowRight.value = max > 1 && el.scrollLeft < max - 1
-  if (!overflowRight.value) { hiddenRight.value = 0; return }
-  const edge = el.getBoundingClientRect().right
-  let n = 0
-  for (const tab of el.querySelectorAll('[role="tab"]')) {
-    if (tab.getBoundingClientRect().right > edge + 1) n++
-  }
-  hiddenRight.value = n
-}
-function showNextHidden() {
-  const el = bar.value
-  if (!el) return
-  const edge = el.getBoundingClientRect().right
-  const next = Array.from(el.querySelectorAll('[role="tab"]')).find((tab) => tab.getBoundingClientRect().right > edge + 1)
-  if (next && typeof el.scrollBy === 'function') el.scrollBy({ left: next.getBoundingClientRect().left - el.getBoundingClientRect().left, behavior: 'smooth' })
-  else if (typeof el.scrollBy === 'function') el.scrollBy({ left: el.clientWidth * 0.8, behavior: 'smooth' })
-}
-function showPrev() {
-  const el = bar.value
-  if (el && typeof el.scrollBy === 'function') el.scrollBy({ left: -el.clientWidth * 0.8, behavior: 'smooth' })
-}
-let resizeObserver = null
-onMounted(() => {
-  updateOverflow()
-  if (typeof ResizeObserver !== 'undefined' && bar.value) {
-    resizeObserver = new ResizeObserver(() => { revealActive(); updateOverflow() })
-    resizeObserver.observe(bar.value)
-  }
-})
-onBeforeUnmount(() => { resizeObserver?.disconnect(); resizeObserver = null })
-watch(() => [props.scope, props.privateRooms.length], async () => { await revealActive(); updateOverflow() })
-
-const TAB = 'shrink-0 min-h-[44px] max-w-[15rem] inline-flex items-center gap-2 px-3 rounded-none bg-transparent border-0 border-b-2 whitespace-nowrap text-sm hover:bg-tint cursor-pointer'
-const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink' : 'text-text-secondary font-semibold border-transparent']
+// 탭 줄은 어두운 바(--color-bar-bg) 위: 글자 13px, 선택 탭은 밝은 글자 + 3px 밑줄 + 옅은 바탕 (방 탭은 파랑 계열)
+const TAB = 'shrink-0 min-h-[44px] max-w-[15rem] inline-flex items-center gap-2 px-4 rounded-none bg-transparent border-0 border-b-[3px] whitespace-nowrap text-[13px] cursor-pointer hover:bg-white/10'
+const tabClass = (active, room = false) => [TAB, active
+  ? (room ? 'text-[var(--color-bar-text)] font-extrabold border-[var(--color-bar-room)] bg-[rgba(143,176,255,.12)]' : 'text-[var(--color-bar-text)] font-extrabold border-[var(--color-bar-text)] bg-white/[.08]')
+  : 'text-[var(--color-bar-dim)] font-semibold border-transparent']
+const NEW_BTN = 'shrink-0 self-center min-h-[36px] touch-manipulation inline-flex items-center px-3 rounded-none bg-transparent border border-[var(--color-bar-text)] text-[var(--color-bar-text)] text-[13px] font-semibold whitespace-nowrap cursor-pointer hover:bg-white/10'
 </script>
 
 <template>
-  <div class="flex items-stretch flex-wrap sm:flex-nowrap min-w-0 w-full" data-testid="scope-tabs">
+  <div class="flex items-stretch min-w-0 w-full" data-testid="scope-tabs">
     <div
       ref="tablist"
       role="tablist"
       :aria-label="t('shareScope.label')"
-      class="flex flex-wrap sm:flex-nowrap min-w-0 flex-initial max-sm:w-full"
+      class="flex min-w-0 flex-initial"
       data-testid="scope-tablist"
       @keydown="onTabKeydown"
     >
@@ -174,91 +119,61 @@ const tabClass = (active) => [TAB, active ? 'text-ink font-extrabold border-ink'
         @click="emit('select', 'global')"
       >
         <svg v-if="lockState.isLocked('global')" class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-testid="scope-lock-global"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span v-if="lockState.isLocked('global')" class="sr-only">{{ t('lock.chipOn') }}</span>
-        <GlobeIcon data-testid="scope-icon-global" />
+        <GlobeIcon class="text-[var(--color-bar-green)]" data-testid="scope-icon-global" />
         <span class="truncate">{{ t('shareScope.global') }}</span>
       </button>
-    <div class="flex min-w-0 flex-initial max-sm:basis-full">
-    <div class="relative flex min-w-0 flex-1 sm:flex-initial">
-    <div
-      ref="bar"
-      class="flex flex-nowrap min-w-0 overflow-x-auto -mb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      data-testid="room-tablist"
-      @scroll.passive="updateOverflow"
-    >
+
+      <!-- 세 번째 칸: 방 0개 = 새 방 만들기, 1개 = 그 방 탭, 2개 이상 = "내 방 N ▾" -->
       <button
-        v-for="(room, ri) in privateRooms"
-        :key="room.roomId"
+        v-if="rooms.length === 0 && groupCreate"
+        type="button"
+        :class="[NEW_BTN, 'ml-3']"
+        :aria-label="t('group.create')"
+        data-testid="group-create"
+        @click="emit('group-create')"
+      >{{ t('shareScope.newRoomFull') }}</button>
+      <button
+        v-else-if="rooms.length === 1"
         type="button"
         role="tab"
-        :class="tabClass(activeRoomId === room.roomId)"
-        :aria-selected="activeRoomId === room.roomId"
-        :tabindex="tabIndexOf(ri + 2)"
-        :title="roomLabel(room)"
+        :class="tabClass(activeRoomId === rooms[0].roomId, true)"
+        :aria-selected="activeRoomId === rooms[0].roomId"
+        :tabindex="tabIndexOf(2)"
+        :title="roomLabel(rooms[0])"
         data-testid="private-tab-option"
-        @click="emit('select', scopeForPrivateRoom(room.roomId))"
+        @click="emit('select', scopeForPrivateRoom(rooms[0].roomId))"
       >
-        <span v-if="!isGroup(room)" class="shrink-0 w-2 h-2 bg-scope-private" aria-hidden="true" data-testid="scope-mark-private"></span>
-        <RoomAvatars v-if="isGroup(room)" :members="roomMembers[room.roomId] || []" size="xs" data-testid="group-tab-avatars" />
-        <PairPeerAvatar v-else :device="room.peer" size="sm" />
-        <span class="truncate" :data-testid="isGroup(room) ? 'group-tab-name' : undefined">{{ roomLabel(room) }}</span>
-        <span v-if="highlightRoomId === room.roomId" class="shrink-0 w-2 h-2 rounded-full bg-scope-private" data-testid="tab-highlight" aria-hidden="true"></span>
+        <span v-if="!isGroup(rooms[0])" class="shrink-0 w-2 h-2 bg-[var(--color-bar-room)]" aria-hidden="true" data-testid="scope-mark-private"></span>
+        <RoomAvatars v-if="isGroup(rooms[0])" :members="roomMembers[rooms[0].roomId] || []" size="xs" data-testid="group-tab-avatars" />
+        <PairPeerAvatar v-else :device="rooms[0].peer" size="sm" />
+        <span class="truncate" :data-testid="isGroup(rooms[0]) ? 'group-tab-name' : undefined">{{ roomLabel(rooms[0]) }}</span>
+        <span v-if="highlightRoomId === rooms[0].roomId" class="shrink-0 w-2 h-2 rounded-full bg-[var(--color-bar-room)]" data-testid="tab-highlight" aria-hidden="true"></span>
+      </button>
+      <button
+        v-else-if="rooms.length >= 2"
+        type="button"
+        role="tab"
+        :class="tabClass(!!activeRoom, true)"
+        :aria-selected="!!activeRoom"
+        :tabindex="tabIndexOf(2)"
+        aria-haspopup="dialog"
+        :title="t('roomList.title')"
+        data-testid="room-list-open"
+        @click="emit('rooms-open')"
+      >
+        <span class="truncate" data-testid="room-list-open-label">{{ manyLabel }}</span>
+        <span aria-hidden="true">▾</span>
+        <span v-if="otherUnread" class="shrink-0 w-[7px] h-[7px] rounded-full bg-primary" data-testid="room-list-dot" aria-hidden="true"></span>
+        <span v-if="otherUnread" class="sr-only">{{ t('mobile.navNewItems') }}</span>
       </button>
     </div>
-      <span
-        v-if="scrolledAway"
-        class="pointer-events-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-surface to-transparent"
-        aria-hidden="true"
-        data-testid="tabs-fade-left"
-      ></span>
-      <span
-        v-if="overflowRight"
-        class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-surface to-transparent"
-        aria-hidden="true"
-        data-testid="tabs-fade-right"
-      ></span>
-    </div>
     <button
-      v-if="groupCreate && privateRooms.length > 0"
+      v-if="groupCreate && rooms.length > 0"
       type="button"
-      class="shrink-0 min-h-[44px] touch-manipulation inline-flex items-center gap-1 px-3 rounded-none bg-transparent border-0 text-sm font-semibold text-text-primary hover:bg-tint cursor-pointer whitespace-nowrap"
-      :aria-label="t('roomList.title')"
-      :title="t('roomList.title')"
-      data-testid="room-list-open"
-      @click="emit('rooms-open')"
-    >
-      <span>{{ t('roomList.open', { n: privateRooms.length }) }}</span>
-      <span aria-hidden="true">▾</span>
-    </button>
-    <button
-      v-else-if="groupCreate"
-      type="button"
-      class="shrink-0 min-h-[44px] touch-manipulation inline-flex items-center gap-1 px-3 rounded-none bg-transparent border-0 text-sm font-semibold text-text-primary hover:bg-tint cursor-pointer whitespace-nowrap"
+      :class="[NEW_BTN, 'ml-auto']"
       :aria-label="t('group.create')"
-      :title="t('group.create')"
-      data-testid="group-create"
+      data-testid="room-new-short"
       @click="emit('group-create')"
-    >
-      <span aria-hidden="true">＋</span>
-      <span aria-hidden="true">{{ t('group.createShort') }}</span>
-    </button>
-    </div>
-    </div>
-    <button
-      v-if="scrolledAway"
-      type="button"
-      class="max-sm:hidden shrink-0 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-none bg-surface border border-border text-ink cursor-pointer hover:bg-tint"
-      :aria-label="t('shareScope.label')"
-      data-testid="tabs-more-left"
-      @click="showPrev"
-    ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-    <button
-      v-if="overflowRight && hiddenRight > 0"
-      type="button"
-      class="max-sm:hidden shrink-0 min-h-[44px] min-w-[44px] px-1 inline-flex items-center justify-center rounded-none bg-surface border border-border text-ink font-extrabold text-sm cursor-pointer hover:bg-tint whitespace-nowrap"
-      :aria-label="t('room.moreRooms', { n: hiddenRight })"
-      :title="t('room.moreRooms', { n: hiddenRight })"
-      data-testid="tabs-more-right"
-      @click="showNextHidden"
-    ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-hidden="true">+{{ hiddenRight }}</span></button>
+    >{{ t('shareScope.newRoomShort') }}</button>
   </div>
 </template>

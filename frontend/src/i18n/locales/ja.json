@@ -137,7 +137,12 @@
     "ip": "同じネットワーク",
     "ipDescription": "同じネットワークの端末にだけ表示されます",
     "global": "全員",
-    "globalDescription": "すべてのユーザーに共有されます"
+    "globalDescription": "すべてのユーザーに共有されます",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "{count} 個のファイルを共有します",

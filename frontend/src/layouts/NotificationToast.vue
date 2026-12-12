@@ -46,6 +46,7 @@ const emit = defineEmits(['cancel-upload', 'cancel-all', 'undo'])
   color: var(--color-on-ink);
   padding: 0.75rem 1.25rem;
   border-radius: 0;
+  border: 1px solid #6F86C2; /* 네이비 하단 바와 붙어도 묻히지 않게 */
   box-shadow: none;
   z-index: 1000;
   overflow-wrap: anywhere;

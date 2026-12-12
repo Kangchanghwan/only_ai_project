@@ -137,7 +137,12 @@
     "ip": "वही नेटवर्क",
     "ipDescription": "केवल समान नेटवर्क पर मौजूद उपकरणों के लिए दृश्यमान",
     "global": "सब लोग",
-    "globalDescription": "सभी उपयोगकर्ताओं के साथ साझा किया गया"
+    "globalDescription": "सभी उपयोगकर्ताओं के साथ साझा किया गया",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "{count} फ़ाइल साझा करें",

@@ -7,6 +7,17 @@
     "src/test/*.js",
     "src/utils/spake2.rfcVectors.js"
   ],
-  "project": ["src/**/*.{js,vue}", "public/sw.js", "scripts/*.mjs"],
-  "ignoreDependencies": ["esbuild", "@supabase/supabase-js"]
+  "project": [
+    "src/**/*.{js,vue}",
+    "public/sw.js",
+    "scripts/*.mjs"
+  ],
+  "ignoreDependencies": [
+    "esbuild",
+    "@supabase/supabase-js"
+  ],
+  "ignore": [
+    "src/components/sheets/RoomListSheet.vue",
+    "src/components/mobile/FileListHeader.vue"
+  ]
 }

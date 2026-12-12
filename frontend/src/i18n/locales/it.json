@@ -137,7 +137,12 @@
     "ip": "Stessa rete",
     "ipDescription": "Visibile solo ai dispositivi sulla stessa rete",
     "global": "Tutti",
-    "globalDescription": "Condiviso con tutti gli utenti"
+    "globalDescription": "Condiviso con tutti gli utenti",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "Condividi file {count}",

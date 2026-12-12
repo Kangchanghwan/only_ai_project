@@ -6,7 +6,7 @@ import { mountRoomView } from '../../test/mountRoomView'
 import FileGallery from '../items/FileGallery.vue'
 import i18n from '../../i18n/index.js'
 
-const stubs = { AppHeader: { template: '<div><slot /></div>' }, ShareScopeTabs: true, TextShareBox: true, AppFooter: true, LandingContent: true, FileGallery: true }
+const stubs = { AppHeader: { template: '<div><slot /></div>' }, TextShareBox: true, AppFooter: true, LandingContent: true, FileGallery: true }
 const me = { socketId: 'me', identity: { adj: 1, animal: 1, suffix: 0 } }
 const o1 = { socketId: 'o1', identity: { adj: 2, animal: 2, suffix: 0 } }
 const far = { socketId: 'f1', identity: { adj: 3, animal: 3, suffix: 0 } }
@@ -41,17 +41,15 @@ describe('데스크톱: 기기 모달에 복원된 기능', () => {
 })
 
 describe('데스크톱: 방 메뉴와 설명', () => {
-  it('＋ 방 메뉴에서 그룹 방 만들기·코드 입력 이벤트가 올라간다', async () => {
+  it('탭 줄 새 방 버튼 → group-add, 옛 + 방 추가 입구는 없다', async () => {
     const w = mk()
-    await w.get('[data-testid="room-add-button"]').trigger('click')
-    document.querySelector('[data-testid="room-menu-create"]').click(); await nextTick()
-    await w.get('[data-testid="room-add-button"]').trigger('click')
-    document.querySelector('[data-testid="room-menu-code"]').click()
-    expect(w.emitted('group-create')).toHaveLength(1)
-    expect(w.emitted('code-enter')).toHaveLength(1)
+    await w.get('[data-testid="group-create"]').trigger('click')
+    expect(w.emitted('group-add')).toHaveLength(1)
+    expect(w.find('[data-testid="room-add-menu"]').exists()).toBe(false) // 옛 "+ 방 추가" 입구는 PC 에서 없다
+    expect(w.find('[data-testid="room-add-button"]').exists()).toBe(false)
   })
-  it('pairEnabled가 아니면 메뉴가 없다', () => {
-    expect(mk({ pairEnabled: false }).find('[data-testid="room-add-button"]').exists()).toBe(false)
+  it('pairEnabled가 아니면 새 방 버튼이 없다', () => {
+    expect(mk({ pairEnabled: false }).find('[data-testid="group-create"]').exists()).toBe(false)
   })
   it('누가 볼 수 있는지 한 줄 설명', () => {
     const ip = mk()

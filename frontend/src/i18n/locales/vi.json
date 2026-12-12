@@ -137,7 +137,12 @@
     "ip": "Cùng mạng",
     "ipDescription": "Chỉ thiết bị cùng mạng mới thấy",
     "global": "Mọi người",
-    "globalDescription": "Chia sẻ với tất cả người dùng"
+    "globalDescription": "Chia sẻ với tất cả người dùng",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "Chia sẻ {count} tệp",

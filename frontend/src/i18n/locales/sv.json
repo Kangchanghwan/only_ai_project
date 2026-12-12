@@ -137,7 +137,12 @@
     "ip": "Samma nätverk",
     "ipDescription": "Syns bara för enheter i samma nätverk",
     "global": "Alla",
-    "globalDescription": "Delas med alla användare"
+    "globalDescription": "Delas med alla användare",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "Dela {count} fil(er)",

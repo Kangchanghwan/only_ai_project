@@ -137,7 +137,12 @@
     "ip": "Та же сеть",
     "ipDescription": "Видно только устройствам в той же сети",
     "global": "Все",
-    "globalDescription": "Доступно всем пользователям"
+    "globalDescription": "Доступно всем пользователям",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "Поделиться {count} файлом(ами)",

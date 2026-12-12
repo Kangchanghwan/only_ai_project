@@ -57,15 +57,15 @@ function onAutoSave() {
 const cellCount = computed(() => props.selecting ? 4 : 2 + (autoOn.value ? 1 : 0) + (props.privateMode ? 0 : 1))
 const COLS = ['grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4']
 const colsClass = computed(() => (props.selecting ? '' : COLS[cellCount.value - 1]))
-const CELL = 'dc-btn flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 text-on-ink disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-white/10 transition-colors'
+const CELL = 'dc-btn flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 text-[var(--color-bar-text)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-white/10 transition-colors'
 const LABEL = 'dc-label text-sm font-bold leading-tight text-center'
-const BADGE = 'dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-ink'
+const BADGE = 'dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-[var(--color-bar-bg)]'
 </script>
 <template>
   <!-- PC 아래 고정 바: 운영 DownloadControls 와 같은 아이콘+라벨 칸. 카드 안쪽 아래에 붙고(sticky) 카드 좌우 끝까지 -->
   <div
-    class="sticky z-30 bg-ink text-on-ink download-controls transition-[margin,bottom,box-shadow] duration-200 motion-reduce:transition-none"
-    :class="selecting ? 'bottom-3 mt-6 mb-3 mx-0 flex items-stretch shadow-lg' : ['bottom-0 mt-6 sm:-mx-6 border-t-2 border-ink grid', colsClass]"
+    class="sticky z-30 bg-[var(--color-bar-bg)] text-[var(--color-bar-text)] download-controls transition-[margin,bottom,box-shadow] duration-200 motion-reduce:transition-none"
+    :class="selecting ? 'bottom-3 mt-6 mb-3 mx-0 flex items-stretch shadow-lg' : ['bottom-0 mt-6 sm:-mx-6 border-t-2 border-[var(--color-bar-line)] grid', colsClass]"
     data-testid="pc-bottom-bar"
     :data-mode="selecting ? 'selecting' : 'normal'"
   >
@@ -79,7 +79,7 @@ const BADGE = 'dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[1
         <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
           <rect x="4" y="4" width="16" height="16" rx="4" />
         </svg>
-        <span v-if="(selecting ? selectableTotal : total) > 0" :class="[BADGE, 'bg-surface text-ink']" aria-hidden="true" data-testid="dc-badge">{{ selecting ? fmt(selectedTotal) + '/' + fmt(selectableTotal) : fmt(total) }}</span>
+        <span v-if="(selecting ? selectableTotal : total) > 0" :class="[BADGE, 'bg-[var(--color-bar-text)] text-[#0B1F4D]']" aria-hidden="true" data-testid="dc-badge">{{ selecting ? fmt(selectedTotal) + '/' + fmt(selectableTotal) : fmt(total) }}</span>
       </span>
       <span :class="LABEL">{{ allSelected ? t('download.deselectAll') : t('download.selectAll') }}</span>
     </button>
@@ -90,7 +90,7 @@ const BADGE = 'dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[1
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
-        <span v-if="selecting && downloadCount > 0" :class="[BADGE, 'bg-surface text-ink']" aria-hidden="true" data-testid="dc-badge">{{ fmt(downloadCount) }}</span>
+        <span v-if="selecting && downloadCount > 0" :class="[BADGE, 'bg-[var(--color-bar-text)] text-[#0B1F4D]']" aria-hidden="true" data-testid="dc-badge">{{ fmt(downloadCount) }}</span>
       </span>
       <span :class="LABEL">{{ selecting ? t('mobile.selBarGet') : t('mobile.barGetAll') }}</span>
     </button>
@@ -108,7 +108,7 @@ const BADGE = 'dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[1
           <path d="M12 10v6" />
           <path d="m9 13 3 3 3-3" />
         </svg>
-        <span v-if="autoRunning && (autoSaved > 0 || autoFailed > 0)" class="dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-ink" :class="autoFailed > 0 ? 'bg-[var(--color-bar-danger)] text-[var(--color-bar-danger-on)]' : 'bg-surface text-ink'" aria-hidden="true" data-testid="dc-badge">{{ fmt(autoSaved) }}</span>
+        <span v-if="autoRunning && (autoSaved > 0 || autoFailed > 0)" class="dc-badge absolute left-[13px] -top-[6px] min-w-4 h-4 px-1 text-[10px] font-extrabold leading-4 text-center tabular-nums whitespace-nowrap rounded-[2px] ring-[1.5px] ring-[var(--color-bar-bg)]" :class="autoFailed > 0 ? 'bg-[var(--color-bar-danger)] text-[var(--color-bar-danger-on)]' : 'bg-[var(--color-bar-text)] text-[#0B1F4D]'" aria-hidden="true" data-testid="dc-badge">{{ fmt(autoSaved) }}</span>
         <NewMark v-if="showAutoNew" placement="icon" />
       </span>
       <span v-if="showAutoNew" class="sr-only">{{ t('common.newFeature') }}</span>

@@ -137,7 +137,12 @@
     "ip": "Zelfde netwerk",
     "ipDescription": "Alleen zichtbaar voor apparaten op hetzelfde netwerk",
     "global": "Iedereen",
-    "globalDescription": "Wordt gedeeld met alle gebruikers"
+    "globalDescription": "Wordt gedeeld met alle gebruikers",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "{count} bestand(en) delen",

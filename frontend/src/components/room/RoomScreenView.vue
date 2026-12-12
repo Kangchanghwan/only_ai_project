@@ -15,10 +15,10 @@ import { SENDER_CONTEXT_KEY } from '../../utils/senderContext'
 import LandingContent from '../../layouts/LandingContent.vue'
 import { roomDisplayName } from '../../utils/roomDisplayName'
 import PrivateRoomStrip from './PrivateRoomStrip.vue'
+import MyRoomsModal from '../sheets/MyRoomsModal.vue'
 import InvitePanel from './InvitePanel.vue'
 import { EMPTY_STATE_QR_URL } from '../../utils/emptyState'
 import PhoneConnectSheet from '../sheets/PhoneConnectSheet.vue'
-import RoomListSheet from '../sheets/RoomListSheet.vue'
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
 import { useRoomViewStore } from '../../stores/roomView'
 import { useRoomSwitcher } from '../../composables/room/useRoomSwitcher'
@@ -425,7 +425,7 @@ function mobileInviteQr() {
 
     <div class="page-shell px-4 sm:px-6">
       <!-- 방 + 기기 줄: 어느 방인지, 누가 있는지 한 줄에 -->
-      <div class="bleed-line-b room-row-sticky relative flex items-stretch border-b border-border mb-3 sm:sticky sm:top-0 sm:z-20" data-testid="room-row">
+      <div class="bleed-line-b room-row-sticky relative flex items-stretch mb-3 sm:sticky sm:top-0 sm:z-20" data-testid="room-row">
         <ShareScopeTabs
           :scope="scope"
           :private-rooms="privateRooms"
@@ -436,21 +436,9 @@ function mobileInviteQr() {
           @group-create="$emit('group-add')"
           @rooms-open="roomListOpen = true"
         />
-        <div v-if="pairEnabled" class="relative z-30 shrink-0 ml-auto" data-testid="room-add-menu">
-          <button type="button" class="min-h-[44px] min-w-[44px] px-3 rounded-none bg-transparent text-ink font-bold text-sm whitespace-nowrap" :aria-label="t('mobile.roomMenu')" aria-haspopup="menu" :aria-expanded="roomMenuOpen ? 'true' : 'false'" data-testid="room-add-button" @click="toggleRoomMenu">＋ {{ t('mobile.roomMenu') }}</button>
-          <Teleport to="body">
-            <template v-if="roomMenuOpen">
-              <div class="fixed inset-0 z-[58]" @click="roomMenuOpen = false"></div>
-              <div class="fixed z-[59] w-56 bg-surface border-2 border-ink" :style="roomMenuPos" role="menu" data-testid="room-add-menu-panel">
-                <button type="button" role="menuitem" class="w-full min-h-[44px] px-4 text-left text-sm font-bold text-ink bg-transparent rounded-none" data-testid="room-menu-create" @click="roomMenuOpen = false; $emit('group-create')">{{ t('mobile.newRoomMenu') }}</button>
-                <button type="button" role="menuitem" class="w-full min-h-[44px] px-4 text-left text-sm font-bold text-ink bg-transparent rounded-none border-t border-border" data-testid="room-menu-code" @click="roomMenuOpen = false; $emit('code-enter')">{{ t('mobile.enterCode') }}</button>
-              </div>
-            </template>
-          </Teleport>
-        </div>
         <button
           type="button"
-          class="shrink-0 min-h-[44px] pl-2 flex items-center gap-1 rounded-none bg-transparent"
+          class="shrink-0 min-h-[44px] pl-3 ml-3 flex items-center gap-1 rounded-none bg-transparent border-0 border-l-2 border-[var(--color-bar-line)]"
           :aria-label="t('mobile.devicesList')"
           aria-describedby="room-devices-count"
           aria-haspopup="dialog"
@@ -501,14 +489,12 @@ function mobileInviteQr() {
         @rename="openRename"
         @invite="$emit('group-invite', $event)"
       />
-      <RoomListSheet
+      <MyRoomsModal
         :open="roomListOpen"
         :rooms="roomRows"
         @close="roomListOpen = false"
         @select="pickRoom"
-        @rename="openRename"
-        @leave="leaveRooms"
-        @create="createFromList"
+        @enter-code="roomListOpen = false; $emit('code-enter')"
       />
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
       <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" @close="phoneSheetOpen = false" />

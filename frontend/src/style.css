@@ -14,8 +14,14 @@ body.light {
   --color-on-ink: #FFFFFF;
   --color-on-accent: #FFFFFF; /* 파랑·초록·빨강 같은 색 버튼 위 글자 */
   --color-danger: #DC2626;
-  --color-bar-danger: #FF8A80; /* 네이비 바 위 밝은 빨강 */
+  --color-bar-danger: #FF8A80;
   --color-bar-danger-on: #0B1F4D;
+  --color-bar-bg: #0B1F4D; /* 탭 줄·하단 바 바탕 */
+  --color-bar-line: #0B1F4D;
+  --color-bar-text: #E8ECF5;
+  --color-bar-dim: #B8C4E0;
+  --color-bar-green: #7FD1A0;
+  --color-bar-room: #8FB0FF;
   --color-tint: #F1F5FA;
   --color-scope-global: #4F8767;
   --color-scope-global-tint: #E4EEE7;
@@ -40,8 +46,14 @@ body.dark {
   --color-on-ink: #0A1430;
   --color-on-accent: #0A1430; /* 다크에서는 밝은 색 버튼이라 어두운 글자 */
   --color-danger: #F87171;
-  --color-bar-danger: #B42318; /* 네이비 바 위 밝은 빨강 */
-  --color-bar-danger-on: #FFFFFF;
+  --color-bar-danger: #FF8A80;
+  --color-bar-danger-on: #0B1F4D;
+  --color-bar-bg: #1E3A78; /* 탭 줄·하단 바 바탕 */
+  --color-bar-line: #6F86C2;
+  --color-bar-text: #E8ECF5;
+  --color-bar-dim: #B8C4E0;
+  --color-bar-green: #7FD1A0;
+  --color-bar-room: #8FB0FF;
   --color-tint: #13234A;
   --color-scope-global: #6FAE8A;
   --color-scope-global-tint: #223026;
@@ -63,8 +75,14 @@ body.dark {
   --color-on-ink: #0A1430;
   --color-on-accent: #0A1430; /* 다크에서는 밝은 색 버튼이라 어두운 글자 */
   --color-danger: #F87171;
-  --color-bar-danger: #B42318; /* 네이비 바 위 밝은 빨강 */
-  --color-bar-danger-on: #FFFFFF;
+  --color-bar-danger: #FF8A80;
+  --color-bar-danger-on: #0B1F4D;
+  --color-bar-bg: #1E3A78; /* 탭 줄·하단 바 바탕 */
+  --color-bar-line: #6F86C2;
+  --color-bar-text: #E8ECF5;
+  --color-bar-dim: #B8C4E0;
+  --color-bar-green: #7FD1A0;
+  --color-bar-room: #8FB0FF;
   --color-tint: #13234A;
   --color-scope-global: #6FAE8A;
   --color-scope-global-tint: #223026;
@@ -175,8 +193,9 @@ body.dark {
   @media (min-width: 640px) {
     .room-row-sticky::before {
       content: ''; position: absolute; z-index: -1; left: 50%; width: 100vw; top: 0; bottom: 0;
-      transform: translateX(-50%); background: var(--color-surface); pointer-events: none;
+      transform: translateX(-50%); background: var(--color-bar-bg); pointer-events: none;
     }
+    .room-row-sticky::after { height: 2px; bottom: -2px; background: var(--color-bar-line); }
   }
 }
 

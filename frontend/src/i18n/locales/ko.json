@@ -137,7 +137,12 @@
     "ip": "같은 네트워크",
     "ipDescription": "같은 네트워크를 쓰는 기기에만 보여요",
     "global": "전체 공유",
-    "globalDescription": "모든 사용자에게 공유돼요"
+    "globalDescription": "모든 사용자에게 공유돼요",
+    "newRoomFull": "+ 새 방 만들기",
+    "newRoomShort": "+ 새 방",
+    "myRooms": "내 방 {n}",
+    "myRoomsModal": "내 방",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "파일 {count}개를 공유합니다",

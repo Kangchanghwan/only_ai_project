@@ -137,7 +137,12 @@
     "ip": "Jaringan yang sama",
     "ipDescription": "Hanya terlihat oleh perangkat di jaringan yang sama",
     "global": "Semua orang",
-    "globalDescription": "Dibagikan dengan semua pengguna"
+    "globalDescription": "Dibagikan dengan semua pengguna",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "Bagikan {count} file",

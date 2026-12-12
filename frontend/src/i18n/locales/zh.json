@@ -137,7 +137,12 @@
     "ip": "同一网络",
     "ipDescription": "仅同一网络中的设备可见",
     "global": "所有人",
-    "globalDescription": "与所有用户共享"
+    "globalDescription": "与所有用户共享",
+    "newRoomFull": "+ New room",
+    "newRoomShort": "+ New room",
+    "myRooms": "My rooms {n}",
+    "myRoomsModal": "My rooms",
+    "roomKindPair": "1:1"
   },
   "shareTargetConfirm": {
     "titleFiles": "分享 {count} 个文件",
