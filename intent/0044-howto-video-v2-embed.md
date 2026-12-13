@@ -1,6 +1,6 @@
 # Intent: 새 사용법 영상(나레이션 없음, 한·영) 사이트 반영과 영상 검색 노출
 
-Author: growth-operator (agent). Status: accepted (owner 2026-11-16 "순서대로 다해줘. 영상 업로드도 다해주고 2번도 해줘"). Created: 2026-11-16.
+Author: growth-operator (agent). Status: closed (2026-12-14, 쇼츠 중단·임베드 유지; 승인 owner 2026-11-16 "순서대로 다해줘. 영상 업로드도 다해주고 2번도 해줘"). Created: 2026-11-16.
 
 ## Problem
 - 사이트에 넣은 기존 영상(DqPto5orZ1s, 10-17, 52초)은 방 통합 전 화면(1:1)과 AI 나레이션이라, 방·그림 코드·ZIP 받기·방 암호화가 빠져 있다. 10-27부터 The Trend Why 채널에서 일부 공개 상태다.
@@ -25,3 +25,4 @@ Author: growth-operator (agent). Status: accepted (owner 2026-11-16 "순서대�
 - 2026-11-17 owner 지시("오늘 2편, 본편도 다시")로 같은 intent 안에서 영상 교체(일일 배포 한도 예외): #89·#90·#91 뒤 새 화면으로 다시 찍은 본편 한국어 GuX1jUCkDo0(46초)·영어 tQPI6wA79OA(45초)로 사이트 3페이지·sitemap·llms-full 교체, 옛 본편 C5qcUgtEG1M·-x0xVxSTHlg은 일부 공개. 2편 "방 만들기와 비밀번호 잠금" Oy_-4OHoWdc 공개(사이트 미반영). 판독 일정은 그대로(7일 11-23, 28일 12-14).
 - 2026-11-19 owner 승인(11-18 "추천대로 합니다"): 갤럭시 가이드 5초 클립·포스터를 새 본편 KO GuX1jUCkDo0의 "폰 사진을 PC로" 장면(11.2~15.4초 + 마지막 프레임 1.3초 유지, 1280x698, 77KB)으로 교체, step-5 "다운로드 버튼" → "받기 버튼"(새 화면 기준).
 - 2026-11-23 7일 판독(Studio 목록 조회수, 11-23 아침): 한국어 본편 GuX1jUCkDo0 7 · 영어 본편 tQPI6wA79OA 6 · 사용법 2편 Oy_-4OHoWdc 4 · 쇼츠 q2SRH8RpVBw 21 · Xp5Q_VW2MIo 2 · v2Nb9StmKts 2. 목록에 기록 밖 영상 3개(사용법 2편 영어 QJ_A3HPKgsA 3, 쇼츠 비밀번호 잠금 xZeBGscJxUk 140, 쇼츠 방+QR CTr0TtywBhw 12)가 공개로 있다(owner 업로드로 보임). GA 이번 주 youtube 소스 세션 0, utm_campaign howto-2611 세션 0(28일도 0). GSC: how-to-use 이번 주 노출 0(색인 빠짐, 11-23 재요청됨), 영어 사진 가이드 111 노출 / 5 클릭, 검색 노출 모양에 동영상 항목 없음. Studio 채널 분석은 오류 페이지로 못 읽음. 28일 판독·중단 기준(유튜브 경유 20세션) 12-14.
+- 2026-12-14 28일 판독 → **closed (쇼츠 추가 제작 중단, 사이트 임베드만 유지)**. GA 유튜브 경유 세션 7일 0·28일 0, utm howto-2611 0 → 중단 기준(20 미만) 해당. Studio 누적 조회수: 한국어 본편 GuX1jUCkDo0 11·영어 본편 tQPI6wA79OA 7·2편 Oy_-4OHoWdc 5·영어 2편 QJ_A3HPKgsA 3·쇼츠 xZeBGscJxUk 140·q2SRH8RpVBw 21·CTr0TtywBhw 12·Xp5Q_VW2MIo 3·v2Nb9StmKts 2. Studio 28일(11-15~12-12) 외부 유입 조회 7(github 2·Gmail 1·naver 1), clipboardapp.org 유입 없음. GSC 동영상 검색 28일 0/0, 동영상 페이지 색인 0(3개 '동영상이 보기 페이지에 없음'), how-to-use 미색인 0/0, en iphone-to-windows 28일 11/858/12.8위. 같은 날 en iphone-to-windows 옛 문구는 0046 24차로 정정.
