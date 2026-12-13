@@ -710,7 +710,9 @@
     "pushOff": "Uitschakelen",
     "pushEnabled": "Aankomstmeldingen ingeschakeld",
     "pushDisabled": "Aankomstmeldingen uitgeschakeld",
-    "pushError": "Aankomstmeldingen inschakelen is niet gelukt. Probeer het opnieuw."
+    "pushError": "Aankomstmeldingen inschakelen is niet gelukt. Probeer het opnieuw.",
+    "pushBlocked": "Aankomstmeldingen geblokkeerd",
+    "pushBlockedHint": "Sta meldingen toe in de site-instellingen van je browser om ze weer in te schakelen."
   },
   "dropOverlay": {
     "title": "Laat hier los om meteen te uploaden",

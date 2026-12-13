@@ -89,10 +89,11 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
       </div>
     </section>
 
-    <button v-if="push.supported.value && push.permission.value !== 'denied'" type="button" :class="rowBtn" :disabled="pushBusy" :aria-pressed="push.enabled.value ? 'true' : 'false'" data-testid="settings-push" @click="onPushToggle">
+    <button v-if="push.supported.value" type="button" :class="rowBtn" :disabled="pushBusy || push.permission.value === 'denied'" :title="push.permission.value === 'denied' ? t('arrival.pushBlockedHint') : undefined" :aria-pressed="push.enabled.value ? 'true' : 'false'" data-testid="settings-push" @click="onPushToggle">
       <span>{{ t('mobile.settingsNotify') }}</span>
-      <span class="px-2 py-1 text-xs font-extrabold" :class="push.enabled.value ? 'bg-ink text-on-ink' : 'border border-border text-text-secondary'">{{ push.enabled.value ? t('arrival.pushOn') : t('arrival.pushEnable') }}</span>
+      <span class="px-2 py-1 text-xs font-extrabold" :class="push.enabled.value ? 'bg-ink text-on-ink' : 'border border-border text-text-secondary'">{{ push.permission.value === 'denied' ? t('arrival.pushBlocked') : push.enabled.value ? t('arrival.pushOn') : t('arrival.pushEnable') }}</span>
     </button>
+    <p v-if="push.supported.value && push.permission.value === 'denied'" class="m-0 px-3 pb-3 text-xs text-text-secondary" data-testid="settings-push-blocked">{{ t('arrival.pushBlockedHint') }}</p>
     <button v-if="showInstall" type="button" :class="rowBtn" data-testid="settings-install" @click="onInstall"><span>{{ t('pwa.installLabel') }}</span><span aria-hidden="true">›</span></button>
     <button type="button" :class="rowBtn" data-testid="settings-help" @click="emit('open-help')"><span>{{ t('mobile.settingsHowTo') }}</span><span aria-hidden="true">›</span></button>
 

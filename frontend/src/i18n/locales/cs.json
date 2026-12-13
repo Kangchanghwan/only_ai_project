@@ -710,7 +710,9 @@
     "pushOff": "Vypnout",
     "pushEnabled": "Oznámení o příchozích datech zapnuta",
     "pushDisabled": "Oznámení o příchozích datech vypnuta",
-    "pushError": "Oznámení se nepodařilo zapnout. Zkuste to znovu."
+    "pushError": "Oznámení se nepodařilo zapnout. Zkuste to znovu.",
+    "pushBlocked": "Oznámení o doručení zablokována",
+    "pushBlockedHint": "Povolte oznámení v nastavení webu v prohlížeči a budete je moci znovu zapnout."
   },
   "dropOverlay": {
     "title": "Pusťte sem a nahraje se to hned",

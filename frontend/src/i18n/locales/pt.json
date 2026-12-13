@@ -710,7 +710,9 @@
     "pushOff": "Desativar",
     "pushEnabled": "Avisos de chegada ativados",
     "pushDisabled": "Avisos de chegada desativados",
-    "pushError": "Não foi possível ativar os avisos de chegada. Tente novamente."
+    "pushError": "Não foi possível ativar os avisos de chegada. Tente novamente.",
+    "pushBlocked": "Alertas de chegada bloqueados",
+    "pushBlockedHint": "Permita notificações nas configurações do site no navegador para ativá-los novamente."
   },
   "dropOverlay": {
     "title": "Solte aqui para enviar na hora",

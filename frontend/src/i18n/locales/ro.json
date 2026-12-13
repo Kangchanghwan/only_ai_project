@@ -710,7 +710,9 @@
     "pushOff": "Dezactivează",
     "pushEnabled": "Notificările de sosire au fost activate",
     "pushDisabled": "Notificările de sosire au fost dezactivate",
-    "pushError": "Nu s-au putut activa notificările. Încearcă din nou."
+    "pushError": "Nu s-au putut activa notificările. Încearcă din nou.",
+    "pushBlocked": "Notificările de sosire sunt blocate",
+    "pushBlockedHint": "Permite notificările din setările site-ului în browser pentru a le reactiva."
   },
   "dropOverlay": {
     "title": "Lasă aici pentru încărcare imediată",

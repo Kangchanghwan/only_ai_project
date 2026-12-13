@@ -710,7 +710,9 @@
     "pushOff": "Tắt",
     "pushEnabled": "Đã bật thông báo khi có tệp đến",
     "pushDisabled": "Đã tắt thông báo khi có tệp đến",
-    "pushError": "Không bật được thông báo. Vui lòng thử lại."
+    "pushError": "Không bật được thông báo. Vui lòng thử lại.",
+    "pushBlocked": "Thông báo đến nơi đã bị chặn",
+    "pushBlockedHint": "Hãy cho phép thông báo trong cài đặt trang web của trình duyệt để bật lại."
   },
   "dropOverlay": {
     "title": "Thả vào đây để tải lên ngay",

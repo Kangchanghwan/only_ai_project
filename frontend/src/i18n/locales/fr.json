@@ -710,7 +710,9 @@
     "pushOff": "Désactiver",
     "pushEnabled": "Alertes d'arrivée activées",
     "pushDisabled": "Alertes d'arrivée désactivées",
-    "pushError": "Impossible d'activer les alertes d'arrivée. Réessayez."
+    "pushError": "Impossible d'activer les alertes d'arrivée. Réessayez.",
+    "pushBlocked": "Alertes d'arrivée bloquées",
+    "pushBlockedHint": "Autorisez les notifications dans les paramètres du site de votre navigateur pour les réactiver."
   },
   "dropOverlay": {
     "title": "Déposez ici pour envoyer tout de suite",

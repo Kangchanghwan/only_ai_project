@@ -710,7 +710,9 @@
     "pushOff": "끄기",
     "pushEnabled": "도착 알림을 켰어요",
     "pushDisabled": "도착 알림을 껐어요",
-    "pushError": "도착 알림을 켜지 못했어요. 다시 시도해 주세요."
+    "pushError": "도착 알림을 켜지 못했어요. 다시 시도해 주세요.",
+    "pushBlocked": "도착 알림 차단됨",
+    "pushBlockedHint": "브라우저 주소창의 사이트 설정에서 알림을 허용하면 다시 켤 수 있어요."
   },
   "dropOverlay": {
     "title": "여기에 놓으면 바로 올라가요",

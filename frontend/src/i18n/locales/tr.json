@@ -710,7 +710,9 @@
     "pushOff": "Kapat",
     "pushEnabled": "Varış bildirimleri açıldı",
     "pushDisabled": "Varış bildirimleri kapatıldı",
-    "pushError": "Varış bildirimleri açılamadı. Lütfen tekrar deneyin."
+    "pushError": "Varış bildirimleri açılamadı. Lütfen tekrar deneyin.",
+    "pushBlocked": "Varış bildirimleri engellendi",
+    "pushBlockedHint": "Tekrar açmak için tarayıcının site ayarlarında bildirimlere izin verin."
   },
   "dropOverlay": {
     "title": "Hemen yüklemek için buraya bırakın",

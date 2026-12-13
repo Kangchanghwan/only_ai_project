@@ -710,7 +710,9 @@
     "pushOff": "Kikapcsolás",
     "pushEnabled": "Érkezési értesítések bekapcsolva",
     "pushDisabled": "Érkezési értesítések kikapcsolva",
-    "pushError": "Nem sikerült bekapcsolni az értesítéseket. Próbáld újra."
+    "pushError": "Nem sikerült bekapcsolni az értesítéseket. Próbáld újra.",
+    "pushBlocked": "Érkezési értesítések letiltva",
+    "pushBlockedHint": "Engedélyezd az értesítéseket a böngésző webhelybeállításaiban az újbóli bekapcsoláshoz."
   },
   "dropOverlay": {
     "title": "Ide ejtve azonnal feltöltődik",

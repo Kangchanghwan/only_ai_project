@@ -710,7 +710,9 @@
     "pushOff": "Ausschalten",
     "pushEnabled": "Ankunftsbenachrichtigung aktiviert",
     "pushDisabled": "Ankunftsbenachrichtigung deaktiviert",
-    "pushError": "Ankunftsbenachrichtigung konnte nicht aktiviert werden. Bitte erneut versuchen."
+    "pushError": "Ankunftsbenachrichtigung konnte nicht aktiviert werden. Bitte erneut versuchen.",
+    "pushBlocked": "Ankunftsbenachrichtigungen blockiert",
+    "pushBlockedHint": "Erlaube Benachrichtigungen in den Website-Einstellungen deines Browsers, um sie wieder einzuschalten."
   },
   "dropOverlay": {
     "title": "Hier ablegen, um sofort hochzuladen",

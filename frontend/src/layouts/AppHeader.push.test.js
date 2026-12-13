@@ -59,14 +59,16 @@ describe('AppHeader 더 보기 메뉴의 도착 알림', () => {
     w.unmount()
   })
 
-  it('지원하지 않거나 거부된 브라우저에서는 보이지 않는다', async () => {
+  it('지원하지 않으면 숨기고, 거부된 브라우저에서는 비활성으로 보인다', async () => {
     push.supported.value = false
     let w = await openMenu()
     expect(w.find('[data-testid="header-push-button"]').exists()).toBe(false)
     w.unmount()
     push.supported.value = true; push.permission.value = 'denied'
     w = await openMenu()
-    expect(w.find('[data-testid="header-push-button"]').exists()).toBe(false)
+    const b = w.find('[data-testid="header-push-button"]')
+    expect(b.exists()).toBe(true)
+    expect(b.attributes('disabled')).toBeDefined()
     w.unmount()
   })
 })

@@ -710,7 +710,9 @@
     "pushOff": "关闭",
     "pushEnabled": "已开启到达通知",
     "pushDisabled": "已关闭到达通知",
-    "pushError": "无法开启到达通知，请重试。"
+    "pushError": "无法开启到达通知，请重试。",
+    "pushBlocked": "到达通知已被阻止",
+    "pushBlockedHint": "在浏览器的网站设置中允许通知后即可重新开启。"
   },
   "dropOverlay": {
     "title": "拖到这里即可立即上传",

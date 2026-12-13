@@ -710,7 +710,9 @@
     "pushOff": "Desactivar",
     "pushEnabled": "Avisos de llegada activados",
     "pushDisabled": "Avisos de llegada desactivados",
-    "pushError": "No se pudieron activar los avisos de llegada. Inténtalo de nuevo."
+    "pushError": "No se pudieron activar los avisos de llegada. Inténtalo de nuevo.",
+    "pushBlocked": "Avisos de llegada bloqueados",
+    "pushBlockedHint": "Permite las notificaciones en la configuración del sitio del navegador para volver a activarlos."
   },
   "dropOverlay": {
     "title": "Suelta aquí para subir al instante",

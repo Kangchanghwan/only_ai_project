@@ -710,7 +710,9 @@
     "pushOff": "Spegnere",
     "pushEnabled": "Avvisi di arrivo attivati",
     "pushDisabled": "Gli avvisi di arrivo sono disattivati",
-    "pushError": "Impossibile attivare gli avvisi di arrivo. Per favore riprova."
+    "pushError": "Impossibile attivare gli avvisi di arrivo. Per favore riprova.",
+    "pushBlocked": "Avvisi di arrivo bloccati",
+    "pushBlockedHint": "Consenti le notifiche nelle impostazioni del sito del browser per riattivarli."
   },
   "dropOverlay": {
     "title": "Rilascia qui per caricare subito",

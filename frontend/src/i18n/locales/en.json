@@ -710,7 +710,9 @@
     "pushOff": "Turn off",
     "pushEnabled": "Arrival alerts turned on",
     "pushDisabled": "Arrival alerts turned off",
-    "pushError": "Couldn't turn on arrival alerts. Please try again."
+    "pushError": "Couldn't turn on arrival alerts. Please try again.",
+    "pushBlocked": "Arrival alerts blocked",
+    "pushBlockedHint": "Allow notifications in your browser's site settings to turn them on again."
   },
   "dropOverlay": {
     "title": "Drop here to upload right away",

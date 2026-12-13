@@ -144,8 +144,24 @@ function bindSocket() {
 }
 
 /** 앱 시작 때 한 번: 지원 여부와 저장된 상태를 읽는다 */
+let permissionWatch = false
+/** 브라우저 설정에서 차단을 풀고 돌아오면 버튼이 다시 켜지도록 권한을 다시 읽는다 */
+function watchPermission() {
+  if (permissionWatch || typeof window === 'undefined') return
+  permissionWatch = true
+  const refresh = () => { readPermission() }
+  try { window.addEventListener('focus', refresh) } catch { /* 무시 */ }
+  try { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh() }) } catch { /* 무시 */ }
+  try {
+    navigator.permissions?.query({ name: 'notifications' })
+      .then((st) => { st.onchange = refresh })
+      .catch(() => {})
+  } catch { /* 무시 */ }
+}
+
 async function init() {
   readPermission()
+  watchPermission()
   enabled.value = store(PUSH_STATE_KEY) === 'on' && permission.value === 'granted'
   return isSupported()
 }

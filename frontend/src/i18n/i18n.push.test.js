@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 const locales = import.meta.glob('./locales/*.json', { eager: true })
 
 describe('i18n arrival 도착 알림(푸시) 문구', () => {
-  const keys = ['pushEnable', 'pushOn', 'pushOff', 'pushEnabled', 'pushDisabled', 'pushError']
+  const keys = ['pushEnable', 'pushOn', 'pushOff', 'pushEnabled', 'pushDisabled', 'pushError', 'pushBlocked', 'pushBlockedHint']
   const en = locales['./locales/en.json'].default || locales['./locales/en.json']
 
   it('21개 로케일 모두 arrival 푸시 키가 있고, 영어 원문을 그대로 복사하지 않았다(en 제외)', () => {

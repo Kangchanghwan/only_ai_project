@@ -710,7 +710,9 @@
     "pushOff": "Matikan",
     "pushEnabled": "Notifikasi kedatangan diaktifkan",
     "pushDisabled": "Notifikasi kedatangan dimatikan",
-    "pushError": "Notifikasi tidak dapat diaktifkan. Silakan coba lagi."
+    "pushError": "Notifikasi tidak dapat diaktifkan. Silakan coba lagi.",
+    "pushBlocked": "Notifikasi kedatangan diblokir",
+    "pushBlockedHint": "Izinkan notifikasi di pengaturan situs browser untuk menyalakannya lagi."
   },
   "dropOverlay": {
     "title": "Lepas di sini untuk langsung mengunggah",

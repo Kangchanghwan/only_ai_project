@@ -710,7 +710,9 @@
     "pushOff": "Stäng av",
     "pushEnabled": "Ankomstaviseringar aktiverade",
     "pushDisabled": "Ankomstaviseringar avstängda",
-    "pushError": "Det gick inte att aktivera aviseringarna. Försök igen."
+    "pushError": "Det gick inte att aktivera aviseringarna. Försök igen.",
+    "pushBlocked": "Ankomstaviseringar blockerade",
+    "pushBlockedHint": "Tillåt aviseringar i webbläsarens webbplatsinställningar för att slå på dem igen."
   },
   "dropOverlay": {
     "title": "Släpp här för att ladda upp direkt",

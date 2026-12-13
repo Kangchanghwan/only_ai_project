@@ -710,7 +710,9 @@
     "pushOff": "Wyłącz",
     "pushEnabled": "Włączono powiadomienia o nowych plikach",
     "pushDisabled": "Wyłączono powiadomienia o nowych plikach",
-    "pushError": "Nie udało się włączyć powiadomień. Spróbuj ponownie."
+    "pushError": "Nie udało się włączyć powiadomień. Spróbuj ponownie.",
+    "pushBlocked": "Powiadomienia o odbiorze zablokowane",
+    "pushBlockedHint": "Zezwól na powiadomienia w ustawieniach witryny w przeglądarce, aby je ponownie włączyć."
   },
   "dropOverlay": {
     "title": "Upuść tutaj, aby od razu wysłać",
