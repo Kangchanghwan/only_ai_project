@@ -111,6 +111,8 @@ const items = computed(() => {
 })
 /** 폴더 파일은 경로별 테두리 묶음으로. 폴더 데이터가 없으면 items 그대로 */
 const renderItems = computed(() => groupFolderItems(items.value))
+/** 이 개수를 넘는 긴 목록은 화면 밖 항목의 그리기를 브라우저에 맡긴다(content-visibility). 항목 DOM·선택·드래그는 그대로다 */
+const LONG_LIST_MIN = 30
 const hasItems = computed(() => props.files.length > 0 || props.texts.length > 0)
 /** 로딩 자리 표시 줄 수: 지난번 목록을 기억하면 그만큼(비어 있었으면 0), 모르면 두 줄 */
 const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : 2))
@@ -256,7 +258,7 @@ onUnmounted(() => {
     </div>
 
     <!-- 한 목록: 파일과 텍스트를 시간순(최신 먼저)으로 (로딩 중이 아닐 때) -->
-    <div v-else class="flex flex-col gap-2" :class="{ 'mt-0 sm:mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign' }" data-testid="unified-list">
+    <div v-else class="flex flex-col gap-2" :class="{ 'mt-0 sm:mt-4': hasItems || folderTopState === 'pending' || folderTopState === 'scanning' || folderTopState === 'foreign', 'gallery-long': renderItems.length > LONG_LIST_MIN }" data-testid="unified-list">
       <!-- 모바일: 선택 모드면 하단 내비 자리의 선택 바, 아니면 입력줄 바로 위 얇은 줄(셸이 자리를 준다) -->
       <Teleport v-if="mobile && injectedSel && mSel.barEl.value && selecting" :to="mSel.barEl.value">
         <SelectionBar :count="selectedTotal" :download-count="selectedCount" :all-selected="everythingSelected" :total="selectableTotal" :clear-total="files.filter((f) => !f.locked).length" :can-clear-all="!isPrivate" @clear-all="$emit('clear-storage')" @exit="exitSelection" @toggle-all="toggleSelectEverything" @download="downloadSelectedMobile" @delete="onSelectedDelete" />
@@ -389,6 +391,11 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* 긴 목록: 스무 번째 항목부터 화면 밖이면 배치·그리기를 건너뛴다. 한 번 그린 항목은 그 높이를 기억한다(auto) */
+.gallery-long > :nth-child(n + 21) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
 /* 새 항목이 맨 위에 들어오면 기존 줄은 transform만으로 미끄러져 내려가고(FLIP, 200ms), 새 줄은 투명도로 나타난다 */
 .card-land-enter-active {
   transition: opacity 200ms ease-out, transform 200ms ease-out;
