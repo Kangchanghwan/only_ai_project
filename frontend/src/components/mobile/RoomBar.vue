@@ -65,7 +65,7 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       <span id="room-devices-count" class="sr-only">{{ t('mobile.devicesCountDesc', { n: total }) }}</span>
       <span class="relative inline-flex justify-end w-[104px]" data-testid="room-bar-avatar-slot">
         <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
-        <span class="absolute -top-1.5 -right-1.5 z-10 inline-flex items-center justify-center w-4 h-4 rounded-full bg-ink text-white text-[10px] font-bold leading-none tabular-nums" aria-hidden="true" data-testid="room-bar-count-badge">{{ total }}</span>
+        <span class="absolute -top-1.5 -right-1.5 z-10 inline-flex items-center justify-center w-4 h-4 rounded-full bg-ink text-on-ink text-[10px] font-bold leading-none tabular-nums" aria-hidden="true" data-testid="room-bar-count-badge">{{ total }}</span>
       </span>
       <ChevronIcon class="text-ink" dir="right" :size="18" />
     </button>
