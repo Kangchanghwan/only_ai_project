@@ -6,7 +6,7 @@
  */
 import { ref, watch, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
-import QRCode from 'qrcode'
+import QRCode from '../../utils/lazyQrcode'
 import { useAppStore } from '../../stores/app'
 
 const { t } = useI18n()

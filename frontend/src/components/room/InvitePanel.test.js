@@ -65,10 +65,10 @@ describe('InvitePanel 같은 네트워크 모양', () => {
     expect(w.get('[data-testid="invite-panel"]').classes()).not.toContain('bg-primary/10')
     expect(w.get('[data-testid="invite-panel-copy"]').classes()).toContain('text-primary')
     expect(w.get('[data-testid="invite-panel-hint"]').text()).toBe('폰 카메라')
+    await vi.waitFor(() => expect(w.find('[data-testid="invite-panel-qr"]').exists()).toBe(true))
     const first = w.get('[data-testid="invite-panel-qr"]').attributes('src')
     await w.setProps({ legacyUrl: 'https://a.example/?qr=2' })
-    await flushPromises()
-    expect(w.get('[data-testid="invite-panel-qr"]').attributes('src')).not.toBe(first)
+    await vi.waitFor(() => expect(w.get('[data-testid="invite-panel-qr"]').attributes('src')).not.toBe(first))
   })
 })
 
@@ -134,5 +134,13 @@ describe('같은 네트워크·전체 공유 (PC)', () => {
   it('B: 방(비공개) 화면에는 이 버튼이 없다', () => {
     const w = mountG()
     expect(w.find('[data-testid="scope-open-phone"]').exists()).toBe(false)
+  })
+})
+
+describe('InvitePanel 정적 import 없음 (초기 번들)', () => {
+  it('qrcode 를 직접 정적으로 불러오지 않고 lazyQrcode 를 쓴다', async () => {
+    const src = (await import('./InvitePanel.vue?raw')).default
+    expect(src).not.toMatch(/from 'qrcode'/)
+    expect(src).toMatch(/lazyQrcode/)
   })
 })
