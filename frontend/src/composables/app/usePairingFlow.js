@@ -1,5 +1,5 @@
 // App.vue 에서 옮겨 온 "usePairingFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { privateRoomIdOfScope, scopeForPrivateRoom } from '../room/useShareScope'
 import { usePairFlow } from '../devices/usePairFlow'
 import { trackEvent } from '../../utils/analytics'
@@ -20,6 +20,21 @@ export function usePairingFlow(ctx) {
     // 아직 입장권으로 다시 들어가지 못한 방('connecting')은 토큰이 없어 조회하지 않는다
     ...ctx.privateRooms.rooms.filter((r) => r.status !== 'connecting').map((r) => r.roomId)
   ])
+
+  /**
+   * 시작·재접속 때 목록(REST)을 받을 방: 지금 보고 있는 방 하나. 다른 방은 그 방으로 옮겨 갈 때 받는다(ensureRoomLoaded).
+   * 방 목록의 새 글 표시·배지·도착 알림은 목록이 아니라 소켓 메시지(socketBridge → unread 저장소)와 텍스트 보관함에 기대므로 영향이 없다.
+   */
+  const listRoomIds = computed(() => {
+    const id = ctx.roomManager.roomIdForScope(ctx.shareScope.scope.value)
+    if (!id) return []
+    const priv = ctx.privateRooms.rooms.find((r) => r.roomId === id)
+    return priv && priv.status === 'connecting' ? [] : [id]
+  })
+  // 방(탭)을 옮기면 그 방 목록을 아직 안 받았을 때만 받는다
+  watch(() => listRoomIds.value[0], (id) => {
+    if (id) Promise.resolve(ctx.fileManager.ensureRoomLoaded?.(id, { limit: FILE_PAGE_SIZE })).catch(() => {})
+  })
 
   /** 메시지의 roomId가 내가 들어간 방(ip, global, 내 비공개 방)인지 */
   const isMyRoom = (roomId) =>
@@ -57,7 +72,7 @@ export function usePairingFlow(ctx) {
     onRoomReady: async (roomId) => {
       // 새 방 탭으로 자동 이동하고, 그 방의 파일 목록을 불러온다
       ctx.shareScope.setScope(scopeForPrivateRoom(roomId))
-      await ctx.fileManager.loadFilesFromRooms(allRoomIds.value, { limit: FILE_PAGE_SIZE })
+      await ctx.fileManager.loadFilesFromRooms(listRoomIds.value, { limit: FILE_PAGE_SIZE })
     }
   })
   // 받은 요청 시트: 요청 + (내가 수락해서 상대 확인을 기다리는 동안 같은 시트의 대기 문구). 옛 흐름의 그림 확인 시트가 뜨면 숨긴다
@@ -78,6 +93,7 @@ export function usePairingFlow(ctx) {
   Object.assign(ctx, {
     FILE_PAGE_SIZE,
     allRoomIds,
+    listRoomIds,
     isMyRoom,
     publishTargetForScope,
     publishTargetForRoom,

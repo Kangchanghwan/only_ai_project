@@ -94,7 +94,8 @@ describe('App 1:1 방 다시 입장 (30일 유지)', () => {
     expect(rooms[0].peer.socketId).toBe('peerNew')
     expect((await store.load()).map((r) => [r.roomId, r.ticket])).toEqual([['prv-1', 'T1-new']])
     const ids = loadFiles.mock.calls.at(-1)[0]
-    expect(ids).toContain('prv-1'); expect(ids).not.toContain('prv-2')
+    // 지금 보는 방(ip)만 목록을 받는다. 입장한 1:1 방(prv-1)은 그 방으로 옮겨 갈 때 받는다
+    expect(ids).toEqual(['I']); expect(ids).not.toContain('prv-2')
     expect(track).toHaveBeenCalledWith('pair_rejoin', { count: 1 })
   })
 
