@@ -71,10 +71,21 @@
       } catch (e) {}
       if (csInternal) window['ga-disable-G-GT656L9026'] = true;
       if (location.hostname === 'www.clipboardapp.org' && !csInternal) {
-        var gaScript = document.createElement('script');
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-GT656L9026';
-        document.head.appendChild(gaScript);
+        // gtag/js 내려받기만 첫 화면이 그려진 뒤로 미룬다(window load 이후 한가할 때, 최대 3초). dataLayer 스텁·config는 그대로라 먼저 쌓인 이벤트는 로드 뒤 처리된다
+        var csLoadGa = function () {
+          if (window.__csGaLoaded) return;
+          window.__csGaLoaded = true;
+          var gaScript = document.createElement('script');
+          gaScript.async = true;
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-GT656L9026';
+          document.head.appendChild(gaScript);
+        };
+        var csScheduleGa = function () {
+          if (window.requestIdleCallback) window.requestIdleCallback(csLoadGa, { timeout: 3000 });
+          else setTimeout(csLoadGa, 1000);
+        };
+        if (document.readyState === 'complete') csScheduleGa();
+        else window.addEventListener('load', csScheduleGa);
         gtag('js', new Date());
         // 앱이 시작하면서 주소의 쿼리(utm_*)를 지우므로, gtag.js가 늦게 떠도 출처가 남도록 첫 주소를 직접 넘긴다
         gtag('config', 'G-GT656L9026', { page_location: location.href });
