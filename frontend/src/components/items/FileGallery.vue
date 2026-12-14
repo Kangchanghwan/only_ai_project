@@ -114,8 +114,8 @@ const renderItems = computed(() => groupFolderItems(items.value))
 /** 이 개수를 넘는 긴 목록은 화면 밖 항목의 그리기를 브라우저에 맡긴다(content-visibility). 항목 DOM·선택·드래그는 그대로다 */
 const LONG_LIST_MIN = 30
 const hasItems = computed(() => props.files.length > 0 || props.texts.length > 0)
-/** 로딩 자리 표시 줄 수: 지난번 목록을 기억하면 그만큼(비어 있었으면 0), 모르면 두 줄 */
-const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : 2))
+/** 로딩 자리 표시 줄 수: 지난번 목록을 기억하면 그만큼(비어 있었으면 0), 모르면 PC는 두 줄. 모바일 첫 방문은 0줄(빈 방 최종 배치와 같게: 목록이 비면 줄이 사라지며 아래가 움직이던 CLS) */
+const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : (props.mobile ? 0 : 2)))
 
 /** 화면에 그려지는 순서의 통합 키(파일·텍스트 섞임, 폴더 묶음 안 파일 포함): Shift 범위 선택 기준 */
 const displayOrder = () => renderItems.value.flatMap((it) => (it.kind === 'folder-frame' ? it.items.map((x) => 'file:' + fileKey(x.file)) : [it.key]))

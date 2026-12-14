@@ -21,3 +21,19 @@ describe('FileGallery 긴 목록 (content-visibility)', () => {
     w.unmount()
   })
 })
+
+describe('FileGallery 로딩 자리 표시 줄 (모바일 첫 방문)', () => {
+  const load = (props) => mount(FileGallery, { props: { files: [], texts: [], roomId: 'r', isLoading: true, ...props }, global: { plugins: [i18n] }, attachTo: document.body })
+  it('모바일 + 기억 없음: 0줄', () => {
+    const w = load({ mobile: true })
+    expect(w.findAll('[data-testid="list-loading-row"]')).toHaveLength(0)
+    w.unmount()
+  })
+  it('모바일 + 기억 2줄: 2줄, PC + 기억 없음: 2줄(그대로)', () => {
+    const a = load({ mobile: true, loadingHint: { rows: 2, hasTexts: false } })
+    expect(a.findAll('[data-testid="list-loading-row"]')).toHaveLength(2)
+    const b = load({})
+    expect(b.findAll('[data-testid="list-loading-row"]')).toHaveLength(2)
+    a.unmount(); b.unmount()
+  })
+})

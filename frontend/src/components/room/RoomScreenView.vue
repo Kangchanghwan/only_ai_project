@@ -360,6 +360,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
     :item-count="files.length + texts.length"
     :show-empty="files.length === 0 && texts.length === 0 && !listLoading && !peerLeft"
     :empty-pending="mobileEmptyPending"
+    :expect-others="receiverHint != null"
     :prefill-text="prefillText"
     :storage-mode="textStorageMode"
     @select="mobileSelect"

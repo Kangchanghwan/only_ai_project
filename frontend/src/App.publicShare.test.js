@@ -89,6 +89,7 @@ describe('App 공개 전송 확인 / 붙여넣기 가드', () => {
     await flush()
     room(w).vm.$emit('select-scope', 'ip') // 대기 중 탭 전환
     await flush()
+    await vi.waitFor(() => expect(document.querySelector('[data-testid="public-confirm-accept"]')).not.toBeNull())
     document.querySelector('[data-testid="public-confirm-accept"]').click()
     expect(await result).toBe(true)
     expect(publish).toHaveBeenCalledTimes(1)

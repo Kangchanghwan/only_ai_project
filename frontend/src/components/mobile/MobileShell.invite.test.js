@@ -147,3 +147,15 @@ describe('MobileShell 사용법 창 지연 마운트', () => {
     w.unmount()
   })
 })
+
+describe('모바일 초대 카드: 명단 전 기대 기기', () => {
+  it('expectOthers 면 카드·자리를 그리지 않고, 해제되면 카드가 나온다', async () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: true, expectOthers: true })
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
+    await w.setProps({ expectOthers: false })
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(true)
+    const p = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: true, expectOthers: true })
+    expect(p.find('[data-testid="invite-card-slot"]').exists()).toBe(false)
+    w.unmount(); p.unmount()
+  })
+})

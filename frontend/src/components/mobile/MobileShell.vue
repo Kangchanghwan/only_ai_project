@@ -46,6 +46,8 @@ const props = defineProps({
   showEmpty: { type: Boolean, default: false },
   /** 처음 목록을 받는 중(지난번 배치 기억 없음): 빈 방과 같은 자리(입력 카드·초대 카드 자리)를 미리 잡아 로딩 뒤 화면이 움직이지 않게 한다. 빈 방 문구·초대 카드는 보이지 않는다 */
   emptyPending: { type: Boolean, default: false },
+  /** 기기 명단이 오기 전인데 지난번에 다른 기기가 있었다: 곧 사라질 초대 카드를 먼저 그리지 않는다(카드가 사라지며 아래가 움직이는 CLS) */
+  expectOthers: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' },
@@ -65,8 +67,8 @@ const showInviteChip = computed(() => inviteEnabled.value && alone.value)
 // 그룹 방은 방 띠에 초대 입구가 있어 카드를 띄우지 않는다(사용자 결정)
 const emptyLayout = computed(() => props.showEmpty || props.emptyPending)
 /** 로딩 중에는 초대 카드 자리만 비워 둔다 */
-const reserveInviteSlot = computed(() => props.emptyPending && !props.showEmpty && showInviteChip.value && props.inviteMode !== 'group')
-const showInviteCard = computed(() => showInviteChip.value && props.showEmpty && props.inviteMode !== 'group')
+const reserveInviteSlot = computed(() => props.emptyPending && !props.showEmpty && !props.expectOthers && showInviteChip.value && props.inviteMode !== 'group')
+const showInviteCard = computed(() => showInviteChip.value && !props.expectOthers && props.showEmpty && props.inviteMode !== 'group')
 const otherNetworkTotal = computed(() => props.otherNetwork.length + props.otherMore)
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
 // 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다
