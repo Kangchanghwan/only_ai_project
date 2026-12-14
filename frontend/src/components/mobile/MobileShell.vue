@@ -3,7 +3,7 @@
  * 모바일(<640px) 앱형 셸. 상태·이벤트는 RoomScreen이 소유하고, 여기는 탭/시트/키보드 상태만 갖는다.
  * 피드(받은·보낸 항목)는 feed 슬롯, 도움말 안의 소개·푸터는 help 슬롯으로 받는다.
  */
-import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, provide, toRefs } from 'vue'
+import { ref, computed, watch, defineAsyncComponent, nextTick, onMounted, onBeforeUnmount, provide, toRefs } from 'vue'
 import { useRoomViewStore } from '../../stores/roomView'
 import { useUnreadStore } from '../../stores/unread'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
@@ -17,7 +17,9 @@ import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import EmptyState from './EmptyState.vue'
 import RoomsTab from './RoomsTab.vue'
 import SettingsTab from './SettingsTab.vue'
-import HelpModal from '../sheets/HelpModal.vue'
+import { shouldMountHelpEagerly } from '../../utils/helpMount'
+// 사용법 창은 처음 열 때 불러온다(초기 번들 제외). 검색 로봇은 소개·FAQ가 DOM에 있어야 하므로 바로 마운트한다
+const HelpModal = defineAsyncComponent(() => import('../sheets/HelpModal.vue'))
 
 const { t } = useI18n()
 // 연결·기기·방 상태는 props 대신 방 화면 저장소에서 읽는다 (RoomScreen 컨테이너가 채운다)
@@ -93,6 +95,8 @@ provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl })
 const devicesOpen = ref(false)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
+const helpMounted = ref(shouldMountHelpEagerly())
+watch(helpOpen, (open) => { if (open) helpMounted.value = true }, { flush: 'sync' })
 const keyboardOpen = ref(false)
 // iOS Safari 등 interactive-widget을 모르는 브라우저: 키보드가 열려도 레이아웃 뷰포트는 그대로라 브라우저가 화면을 밀어 올린다.
 // 그때는 보이는 높이(visualViewport)로 셸 높이를 줄이고 창 스크롤을 0으로 되돌려, 머리글은 위에 두고 입력줄은 키보드 바로 위에 둔다.
@@ -273,7 +277,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <!-- 연결된 기기 창 -->
     <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" :reroll-available-at="rerollAvailableAt" :can-invite="inviteMode !== 'none'" :other-network="otherNetwork" :other-more="otherMore" :other-mode="inviteMode === 'group' ? 'group' : 'pair'" :other-room-id="inviteMode === 'group' ? otherRoomId : ''" @reroll="emit('reroll')" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
 
-    <HelpModal mobile :is-open="helpOpen" @close="helpOpen = false">
+    <HelpModal v-if="helpMounted" mobile :is-open="helpOpen" @close="helpOpen = false">
       <slot name="help" />
     </HelpModal>
   </div>

@@ -4,6 +4,9 @@ import { nextTick } from 'vue'
 import RoomScreen from '../room/RoomScreenView.vue'
 import { mountRoomView } from '../../test/mountRoomView'
 import i18n from '../../i18n/index.js'
+import '../sheets/HelpModal.vue' // 지연 불러오기(defineAsyncComponent)가 테스트에서 바로 풀리도록 미리 불러 둔다
+// 이 테스트는 소개·FAQ가 도움말 창 DOM에 있는지(검색 로봇 기준)를 본다: 로봇처럼 바로 마운트한다
+vi.mock('../../utils/helpMount', () => ({ shouldMountHelpEagerly: () => true }))
 
 const stubs = {
   AppFooter: true, LandingContent: { template: '<h2 data-testid="landing-content">PC와 스마트폰 사이</h2>' },
@@ -16,7 +19,7 @@ describe('모바일 빈 피드', () => {
   it('빈 상태 안내·두 버튼을 보이고, 소개(landing)는 피드 밖 도움말 창 DOM에 남는다', async () => {
     vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
     const w = mountRoomView(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
-    await nextTick(); await nextTick()
+    await nextTick(); await nextTick(); await new Promise((r) => setTimeout(r, 60))
     expect(document.querySelector('[data-testid="mobile-shell"]')).not.toBeNull()
     const empty = document.querySelector('[data-testid="mobile-empty"]')
     expect(empty).not.toBeNull()
@@ -42,7 +45,7 @@ describe('모바일 항목이 있으면', () => {
   it('빈 화면 대신 하단 Composer가 보인다', async () => {
     vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
     const w = mountRoomView(RoomScreen, { props: { ...base, files: [{ id: 'a' }] }, global: { plugins: [i18n], stubs }, attachTo: document.body })
-    await nextTick(); await nextTick()
+    await nextTick(); await nextTick(); await new Promise((r) => setTimeout(r, 60))
     expect(document.querySelector('[data-testid="mobile-empty"]')).toBeNull()
     expect(document.querySelector('[data-testid="mobile-composer"]').style.display).not.toBe('none')
     w.unmount()
@@ -50,7 +53,7 @@ describe('모바일 항목이 있으면', () => {
   it('빈 화면에서 보내면 share-text가 올라가고 TextShareBox가 입력을 비운다', async () => {
     vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
     const w = mountRoomView(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
-    await nextTick(); await nextTick()
+    await nextTick(); await nextTick(); await new Promise((r) => setTimeout(r, 60))
     const box = document.querySelector('[data-testid="mobile-empty"] [data-testid="text-input"]')
     box.value = '안녕'; box.dispatchEvent(new Event('input'))
     await nextTick()
@@ -69,7 +72,7 @@ describe('모바일 빈 화면 배치', () => {
   it('내용은 위쪽 정렬(가운데 정렬 아님), 브랜드 줄은 아래에 고정', async () => {
     vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
     const w = mountRoomView(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
-    await nextTick(); await nextTick()
+    await nextTick(); await nextTick(); await new Promise((r) => setTimeout(r, 60))
     const top = document.querySelector('[data-testid="mobile-empty"] > div')
     expect(top.classList.contains('justify-start')).toBe(true)
     expect(top.classList.contains('justify-center')).toBe(false)
@@ -84,7 +87,7 @@ describe('모바일 빈 화면 입력 카드: Enter 전송·보내기 라벨', (
   const setup = async () => {
     vi.stubGlobal('matchMedia', (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }))
     const w = mountRoomView(RoomScreen, { props: base, global: { plugins: [i18n], stubs }, attachTo: document.body })
-    await nextTick(); await nextTick()
+    await nextTick(); await nextTick(); await new Promise((r) => setTimeout(r, 60))
     const box = document.querySelector('[data-testid="mobile-empty"] [data-testid="text-input"]')
     box.value = '안녕'; box.dispatchEvent(new Event('input')); await nextTick()
     return { w, box }

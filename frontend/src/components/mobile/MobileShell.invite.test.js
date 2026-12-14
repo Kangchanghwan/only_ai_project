@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import i18n from '../../i18n/index.js'
@@ -6,6 +6,7 @@ import MobileShell from './MobileShell.vue'
 import RoomBar from './RoomBar.vue'
 import PhoneConnectSheet from '../sheets/PhoneConnectSheet.vue'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
+import '../sheets/HelpModal.vue' // 지연 불러오기(defineAsyncComponent)가 테스트에서 바로 풀리도록 미리 불러 둔다
 
 const dev = (n) => ({ socketId: `s${n}`, identity: { adj: 0, animal: n, suffix: 1 }, deviceLabel: 'mac', browser: 'Chrome' })
 const pairCtx = { states: ref({}), invite: () => {}, cancel: () => {}, confirm: () => {}, incoming: ref(null), open: () => {} }
@@ -130,6 +131,17 @@ describe('모바일 첫 로딩 자리 확보 (CLS)', () => {
   it('emptyPending 이 아니면(항목 있는 방) 예전처럼 입력줄이 아래에 있다', () => {
     const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: false })
     expect(w.find('[data-testid="mobile-empty"]').exists()).toBe(false)
+    w.unmount()
+  })
+})
+
+describe('MobileShell 사용법 창 지연 마운트', () => {
+  it('처음 열 때까지 HelpModal 을 마운트하지 않고, 열면 불러와 보인다', async () => {
+    const { flushPromises } = await import('@vue/test-utils')
+    const w = mk({})
+    expect(document.querySelector('[data-testid="help-modal"]')).toBeNull()
+    w.findComponent({ name: 'SettingsTab' }).vm.$emit('open-help')
+    await vi.waitFor(() => expect(document.querySelector('[data-testid="help-modal"]')).not.toBeNull())
     w.unmount()
   })
 })

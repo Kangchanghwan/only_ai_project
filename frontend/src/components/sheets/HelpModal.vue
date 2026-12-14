@@ -41,7 +41,7 @@ watch(() => props.isOpen, async (open) => {
     previousFocus = null
     if (el.isConnected) el.focus()
   }
-})
+}, { immediate: true }) // 처음 열 때 늦게 불러와 마운트되는 경우에도 포커스를 옮긴다
 
 const waysHref = computed(() => (locale?.value === 'ko' ? '/ways.html' : '/en/ways.html'))
 
