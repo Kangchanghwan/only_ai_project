@@ -76,6 +76,8 @@ export function useFolderShare(deps = {}) {
   /** 백엔드가 알려 준 기능 목록 ('folder-share-private' 이 있어야 그룹·1:1 방에서 쓴다) */
   const features = ref([])
   const fetchFeatures = deps.fetchFeatures || (async () => {
+    // 첫 화면 목록 요청과 연결을 두고 다투지 않도록 잠깐 뒤에 확인한다
+    await new Promise((resolve) => setTimeout(resolve, 1000))
     const base = import.meta.env?.VITE_API_URL || 'http://localhost:3001'
     const res = await fetch(`${base}/health`)
     const body = await res.json()

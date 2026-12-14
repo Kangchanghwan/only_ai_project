@@ -73,7 +73,6 @@ export function useConnection(ctx) {
   let hasConnectedOnce = false
   async function connectToRoom() {
     ctx.isConnecting.value = true
-    await new Promise((resolve) => setTimeout(resolve, 245))
     try {
       // 기존 연결 및 리스너 정리
       if (ctx.socket.isConnected.value) {
