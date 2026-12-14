@@ -31,7 +31,7 @@ describe('모바일 빈 화면 입력 카드', () => {
     expect(btn.querySelector('[data-testid="icon-chevron"]').getAttribute('data-dir')).toBe('right')
     expect(btn.textContent).toContain('파일당')
     btn.click(); await nextTick()
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).not.toBeNull())
     w.unmount()
   })
   it('데스크톱 키보드 안내(Ctrl+V / Ctrl+Enter)가 없다', async () => {

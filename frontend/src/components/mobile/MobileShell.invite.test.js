@@ -140,6 +140,8 @@ describe('MobileShell 사용법 창 지연 마운트', () => {
     const { flushPromises } = await import('@vue/test-utils')
     const w = mk({})
     expect(document.querySelector('[data-testid="help-modal"]')).toBeNull()
+    await w.get('[data-testid="nav-settings"]').trigger('click')
+    await vi.waitFor(() => expect(w.findComponent({ name: 'SettingsTab' }).exists()).toBe(true))
     w.findComponent({ name: 'SettingsTab' }).vm.$emit('open-help')
     await vi.waitFor(() => expect(document.querySelector('[data-testid="help-modal"]')).not.toBeNull())
     w.unmount()

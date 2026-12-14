@@ -1,11 +1,12 @@
 <script setup>
 import { useDialogFocus } from '../../composables/ui/useDialogFocus'
 import { useFileRow } from '../../composables/items/useFileRow'
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatFileSize, getFileType, formatUploadTime } from '../../utils/fileUtils'
 import { r2Service } from '../../services/r2Service'
-import FileQRCodeModal from '../sheets/FileQRCodeModal.vue'
+const FileQRCodeModal = defineAsyncComponent(() => import('../sheets/FileQRCodeModal.vue'))
+import { useShownOnce } from '../../composables/ui/useShownOnce'
 import SenderLabel from '../devices/SenderLabel.vue'
 import FileTypeIcon from '../icons/FileTypeIcon.vue'
 import { trackEvent } from '../../utils/analytics'
@@ -200,6 +201,7 @@ async function handleShare(event) {
     }
   }
 }
+const qrModalShown = useShownOnce(() => isQRModalOpen.value) // 처음 열 때 QR 모달 코드를 불러온다
 </script>
 
 <template>
@@ -304,7 +306,7 @@ async function handleShare(event) {
     </div>
 
     <Teleport to="body">
-      <FileQRCodeModal :file="file" :is-open="isQRModalOpen" @close="closeQRModal" />
+      <FileQRCodeModal v-if="qrModalShown" :file="file" :is-open="isQRModalOpen" @close="closeQRModal" />
     </Teleport>
 
     <Teleport to="body">

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, provide, toRefs, watch, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, defineAsyncComponent, provide, toRefs, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import AppHeader from '../../layouts/AppHeader.vue'
@@ -15,10 +15,11 @@ import { SENDER_CONTEXT_KEY } from '../../utils/senderContext'
 import LandingContent from '../../layouts/LandingContent.vue'
 import { roomDisplayName } from '../../utils/roomDisplayName'
 import PrivateRoomStrip from './PrivateRoomStrip.vue'
-import MyRoomsModal from '../sheets/MyRoomsModal.vue'
+const MyRoomsModal = defineAsyncComponent(() => import('../sheets/MyRoomsModal.vue'))
+import { useShownOnce } from '../../composables/ui/useShownOnce'
 import InvitePanel from './InvitePanel.vue'
 import { EMPTY_STATE_QR_URL } from '../../utils/emptyState'
-import PhoneConnectSheet from '../sheets/PhoneConnectSheet.vue'
+const PhoneConnectSheet = defineAsyncComponent(() => import('../sheets/PhoneConnectSheet.vue'))
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
 import { useRoomViewStore } from '../../stores/roomView'
 import { useRoomSwitcher } from '../../composables/room/useRoomSwitcher'
@@ -335,6 +336,9 @@ function mobileInviteQr() {
   if (currentRoom.value && isGroupRoom.value) emit('group-invite', currentRoom.value.roomId)
   else openPhoneSheet()
 }
+// 시트는 처음 열 때 코드를 불러와 마운트한다(첫 화면 번들 제외)
+const phoneSheetShown = useShownOnce(() => phoneSheetOpen.value)
+const roomListShown = useShownOnce(() => roomListOpen.value)
 </script>
 
 <template>
@@ -419,7 +423,7 @@ function mobileInviteQr() {
       </FileGallery>
       <!-- 목록이 비면 소개·FAQ를 메인 화면에 둔다(검색엔진용 DOM 유지). 아니면 설정 > 사용법 안에 있다 -->
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
-      <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" :other-network="phoneOtherNetwork" :other-more="otherNetworkMore" @close="phoneSheetOpen = false" />
+      <PhoneConnectSheet v-if="phoneSheetShown" :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" :other-network="phoneOtherNetwork" :other-more="otherNetworkMore" @close="phoneSheetOpen = false" />
     </template>
     <template #empty="{ openHelp }">
       <TextShareBox
@@ -531,6 +535,7 @@ function mobileInviteQr() {
         @invite="$emit('group-invite', $event)"
       />
       <MyRoomsModal
+        v-if="roomListShown"
         :open="roomListOpen"
         :rooms="roomRows"
         @close="roomListOpen = false"
@@ -538,7 +543,7 @@ function mobileInviteQr() {
         @enter-code="roomListOpen = false; $emit('code-enter')"
       />
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
-      <PhoneConnectSheet :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" :other-network="phoneOtherNetwork" :other-more="otherNetworkMore" @close="phoneSheetOpen = false" />
+      <PhoneConnectSheet v-if="phoneSheetShown" :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" :other-network="phoneOtherNetwork" :other-more="otherNetworkMore" @close="phoneSheetOpen = false" />
 
       <div class="workspace">
         <main class="ws-main sm:bg-surface sm:rounded-none p-0 sm:p-6 sm:border sm:border-border min-w-0">

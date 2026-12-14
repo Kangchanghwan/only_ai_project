@@ -11,6 +11,7 @@
 import { watch } from 'vue'
 import { trackEvent } from '../utils/analytics'
 import { mbpsBucket } from '../utils/mbpsBucket'
+import { isMobileUa } from '../utils/mobileUa'
 
 const ICE_SERVERS = [
   { urls: 'stun:stun.cloudflare.com:3478' },
@@ -66,9 +67,7 @@ export function classifyCandidateTypes(localType, remoteType) {
   return 'direct_lan' // host/prflx 조합
 }
 
-export function isMobileUa(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
-  return /iPhone|iPad|iPod|Android|Mobi/i.test(ua || '')
-}
+export { isMobileUa }
 
 /** getStats() 결과에서 선택된 candidate pair의 local/remote candidateType 추출 */
 export async function readSelectedPairTypes(pc) {

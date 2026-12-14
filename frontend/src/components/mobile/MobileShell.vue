@@ -15,8 +15,9 @@ import DevicesSheet from './DevicesSheet.vue'
 import InviteCard from './InviteCard.vue'
 import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import EmptyState from './EmptyState.vue'
-import RoomsTab from './RoomsTab.vue'
-import SettingsTab from './SettingsTab.vue'
+const RoomsTab = defineAsyncComponent(() => import('./RoomsTab.vue'))
+const SettingsTab = defineAsyncComponent(() => import('./SettingsTab.vue'))
+import { useShownOnce } from '../../composables/ui/useShownOnce'
 import { shouldMountHelpEagerly } from '../../utils/helpMount'
 // 사용법 창은 처음 열 때 불러온다(초기 번들 제외). 검색 로봇은 소개·FAQ가 DOM에 있어야 하므로 바로 마운트한다
 const HelpModal = defineAsyncComponent(() => import('../sheets/HelpModal.vue'))
@@ -95,6 +96,9 @@ provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl })
 const devicesOpen = ref(false)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
+// 탭·시트는 처음 보일 때 코드를 불러와 마운트하고(첫 화면 번들 제외), 그 뒤에는 유지한다(v-show 탭 상태·닫힘 애니메이션)
+const roomsShown = useShownOnce(() => tab.value === 'rooms')
+const settingsShown = useShownOnce(() => tab.value === 'settings')
 const helpMounted = ref(shouldMountHelpEagerly())
 watch(helpOpen, (open) => { if (open) helpMounted.value = true }, { flush: 'sync' })
 const keyboardOpen = ref(false)
@@ -246,6 +250,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
 
     <section v-show="tab === 'rooms'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-rooms">
       <RoomsTab
+        v-if="roomsShown"
         :rows="roomRows"
         :scope="scope"
         :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers"
@@ -258,7 +263,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     </section>
 
     <section v-show="tab === 'settings'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-settings">
-      <SettingsTab :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
+      <SettingsTab v-if="settingsShown" :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
     </section>
 
     <BottomNav :tab="tab" :share-badge="tab === 'share' ? 0 : shareUnread" :item-count="itemCount" :rooms-dot="tab !== 'rooms' && otherRoomsUnread" :my-identity="myIdentity" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />

@@ -5,7 +5,6 @@ import { useArrivalBadge } from '../ui/useArrivalBadge'
 import { useUnreadStore } from '../../stores/unread'
 import { useNextTimeHint, pickPairTarget } from '../devices/useNextTimeHint'
 import { socketService } from '../../services/socketService'
-import { startP2pProbe } from '../../services/p2pProbe'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
 import { subscribeReconnected, subscribeIpRoomChanged } from '../../services/socketBridge'
@@ -108,7 +107,8 @@ export function useConnection(ctx) {
       ctx.setupSocketListeners()
 
       // P2P 연결 사전 점검 (화면 변화 없음, 실패해도 무영향, 내부에서 예외를 모두 처리)
-      startP2pProbe(socketService)
+      // (무거운 모듈이라 시작 번들에 넣지 않고 연결된 뒤에 불러온다)
+      import('../../services/p2pProbe').then((m) => m.startP2pProbe(socketService)).catch(() => {})
     } catch (error) {
       console.error('[App] 연결 실패:', error)
       reportError('connect', error)

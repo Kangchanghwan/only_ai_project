@@ -7,7 +7,9 @@
  */
 import { ref } from 'vue'
 import { planDownload, zipEntryNames, zipFileName } from '../../utils/downloadPlan.js'
-import { downloadZip as defaultDownloadZip, zipInMemory as defaultZipInMemory } from '../../services/zipDownloader.js'
+// ZIP 묶기 코드는 처음 쓸 때 불러온다(시작 번들 제외)
+const defaultDownloadZip = (...a) => import('../../services/zipDownloader.js').then((m) => m.downloadZip(...a))
+const defaultZipInMemory = (...a) => import('../../services/zipDownloader.js').then((m) => m.zipInMemory(...a))
 
 /**
  * @param {object} deps

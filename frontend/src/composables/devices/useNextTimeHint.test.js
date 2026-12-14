@@ -12,7 +12,7 @@ const pwa = vi.hoisted(() => ({
 const mobile = vi.hoisted(() => ({ value: false }))
 
 vi.mock('../../utils/analytics', () => ({ trackEvent: track }))
-vi.mock('../../services/p2pProbe', () => ({ isMobileUa: () => mobile.value }))
+vi.mock('../../utils/mobileUa', () => ({ isMobileUa: () => mobile.value }))
 vi.mock('../ui/usePWAInstall', () => ({
   isStandalone: () => pwa.standalone,
   isIOS: () => pwa.ios,
