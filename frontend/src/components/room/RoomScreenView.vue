@@ -268,8 +268,18 @@ const receiverHint = computed(() => {
   const others = (readDeviceHint(props.scope)?.cards || 0) - 1
   return others > 0 ? others : null
 })
+// 지난번에 이 범위에 항목이 있었으면, 첫 목록이 오기 전(연결 전·로딩 중)에도 '항목 있는 배치'(자리표시 줄 + 하단 입력줄)로 그린다.
+// 빈 방 안내·초대 카드를 잠깐 그렸다 지우며 배치 전체가 바뀌던 CLS를 막는다. 실제 결과가 기억과 다를 때만 바뀐다. 모바일 배치(show-empty·empty-pending)에만 쓴다
+let sawLoading = props.isLoading
+const firstListDone = ref(false)
+watch(() => props.isLoading, (v) => { if (v) sawLoading = true; else if (sawLoading) firstListDone.value = true })
+const hintHasItems = computed(() => {
+  if (isPrerender || firstListDone.value || props.files.length > 0 || props.texts.length > 0) return false
+  const h = readListHint(props.scope)
+  return !!h && ((Number(h.rows) || 0) > 0 || !!h.hasTexts)
+})
 /** 모바일: 처음 목록을 받는 중이고 지난번 기억이 없으면 빈 방과 같은 자리를 미리 잡는다(파일이 있는 방이면 로딩 뒤 목록으로 바뀐다) */
-const mobileEmptyPending = computed(() => listLoading.value && props.files.length === 0 && props.texts.length === 0 && !peerLeft.value && !(listHint.value?.rows > 0) && !listHint.value?.hasTexts)
+const mobileEmptyPending = computed(() => listLoading.value && props.files.length === 0 && props.texts.length === 0 && !peerLeft.value && !(listHint.value?.rows > 0) && !listHint.value?.hasTexts && !hintHasItems.value)
 /** 입력 칸을 낮게 그릴지: 항목이 있거나, 로딩 중인데 지난번에 항목이 있었을 때 */
 const composerHasItems = computed(() => props.files.length > 0 || props.texts.length > 0 || (listHint.value?.rows || 0) > 0)
 // 로딩이 끝난 뒤의 목록 상태만 기억한다 (연결 전의 빈 목록은 저장하지 않도록 즉시 실행하지 않는다)
@@ -358,7 +368,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
     :hide-composer="peerLeft"
     :item-count="files.length + texts.length"
-    :show-empty="files.length === 0 && texts.length === 0 && !listLoading && !peerLeft"
+    :show-empty="files.length === 0 && texts.length === 0 && !listLoading && !peerLeft && !hintHasItems"
     :empty-pending="mobileEmptyPending"
     :expect-others="receiverHint != null"
     :prefill-text="prefillText"
