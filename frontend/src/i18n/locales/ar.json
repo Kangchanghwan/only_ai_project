@@ -218,6 +218,7 @@
     "uploadComplete": "تم تحميل {count} ملف!",
     "sizeLimitExceeded": "يتجاوز حجم التحميل الإجمالي الحد ({limit}). الحالي: {current}، التحميل: {upload}",
     "reconnected": "تمت إعادة الاتصال",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "تم الاتصال.",
     "connectFailed": "فشل الاتصال.",
     "shareRoomNotFound": "تعذر العثور على الغرفة المستهدفة للمشاركة.",

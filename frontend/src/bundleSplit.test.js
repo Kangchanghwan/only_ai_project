@@ -11,12 +11,12 @@ describe('시작 번들 분리 (성능)', () => {
     expect(read('composables/devices/useNextTimeHint.js')).not.toMatch(/p2pProbe/)
     expect(read('composables/items/useMultiDownload.js')).not.toMatch(/^import .*zipDownloader/m)
   })
-  it('탭·시트·잠금 카드는 defineAsyncComponent 로 불러온다', () => {
-    expect(read('components/mobile/MobileShell.vue')).toMatch(/defineAsyncComponent\(\(\) => import\('\.\/SettingsTab\.vue'\)\)/)
-    expect(read('components/mobile/MobileShell.vue')).toMatch(/defineAsyncComponent\(\(\) => import\('\.\/RoomsTab\.vue'\)\)/)
-    expect(read('components/items/FileGallery.vue')).toMatch(/defineAsyncComponent\(\(\) => import\('\.\/LockedFileCard\.vue'\)\)/)
-    expect(read('components/items/FileCard.vue')).toMatch(/defineAsyncComponent\(\(\) => import\('\.\.\/sheets\/FileQRCodeModal\.vue'\)\)/)
-    expect(read('components/room/RoomScreenView.vue')).toMatch(/defineAsyncComponent\(\(\) => import\('\.\.\/sheets\/PhoneConnectSheet\.vue'\)\)/)
+  it('탭·시트·잠금 카드는 lazyComponent 로 불러온다', () => {
+    expect(read('components/mobile/MobileShell.vue')).toMatch(/lazyComponent\(\(\) => import\('\.\/SettingsTab\.vue'\)\)/)
+    expect(read('components/mobile/MobileShell.vue')).toMatch(/lazyComponent\(\(\) => import\('\.\/RoomsTab\.vue'\)\)/)
+    expect(read('components/items/FileGallery.vue')).toMatch(/lazyComponent\(\(\) => import\('\.\/LockedFileCard\.vue'\)\)/)
+    expect(read('components/items/FileCard.vue')).toMatch(/lazyComponent\(\(\) => import\('\.\.\/sheets\/FileQRCodeModal\.vue'\)\)/)
+    expect(read('components/room/RoomScreenView.vue')).toMatch(/lazyComponent\(\(\) => import\('\.\.\/sheets\/PhoneConnectSheet\.vue'\)\)/)
     expect(read('App.vue')).not.toMatch(/^import .*sheets\/.*Sheet\.vue/m)
   })
 })

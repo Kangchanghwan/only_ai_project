@@ -218,6 +218,7 @@
     "uploadComplete": "{count} file(s) uploaded!",
     "sizeLimitExceeded": "Total upload size exceeds limit ({limit}). Current: {current}, Upload: {upload}",
     "reconnected": "Reconnected",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Connected.",
     "connectFailed": "Failed to connect.",
     "shareRoomNotFound": "Could not find the room to share with.",

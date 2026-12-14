@@ -218,6 +218,7 @@
     "uploadComplete": "{count} 個のファイルをアップロードしました！",
     "sizeLimitExceeded": "合計アップロードサイズが制限（{limit}）を超えています。現在：{current}、アップロード：{upload}",
     "reconnected": "再接続しました",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "接続しました。",
     "connectFailed": "接続に失敗しました。",
     "shareRoomNotFound": "共有先のルームが見つかりません。",

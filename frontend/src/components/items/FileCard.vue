@@ -1,11 +1,12 @@
 <script setup>
+import { lazyComponent } from '../../utils/lazyComponent'
 import { useDialogFocus } from '../../composables/ui/useDialogFocus'
 import { useFileRow } from '../../composables/items/useFileRow'
-import { ref, computed, watch, defineAsyncComponent } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatFileSize, getFileType, formatUploadTime } from '../../utils/fileUtils'
 import { r2Service } from '../../services/r2Service'
-const FileQRCodeModal = defineAsyncComponent(() => import('../sheets/FileQRCodeModal.vue'))
+const FileQRCodeModal = lazyComponent(() => import('../sheets/FileQRCodeModal.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
 import SenderLabel from '../devices/SenderLabel.vue'
 import FileTypeIcon from '../icons/FileTypeIcon.vue'

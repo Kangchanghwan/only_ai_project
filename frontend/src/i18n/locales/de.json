@@ -218,6 +218,7 @@
     "uploadComplete": "{count} Datei(en) hochgeladen!",
     "sizeLimitExceeded": "Gesamtgröße des Uploads überschreitet das Limit ({limit}). Aktuell: {current}, Upload: {upload}",
     "reconnected": "Wieder verbunden",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Verbunden.",
     "connectFailed": "Verbindung fehlgeschlagen.",
     "shareRoomNotFound": "Der Ziel-Raum für die Freigabe wurde nicht gefunden.",

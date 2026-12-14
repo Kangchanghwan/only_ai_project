@@ -218,6 +218,7 @@
     "uploadComplete": "{count} soubor(ů) nahráno!",
     "sizeLimitExceeded": "Celková velikost nahrávání překračuje limit ({limit}). Aktuální: {current}, Nahrávání: {upload}",
     "reconnected": "Znovu připojeno",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Připojeno.",
     "connectFailed": "Připojení se nezdařilo.",
     "shareRoomNotFound": "Cílová místnost ke sdílení nebyla nalezena.",

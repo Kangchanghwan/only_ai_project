@@ -218,6 +218,7 @@
     "uploadComplete": "{count} fájl feltöltve!",
     "sizeLimitExceeded": "A teljes feltöltési méret meghaladja a korlátot ({limit}). Jelenlegi: {current}, Feltöltés: {upload}",
     "reconnected": "Újra csatlakozva",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Csatlakozva.",
     "connectFailed": "A csatlakozás sikertelen.",
     "shareRoomNotFound": "A megosztás célszobája nem található.",

@@ -218,6 +218,7 @@
     "uploadComplete": "{count} fișier(e) încărcat(e)!",
     "sizeLimitExceeded": "Dimensiunea totală de încărcare depășește limita ({limit}). Actual: {current}, Încărcare: {upload}",
     "reconnected": "Reconectat",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Conectat.",
     "connectFailed": "Conectarea a eșuat.",
     "shareRoomNotFound": "Camera țintă pentru partajare nu a fost găsită.",

@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref, defineAsyncComponent, provide, toRefs, watch, onMounted, onBeforeUnmount } from 'vue'
+import { lazyComponent } from '../../utils/lazyComponent'
+import { computed, ref, provide, toRefs, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import AppHeader from '../../layouts/AppHeader.vue'
@@ -15,11 +16,11 @@ import { SENDER_CONTEXT_KEY } from '../../utils/senderContext'
 import LandingContent from '../../layouts/LandingContent.vue'
 import { roomDisplayName } from '../../utils/roomDisplayName'
 import PrivateRoomStrip from './PrivateRoomStrip.vue'
-const MyRoomsModal = defineAsyncComponent(() => import('../sheets/MyRoomsModal.vue'))
+const MyRoomsModal = lazyComponent(() => import('../sheets/MyRoomsModal.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
 import InvitePanel from './InvitePanel.vue'
 import { EMPTY_STATE_QR_URL } from '../../utils/emptyState'
-const PhoneConnectSheet = defineAsyncComponent(() => import('../sheets/PhoneConnectSheet.vue'))
+const PhoneConnectSheet = lazyComponent(() => import('../sheets/PhoneConnectSheet.vue'))
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
 import { useRoomViewStore } from '../../stores/roomView'
 import { useRoomSwitcher } from '../../composables/room/useRoomSwitcher'

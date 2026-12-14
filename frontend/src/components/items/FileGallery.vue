@@ -1,6 +1,7 @@
 <script setup>
+import { lazyComponent } from '../../utils/lazyComponent'
 import { isEditableTarget } from '../../utils/editable'
-import { ref, computed, watch, defineAsyncComponent, onMounted, onUnmounted, inject, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, inject, nextTick } from 'vue'
 import { useFolderStore } from '../../stores/folder'
 import { useEventListener, useStorage } from '@vueuse/core'
 import DownloadControls from './DownloadControls.vue'
@@ -10,7 +11,7 @@ import { useSelection } from '../../composables/items/useSelection'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import FileCard from './FileCard.vue'
-const LockedFileCard = defineAsyncComponent(() => import('./LockedFileCard.vue'))
+const LockedFileCard = lazyComponent(() => import('./LockedFileCard.vue'))
 import TextItemRow from './TextItemRow.vue'
 import FolderFrame from './FolderFrame.vue'
 import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'

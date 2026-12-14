@@ -218,6 +218,7 @@
     "uploadComplete": "อัปโหลดไฟล์ {count} แล้ว!",
     "sizeLimitExceeded": "ขนาดการอัปโหลดรวมเกินขีดจำกัด ({limit}) ปัจจุบัน: {current}, อัปโหลด: {upload}",
     "reconnected": "เชื่อมต่อใหม่แล้ว",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "เชื่อมต่อแล้ว",
     "connectFailed": "ไม่สามารถเชื่อมต่อได้",
     "shareRoomNotFound": "ไม่พบห้องที่จะแชร์ด้วย",

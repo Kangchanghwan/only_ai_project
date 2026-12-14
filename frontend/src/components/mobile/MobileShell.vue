@@ -1,9 +1,10 @@
 <script setup>
+import { lazyComponent } from '../../utils/lazyComponent'
 /**
  * 모바일(<640px) 앱형 셸. 상태·이벤트는 RoomScreen이 소유하고, 여기는 탭/시트/키보드 상태만 갖는다.
  * 피드(받은·보낸 항목)는 feed 슬롯, 도움말 안의 소개·푸터는 help 슬롯으로 받는다.
  */
-import { ref, computed, watch, defineAsyncComponent, nextTick, onMounted, onBeforeUnmount, provide, toRefs } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, provide, toRefs } from 'vue'
 import { useRoomViewStore } from '../../stores/roomView'
 import { useUnreadStore } from '../../stores/unread'
 import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
@@ -15,12 +16,12 @@ import DevicesSheet from './DevicesSheet.vue'
 import InviteCard from './InviteCard.vue'
 import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import EmptyState from './EmptyState.vue'
-const RoomsTab = defineAsyncComponent(() => import('./RoomsTab.vue'))
-const SettingsTab = defineAsyncComponent(() => import('./SettingsTab.vue'))
+const RoomsTab = lazyComponent(() => import('./RoomsTab.vue'))
+const SettingsTab = lazyComponent(() => import('./SettingsTab.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
 import { shouldMountHelpEagerly } from '../../utils/helpMount'
 // 사용법 창은 처음 열 때 불러온다(초기 번들 제외). 검색 로봇은 소개·FAQ가 DOM에 있어야 하므로 바로 마운트한다
-const HelpModal = defineAsyncComponent(() => import('../sheets/HelpModal.vue'))
+const HelpModal = lazyComponent(() => import('../sheets/HelpModal.vue'))
 
 const { t } = useI18n()
 // 연결·기기·방 상태는 props 대신 방 화면 저장소에서 읽는다 (RoomScreen 컨테이너가 채운다)

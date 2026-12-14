@@ -218,6 +218,7 @@
     "uploadComplete": "{count} bestand(en) geüpload!",
     "sizeLimitExceeded": "Totale uploadgrootte overschrijdt limiet ({limit}). Huidig: {current}, Upload: {upload}",
     "reconnected": "Opnieuw verbonden",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Verbonden.",
     "connectFailed": "Verbinden mislukt.",
     "shareRoomNotFound": "De doelruimte voor delen is niet gevonden.",

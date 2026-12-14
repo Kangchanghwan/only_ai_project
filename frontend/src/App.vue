@@ -1,11 +1,12 @@
 <script setup>
+import { lazyComponent } from './utils/lazyComponent'
 /**
  * App.vue - 메인 애플리케이션 컴포넌트 (레이아웃 선택·초기화·최상위 시트 배치만)
  *
  * 처리 함수와 watch 는 composables/app/ 의 기능별 구간(useXxx)으로 나눴다. 구간들은 ctx(앱 컨텍스트 객체)로
  * 이름을 주고받으며 위에서 아래 순서로 한 번씩 실행된다 (원래 한 파일에 있던 순서 그대로).
  */
-import { defineAsyncComponent, provide } from 'vue'
+import { provide } from 'vue'
 import { useShownOnce } from './composables/ui/useShownOnce'
 import { GROUP_INVITE_CONTEXT_KEY } from './utils/groupInviteContext'
 import { isPrivateScope, privateRoomIdOfScope } from './composables/room/useShareScope'
@@ -19,19 +20,19 @@ import NotificationToast from './layouts/NotificationToast.vue'
 import { runAppSections } from './composables/app'
 import { useAppStore } from './stores/app'
 
-const DownloadPage = defineAsyncComponent(() => import('./components/items/DownloadPage.vue'))
-const LockedLinkPage = defineAsyncComponent(() => import('./components/items/LockedLinkPage.vue'))
-const PublicShareConfirm = defineAsyncComponent(() => import('./components/sheets/PublicShareConfirm.vue'))
-const PairRequestSheet = defineAsyncComponent(() => import('./components/sheets/PairRequestSheet.vue'))
-const PairConfirmSheet = defineAsyncComponent(() => import('./components/sheets/PairConfirmSheet.vue'))
-const GroupInviteSheet = defineAsyncComponent(() => import('./components/sheets/GroupInviteSheet.vue'))
-const GroupInviteRequestSheet = defineAsyncComponent(() => import('./components/sheets/GroupInviteRequestSheet.vue'))
-const LegacyInviteSheet = defineAsyncComponent(() => import('./components/sheets/LegacyInviteSheet.vue'))
-const MultiDownloadSheet = defineAsyncComponent(() => import('./components/sheets/MultiDownloadSheet.vue'))
-const GroupJoinSheet = defineAsyncComponent(() => import('./components/sheets/GroupJoinSheet.vue'))
-const RoomAddSheet = defineAsyncComponent(() => import('./components/sheets/RoomAddSheet.vue'))
-const PictureCodeEnterSheet = defineAsyncComponent(() => import('./components/sheets/PictureCodeEnterSheet.vue'))
-const ShareConfirmSheet = defineAsyncComponent(() => import('./components/sheets/ShareConfirmSheet.vue'))
+const DownloadPage = lazyComponent(() => import('./components/items/DownloadPage.vue'))
+const LockedLinkPage = lazyComponent(() => import('./components/items/LockedLinkPage.vue'))
+const PublicShareConfirm = lazyComponent(() => import('./components/sheets/PublicShareConfirm.vue'))
+const PairRequestSheet = lazyComponent(() => import('./components/sheets/PairRequestSheet.vue'))
+const PairConfirmSheet = lazyComponent(() => import('./components/sheets/PairConfirmSheet.vue'))
+const GroupInviteSheet = lazyComponent(() => import('./components/sheets/GroupInviteSheet.vue'))
+const GroupInviteRequestSheet = lazyComponent(() => import('./components/sheets/GroupInviteRequestSheet.vue'))
+const LegacyInviteSheet = lazyComponent(() => import('./components/sheets/LegacyInviteSheet.vue'))
+const MultiDownloadSheet = lazyComponent(() => import('./components/sheets/MultiDownloadSheet.vue'))
+const GroupJoinSheet = lazyComponent(() => import('./components/sheets/GroupJoinSheet.vue'))
+const RoomAddSheet = lazyComponent(() => import('./components/sheets/RoomAddSheet.vue'))
+const PictureCodeEnterSheet = lazyComponent(() => import('./components/sheets/PictureCodeEnterSheet.vue'))
+const ShareConfirmSheet = lazyComponent(() => import('./components/sheets/ShareConfirmSheet.vue'))
 
 const ctx = runAppSections({})
 useAppStore().setContext(ctx)

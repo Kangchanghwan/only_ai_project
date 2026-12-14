@@ -218,6 +218,7 @@
     "uploadComplete": "{count} файл(ів) завантажено!",
     "sizeLimitExceeded": "Загальний розмір завантаження перевищує ліміт ({limit}). Поточний: {current}, Завантаження: {upload}",
     "reconnected": "З'єднання відновлено",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Підключено.",
     "connectFailed": "Не вдалося підключитися.",
     "shareRoomNotFound": "Не вдалося знайти кімнату для надсилання.",
