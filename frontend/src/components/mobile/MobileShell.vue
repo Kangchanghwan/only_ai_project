@@ -41,6 +41,8 @@ const props = defineProps({
   composeNote: { type: String, default: '' },
   /** 이 방에 주고받은 항목이 없고 불러오는 중도 아닐 때 빈 화면을 보인다 */
   showEmpty: { type: Boolean, default: false },
+  /** 처음 목록을 받는 중(지난번 배치 기억 없음): 빈 방과 같은 자리(입력 카드·초대 카드 자리)를 미리 잡아 로딩 뒤 화면이 움직이지 않게 한다. 빈 방 문구·초대 카드는 보이지 않는다 */
+  emptyPending: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' },
@@ -58,6 +60,9 @@ const inviteEnabled = computed(() => props.inviteMode === 'ip' || props.inviteMo
 const alone = computed(() => props.others.length === 0)
 const showInviteChip = computed(() => inviteEnabled.value && alone.value)
 // 그룹 방은 방 띠에 초대 입구가 있어 카드를 띄우지 않는다(사용자 결정)
+const emptyLayout = computed(() => props.showEmpty || props.emptyPending)
+/** 로딩 중에는 초대 카드 자리만 비워 둔다 */
+const reserveInviteSlot = computed(() => props.emptyPending && !props.showEmpty && showInviteChip.value && props.inviteMode !== 'group')
 const showInviteCard = computed(() => showInviteChip.value && props.showEmpty && props.inviteMode !== 'group')
 const otherNetworkTotal = computed(() => props.otherNetwork.length + props.otherMore)
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
@@ -214,14 +219,15 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
     <section v-show="tab === 'share'" class="tab-fade flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :scope-kind="scopeKind" :others="others" :me="meDevice" :invite-chip="showInviteChip" @open="switcherOpen = true" @devices="devicesOpen = true" @invite="emit('invite-qr')" />
-      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="showEmpty ? 'pb-0' : 'pb-4'" data-testid="mobile-feed">
+      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="emptyLayout ? 'pb-0' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
-        <EmptyState v-if="showEmpty">
+        <EmptyState v-if="emptyLayout">
+          <div v-if="reserveInviteSlot" class="min-h-[168px]" aria-hidden="true" data-testid="invite-card-slot"></div>
           <InviteCard v-if="showInviteCard" :mode="inviteMode" :other-count="otherNetworkTotal" @share="inviteMode === 'group' ? emit('invite-qr') : emit('invite-share')" @qr="emit('invite-qr')" @others="devicesOpen = true" />
           <slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
       <Composer
-        v-if="!hideComposer && !showEmpty && !selectMode"
+        v-if="!hideComposer && !emptyLayout && !selectMode"
         ref="composerRef"
         v-model="draft"
         :scope="scope"

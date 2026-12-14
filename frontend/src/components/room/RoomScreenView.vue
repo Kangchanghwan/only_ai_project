@@ -267,6 +267,8 @@ const receiverHint = computed(() => {
   const others = (readDeviceHint(props.scope)?.cards || 0) - 1
   return others > 0 ? others : null
 })
+/** 모바일: 처음 목록을 받는 중이고 지난번 기억이 없으면 빈 방과 같은 자리를 미리 잡는다(파일이 있는 방이면 로딩 뒤 목록으로 바뀐다) */
+const mobileEmptyPending = computed(() => listLoading.value && props.files.length === 0 && props.texts.length === 0 && !peerLeft.value && !(listHint.value?.rows > 0) && !listHint.value?.hasTexts)
 /** 입력 칸을 낮게 그릴지: 항목이 있거나, 로딩 중인데 지난번에 항목이 있었을 때 */
 const composerHasItems = computed(() => props.files.length > 0 || props.texts.length > 0 || (listHint.value?.rows || 0) > 0)
 // 로딩이 끝난 뒤의 목록 상태만 기억한다 (연결 전의 빈 목록은 저장하지 않도록 즉시 실행하지 않는다)
@@ -353,6 +355,7 @@ function mobileInviteQr() {
     :hide-composer="peerLeft"
     :item-count="files.length + texts.length"
     :show-empty="files.length === 0 && texts.length === 0 && !listLoading && !peerLeft"
+    :empty-pending="mobileEmptyPending"
     :prefill-text="prefillText"
     :storage-mode="textStorageMode"
     @select="mobileSelect"
@@ -387,7 +390,7 @@ function mobileInviteQr() {
       />
       <p v-if="peerOffline" class="m-0 mb-2 text-xs text-text-secondary" role="status">{{ t('pair.offlineUploadNote') }}</p>
       <FileGallery
-        :files="files" :room-id="roomId" :is-loading="isLoading" :has-more="hasMore" :scope="scope" :uploads="uploads" :texts="texts" :loading-hint="listHint" mobile
+        :files="files" :room-id="roomId" :is-loading="isLoading && !mobileEmptyPending" :has-more="hasMore" :scope="scope" :uploads="uploads" :texts="texts" :loading-hint="listHint" mobile
         @remove-text="$emit('remove-text', $event)"
         @cancel-text="$emit('cancel-text', $event)"
         @unlock-text="$emit('unlock-text', $event)"
