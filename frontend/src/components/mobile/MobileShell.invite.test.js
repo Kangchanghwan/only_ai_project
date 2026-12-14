@@ -54,7 +54,8 @@ describe('모바일 초대 입구', () => {
   })
   it('카드의 "다른 네트워크 기기 N대 보기"는 기기 창을 열고 그 안에 다른 네트워크 칸이 있다', async () => {
     const w = mk({ inviteMode: 'ip', showEmpty: true, otherNetwork: [dev(1), dev(2)], otherMore: 1 })
-    expect(w.get('[data-testid="invite-card-others"]').text()).toBe('다른 네트워크 기기 3대 보기 ›')
+    expect(w.get('[data-testid="invite-card-others"]').text()).toBe('다른 네트워크 기기 3대 보기')
+    expect(w.get('[data-testid="invite-card-others"] [data-testid="icon-chevron"]').attributes('data-dir')).toBe('right')
     await w.get('[data-testid="invite-card-others"]').trigger('click')
     expect(w.get('[data-testid="devices-sheet"]').exists()).toBe(true)
     const list = w.get('[data-testid="devices-scroll"] [data-testid="other-network-list"]')

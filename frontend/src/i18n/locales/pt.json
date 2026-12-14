@@ -938,7 +938,7 @@
     "pairOneToOne": "Conectar",
     "pairAria": "Enviar pedido de conexão para {name}",
     "waitingAccept": "Aguardando aceitar",
-    "helpHint": "Como usar ›",
+    "helpHint": "Como usar",
     "fileMenuMore": "Mais ações do arquivo",
     "confirmClearTitle": "Excluir todos os arquivos?",
     "confirmClearBody": "{n} arquivos desta sala vão sumir de todos os dispositivos. Não dá para desfazer.",
@@ -1044,7 +1044,7 @@
     "showQr": "Mostrar QR",
     "hintIp": "No PC, abra clipboardapp.org no mesmo Wi-Fi e ele aparece aqui automaticamente",
     "hintGroup": "Escaneie o QR ou abra o link para entrar nesta sala",
-    "otherNetwork": "Ver {n} dispositivos de outras redes ›"
+    "otherNetwork": "Ver {n} dispositivos de outras redes"
   },
   "invite": {
     "shareText": "Envie arquivos e texto entre dispositivos na hora com o Clipboard Share",

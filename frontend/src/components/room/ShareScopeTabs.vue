@@ -1,4 +1,5 @@
 <script setup>
+import ChevronIcon from '../icons/ChevronIcon.vue'
 import { roomDisplayName } from '../../utils/roomDisplayName'
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -162,7 +163,7 @@ const NEW_BTN = 'shrink-0 self-center min-h-[36px] touch-manipulation inline-fle
         @click="emit('rooms-open')"
       >
         <span class="truncate" data-testid="room-list-open-label">{{ manyLabel }}</span>
-        <span aria-hidden="true">▾</span>
+        <ChevronIcon dir="down" :size="16" />
         <span v-if="otherUnread" class="shrink-0 w-[7px] h-[7px] rounded-full bg-primary" data-testid="room-list-dot" aria-hidden="true"></span>
         <span v-if="otherUnread" class="sr-only">{{ t('mobile.navNewItems') }}</span>
       </button>

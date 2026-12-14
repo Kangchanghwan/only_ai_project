@@ -938,7 +938,7 @@
     "pairOneToOne": "Connect",
     "pairAria": "Send connection request to {name}",
     "waitingAccept": "Waiting for them to accept",
-    "helpHint": "How to use ›",
+    "helpHint": "How to use",
     "fileMenuMore": "More file actions",
     "confirmClearTitle": "Delete all files?",
     "confirmClearBody": "{n} files in this room will disappear from every device. This can't be undone.",
@@ -1044,7 +1044,7 @@
     "showQr": "Show QR",
     "hintIp": "On a PC, open clipboardapp.org on the same Wi-Fi and it shows up here automatically",
     "hintGroup": "Scan the QR or open the link to join this room",
-    "otherNetwork": "See {n} devices on other networks ›"
+    "otherNetwork": "See {n} devices on other networks"
   },
   "invite": {
     "shareText": "Send files and text between devices right away with Clipboard Share",

@@ -938,7 +938,7 @@
     "pairOneToOne": "Verbinden",
     "pairAria": "Verbindingsverzoek sturen naar {name}",
     "waitingAccept": "Wachten tot ze accepteren",
-    "helpHint": "Hoe werkt het ›",
+    "helpHint": "Hoe werkt het",
     "fileMenuMore": "Meer bestandsacties",
     "confirmClearTitle": "Alle bestanden verwijderen?",
     "confirmClearBody": "{n} bestanden in deze ruimte verdwijnen van alle apparaten. Dit kan niet ongedaan worden gemaakt.",
@@ -1044,7 +1044,7 @@
     "showQr": "QR tonen",
     "hintIp": "Open op een pc clipboardapp.org op hetzelfde wifi en het verschijnt hier vanzelf",
     "hintGroup": "Scan de QR-code of open de link om deel te nemen aan deze ruimte",
-    "otherNetwork": "{n} apparaten op andere netwerken bekijken ›"
+    "otherNetwork": "{n} apparaten op andere netwerken bekijken"
   },
   "invite": {
     "shareText": "Stuur met Clipboard Share direct bestanden en tekst tussen apparaten",

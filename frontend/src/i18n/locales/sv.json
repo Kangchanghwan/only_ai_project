@@ -938,7 +938,7 @@
     "pairOneToOne": "Anslut",
     "pairAria": "Skicka anslutningsbegäran till {name}",
     "waitingAccept": "Väntar på att de ska godkänna",
-    "helpHint": "Så använder du ›",
+    "helpHint": "Så använder du",
     "fileMenuMore": "Fler filåtgärder",
     "confirmClearTitle": "Radera alla filer?",
     "confirmClearBody": "{n} filer i det här rummet försvinner från alla enheter. Det går inte att ångra.",
@@ -1044,7 +1044,7 @@
     "showQr": "Visa QR",
     "hintIp": "Öppna clipboardapp.org på datorn på samma Wi-Fi så dyker den upp här automatiskt",
     "hintGroup": "Skanna QR-koden eller öppna länken för att gå med i det här rummet",
-    "otherNetwork": "Visa {n} enheter på andra nätverk ›"
+    "otherNetwork": "Visa {n} enheter på andra nätverk"
   },
   "invite": {
     "shareText": "Skicka filer och text mellan enheter direkt med Clipboard Share",

@@ -1,4 +1,5 @@
 <script setup>
+import ChevronIcon from '../icons/ChevronIcon.vue'
 import { FOLDER_MAX_FILES } from '../../utils/folderSource'
 /**
  * TextShareBox.vue - 텍스트 공유
@@ -290,7 +291,7 @@ function onKeydown(event) {
               :aria-expanded="folderMenuOpen"
               data-testid="folder-menu-toggle"
               @click.stop="toggleFolderMenu"
-            ><svg class="w-4 h-4 transition-transform" :class="folderMenuOpen ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><NewMark v-if="showFolderNew" /><span v-if="showFolderNew" class="sr-only">{{ t('common.newFeature') }}</span></button>
+            ><ChevronIcon :dir="folderMenuOpen ? 'up' : 'down'" :size="16" /><NewMark v-if="showFolderNew" /><span v-if="showFolderNew" class="sr-only">{{ t('common.newFeature') }}</span></button>
             <div v-if="folderMenuOpen" class="absolute left-0 top-full mt-1 z-20 w-64 max-w-[80vw] border border-border bg-surface flex flex-col" role="menu" data-testid="folder-menu">
               <button type="button" role="menuitem" class="min-h-[44px] px-3 text-left text-sm text-ink hover:bg-tint" data-testid="folder-menu-files" @click="chooseFilesFromMenu">{{ t('file.chooseFiles') }}</button>
               <button
@@ -358,7 +359,7 @@ function onKeydown(event) {
         data-testid="text-receivers"
         :data-state="willQueue ? 'queued' : 'nobody'"
       > · {{ t('text.receiversCount', { count: 0 }) }} · {{ willQueue ? t('text.deliverOnJoin') : t('text.notDelivered') }}</span>
-      <template v-if="helpHint"><span aria-hidden="true"> · </span><span class="font-bold text-ink" data-testid="help-hint">{{ t('mobile.helpHint') }}</span></template>
+      <template v-if="helpHint"><span aria-hidden="true"> · </span><span class="inline-flex items-center font-bold text-ink" data-testid="help-hint">{{ t('mobile.helpHint') }}<ChevronIcon dir="right" :size="16" /></span></template>
     </component>
   </div>
 </template>

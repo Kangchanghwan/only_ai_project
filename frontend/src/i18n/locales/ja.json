@@ -938,7 +938,7 @@
     "pairOneToOne": "接続",
     "pairAria": "{name}に接続リクエストを送る",
     "waitingAccept": "相手の承認を待っています",
-    "helpHint": "使い方 ›",
+    "helpHint": "使い方",
     "fileMenuMore": "ファイルのその他の操作",
     "confirmClearTitle": "すべてのファイルを削除しますか?",
     "confirmClearBody": "このルームの{n}件のファイルがすべてのデバイスから消えます。元に戻せません。",
@@ -1044,7 +1044,7 @@
     "showQr": "QRを表示",
     "hintIp": "PCで同じWi-Fiからclipboardapp.orgを開くと、自動でここに表示されます",
     "hintGroup": "QRを読み取るかリンクを開くと、このルームに入れます",
-    "otherNetwork": "ほかのネットワークのデバイス{n}台を見る ›"
+    "otherNetwork": "ほかのネットワークのデバイス{n}台を見る"
   },
   "invite": {
     "shareText": "Clipboard Shareなら、デバイス間でファイルやテキストをすぐに送れます",

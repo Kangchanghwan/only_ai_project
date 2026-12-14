@@ -938,7 +938,7 @@
     "pairOneToOne": "连接",
     "pairAria": "向{name}发送连接请求",
     "waitingAccept": "等待对方接受",
-    "helpHint": "使用方法 ›",
+    "helpHint": "使用方法",
     "fileMenuMore": "更多文件操作",
     "confirmClearTitle": "删除所有文件？",
     "confirmClearBody": "此房间中的{n}个文件将从所有设备上消失，无法撤销。",
@@ -1044,7 +1044,7 @@
     "showQr": "显示二维码",
     "hintIp": "在电脑上用同一 Wi-Fi 打开 clipboardapp.org，就会自动出现在这里",
     "hintGroup": "扫描二维码或打开链接即可加入此房间",
-    "otherNetwork": "查看其他网络的{n}台设备 ›"
+    "otherNetwork": "查看其他网络的{n}台设备"
   },
   "invite": {
     "shareText": "用 Clipboard Share 在设备之间立即传送文件和文本",

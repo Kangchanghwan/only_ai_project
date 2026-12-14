@@ -1,4 +1,5 @@
 <script setup>
+import ChevronIcon from '../icons/ChevronIcon.vue'
 /**
  * 다른 네트워크 기기 목록 (공통 부품). 제목 "다른 네트워크 기기 N대 ▾/▴"(기본 접힘), 항목 = 아바타 + 이름 + 종류 + 최근 접속(최근 순).
  * mode 'pair'  = "연결 요청"(1:1 연결 흐름 PAIR_CONTEXT_KEY 재사용), 요청 뒤 "수락 기다리는 중"
@@ -68,7 +69,7 @@ const reqClass = computed(() => (props.mode === 'group' ? 'border-[1.5px] border
       @click="expanded = !expanded"
     >
       <span class="flex-1 min-w-0 truncate text-sm font-bold text-ink" data-testid="other-network-title">{{ props.pairTitle && mode === 'pair' ? t('otherNet.titlePair', { n: count }) : t('otherNet.title', { n: count }) }}</span>
-      <span class="shrink-0 text-ink" aria-hidden="true">{{ expanded ? '▴' : '▾' }}</span>
+      <ChevronIcon class="text-ink" :dir="expanded ? 'up' : 'down'" :size="18" />
     </button>
     <div v-if="expanded" class="mt-1 flex flex-col gap-2" data-testid="other-network-body">
       <ul class="m-0 p-0 flex flex-col gap-2" data-testid="other-network-items">

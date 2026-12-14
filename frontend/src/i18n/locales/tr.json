@@ -938,7 +938,7 @@
     "pairOneToOne": "Bağlan",
     "pairAria": "{name} cihazına bağlantı isteği gönder",
     "waitingAccept": "Kabul etmeleri bekleniyor",
-    "helpHint": "Nasıl kullanılır ›",
+    "helpHint": "Nasıl kullanılır",
     "fileMenuMore": "Diğer dosya işlemleri",
     "confirmClearTitle": "Tüm dosyalar silinsin mi?",
     "confirmClearBody": "Bu odadaki {n} dosya tüm cihazlardan kaybolacak. Bu işlem geri alınamaz.",
@@ -1044,7 +1044,7 @@
     "showQr": "QR göster",
     "hintIp": "Bilgisayarda aynı Wi-Fi’da clipboardapp.org’u açın, burada otomatik olarak görünür",
     "hintGroup": "Bu odaya katılmak için QR kodunu tarayın veya bağlantıyı açın",
-    "otherNetwork": "Diğer ağlardaki {n} cihazı gör ›"
+    "otherNetwork": "Diğer ağlardaki {n} cihazı gör"
   },
   "invite": {
     "shareText": "Clipboard Share ile cihazlar arasında anında dosya ve metin gönderin",

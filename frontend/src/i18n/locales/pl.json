@@ -938,7 +938,7 @@
     "pairOneToOne": "Połącz",
     "pairAria": "Wyślij prośbę o połączenie do: {name}",
     "waitingAccept": "Czekam, aż zaakceptują",
-    "helpHint": "Jak używać ›",
+    "helpHint": "Jak używać",
     "fileMenuMore": "Więcej działań dla pliku",
     "confirmClearTitle": "Usunąć wszystkie pliki?",
     "confirmClearBody": "Pliki z tego pokoju ({n}) znikną ze wszystkich urządzeń. Nie można tego cofnąć.",
@@ -1044,7 +1044,7 @@
     "showQr": "Pokaż QR",
     "hintIp": "Na komputerze otwórz clipboardapp.org w tej samej sieci Wi-Fi, a pojawi się tu automatycznie",
     "hintGroup": "Zeskanuj kod QR lub otwórz link, aby dołączyć do tego pokoju",
-    "otherNetwork": "Pokaż urządzenia z innych sieci ({n}) ›"
+    "otherNetwork": "Pokaż urządzenia z innych sieci ({n})"
   },
   "invite": {
     "shareText": "Wysyłaj pliki i tekst między urządzeniami od razu dzięki Clipboard Share",

@@ -938,7 +938,7 @@
     "pairOneToOne": "Verbinden",
     "pairAria": "Verbindungsanfrage an {name} senden",
     "waitingAccept": "Warte auf Annahme",
-    "helpHint": "So geht’s ›",
+    "helpHint": "So geht’s",
     "fileMenuMore": "Weitere Dateiaktionen",
     "confirmClearTitle": "Alle Dateien löschen?",
     "confirmClearBody": "{n} Dateien in diesem Raum verschwinden von allen Geräten. Das lässt sich nicht rückgängig machen.",
@@ -1044,7 +1044,7 @@
     "showQr": "QR anzeigen",
     "hintIp": "Öffne am PC clipboardapp.org im selben WLAN, dann erscheint er automatisch hier",
     "hintGroup": "Scanne den QR-Code oder öffne den Link, um diesem Raum beizutreten",
-    "otherNetwork": "{n} Geräte in anderen Netzwerken ansehen ›"
+    "otherNetwork": "{n} Geräte in anderen Netzwerken ansehen"
   },
   "invite": {
     "shareText": "Mit Clipboard Share sofort Dateien und Text zwischen Geräten senden",

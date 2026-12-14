@@ -938,7 +938,7 @@
     "pairOneToOne": "Hubungkan",
     "pairAria": "Kirim permintaan koneksi ke {name}",
     "waitingAccept": "Menunggu mereka menerima",
-    "helpHint": "Cara pakai ›",
+    "helpHint": "Cara pakai",
     "fileMenuMore": "Tindakan file lainnya",
     "confirmClearTitle": "Hapus semua file?",
     "confirmClearBody": "{n} file di ruang ini akan hilang dari semua perangkat. Tindakan ini tidak dapat dibatalkan.",
@@ -1044,7 +1044,7 @@
     "showQr": "Tampilkan QR",
     "hintIp": "Di PC, buka clipboardapp.org di Wi-Fi yang sama dan perangkat akan muncul di sini otomatis",
     "hintGroup": "Pindai QR atau buka tautan untuk bergabung ke ruang ini",
-    "otherNetwork": "Lihat {n} perangkat di jaringan lain ›"
+    "otherNetwork": "Lihat {n} perangkat di jaringan lain"
   },
   "invite": {
     "shareText": "Kirim file dan teks antarperangkat seketika dengan Clipboard Share",

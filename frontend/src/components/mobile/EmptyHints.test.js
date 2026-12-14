@@ -18,12 +18,14 @@ describe('모바일 빈 화면 입력 카드', () => {
     await nextTick(); await nextTick()
     return w
   }
-  it('요약 줄이 사용법 열기 버튼(≥44px, "· 사용법 보기 ›")이고 누르면 도움말이 열린다', async () => {
+  it('요약 줄이 사용법 열기 버튼(≥44px, "· 사용법 보기 + 화살표")이고 누르면 도움말이 열린다', async () => {
     const w = await setup()
     const btn = document.querySelector('[data-testid="mobile-empty"] button[data-testid="text-storage"]')
     expect(btn).not.toBeNull()
     expect(btn.className).toContain('min-h-[44px]')
-    expect(btn.textContent).toContain('사용법 보기 ›')
+    expect(btn.textContent).toContain('사용법 보기')
+    expect(btn.textContent).not.toContain('›')
+    expect(btn.querySelector('[data-testid="icon-chevron"]').getAttribute('data-dir')).toBe('right')
     expect(btn.textContent).toContain('파일당')
     btn.click(); await nextTick()
     expect(document.querySelector('[role="dialog"]')).not.toBeNull()

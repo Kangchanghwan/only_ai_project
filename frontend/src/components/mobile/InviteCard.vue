@@ -1,4 +1,5 @@
 <script setup>
+import ChevronIcon from '../icons/ChevronIcon.vue'
 /** 모바일 빈 방(나 혼자 + 항목 0개) 초대 카드: 공유하기(주 버튼) + QR 보여주기 + 안내 + 다른 네트워크 기기 보기 */
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
@@ -18,6 +19,6 @@ defineEmits(['share', 'qr', 'others'])
       <button type="button" class="min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink text-sm font-extrabold" data-testid="invite-card-qr" @click="$emit('qr')">{{ t('inviteCard.showQr') }}</button>
     </div>
     <p class="m-0 text-xs text-text-secondary leading-relaxed" data-testid="invite-card-hint">{{ mode === 'group' ? t('inviteCard.hintGroup') : t('inviteCard.hintIp') }}</p>
-    <button v-if="otherCount > 0" type="button" class="min-h-[44px] -mx-1 px-1 text-left bg-transparent text-ink text-sm font-bold" data-testid="invite-card-others" @click="$emit('others')">{{ t('inviteCard.otherNetwork', { n: otherCount }) }}</button>
+    <button v-if="otherCount > 0" type="button" class="min-h-[44px] -mx-1 px-1 flex items-center gap-1 text-left bg-transparent text-ink text-sm font-bold" data-testid="invite-card-others" @click="$emit('others')">{{ t('inviteCard.otherNetwork', { n: otherCount }) }}<ChevronIcon dir="right" :size="16" /></button>
   </section>
 </template>

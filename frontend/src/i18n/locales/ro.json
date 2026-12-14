@@ -938,7 +938,7 @@
     "pairOneToOne": "Conectează",
     "pairAria": "Trimite cerere de conectare către {name}",
     "waitingAccept": "Se așteaptă să accepte",
-    "helpHint": "Cum se folosește ›",
+    "helpHint": "Cum se folosește",
     "fileMenuMore": "Mai multe acțiuni pentru fișier",
     "confirmClearTitle": "Ștergi toate fișierele?",
     "confirmClearBody": "{n} fișiere din această cameră vor dispărea de pe toate dispozitivele. Nu se poate anula.",
@@ -1044,7 +1044,7 @@
     "showQr": "Arată codul QR",
     "hintIp": "Pe un PC, deschide clipboardapp.org pe același Wi-Fi și apare aici automat",
     "hintGroup": "Scanează codul QR sau deschide linkul ca să intri în această cameră",
-    "otherNetwork": "Vezi {n} dispozitive din alte rețele ›"
+    "otherNetwork": "Vezi {n} dispozitive din alte rețele"
   },
   "invite": {
     "shareText": "Trimite fișiere și text între dispozitive pe loc, cu Clipboard Share",

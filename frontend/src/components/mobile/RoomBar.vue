@@ -2,12 +2,17 @@
 /** 공유 탭 상단: 공유 아이콘 + 방 이름(누르면 방 바꾸기 시트) + 오른쪽에 연결된 기기 아바타 겹침 한 버튼(누르면 기기 창) */
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import NavIcon from './NavIcon.vue'
+import WifiIcon from '../icons/WifiIcon.vue'
+import GlobeIcon from '../icons/GlobeIcon.vue'
+import PeopleIcon from '../icons/PeopleIcon.vue'
+import ChevronIcon from '../icons/ChevronIcon.vue'
 import RoomAvatars from '../room/RoomAvatars.vue'
 import { isValidIdentity } from '../../utils/identity'
 const { t } = useI18n()
 const props = defineProps({
   label: { type: String, default: '' },
+  /** 방 종류: 'ip' 같은 네트워크, 'global' 전체 공유, 'private' 1:1·그룹 방 */
+  scopeKind: { type: String, default: 'ip' },
   /** 나를 뺀 접속 기기 */
   others: { type: Array, default: () => [] },
   /** 내 기기 { identity, ... } (아바타 맨 앞, 코랄 링) */
@@ -31,8 +36,14 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       data-testid="room-bar-switch"
       @click="emit('open')"
     >
-      <NavIcon name="share" class="text-ink" data-testid="header-icon" />
-      <h1 class="m-0 flex-1 min-w-0 truncate font-extrabold text-ink text-base" data-testid="room-bar-name">{{ label }}</h1>
+      <span class="shrink-0 inline-flex" :data-kind="scopeKind" data-testid="header-icon">
+        <GlobeIcon v-if="scopeKind === 'global'" :size="22" class="text-[var(--color-bar-green)]" />
+        <PeopleIcon v-else-if="scopeKind === 'private'" :size="22" class="text-ink" />
+        <WifiIcon v-else :size="22" class="text-ink" />
+      </span>
+      <h1 class="m-0 min-w-0 truncate font-extrabold text-ink text-base" data-testid="room-bar-name">{{ label }}</h1>
+      <ChevronIcon class="text-ink" dir="down" :size="18" />
+      <span class="flex-1"></span>
     </button>
     <button
       v-if="inviteChip"
@@ -52,7 +63,11 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       @click="emit('devices')"
     >
       <span id="room-devices-count" class="sr-only">{{ t('mobile.devicesCountDesc', { n: total }) }}</span>
-      <span class="inline-flex justify-end w-[104px]" data-testid="room-bar-avatar-slot"><RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose :max="5" /></span>
+      <span class="relative inline-flex justify-end w-[104px]" data-testid="room-bar-avatar-slot">
+        <RoomAvatars :members="shown" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
+        <span class="absolute -top-1.5 -right-1.5 z-10 inline-flex items-center justify-center w-4 h-4 rounded-full bg-ink text-white text-[10px] font-bold leading-none tabular-nums" aria-hidden="true" data-testid="room-bar-count-badge">{{ total }}</span>
+      </span>
+      <ChevronIcon class="text-ink" dir="right" :size="18" />
     </button>
   </header>
 </template>

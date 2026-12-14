@@ -938,7 +938,7 @@
     "pairOneToOne": "Kết nối",
     "pairAria": "Gửi yêu cầu kết nối tới {name}",
     "waitingAccept": "Đang chờ họ chấp nhận",
-    "helpHint": "Cách dùng ›",
+    "helpHint": "Cách dùng",
     "fileMenuMore": "Thêm thao tác với tệp",
     "confirmClearTitle": "Xóa tất cả tệp?",
     "confirmClearBody": "{n} tệp trong phòng này sẽ biến mất khỏi mọi thiết bị. Không thể hoàn tác.",
@@ -1044,7 +1044,7 @@
     "showQr": "Hiện mã QR",
     "hintIp": "Trên máy tính, mở clipboardapp.org cùng Wi-Fi là nó tự hiện ở đây",
     "hintGroup": "Quét mã QR hoặc mở liên kết để vào phòng này",
-    "otherNetwork": "Xem {n} thiết bị ở mạng khác ›"
+    "otherNetwork": "Xem {n} thiết bị ở mạng khác"
   },
   "invite": {
     "shareText": "Gửi tệp và văn bản giữa các thiết bị ngay lập tức với Clipboard Share",

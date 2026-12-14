@@ -143,7 +143,8 @@ describe('탭 머리줄 아이콘 = 하단 내비 아이콘', () => {
     const bar = mount(RoomBar, { props: { label: 'x' }, global: g })
     const rooms = mount(RoomsTab, { props: { rows: [] }, global: g })
     const settings = mount(SettingsTab, { global: g })
-    expect(bar.get('[data-testid="header-icon"] path').attributes('d')).toBe(navD('share'))
+    // 공유 탭 머리줄 아이콘은 방 종류 아이콘(기본 = 같은 네트워크 와이파이)으로 바뀌었다
+    expect(bar.get('[data-testid="header-icon"]').find('[data-testid="icon-wifi"]').exists()).toBe(true)
     expect(rooms.get('[data-testid="page-title"] path').attributes('d')).toBe(navD('rooms'))
     expect(settings.get('[data-testid="page-title"] path').attributes('d')).toBe(navD('settings'))
     expect(bar.find('img').exists()).toBe(false)

@@ -938,7 +938,7 @@
     "pairOneToOne": "Připojit",
     "pairAria": "Poslat žádost o připojení zařízení {name}",
     "waitingAccept": "Čekání na přijetí",
-    "helpHint": "Jak to funguje ›",
+    "helpHint": "Jak to funguje",
     "fileMenuMore": "Další akce se souborem",
     "confirmClearTitle": "Smazat všechny soubory?",
     "confirmClearBody": "Soubory v této místnosti ({n}) zmizí ze všech zařízení. Nelze vrátit zpět.",
@@ -1044,7 +1044,7 @@
     "showQr": "Ukázat QR",
     "hintIp": "Na PC otevřete clipboardapp.org ve stejné Wi-Fi a zobrazí se tady automaticky",
     "hintGroup": "Naskenujte QR kód nebo otevřete odkaz a připojíte se do této místnosti",
-    "otherNetwork": "Zobrazit zařízení z jiných sítí ({n}) ›"
+    "otherNetwork": "Zobrazit zařízení z jiných sítí ({n})"
   },
   "invite": {
     "shareText": "Posílejte soubory a text mezi zařízeními hned pomocí Clipboard Share",

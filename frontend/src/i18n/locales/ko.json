@@ -938,7 +938,7 @@
     "pairOneToOne": "연결하기",
     "pairAria": "{name}에게 연결 요청하기",
     "waitingAccept": "수락 기다리는 중",
-    "helpHint": "사용법 보기 ›",
+    "helpHint": "사용법 보기",
     "fileMenuMore": "파일 메뉴 더 보기",
     "confirmClearTitle": "모든 파일을 삭제할까요?",
     "confirmClearBody": "이 방의 파일 {n}개가 모든 기기에서 사라져요. 되돌릴 수 없어요.",
@@ -1044,7 +1044,7 @@
     "showQr": "QR 보여주기",
     "hintIp": "PC는 같은 와이파이에서 clipboardapp.org 를 열면 자동으로 여기에 나타나요",
     "hintGroup": "찍거나 링크를 열면 이 방으로 들어와요",
-    "otherNetwork": "다른 네트워크 기기 {n}대 보기 ›"
+    "otherNetwork": "다른 네트워크 기기 {n}대 보기"
   },
   "invite": {
     "shareText": "Clipboard Share로 기기끼리 파일과 텍스트를 바로 주고받아요",

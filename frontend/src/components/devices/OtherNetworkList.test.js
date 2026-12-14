@@ -23,15 +23,15 @@ const mkGroup = (props = {}, states = {}) => {
 }
 
 describe('OtherNetworkList 접힘·목록', () => {
-  it('제목 "다른 네트워크 기기 N대 ▾"가 기본 접힘, 누르면 ▴ 와 함께 펼쳐진다', async () => {
+  it('제목 "다른 네트워크 기기 N대"가 기본 접힘(화살표 아래), 누르면 화살표 위와 함께 펼쳐진다', async () => {
     const { w } = mkPair()
     expect(w.get('[data-testid="other-network-title"]').text()).toBe('다른 네트워크 기기 3대')
     expect(w.get('[data-testid="other-network-toggle"]').attributes('aria-expanded')).toBe('false')
-    expect(w.text()).toContain('▾')
+    expect(w.get('[data-testid="other-network-toggle"] [data-testid="icon-chevron"]').attributes('data-dir')).toBe('down')
     expect(w.find('[data-testid="other-network-body"]').exists()).toBe(false)
     await w.get('[data-testid="other-network-toggle"]').trigger('click')
     expect(w.get('[data-testid="other-network-toggle"]').attributes('aria-expanded')).toBe('true')
-    expect(w.text()).toContain('▴')
+    expect(w.get('[data-testid="other-network-toggle"] [data-testid="icon-chevron"]').attributes('data-dir')).toBe('up')
     expect(w.findAll('[data-testid="other-network-item"]')).toHaveLength(3)
     await w.get('[data-testid="other-network-toggle"]').trigger('click')
     expect(w.find('[data-testid="other-network-body"]').exists()).toBe(false)

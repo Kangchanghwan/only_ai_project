@@ -938,7 +938,7 @@
     "pairOneToOne": "Csatlakozás",
     "pairAria": "Csatlakozási kérés küldése: {name}",
     "waitingAccept": "Várakozás az elfogadásra",
-    "helpHint": "Használati útmutató ›",
+    "helpHint": "Használati útmutató",
     "fileMenuMore": "További fájlműveletek",
     "confirmClearTitle": "Törlöd az összes fájlt?",
     "confirmClearBody": "A szoba {n} fájlja minden eszközről eltűnik. Ez nem vonható vissza.",
@@ -1044,7 +1044,7 @@
     "showQr": "QR megjelenítése",
     "hintIp": "Számítógépen nyisd meg a clipboardapp.org oldalt ugyanazon a Wi-Fi-n, és magától megjelenik itt",
     "hintGroup": "Olvasd be a QR-kódot vagy nyisd meg a hivatkozást, és csatlakozol ehhez a szobához",
-    "otherNetwork": "{n} eszköz megtekintése más hálózatokról ›"
+    "otherNetwork": "{n} eszköz megtekintése más hálózatokról"
   },
   "invite": {
     "shareText": "Küldj fájlokat és szöveget az eszközeid között azonnal a Clipboard Share segítségével",

@@ -1,4 +1,5 @@
 <script setup>
+import ChevronIcon from '../icons/ChevronIcon.vue'
 /** 설정: 내 이름·다시 뽑기, 도착 알림, 앱 설치, 사용법, 언어·테마, 링크 */
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -94,8 +95,8 @@ const rowBtn = 'w-full min-h-[52px] px-3 flex items-center justify-between gap-3
       <span class="px-2 py-1 text-xs font-extrabold" :class="push.enabled.value ? 'bg-ink text-on-ink' : 'border border-border text-text-secondary'">{{ push.permission.value === 'denied' ? t('arrival.pushBlocked') : push.enabled.value ? t('arrival.pushOn') : t('arrival.pushEnable') }}</span>
     </button>
     <p v-if="push.supported.value && push.permission.value === 'denied'" class="m-0 px-3 pb-3 text-xs text-text-secondary" data-testid="settings-push-blocked">{{ t('arrival.pushBlockedHint') }}</p>
-    <button v-if="showInstall" type="button" :class="rowBtn" data-testid="settings-install" @click="onInstall"><span>{{ t('pwa.installLabel') }}</span><span aria-hidden="true">›</span></button>
-    <button type="button" :class="rowBtn" data-testid="settings-help" @click="emit('open-help')"><span>{{ t('mobile.settingsHowTo') }}</span><span aria-hidden="true">›</span></button>
+    <button v-if="showInstall" type="button" :class="rowBtn" data-testid="settings-install" @click="onInstall"><span>{{ t('pwa.installLabel') }}</span><ChevronIcon dir="right" :size="18" /></button>
+    <button type="button" :class="rowBtn" data-testid="settings-help" @click="emit('open-help')"><span>{{ t('mobile.settingsHowTo') }}</span><ChevronIcon dir="right" :size="18" /></button>
 
     <section class="px-3 py-4 border-b border-border flex flex-col gap-3" data-testid="settings-display">
       <h2 class="m-0 text-xs font-extrabold text-text-secondary">{{ t('mobile.settingsLanguage') }}</h2>
