@@ -153,6 +153,30 @@ export function useFileManager() {
   }
 
   /**
+   * options.reuseInflight 를 켠 호출만: 같은 룸·같은 옵션의 목록 요청이 막 나가 아직 오는 중이면 그 요청을 같이 쓴다.
+   * (끄면 새 조회는 항상 새 응답을 받는다. 오래된 응답이 최신을 덮지 못하는 보장이 그것에 기대고 있다)
+   * 연결 직후 ip/global 목록을 받고, 1:1·그룹 방 입장이 끝나 전체를 다시 부를 때 같은 요청이 두 번 나가고
+   * 첫 응답이 버려지던 일을 막는다. 오래된(2초 넘은) 요청은 쓰지 않는다: 그 사이 올린·지운 파일이 빠질 수 있다.
+   * 조회 중 생긴 변경은 inFlightLoads 동안 계속 기록되므로(pendingMutations) 같이 쓴 응답에도 덧씌워진다.
+   */
+  const inflightLists = new Map()
+  const LIST_REUSE_MS = 2000
+  function fetchRoomList(roomId, options, reuse) {
+    const key = `${roomId}|${JSON.stringify(options || {})}`
+    const hit = inflightLists.get(key)
+    if (reuse && hit && Date.now() - hit.at < LIST_REUSE_MS) return hit.promise
+    const promise = (async () => {
+      const result = await r2Service.loadFiles(roomId, options)
+      return { roomId, result: await resolveListFolders(roomId, result) }
+    })()
+    const entry = { at: Date.now(), promise }
+    inflightLists.set(key, entry)
+    const done = () => { if (inflightLists.get(key) === entry) inflightLists.delete(key) }
+    promise.then(done, done)
+    return promise
+  }
+
+  /**
    * 여러 룸의 파일 목록을 불러와 출처 구분 없이 하나로 병합한다.
    * 각 파일 객체는 내부적으로 자신의 roomId를 보유한다(삭제/용량 검증용).
    *
@@ -164,6 +188,7 @@ export function useFileManager() {
    * @returns {Promise<void>}
    */
   async function loadFilesFromRooms(roomIds, options = {}) {
+    const { reuseInflight = false, ...loadOptions } = options || {}
     const ids = (roomIds || []).filter(Boolean)
     if (ids.length === 0) {
       console.warn('[useFileManager] roomIds가 없습니다')
@@ -182,10 +207,7 @@ export function useFileManager() {
     let settled
     try {
       settled = await Promise.allSettled(
-        ids.map(async (roomId) => {
-          const result = await r2Service.loadFiles(roomId, options)
-          return { roomId, result: await resolveListFolders(roomId, result) }
-        })
+        ids.map((roomId) => fetchRoomList(roomId, loadOptions, reuseInflight))
       )
     } catch (err) {
       endLoad()
