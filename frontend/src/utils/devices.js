@@ -1,4 +1,5 @@
-import { isValidIdentity, sameIdentity } from './identity'
+import { isValidIdentity, sameIdentity, deviceAndBrowser } from './identity'
+import { formatUploadTime } from './fileUtils'
 
 /** 기기 목록에서 "나"인지 판별 (소켓 ID 우선, 없으면 정체성 비교) */
 export function isMeDevice(device, mySocketId, myIdentity) {
@@ -51,4 +52,17 @@ export function mergeSameDevice(devices, mySocketId = null, priorityIds = null) 
     const allAway = x.every((d) => d.away === true)
     return { ...rep, away: allAway ? true : false }
   })
+}
+
+/** 두 기기 목록 공통 둘째 줄: "기기·브라우저 · N분 전 접속". 기기·브라우저가 없으면 종류(PC/휴대폰/태블릿), 접속 시각이 없으면 생략 */
+export function deviceSubline(d, t) {
+  let base = d?.browser ? String(deviceAndBrowser(d || {}, t) || '').trim() : ''
+  if (!base) base = d?.deviceType === 'mobile' ? t('otherNet.kindPhone') : d?.deviceType === 'tablet' ? t('otherNet.kindTablet') : d?.deviceType === 'desktop' ? t('otherNet.kindPc') : ''
+  const seen = d?.joinedAt ? t('otherNet.seen', { when: formatUploadTime(d.joinedAt) }) : ''
+  return [base, seen].filter(Boolean).join(' · ')
+}
+
+/** 시트용 최근 접속순(joinedAt 내림차순) 복사본. 원본 배열은 건드리지 않는다 */
+export function sortByRecent(devices) {
+  return [...(devices || [])].sort((a, b) => (b?.joinedAt || 0) - (a?.joinedAt || 0))
 }

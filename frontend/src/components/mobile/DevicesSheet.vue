@@ -9,6 +9,7 @@ import OtherNetworkList from '../devices/OtherNetworkList.vue'
 import { sasImages } from '../../utils/sasImages'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
 import { isValidIdentity, identityName } from '../../utils/identity'
+import { sortByRecent } from '../../utils/devices'
 import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import { useRosterPolling } from '../../composables/devices/useRosterPolling'
 const { t } = useI18n()
@@ -46,6 +47,7 @@ const pinned = computed(() => {
 const pinImages = computed(() => sasImages(pinned.value?.st?.sas))
 const pinReady = ref(false)
 const otherCount = computed(() => props.otherNetwork.length + props.otherMore)
+const sortedDevices = computed(() => sortByRecent(props.devices))
 const total = computed(() => props.devices.length + (props.me ? 1 : 0))
 useRosterPolling(() => props.open)
 useEscapeClose(() => props.open, () => emit('close'))
@@ -74,7 +76,7 @@ useEscapeClose(() => props.open, () => emit('close'))
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain" data-testid="devices-scroll">
       <ul class="m-0 p-3 flex flex-col gap-2" data-testid="devices-list">
         <DeviceListRow v-if="me" :device="me" is-me :pairable="false" :me-hint="tr('mobile.rerollHint')" :reroll-disabled="rerollWait" @reroll="emit('reroll')" />
-        <DeviceListRow v-for="d in devices" :key="d.socketId || d.browser" :device="d" :pairable="pairable" />
+        <DeviceListRow v-for="d in sortedDevices" :key="d.socketId || d.browser" :device="d" :pairable="pairable" />
       </ul>
       <OtherNetworkList v-if="otherCount > 0" class="px-3 pb-3" :mode="otherMode" :room-id="otherRoomId" :devices="otherNetwork" :more="otherMore" />
       </div>

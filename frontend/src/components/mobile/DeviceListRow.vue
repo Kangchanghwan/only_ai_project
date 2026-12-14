@@ -6,7 +6,8 @@ import { computed, inject, watch, onBeforeUnmount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AnimalAvatar from '../devices/AnimalAvatar.vue'
 import { sasImages } from '../../utils/sasImages'
-import { isValidIdentity, identityName, deviceAndBrowser } from '../../utils/identity'
+import { isValidIdentity, identityName } from '../../utils/identity'
+import { deviceSubline } from '../../utils/devices'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
 import { usePairRowState, deviceDisplayName } from '../../composables/devices/useDevicesPanel'
 
@@ -25,7 +26,7 @@ const emit = defineEmits(['reroll'])
 const { pair, st, pending, seconds, images, confirmed, viaQr } = usePairRowState(() => props.device)
 const valid = computed(() => isValidIdentity(props.device.identity))
 const name = computed(() => deviceDisplayName(props.device, t))
-const sub = computed(() => (valid.value ? deviceAndBrowser(props.device, t) : ''))
+const sub = computed(() => deviceSubline(props.device, t))
 const incoming = computed(() => {
   if (props.isMe || !pair?.incoming) return null
   const s = pair.incoming.value

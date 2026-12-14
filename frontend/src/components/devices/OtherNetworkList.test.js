@@ -45,15 +45,16 @@ describe('OtherNetworkList 접힘·목록', () => {
   it('최근 접속 순으로 정렬, 항목은 이름 + 종류 + 최근 접속', () => {
     const { w } = mkPair({ open: true })
     const metas = w.findAll('[data-testid="other-network-meta"]').map((m) => m.text())
-    expect(metas[0]).toContain('휴대폰') // joinedAt 가장 최근(1분 전)
-    expect(metas[1]).toContain('태블릿')
-    expect(metas[2]).toContain('PC')
+    expect(metas[0]).toMatch(/ · 1분 전 접속$/) // joinedAt 가장 최근(1분 전)
+    expect(metas[1]).toMatch(/ · 3분 전 접속$/)
+    expect(metas[2]).toMatch(/ · 5분 전 접속$/)
+    expect(metas[0]).toContain('iPhone')
     expect(metas[0]).toContain('접속')
     expect(w.findAll('[data-testid="other-network-name"]')).toHaveLength(3)
   })
-  it('종류·접속 시각 정보가 없으면 그 부분은 비운다', () => {
-    const { w } = mkPair({ devices: [dev('z', 2, { deviceType: undefined, joinedAt: undefined })], open: true })
-    expect(w.get('[data-testid="other-network-meta"]').text()).toBe('')
+  it('기기·브라우저가 없으면 종류로 대체, 접속 시각이 없으면 생략한다', () => {
+    const { w } = mkPair({ devices: [dev('z', 2, { browser: undefined, joinedAt: undefined })], open: true })
+    expect(w.get('[data-testid="other-network-meta"]').text()).toBe('PC')
   })
 })
 
@@ -61,8 +62,8 @@ describe('OtherNetworkList 버튼 모드', () => {
   it('pair: "연결 요청"(코랄 테두리) → pair.invite(기기), 안내 문구', async () => {
     const { w, ctx } = mkPair({ open: true })
     const btn = w.findAll('[data-testid="other-network-request"]')[0]
-    expect(btn.text()).toBe('연결 요청')
-    expect(btn.classes()).toContain('border-primary')
+    expect(btn.text()).toBe('연결하기')
+    expect(btn.classes()).toContain('border-ink')
     await btn.trigger('click')
     expect(ctx.invite).toHaveBeenCalledWith(expect.objectContaining({ socketId: 'b' }))
     expect(w.get('[data-testid="other-network-hint"]').text()).toBe('수락하면 둘만 쓰는 방이 열려요')

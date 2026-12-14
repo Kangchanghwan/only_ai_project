@@ -96,3 +96,12 @@ describe('DevicesSheet', () => {
     w.unmount()
   })
 })
+
+import { sortByRecent } from '../../utils/devices'
+describe('시트 정렬', () => {
+  it('sortByRecent: joinedAt 내림차순, 원본 배열 유지', () => {
+    const src = [{ socketId: 'a', joinedAt: 1 }, { socketId: 'b', joinedAt: 3 }, { socketId: 'c', joinedAt: 2 }]
+    expect(sortByRecent(src).map((d) => d.socketId)).toEqual(['b', 'c', 'a'])
+    expect(src.map((d) => d.socketId)).toEqual(['a', 'b', 'c'])
+  })
+})
