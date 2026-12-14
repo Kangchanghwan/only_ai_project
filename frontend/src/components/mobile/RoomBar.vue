@@ -35,14 +35,6 @@ const shown = computed(() => all.value.filter((d) => isValidIdentity(d.identity)
       <h1 class="m-0 flex-1 min-w-0 truncate font-extrabold text-ink text-base" data-testid="room-bar-name">{{ label }}</h1>
     </button>
     <button
-      type="button"
-      class="shrink-0 min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-none border-[1.5px] border-ink bg-transparent text-ink text-sm font-extrabold whitespace-nowrap"
-      :aria-label="t('mobile.devicesList')"
-      aria-haspopup="dialog"
-      data-testid="room-bar-devices-count"
-      @click="emit('devices')"
-    ><span class="w-2 h-2 rounded-full bg-scope-global shrink-0" aria-hidden="true"></span>{{ t('mobile.deviceCount', { count: total }) }}</button>
-    <button
       v-if="inviteChip"
       type="button"
       class="shrink-0 min-h-[44px] px-3 rounded-none border-[1.5px] border-primary bg-transparent text-primary text-sm font-extrabold whitespace-nowrap"

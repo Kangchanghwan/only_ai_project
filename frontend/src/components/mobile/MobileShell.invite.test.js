@@ -97,17 +97,9 @@ describe('초대 시트(모바일 공유하기)', () => {
     w.unmount()
     delete navigator.share
   })
-  it('RoomBar: "기기 N대" 버튼은 초대 칩 왼쪽에 있고 누르면 devices 이벤트, 칩이 없어도 보인다', async () => {
-    const w = mount(RoomBar, { props: { label: 'x', me: dev(9), others: [dev(1), dev(2)], inviteChip: false }, global: { plugins: [i18n] } })
-    const b = w.get('[data-testid="room-bar-devices-count"]')
-    expect(b.text()).toBe('기기 3대')
-    expect(b.classes()).toEqual(expect.arrayContaining(['border-ink', 'rounded-none']))
-    await b.trigger('click')
-    expect(w.emitted('devices')).toHaveLength(1)
-    const c = mount(RoomBar, { props: { label: 'x', me: dev(9), inviteChip: true }, global: { plugins: [i18n] } })
-    const html = c.html()
-    expect(html.indexOf('room-bar-devices-count')).toBeLessThan(html.indexOf('room-bar-invite-chip'))
-    expect(c.get('[data-testid="room-bar-devices-count"]').text()).toBe('기기 1대')
+  it('RoomBar: 상단에 "기기 N대" 버튼은 두지 않는다', () => {
+    const w = mount(RoomBar, { props: { label: 'x', me: dev(9), others: [dev(1)], inviteChip: true }, global: { plugins: [i18n] } })
+    expect(w.find('[data-testid="room-bar-devices-count"]').exists()).toBe(false)
   })
   it('RoomBar 칩: 누르면 invite 이벤트', async () => {
     const w = mount(RoomBar, { props: { label: 'x', me: dev(9), inviteChip: true }, global: { plugins: [i18n] } })
