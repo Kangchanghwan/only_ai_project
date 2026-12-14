@@ -57,6 +57,7 @@ import { usePrivateRooms } from './composables/room/usePrivateRooms.js'
 import { notificationService } from './services/notificationService.js'
 import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { b64u } from './utils/lockCrypto.js'
+import './test/preloadSheets'
 
 const G = 'prv-g-' + 'ab12'.repeat(6)
 const G2 = 'prv-g-' + 'cd34'.repeat(6)
@@ -103,6 +104,7 @@ describe('App 그림 코드 (폰)', () => {
     room(w).vm.$emit('group-create')
     await vi.waitFor(() => expect(mock().hosts).toHaveLength(1))
     await flush()
+    await vi.waitFor(() => expect(q('group-invite-tab-picture')).not.toBeNull()) // 시트는 처음 열 때 불러온다
     expect(q('group-invite-tab-picture').getAttribute('aria-selected')).toBe('true')
     expect(q('picture-code-show')).not.toBeNull()
     expect(track).not.toHaveBeenCalledWith('code_enter_open')

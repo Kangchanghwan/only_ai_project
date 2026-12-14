@@ -42,6 +42,7 @@ import { notificationService } from './services/notificationService.js'
 import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { newRoomSecret } from './utils/pairCrypto.js'
 import { buildInviteUrl } from './utils/groupInvite.js'
+import './test/preloadSheets'
 
 const G = 'prv-g-' + 'ab12'.repeat(6)
 const G2 = 'prv-g-' + 'cd34'.repeat(6)
@@ -86,7 +87,7 @@ describe('App 그룹 방', () => {
       window.__csGroupInvite = inviteHash()
       w = await mountApp()
       expect(window.__csGroupInvite).toBeUndefined()
-      expect(q('group-join-sheet')).not.toBeNull()
+      await vi.waitFor(() => expect(q('group-join-sheet')).not.toBeNull())
       expect(q('group-join-title').textContent).toBe("'친구 방'에 들어갈까요?")
       expect(joinPrivate).not.toHaveBeenCalled()
       expect(pr.has(G2)).toBe(false)
@@ -122,7 +123,7 @@ describe('App 그룹 방', () => {
       window.__csGroupInvite = inviteHash()
       w = await mountApp()
       const overlay = () => w.findComponent({ name: 'WindowDropOverlay' })
-      expect(q('group-join-sheet')).not.toBeNull()
+      await vi.waitFor(() => expect(q('group-join-sheet')).not.toBeNull())
       expect(overlay().props('blocked')).toBe(true)
       q('group-join-cancel').click()
       await flush()
@@ -166,7 +167,7 @@ describe('App 그룹 방', () => {
       window.__csGroupInvite = inviteHash()
       window.dispatchEvent(new Event('cs-group-invite'))
       await flush()
-      expect(q('group-join-sheet')).not.toBeNull()
+      await vi.waitFor(() => expect(q('group-join-sheet')).not.toBeNull())
       expect(window.__csGroupInvite).toBeUndefined()
       expect(joinPrivate).not.toHaveBeenCalled()
     })
@@ -183,7 +184,7 @@ describe('App 그룹 방', () => {
       expect(createPrivate).toHaveBeenCalledTimes(1)
       expect(pr.has(G)).toBe(true)
       expect(room(w).props('scope')).toBe('prv:' + G)
-      expect(q('group-invite-sheet')).not.toBeNull()
+      await vi.waitFor(() => expect(q('group-invite-sheet')).not.toBeNull())
       expect(q('group-invite-qr').getAttribute('src')).toBe('data:image/png;base64,QR')
       expect(track).toHaveBeenCalledWith('group_create')
     })
@@ -197,7 +198,7 @@ describe('App 그룹 방', () => {
       room(w).vm.$emit('group-invite', G)
       await flush()
       expect(invitePrivate).toHaveBeenCalledWith(G)
-      expect(q('group-invite-sheet')).not.toBeNull()
+      await vi.waitFor(() => expect(q('group-invite-sheet')).not.toBeNull())
     })
   })
 

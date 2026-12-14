@@ -27,6 +27,7 @@ vi.mock('./composables/ui/useSeoMeta', () => ({ useSeoMeta: vi.fn() }))
 
 import App from './App.vue'
 import i18n from './i18n/index.js'
+import './test/preloadSheets'
 
 const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'uploads'] }
 const flush = async () => { for (let i = 0; i < 5; i++) await flushPromises() }
@@ -74,8 +75,7 @@ describe('App 공개 전송 확인 / 붙여넣기 가드', () => {
     await flush()
     const result = textEmit(w, 'secret')
     await flush()
-    const dlg = document.querySelector('[data-testid="public-share-confirm"]')
-    expect(dlg).not.toBeNull()
+    await vi.waitFor(() => expect(document.querySelector('[data-testid="public-share-confirm"]')).not.toBeNull()) // 시트는 처음 열 때 불러온다
     document.querySelector('[data-testid="public-confirm-cancel"]').click()
     expect(await result).toBe(false)
     expect(publish).not.toHaveBeenCalled()
@@ -108,7 +108,7 @@ describe('App 공개 전송 확인 / 붙여넣기 가드', () => {
     const file = new File(['x'], 'a.txt')
     room(w).vm.$emit('upload-files', [file])
     await flush()
-    expect(document.querySelector('[data-testid="public-share-confirm"]')).not.toBeNull()
+    await vi.waitFor(() => expect(document.querySelector('[data-testid="public-share-confirm"]')).not.toBeNull())
     document.querySelector('[data-testid="public-confirm-cancel"]').click()
     await flush()
     expect(uploadFilesMock).not.toHaveBeenCalled()

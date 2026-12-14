@@ -6,6 +6,7 @@
  * 이름을 주고받으며 위에서 아래 순서로 한 번씩 실행된다 (원래 한 파일에 있던 순서 그대로).
  */
 import { defineAsyncComponent, provide } from 'vue'
+import { useShownOnce } from './composables/ui/useShownOnce'
 import { GROUP_INVITE_CONTEXT_KEY } from './utils/groupInviteContext'
 import { isPrivateScope, privateRoomIdOfScope } from './composables/room/useShareScope'
 import { isGroupRoomId } from './utils/groupRoom'
@@ -41,6 +42,18 @@ const {
   handleShareConfirm, handleShareCancel
 } = ctx
 provide(GROUP_INVITE_CONTEXT_KEY, groupInviteContext)
+// 시트는 처음 필요할 때 코드를 불러와 마운트한다(첫 화면에서 13개 시트 청크를 받지 않는다). 한 번 열린 뒤에는 닫힘 애니메이션을 위해 유지
+const shownPublicShareConfirm = useShownOnce(() => publicGuard.isOpen.value)
+const shownPairRequestSheet = useShownOnce(() => incomingSession.value || pairFlow.announcement.value)
+const shownPairConfirmSheet = useShownOnce(() => pairFlow.confirming.value)
+const shownGroupInviteSheet = useShownOnce(() => groupRooms.inviteSheet.value)
+const shownGroupInviteRequestSheet = useShownOnce(() => groupInvite.incoming.value)
+const shownRoomAddSheet = useShownOnce(() => groupRooms.choiceSheet.value)
+const shownPictureCodeEnterSheet = useShownOnce(() => groupRooms.enterSheet.value)
+const shownMultiDownloadSheet = useShownOnce(() => multiDownload.sheet.value)
+const shownLegacyInviteSheet = useShownOnce(() => groupRooms.legacySheet.value)
+const shownGroupJoinSheet = useShownOnce(() => groupRooms.joinSheet.value)
+const shownShareConfirmSheet = useShownOnce(() => isShareConfirmOpen.value)
 </script>
 
 
@@ -76,20 +89,20 @@ provide(GROUP_INVITE_CONTEXT_KEY, groupInviteContext)
       <!-- 알림 토스트 -->
       <NotificationToast :message="notification.notification.value" :undo="undoToast" @undo="undoPendingDelete" />
 
-      <PublicShareConfirm
+      <PublicShareConfirm v-if="shownPublicShareConfirm"
         :is-open="publicGuard.isOpen.value"
         @confirm="publicGuard.accept()"
         @cancel="publicGuard.cancel()"
       />
 
       <!-- 1:1 연결: 받은 요청 / 그림 확인 -->
-      <PairRequestSheet
+      <PairRequestSheet v-if="shownPairRequestSheet"
         :session="incomingSession"
         :announcement="pairFlow.announcement.value"
         @respond="({ accept, block, same, mismatch }) => pairFlow.respond(accept, { block, same, mismatch })"
         @cancel="pairFlow.cancel(incomingSession?.sessionId)"
       />
-      <PairConfirmSheet
+      <PairConfirmSheet v-if="shownPairConfirmSheet"
         :session="pairFlow.confirming.value"
         :me="{ identity: socket.myIdentity.value }"
         @confirm="pairFlow.confirm"
@@ -97,7 +110,7 @@ provide(GROUP_INVITE_CONTEXT_KEY, groupInviteContext)
       />
 
       <!-- 그룹 방: 초대 QR / 입장 확인 (링크를 열어도 이 시트에서 "들어가기"를 눌러야 들어간다) -->
-      <GroupInviteSheet
+      <GroupInviteSheet v-if="shownGroupInviteSheet"
         :sheet="groupRooms.inviteSheet.value"
         :tab="groupRooms.inviteTab.value"
         :code-state="groupRooms.codeState.value"
@@ -110,9 +123,9 @@ provide(GROUP_INVITE_CONTEXT_KEY, groupInviteContext)
         @code-decide="groupRooms.decideCode"
       />
       <!-- 그룹 방 초대를 받았을 때(다른 네트워크 기기가 "이 방에 초대"를 눌렀다) -->
-      <GroupInviteRequestSheet :request="groupInvite.incoming.value" @respond="groupInvite.respond" @cancel="groupInvite.cancel" />
-      <RoomAddSheet :open="groupRooms.choiceSheet.value" @close="groupRooms.closeChoice" @create="groupRooms.createFromChoice" @enter="groupRooms.openEnter" />
-      <PictureCodeEnterSheet
+      <GroupInviteRequestSheet v-if="shownGroupInviteRequestSheet" :request="groupInvite.incoming.value" @respond="groupInvite.respond" @cancel="groupInvite.cancel" />
+      <RoomAddSheet v-if="shownRoomAddSheet" :open="groupRooms.choiceSheet.value" @close="groupRooms.closeChoice" @create="groupRooms.createFromChoice" @enter="groupRooms.openEnter" />
+      <PictureCodeEnterSheet v-if="shownPictureCodeEnterSheet"
         :open="groupRooms.enterSheet.value"
         :status="groupRooms.enterState.value.status"
         :warn="groupRooms.enterState.value.warn"
@@ -121,8 +134,8 @@ provide(GROUP_INVITE_CONTEXT_KEY, groupInviteContext)
         @submit="groupRooms.submitCode"
         @cancel="groupRooms.cancelEnter"
       />
-      <MultiDownloadSheet :sheet="multiDownload.sheet.value" @close="multiDownload.close" @run="multiDownload.run" />
-      <LegacyInviteSheet
+      <MultiDownloadSheet v-if="shownMultiDownloadSheet" :sheet="multiDownload.sheet.value" @close="multiDownload.close" @run="multiDownload.run" />
+      <LegacyInviteSheet v-if="shownLegacyInviteSheet"
         :sheet="groupRooms.legacySheet.value"
         :status="legacyStatus"
         :peer-name="legacyPeerName"
@@ -130,12 +143,12 @@ provide(GROUP_INVITE_CONTEXT_KEY, groupInviteContext)
         @mine-shown="groupRooms.trackRoomQrOpen('private')"
         @arrived="groupRooms.legacyArrived(legacyPeerName)"
         @close="groupRooms.closeLegacy" @create="groupRooms.createFromLegacy" />
-      <GroupJoinSheet :sheet="groupRooms.joinSheet.value" @confirm="groupRooms.confirmJoin" @cancel="groupRooms.cancelJoin" />
+      <GroupJoinSheet v-if="shownGroupJoinSheet" :sheet="groupRooms.joinSheet.value" @confirm="groupRooms.confirmJoin" @cancel="groupRooms.cancelJoin" />
 
       <FileEditSheet v-if="editSheet" :file="editSheet.file" :tool="editSheet.tool" :scope="editSheet.scope" :hooks="editSheet.hooks" :name-hint="editSheet.nameHint" :edit-meta="editSheet.meta" @close="editSheet = null" />
 
       <!-- 모바일 Share Sheet 공유 확인 시트 -->
-      <ShareConfirmSheet
+      <ShareConfirmSheet v-if="shownShareConfirmSheet"
         :is-open="isShareConfirmOpen"
         :file-count="shareConfirmSummary.fileCount"
         :has-text="shareConfirmSummary.hasText"
