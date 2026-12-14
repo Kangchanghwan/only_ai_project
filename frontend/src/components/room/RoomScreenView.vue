@@ -302,6 +302,11 @@ const scopeAvatars = (list) => {
   const others = (list || []).filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value) && isValidIdentity(d?.identity)).map((d) => ({ identity: d.identity }))
   return isValidIdentity(myIdentity.value) ? [{ identity: myIdentity.value }, ...others] : others
 }
+// 방 목록의 같은 네트워크·전체 공유 기기 수: 기기 목록 시트와 같은 계산(같은 기기의 여러 탭은 1대)
+const ipDeviceCount = computed(() => countRoomDevices(ipRoomDevices.value, mySocketId.value, myIdentity.value))
+const globalDeviceCount = computed(() => (socketService.globalRoomTruncated.value
+  ? socketService.globalRoomTotal.value
+  : countRoomDevices(globalRoomDevices.value, mySocketId.value, myIdentity.value)))
 const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
 const mobileIpMembers = computed(() => ipRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
 const mobileGlobalMembers = computed(() => globalRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
@@ -338,10 +343,10 @@ function mobileInviteQr() {
     :room-label="mobileRoomLabel"
     :others="mobileOthers"
     :room-rows="roomRows"
-    :ip-count="ipRoomDevices.length"
+    :ip-count="ipDeviceCount"
     :ip-members="mobileIpMembers"
     :global-members="mobileGlobalMembers"
-    :global-count="globalRoomDevices.length"
+    :global-count="globalDeviceCount"
     :me-device="mobileMeDevice"
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
     :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
