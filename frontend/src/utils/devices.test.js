@@ -69,3 +69,16 @@ describe('같은 브라우저 탭 합치기', () => {
     expect(mergeSameDevice([d('a'), d('b'), d('c', panda), d('e', { ...panda, suffix: 2 })])).toHaveLength(4)
   })
 })
+
+describe('countRoomDevices: 방에 접속 중인 기기 수(나 포함, 중복 없이)', () => {
+  const me = { adj: 1, animal: 1, suffix: 1 }
+  const other = { adj: 2, animal: 2, suffix: 1 }
+  it('나만 있으면 1, 같은 이름의 내 다른 탭은 다시 세지 않는다, 비면 0', async () => {
+    const { countRoomDevices } = await import('./devices')
+    expect(countRoomDevices([], 's1', me)).toBe(0)
+    expect(countRoomDevices(null, 's1', me)).toBe(0)
+    expect(countRoomDevices([{ socketId: 's1', identity: me }], 's1', me)).toBe(1)
+    expect(countRoomDevices([{ socketId: 's1', identity: me }, { socketId: 's9', identity: me }], 's1', me)).toBe(1)
+    expect(countRoomDevices([{ socketId: 's1', identity: me }, { socketId: 's2', identity: other }], 's1', me)).toBe(2)
+  })
+})

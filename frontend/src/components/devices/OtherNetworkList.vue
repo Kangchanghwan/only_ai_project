@@ -26,7 +26,9 @@ const props = defineProps({
   roomId: { type: String, default: '' },
   open: { type: Boolean, default: false },
   /** mode pair: 연결 요청 뒤 그림 확인(같아요/달라요)을 이 목록 안에서 한다 (기기 목록 창은 맨 위 고정 블록이 하므로 끈다) */
-  inlineConfirm: { type: Boolean, default: false }
+  inlineConfirm: { type: Boolean, default: false },
+  /** mode pair: 제목을 "다른 네트워크 기기 N대 (1:1 연결)"로 (같은 네트워크 초대 창) */
+  pairTitle: { type: Boolean, default: false }
 })
 const pair = inject(PAIR_CONTEXT_KEY, null)
 const group = inject(GROUP_INVITE_CONTEXT_KEY, null)
@@ -65,7 +67,7 @@ const reqClass = computed(() => (props.mode === 'group' ? 'border-[1.5px] border
       data-testid="other-network-toggle"
       @click="expanded = !expanded"
     >
-      <span class="flex-1 min-w-0 truncate text-sm font-bold text-ink" data-testid="other-network-title">{{ t('otherNet.title', { n: count }) }}</span>
+      <span class="flex-1 min-w-0 truncate text-sm font-bold text-ink" data-testid="other-network-title">{{ props.pairTitle && mode === 'pair' ? t('otherNet.titlePair', { n: count }) : t('otherNet.title', { n: count }) }}</span>
       <span class="shrink-0 text-ink" aria-hidden="true">{{ expanded ? '▴' : '▾' }}</span>
     </button>
     <div v-if="expanded" class="mt-1 flex flex-col gap-2" data-testid="other-network-body">

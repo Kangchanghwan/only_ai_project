@@ -87,12 +87,27 @@ describe('초대 시트(모바일 공유하기)', () => {
     const calls = []
     Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => { calls.push(d) } })
     const w = mount(PhoneConnectSheet, { props: { open: true, qrUrl: 'https://clipboardapp.org/#q' }, attachTo: document.body, global: { plugins: [i18n], provide: { [PAIR_CONTEXT_KEY]: pairCtx } } })
-    expect(document.body.querySelector('[data-testid="phone-connect-scan-line"]').textContent).toBe('다른 휴대폰 카메라로 찍으세요 · 다른 네트워크면 연결 요청이 와요')
+    const line = document.body.querySelector('[data-testid="phone-connect-scan-line"]')
+    expect(line.querySelector('p').textContent).toBe('폰 카메라로 찍으면 바로 연결돼요')
+    expect(line.textContent).toContain('같은 와이파이')
+    expect(line.textContent).toContain('1:1 연결 요청이 와요')
     document.body.querySelector('[data-testid="phone-connect-share"]').click()
     await new Promise((r) => setTimeout(r, 0))
     expect(calls[0]).toMatchObject({ title: 'Clipboard Share', url: 'https://clipboardapp.org/#q' })
     w.unmount()
     delete navigator.share
+  })
+  it('RoomBar: "기기 N대" 버튼은 초대 칩 왼쪽에 있고 누르면 devices 이벤트, 칩이 없어도 보인다', async () => {
+    const w = mount(RoomBar, { props: { label: 'x', me: dev(9), others: [dev(1), dev(2)], inviteChip: false }, global: { plugins: [i18n] } })
+    const b = w.get('[data-testid="room-bar-devices-count"]')
+    expect(b.text()).toBe('기기 3대')
+    expect(b.classes()).toEqual(expect.arrayContaining(['border-ink', 'rounded-none']))
+    await b.trigger('click')
+    expect(w.emitted('devices')).toHaveLength(1)
+    const c = mount(RoomBar, { props: { label: 'x', me: dev(9), inviteChip: true }, global: { plugins: [i18n] } })
+    const html = c.html()
+    expect(html.indexOf('room-bar-devices-count')).toBeLessThan(html.indexOf('room-bar-invite-chip'))
+    expect(c.get('[data-testid="room-bar-devices-count"]').text()).toBe('기기 1대')
   })
   it('RoomBar 칩: 누르면 invite 이벤트', async () => {
     const w = mount(RoomBar, { props: { label: 'x', me: dev(9), inviteChip: true }, global: { plugins: [i18n] } })

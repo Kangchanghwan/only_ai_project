@@ -788,7 +788,8 @@
     "inviteCard": "Telefon meghívása",
     "inviteCardSub": "Ezen a hálózaton",
     "line2Ip": "Másik hálózaton lévő telefon esetén csatlakozási kérés érkezik",
-    "legacyMine": "A szoba megnyitása a saját telefonomon"
+    "legacyMine": "A szoba megnyitása a saját telefonomon",
+    "inviteOther": "Másik eszköz meghívása"
   },
   "globalQr": {
     "open": "Megnyitás a telefonon",
@@ -1013,7 +1014,8 @@
     "cancel": "Mégse",
     "openRoom": "Szoba megnyitása",
     "pairHint": "Ha elfogadják, megnyílik egy privát szoba csak kettőtöknek",
-    "groupHint": "Ha elfogadják, csatlakoznak ehhez a szobához"
+    "groupHint": "Ha elfogadják, csatlakoznak ehhez a szobához",
+    "titlePair": "{n} eszköz más hálózaton (1:1 kapcsolat)"
   },
   "groupInvite": {
     "requestTitle": "Meghívás csoportszobába",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Küldj fájlokat és szöveget az eszközeid között azonnal a Clipboard Share segítségével",
     "linkCopied": "Hivatkozás másolva",
-    "scanLine": "Olvasd be egy másik telefon kamerájával · Másik hálózaton csatlakozási kérés érkezik"
+    "scanLine": "Olvasd be egy másik telefon kamerájával · Másik hálózaton csatlakozási kérés érkezik",
+    "sameWifi": "Ugyanaz a Wi-Fi",
+    "sameWifiDesc": "Ugyanazon a hálózaton azonnal csatlakozik",
+    "otherNet": "Másik hálózat",
+    "otherNetDesc": "1:1 kapcsolatkérést kapsz"
   }
 }

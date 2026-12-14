@@ -29,7 +29,7 @@ import { useNotification } from '../../composables/ui/useNotification'
 import { useScopeAccent } from '../../composables/ui/useScopeAccent'
 import { isPrivateScope, privateRoomIdOfScope, scopeForPrivateRoom } from '../../composables/room/useShareScope'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
-import { isMeDevice } from '../../utils/devices'
+import { isMeDevice, countRoomDevices } from '../../utils/devices'
 import { socketService } from '../../services/socketService'
 import { sameIdentity } from '../../utils/identity'
 import { readListHint, saveListHint, readDeviceHint } from '../../utils/layoutHint'
@@ -147,7 +147,7 @@ const isGroupRoom = computed(() => isGroupRoomId(currentRoom.value?.roomId))
 const groupMemberCount = computed(() => {
   const id = currentRoom.value?.roomId
   const devs = id ? privateDevices.value[id] : null
-  return Array.isArray(devs) ? devs.length : null
+  return Array.isArray(devs) ? countRoomDevices(devs, mySocketId.value, myIdentity.value) : null
 })
 const groupOthers = computed(() => {
   const id = currentRoom.value?.roomId

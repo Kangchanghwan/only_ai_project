@@ -788,7 +788,8 @@
     "inviteCard": "邀请手机",
     "inviteCardSub": "通过此网络",
     "line2Ip": "如果手机在其他网络，会发来连接请求",
-    "legacyMine": "在我的手机上打开此房间"
+    "legacyMine": "在我的手机上打开此房间",
+    "inviteOther": "邀请其他设备"
   },
   "globalQr": {
     "open": "在手机上打开",
@@ -1013,7 +1014,8 @@
     "cancel": "取消",
     "openRoom": "打开房间",
     "pairHint": "对方接受后，会打开只属于你们两人的私密房间",
-    "groupHint": "对方接受后会加入此房间"
+    "groupHint": "对方接受后会加入此房间",
+    "titlePair": "其他网络的设备 {n} 台(1:1 连接)"
   },
   "groupInvite": {
     "requestTitle": "群组房间邀请",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "用 Clipboard Share 在设备之间立即传送文件和文本",
     "linkCopied": "已复制链接",
-    "scanLine": "请用另一部手机的相机扫描 · 如果在其他网络，会收到连接请求"
+    "scanLine": "请用另一部手机的相机扫描 · 如果在其他网络，会收到连接请求",
+    "sameWifi": "相同 Wi-Fi",
+    "sameWifiDesc": "在同一网络下可直接加入",
+    "otherNet": "不同网络",
+    "otherNetDesc": "会收到 1:1 连接请求"
   }
 }

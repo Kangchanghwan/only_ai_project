@@ -788,7 +788,8 @@
     "inviteCard": "Pozvat telefon",
     "inviteCardSub": "Přes tuto síť",
     "line2Ip": "Telefon v jiné síti pošle žádost o připojení",
-    "legacyMine": "Otevřít tuto místnost v mém telefonu"
+    "legacyMine": "Otevřít tuto místnost v mém telefonu",
+    "inviteOther": "Pozvat další zařízení"
   },
   "globalQr": {
     "open": "Otevřít v telefonu",
@@ -1013,7 +1014,8 @@
     "cancel": "Zrušit",
     "openRoom": "Otevřít místnost",
     "pairHint": "Pokud žádost přijmou, otevře se soukromá místnost jen pro vás dva",
-    "groupHint": "Pokud pozvání přijmou, připojí se do této místnosti"
+    "groupHint": "Pokud pozvání přijmou, připojí se do této místnosti",
+    "titlePair": "{n} zařízení v jiných sítích (spojení 1:1)"
   },
   "groupInvite": {
     "requestTitle": "Pozvání do skupinové místnosti",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Posílejte soubory a text mezi zařízeními hned pomocí Clipboard Share",
     "linkCopied": "Odkaz zkopírován",
-    "scanLine": "Naskenujte fotoaparátem jiného telefonu · V jiné síti přijde žádost o připojení"
+    "scanLine": "Naskenujte fotoaparátem jiného telefonu · V jiné síti přijde žádost o připojení",
+    "sameWifi": "Stejná Wi-Fi",
+    "sameWifiDesc": "Připojí se hned přes stejnou síť",
+    "otherNet": "Jiná síť",
+    "otherNetDesc": "Přijde žádost o spojení 1:1"
   }
 }

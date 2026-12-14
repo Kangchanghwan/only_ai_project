@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoomMembers } from './useRoomMembers'
 import { roomDisplayName } from '../../utils/roomDisplayName'
 import { isValidIdentity, identityName } from '../../utils/identity'
-import { isMeDevice } from '../../utils/devices'
+import { isMeDevice, countRoomDevices } from '../../utils/devices'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { privateRoomIdOfScope, scopeForPrivateRoom } from './useShareScope'
 
@@ -43,6 +43,8 @@ export function useRoomSwitcher(props, emit) {
       // 나를 뺀 접속 기기 수 / 이 방에 내가 접속해 있는가
       online: Array.isArray(devs) ? devs.filter((d) => !isMeDevice(d, props.mySocketId, props.myIdentity)).length : 0,
       connected: Array.isArray(devs) && devs.length > 0,
+      // 지금 접속 중인 기기 수(나 포함). PC 방 띠·내 방 목록·모바일 목록이 같은 값을 쓴다
+      deviceCount: countRoomDevices(devs, props.mySocketId, props.myIdentity),
       current,
       stale: group && !current && !roomMembersApi.hasKnown(r.roomId) && typeof r.createdAt === 'number' && r.createdAt > 0 && Date.now() - r.createdAt > DAY_MS
     }

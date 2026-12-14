@@ -788,7 +788,8 @@
     "inviteCard": "Invita un telefono",
     "inviteCardSub": "Su questa rete",
     "line2Ip": "Un telefono su un'altra rete invierà una richiesta di connessione",
-    "legacyMine": "Apri questa stanza sul mio telefono"
+    "legacyMine": "Apri questa stanza sul mio telefono",
+    "inviteOther": "Invita un altro dispositivo"
   },
   "globalQr": {
     "open": "Apri sul telefono",
@@ -1013,7 +1014,8 @@
     "cancel": "Annulla",
     "openRoom": "Apri stanza",
     "pairHint": "Se accetta, si apre una stanza privata solo per voi due",
-    "groupHint": "Se accetta, entra in questa stanza"
+    "groupHint": "Se accetta, entra in questa stanza",
+    "titlePair": "{n} dispositivi su altre reti (connessione 1:1)"
   },
   "groupInvite": {
     "requestTitle": "Invito a una stanza di gruppo",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Invia file e testo tra i dispositivi al volo con Clipboard Share",
     "linkCopied": "Link copiato",
-    "scanLine": "Inquadra con la fotocamera di un altro telefono · Se è su un’altra rete, riceverai una richiesta di collegamento"
+    "scanLine": "Inquadra con la fotocamera di un altro telefono · Se è su un’altra rete, riceverai una richiesta di collegamento",
+    "sameWifi": "Stesso Wi-Fi",
+    "sameWifiDesc": "Entra subito tramite la stessa rete",
+    "otherNet": "Altra rete",
+    "otherNetDesc": "Ricevi una richiesta di connessione 1:1"
   }
 }

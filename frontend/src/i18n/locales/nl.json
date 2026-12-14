@@ -788,7 +788,8 @@
     "inviteCard": "Telefoon uitnodigen",
     "inviteCardSub": "Via dit netwerk",
     "line2Ip": "Een telefoon op een ander netwerk stuurt een verbindingsverzoek",
-    "legacyMine": "Deze kamer openen op mijn telefoon"
+    "legacyMine": "Deze kamer openen op mijn telefoon",
+    "inviteOther": "Ander apparaat uitnodigen"
   },
   "globalQr": {
     "open": "Openen op telefoon",
@@ -1013,7 +1014,8 @@
     "cancel": "Annuleren",
     "openRoom": "Ruimte openen",
     "pairHint": "Als ze accepteren, opent een privéruimte alleen voor jullie tweeën",
-    "groupHint": "Als ze accepteren, doen ze mee aan deze ruimte"
+    "groupHint": "Als ze accepteren, doen ze mee aan deze ruimte",
+    "titlePair": "{n} apparaten op andere netwerken (1:1-verbinding)"
   },
   "groupInvite": {
     "requestTitle": "Uitnodiging voor groepsruimte",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Stuur met Clipboard Share direct bestanden en tekst tussen apparaten",
     "linkCopied": "Link gekopieerd",
-    "scanLine": "Scan met de camera van een andere telefoon · Op een ander netwerk krijg je een verbindingsverzoek"
+    "scanLine": "Scan met de camera van een andere telefoon · Op een ander netwerk krijg je een verbindingsverzoek",
+    "sameWifi": "Zelfde wifi",
+    "sameWifiDesc": "Komt direct binnen via hetzelfde netwerk",
+    "otherNet": "Ander netwerk",
+    "otherNetDesc": "Je krijgt een 1:1-verbindingsverzoek"
   }
 }

@@ -788,7 +788,8 @@
     "inviteCard": "Handy einladen",
     "inviteCardSub": "Über dieses Netzwerk",
     "line2Ip": "Ein Handy in einem anderen Netzwerk sendet eine Verbindungsanfrage",
-    "legacyMine": "Diesen Raum auf meinem Handy öffnen"
+    "legacyMine": "Diesen Raum auf meinem Handy öffnen",
+    "inviteOther": "Weiteres Gerät einladen"
   },
   "globalQr": {
     "open": "Auf dem Handy öffnen",
@@ -1013,7 +1014,8 @@
     "cancel": "Abbrechen",
     "openRoom": "Raum öffnen",
     "pairHint": "Wenn das Gerät annimmt, öffnet sich ein privater Raum nur für euch beide",
-    "groupHint": "Wenn das Gerät annimmt, tritt es diesem Raum bei"
+    "groupHint": "Wenn das Gerät annimmt, tritt es diesem Raum bei",
+    "titlePair": "{n} Geräte in anderen Netzwerken (1:1-Verbindung)"
   },
   "groupInvite": {
     "requestTitle": "Einladung zum Gruppenraum",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Mit Clipboard Share sofort Dateien und Text zwischen Geräten senden",
     "linkCopied": "Link kopiert",
-    "scanLine": "Mit der Kamera eines anderen Handys scannen · In einem anderen Netzwerk kommt eine Verbindungsanfrage"
+    "scanLine": "Mit der Kamera eines anderen Handys scannen · In einem anderen Netzwerk kommt eine Verbindungsanfrage",
+    "sameWifi": "Gleiches WLAN",
+    "sameWifiDesc": "Tritt direkt über dasselbe Netzwerk bei",
+    "otherNet": "Anderes Netzwerk",
+    "otherNetDesc": "Du erhältst eine 1:1-Verbindungsanfrage"
   }
 }

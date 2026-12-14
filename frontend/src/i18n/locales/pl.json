@@ -788,7 +788,8 @@
     "inviteCard": "Zaproś telefon",
     "inviteCardSub": "Przez tę sieć",
     "line2Ip": "Telefon w innej sieci wyśle prośbę o połączenie",
-    "legacyMine": "Otwórz ten pokój na moim telefonie"
+    "legacyMine": "Otwórz ten pokój na moim telefonie",
+    "inviteOther": "Zaproś inne urządzenie"
   },
   "globalQr": {
     "open": "Otwórz na telefonie",
@@ -1013,7 +1014,8 @@
     "cancel": "Anuluj",
     "openRoom": "Otwórz pokój",
     "pairHint": "Jeśli przyjmą, otworzy się prywatny pokój tylko dla was dwojga",
-    "groupHint": "Jeśli przyjmą, dołączą do tego pokoju"
+    "groupHint": "Jeśli przyjmą, dołączą do tego pokoju",
+    "titlePair": "{n} urządzeń w innych sieciach (połączenie 1:1)"
   },
   "groupInvite": {
     "requestTitle": "Zaproszenie do pokoju grupowego",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Wysyłaj pliki i tekst między urządzeniami od razu dzięki Clipboard Share",
     "linkCopied": "Skopiowano link",
-    "scanLine": "Zeskanuj aparatem innego telefonu · W innej sieci dostaniesz prośbę o połączenie"
+    "scanLine": "Zeskanuj aparatem innego telefonu · W innej sieci dostaniesz prośbę o połączenie",
+    "sameWifi": "To samo Wi-Fi",
+    "sameWifiDesc": "Dołącza od razu przez tę samą sieć",
+    "otherNet": "Inna sieć",
+    "otherNetDesc": "Dostajesz prośbę o połączenie 1:1"
   }
 }

@@ -28,7 +28,7 @@ function onKeydown(event) {
   if (event.key === 'Escape') { event.preventDefault(); emit('close'); return }
   trapTab(event, root.value)
 }
-const kind = (r) => (r.isGroup ? (r.connected ? t('group.members', { n: r.online + 1 }) : t('group.alone')) : t('shareScope.roomKindPair'))
+const count = (r) => t('mobile.deviceCount', { count: r.deviceCount })
 </script>
 
 <template>
@@ -53,8 +53,8 @@ const kind = (r) => (r.isGroup ? (r.connected ? t('group.members', { n: r.online
               <RoomAvatars v-else :members="r.members" size="sm" />
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm" :class="r.current ? 'font-extrabold' : 'font-semibold'" data-testid="my-rooms-name">{{ r.label }}</span>
-                <span class="block text-xs text-text-secondary" data-testid="my-rooms-kind">{{ kind(r) }}</span>
               </span>
+              <span class="shrink-0 text-xs text-text-secondary tabular-nums" data-testid="my-rooms-kind">{{ count(r) }}</span>
               <span v-if="!r.current && unread.countFor(r.roomId) > 0" class="shrink-0 w-[7px] h-[7px] rounded-full bg-primary" data-testid="my-rooms-dot" aria-hidden="true"></span>
             </button>
           </li>

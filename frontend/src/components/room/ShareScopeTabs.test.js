@@ -113,8 +113,8 @@ describe('ShareScopeTabs (PC 탭 줄: 같은 네트워크 · 전체 공유 · �
 
 describe('내 방 모달', () => {
   const rows = [
-    { roomId: G, label: '우리 방', isGroup: true, peer: null, members: [], online: 2, connected: true, current: true },
-    { roomId: 'prv-a', label: '토끼', isGroup: false, peer: { identity: { adj: 1, animal: 1 } }, members: [], online: 0, connected: false, current: false }
+    { roomId: G, label: '우리 방', isGroup: true, peer: null, members: [], online: 2, connected: true, deviceCount: 3, current: true },
+    { roomId: 'prv-a', label: '토끼', isGroup: false, peer: { identity: { adj: 1, animal: 1 } }, members: [], online: 0, connected: false, deviceCount: 0, current: false }
   ]
   const mk = (open = true) => mount(MyRoomsModal, { global: { plugins: [i18n] }, props: { open, rooms: rows }, attachTo: document.body })
   it('열리면 방 목록(현재 방 강조, 그룹 N대·1:1)과 맨 아래 [그림 코드 입력]만 있다', async () => {
@@ -123,7 +123,8 @@ describe('내 방 모달', () => {
     expect(list).toHaveLength(2)
     expect(list[0].getAttribute('aria-current')).toBe('true')
     expect(list[0].textContent).toContain('기기 3대')
-    expect(list[1].textContent).toContain('1:1')
+    expect(list[0].querySelector('[data-testid="my-rooms-kind"]').textContent).toBe('기기 3대') // 이름 아래가 아니라 오른쪽 끝
+    expect(list[1].textContent).toContain('기기 0대')
     expect(document.querySelector('[data-testid="my-rooms-enter-code"]').textContent).toBe('그림 코드 입력')
     expect(document.querySelectorAll('[role="dialog"] button')).toHaveLength(4) // 닫기 + 방 2 + 코드 입력
     w.unmount()

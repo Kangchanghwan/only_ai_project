@@ -61,3 +61,22 @@ describe('모바일 입력줄 잠금 버튼', () => {
   })
 
 })
+
+describe('모바일 입력줄 잠금 입력: 취소', () => {
+  it('4자 미만이면 적용이 비활성, 취소를 누르면 폼이 닫히고 입력이 비워진다', async () => {
+    const w = mk()
+    await w.get('[data-testid="composer-lock"]').trigger('click')
+    expect(w.get('[data-testid="lock-apply"]').attributes('disabled')).toBeDefined()
+    await w.get('[data-testid="lock-password"]').setValue('abc')
+    expect(w.get('[data-testid="lock-apply"]').attributes('disabled')).toBeDefined()
+    await w.get('[data-testid="lock-password"]').setValue('abcd')
+    expect(w.get('[data-testid="lock-apply"]').attributes('disabled')).toBeUndefined()
+    expect(w.get('[data-testid="lock-cancel"]').text()).toBe('취소')
+    await w.get('[data-testid="lock-cancel"]').trigger('click')
+    expect(w.find('[data-testid="lock-form"]').exists()).toBe(false)
+    await w.get('[data-testid="composer-lock"]').trigger('click')
+    expect(w.get('[data-testid="lock-password"]').element.value).toBe('')
+    expect(useLockState().isLocked('ip')).toBe(false)
+    w.unmount()
+  })
+})

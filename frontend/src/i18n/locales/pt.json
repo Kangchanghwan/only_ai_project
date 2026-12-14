@@ -788,7 +788,8 @@
     "inviteCard": "Convidar celular",
     "inviteCardSub": "Nesta rede",
     "line2Ip": "Um celular em outra rede enviará um pedido de conexão",
-    "legacyMine": "Abrir esta sala no meu celular"
+    "legacyMine": "Abrir esta sala no meu celular",
+    "inviteOther": "Convidar outro dispositivo"
   },
   "globalQr": {
     "open": "Abrir no celular",
@@ -1013,7 +1014,8 @@
     "cancel": "Cancelar",
     "openRoom": "Abrir sala",
     "pairHint": "Se aceitar, abre uma sala privada só para vocês dois",
-    "groupHint": "Se aceitar, entra nesta sala"
+    "groupHint": "Se aceitar, entra nesta sala",
+    "titlePair": "{n} dispositivos em outras redes (conexão 1:1)"
   },
   "groupInvite": {
     "requestTitle": "Convite para sala em grupo",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Envie arquivos e texto entre dispositivos na hora com o Clipboard Share",
     "linkCopied": "Link copiado",
-    "scanLine": "Escaneie com a câmera de outro celular · Em outra rede, chega um pedido de conexão"
+    "scanLine": "Escaneie com a câmera de outro celular · Em outra rede, chega um pedido de conexão",
+    "sameWifi": "Mesmo Wi-Fi",
+    "sameWifiDesc": "Entra direto pela mesma rede",
+    "otherNet": "Outra rede",
+    "otherNetDesc": "Você recebe um pedido de conexão 1:1"
   }
 }

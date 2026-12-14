@@ -3,8 +3,6 @@
 import { useI18n } from 'vue-i18n'
 import RoomAvatars from '../room/RoomAvatars.vue'
 import NavIcon from './NavIcon.vue'
-import QrScanner from './QrScanner.vue'
-import { ref } from 'vue'
 const { t } = useI18n()
 defineProps({
   rows: { type: Array, default: () => [] },
@@ -15,19 +13,17 @@ defineProps({
   globalMembers: { type: Array, default: () => [] },
   globalCount: { type: Number, default: 0 },
   pairEnabled: { type: Boolean, default: false },
-  /** 시트 안에서는 아래 버튼을 숨긴다 */
+  /** 방 바꾸기 창 안: 제목 줄을 숨기고, 하단 버튼은 누르면 창을 닫는다(부모가 create/enter-code에서 닫는다) */
   compact: { type: Boolean, default: false }
 })
-const emit = defineEmits(['select', 'invite-qr', 'scan-result', 'create', 'enter-code'])
-const scanOpen = ref(false)
-function onScanned(text) { scanOpen.value = false; emit('scan-result', text) }
+const emit = defineEmits(['select', 'create', 'enter-code'])
 const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex items-center gap-3 text-left rounded-none border-b border-border border-l-4', cur ? 'bg-tint border-l-ink' : 'bg-surface border-l-transparent']
 </script>
 
 <template>
   <div class="flex flex-col" data-testid="rooms-tab">
     <h1 v-if="!compact" class="m-0 px-4 min-h-[52px] flex items-center gap-2 text-base font-extrabold text-ink border-b border-border" data-testid="page-title"><NavIcon name="rooms" data-testid="header-icon" />{{ t('mobile.navRooms') }}</h1>
-    <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.myRooms') }}</h2>
+    <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary" data-testid="rooms-private-title">{{ t('mobile.myRooms') }}<span class="font-normal" data-testid="room-desc-private"> · {{ t('mobile.descPrivate') }}</span></h2>
     <p v-if="!rows.length" class="m-0 px-3 pb-3 text-sm text-text-secondary">{{ t('mobile.noMyRooms') }}</p>
     <button
       v-for="r in rows"
@@ -39,8 +35,8 @@ const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex 
       @click="emit('select', { kind: 'private', roomId: r.roomId })"
     >
       <RoomAvatars :members="r.members || []" size="xs" overflow="ellipsis" fixed />
-      <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ r.label }}</span><span class="block text-xs text-text-secondary" data-testid="room-desc">{{ t('mobile.descPrivate') }}</span></span>
-      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: r.online + (r.connected ? 1 : 0) }) }}</span>
+      <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ r.label }}</span></span>
+      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: r.deviceCount }) }}</span>
     </button>
 
     <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.autoRooms') }}</h2>
@@ -55,13 +51,9 @@ const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex 
       <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: globalCount }) }}</span>
     </button>
 
-    <div v-if="!compact" class="p-3 flex flex-col gap-2">
-      <button type="button" class="min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink font-extrabold text-sm" data-testid="rooms-qr" @click="scanOpen = true">{{ t('mobile.joinByQr') }}</button>
-      <template v-if="pairEnabled">
-        <button type="button" class="min-h-[48px] rounded-none bg-ink text-on-ink font-extrabold text-sm" data-testid="rooms-create" @click="emit('create')">{{ t('mobile.newRoom') }}</button>
-        <button type="button" class="min-h-[44px] rounded-none bg-transparent text-ink font-bold text-sm underline" data-testid="rooms-enter-code" @click="emit('enter-code')">{{ t('mobile.enterCode') }}</button>
-      </template>
+    <div v-if="pairEnabled" class="p-3 flex flex-col gap-2">
+      <button type="button" class="min-h-[48px] rounded-none bg-ink text-on-ink font-extrabold text-sm" data-testid="rooms-create" @click="emit('create')">{{ t('mobile.newRoom') }}</button>
+      <button type="button" class="min-h-[44px] rounded-none bg-transparent text-ink font-bold text-sm underline" data-testid="rooms-enter-code" @click="emit('enter-code')">{{ t('mobile.enterCode') }}</button>
     </div>
-    <QrScanner v-if="scanOpen" @close="scanOpen = false" @result="onScanned" />
 </div>
 </template>

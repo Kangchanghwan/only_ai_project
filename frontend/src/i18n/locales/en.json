@@ -788,7 +788,8 @@
     "inviteCard": "Invite a phone",
     "inviteCardSub": "On this network",
     "line2Ip": "A phone on another network will send a connection request",
-    "legacyMine": "Open this room on my phone"
+    "legacyMine": "Open this room on my phone",
+    "inviteOther": "Invite another device"
   },
   "globalQr": {
     "open": "Open on phone",
@@ -1013,7 +1014,8 @@
     "cancel": "Cancel",
     "openRoom": "Open room",
     "pairHint": "If they accept, a private room for just the two of you opens",
-    "groupHint": "If they accept, they join this room"
+    "groupHint": "If they accept, they join this room",
+    "titlePair": "{n} devices on other networks (1:1 connection)"
   },
   "groupInvite": {
     "requestTitle": "Group room invitation",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Send files and text between devices right away with Clipboard Share",
     "linkCopied": "Link copied",
-    "scanLine": "Scan with another phone's camera · On another network, you'll get a connection request"
+    "scanLine": "Scan with another phone's camera · On another network, you'll get a connection request",
+    "sameWifi": "Same Wi-Fi",
+    "sameWifiDesc": "Joins right away on the same network",
+    "otherNet": "Different network",
+    "otherNetDesc": "You get a 1:1 connection request"
   }
 }

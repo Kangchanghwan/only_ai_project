@@ -788,7 +788,8 @@
     "inviteCard": "휴대폰 초대",
     "inviteCardSub": "이 네트워크로",
     "line2Ip": "다른 네트워크의 휴대폰이면 연결 요청이 와요",
-    "legacyMine": "내 휴대폰에서 이 방 열기"
+    "legacyMine": "내 휴대폰에서 이 방 열기",
+    "inviteOther": "다른 기기 초대하기"
   },
   "globalQr": {
     "open": "휴대폰에서 열기",
@@ -1013,7 +1014,8 @@
     "cancel": "취소",
     "openRoom": "방 열기",
     "pairHint": "수락하면 둘만 쓰는 방이 열려요",
-    "groupHint": "수락하면 이 방에 들어와요"
+    "groupHint": "수락하면 이 방에 들어와요",
+    "titlePair": "다른 네트워크 기기 {n}대 (1:1 연결)"
   },
   "groupInvite": {
     "requestTitle": "그룹 방 초대",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Clipboard Share로 기기끼리 파일과 텍스트를 바로 주고받아요",
     "linkCopied": "링크를 복사했어요",
-    "scanLine": "다른 휴대폰 카메라로 찍으세요 · 다른 네트워크면 연결 요청이 와요"
+    "scanLine": "다른 휴대폰 카메라로 찍으세요 · 다른 네트워크면 연결 요청이 와요",
+    "sameWifi": "같은 와이파이",
+    "sameWifiDesc": "같은 네트워크로 바로 들어와요",
+    "otherNet": "다른 네트워크",
+    "otherNetDesc": "1:1 연결 요청이 와요"
   }
 }

@@ -788,7 +788,8 @@
     "inviteCard": "Undang ponsel",
     "inviteCardSub": "Lewat jaringan ini",
     "line2Ip": "Ponsel di jaringan lain akan mengirim permintaan koneksi",
-    "legacyMine": "Buka ruang ini di ponsel saya"
+    "legacyMine": "Buka ruang ini di ponsel saya",
+    "inviteOther": "Undang perangkat lain"
   },
   "globalQr": {
     "open": "Buka di ponsel",
@@ -1013,7 +1014,8 @@
     "cancel": "Batal",
     "openRoom": "Buka ruang",
     "pairHint": "Jika mereka menerima, ruang pribadi khusus berdua akan terbuka",
-    "groupHint": "Jika mereka menerima, mereka bergabung ke ruang ini"
+    "groupHint": "Jika mereka menerima, mereka bergabung ke ruang ini",
+    "titlePair": "{n} perangkat di jaringan lain (koneksi 1:1)"
   },
   "groupInvite": {
     "requestTitle": "Undangan ruang grup",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Kirim file dan teks antarperangkat seketika dengan Clipboard Share",
     "linkCopied": "Tautan disalin",
-    "scanLine": "Pindai dengan kamera ponsel lain · Di jaringan lain, akan datang permintaan koneksi"
+    "scanLine": "Pindai dengan kamera ponsel lain · Di jaringan lain, akan datang permintaan koneksi",
+    "sameWifi": "Wi-Fi yang sama",
+    "sameWifiDesc": "Langsung masuk lewat jaringan yang sama",
+    "otherNet": "Jaringan berbeda",
+    "otherNetDesc": "Permintaan koneksi 1:1 akan masuk"
   }
 }

@@ -788,7 +788,8 @@
     "inviteCard": "スマホを招待",
     "inviteCardSub": "このネットワークで",
     "line2Ip": "別のネットワークのスマホなら接続リクエストが届きます",
-    "legacyMine": "自分のスマホでこの部屋を開く"
+    "legacyMine": "自分のスマホでこの部屋を開く",
+    "inviteOther": "ほかの端末を招待"
   },
   "globalQr": {
     "open": "スマホで開く",
@@ -1013,7 +1014,8 @@
     "cancel": "キャンセル",
     "openRoom": "ルームを開く",
     "pairHint": "承認されると、2人だけのプライベートルームが開きます",
-    "groupHint": "承認されると、このルームに参加します"
+    "groupHint": "承認されると、このルームに参加します",
+    "titlePair": "別のネットワークの端末 {n}台(1:1接続)"
   },
   "groupInvite": {
     "requestTitle": "グループルームへの招待",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Clipboard Shareなら、デバイス間でファイルやテキストをすぐに送れます",
     "linkCopied": "リンクをコピーしました",
-    "scanLine": "ほかのスマホのカメラで読み取ってください · 別のネットワークなら接続リクエストが届きます"
+    "scanLine": "ほかのスマホのカメラで読み取ってください · 別のネットワークなら接続リクエストが届きます",
+    "sameWifi": "同じWi-Fi",
+    "sameWifiDesc": "同じネットワークならすぐ入れます",
+    "otherNet": "別のネットワーク",
+    "otherNetDesc": "1:1の接続リクエストが届きます"
   }
 }

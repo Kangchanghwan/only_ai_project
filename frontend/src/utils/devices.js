@@ -30,6 +30,16 @@ export function countOtherDevices(devices, mySocketId, myIdentity) {
 }
 
 /**
+ * 방에 지금 접속 중인 기기 수 (나 포함). 세 화면(PC 방 띠·PC 내 방 목록·모바일 방 목록)과 상단 "기기 N대"가 같은 값을 쓴다.
+ * 나는 소켓 ID 또는 같은 이름(identity)으로 한 번만 센다(같은 브라우저의 다른 탭이 "다른 기기"로 잡히지 않게). 아무도 없으면 0.
+ */
+export function countRoomDevices(devices, mySocketId, myIdentity) {
+  const list = Array.isArray(devices) ? devices : []
+  if (!list.length) return 0
+  return list.filter((d) => !isMeDevice(d, mySocketId, myIdentity)).length + 1
+}
+
+/**
  * 같은 브라우저의 탭 여러 개는 같은 이름(identity)으로 들어온다. 이름이 같은 항목은 카드 한 장으로 합친다.
  * 대표는 나(소켓 ID 일치) → 연결 중인 기기 → 가장 최근 접속 순. 자리 비움은 모든 탭이 비웠을 때만 표시한다.
  * 이름이 없거나 올바르지 않은 항목은 합치지 않는다.

@@ -788,7 +788,8 @@
     "inviteCard": "Mời điện thoại",
     "inviteCardSub": "Qua mạng này",
     "line2Ip": "Điện thoại ở mạng khác sẽ gửi yêu cầu kết nối",
-    "legacyMine": "Mở phòng này trên điện thoại của tôi"
+    "legacyMine": "Mở phòng này trên điện thoại của tôi",
+    "inviteOther": "Mời thiết bị khác"
   },
   "globalQr": {
     "open": "Mở trên điện thoại",
@@ -1013,7 +1014,8 @@
     "cancel": "Hủy",
     "openRoom": "Mở phòng",
     "pairHint": "Nếu họ chấp nhận, một phòng riêng chỉ dành cho hai bạn sẽ mở",
-    "groupHint": "Nếu họ chấp nhận, họ sẽ vào phòng này"
+    "groupHint": "Nếu họ chấp nhận, họ sẽ vào phòng này",
+    "titlePair": "{n} thiết bị ở mạng khác (kết nối 1:1)"
   },
   "groupInvite": {
     "requestTitle": "Lời mời vào phòng nhóm",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Gửi tệp và văn bản giữa các thiết bị ngay lập tức với Clipboard Share",
     "linkCopied": "Đã sao chép liên kết",
-    "scanLine": "Quét bằng camera của điện thoại khác · Ở mạng khác sẽ có yêu cầu kết nối gửi đến"
+    "scanLine": "Quét bằng camera của điện thoại khác · Ở mạng khác sẽ có yêu cầu kết nối gửi đến",
+    "sameWifi": "Cùng Wi-Fi",
+    "sameWifiDesc": "Vào ngay qua cùng một mạng",
+    "otherNet": "Mạng khác",
+    "otherNetDesc": "Bạn sẽ nhận yêu cầu kết nối 1:1"
   }
 }

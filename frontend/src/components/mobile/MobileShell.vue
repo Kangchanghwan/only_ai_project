@@ -51,7 +51,7 @@ const props = defineProps({
   otherMore: { type: Number, default: 0 },
   otherRoomId: { type: String, default: '' }
 })
-const emit = defineEmits(['select', 'invite-qr', 'invite-share', 'scan-result', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['select', 'invite-qr', 'invite-share', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
 
 const tab = ref('share')
 const inviteEnabled = computed(() => props.inviteMode === 'ip' || props.inviteMode === 'group')
@@ -242,8 +242,6 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
         :global-count="globalCount"
         :pair-enabled="pairEnabled"
         @select="onSelect"
-        @invite-qr="emit('invite-qr')"
-        @scan-result="emit('scan-result', $event)"
         @create="emit('create')"
         @enter-code="emit('enter-code')"
       />
@@ -261,7 +259,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <Transition name="sheet">
     <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
       <div class="bg-surface rounded-t-2xl max-h-[75%] overflow-y-auto pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.switchRoom')">
-        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers" :global-count="globalCount" @select="onSelect" />
+        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers" :global-count="globalCount" :pair-enabled="pairEnabled" @select="onSelect" @create="switcherOpen = false; emit('create')" @enter-code="switcherOpen = false; emit('enter-code')" />
       </div>
     </div>
     </Transition>

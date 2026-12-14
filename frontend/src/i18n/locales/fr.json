@@ -788,7 +788,8 @@
     "inviteCard": "Inviter un téléphone",
     "inviteCardSub": "Sur ce réseau",
     "line2Ip": "Un téléphone sur un autre réseau enverra une demande de connexion",
-    "legacyMine": "Ouvrir cette salle sur mon téléphone"
+    "legacyMine": "Ouvrir cette salle sur mon téléphone",
+    "inviteOther": "Inviter un autre appareil"
   },
   "globalQr": {
     "open": "Ouvrir sur le téléphone",
@@ -1013,7 +1014,8 @@
     "cancel": "Annuler",
     "openRoom": "Ouvrir la salle",
     "pairHint": "S’ils acceptent, une salle privée rien que pour vous deux s’ouvre",
-    "groupHint": "S’ils acceptent, ils rejoignent cette salle"
+    "groupHint": "S’ils acceptent, ils rejoignent cette salle",
+    "titlePair": "{n} appareils sur d'autres réseaux (connexion 1:1)"
   },
   "groupInvite": {
     "requestTitle": "Invitation à une salle de groupe",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Envoyez fichiers et texte entre vos appareils instantanément avec Clipboard Share",
     "linkCopied": "Lien copié",
-    "scanLine": "Scannez avec l’appareil photo d’un autre téléphone · Sur un autre réseau, vous recevrez une demande de connexion"
+    "scanLine": "Scannez avec l’appareil photo d’un autre téléphone · Sur un autre réseau, vous recevrez une demande de connexion",
+    "sameWifi": "Même Wi-Fi",
+    "sameWifiDesc": "Rejoint directement via le même réseau",
+    "otherNet": "Autre réseau",
+    "otherNetDesc": "Vous recevez une demande de connexion 1:1"
   }
 }

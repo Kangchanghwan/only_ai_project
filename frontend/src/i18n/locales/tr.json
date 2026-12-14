@@ -788,7 +788,8 @@
     "inviteCard": "Telefon davet et",
     "inviteCardSub": "Bu ağ üzerinden",
     "line2Ip": "Başka ağdaki bir telefon bağlantı isteği gönderir",
-    "legacyMine": "Bu odayı telefonumda aç"
+    "legacyMine": "Bu odayı telefonumda aç",
+    "inviteOther": "Başka bir cihazı davet et"
   },
   "globalQr": {
     "open": "Telefonda aç",
@@ -1013,7 +1014,8 @@
     "cancel": "İptal",
     "openRoom": "Odayı aç",
     "pairHint": "Kabul ederlerse yalnızca ikinize özel bir oda açılır",
-    "groupHint": "Kabul ederlerse bu odaya katılırlar"
+    "groupHint": "Kabul ederlerse bu odaya katılırlar",
+    "titlePair": "Diğer ağlarda {n} cihaz (1:1 bağlantı)"
   },
   "groupInvite": {
     "requestTitle": "Grup odası daveti",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Clipboard Share ile cihazlar arasında anında dosya ve metin gönderin",
     "linkCopied": "Bağlantı kopyalandı",
-    "scanLine": "Başka bir telefonun kamerasıyla tarayın · Farklı ağdaysanız bağlantı isteği gelir"
+    "scanLine": "Başka bir telefonun kamerasıyla tarayın · Farklı ağdaysanız bağlantı isteği gelir",
+    "sameWifi": "Aynı Wi-Fi",
+    "sameWifiDesc": "Aynı ağdan hemen katılır",
+    "otherNet": "Farklı ağ",
+    "otherNetDesc": "1:1 bağlantı isteği gelir"
   }
 }

@@ -26,6 +26,10 @@ const props = defineProps({
   otherNetwork: { type: Array, default: () => [] },
   otherMore: { type: Number, default: 0 }
 })
+const inviteRows = computed(() => [
+  { title: t('invite.sameWifi'), desc: t('invite.sameWifiDesc') },
+  { title: t('invite.otherNet'), desc: t('invite.otherNetDesc') }
+])
 const isGlobalMode = computed(() => props.mode === 'global')
 const { text: globalText } = useScopeAccent(() => 'global')
 const emit = defineEmits(['close'])
@@ -73,7 +77,7 @@ function onKeydown(event) {
         class="w-full sm:max-w-sm max-h-[92vh] overflow-y-auto bg-surface text-text-primary rounded-none border-2 border-ink p-5"
         @keydown="onKeydown"
       >
-        <h2 id="phone-connect-title" class="text-base font-semibold m-0">{{ isGlobalMode ? t('globalQr.open') : t('roomQr.inviteCard') }}</h2>
+        <h2 id="phone-connect-title" class="text-base font-semibold m-0">{{ isGlobalMode ? t('globalQr.open') : t('roomQr.inviteOther') }}</h2>
         <WakeQrPanel
           class="mt-4"
           size="large"
@@ -82,12 +86,16 @@ function onKeydown(event) {
           :line2="isGlobalMode ? t('globalQr.line2') : t('roomQr.line2Ip')"
           :line2-class="isGlobalMode ? globalText + ' font-semibold' : undefined"
           :hide-lines-on-mobile="!isGlobalMode"
+          :rows="isGlobalMode ? [] : inviteRows"
         />
         <div v-if="!isGlobalMode" class="sm:hidden mt-3 flex flex-col gap-2" data-testid="phone-connect-mobile-share">
-          <p class="m-0 text-xs text-text-secondary text-center leading-relaxed" data-testid="phone-connect-scan-line">{{ t('invite.scanLine') }}</p>
+          <div class="flex flex-col gap-1.5 text-left" data-testid="phone-connect-scan-line">
+            <p class="m-0 text-sm font-bold text-ink">{{ t('room.emptyState.qrLine') }}</p>
+            <p v-for="(r, i) in inviteRows" :key="i" class="m-0 text-xs text-text-secondary"><b class="font-extrabold text-ink">{{ r.title }}</b><br />{{ r.desc }}</p>
+          </div>
           <button type="button" class="min-h-[48px] rounded-none bg-primary text-on-accent text-sm font-extrabold" data-testid="phone-connect-share" @click="share">{{ t('inviteCard.share') }}</button>
         </div>
-        <OtherNetworkList v-if="!isGlobalMode" class="mt-4" mode="pair" inline-confirm :devices="otherNetwork" :more="otherMore" />
+        <OtherNetworkList v-if="!isGlobalMode" class="mt-4" mode="pair" pair-title inline-confirm :devices="otherNetwork" :more="otherMore" />
         <div class="mt-4 flex justify-end">
           <button
             ref="closeBtn"

@@ -111,6 +111,7 @@ async function applyLock() {
     lockPw.value = ''; lockEditing.value = false; lockErr.value = ''
   } catch { lockErr.value = t('lock.errors.setFailed') }
 }
+function cancelLock() { lockEditing.value = false; lockPw.value = ''; lockErr.value = '' }
 watch(() => props.scope, () => { lockEditing.value = false; lockPw.value = ''; lockErr.value = '' })
 useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocDown)
 </script>
@@ -139,7 +140,8 @@ useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocD
     <form v-if="lockEditing && !locked && !isPrivate" class="flex flex-col gap-2 px-2 pt-2" data-testid="lock-form" @submit.prevent="applyLock">
       <div class="flex gap-2">
         <input v-model="lockPw" type="password" autocomplete="off" data-1p-ignore data-lpignore="true" class="flex-1 min-w-0 min-h-[44px] rounded-none border-2 border-ink bg-surface px-3 text-base text-text-primary" :placeholder="t('lock.passwordPlaceholder')" :aria-label="t('lock.passwordPlaceholder')" data-testid="lock-password" />
-        <button type="submit" class="shrink-0 min-h-[44px] px-4 rounded-none bg-ink text-on-ink font-extrabold text-sm disabled:opacity-50" :disabled="lockBusy" data-testid="lock-apply">{{ t('lock.apply') }}</button>
+        <button type="submit" class="shrink-0 min-h-[44px] px-4 rounded-none bg-ink text-on-ink font-extrabold text-sm disabled:opacity-50" :disabled="lockBusy || lockPw.length < MIN_LOCK_PASSWORD" data-testid="lock-apply">{{ t('lock.apply') }}</button>
+        <button type="button" class="shrink-0 min-h-[44px] px-3 rounded-none bg-transparent text-text-secondary text-sm underline" data-testid="lock-cancel" @click="cancelLock">{{ t('notification.cancel') }}</button>
       </div>
       <p class="m-0 text-xs" :class="lockErr ? 'text-primary' : 'text-text-secondary'" data-testid="lock-form-hint">{{ lockErr || t('lock.chipHint') }}</p>
     </form>

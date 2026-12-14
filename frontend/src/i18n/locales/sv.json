@@ -788,7 +788,8 @@
     "inviteCard": "Bjud in telefon",
     "inviteCardSub": "Via det här nätverket",
     "line2Ip": "En mobil på ett annat nätverk skickar en anslutningsbegäran",
-    "legacyMine": "Öppna det här rummet på min telefon"
+    "legacyMine": "Öppna det här rummet på min telefon",
+    "inviteOther": "Bjud in en annan enhet"
   },
   "globalQr": {
     "open": "Öppna på mobilen",
@@ -1013,7 +1014,8 @@
     "cancel": "Avbryt",
     "openRoom": "Öppna rum",
     "pairHint": "Om de godkänner öppnas ett privat rum bara för er två",
-    "groupHint": "Om de godkänner går de med i det här rummet"
+    "groupHint": "Om de godkänner går de med i det här rummet",
+    "titlePair": "{n} enheter på andra nätverk (1:1-anslutning)"
   },
   "groupInvite": {
     "requestTitle": "Inbjudan till grupprum",
@@ -1047,6 +1049,10 @@
   "invite": {
     "shareText": "Skicka filer och text mellan enheter direkt med Clipboard Share",
     "linkCopied": "Länken kopierades",
-    "scanLine": "Skanna med en annan telefons kamera · På ett annat nätverk får du en anslutningsbegäran"
+    "scanLine": "Skanna med en annan telefons kamera · På ett annat nätverk får du en anslutningsbegäran",
+    "sameWifi": "Samma wifi",
+    "sameWifiDesc": "Går direkt med via samma nätverk",
+    "otherNet": "Annat nätverk",
+    "otherNetDesc": "Du får en 1:1-anslutningsförfrågan"
   }
 }

@@ -57,12 +57,13 @@ describe('Composer Enter 전송', () => {
 
 describe('방 설명 / 다시 뽑기 안내', () => {
   it('방 목록 각 줄에 누가 보는지 설명이 한 줄씩', () => {
-    const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [], online: 0, connected: true }] }, global: g })
+    const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [], online: 0, connected: true, deviceCount: 1 }, { roomId: 'b', label: 'B', members: [], online: 0, connected: true, deviceCount: 1 }] }, global: g })
     const t = w.findAll('[data-testid="room-desc"]').map((x) => x.text())
-    expect(t).toHaveLength(3)
+    expect(t).toHaveLength(2) // 내 방 설명은 행마다 반복하지 않고 제목 옆에 한 번만
     expect(t.join('|')).toContain('같은 와이파이')
     expect(t.join('|')).toContain('누구나 볼 수 있는 공개 공간')
-    expect(t.join('|')).toContain('방에 들어온 기기만')
+    expect(w.get('[data-testid="rooms-private-title"]').text()).toBe('내 방 · 방에 들어온 기기만 볼 수 있어요')
+    expect(w.findAll('[data-testid="rooms-row-private"]')).toHaveLength(2)
   })
   it('설정: 다시 뽑기 옆 안내 문구', () => {
     const w = mount(SettingsTab, { props: { myIdentity: { adj: 0, animal: 1, suffix: 1 } }, global: g })
@@ -131,10 +132,25 @@ describe('방 탭 → 공유 탭 자동 전환', () => {
       w.unmount()
     }
   })
-  it('새 방 만들기·코드 입력·QR은 방 탭에 머문다', async () => {
+  it('방 바꾸기 창(compact)에도 새 방 만들기·그림 코드 입력이 보이고 누르면 창을 닫고 이벤트를 보낸다, QR로 참여는 없다', async () => {
+    const w = (useRoomViewStore().setView({ pairEnabled: true }), mount(MobileShell, { global: g, attachTo: document.body }))
+    await w.get('[data-testid="room-bar-switch"]').trigger('click')
+    const sw = w.get('[data-testid="room-switcher"]')
+    expect(sw.find('[data-testid="rooms-qr"]').exists()).toBe(false)
+    await sw.get('[data-testid="rooms-create"]').trigger('click')
+    expect(w.emitted('create')).toHaveLength(1)
+    expect(w.find('[data-testid="room-switcher"]').exists()).toBe(false)
+    await w.get('[data-testid="room-bar-switch"]').trigger('click')
+    await w.get('[data-testid="room-switcher"] [data-testid="rooms-enter-code"]').trigger('click')
+    expect(w.emitted('enter-code')).toHaveLength(1)
+    expect(w.find('[data-testid="room-switcher"]').exists()).toBe(false)
+    w.unmount()
+  })
+  it('새 방 만들기·코드 입력은 방 탭에 머문다, QR로 참여 버튼은 없다', async () => {
     const w = (useRoomViewStore().setView({ pairEnabled: true }), mount(MobileShell, { global: g, attachTo: document.body }))
     await w.get('[data-testid="bottom-nav"] [data-testid="nav-rooms"]').trigger('click')
-    for (const id of ['rooms-create', 'rooms-enter-code', 'rooms-qr']) {
+    expect(w.find('[data-testid="rooms-qr"]').exists()).toBe(false)
+    for (const id of ['rooms-create', 'rooms-enter-code']) {
       const b = w.find(`[data-testid="${id}"]`)
       if (b.exists()) await b.trigger('click')
     }
