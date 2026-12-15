@@ -1,5 +1,6 @@
 <script setup>
 /** 모바일 하단 내비게이션: 공유 / 방 / 설정. 키보드가 열리면 숨긴다 */
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NavIcon from './NavIcon.vue'
 import AnimalAvatar from '../devices/AnimalAvatar.vue'
@@ -23,6 +24,9 @@ const ariaFor = (tb) => {
   return base
 }
 const emit = defineEmits(['change'])
+// 다시 나타날 때만 페이드(첫 마운트에는 없음: 첫 페인트가 투명하면 LCP 자격을 잃는다)
+const everHidden = ref(false)
+watch(() => props.hidden, (h) => { if (h) everHidden.value = true }, { flush: 'sync' })
 const TABS = [
   { id: 'share', key: 'mobile.navShare' },
   { id: 'rooms', key: 'mobile.navRooms' },
@@ -33,7 +37,8 @@ const TABS = [
 <template>
   <nav
     v-show="!hidden"
-    class="nav-fade shrink-0 flex border-t-2 border-ink bg-surface pb-[env(safe-area-inset-bottom)]"
+    :class="{ 'nav-fade': everHidden }"
+    class="shrink-0 flex border-t-2 border-ink bg-surface pb-[env(safe-area-inset-bottom)]"
     :aria-label="t('mobile.navLabel')"
     data-testid="bottom-nav"
   >

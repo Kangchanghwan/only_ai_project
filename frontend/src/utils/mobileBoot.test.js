@@ -33,6 +33,10 @@ describe('index.html 모바일 첫 화면(#mobile-boot)', () => {
       expect(html, k).toContain(`data-boot="${k}"`)
     }
   })
+  it('첫 페인트가 완전 불투명이다: 페이드·opacity·transition·animate 클래스가 없다', () => {
+    const boot = html.slice(html.indexOf('<div id="mobile-boot"'), html.indexOf('<div id="app">'))
+    expect(boot).not.toMatch(/tab-fade|nav-fade|opacity|transition|animate-/)
+  })
   it('정적 ko 문구가 ko 번역과 같다(앱 문구가 바뀌면 이 시험이 알려 준다)', () => {
     const doc = new DOMParser().parseFromString(html.slice(html.indexOf('<div id="mobile-boot"'), html.indexOf('<div id="app">')), 'text/html')
     const els = [...doc.querySelectorAll('[data-boot]')]

@@ -156,3 +156,22 @@ describe('모바일 초대 카드: 명단 전 기대 기기', () => {
     w.unmount(); p.unmount()
   })
 })
+
+describe('탭 전환 페이드는 첫 마운트에 없다 (LCP)', () => {
+  it('처음에는 tab-fade/nav-fade 가 없고, 탭을 바꾼 뒤에만 붙는다', async () => {
+    const w = mk({})
+    expect(w.get('[data-testid="tab-share"]').classes()).not.toContain('tab-fade')
+    expect(w.get('[data-testid="bottom-nav"]').classes()).not.toContain('nav-fade')
+    await w.get('[data-testid="nav-settings"]').trigger('click')
+    expect(w.get('[data-testid="tab-share"]').classes()).toContain('tab-fade')
+    w.unmount()
+  })
+  it('BottomNav: 숨겼다가 다시 보일 때부터 nav-fade', async () => {
+    const BottomNav = (await import('./BottomNav.vue')).default
+    const w = mount(BottomNav, { props: { tab: 'share', hidden: false }, global: { plugins: [i18n] } })
+    expect(w.classes()).not.toContain('nav-fade')
+    await w.setProps({ hidden: true }); await w.setProps({ hidden: false })
+    expect(w.classes()).toContain('nav-fade')
+    w.unmount()
+  })
+})

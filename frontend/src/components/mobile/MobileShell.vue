@@ -217,7 +217,9 @@ onBeforeUnmount(() => {
 })
 // 그림 코드·알림·1:1 연결처럼 방 탭 밖에서 방이 바뀌면 공유 탭으로 옮겨, 들어간 방의 내용을 바로 보여 준다
 watch(() => props.scope, (now, old) => { if (now !== old) { tab.value = 'share'; switcherOpen.value = false } })
-watch(tab, () => { devicesOpen.value = false; switcherOpen.value = false; selectMode.value = false })
+// 탭 전환 페이드는 사용자가 탭을 바꾼 뒤에만 쓴다(첫 마운트에 돌면 첫 페인트가 투명해 LCP 자격을 잃는다)
+const tabSwitched = ref(false)
+watch(tab, () => { tabSwitched.value = true; devicesOpen.value = false; switcherOpen.value = false; selectMode.value = false })
 // 시트가 열려 있는 동안 도착 알림 안내는 숨기고, 알림 토스트는 시트 위 화면 상단에 보여 준다
 watch(() => devicesOpen.value || switcherOpen.value, (open) => document.body.classList.toggle('ms-sheet-open', open))
 useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
@@ -227,7 +229,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
 <template>
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" :style="appH ? { height: appH + 'px', bottom: 'auto' } : undefined" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
-    <section v-show="tab === 'share'" class="tab-fade flex-1 min-h-0 flex flex-col" data-testid="tab-share">
+    <section v-show="tab === 'share'" :class="{ 'tab-fade': tabSwitched }" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :scope-kind="scopeKind" :others="others" :me="meDevice" :invite-chip="showInviteChip" @open="switcherOpen = true" @devices="devicesOpen = true" @invite="emit('invite-qr')" />
       <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="emptyLayout ? 'pb-0' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
@@ -249,7 +251,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       />
     </section>
 
-    <section v-show="tab === 'rooms'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-rooms">
+    <section v-show="tab === 'rooms'" :class="{ 'tab-fade': tabSwitched }" class="flex-1 min-h-0 overflow-y-auto" data-testid="tab-rooms">
       <RoomsTab
         v-if="roomsShown"
         :rows="roomRows"
@@ -263,7 +265,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       />
     </section>
 
-    <section v-show="tab === 'settings'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-settings">
+    <section v-show="tab === 'settings'" :class="{ 'tab-fade': tabSwitched }" class="flex-1 min-h-0 overflow-y-auto" data-testid="tab-settings">
       <SettingsTab v-if="settingsShown" :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
     </section>
 
