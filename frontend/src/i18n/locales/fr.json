@@ -218,6 +218,7 @@
     "uploadComplete": "{count} fichier(s) téléchargé(s)!",
     "sizeLimitExceeded": "La taille totale du téléchargement dépasse la limite ({limit}). Actuel: {current}, Téléchargement: {upload}",
     "reconnected": "Reconnecté",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Connecté.",
     "connectFailed": "Échec de la connexion.",
     "shareRoomNotFound": "Impossible de trouver la salle de partage.",

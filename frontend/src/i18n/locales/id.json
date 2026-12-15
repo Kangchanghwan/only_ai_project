@@ -218,6 +218,7 @@
     "uploadComplete": "{count} file diunggah!",
     "sizeLimitExceeded": "Ukuran total unggahan melebihi batas ({limit}). Saat ini: {current}, Unggah: {upload}",
     "reconnected": "Tersambung kembali",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Terhubung.",
     "connectFailed": "Gagal terhubung.",
     "shareRoomNotFound": "Ruang tujuan berbagi tidak ditemukan.",

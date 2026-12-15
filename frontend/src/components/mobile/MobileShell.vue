@@ -1,4 +1,5 @@
 <script setup>
+import { lazyComponent } from '../../utils/lazyComponent'
 /**
  * 모바일(<640px) 앱형 셸. 상태·이벤트는 RoomScreen이 소유하고, 여기는 탭/시트/키보드 상태만 갖는다.
  * 피드(받은·보낸 항목)는 feed 슬롯, 도움말 안의 소개·푸터는 help 슬롯으로 받는다.
@@ -15,9 +16,12 @@ import DevicesSheet from './DevicesSheet.vue'
 import InviteCard from './InviteCard.vue'
 import { useEscapeClose } from '../../composables/ui/useEscapeClose'
 import EmptyState from './EmptyState.vue'
-import RoomsTab from './RoomsTab.vue'
-import SettingsTab from './SettingsTab.vue'
-import HelpModal from '../sheets/HelpModal.vue'
+const RoomsTab = lazyComponent(() => import('./RoomsTab.vue'))
+const SettingsTab = lazyComponent(() => import('./SettingsTab.vue'))
+import { useShownOnce } from '../../composables/ui/useShownOnce'
+import { shouldMountHelpEagerly } from '../../utils/helpMount'
+// 사용법 창은 처음 열 때 불러온다(초기 번들 제외). 검색 로봇은 소개·FAQ가 DOM에 있어야 하므로 바로 마운트한다
+const HelpModal = lazyComponent(() => import('../sheets/HelpModal.vue'))
 
 const { t } = useI18n()
 // 연결·기기·방 상태는 props 대신 방 화면 저장소에서 읽는다 (RoomScreen 컨테이너가 채운다)
@@ -41,6 +45,10 @@ const props = defineProps({
   composeNote: { type: String, default: '' },
   /** 이 방에 주고받은 항목이 없고 불러오는 중도 아닐 때 빈 화면을 보인다 */
   showEmpty: { type: Boolean, default: false },
+  /** 처음 목록을 받는 중(지난번 배치 기억 없음): 빈 방과 같은 자리(입력 카드·초대 카드 자리)를 미리 잡아 로딩 뒤 화면이 움직이지 않게 한다. 빈 방 문구·초대 카드는 보이지 않는다 */
+  emptyPending: { type: Boolean, default: false },
+  /** 기기 명단이 오기 전인데 지난번에 다른 기기가 있었다: 곧 사라질 초대 카드를 먼저 그리지 않는다(카드가 사라지며 아래가 움직이는 CLS) */
+  expectOthers: { type: Boolean, default: false },
   hideComposer: { type: Boolean, default: false },
   prefillText: { type: String, default: '' },
   storageMode: { type: String, default: 'none' },
@@ -58,7 +66,9 @@ const inviteEnabled = computed(() => props.inviteMode === 'ip' || props.inviteMo
 const alone = computed(() => props.others.length === 0)
 const showInviteChip = computed(() => inviteEnabled.value && alone.value)
 // 그룹 방은 방 띠에 초대 입구가 있어 카드를 띄우지 않는다(사용자 결정)
-const showInviteCard = computed(() => showInviteChip.value && props.showEmpty && props.inviteMode !== 'group')
+const emptyLayout = computed(() => props.showEmpty || props.emptyPending)
+// 첫 방문 로딩 중에도 '혼자' 가정으로 초대 카드를 그린다(정적 첫 화면 #mobile-boot 와 같은 모양). 명단이 와서 다른 기기가 있으면 사라진다
+const showInviteCard = computed(() => showInviteChip.value && !props.expectOthers && emptyLayout.value && props.inviteMode !== 'group')
 const otherNetworkTotal = computed(() => props.otherNetwork.length + props.otherMore)
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
 // 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다
@@ -88,6 +98,11 @@ provide(MOBILE_SELECT_KEY, { mode: selectMode, barEl: selectBarEl })
 const devicesOpen = ref(false)
 const switcherOpen = ref(false)
 const helpOpen = ref(false)
+// 탭·시트는 처음 보일 때 코드를 불러와 마운트하고(첫 화면 번들 제외), 그 뒤에는 유지한다(v-show 탭 상태·닫힘 애니메이션)
+const roomsShown = useShownOnce(() => tab.value === 'rooms')
+const settingsShown = useShownOnce(() => tab.value === 'settings')
+const helpMounted = ref(shouldMountHelpEagerly())
+watch(helpOpen, (open) => { if (open) helpMounted.value = true }, { flush: 'sync' })
 const keyboardOpen = ref(false)
 // iOS Safari 등 interactive-widget을 모르는 브라우저: 키보드가 열려도 레이아웃 뷰포트는 그대로라 브라우저가 화면을 밀어 올린다.
 // 그때는 보이는 높이(visualViewport)로 셸 높이를 줄이고 창 스크롤을 0으로 되돌려, 머리글은 위에 두고 입력줄은 키보드 바로 위에 둔다.
@@ -202,7 +217,9 @@ onBeforeUnmount(() => {
 })
 // 그림 코드·알림·1:1 연결처럼 방 탭 밖에서 방이 바뀌면 공유 탭으로 옮겨, 들어간 방의 내용을 바로 보여 준다
 watch(() => props.scope, (now, old) => { if (now !== old) { tab.value = 'share'; switcherOpen.value = false } })
-watch(tab, () => { devicesOpen.value = false; switcherOpen.value = false; selectMode.value = false })
+// 탭 전환 페이드는 사용자가 탭을 바꾼 뒤에만 쓴다(첫 마운트에 돌면 첫 페인트가 투명해 LCP 자격을 잃는다)
+const tabSwitched = ref(false)
+watch(tab, () => { tabSwitched.value = true; devicesOpen.value = false; switcherOpen.value = false; selectMode.value = false })
 // 시트가 열려 있는 동안 도착 알림 안내는 숨기고, 알림 토스트는 시트 위 화면 상단에 보여 준다
 watch(() => devicesOpen.value || switcherOpen.value, (open) => document.body.classList.toggle('ms-sheet-open', open))
 useEscapeClose(() => switcherOpen.value, () => { switcherOpen.value = false })
@@ -212,16 +229,16 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
 <template>
   <div class="mobile-shell fixed inset-0 z-10 flex flex-col bg-surface text-text-primary" :style="appH ? { height: appH + 'px', bottom: 'auto' } : undefined" data-testid="mobile-shell">
     <!-- 공유 탭: 숨겨도 DOM에는 둔다(v-show) -->
-    <section v-show="tab === 'share'" class="tab-fade flex-1 min-h-0 flex flex-col" data-testid="tab-share">
+    <section v-show="tab === 'share'" :class="{ 'tab-fade': tabSwitched }" class="flex-1 min-h-0 flex flex-col" data-testid="tab-share">
       <RoomBar :label="roomLabel" :scope-kind="scopeKind" :others="others" :me="meDevice" :invite-chip="showInviteChip" @open="switcherOpen = true" @devices="devicesOpen = true" @invite="emit('invite-qr')" />
-      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="showEmpty ? 'pb-0' : 'pb-4'" data-testid="mobile-feed">
+      <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="emptyLayout ? 'pb-0' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
-        <EmptyState v-if="showEmpty">
+        <EmptyState v-if="emptyLayout">
           <InviteCard v-if="showInviteCard" :mode="inviteMode" :other-count="otherNetworkTotal" @share="inviteMode === 'group' ? emit('invite-qr') : emit('invite-share')" @qr="emit('invite-qr')" @others="devicesOpen = true" />
           <slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>
       <Composer
-        v-if="!hideComposer && !showEmpty && !selectMode"
+        v-if="!hideComposer && !emptyLayout && !selectMode"
         ref="composerRef"
         v-model="draft"
         :scope="scope"
@@ -234,8 +251,9 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       />
     </section>
 
-    <section v-show="tab === 'rooms'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-rooms">
+    <section v-show="tab === 'rooms'" :class="{ 'tab-fade': tabSwitched }" class="flex-1 min-h-0 overflow-y-auto" data-testid="tab-rooms">
       <RoomsTab
+        v-if="roomsShown"
         :rows="roomRows"
         :scope="scope"
         :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers"
@@ -247,8 +265,8 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       />
     </section>
 
-    <section v-show="tab === 'settings'" class="tab-fade flex-1 min-h-0 overflow-y-auto" data-testid="tab-settings">
-      <SettingsTab :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
+    <section v-show="tab === 'settings'" :class="{ 'tab-fade': tabSwitched }" class="flex-1 min-h-0 overflow-y-auto" data-testid="tab-settings">
+      <SettingsTab v-if="settingsShown" :my-identity="myIdentity" :reroll-available-at="rerollAvailableAt" @reroll="emit('reroll')" @open-help="helpOpen = true" />
     </section>
 
     <BottomNav :tab="tab" :share-badge="tab === 'share' ? 0 : shareUnread" :item-count="itemCount" :rooms-dot="tab !== 'rooms' && otherRoomsUnread" :my-identity="myIdentity" :hidden="(keyboardOpen && tab === 'share') || selectMode" @change="tab = $event" />
@@ -267,7 +285,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <!-- 연결된 기기 창 -->
     <DevicesSheet :open="devicesOpen" :devices="others" :me="meDevice" :pairable="scopeKind !== 'private'" :reroll-available-at="rerollAvailableAt" :can-invite="inviteMode !== 'none'" :other-network="otherNetwork" :other-more="otherMore" :other-mode="inviteMode === 'group' ? 'group' : 'pair'" :other-room-id="inviteMode === 'group' ? otherRoomId : ''" @reroll="emit('reroll')" @close="devicesOpen = false" @connect="devicesOpen = false; emit('invite-qr')" />
 
-    <HelpModal mobile :is-open="helpOpen" @close="helpOpen = false">
+    <HelpModal v-if="helpMounted" mobile :is-open="helpOpen" @close="helpOpen = false">
       <slot name="help" />
     </HelpModal>
   </div>

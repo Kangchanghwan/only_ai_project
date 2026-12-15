@@ -53,7 +53,7 @@ describe('AppHeader.vue', () => {
     await wrapper.find('[data-testid="header-qr-menu-item"]').trigger('click')
 
     expect(modal.props('isOpen')).toBe(true)
-    expect(modal.props('qrCodeDataUrl')).toBe('data:image/png;base64,FAKEQR')
+    await vi.waitFor(() => expect(modal.props('qrCodeDataUrl')).toBe('data:image/png;base64,FAKEQR'))
     expect(wrapper.find('[data-testid="header-more-menu"]').exists()).toBe(false)
   })
 

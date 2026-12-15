@@ -218,6 +218,7 @@
     "uploadComplete": "{count} файл(ов) загружено!",
     "sizeLimitExceeded": "Общий размер загрузки превышает лимит ({limit}). Текущий: {current}, Загрузка: {upload}",
     "reconnected": "Соединение восстановлено",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Подключено.",
     "connectFailed": "Не удалось подключиться.",
     "shareRoomNotFound": "Не удалось найти комнату для отправки.",

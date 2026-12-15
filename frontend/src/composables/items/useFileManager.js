@@ -153,6 +153,30 @@ export function useFileManager() {
   }
 
   /**
+   * options.reuseInflight 를 켠 호출만: 같은 룸·같은 옵션의 목록 요청이 막 나가 아직 오는 중이면 그 요청을 같이 쓴다.
+   * (끄면 새 조회는 항상 새 응답을 받는다. 오래된 응답이 최신을 덮지 못하는 보장이 그것에 기대고 있다)
+   * 연결 직후 ip/global 목록을 받고, 1:1·그룹 방 입장이 끝나 전체를 다시 부를 때 같은 요청이 두 번 나가고
+   * 첫 응답이 버려지던 일을 막는다. 오래된(2초 넘은) 요청은 쓰지 않는다: 그 사이 올린·지운 파일이 빠질 수 있다.
+   * 조회 중 생긴 변경은 inFlightLoads 동안 계속 기록되므로(pendingMutations) 같이 쓴 응답에도 덧씌워진다.
+   */
+  const inflightLists = new Map()
+  const LIST_REUSE_MS = 2000
+  function fetchRoomList(roomId, options, reuse) {
+    const key = `${roomId}|${JSON.stringify(options || {})}`
+    const hit = inflightLists.get(key)
+    if (reuse && hit && Date.now() - hit.at < LIST_REUSE_MS) return hit.promise
+    const promise = (async () => {
+      const result = await r2Service.loadFiles(roomId, options)
+      return { roomId, result: await resolveListFolders(roomId, result) }
+    })()
+    const entry = { at: Date.now(), promise }
+    inflightLists.set(key, entry)
+    const done = () => { if (inflightLists.get(key) === entry) inflightLists.delete(key) }
+    promise.then(done, done)
+    return promise
+  }
+
+  /**
    * 여러 룸의 파일 목록을 불러와 출처 구분 없이 하나로 병합한다.
    * 각 파일 객체는 내부적으로 자신의 roomId를 보유한다(삭제/용량 검증용).
    *
@@ -164,6 +188,7 @@ export function useFileManager() {
    * @returns {Promise<void>}
    */
   async function loadFilesFromRooms(roomIds, options = {}) {
+    const { reuseInflight = false, ...loadOptions } = options || {}
     const ids = (roomIds || []).filter(Boolean)
     if (ids.length === 0) {
       console.warn('[useFileManager] roomIds가 없습니다')
@@ -176,16 +201,15 @@ export function useFileManager() {
     roomTokens.value = new Map()
     const myGeneration = ++loadGeneration
     beginLoad()
+    // 이 조회가 맡는 방: 같은 방을 ensureRoomLoaded 가 또 요청하지 않게 표시한다
+    roomLoads = new Map(ids.map((id) => [id, null]))
 
     console.log('[useFileManager] 병합 파일 로딩 시작:', ids)
 
     let settled
     try {
       settled = await Promise.allSettled(
-        ids.map(async (roomId) => {
-          const result = await r2Service.loadFiles(roomId, options)
-          return { roomId, result: await resolveListFolders(roomId, result) }
-        })
+        ids.map((roomId) => fetchRoomList(roomId, loadOptions, reuseInflight))
       )
     } catch (err) {
       endLoad()
@@ -826,6 +850,50 @@ export function useFileManager() {
     console.log(`[useFileManager] 추가 파일 로드 완료: 총 ${files.value.length}개, hasMore: ${hasMore.value}`)
   }
 
+  /** 방별 목록 조회 상태: loadFilesFromRooms 가 맡은 방은 null, ensureRoomLoaded 가 맡은 방은 Promise */
+  let roomLoads = new Map()
+
+  /**
+   * 지금 보는 방이 아닌 방은 시작할 때 받지 않고, 그 방으로 옮겨 갈 때 한 번 받는다.
+   * 이미 받았거나 받는 중이면 아무것도 하지 않는다. 받은 파일은 지금 목록에 합친다(다른 방 파일은 그대로).
+   * 받은 뒤의 변경은 소켓 이벤트로 이어진다. 다시 연결하면 loadFilesFromRooms 가 목록을 새로 짜므로 다음에 옮겨 갈 때 다시 받는다.
+   */
+  function ensureRoomLoaded(roomId, options = {}) {
+    if (!roomId) return Promise.resolve()
+    if (roomLoads.has(roomId)) return roomLoads.get(roomId) || Promise.resolve()
+    const myGeneration = loadGeneration
+    const loads = roomLoads
+    const task = (async () => {
+      isLoading.value = true
+      beginLoad()
+      let outcome
+      try {
+        outcome = await fetchRoomList(roomId, options, false)
+      } catch (err) {
+        loads.delete(roomId)
+        endLoad()
+        if (inFlightLoads === 0) isLoading.value = false
+        console.error('[useFileManager] 방 목록 로드 실패:', err)
+        return
+      }
+      if (myGeneration !== loadGeneration) {
+        // 그 사이 목록이 새로 짜였다: 이 결과는 폐기 (새 조회가 맡지 않은 방이면 다음에 옮겨 갈 때 다시 받는다)
+        endLoad()
+        if (inFlightLoads === 0) isLoading.value = false
+        return
+      }
+      roomTokens.value.set(roomId, outcome.result.nextToken || null)
+      if (!activeRoomIds.includes(roomId)) activeRoomIds = [...activeRoomIds, roomId]
+      const incoming = outcome.result.files.map((file) => ({ ...file, roomId }))
+      files.value = mergeAndSort(applyPendingMutations([...files.value.filter((f) => f.roomId !== roomId), ...incoming]))
+      endLoad()
+      totalSize.value = files.value.reduce((sum, file) => sum + (file.size || 0), 0)
+      if (inFlightLoads === 0) isLoading.value = false
+    })()
+    loads.set(roomId, task)
+    return task
+  }
+
   /**
    * 룸의 모든 파일을 삭제합니다. 병합된 목록에서 해당 룸의 파일만 제거하고
    * 다른 룸의 파일은 그대로 유지한다.
@@ -861,6 +929,7 @@ export function useFileManager() {
     error.value = null
     roomTokens.value = new Map()
     activeRoomIds = []
+    roomLoads = new Map()
     pendingMutations = [] // 전체 초기화이므로 조회 중 기록된 변경도 버린다
     console.log('[useFileManager] 파일 목록 초기화')
   }
@@ -913,6 +982,7 @@ export function useFileManager() {
   }
 
   return {
+    ensureRoomLoaded,
     setFolderStatus,
     setFolderKeyResolver,
     /**

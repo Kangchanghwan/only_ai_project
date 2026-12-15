@@ -33,6 +33,7 @@ import { usePrivateRooms } from './composables/room/usePrivateRooms.js'
 import { notificationService } from './services/notificationService.js'
 import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { newRoomSecret } from './utils/pairCrypto.js'
+import './test/preloadSheets'
 
 const G = 'prv-g-' + 'ab12'.repeat(6)
 const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'privateRooms'] }

@@ -5,7 +5,6 @@ import { useArrivalBadge } from '../ui/useArrivalBadge'
 import { useUnreadStore } from '../../stores/unread'
 import { useNextTimeHint, pickPairTarget } from '../devices/useNextTimeHint'
 import { socketService } from '../../services/socketService'
-import { startP2pProbe } from '../../services/p2pProbe'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
 import { subscribeReconnected, subscribeIpRoomChanged } from '../../services/socketBridge'
@@ -41,7 +40,7 @@ export function useConnection(ctx) {
 
     // 파일 목록 다시 로드
     ctx.textShare.clearAllTexts()
-    ctx.fileManager.loadFilesFromRooms(ctx.allRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
+    ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
     // 보관 중인 텍스트(10분)를 다시 받는다. 같은 textId는 한 번만 보인다
     ctx.textQueue.loadRooms(ctx.allRoomIds.value)
     // 1:1 방은 서버가 소켓별로 입장을 기억하므로 입장권으로 다시 들어간다 (끝나면 파일 목록도 다시 불러온다)
@@ -59,7 +58,7 @@ export function useConnection(ctx) {
       ipRoomId: ctx.socket.ipRoomId.value
     })
     ctx.textShare.clearAllTexts()
-    ctx.fileManager.loadFilesFromRooms(ctx.allRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
+    ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
     ctx.textQueue.loadRooms(ctx.allRoomIds.value)
   })
 
@@ -73,7 +72,6 @@ export function useConnection(ctx) {
   let hasConnectedOnce = false
   async function connectToRoom() {
     ctx.isConnecting.value = true
-    await new Promise((resolve) => setTimeout(resolve, 245))
     try {
       // 기존 연결 및 리스너 정리
       if (ctx.socket.isConnected.value) {
@@ -88,8 +86,8 @@ export function useConnection(ctx) {
       const { globalRoomId, ipRoomId } = await ctx.socket.connect()
 
       ctx.roomManager.setRooms({ globalRoomId, ipRoomId })
-      // 파일 로딩을 백그라운드에서 실행 (룸별 최신 FILE_PAGE_SIZE개, 나머지는 "더 보기")
-      ctx.fileManager.loadFilesFromRooms(ctx.roomManager.roomIds.value, { limit: ctx.FILE_PAGE_SIZE })
+      // 파일 로딩을 백그라운드에서 실행: 지금 보는 방만 최신 FILE_PAGE_SIZE개 (나머지는 "더 보기", 다른 방은 옮겨 갈 때)
+      ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
       // 내가 없는 동안 보관된 텍스트(10분)를 받는다 (1:1 방은 다시 입장한 뒤 불러온다)
       const textsGeneration = ++ctx.initialTextsGeneration
       ctx.initialTextsLoading.value = true
@@ -109,7 +107,8 @@ export function useConnection(ctx) {
       ctx.setupSocketListeners()
 
       // P2P 연결 사전 점검 (화면 변화 없음, 실패해도 무영향, 내부에서 예외를 모두 처리)
-      startP2pProbe(socketService)
+      // (무거운 모듈이라 시작 번들에 넣지 않고 연결된 뒤에 불러온다)
+      import('../../services/p2pProbe').then((m) => m.startP2pProbe(socketService)).catch(() => {})
     } catch (error) {
       console.error('[App] 연결 실패:', error)
       reportError('connect', error)

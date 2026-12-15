@@ -218,6 +218,7 @@
     "uploadComplete": "{count} dosya yüklendi!",
     "sizeLimitExceeded": "Toplam yükleme boyutu sınırı ({limit}) aşıyor. Mevcut: {current}, Yükleme: {upload}",
     "reconnected": "Yeniden bağlanıldı",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Bağlandı.",
     "connectFailed": "Bağlantı başarısız oldu.",
     "shareRoomNotFound": "Paylaşılacak oda bulunamadı.",

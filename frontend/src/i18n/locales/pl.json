@@ -218,6 +218,7 @@
     "uploadComplete": "{count} plik(ów) przesłano!",
     "sizeLimitExceeded": "Całkowity rozmiar przesyłania przekracza limit ({limit}). Aktualny: {current}, Przesyłanie: {upload}",
     "reconnected": "Połączono ponownie",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "Połączono.",
     "connectFailed": "Nie udało się połączyć.",
     "shareRoomNotFound": "Nie znaleziono pokoju docelowego do udostępnienia.",

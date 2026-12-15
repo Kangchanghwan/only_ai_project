@@ -32,6 +32,7 @@ import i18n from './i18n/index.js'
 import { usePrivateRooms } from './composables/room/usePrivateRooms.js'
 import { newRoomSecret } from './utils/pairCrypto.js'
 import { notificationService } from './services/notificationService.js'
+import './test/preloadSheets'
 
 const RoomScreenStub = { name: 'RoomScreenView', template: '<div />', props: ['scope', 'uploads', 'texts', 'privateRooms'] }
 const flush = async () => { for (let i = 0; i < 5; i++) await flushPromises() }

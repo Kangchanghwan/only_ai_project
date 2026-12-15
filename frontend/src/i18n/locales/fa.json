@@ -218,6 +218,7 @@
     "uploadComplete": "{count} فایل آپلود شد!",
     "sizeLimitExceeded": "حجم کل آپلود از محدودیت ({limit}) بیشتر است. فعلی: {current}، آپلود: {upload}",
     "reconnected": "اتصال دوباره برقرار شد",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "متصل شد.",
     "connectFailed": "اتصال ناموفق بود.",
     "shareRoomNotFound": "اتاق مقصد برای اشتراک‌گذاری پیدا نشد.",

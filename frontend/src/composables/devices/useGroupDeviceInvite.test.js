@@ -55,7 +55,7 @@ describe('useGroupDeviceInvite', () => {
     await target.respond(true)
     expect(target.incoming.value.state).toBe('waiting')
     await flush()
-    expect(runJoin).toHaveBeenCalledTimes(1)
+    await vi.waitFor(() => expect(runJoin).toHaveBeenCalledTimes(1)) // 복호화가 느린 환경에서도 기다린다
     expect(runJoin.mock.calls[0][0]).toMatchObject({ roomId: ROOM, ticket: `pv1.${ROOM}.9999999999.sig`, name: '우리 집' })
     expect([...runJoin.mock.calls[0][0].secret]).toEqual([...secret])
     expect(onRoomReady).toHaveBeenCalledWith(ROOM)

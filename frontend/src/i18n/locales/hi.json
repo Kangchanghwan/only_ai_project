@@ -218,6 +218,7 @@
     "uploadComplete": "{count} फ़ाइल(फ़ाइलें) अपलोड की गईं!",
     "sizeLimitExceeded": "कुल अपलोड आकार सीमा ({limit}) से अधिक है। वर्तमान: {current}, अपलोड: {upload}",
     "reconnected": "पुन: कनेक्ट",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "जुड़े हुए।",
     "connectFailed": "जोडने में विफल।",
     "shareRoomNotFound": "साझा करने के लिए कमरा नहीं मिल सका।",

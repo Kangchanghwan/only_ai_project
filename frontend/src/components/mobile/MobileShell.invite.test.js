@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import i18n from '../../i18n/index.js'
@@ -6,6 +6,7 @@ import MobileShell from './MobileShell.vue'
 import RoomBar from './RoomBar.vue'
 import PhoneConnectSheet from '../sheets/PhoneConnectSheet.vue'
 import { PAIR_CONTEXT_KEY } from '../../utils/pairContext'
+import '../sheets/HelpModal.vue' // 지연 불러오기(defineAsyncComponent)가 테스트에서 바로 풀리도록 미리 불러 둔다
 
 const dev = (n) => ({ socketId: `s${n}`, identity: { adj: 0, animal: n, suffix: 1 }, deviceLabel: 'mac', browser: 'Chrome' })
 const pairCtx = { states: ref({}), invite: () => {}, cancel: () => {}, confirm: () => {}, incoming: ref(null), open: () => {} }
@@ -107,5 +108,70 @@ describe('초대 시트(모바일 공유하기)', () => {
     await w.get('[data-testid="room-bar-invite-chip"]').trigger('click')
     expect(w.emitted('invite')).toHaveLength(1)
     expect(w.get('[data-testid="room-bar-invite-chip"]').classes()).toEqual(expect.arrayContaining(['border-primary', 'rounded-none']))
+  })
+})
+
+describe('모바일 첫 로딩 배치 (CLS)', () => {
+  it('emptyPending: 빈 방 배치로 초대 카드까지 그리고(혼자 가정) 하단 입력줄은 없다', () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: true })
+    expect(w.find('[data-testid="mobile-empty"]').exists()).toBe(true)
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(true)
+    expect(w.findComponent({ name: 'Composer' }).exists()).toBe(false)
+    w.unmount()
+  })
+  it('emptyPending 이어도 지난번에 다른 기기가 있었다면(expectOthers) 카드를 그리지 않는다', () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: true, expectOthers: true })
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
+    w.unmount()
+  })
+  it('emptyPending 이 아니면(항목 있는 방) 예전처럼 입력줄이 아래에 있다', () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: false })
+    expect(w.find('[data-testid="mobile-empty"]').exists()).toBe(false)
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
+    w.unmount()
+  })
+})
+
+describe('MobileShell 사용법 창 지연 마운트', () => {
+  it('처음 열 때까지 HelpModal 을 마운트하지 않고, 열면 불러와 보인다', async () => {
+    const { flushPromises } = await import('@vue/test-utils')
+    const w = mk({})
+    expect(document.querySelector('[data-testid="help-modal"]')).toBeNull()
+    await w.get('[data-testid="nav-settings"]').trigger('click')
+    await vi.waitFor(() => expect(w.findComponent({ name: 'SettingsTab' }).exists()).toBe(true))
+    w.findComponent({ name: 'SettingsTab' }).vm.$emit('open-help')
+    await vi.waitFor(() => expect(document.querySelector('[data-testid="help-modal"]')).not.toBeNull())
+    w.unmount()
+  })
+})
+
+describe('모바일 초대 카드: 명단 전 기대 기기', () => {
+  it('expectOthers 면 카드·자리를 그리지 않고, 해제되면 카드가 나온다', async () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: true, expectOthers: true })
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
+    await w.setProps({ expectOthers: false })
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(true)
+    const p = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: true, expectOthers: true })
+    expect(p.find('[data-testid="invite-card-slot"]').exists()).toBe(false)
+    w.unmount(); p.unmount()
+  })
+})
+
+describe('탭 전환 페이드는 첫 마운트에 없다 (LCP)', () => {
+  it('처음에는 tab-fade/nav-fade 가 없고, 탭을 바꾼 뒤에만 붙는다', async () => {
+    const w = mk({})
+    expect(w.get('[data-testid="tab-share"]').classes()).not.toContain('tab-fade')
+    expect(w.get('[data-testid="bottom-nav"]').classes()).not.toContain('nav-fade')
+    await w.get('[data-testid="nav-settings"]').trigger('click')
+    expect(w.get('[data-testid="tab-share"]').classes()).toContain('tab-fade')
+    w.unmount()
+  })
+  it('BottomNav: 숨겼다가 다시 보일 때부터 nav-fade', async () => {
+    const BottomNav = (await import('./BottomNav.vue')).default
+    const w = mount(BottomNav, { props: { tab: 'share', hidden: false }, global: { plugins: [i18n] } })
+    expect(w.classes()).not.toContain('nav-fade')
+    await w.setProps({ hidden: true }); await w.setProps({ hidden: false })
+    expect(w.classes()).toContain('nav-fade')
+    w.unmount()
   })
 })

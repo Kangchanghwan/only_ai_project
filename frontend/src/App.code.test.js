@@ -57,6 +57,7 @@ import { usePrivateRooms } from './composables/room/usePrivateRooms.js'
 import { notificationService } from './services/notificationService.js'
 import { createMemoryPrivateRoomStore } from './utils/privateRoomDb.js'
 import { b64u } from './utils/lockCrypto.js'
+import './test/preloadSheets'
 
 const G = 'prv-g-' + 'ab12'.repeat(6)
 const G2 = 'prv-g-' + 'cd34'.repeat(6)
@@ -100,7 +101,7 @@ describe('App 그림 코드 (PC)', () => {
     expect(q('room-add-sheet')).toBeNull()
     room(w).vm.$emit('group-add')
     await flush()
-    expect(q('room-add-sheet')).not.toBeNull()
+    await vi.waitFor(() => expect(q('room-add-sheet')).not.toBeNull()) // 시트는 처음 열 때 불러온다
     expect(q('room-add-create').textContent).toContain('새 방 만들기')
     expect(q('room-add-enter').textContent).toContain('그림으로 들어가기')
     expect(createPrivate).not.toHaveBeenCalled()
@@ -202,6 +203,7 @@ describe('App 그림 코드 (PC)', () => {
     w = await mountApp()
     room(w).vm.$emit('group-add')
     await flush()
+    await vi.waitFor(() => expect(q('room-add-enter')).not.toBeNull())
     q('room-add-enter').click()
     await vi.waitFor(() => expect(q('picture-code-enter-sheet')).not.toBeNull())
     expect(q('room-add-sheet')).toBeNull()
@@ -269,7 +271,7 @@ describe('App 그림 코드 (PC)', () => {
     await vi.waitFor(() => expect(q('picture-code-enter')).not.toBeNull())
     await flush()
     await enterCode([1, 2, 3, 4])
-    expect(q('picture-code-enter-sheet')).not.toBeNull()
+    await vi.waitFor(() => expect(q('picture-code-enter-sheet')).not.toBeNull())
     expect(joinPrivate).not.toHaveBeenCalled()
   })
 })

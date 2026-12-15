@@ -15,7 +15,7 @@ export function useGroupFlow(ctx) {
   async function onRoomReady(roomId) {
     ctx.shareScope.setScope(scopeForPrivateRoom(roomId))
     ctx.textQueue.loadRooms([roomId])
-    await ctx.fileManager.loadFilesFromRooms(ctx.allRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
+    await ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
   }
   // 방 이름 바꾸기(방 전원 공유): 방 키로 암호화해 서버를 거쳐 전한다. 서버가 보내는 새 이름은 복호화에 실패하면 무시한다
   const roomNames = useRoomNames({ privateRooms: ctx.privateRooms, socket: ctx.socket })

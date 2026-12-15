@@ -44,6 +44,7 @@ import i18n from './i18n/index.js'
 import { useLockState } from './composables/items/useLockState'
 import { decryptText, encryptText } from './utils/privateText.js'
 import { notificationService } from './services/notificationService'
+import './test/preloadSheets'
 
 /** 지금까지 띄운 알림 문구들 */
 const shown = vi.spyOn(notificationService, 'showNotification')

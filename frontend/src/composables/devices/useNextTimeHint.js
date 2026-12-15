@@ -6,7 +6,7 @@
  */
 import { ref, getCurrentInstance, onUnmounted } from 'vue'
 import { trackEvent } from '../../utils/analytics'
-import { isMobileUa } from '../../services/p2pProbe'
+import { isMobileUa } from '../../utils/mobileUa'
 import { usePWAInstall, isIOS, isStandalone } from '../ui/usePWAInstall'
 import { sameIdentity } from '../../utils/identity'
 

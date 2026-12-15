@@ -218,6 +218,7 @@
     "uploadComplete": "{count} 个文件上传完成！",
     "sizeLimitExceeded": "总上传大小超出限制（{limit}）。当前：{current}，上传：{upload}",
     "reconnected": "已重新连接",
+    "appUpdated": "A new version is available. Please reload the page.",
     "connected": "已连接。",
     "connectFailed": "连接失败。",
     "shareRoomNotFound": "找不到要共享的房间。",

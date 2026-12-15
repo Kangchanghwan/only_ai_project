@@ -19,7 +19,7 @@ export function useVisibleItems(ctx) {
     const now = Date.now()
     if (now - lastListSync < minGapMs || ctx.roomManager.roomIds.value.length === 0) return
     lastListSync = now
-    Promise.resolve(ctx.fileManager.loadFilesFromRooms(ctx.allRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })).catch(() => {})
+    Promise.resolve(ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })).catch(() => {})
   }
   function onNowVisibility() {
     if (document.hidden) return
