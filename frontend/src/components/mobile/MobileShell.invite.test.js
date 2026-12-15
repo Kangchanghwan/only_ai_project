@@ -111,26 +111,23 @@ describe('초대 시트(모바일 공유하기)', () => {
   })
 })
 
-describe('모바일 첫 로딩 자리 확보 (CLS)', () => {
-  it('emptyPending: 빈 방 배치(입력 카드 자리)를 쓰되 초대 카드·빈 방 안내 문구는 없고 자리만 있다', () => {
+describe('모바일 첫 로딩 배치 (CLS)', () => {
+  it('emptyPending: 빈 방 배치로 초대 카드까지 그리고(혼자 가정) 하단 입력줄은 없다', () => {
     const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: true })
     expect(w.find('[data-testid="mobile-empty"]').exists()).toBe(true)
-    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
-    expect(w.find('[data-testid="invite-card-slot"]').exists()).toBe(true)
-    expect(w.text()).not.toContain('다른 기기를 불러오세요')
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(true)
     expect(w.findComponent({ name: 'Composer' }).exists()).toBe(false)
     w.unmount()
   })
-  it('emptyPending → showEmpty 로 바뀌면 자리 대신 초대 카드가 나온다', async () => {
-    const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: true })
-    await w.setProps({ emptyPending: false, showEmpty: true })
-    expect(w.find('[data-testid="invite-card"]').exists()).toBe(true)
-    expect(w.find('[data-testid="invite-card-slot"]').exists()).toBe(false)
+  it('emptyPending 이어도 지난번에 다른 기기가 있었다면(expectOthers) 카드를 그리지 않는다', () => {
+    const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: true, expectOthers: true })
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
     w.unmount()
   })
   it('emptyPending 이 아니면(항목 있는 방) 예전처럼 입력줄이 아래에 있다', () => {
     const w = mk({ inviteMode: 'ip', showEmpty: false, emptyPending: false })
     expect(w.find('[data-testid="mobile-empty"]').exists()).toBe(false)
+    expect(w.find('[data-testid="invite-card"]').exists()).toBe(false)
     w.unmount()
   })
 })

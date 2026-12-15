@@ -67,9 +67,8 @@ const alone = computed(() => props.others.length === 0)
 const showInviteChip = computed(() => inviteEnabled.value && alone.value)
 // 그룹 방은 방 띠에 초대 입구가 있어 카드를 띄우지 않는다(사용자 결정)
 const emptyLayout = computed(() => props.showEmpty || props.emptyPending)
-/** 로딩 중에는 초대 카드 자리만 비워 둔다 */
-const reserveInviteSlot = computed(() => props.emptyPending && !props.showEmpty && !props.expectOthers && showInviteChip.value && props.inviteMode !== 'group')
-const showInviteCard = computed(() => showInviteChip.value && !props.expectOthers && props.showEmpty && props.inviteMode !== 'group')
+// 첫 방문 로딩 중에도 '혼자' 가정으로 초대 카드를 그린다(정적 첫 화면 #mobile-boot 와 같은 모양). 명단이 와서 다른 기기가 있으면 사라진다
+const showInviteCard = computed(() => showInviteChip.value && !props.expectOthers && emptyLayout.value && props.inviteMode !== 'group')
 const otherNetworkTotal = computed(() => props.otherNetwork.length + props.otherMore)
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
 // 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다
@@ -233,7 +232,6 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
       <div ref="feedEl" class="flex-1 min-h-0 overflow-y-auto overscroll-contain [overflow-anchor:none] px-3 pt-1 flex flex-col" :class="emptyLayout ? 'pb-0' : 'pb-4'" data-testid="mobile-feed">
         <slot name="feed" />
         <EmptyState v-if="emptyLayout">
-          <div v-if="reserveInviteSlot" class="min-h-[168px]" aria-hidden="true" data-testid="invite-card-slot"></div>
           <InviteCard v-if="showInviteCard" :mode="inviteMode" :other-count="otherNetworkTotal" @share="inviteMode === 'group' ? emit('invite-qr') : emit('invite-share')" @qr="emit('invite-qr')" @others="devicesOpen = true" />
           <slot name="empty" :open-help="() => { helpOpen = true }" /></EmptyState>
       </div>

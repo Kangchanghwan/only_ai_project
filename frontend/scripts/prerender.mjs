@@ -437,6 +437,19 @@ async function launchBrowser() {
   }
 }
 
+/**
+ * 폰 첫 화면(#mobile-boot, index.html)이 정적 HTML에 남아 있고(프리렌더가 지우지 않았고), 그 라우트 언어 문구로 채워졌는지 검증한다.
+ * 마운트 표시 클래스(app-mounted)가 구워지면 폰에서 첫 화면이 영영 안 보이므로 함께 막는다.
+ */
+function assertMobileBoot(html, route) {
+  const fail = (msg) => { throw new Error(`[prerender ${route.path}] ${msg}`) }
+  const m = html.match(/<div id="mobile-boot"[^>]*>([\s\S]*?)<div id="app"/)
+  if (!m) fail('#mobile-boot(폰 첫 화면)가 정적 HTML에 없습니다')
+  if (/<html[^>]*class="[^"]*app-mounted/.test(html)) fail('html.app-mounted 가 구워졌습니다')
+  if (!html.includes('html:not(.app-mounted) #mobile-boot')) fail('#mobile-boot critical CSS 가 없습니다')
+  if (route.locale !== 'ko' && m[1].includes('다른 기기를 불러오세요')) fail('#mobile-boot 가 한국어 문구로 남아 있습니다(fillMobileBoot 미적용)')
+}
+
 // index.html의 폰트 CSS <link> (preload + onload 패턴). 프리렌더 결과물에서도 이 패턴이 유지되어야 한다.
 const ASYNC_FONT_CSS = [
   'https://api.fontshare.com/v2/css?'
@@ -568,9 +581,10 @@ async function prerender() {
 
       assertOutput(finalHtml, route)
       assertAsyncFontLinks(finalHtml)
+      assertMobileBoot(finalHtml, route)
 
       writeFileSync(filePath, finalHtml)
-      console.log(`  OK ${route.path} -> ${filePath} (lang/canonical/headline/keywords/no-toast/async-fonts 검증 통과)`)
+      console.log(`  OK ${route.path} -> ${filePath} (lang/canonical/headline/keywords/no-toast/async-fonts/mobile-boot 검증 통과)`)
 
       await page.close()
     }

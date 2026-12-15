@@ -7,6 +7,7 @@ import { useTheme } from './composables/ui/useTheme'
 import { initActivationMetrics } from './utils/activationMetrics'
 import { initInappMetric } from './utils/uploadMeta'
 import { installChunkErrorRecovery } from './utils/chunkErrorRecovery'
+import { fillMobileBoot, finishMobileBoot } from './utils/mobileBoot'
 
 // 앱이 마운트되기 전에 테마 초기화
 const { initTheme } = useTheme()
@@ -24,6 +25,9 @@ i18nReady().then(() => {
     .use(createPinia())
     .use(i18n)
     .mount('#app')
+  // 폰 첫 화면(#mobile-boot): 프리렌더 중에는 그 언어 문구로 채워 정적 HTML에 남기고, 실제 사용자는 마운트 직후 걷어 낸다
+  if (window.__PRERENDER__) fillMobileBoot((k, a) => i18n.global.t(k, a))
+  finishMobileBoot()
 })
 
 // Service Worker 등록 (Web Share Target API 지원)
