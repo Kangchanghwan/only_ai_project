@@ -34,8 +34,6 @@ const props = defineProps({
   others: { type: Array, default: () => [] },
   roomRows: { type: Array, default: () => [] },
   ipCount: { type: Number, default: 0 },
-  ipMembers: { type: Array, default: () => [] },
-  globalMembers: { type: Array, default: () => [] },
   globalCount: { type: Number, default: 0 },
   /** 내 기기 카드용 { socketId, identity, deviceLabel?, browser? } */
   meDevice: { type: Object, default: null },
@@ -256,7 +254,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
         v-if="roomsShown"
         :rows="roomRows"
         :scope="scope"
-        :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers"
+        :ip-count="ipCount"
         :global-count="globalCount"
         :pair-enabled="pairEnabled"
         @select="onSelect"
@@ -277,7 +275,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <Transition name="sheet">
     <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
       <div class="bg-surface rounded-t-2xl max-h-[75%] overflow-y-auto pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.switchRoom')">
-        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :ip-members="ipMembers" :global-members="globalMembers" :global-count="globalCount" :pair-enabled="pairEnabled" @select="onSelect" @create="switcherOpen = false; emit('create')" @enter-code="switcherOpen = false; emit('enter-code')" />
+        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :global-count="globalCount" :pair-enabled="pairEnabled" @select="onSelect" @create="switcherOpen = false; emit('create')" @enter-code="switcherOpen = false; emit('enter-code')" />
       </div>
     </div>
     </Transition>

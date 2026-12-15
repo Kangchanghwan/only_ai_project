@@ -322,8 +322,6 @@ const globalDeviceCount = computed(() => (socketService.globalRoomTruncated.valu
   ? socketService.globalRoomTotal.value
   : countRoomDevices(globalRoomDevices.value, mySocketId.value, myIdentity.value)))
 const mobileOthers = computed(() => activeDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
-const mobileIpMembers = computed(() => ipRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
-const mobileGlobalMembers = computed(() => globalRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
 // 내 기기 카드: 명단에 내 기기가 있으면 그것, 아직 없으면(연결 전 등) 내 정체성으로 만든다
 const mobileMeDevice = computed(() => {
   const mine = activeDevices.value.find((d) => isMeDevice(d, mySocketId.value, myIdentity.value))
@@ -361,8 +359,6 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
     :others="mobileOthers"
     :room-rows="roomRows"
     :ip-count="ipDeviceCount"
-    :ip-members="mobileIpMembers"
-    :global-members="mobileGlobalMembers"
     :global-count="globalDeviceCount"
     :me-device="mobileMeDevice"
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"

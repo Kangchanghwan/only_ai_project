@@ -1,16 +1,16 @@
 <script setup>
-/** 방 목록: 내 방 + 자동으로 묶이는 방. 탭하면 방을 바꾼다. 시트(방 바꾸기)에서도 같은 목록을 쓴다 */
+/** 방 목록: 내 방 + 자동으로 묶이는 방. 탭하면 방을 바꾼다. 시트(방 바꾸기)에서도 같은 목록을 쓴다.
+ *  줄 앞에는 기기 아바타 대신 방 종류 대표 아이콘(헤더·PC 탭과 같은 모양)을 둔다 */
 import { useI18n } from 'vue-i18n'
-import RoomAvatars from '../room/RoomAvatars.vue'
+import WifiIcon from '../icons/WifiIcon.vue'
+import GlobeIcon from '../icons/GlobeIcon.vue'
+import PeopleIcon from '../icons/PeopleIcon.vue'
 import NavIcon from './NavIcon.vue'
 const { t } = useI18n()
 defineProps({
   rows: { type: Array, default: () => [] },
   scope: { type: String, default: 'ip' },
   ipCount: { type: Number, default: 0 },
-  /** 같은 네트워크·전체 공유 방에 지금 접속한 다른 기기 [{identity}] */
-  ipMembers: { type: Array, default: () => [] },
-  globalMembers: { type: Array, default: () => [] },
   globalCount: { type: Number, default: 0 },
   pairEnabled: { type: Boolean, default: false },
   /** 방 바꾸기 창 안: 제목 줄을 숨기고, 하단 버튼은 누르면 창을 닫는다(부모가 create/enter-code에서 닫는다) */
@@ -34,19 +34,19 @@ const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex 
       data-testid="rooms-row-private"
       @click="emit('select', { kind: 'private', roomId: r.roomId })"
     >
-      <RoomAvatars :members="r.members || []" size="xs" overflow="ellipsis" fixed />
+      <span class="shrink-0 inline-flex w-6 justify-center" data-testid="rooms-row-icon" data-kind="private"><PeopleIcon :size="22" class="text-ink" /></span>
       <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ r.label }}</span></span>
       <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: r.deviceCount }) }}</span>
     </button>
 
     <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.autoRooms') }}</h2>
     <button type="button" :class="rowCls(scope === 'ip')" :aria-current="scope === 'ip' ? 'true' : undefined" data-testid="rooms-row-ip" @click="emit('select', { kind: 'ip' })">
-      <RoomAvatars :members="ipMembers" size="xs" overflow="ellipsis" fixed />
+      <span class="shrink-0 inline-flex w-6 justify-center" data-testid="rooms-row-icon" data-kind="ip"><WifiIcon :size="22" class="text-ink" /></span>
       <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ t('shareScope.ip') }}</span><span class="block text-xs text-text-secondary" data-testid="room-desc">{{ t('mobile.descIp') }}</span></span>
       <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: ipCount }) }}</span>
     </button>
     <button type="button" :class="rowCls(scope === 'global')" :aria-current="scope === 'global' ? 'true' : undefined" data-testid="rooms-row-global" @click="emit('select', { kind: 'global' })">
-      <RoomAvatars :members="globalMembers" size="xs" overflow="ellipsis" fixed />
+      <span class="shrink-0 inline-flex w-6 justify-center" data-testid="rooms-row-icon" data-kind="global"><GlobeIcon :size="22" class="text-[var(--color-bar-green)]" /></span>
       <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ t('shareScope.global') }}</span><span class="block text-xs text-text-secondary" data-testid="room-desc">{{ t('mobile.descGlobal') }}</span></span>
       <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: globalCount }) }}</span>
     </button>

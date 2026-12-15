@@ -93,17 +93,18 @@ import RoomBar from './RoomBar.vue'
 import RoomsTab from './RoomsTab.vue'
 describe('방 이름 앞 아바타', () => {
   const id = (n) => ({ identity: { adj: 0, animal: n, suffix: 1 } })
-  it('RoomsTab 행: 최대 3개 겹침 + …, 혼자면 회색 방 아이콘', () => {
+  it('RoomsTab 행: 아바타 대신 방 종류 대표 아이콘(내 방 사람, 같은 네트워크 와이파이, 전체 공유 지구)', () => {
     const rows = [{ roomId: 'a', label: 'A', members: [id(0), id(1), id(2), id(3), id(4)], online: 5, connected: true }, { roomId: 'b', label: 'B', members: [], online: 0, connected: true }]
-    const w = mount(RoomsTab, { props: { rows, ipMembers: [], globalMembers: [] }, global: { plugins: [i18n] } })
-    expect(w.findAll('[data-testid="room-avatar"]').length).toBe(3)
-    expect(w.find('[data-testid="room-avatars-more"]').exists()).toBe(false)
-    expect(w.find('[data-testid="room-avatars-ellipsis"]').exists()).toBe(true)
-    expect(w.find('[data-testid="room-avatars-empty"]').exists()).toBe(true)
+    const w = mount(RoomsTab, { props: { rows }, global: { plugins: [i18n] } })
+    expect(w.findAll('[data-testid="rooms-row-icon"]').map((x) => x.attributes('data-kind'))).toEqual(['private', 'private', 'ip', 'global'])
+    expect(w.findAll('[data-testid="rooms-row-private"]')[0].find('[data-testid="icon-people"]').exists()).toBe(true)
+    expect(w.get('[data-testid="rooms-row-ip"]').find('[data-testid="icon-wifi"]').exists()).toBe(true)
+    expect(w.get('[data-testid="rooms-row-global"]').find('[data-testid="icon-globe"]').exists()).toBe(true)
   })
-  it('RoomsTab: 행마다 아바타/방 아이콘이 있고 색 네모는 없다', () => {
-    const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [id(1)], online: 1, connected: true }], ipMembers: [], globalMembers: [id(2)] }, global: { plugins: [i18n] } })
-    expect(w.findAll('[data-testid="room-avatars"]').length).toBe(3)
+  it('RoomsTab: 기기 아바타 뱃지와 색 네모는 없다', () => {
+    const w = mount(RoomsTab, { props: { rows: [{ roomId: 'a', label: 'A', members: [id(1)], online: 1, connected: true }] }, global: { plugins: [i18n] } })
+    expect(w.find('[data-testid="room-avatars"]').exists()).toBe(false)
+    expect(w.find('[data-testid="room-avatar"]').exists()).toBe(false)
     expect(w.find('span.w-3.h-3').exists()).toBe(false)
   })
 })
