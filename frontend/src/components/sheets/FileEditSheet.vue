@@ -77,7 +77,8 @@ const { currentTheme } = useTheme()
 const initialTheme = currentTheme.value === 'light' ? 'light' : 'dark'
 // 편집기 화면 언어는 브라우저 언어가 아니라 사이트 화면 언어를 따른다 (office 는 전체 언어, hwp/media 는 ko/en)
 const langParam = editorLangOf(kind, i18n.locale?.value)
-const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}` : `&lang=${langParam}`)
+// device=phone 이면 한글·오피스 편집기는 도구줄을 숨기고 글자 고치기만 되는 휴대폰 텍스트 모드로 열린다
+const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}` : '') + `&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}`
 // PC 의 한글·오피스는 새 탭으로 연다 (openMode 'auto' 에서 시험용 clientFactory 가 있으면 예전 iframe 경로)
 const useTab = !isMedia && !phoneDevice && (props.openMode === 'tab' || (props.openMode === 'auto' && !props.clientFactory))
 
