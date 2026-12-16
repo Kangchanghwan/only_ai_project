@@ -8,102 +8,111 @@
 
 Source: https://www.clipboardapp.org/how-to-use.html
 
-# Clipboard Share 사용법
+# Clipboard Share 사용법: 기기 조합별 첫 연결과 연결이 안 될 때 점검
 
-같은 와이파이에 있는 기기끼리 사진과 텍스트를 건네는 데 필요한 건 브라우저 탭 하나입니다. 처음 쓰는 사람이 1분 안에 끝낼 수 있도록 순서대로 정리했습니다.
+이 페이지는 폰, PC, 맥 같은 기기 조합마다 처음 연결할 때 무엇을 하면 되는지와, 상대 기기가 목록에 보이지 않을 때 확인할 순서를 정리했습니다. 파일·텍스트를 보내고 받는 기본 동작은 짧게 요약하고 자세한 가이드로 연결했습니다.
 
-윈도우 앱, 폴더 공유, 터미널처럼 더 편하게 쓰는 방법은 [더 편하게 쓰는 방법](https://www.clipboardapp.org/ways.html)에 모았습니다.
+방, 비밀번호 잠금, 앱 설치, 아이폰 단축어 설명도 아래에 있습니다. 윈도우 앱, 폴더 공유, 터미널은 [더 편하게 쓰는 방법](https://www.clipboardapp.org/ways.html)에 모았습니다.
 
-## 준비
+## 기기 조합별 처음 연결하기
 
-보내는 기기와 받는 기기를 같은 와이파이에 연결한 뒤, 양쪽 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 같은 네트워크의 기기는 **같은 네트워크** 탭에 자동으로 묶입니다. 가입, 로그인, 입력할 코드는 없습니다.
+어떤 조합이든 두 기기에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 먼저 엽니다. 가입과 입력할 코드는 없습니다. **같은 네트워크** 탭은 같은 공인 IP를 쓰는 기기끼리 자동으로 묶입니다.
 
-## 46초 영상으로 먼저 보기
+기기 조합 | 같은 와이파이일 때 | 폰이 데이터거나 다른 와이파이일 때 | 자세한 가이드 |
 
-아래 순서를 읽기 전에 실제 화면을 먼저 보고 싶다면 이 영상이 빠릅니다. 나레이션 없이 장면마다 제목 한 줄이 붙어 있어서 소리를 꺼도 따라갈 수 있습니다.
-- **0:02** 폰에서 사이트를 열면 PC의 기기 목록에 폰의 동물 이름표가 나타납니다. 코드를 입력하거나 QR을 찍는 과정이 없습니다.
-- **0:05** 폰의 입력 상자에 쓰고 "공유"를 누르면 PC 목록에 바로 뜹니다.
-- **0:11** 폰에서 사진 4장을 고르면 PC 목록에 썸네일과 함께 도착합니다.
-- **0:15** PC에서 "전체 선택" 뒤 "다운로드"를 누르면 4개가 ZIP 하나로 받아집니다.
-- **0:22** PC에서 방을 만들면 그림 4개가 뜹니다. 폰에서 같은 그림을 순서대로 누르고, PC에서 "들이기"를 누르면 폰이 방에 들어옵니다.
-- **0:36** 방에 올린 PDF는 파일 이름까지 폰에서 암호화되어 올라가고, PC에서 풀려 원래 이름으로 보입니다.
+아이폰 ↔ 윈도우 PC |
+아이폰은 사파리, PC는 브라우저에서 사이트를 열면 같은 네트워크 탭에 서로 나타납니다. |
+PC의 같은 네트워크 탭에서 '+ 초대'를 눌러 QR을 띄우고 아이폰 카메라로 찍습니다. PC에서 연결 요청을 수락하면 둘만 쓰는 방이 열립니다. |
+[아이폰 사진을 PC로](https://www.clipboardapp.org/guide/iphone-to-windows-photo-transfer.html)
+[윈도우에서 아이폰으로](https://www.clipboardapp.org/guide/windows-to-iphone-file-transfer.html) |
 
-장면별 표는 [영상 페이지](https://www.clipboardapp.org/guide/clipboard-share-video.html)에 정리했습니다. 영어판 영상은 [유튜브](https://youtu.be/tQPI6wA79OA)에 있습니다.
+갤럭시(안드로이드) ↔ 윈도우 PC |
+갤럭시는 삼성 인터넷이나 크롬에서 사이트를 열면 같은 네트워크 탭에 서로 나타납니다. |
+PC의 '+ 초대' QR을 갤럭시 카메라로 찍고, PC에서 연결 요청을 수락합니다. |
+[갤럭시 사진을 PC로](https://www.clipboardapp.org/guide/galaxy-photo-to-pc-transfer.html) |
 
-## 파일 보내기
-- PC에서는 파일을 페이지 위로 끌어다 놓거나, 입력 상자 아래 도구 줄의 **파일 선택**을 눌러 파일을 고릅니다.
-- 폰에서도 **파일 선택**을 눌러 사진을 고릅니다. 안드로이드는 홈 화면에 추가해 두면 갤러리의 공유 버튼에서 Clipboard Share를 골라 곧바로 보낼 수 있고, 아이폰·아이패드는 [단축어](#ios-shortcut)를 추가하면 같은 방식으로 보낼 수 있습니다.
-- 한 번에 여러 개를 골라도 됩니다. 파일은 하나에 5GB까지 올릴 수 있고, 연결이 끊겨도 이어서 올립니다.
+갤럭시 ↔ 맥 |
+맥의 브라우저와 갤럭시에서 사이트를 열면 같은 네트워크 탭에 서로 나타납니다. |
+맥의 '+ 초대' QR을 갤럭시 카메라로 찍고, 맥에서 연결 요청을 수락합니다. |
+[갤럭시 사진을 맥북으로](https://www.clipboardapp.org/guide/galaxy-to-macbook-photo-transfer.html)
+[안드로이드와 맥 사이 AirDrop 대안](https://www.clipboardapp.org/guide/android-mac-airdrop-alternative.html) |
 
-## 텍스트 보내기
+아이폰 ↔ 맥 |
+아이폰 사파리와 맥 브라우저에서 사이트를 열면 같은 네트워크 탭에 서로 나타납니다. |
+맥의 '+ 초대' QR을 아이폰 카메라로 찍고, 맥에서 연결 요청을 수락합니다. |
+[에어드롭 안 될 때 점검과 브라우저 대안](https://www.clipboardapp.org/guide/airdrop-not-working-iphone-mac.html) |
 
-복사만 해 두면 붙여넣기 한 번으로 넘어갑니다. 폰에서는 입력 상자 아래 도구 줄의 '붙여넣기' 버튼(폰 화면에서는 클립보드 아이콘)을 한 번 누르고 클립보드 접근을 허용하면 복사해 둔 텍스트나 이미지가 바로 공유됩니다. PC에서는 페이지 어디서나 Ctrl+V / Cmd+V를 누르면 됩니다. 직접 쓰는 글은 입력 상자('여기에 입력하거나 파일을 끌어다 놓으세요')에 쓰고 '공유'를 누릅니다.
+아이폰 ↔ 갤럭시 |
+아이폰은 사파리, 갤럭시는 삼성 인터넷이나 크롬에서 열면 같은 네트워크 탭에 서로 나타납니다. |
+한쪽 폰에서 '방' 탭의 '새 방 만들기'로 방을 만들고, 초대 QR을 다른 폰 카메라로 찍습니다. |
+[아이폰↔갤럭시 사진·동영상](https://www.clipboardapp.org/guide/iphone-galaxy-photo-transfer.html) |
 
-받는 쪽에서는 목록에 바로 나타나고, 글 오른쪽의 **복사**를 누르면 클립보드로 복사됩니다. 글 줄을 누르면 긴 글이 펼쳐집니다. 링크, 인증번호, 코드 조각처럼 짧게 쓰고 버리는 값을 옮길 때 특히 편하고, 여러 줄 텍스트도 줄바꿈 그대로 도착합니다.
+PC ↔ PC (윈도우·맥) |
+두 PC에서 사이트를 열면 같은 네트워크 탭에 서로 나타납니다. 윈도우와 맥 사이도 같습니다. |
+한쪽에서 방을 만들고 '+ 초대'의 '링크' 탭 주소를 다른 PC 브라우저에서 엽니다. 그림으로도 들어갈 수 있습니다(아래 방 절). |
+[USB 없이 PC 파일 옮기기](https://www.clipboardapp.org/guide/pc-to-pc-file-transfer-without-usb.html)
+[맥에서 윈도우로](https://www.clipboardapp.org/guide/mac-to-windows-file-transfer.html) |
 
-## 다른 기기에서 받기
-- 올린 항목은 다른 기기 화면에 바로 나타납니다. 새로고침할 필요가 없습니다.
-- 텍스트는 '복사', 파일은 '받기'를 누릅니다. 이미지는 파일의 ⋯ 메뉴에서 '이미지 복사'로 바로 복사할 수도 있습니다.
-- 여러 파일은 체크해서 고른 뒤 '다운로드'를 누르면 ZIP 하나로 받습니다. 200MB가 넘는 파일은 따로 받습니다.
-- 다른 사람 폰에 건넬 때는 파일의 ⋯ 메뉴에서 'QR 코드로 공유'를 골라 카메라로 찍게 하세요. 상대는 주소를 입력하지 않고 그 파일을 받는 화면으로 바로 들어옵니다.
-- 보낸 글을 지우려면 글 오른쪽의 ⋯ 메뉴를 엽니다. 보관 중인 10분 동안 내가 보낸 글에는 **보관 취소**가 보이고, 누르면 서버 보관함에서 지워져 다른 기기 목록에서도 사라집니다. 같은 메뉴의 **삭제**는 글 하나를, 목록 위 **모든 텍스트 삭제**는 지금 탭의 글을 한꺼번에 지웁니다. 이 두 가지는 지운 뒤 5초 동안 **실행 취소**로 되돌릴 수 있습니다.
+학교·회사·PC방 공용 PC |
+공용 PC와 폰이 같은 망이면 같은 네트워크 탭에 묶입니다. 그 망의 다른 사람 기기도 보일 수 있습니다. |
+폰이 데이터면 같은 네트워크로 묶이지 않습니다. 공용 PC에서 '+ 초대' QR을 폰으로 찍고 수락하거나, 방을 만들어 초대합니다. |
+[PC방·공용 PC에서 파일 주고받기](https://www.clipboardapp.org/guide/pc-bang-file-transfer.html)
+[회사 PC에서 폰 파일 옮기기](https://www.clipboardapp.org/guide/office-pc-file-transfer-without-messenger.html) |
 
-## 같은 네트워크·전체 공유 탭
+### 조합별로 자주 막히는 점
+- 아이폰↔윈도우 PC: 아이폰에서는 사파리로 엽니다. 윈도우에서 보낸 파일은 사파리 다운로드로 저장되고, 파일 앱의 다운로드 폴더에서 열 수 있습니다.
+- 갤럭시↔윈도우 PC: 갤럭시는 홈 화면에 추가해 두면 갤러리의 공유 버튼 목록에 Clipboard Share가 나타납니다. 설치는 [앱으로 설치](#app-install)를 보세요.
+- 갤럭시↔맥: 퀵쉐어로 맥에 바로 보낼 수 없는 기종에서 쓰는 방법입니다. 맥에는 설치할 것이 없고 브라우저만 있으면 됩니다.
+- 아이폰↔맥: 에어드롭 목록에 기기가 안 보이거나 전송이 멈출 때 브라우저로 보내는 방법이 가이드에 있습니다.
+- 아이폰↔갤럭시: 아이폰은 사파리, 갤럭시는 삼성 인터넷이나 크롬으로 같은 사이트를 엽니다.
+- PC↔PC: 카메라로 QR을 찍기 어려우니 링크를 열거나 그림 4개로 들어갑니다. 그림으로 들어올 때는 방에 있는 PC에서 '들이기'를 눌러야 합니다.
+- 공용 PC: '전체 공유' 탭은 이 서비스를 연 모든 사람에게 보이고 직접 눌러야 켜집니다. 잘못 눌리지 않았는지 확인하세요.
 
-탭이 두 개 있습니다. **같은 네트워크**는 나와 같은 공인 IP를 쓰는 기기에만 보이고, 항상 이 탭이 기본값입니다. **전체 공유**는 네트워크와 관계없이 이 서비스를 열어 둔 모든 사람에게 보이며, 직접 눌러야 켜집니다.
+### 휴대폰을 QR로 연결하기
+- 같은 네트워크 탭: 안내 줄 "같은 와이파이·인터넷의 기기만 볼 수 있어요" 옆의 **+ 초대**를 누르면 QR 창이 열립니다. 같은 와이파이의 폰은 같은 네트워크로 바로 들어오고, 다른 네트워크의 폰은 1:1 연결 요청이 옵니다. 기기가 없는 빈 화면에서는 "다른 기기를 불러오세요" 카드에도 QR과 '링크 복사'가 있습니다.
+- 전체 공유 탭: 안내 줄의 **휴대폰에서 열기**를 누르면 전체 공유가 열리는 QR이 나옵니다. 전체 공유는 모든 사용자가 볼 수 있으니 믿는 사람 앞에서만 쓰세요.
+- 방 탭: 방 이름 줄의 **+ 초대**에서 그림, QR, 링크, 터미널 중에서 고릅니다. 자세한 내용은 [방](#room) 절에 있습니다.
 
-개인적인 파일이나 인증번호는 전체 공유로 보내지 마세요. 서로 다른 네트워크에 있는 기기와 주고받을 때는 [방](#room)을 만들어 초대하는 편이 안전합니다. PC방이나 카페처럼 여러 사람이 같은 와이파이를 쓰는 곳에서는 같은 네트워크 탭도 옆자리에 보일 수 있습니다.
+## 기본 보내기·받기 요약
+- 파일: 페이지 위로 끌어다 놓거나 입력 상자 아래 **파일 선택**을 누릅니다. 파일은 하나에 5GB까지 올릴 수 있습니다. 자세한 방법은 [같은 와이파이 파일 공유](https://www.clipboardapp.org/guide/same-wifi-file-share.html)와 [큰 파일 보내기](https://www.clipboardapp.org/guide/large-file-transfer-free-no-signup.html)에 있습니다.
+- 텍스트: 입력 상자에 쓰고 **보내기**를 누르거나, PC에서는 Ctrl+V / Cmd+V, 폰에서는 **붙여넣기** 버튼을 씁니다. [폰에서 복사한 텍스트를 PC로](https://www.clipboardapp.org/guide/copy-text-phone-to-pc.html)와 [PC 링크를 폰으로](https://www.clipboardapp.org/guide/send-link-from-pc-to-phone.html)에서 단계별로 볼 수 있습니다.
+- 받기: 올린 항목은 다른 기기 목록에 바로 나타나고 새로고침이 필요 없습니다. 텍스트는 '복사', 파일은 '받기'를 누르고, 여러 파일은 체크해서 고른 뒤 '받기'를 누르면 ZIP 하나로 받습니다. 다른 사람 폰에는 파일의 ⋯ 메뉴에서 'QR 코드로 공유'를 골라 보여 주면 됩니다([QR코드로 파일 보내기](https://www.clipboardapp.org/guide/send-file-by-qr-code.html)).
+- 탭: 같은 네트워크는 항상 기본값이고, 전체 공유는 이 서비스를 연 모든 사람에게 보여서 개인 파일에는 쓰지 않습니다.
 
-## 휴대폰을 QR로 연결하기
+## 연결이 안 될 때 점검 순서
 
-폰에서 주소를 입력하지 않고, PC 화면의 QR을 폰 카메라로 찍어 연결할 수 있습니다. QR을 띄우는 버튼은 PC에서 보고 있는 탭에 따라 이름이 다릅니다.
-- **같은 네트워크 탭**: 기기 카드 줄의 **휴대폰 초대** 버튼(점선 카드)을 누르면 QR 창이 열립니다. 창에 "폰 카메라로 찍으면 바로 연결돼요. 다른 네트워크의 휴대폰이면 연결 요청이 와요"라고 나옵니다. 화면이 넓으면 이 버튼이 카드 목록 위쪽 제목 줄 오른쪽 끝에 있고, 좁으면 카드 줄의 두 번째 점선 카드입니다.
-- **전체 공유 탭**: 같은 자리에 **휴대폰에서 열기** 버튼이 있고, 누르면 QR 창에 "찍으면 전체 공유가 바로 열려요. 전체 공유는 모든 사용자가 볼 수 있어요"라고 나옵니다.
-- **방 탭**: 방 이름 줄의 **초대**를 누르면 그림, QR, 링크 중에서 고를 수 있습니다. 자세한 내용은 아래 [방](#room) 절을 보세요.
-
-같은 네트워크 탭의 QR은 5분마다 새 것으로 바뀌고 길어도 10분까지만 쓸 수 있으며, 처리하지 않은 연결 요청이 3건을 넘으면 더 받지 않습니다. 믿는 사람에게만 화면을 보여 주세요.
-
-## 민감한 파일은 비밀번호로 잠그기
-
-신분증 사진, 계약서, 증명서처럼 남이 보면 곤란한 파일은 보내기 전에 잠가 두세요. 같은 네트워크나 전체 공유 탭에서 **비밀번호로 잠그기**를 누르고 4자 이상 비밀번호를 정한 뒤 파일을 올리면 됩니다. 잠금은 직접 켜야 하고, 켜 둔 동안 그 탭으로 보내는 파일에만 적용됩니다.
-- 파일 이름과 내용은 보내는 기기의 브라우저에서 암호화된 뒤 올라갑니다. 비밀번호는 서버로 보내지 않으니, 받는 사람에게는 따로 알려 주세요.
-- 받는 쪽에는 이름이 가려진 **잠긴 파일**로 보입니다. **풀기**를 누르고 같은 비밀번호를 넣으면 그 기기에서 풀어 저장합니다. 틀릴 수 있는 횟수는 정해져 있습니다.
-- 잠긴 파일의 ⋯ 메뉴에서 **QR 코드로 공유**를 고르면, QR을 찍은 사람은 비밀번호 없이 그 파일 하나를 받습니다. QR 화면은 받을 사람에게만 보여 주세요.
-- 기기 이름과 파일 크기는 잠기지 않습니다. 텍스트는 잠금을 켠 동안 보낸 것만 암호화되고, 잠그지 않은 텍스트는 10분 동안 평문으로 보관됩니다. 비밀번호를 잊으면 되찾을 방법이 없습니다.
-
-화면과 함께 본 순서는 [파일 비밀번호 걸어서 보내기](https://www.clipboardapp.org/guide/send-file-with-password.html)에 정리했습니다.
+상대 기기가 목록에 보이지 않으면 위에서부터 차례로 확인하세요.
+- 두 기기 모두 사이트를 열어 둔 상태인지, 화면 위쪽에 '연결된 기기 N대'가 표시되는지 봅니다. 한쪽이 페이지를 닫았다면 다시 열고 새로고침합니다.
+- 두 기기가 같은 와이파이인지 확인합니다. 폰이 데이터(LTE·5G)로 연결돼 있지 않은지 보고, 데이터를 끈 채 와이파이로 다시 접속합니다.
+- 같은 네트워크 판정은 공인 IP가 같은지를 기준으로 합니다. VPN이나 아이폰의 'iCloud 비공개 릴레이'를 켜면 다른 네트워크로 보일 수 있으니 끄고 새로고침합니다. 게스트 와이파이나 학교·회사 망은 기기마다 공인 IP가 다를 수 있어 서로 묶이지 않을 수 있습니다.
+- 그래도 안 되면 QR이나 방으로 연결합니다. 같은 네트워크 탭의 **+ 초대** QR을 폰으로 찍으면 연결 요청이 오고, 수락하면 둘만 쓰는 방이 열립니다. 또는 [방](#room)을 만들어 초대합니다.
+- 올린 항목이 안 보이면 보관 시간을 확인합니다. 화면의 상태 줄에 "텍스트 10분 · 파일 최대 1일 보관"이라고 나옵니다. 모든 기기가 페이지를 떠나면 올린 파일과 텍스트는 곧 삭제되니 받을 파일은 바로 저장하세요.
+- 업로드나 받기가 중간에 멈추면 같은 파일을 다시 고릅니다. 100MB가 넘는 파일은 중단된 지점부터 이어서 올립니다.
 
 ## 방: 다른 네트워크의 기기와 암호화해서 주고받기
 
-방은 들어온 기기끼리만 보는 공간입니다. 같은 와이파이가 아니어도 연결되고, 방 안에서 주고받는 파일과 텍스트는 비밀번호를 정하지 않아도 이 기기에서 자동으로 암호화됩니다(방 안에서의 종단간 암호화). 들어간 방은 위쪽 탭 줄에 방 이름으로 보입니다. 방 탭에서는 입력 상자 아래 도구 줄에 '비밀번호로 잠그기' 대신 '끌어다 놓아도 자동으로 암호화돼요'(폰 화면에서는 자물쇠 아이콘)가 보이니, 따로 잠글 필요가 없습니다.
-
-### 방 만들기
-- 기기 목록에 상대 기기가 보이면 그 기기의 **방으로 연결**을 누릅니다. 상대가 수락하고 두 화면에 뜬 그림 4개가 같은지 서로 확인하면 둘이 쓰는 방이 열립니다. 그림이 다르면 거절하세요.
-- 상대가 기기 목록에 없으면(폰이 데이터로 연결돼 있거나 다른 와이파이에 있을 때) 탭 줄의 **＋ 방**을 누르고 **새 방 만들기**를 고릅니다. 그다음 아래처럼 다른 기기를 초대합니다.
-
-### 다른 기기 초대하기
-
-방의 **초대**를 누르면 그림, QR, 링크 중에서 고를 수 있습니다.
-- **QR·링크**: 새 기기에서 QR을 찍거나 링크를 열면 입장 확인 창이 뜨고, 확인하면 방에 들어옵니다. 10분 동안 쓸 수 있고 그동안은 QR이나 링크를 가진 사람 누구나 들어올 수 있으니, 믿는 사람에게만 보여 주세요.
-- **그림**: 새 기기에서 **＋ 방** → **그림으로 들어가기**를 누르고, 방에 있는 기기 화면의 그림 4개를 순서대로 누릅니다. 그림을 맞게 눌러도 방에 있는 기기에서 **들이기**를 눌러야 들어옵니다. 카메라로 QR을 찍기 어려운 PC끼리 쓸 때 편합니다.
-
-상대가 잠시 나가 있어도 방에 올린 파일은 최대 약 1일 보관되어, 다시 들어오면 받을 수 있습니다. 텍스트는 10분 동안 보관됩니다.
-
-### 방 파일 수정하기
-
-방에 올린 한글(hwp, hwpx)과 오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 다운로드하지 않고 방 위에 열리는 편집기에서 바로 고칠 수 있습니다.
-- 파일 줄의 **⋯** 메뉴에서 **수정**을 누르거나 파일 이름을 누르면 편집기가 열립니다. PC 화면에서만 쓸 수 있고, 폰 화면에서는 보이지 않습니다.
-- 편집기 오른쪽 위의 **저장 ▾**를 누르면 **저장 (원본 덮어쓰기)**가 나옵니다. 누르면 방에 있던 그 파일이 고친 내용으로 바뀝니다. 편집기 안에서 Ctrl+S / Cmd+S를 누르면 메뉴 없이 바로 저장합니다. 컴퓨터로 받고 싶으면 같은 메뉴의 **내려받기**를 쓰고, 한글 파일은 **HWPX로 내려받기**와 **HWP로 내려받기**가 나옵니다. 오른쪽 위 ✕로 닫습니다.
-- 비밀번호로 잠근 파일은 수정해도 잠긴 채로 저장됩니다. 잠그지 않은 파일을 잠그지는 않습니다. doc, ppt 같은 옛 형식은 저장하면 새 형식(docx, pptx)으로 바뀔 수 있고, 이때 방의 원본은 지워집니다.
-
-편집기는 문서를 다시 만들어 저장하기 때문에 글꼴, 표, 줄 간격 같은 서식이 일부 달라질 수 있습니다. 저장은 방에 있는 복사본만 덮어쓰고, 원본은 처음 올린 기기에 그대로 남아 있으니 중요한 문서는 원본을 따로 보관하세요.
+방은 들어온 기기끼리만 보는 공간이라 와이파이가 달라도 연결됩니다. 탭 줄의 **+ 새 방**(방이 없을 때는 '+ 새 방 만들기')을 누르면 '방 추가' 창이 열리고, 방 이름을 적거나 비워 둔 채 **새 방 만들기**를 누릅니다. 방이 둘 이상이면 '내 방 N' 탭에서 목록을 엽니다. 방 탭에서는 '비밀번호로 잠그기' 대신 '이 방은 자동 암호화'가 보이고, 따로 잠글 필요가 없습니다.
+- 초대: 방 이름 줄의 **+ 초대**에 그림, QR, 링크, 터미널 탭이 있습니다. QR과 링크는 10분 동안 쓸 수 있고, 가진 사람은 누구나 들어올 수 있으니 믿는 사람에게만 보여 주세요.
+- 그림으로 들어가기: 새 기기에서 '+ 새 방' → **그림으로 들어가기**를 누르고 그림 4개를 순서대로 누릅니다. 방에 있는 기기에서 **들이기**를 눌러야 들어옵니다. 기기 목록에 상대가 보이면 그 카드의 **방으로 연결**로 둘만 쓰는 방을 만들 수도 있습니다.
+- 나가기: 방 이름 줄의 ⋯ → **방 나가기**를 누르면 이 기기에서만 방이 지워지고 다른 기기는 계속 쓸 수 있습니다. 방 이름 옆 ✎로 이름을 바꿉니다.
 
 ### 무엇이 암호화되고, 서버는 무엇을 보나요
-- 방에 올린 파일은 파일 이름과 내용이 이 기기에서 방 열쇠로 암호화된 뒤 올라갑니다. 방 텍스트도 암호화해서 보내고, 서버는 암호문만 10분 동안 보관합니다.
-- 방 열쇠는 서버로 가지 않습니다. 방으로 연결할 때는 두 화면의 그림으로 확인한 연결로, QR·링크는 주소의 # 뒤(서버 요청에 실리지 않는 부분)에 담아, 그림 초대는 그림 4개를 비밀번호처럼 쓰는 방식으로 넘깁니다.
-- 서버가 보는 것: 파일 크기, 올린 시각, 기기 이름표, 어느 기기가 어느 방에 있는지, 접속 IP.
-- **같은 네트워크**와 **전체 공유** 탭은 방이 아닙니다. 이 두 탭에서는 **비밀번호로 잠그기**를 켰을 때만 암호화됩니다.
+- 방의 파일 이름과 내용은 이 기기에서 방 열쇠로 암호화된 뒤 올라가고, 방 텍스트도 암호화되어 서버에는 암호문만 10분 보관됩니다. 방 열쇠는 서버로 가지 않습니다. 상대가 나가 있어도 방의 파일은 최대 약 1일 보관됩니다.
+- 서버가 보는 것은 파일 크기, 올린 시각, 기기 이름표, 어느 기기가 어느 방에 있는지, 접속 IP입니다.
+- 같은 네트워크·전체 공유 탭은 방이 아니라서 '비밀번호로 잠그기'를 켰을 때만 암호화됩니다.
 - 웹앱이라 사이트가 내려주는 코드를 믿고 쓰는 구조이고, 그 코드는 [GitHub](https://github.com/Kangchanghwan/only_ai_project)에 공개되어 있습니다. 브라우저 데이터를 지우면 방 열쇠도 사라져 그 방에 다시 들어갈 수 없고, 들어온 기기를 내보내는 기능은 아직 없습니다.
+
+## 비밀번호로 잠그기
+
+신분증 사진이나 계약서처럼 남이 보면 곤란한 파일은 같은 네트워크·전체 공유 탭에서 **비밀번호로 잠그기**를 누르고, 4자 이상 비밀번호를 정한 뒤 올립니다. 파일 이름과 내용은 보내는 기기에서 암호화되고 비밀번호는 서버로 가지 않으니 받는 사람에게 따로 알려 주세요. 받는 쪽은 '잠긴 파일'의 **풀기**를 눌러 같은 비밀번호를 넣습니다.
+
+기기 이름과 파일 크기는 잠기지 않고, 잠그지 않은 텍스트는 10분 동안 평문으로 보관됩니다. 비밀번호를 잊으면 되찾을 방법이 없습니다. 화면과 함께 본 순서는 [파일 비밀번호 걸어서 보내기](https://www.clipboardapp.org/guide/send-file-with-password.html)에 있습니다.
+
+## 방 파일 수정하기
+
+방에 올린 한글(hwp, hwpx)과 오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 다운로드하지 않고 편집기에서 고칠 수 있습니다. 파일 줄의 **⋯** 메뉴에서 **수정**을 누르거나 파일 이름을 누르면 열리고, PC 화면에서만 쓸 수 있습니다. 저장하면 방에 있는 복사본만 고친 내용으로 바뀌고 원본은 처음 올린 기기에 남으며, 서식이 일부 달라질 수 있습니다.
+
+저장 방법과 한글 파일 내려받기 형식은 [한글 없이 hwp 수정하기](https://www.clipboardapp.org/guide/edit-hwp-without-hangul.html)와 [오피스 없이 파일 수정하기](https://www.clipboardapp.org/guide/edit-office-files-without-office.html)에 정리했습니다.
 
 ## 앱으로 설치
 
@@ -123,6 +132,10 @@ Source: https://www.clipboardapp.org/how-to-use.html
 
 단축어로 보낸 항목은 **같은 네트워크** 탭으로만 갑니다. 폰이 데이터(LTE)로 연결돼 있으면 PC와 네트워크가 달라 보이지 않으니 와이파이를 켜 두세요. 파일은 하나에 95MB까지 보낼 수 있고, 더 큰 동영상은 사이트에서 올려 주세요. 단축어로 보낸 파일과 텍스트는 비밀번호로 잠기지 않습니다. 파일은 최대 1일, 텍스트는 10분 동안 보관되고, 그동안 같은 네트워크의 다른 사람에게도 보일 수 있습니다.
 
+## 46초 영상으로 보기
+
+나레이션 없이 장면마다 제목 한 줄이 붙은 영상입니다. 같은 와이파이 연결(0:02), 텍스트와 사진 보내기(0:05), 여러 파일을 ZIP으로 받기(0:15), 그림 4개로 방에 들어가기(0:22), 방 안 파일 암호화(0:36) 순서입니다. 영상은 11월에 만들어서 버튼 이름이 지금 화면과 다를 수 있으니 버튼 이름은 이 페이지를 기준으로 봐 주세요. 장면별 표는 [영상 페이지](https://www.clipboardapp.org/guide/clipboard-share-video.html)에 있고, 영어판 영상은 [유튜브](https://youtu.be/tQPI6wA79OA)에 있습니다.
+
 ## 자주 묻는 질문
 
 ### 서버가 내 파일을 볼 수 있나요?
@@ -131,13 +144,11 @@ Source: https://www.clipboardapp.org/how-to-use.html
 
 ### 다른 와이파이나 데이터를 쓰는 기기와는 어떻게 주고받나요?
 
-방을 만들어 초대하세요. 탭 줄의 '＋ 방'에서 새 방을 만든 뒤 '초대'의 QR이나 링크를 다른 기기에서 열면 같은 방에 들어옵니다. 전체 공유 탭은 이 서비스를 연 모든 사람에게 보이니 개인 파일에는 쓰지 마세요.
+방을 만들어 초대하세요. 탭 줄의 '+ 새 방'에서 '새 방 만들기'를 누른 뒤, 방 이름 줄의 '+ 초대'에 나오는 QR이나 링크를 다른 기기에서 열면 같은 방에 들어옵니다. 전체 공유 탭은 이 서비스를 연 모든 사람에게 보이니 개인 파일에는 쓰지 마세요.
 
-## 팁
-- 모든 기기가 페이지를 떠나면 올려 둔 파일과 텍스트는 곧 삭제됩니다. 받을 파일은 바로 저장하세요.
-- 기기가 서로 보이지 않으면 폰이 데이터(LTE)로 연결돼 있지 않은지 확인하세요. 가장 흔한 원인입니다.
-- 모든 통신은 HTTPS로 암호화되며, 소스 코드는 [GitHub](https://github.com/Kangchanghwan/only_ai_project)에 공개되어 있습니다.
-- 화면 언어는 브라우저 설정을 따라가고, 21개 언어를 지원합니다.
+### 기기가 목록에 안 보여요
+
+두 기기가 같은 와이파이인지, 폰이 데이터로 연결돼 있지 않은지, VPN이나 아이폰의 'iCloud 비공개 릴레이'가 켜져 있지 않은지 확인하세요. 그래도 안 되면 같은 네트워크 탭의 '+ 초대' QR로 연결하거나 방을 만들어 초대하세요.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -145,96 +156,107 @@ Source: https://www.clipboardapp.org/how-to-use.html
 
 Source: https://www.clipboardapp.org/en/how-to-use.html
 
-# How to use Clipboard Share
+# How to use Clipboard Share: first connection by device pair, and what to check when it will not connect
 
-All you need to pass photos and text between devices on the same Wi-Fi is one browser tab. This page walks through it in order, so you can finish in about a minute.
+This page covers what to do the first time you connect each pair of devices, such as iPhone and Windows PC or Android and Mac. It also gives the order to check things when the other device does not show up in the list. Sending and receiving files and text is summarised briefly, with links to the full guides.
 
-For the Windows app, folder sharing and the terminal client, see [More ways to use Clipboard Share](https://www.clipboardapp.org/en/ways.html).
+Rooms, password locks, installing the app and the iPhone Shortcut are explained further down. For the Windows app, folder sharing and the terminal client, see [More ways to use Clipboard Share](https://www.clipboardapp.org/en/ways.html).
 
-## Get ready
+## First connection by device pair
 
-Connect both devices to the same Wi-Fi. Then open [https://www.clipboardapp.org/](https://www.clipboardapp.org/en/) in a browser on each one. Devices on the same network are grouped in the **Same network** tab automatically. There is no sign-up, no login and no code to type.
+For any pair, open [https://www.clipboardapp.org/](https://www.clipboardapp.org/en/) on both devices first. There is no sign-up and no code to type. The **Same network** tab groups devices that share the same public IP automatically.
 
-## Watch the 46-second video first
+Devices | On the same Wi-Fi | Phone on mobile data or another Wi-Fi | Guide |
 
-If you would rather see it than read it, watch the video. It has no narration. Each scene has a one-line title, so it works with the sound off.
+iPhone and Windows PC |
+Open the site in Safari on the iPhone and in a browser on the PC. Each shows up in the other's Same network tab. |
+On the PC, press **+ Invite** in the Same network tab and scan the QR code with the iPhone camera. Accept the connection request on the PC, and a room for the two devices opens. |
+[iPhone photos to Windows](https://www.clipboardapp.org/en/guide/transfer-photos-iphone-to-windows-without-cable.html) |
 
-[Watch the video on YouTube](https://youtu.be/tQPI6wA79OA)
+Android and Windows PC |
+Open the site in Chrome or Samsung Internet on the phone and in a browser on the PC. Each shows up in the other's Same network tab. |
+Scan the PC's **+ Invite** QR code with the phone camera and accept the request on the PC. |
+[Share your clipboard between phone and PC](https://www.clipboardapp.org/en/guide/share-clipboard-between-phone-and-pc.html) |
 
-## Send files
-- On a PC, drag files onto the page. Or press **Choose files** in the toolbar under the input box and pick them.
-- On a phone, press **Choose files** and pick your photos. On Android, add the site to your home screen first. Then Clipboard Share shows up in the share button of your gallery. On iPhone and iPad, add the [Shortcut](#ios-shortcut) to send the same way.
-- You can pick many files at once. One file can be up to 5GB. If the connection drops, the upload resumes.
+Android and Mac |
+Open the site in a browser on the Mac and on the phone. Each shows up in the other's Same network tab. |
+Scan the Mac's **+ Invite** QR code with the phone camera and accept the request on the Mac. |
+[AirDrop alternative for Android, Windows and Mac](https://www.clipboardapp.org/en/guide/airdrop-alternative-android-windows-mac.html) |
 
-## Send text
+iPhone and Mac |
+Open the site in Safari on the iPhone and in a browser on the Mac. Each shows up in the other's Same network tab. |
+Scan the Mac's **+ Invite** QR code with the iPhone camera and accept the request on the Mac. |
+[What to check when it will not connect](#troubleshoot) |
 
-Copy it, then paste it. On a phone, press the paste button in the toolbar under the input box (a clipboard icon on small screens) once. Allow clipboard access, and the text or image you copied is shared. On a PC, press Ctrl+V or Cmd+V anywhere on the page. To write something new, type it in the input box and press Share.
+iPhone and Android |
+Open the site in Safari on the iPhone and in Chrome or Samsung Internet on the Android phone. Each shows up in the other's Same network tab. |
+On one phone, open the room tab at the bottom and create a new room. Scan the room's invite QR code with the other phone. |
+[Rooms](#room) |
 
-On the receiving device it appears in the list right away. Press **Copy** next to it to put it on that device's clipboard. Press a text row to expand a long text. It works well for links, verification codes and code snippets. Line breaks arrive as you wrote them.
+PC and PC (Windows or Mac) |
+Open the site on both. Each shows up in the other's Same network tab, also between Windows and Mac. |
+Make a room on one PC and open the address from the Link tab of **+ Invite** in the other PC's browser. You can also join with pictures (see Rooms below). |
+[Send large files free without sign-up](https://www.clipboardapp.org/en/guide/send-large-files-free-no-sign-up.html) |
 
-## Receive on another device
-- Items you add show up on the other devices right away. You do not need to refresh.
-- Press Copy for text and Download for files. For an image, you can also open the ⋯ menu on the file and choose Copy image.
-- Tick several files and press Download to get them as one ZIP. Files over 200MB are downloaded separately.
-- To hand a file to someone else's phone, open the ⋯ menu on the file and choose Share by QR code. They scan it with the camera and land on the page that downloads that file. They do not type an address.
-- To remove text you sent, open the ⋯ menu next to it. For the 10 minutes it is stored, texts you sent show **Cancel storage**. It removes the text from the server and from the other devices' lists. **Delete** in the same menu removes one text. **Delete all texts** above the list removes all texts in the current tab. You can undo these two for 5 seconds.
+School, office or shared PC |
+A shared PC and a phone on the same network group in the Same network tab. Other people on that network may see your devices too. |
+A phone on mobile data does not join the same network. Scan the shared PC's **+ Invite** QR code and accept, or make a room and invite the phone. |
+[Rooms](#room) |
 
-## Same network and Everyone tabs
+### Where each pair tends to get stuck
+- iPhone and Windows PC: open the site in Safari on the iPhone.
+- Android and Windows PC: if you add the site to the home screen, Clipboard Share appears in the share list of your gallery. See [Install as an app](#app-install).
+- Android and Mac: nothing to install on the Mac, only a browser. The guide above covers it as an AirDrop alternative.
+- iPhone and Mac: if AirDrop does not work, you can send through the browser instead.
+- iPhone and Android: each phone opens the same site in its own browser.
+- PC and PC: scanning a QR code is awkward, so open the link or join with pictures. With pictures, someone in the room has to press **Let in** too.
+- Shared PC: the **Everyone** tab shows what you share to anyone who has the service open, and you have to switch to it yourself. Check that you did not press it by mistake.
 
-There are two tabs. **Same network** shows only devices that share your public IP. It is the default. **Everyone** shows what you share to anyone who has this service open, whatever their network. You have to switch to it yourself.
+### Connect a phone with a QR code
+- Same network tab: press **+ Invite** next to the line "Only devices on the same Wi-Fi or internet connection". A QR window opens. A phone on the same Wi-Fi joins the same network right away. A phone on another network sends a 1:1 connection request. On an empty screen, the "Bring in another device" card also has a QR code and a Copy link button.
+- Everyone tab: press **Open on phone** to get a QR code that opens Everyone. Everyone can see what is shared there.
+- Room tab: press **+ Invite** in the room name row and choose pictures, QR code, link or terminal. See [Rooms](#room).
 
-Do not send personal files or verification codes in Everyone. To exchange with a device on another network, make a [room](#room) and invite it. In a place like an internet cafe or a coffee shop, many people share the same Wi-Fi. People next to you may also see the Same network tab.
+## Sending and receiving, in short
+- Files: drag them onto the page, or press **Choose files** under the input box. One file can be up to 5GB. See [Send large files free without sign-up](https://www.clipboardapp.org/en/guide/send-large-files-free-no-sign-up.html).
+- Text: type in the input box and press **Send**. On a PC, Ctrl+V or Cmd+V works anywhere on the page. On a phone, use the **Paste** button. See [Send text from phone to PC](https://www.clipboardapp.org/en/guide/send-text-from-phone-to-pc.html).
+- Receiving: items show up on the other devices right away, with no refresh. Press Copy for text and **Receive** for a file. Tick several files and press Receive to get one ZIP. To hand a file to someone else's phone, open the ⋯ menu on the file and choose **Share via QR code**.
+- Tabs: Same network is always the default. Everyone is visible to anyone who has the service open, so do not use it for personal files.
 
-## Connect a phone with a QR code
+## What to check when it will not connect
 
-You can connect a phone without typing an address. Scan the QR code on the PC screen with the phone camera. The button that shows the QR code depends on the tab you are viewing on the PC.
-- **Same network tab**: press the **Invite phone** button (the dashed card) in the row of device cards. A QR window opens. On a wide screen, the button is at the right end of the title row above the cards. On a narrow screen, it is the second dashed card in the row.
-- **Everyone tab**: the same spot has an **Open on phone** button. The QR window says that scanning it opens Everyone, and that everyone can see what is shared there.
-- **Room tab**: press **Invite** in the room name row. You can choose pictures, a QR code or a link. See [Rooms](#room) below.
-
-The QR code in the Same network tab changes every 5 minutes. It works for 10 minutes at most. If more than 3 connection requests are waiting, new ones are refused. Show the screen only to people you trust.
-
-## Lock sensitive files with a password
-
-Lock files that others should not see, such as an ID photo, a contract or a certificate, before you send them. In the Same network or Everyone tab, press **Lock with password** and set a password of 4 or more characters. Then upload the file. You have to turn the lock on yourself. It applies only to files you send from that tab while it is on.
-- The file name and contents are encrypted in the sending browser before they upload. The password is not sent to the server. Tell the receiver the password separately.
-- The receiver sees a **locked file** with its name hidden. They press **Unlock** and enter the same password. The file is decrypted on their device and saved. The number of wrong tries is limited.
-- On a locked file, choose **Share by QR code** in the ⋯ menu. Whoever scans it gets that one file without the password. Show the QR screen only to the person who should receive it.
-- Device names and file sizes are not locked. Text is encrypted only if you sent it while the lock was on. Text you did not lock is stored in plain form for 10 minutes. If you forget the password, there is no way to recover it.
-
-The steps with screens are in [Send a file with a password](https://www.clipboardapp.org/guide/send-file-with-password.html) (Korean).
+If the other device does not show up in the list, go through these in order.
+- Make sure the site is open on both devices and the top of the screen shows the number of connected devices. If one side closed the page, open it again and refresh.
+- Check that both devices are on the same Wi-Fi. Make sure the phone is not on mobile data. Turn mobile data off, reconnect to the Wi-Fi and reload the page.
+- The Same network tab decides by public IP. A VPN, or iCloud Private Relay on an iPhone, can make a device look like it is on another network, so turn it off and reload. On a guest Wi-Fi, or on a school or office network, devices may have different public IPs and may not group together.
+- If that still fails, connect with a QR code or a room. Press **+ Invite** in the Same network tab and scan the QR code with the phone. A connection request arrives, and when you accept it a room for the two devices opens. Or make a [room](#room) and invite the device.
+- If an item you uploaded is missing, check the storage time. The status line on screen says "Text kept 10 min · files up to 1 day". When every device has left the page, uploaded files and text are deleted soon after, so save what you need right away.
+- If an upload or download stops partway, pick the same file again. Files over 100MB resume from where they stopped.
 
 ## Rooms: exchange with devices on other networks, encrypted
 
-A room is a space that only the devices inside it can see. It works even when devices are not on the same Wi-Fi. Files and text exchanged in a room are encrypted on your device automatically. You do not set a password for this. This is end-to-end encryption inside a room. Rooms you have joined appear in the tab row with the room name. In a room tab, the toolbar under the input box shows "Drag and drop is encrypted automatically" (a lock icon on small screens) instead of "Lock with password". You do not need to lock anything.
-
-### Make a room
-- If the other device is in your device list, press **Connect to room** on its card. The other device accepts. Then both of you check that the 4 pictures on the two screens are the same. A room for the two of you opens. If the pictures differ, decline.
-- If the other device is not in the list, for example a phone on mobile data or on another Wi-Fi, press **＋ Room** in the tab row and choose **Create new room**. Then invite the other device as described below.
-
-### Invite another device
-
-Press **Invite** in the room. You can choose pictures, a QR code or a link.
-- **QR code or link**: on the new device, scan the QR code or open the link. A confirmation window appears. Confirm it to enter the room. The invite works for 10 minutes. During that time anyone with the QR code or link can join, so show it only to people you trust.
-- **Pictures**: on the new device, press **＋ Room** then **Join with pictures**. Tap the 4 pictures shown on a device in the room, in order. Even when the pictures are right, someone in the room has to press **Let in**. This is handy for PCs, where scanning a QR code is hard.
-
-If the other person is away for a while, files you put in the room are kept for about 1 day at most. They can download them when they come back. Text is kept for 10 minutes.
-
-### Edit files in a room
-
-You can edit Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) in a room without downloading them. The editor opens over the room.
-- Press **Edit** in the ⋯ menu on the file row, or press the file name. The editor opens. It works on a PC screen only. It is not shown on a phone screen.
-- Press **Save ▾** at the top right of the editor, then **Save (overwrite original)**. The file in the room is replaced with your edited version. Ctrl+S or Cmd+S saves right away without the menu. To get a copy on your computer, use **Download** in the same menu. For Hangul files you can choose **Download as HWPX** or **Download as HWP**. Close the editor with ✕ at the top right.
-- A file locked with a password stays locked when you save it. An unlocked file is not locked for you. Old formats such as doc and ppt may be saved in the new format (docx, pptx). In that case the original in the room is deleted.
-
-The editor rebuilds the document when it saves. Fonts, tables and line spacing may change a little. Saving overwrites only the copy in the room. The original stays on the device that first uploaded it. Keep the original of important documents separately.
+A room is a space that only the devices inside it can see, so it works even when the devices are not on the same Wi-Fi. Press **+ New room** in the tab row (it reads "+ New room" at first), enter a room name or leave it empty, and create the room. With two or more rooms, open the list from the "My rooms" tab. In a room tab, the toolbar shows an automatic-encryption note instead of "Lock with a password", so you do not need to lock anything.
+- Invite: **+ Invite** in the room name row has Pictures, QR, Link and Terminal tabs. A QR code or link works for 10 minutes, and anyone who has it can join, so show it only to people you trust.
+- Join with pictures: on the new device, press **+ New room**, then **Join with pictures**, and tap the 4 pictures in order. Someone in the room has to press **Let in**. If the other device is in your device list, you can also press **Connect in a room** on its card.
+- Leave: press ⋯ in the room name row, then **Leave room**. It removes the room from this device only, and the other devices can keep using it. The ✎ next to the name renames the room.
 
 ### What is encrypted, and what the server sees
-- Files in a room have their name and contents encrypted on your device with the room key before they upload. Text in a room is also sent encrypted. The server keeps only the encrypted text, for 10 minutes.
-- The room key does not go to the server. When you connect from a device card, the key is passed over a connection you checked by the pictures on both screens. For a QR code or link, the key sits after the # in the address, which is not sent in server requests. For a picture invite, the 4 pictures work like a password.
-- The server can see: file sizes, upload times, device names, which device is in which room, and IP addresses.
-- The **Same network** and **Everyone** tabs are not rooms. In those two tabs, files are encrypted only when you turn on **Lock with password**.
+- Files in a room have their name and contents encrypted on your device with the room key before they upload. Room text is also encrypted, and the server keeps only the encrypted text for 10 minutes. The room key does not go to the server. Files in a room are kept for about 1 day at most, even when the other person is away.
+- The server can see file sizes, upload times, device names, which device is in which room, and IP addresses.
+- The Same network and Everyone tabs are not rooms. In those tabs, files are encrypted only when you turn on Lock with a password.
 - This is a web app, so you trust the code the site serves. That code is public on [GitHub](https://github.com/Kangchanghwan/only_ai_project). If you clear your browser data, the room key is lost and you cannot rejoin that room. There is no way yet to remove a device that has joined.
+
+## Lock a file with a password
+
+For files others should not see, such as an ID photo or a contract, press **Lock with a password** in the Same network or Everyone tab, set a password of 4 or more characters, and upload. The name and contents are encrypted in the sending browser, and the password is not sent to the server. Tell the receiver the password separately. They press **Unlock** on the locked file and enter it.
+
+Device names and file sizes are not locked. Text you did not lock is stored in plain form for 10 minutes. If you forget the password, there is no way to recover it. The steps with screens are in [Send a file with a password](https://www.clipboardapp.org/guide/send-file-with-password.html) (Korean) and [Firefox Send alternative](https://www.clipboardapp.org/en/guide/firefox-send-alternative.html).
+
+## Edit files in a room
+
+You can edit Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) in a room without downloading them. Press **Edit** in the ⋯ menu on the file row, or press the file name. It works on a PC screen only. Saving replaces only the copy in the room. The original stays on the device that first uploaded it, and fonts, tables and line spacing may change a little.
+
+The save steps and the download formats for Hangul files are in the Korean guides [Edit hwp without Hangul](https://www.clipboardapp.org/guide/edit-hwp-without-hangul.html) and [Edit Office files without Office](https://www.clipboardapp.org/guide/edit-office-files-without-office.html).
 
 ## Install as an app
 
@@ -254,21 +276,23 @@ In Photos or Files, press the share button and pick a Shortcut. It sends straigh
 
 Items sent by Shortcut go to the **Same network** tab only. If the phone is on mobile data, the PC looks like it is on another network and will not see them. Keep Wi-Fi on. A file can be up to 95MB. For bigger videos, upload from the site. Files and text sent by Shortcut are not locked with a password. Files are kept for 1 day at most and text for 10 minutes. During that time, other people on the same network may see them.
 
+## The 46-second video
+
+The video has no narration, and each scene has a one-line title, so it works with the sound off. It covers connecting on the same Wi-Fi (0:02), sending text and photos (0:05), receiving several files as one ZIP (0:15), joining a room with 4 pictures (0:22) and file encryption in a room (0:36). It was made in November, so some button names may differ from the screen now. Go by the names on this page. [Watch the video on YouTube](https://youtu.be/tQPI6wA79OA)
+
 ## FAQ
 
 ### Can the server see my files?
 
-Files and text sent in a room are encrypted on your device, so the server holds only encrypted data. In the Same network and Everyone tabs, data is encrypted only when you turn on Lock with password. The server can see file sizes and device names.
+Files and text sent in a room are encrypted on your device, so the server holds only encrypted data. In the Same network and Everyone tabs, data is encrypted only when you turn on Lock with a password. The server can see file sizes and device names.
 
 ### How do I exchange with a device on another Wi-Fi or on mobile data?
 
-Make a room and invite it. Create a new room from ＋ Room in the tab row. Then open the QR code or link from Invite on the other device, and it joins the same room. Everyone is visible to anyone who has this service open, so do not use it for personal files.
+Make a room and invite it. Press + New room in the tab row to create one. Then open the QR code or link from + Invite in the room on the other device, and it joins the same room. Everyone is visible to anyone who has this service open, so do not use it for personal files.
 
-## Tips
-- When every device has left the page, the files and text you uploaded are deleted soon after. Save what you need right away.
-- If devices cannot see each other, check whether the phone is on mobile data. That is the most common cause.
-- All traffic is encrypted with HTTPS. The source code is public on [GitHub](https://github.com/Kangchanghwan/only_ai_project).
-- The screen language follows your browser settings. 21 languages are supported.
+### The other device does not show up in the list. What do I check?
+
+Check that both devices are on the same Wi-Fi, that the phone is not on mobile data, and that no VPN or iCloud Private Relay is on. If it still fails, connect with the QR code from + Invite in the Same network tab, or make a room and invite the device.
 
 [Try it now](https://www.clipboardapp.org/en/)
 
@@ -1242,6 +1266,8 @@ Source: https://www.clipboardapp.org/guide/phone-video-to-pc-transfer.html
 - **파일 선택** 버튼을 누르고 영상을 고릅니다. 여러 클립을 한 번에 선택해도 됩니다. 업로드 진행이 끝나면 PC 화면에 항목이 나타납니다.
 - 다운로드 버튼으로 저장합니다. 여러 클립을 순서대로 받아 편집 프로그램에서 이어 붙이면 됩니다.
 
+기기가 목록에 보이지 않으면 [연결이 안 될 때 점검 순서](https://www.clipboardapp.org/how-to-use.html#troubleshoot)를 보세요. 폰이 데이터로 연결돼 있거나 VPN이 켜져 있을 때의 해결 방법도 있습니다.
+
 ## 알아두면 좋은 것
 - 아이폰 영상은 기본이 HEVC(H.265) 형식이라 윈도우 기본 플레이어에서 안 열릴 수 있습니다. 설정의 카메라에서 형식을 호환성 우선으로 바꾸면 이후 촬영분은 H.264로 저장되고, 이미 찍은 영상은 VLC 같은 플레이어로 재생됩니다.
 - 와이파이 속도에 따라 수백 MB짜리 영상은 1~2분 넘게 걸릴 수 있습니다. 업로드 중에는 폰 화면이 꺼지지 않게 두세요. 끊기면 같은 영상을 다시 고르면 이어서 올립니다.
@@ -1284,6 +1310,8 @@ Source: https://www.clipboardapp.org/guide/iphone-video-to-pc-transfer.html
 - 사진 앱에서 영상을 열고 위로 쓸어 올리면 정보 칸에 용량이 나옵니다. 5GB 이하면 그대로 보내고, 넘으면 편집에서 앞뒤를 잘라 새로운 클립으로 저장한 뒤 나눠 보내세요.
 - **파일 선택** 버튼을 누르고 사진 보관함에서 영상을 고릅니다. 여러 개를 한 번에 골라도 됩니다. 업로드가 끝나면 PC 화면에 항목이 나타납니다.
 - PC 화면의 다운로드 버튼으로 저장합니다. 파일 이름과 형식은 아이폰에서 올린 그대로입니다.
+
+아이폰이 PC 목록에 보이지 않으면 [연결이 안 될 때 점검 순서](https://www.clipboardapp.org/how-to-use.html#troubleshoot)를 보세요. 아이폰의 VPN이나 'iCloud 비공개 릴레이' 설정도 확인 항목에 들어 있습니다.
 
 ## 알아두면 좋은 것
 - 업로드 중에 아이폰 화면이 꺼지거나 사파리를 벗어나면 전송이 멈출 수 있습니다. 큰 영상은 끝날 때까지 화면을 켜 두세요. 끊겼다면 같은 영상을 다시 고르면 이어서 올립니다.
@@ -1466,6 +1494,8 @@ Source: https://www.clipboardapp.org/guide/pc-to-pc-file-transfer-without-usb.ht
 - 두 PC의 브라우저(크롬, 엣지, 사파리, 웨일)에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 같은 네트워크에 있는 PC는 **같은 네트워크** 탭에 자동으로 묶이고, 왼쪽 연결된 기기 목록에 상대 PC가 동물 이름표로 보입니다.
 - 파일을 페이지 위로 끌어다 놓거나 **파일 선택** 버튼을 눌러 고릅니다. 여러 개를 한 번에 올려도 되고, 한 파일은 5GB까지 올라갑니다. 진행률이 보이고 ✕로 취소할 수 있습니다.
 - 받는 PC 화면에 파일이 어느 기기에서 왔는지와 함께 나타납니다. 다운로드 버튼으로 저장하세요. 파일은 최대 1일 안에 자동 정리되니 바로 받아 두는 것이 좋습니다.
+
+상대 PC가 같은 네트워크 탭에 보이지 않으면 [연결이 안 될 때 점검 순서](https://www.clipboardapp.org/how-to-use.html#troubleshoot)를 보세요. 두 PC가 같은 공유기에 있어도 안 보일 때 확인할 항목을 순서대로 적었습니다.
 
 ## 다른 방법과 비교
 - **USB 메모리·외장하드**: 수십 GB 이상 한꺼번에 옮길 때는 여전히 가장 확실합니다. 다만 메모리를 찾고, 꽂고, 복사하고, 다시 꽂는 과정이 필요합니다.

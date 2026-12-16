@@ -1,6 +1,6 @@
 # Intent: 사용법 페이지(how-to-use)가 구글 색인에서 빠진 원인 진단
 
-Author: growth-operator (agent). Status: accepted (owner 2026-12-01 "추천안대로"). Created: 2026-12-02.
+Author: growth-operator (agent). Status: shipped (2026-12-16). Created: 2026-12-02.
 Trigger: owner 승인. how-to-use가 11-14엔 색인돼 있었는데 11-22부터 "크롤링됨 - 현재 색인이 생성되지 않음"이 이어지고 있다.
 
 ## Problem
@@ -30,3 +30,4 @@ Trigger: owner 승인. how-to-use가 11-14엔 색인돼 있었는데 11-22부터
 
 ## Result
 - 2026-12-14 URL 검사: how-to-use 여전히 '크롤링됨 - 현재 색인이 생성되지 않음'(최근 크롤링 12-01 10:42, Google 선택 표준 URL 비어 있음), /en/how-to-use '발견됨 - 현재 색인이 생성되지 않음'(크롤링 없음). 대조: owner 가이드 photo-mosaic(12-01 크롤링)은 색인됨. 사이트 HTML에서 how-to-use로 가는 링크가 있는 가이드 33곳(대부분 관련 글·하단 목록). → 계획 3단계: 개편 초안을 owner에게 먼저 보고(배포는 owner 확인 뒤). 개편 방향: (1) 홈·가이드와 겹치는 절(파일 보내기·텍스트 보내기·잠금·방 설명) 요약 + 해당 가이드로 링크, (2) 이 페이지에만 있는 내용 강화: 기기 조합별 첫 연결 표(아이폰↔윈도우, 갤럭시↔맥 등)와 '연결이 안 될 때' 점검 순서(같은 네트워크 판정, 학교·회사 망, QR·방으로 넘어가기), (3) 조회 많은 가이드 3곳(iphone-video-to-pc, pc-to-pc-without-usb, phone-video-to-pc) 본문 안에 '사용법' 문맥 링크 1줄, (4) 배포 뒤 색인 요청 1회. 디스콰이엇 댓글(모아헌터 12-12)도 내부 링크 부족을 원인 후보로 짚음.
+- 2026-12-16 배포(owner 승인 "how-to-use 개편하세요", 브랜치 auto/20261216-how-to-use-revamp): 한국어·영어 how-to-use를 계획 1·2단계 방향으로 다시 썼다. 순서는 소개 → '기기 조합별 처음 연결하기' 표(#first-connect, 7개 조합 × 같은 와이파이/데이터·다른 와이파이/가이드 링크, 조합별 자주 막히는 점) → 기본 보내기·받기 요약(가이드 링크) → '연결이 안 될 때 점검 순서'(#troubleshoot, 번호 6단계) → 방(#room, 암호화 범위 4줄로 압축) → 비밀번호 잠금 → 방 파일 수정(#room-edit) → 앱 설치(#app-install) → 아이폰 단축어(#ios-shortcut) → 46초 영상 → 자주 묻는 질문(FAQPage JSON-LD와 본문 일치, '기기가 목록에 안 보여요' 추가). 기존 #room·#room-edit·#app-install·#ios-shortcut·#qr-connect 앵커는 유지. 옛 화면 문구('＋ 방', '다운로드' 버튼, '끌어다 놓아도 자동으로 암호화돼요' 등)는 12-16 라이브 화면 기준으로 고쳤다('+ 새 방', '+ 초대', '받기', '이 방은 자동 암호화'). 계획 3단계 링크로 가이드 3곳(iphone-video-to-pc-transfer, pc-to-pc-file-transfer-without-usb, phone-video-to-pc-transfer) 본문에 점검 순서 문맥 링크 1문장을 넣었다. sitemap 5개 URL lastmod 2026-12-16, llms-full 재생성. 색인 요청은 배포 뒤 메인이 1회 한다. 판독은 URL 검사 기준 12-23(7일), 12-30(14일)에 '등록되어 있음'으로 바뀌었는지 본다.
