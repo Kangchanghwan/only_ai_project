@@ -394,7 +394,7 @@ onBeforeUnmount(() => {
         class="fe-frame"
         :src="frameSrc"
         :title="name"
-        allow="clipboard-read; clipboard-write; fullscreen"
+        allow="clipboard-read; clipboard-write; fullscreen; tools"
         data-testid="edit-frame"
       ></iframe>
       <div v-if="phase === 'loading'" class="fe-cover" role="status" data-testid="edit-loading">
