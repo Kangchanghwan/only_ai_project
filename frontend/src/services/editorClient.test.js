@@ -108,4 +108,18 @@ describe('editorClient', () => {
     expect(client.reply('shareText', 'q1', true)).toBe(true)
     expect(frameWin.postMessage).toHaveBeenLastCalledWith({ cbEdit: 1, event: 'shareTextResult', id: 'q1', ok: true }, ORIGIN)
   })
+  it('notice 는 편집기 출처로 {cbEdit:1,event:notice,text,level} 를 보낸다 (200자, level 은 info|error)', () => {
+    expect(client.notice('저장했습니다', 'error')).toBe(true)
+    expect(frameWin.postMessage).toHaveBeenLastCalledWith({ cbEdit: 1, event: 'notice', text: '저장했습니다', level: 'error' }, ORIGIN)
+    client.notice('x'.repeat(300), 'weird')
+    const [m] = lastReq()
+    expect(m.text).toHaveLength(200)
+    expect(m.level).toBe('info')
+  })
+  it('창이 없으면(새 탭이 닫힘) notice·reply 는 false', () => {
+    const c2 = createEditorClient({ getWindow: () => null, origin: ORIGIN, win: fakeWin })
+    expect(c2.notice('a')).toBe(false)
+    expect(c2.reply('saveRequest', 's', true)).toBe(false)
+    c2.destroy()
+  })
 })
