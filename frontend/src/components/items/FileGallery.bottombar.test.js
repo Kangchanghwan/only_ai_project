@@ -148,3 +148,39 @@ describe('모바일: 아이콘 칸 점선 + 처음 한 번 안내 줄', () => {
     w.unmount()
   })
 })
+
+describe('선택을 모두 풀면 선택 모드가 저절로 꺼진다', () => {
+  it('PC 카드 바: 행 하나 선택 → 같은 행 다시 눌러 0개 → 일반 바로 돌아간다', async () => {
+    const w = mk()
+    const row = w.findAll('[data-testid="text-entry"]')[0]
+    await row.trigger('click')
+    expect(w.get('[data-testid="pc-bottom-bar"]').attributes('data-mode')).toBe('selecting')
+    await w.findAll('[data-testid="text-entry"]')[0].trigger('click')
+    await w.vm.$nextTick()
+    expect(w.get('[data-testid="pc-bottom-bar"]').attributes('data-mode')).toBe('normal')
+    w.unmount()
+  })
+  it('PC 카드 바: 전체 선택 → 다시 눌러 전체 해제해도 꺼진다', async () => {
+    const w = mk()
+    await w.get('[data-testid="select-all"]').trigger('click')
+    await w.get('[data-testid="select-all"]').trigger('click')
+    await w.vm.$nextTick()
+    expect(w.get('[data-testid="pc-bottom-bar"]').attributes('data-mode')).toBe('normal')
+    w.unmount()
+  })
+  it('모바일 셸: 행 선택 → 다시 눌러 0개 → 선택 바가 사라진다', async () => {
+    const w = mount(MobileShell, {
+      props: { itemCount: 5 },
+      slots: { feed: () => h(FileGallery, { files, texts, roomId: 'r', mobile: true }) },
+      global: { plugins: [i18n] }, attachTo: document.body
+    })
+    await w.vm.$nextTick(); await w.vm.$nextTick()
+    await w.get('.file-row').trigger('click')
+    await w.vm.$nextTick(); await w.vm.$nextTick()
+    expect(w.find('[data-testid="selection-bar"]').exists()).toBe(true)
+    await w.get('.file-row').trigger('click')
+    await w.vm.$nextTick(); await w.vm.$nextTick()
+    expect(w.find('[data-testid="selection-bar"]').exists()).toBe(false)
+    w.unmount()
+  })
+})

@@ -37,18 +37,19 @@ describe('모바일 파일 목록 머리줄·선택 모드', () => {
   it('행 탭으로 선택 모드 → 체크박스 없이 행 스타일·행 탭 토글·선택 바(N개 선택, 0이면 다운로드·삭제 비활성)·[완료]', async () => {
     const w = mk(); await w.vm.$nextTick()
     await w.findAll('.file-row')[0].trigger('click') // 진입 + 선택
-    await w.findAll('.file-row')[0].trigger('click') // 다시 눌러 0개로
     expect(mode.value).toBe(true)
     await w.vm.$nextTick(); await w.vm.$nextTick()
     expect(w.findAll('[data-testid="select-box"]')).toHaveLength(0)
-    expect(w.findAll('.file-row')[0].attributes('aria-checked')).toBe('false')
-    expect(w.findAll('.file-row')[0].attributes('role')).toBe('checkbox')
-    expect(w.findAll('.file-row')[0].attributes('aria-label')).toBe('f1.pdf 선택')
+    expect(w.findAll('.file-row')[1].attributes('aria-checked')).toBe('false')
+    expect(w.findAll('.file-row')[1].attributes('role')).toBe('checkbox')
+    expect(w.findAll('.file-row')[1].attributes('aria-label')).toBe('f2.pdf 선택')
     expect(w.find('input[type="checkbox"]').exists()).toBe(false)
-    expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('0개 선택')
-    expect(document.querySelector('[data-testid="sel-delete"]').disabled).toBe(true)
+    expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('1개 선택')
     expect(w.findAll('[data-testid="file-actions"]').every((e) => e.classes().includes('invisible'))).toBe(true)
-    await w.findAll('.file-row')[0].trigger('click')
+    await w.findAll('.file-row')[0].trigger('click') // 다시 눌러 0개 → 선택 모드가 저절로 꺼진다
+    await w.vm.$nextTick()
+    expect(mode.value).toBe(false)
+    await w.findAll('.file-row')[0].trigger('click') // 다시 진입 + 선택
     await w.findAll('.file-row')[1].trigger('click')
     expect(document.querySelector('#bar [data-testid="sel-count"]').textContent).toBe('2개 선택')
     expect(w.findAll('[data-selected="true"]')).toHaveLength(2)
