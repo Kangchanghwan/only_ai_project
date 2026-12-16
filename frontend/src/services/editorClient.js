@@ -1,7 +1,8 @@
 /**
- * 편집기 iframe 과 대화하는 부모 쪽 창구 (cbEdit v1 규약).
+ * 편집기 창(iframe 또는 새 탭으로 연 창)과 대화하는 부모 쪽 창구 (cbEdit v1 규약).
  *  요청 { cbEdit:1, id, method, args } → 응답 { cbEdit:1, id, ok, result | error:{code,message} }, 이벤트 { cbEdit:1, event, ... }
- * 받는 쪽 검사: event.origin === 편집기 출처 && event.source === iframe.contentWindow 일 때만 받는다.
+ * 받는 쪽 검사: event.origin === 편집기 출처 && event.source === getWindow() (iframe.contentWindow 또는 window.open 이 돌려준 창) 일 때만 받는다.
+ * 부모 -> 편집기 이벤트: { cbEdit:1, event:'<event>Result', id, ok } (reply), { cbEdit:1, event:'notice', text, level } (새 탭 편집기에 저장 결과 알림)
  * 바이트(ArrayBuffer)는 transfer 목록으로 넘긴다.
  */
 const TIMEOUTS = { ready: 120000, open: 120000, export: 60000, other: 10000 }
@@ -118,6 +119,12 @@ export function createEditorClient({ getWindow, origin, timeouts = {}, win = win
     markSaved: () => call('markSaved'),
     state: () => call('state'),
     setTheme: (theme) => call('setTheme', { theme }),
+    /** 새 탭 편집기에 알림 띠를 띄운다 (iframe 편집기는 무시한다). level: 'info' | 'error' */
+    notice(text, level = 'info') {
+      const frameWin = destroyed ? null : getWindow()
+      if (!frameWin) return false
+      try { frameWin.postMessage({ cbEdit: 1, event: 'notice', text: String(text || '').slice(0, 200), level: level === 'error' ? 'error' : 'info' }, targetOrigin); return true } catch { return false }
+    },
     /** 편집기가 보낸 요청 이벤트(예: shareText {id})에 대한 응답: { cbEdit:1, event:'<event>Result', id, ok } */
     reply(event, id, ok) {
       const frameWin = destroyed ? null : getWindow()

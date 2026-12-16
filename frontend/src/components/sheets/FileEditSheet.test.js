@@ -20,6 +20,7 @@ function fakeClientFactory(opts = {}) {
     export: vi.fn(async (fmt) => { c.calls.push(['export', fmt]); return { bytes: new ArrayBuffer(4), ext: opts.ext || 'docx', mime: 'application/octet-stream' } }),
     markSaved: vi.fn(async () => ({})),
     reply: vi.fn(() => true),
+    notice: vi.fn(() => true),
     setTheme: vi.fn(async () => ({})),
     destroy: vi.fn(),
   }
@@ -27,7 +28,7 @@ function fakeClientFactory(opts = {}) {
 }
 
 let wrapper, client
-async function mountSheet({ shareText, file = { name: 'a.docx', roomId: 'r1', size: 100 }, upload, replace, client: cl, getBytes, add, tool } = {}) {
+async function mountSheet({ shareText, file = { name: 'a.docx', roomId: 'r1', size: 100 }, upload, replace, client: cl, getBytes, add, tool, openMode } = {}) {
   client = cl || fakeClientFactory()
   const hooks = {
     maxBytes: 5 * 1024 ** 3,
@@ -36,7 +37,7 @@ async function mountSheet({ shareText, file = { name: 'a.docx', roomId: 'r1', si
     add: add || vi.fn(async () => ({ ok: true })),
     replace: replace || vi.fn(async (cur, f, scope) => ({ ok: await (upload || (async () => true))(f, scope), next: cur, removed: true })),
   }
-  wrapper = mount(FileEditSheet, { props: { file, tool, scope: 'ip', hooks, clientFactory: () => client }, attachTo: document.body })
+  wrapper = mount(FileEditSheet, { props: { file, tool, scope: 'ip', hooks, clientFactory: (o) => { client.opts = o; return client }, ...(openMode ? { openMode } : {}) }, attachTo: document.body })
   await flushPromises()
   return hooks
 }
@@ -287,3 +288,74 @@ describe('FileEditSheet media', () => {
   })
 })
 
+
+describe('FileEditSheet 새 탭 (openMode tab)', () => {
+  function fakePopup() { return { closed: false, focus: vi.fn(), close: vi.fn(function () { this.closed = true }) } }
+  it('iframe 없이 window.open(편집기 주소, _blank) 로 열고, 창구의 대상 창은 그 새 탭이다', async () => {
+    const pop = fakePopup()
+    const open = vi.spyOn(window, 'open').mockReturnValue(pop)
+    await mountSheet({ openMode: 'tab' })
+    expect(open).toHaveBeenCalledTimes(1)
+    expect(open.mock.calls[0][0]).toMatch(/^https:\/\/office\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&lang=ko$/)
+    expect(open.mock.calls[0][1]).toBe('_blank')
+    expect(wrapper.find('[data-testid=edit-frame]').exists()).toBe(false)
+    expect(client.opts.getWindow()).toBe(pop)
+    expect(client.calls[0]).toEqual(['open', 'a.docx', 10])
+    expect(wrapper.get('[data-testid=edit-tab]').text()).toContain('편집기를 새 탭에서 열었어요')
+    await wrapper.get('[data-testid=edit-tab-go]').trigger('click')
+    expect(pop.focus).toHaveBeenCalled()
+  })
+  it('팝업이 막히면 안내와 버튼, 누르면 다시 열고 파일을 넘긴다', async () => {
+    const pop = fakePopup()
+    const open = vi.spyOn(window, 'open').mockReturnValueOnce(null).mockReturnValue(pop)
+    await mountSheet({ openMode: 'tab' })
+    expect(wrapper.get('[data-testid=edit-tab]').text()).toContain('브라우저가 새 탭을 막았어요')
+    expect(client.calls).toEqual([])
+    await wrapper.get('[data-testid=edit-tab-open]').trigger('click')
+    await flushPromises()
+    expect(open).toHaveBeenCalledTimes(2)
+    expect(client.calls[0]).toEqual(['open', 'a.docx', 10])
+  })
+  it('편집기 탭의 saveRequest(id) 에 응답하고 덮어쓴 뒤 결과를 편집기 탭에 notice 로 알린다', async () => {
+    vi.spyOn(window, 'open').mockReturnValue(fakePopup())
+    const hooks = await mountSheet({ openMode: 'tab' })
+    client.emit('saveRequest', { id: 's1' })
+    await flushPromises()
+    expect(client.reply).toHaveBeenCalledWith('saveRequest', 's1', true)
+    expect(hooks.replace).toHaveBeenCalled()
+    expect(client.notice).toHaveBeenCalledWith('저장했습니다: a.docx', 'info')
+  })
+  it('저장 실패도 편집기 탭에 error 로 알린다', async () => {
+    vi.spyOn(window, 'open').mockReturnValue(fakePopup())
+    await mountSheet({ openMode: 'tab', upload: async () => false })
+    client.emit('saveRequest', { id: 's2' })
+    await flushPromises()
+    expect(client.notice).toHaveBeenCalledWith('저장하지 못했습니다.', 'error')
+  })
+  it('편집기 탭을 닫으면 시트도 닫힌다', async () => {
+    vi.useFakeTimers()
+    try {
+      const pop = fakePopup()
+      vi.spyOn(window, 'open').mockReturnValue(pop)
+      await mountSheet({ openMode: 'tab' })
+      pop.closed = true
+      vi.advanceTimersByTime(900)
+      expect(wrapper.emitted('close')).toBeTruthy()
+    } finally { vi.useRealTimers() }
+  })
+  it('✕ 로 닫으면 편집기 탭도 닫는다', async () => {
+    const pop = fakePopup()
+    vi.spyOn(window, 'open').mockReturnValue(pop)
+    await mountSheet({ openMode: 'tab' })
+    await wrapper.get('[data-testid=edit-close]').trigger('click')
+    expect(pop.close).toHaveBeenCalled()
+    expect(wrapper.emitted('close')).toBeTruthy()
+  })
+  it('iframe 경로의 saveRequest(id 없음)에는 응답하지 않는다', async () => {
+    await mountSheet()
+    client.emit('saveRequest')
+    await flushPromises()
+    expect(client.reply).not.toHaveBeenCalledWith('saveRequest', expect.anything(), expect.anything())
+    expect(client.notice).not.toHaveBeenCalled()
+  })
+})
