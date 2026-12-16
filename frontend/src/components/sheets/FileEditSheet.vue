@@ -1,9 +1,13 @@
 <script setup>
 /**
  * 방의 한글·오피스 파일 "수정" 화면: 방 위를 덮는 전체 화면 시트 (주소는 그대로, 소켓 유지).
- * 편집기는 별도 출처(한글 hwp.clipboardapp.org, 오피스 office.clipboardapp.org)의 iframe 이고
+ * 편집기는 별도 출처(한글 hwp.clipboardapp.org, 오피스 office.clipboardapp.org)이고
  * cbEdit v1 규약의 postMessage 로만 대화한다 (src/services/editorClient.js).
- * 이 시트를 열기 전(수정을 누르기 전)에는 iframe 도, 편집기 주소로 가는 요청도 없다.
+ * PC 의 한글·오피스는 편집기를 새 탭(window.open)으로 열고, 이 시트는 파일을 건네고 저장본을 받는 길잡이로 남는다.
+ *   (2026-12-16: Chrome 은 다른 출처 iframe 에 WebMCP(document.modelContext)를 열지 않아 새 탭이어야 편집기 도구가 보인다)
+ *   편집기 탭이 닫히면 시트도 닫는다. 편집기 탭에서 저장하면 saveRequest 에 응답(saveRequestResult)하고 결과를 notice 로 알린다.
+ * 사진·영상·사인과 휴대폰은 예전처럼 iframe 이다.
+ * 이 시트를 열기 전(수정을 누르기 전)에는 iframe·새 탭도, 편집기 주소로 가는 요청도 없다.
  * 뒤로 가기·Esc·✕ 는 시트만 닫는다. 바뀐 내용이 있으면 닫기 전에 묻는다.
  */
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
@@ -31,6 +35,8 @@ const props = defineProps({
   nameHint: { type: String, default: '' },
   // 시험용: 가짜 편집기 창구를 끼워 넣는다 ({ getWindow, origin }) => client
   clientFactory: { type: Function, default: null },
+  // 'auto'(PC 의 한글·오피스는 새 탭, 그 밖은 iframe. 시험용 clientFactory 가 있으면 iframe) | 'tab' | 'frame'
+  openMode: { type: String, default: 'auto' },
   // 측정용 값 (파일 이름은 담지 않는다): { trigger: 'menu'|'name'|'sign_button', roomKind }
   editMeta: { type: Object, default: () => ({}) },
 })
@@ -40,8 +46,8 @@ const MAX_EDIT_BYTES = 200 * 1024 * 1024 // 브라우저 메모리 보호
 const MAX_VIDEO_BYTES = 500 * 1024 * 1024
 const MEDIA_EXPORT_TIMEOUT = 10 * 60 * 1000 // 영상 변환은 오래 걸린다
 const STR = {
-  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: '파일이 커서 이 화면에서 수정할 수 없어요', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', saveAs2: '다른 이름으로 방에 저장', askName: '방에 저장할 새 파일 이름', copySuffix: '_수정', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인' },
-  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: 'This file is too large to edit on this screen', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', saveAs2: 'Save to room as…', askName: 'New file name to save in the room', copySuffix: '_edited', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature' },
+  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: '파일이 커서 이 화면에서 수정할 수 없어요', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', saveAs2: '다른 이름으로 방에 저장', askName: '방에 저장할 새 파일 이름', copySuffix: '_수정', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인', tabOpen: '편집기를 새 탭에서 열었어요', tabHint: '편집기 탭에서 고친 뒤 저장(Ctrl+S 또는 파일 메뉴의 저장)하면 이 방의 원본이 바뀝니다. 이 탭은 닫지 마세요.', tabGo: '편집기 탭으로 가기', tabBlocked: '브라우저가 새 탭을 막았어요. 아래 버튼을 눌러 편집기를 여세요.', tabOpenBtn: '편집기 열기', leaveWarn: '편집기 탭에 저장하지 않은 변경이 있습니다.' },
+  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: 'This file is too large to edit on this screen', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', saveAs2: 'Save to room as…', askName: 'New file name to save in the room', copySuffix: '_edited', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature', tabOpen: 'The editor is open in a new tab', tabHint: 'Edit in the editor tab and save (Ctrl+S or File > Save) to replace the original in this room. Keep this tab open.', tabGo: 'Go to the editor tab', tabBlocked: 'The browser blocked the new tab. Press the button below to open the editor.', tabOpenBtn: 'Open the editor', leaveWarn: 'The editor tab has unsaved changes.' },
 }
 const i18n = useI18n()
 const s = computed(() => (String(i18n.locale?.value ?? '').startsWith('ko') ? STR.ko : STR.en))
@@ -72,6 +78,8 @@ const initialTheme = currentTheme.value === 'light' ? 'light' : 'dark'
 // 편집기 화면 언어는 브라우저 언어가 아니라 사이트 화면 언어를 따른다 (office 는 전체 언어, hwp/media 는 ko/en)
 const langParam = editorLangOf(kind, i18n.locale?.value)
 const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}` : `&lang=${langParam}`)
+// PC 의 한글·오피스는 새 탭으로 연다 (openMode 'auto' 에서 시험용 clientFactory 가 있으면 예전 iframe 경로)
+const useTab = !isMedia && !phoneDevice && (props.openMode === 'tab' || (props.openMode === 'auto' && !props.clientFactory))
 
 const name = ref(fileName0 || (isMedia && mediaTool === 'sign' ? s.value.signTitle : ''))
 // 덮어쓴 뒤의 "지금 파일" (잠긴 파일·확장자 변환은 저장할 때 새 항목이 생기고 원본은 지운다)
@@ -90,8 +98,18 @@ const frameEl = ref(null)
 let client = null
 let msgTimer = null
 let unsubs = []
+let popup = null // 새 탭 경로의 편집기 창
+let popupTimer = null
+const tabBlocked = ref(false)
 
-const setMsg = (m) => { barMsg.value = m; clearTimeout(msgTimer); if (m && !/…$/.test(m)) msgTimer = setTimeout(() => { barMsg.value = '' }, 6000) }
+// 상단 바에 보이고, 새 탭 경로면 편집기 탭에도 같은 문구를 알린다(Clipboard Share 화면이 안 보이므로)
+const setMsg = (m) => {
+  barMsg.value = m; clearTimeout(msgTimer)
+  if (m && !/…$/.test(m)) {
+    msgTimer = setTimeout(() => { barMsg.value = '' }, 6000)
+    if (useTab) client?.notice?.(m, [s.value.upfail, s.value.exfail, s.value.lockOff].includes(m) ? 'error' : 'info')
+  }
+}
 const fail = (text, stage, code) => { phase.value = 'error'; errorText.value = text; metrics.fail(stage || 'load', code) }
 const shownError = computed(() => (tooBig ? s.value.tooBig : errorText.value))
 
@@ -148,16 +166,39 @@ async function boot() {
   }
 }
 
+const livePopup = () => (popup && !popup.closed ? popup : null)
+/** 편집기 새 탭을 연다. 사용자 클릭 직후(수정 → 시트 마운트)라 팝업 차단에 걸리지 않는다. 막히면 false */
+function openEditorTab() {
+  if (livePopup()) { popup.focus(); return true }
+  let w = null
+  try { w = window.open(frameSrc, '_blank') } catch { w = null }
+  if (!w) { tabBlocked.value = true; return false }
+  popup = w
+  tabBlocked.value = false
+  clearInterval(popupTimer)
+  popupTimer = setInterval(() => { if (popup && popup.closed) { clearInterval(popupTimer); finish() } }, 800) // 편집기 탭을 닫으면 시트도 닫는다
+  return true
+}
+function focusEditorTab() { livePopup()?.focus() }
+function retryOpenTab() { if (openEditorTab()) boot() }
+// 편집기 탭에 저장 안 한 변경이 있는데 이 탭을 닫거나 새로고침하려 하면 브라우저가 묻게 한다
+function onBeforeUnload(e) {
+  if (useTab && dirty.value && livePopup()) { e.preventDefault(); e.returnValue = s.value.leaveWarn; return s.value.leaveWarn }
+}
+
 function setup() {
   const make = props.clientFactory || ((o) => createEditorClient(o))
-  client = make({ getWindow: () => frameEl.value?.contentWindow || null, origin, ...(isMedia ? { timeouts: { export: MEDIA_EXPORT_TIMEOUT } } : {}) })
+  client = make({ getWindow: () => (useTab ? livePopup() : frameEl.value?.contentWindow || null), origin, ...(isMedia ? { timeouts: { export: MEDIA_EXPORT_TIMEOUT } } : {}) })
   if (isMedia) { markMediaEditSeen(); trackEvent('media_edit_open', { tool: mediaTool }) }
   unsubs.push(
     client.on('ready', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('chrome', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('progress', (d) => { const p = Number(d?.pct); progressPct.value = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; working.value = !busy.value || progressPct.value !== 100 ? true : working.value }),
     client.on('dirty', (d) => { dirty.value = !!d?.dirty; if (d?.dirty && phase.value === 'ready') metrics.change() }),
-    client.on('saveRequest', () => { if (phase.value === 'ready') uploadToRoom('shortcut') }), // 편집기 안 Ctrl/Cmd+S = 덮어쓰기 저장
+    client.on('saveRequest', (d) => { // 편집기 안 Ctrl/Cmd+S·파일 메뉴 저장 = 덮어쓰기 저장. 새 탭 편집기는 id 를 붙여 응답을 기다린다(없으면 '원래 탭이 닫혔다' 안내)
+      if (d && typeof d.id === 'string') client?.reply?.('saveRequest', d.id, true)
+      if (phase.value === 'ready') uploadToRoom('shortcut')
+    }),
     client.on('shareText', async (d) => { // OCR 결과를 방에 텍스트로 보낸다. 결과를 편집기에 돌려준다
       let ok = false
       try { ok = !!(await props.hooks.shareText?.(String(d?.text ?? ''), props.scope)) } catch { ok = false }
@@ -167,6 +208,7 @@ function setup() {
     }),
     client.on('error', (d) => { fail(s.value.engineDown, 'engine', codeOf(d)) }),
   )
+  if (useTab && !openEditorTab()) return // 막히면 버튼(retryOpenTab)을 누를 때 boot 한다
   boot()
 }
 
@@ -345,8 +387,13 @@ function onBack() {
   if (!confirmLeave()) return false
   finish()
 }
+let finished = false
 function finish() {
+  if (finished) return
+  finished = true
   metrics.close(dirty.value)
+  clearInterval(popupTimer)
+  if (useTab) { try { livePopup()?.close() } catch { /* 이미 닫힘 */ } }
   emit('close')
 }
 useOverlay('file-edit', { open: () => true, onClose: requestClose, onBack, esc: false })
@@ -358,12 +405,15 @@ function onKey(e) {
 
 onMounted(() => {
   document.addEventListener('keydown', onKey)
+  if (useTab) window.addEventListener('beforeunload', onBeforeUnload)
   metrics.open()
   if (tooBig) metrics.fail('too_large', 'SIZE')
   else setup()
 })
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKey)
+  window.removeEventListener('beforeunload', onBeforeUnload)
+  clearInterval(popupTimer)
   clearTimeout(msgTimer)
   unsubs.forEach((u) => u())
   client?.destroy()
@@ -389,7 +439,7 @@ onBeforeUnmount(() => {
 
     <div class="fe-body">
       <iframe
-        v-if="!tooBig"
+        v-if="!tooBig && !useTab"
         ref="frameEl"
         class="fe-frame"
         :src="frameSrc"
@@ -397,7 +447,20 @@ onBeforeUnmount(() => {
         allow="clipboard-read; clipboard-write; fullscreen; tools"
         data-testid="edit-frame"
       ></iframe>
-      <div v-if="phase === 'loading'" class="fe-cover" role="status" data-testid="edit-loading">
+      <div v-if="useTab && phase !== 'error'" class="fe-cover" role="status" data-testid="edit-tab">
+        <template v-if="tabBlocked">
+          <p class="fe-cover-t">{{ s.tabBlocked }}</p>
+          <button type="button" class="fe-btn" data-testid="edit-tab-open" @click="retryOpenTab">{{ s.tabOpenBtn }}</button>
+        </template>
+        <template v-else>
+          <span v-if="phase === 'loading'" class="fe-spin" aria-hidden="true"></span>
+          <p class="fe-cover-t">{{ phase === 'loading' ? s.loading : s.tabOpen }}</p>
+          <p v-if="stepText" class="fe-cover-s">{{ stepText }}</p>
+          <p v-if="phase === 'ready'" class="fe-cover-s fe-tab-hint">{{ s.tabHint }}</p>
+          <button type="button" class="fe-btn" data-testid="edit-tab-go" @click="focusEditorTab">{{ s.tabGo }}</button>
+        </template>
+      </div>
+      <div v-else-if="phase === 'loading'" class="fe-cover" role="status" data-testid="edit-loading">
         <span class="fe-spin" aria-hidden="true"></span>
         <p class="fe-cover-t">{{ s.loading }}</p>
         <p v-if="kind === 'office'" class="fe-cover-s">{{ s.slow }}</p>
@@ -432,6 +495,7 @@ onBeforeUnmount(() => {
 .fe-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; background: var(--color-surface); }
 .fe-cover-t { margin: 0; font-size: 14px; font-weight: 700; }
 .fe-cover-s { margin: 0; font-size: 12px; color: var(--color-text-secondary); }
+.fe-tab-hint { max-width: 420px; line-height: 1.5; }
 .fe-spin { width: 24px; height: 24px; border: 3px solid var(--color-border); border-top-color: var(--color-ink); border-radius: 50%; animation: fe-rot 0.8s linear infinite; }
 @keyframes fe-rot { to { transform: rotate(360deg); } }
 .fe-btn { min-height: 44px; margin-top: 8px; padding: 0 20px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-ink); color: var(--color-on-ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
