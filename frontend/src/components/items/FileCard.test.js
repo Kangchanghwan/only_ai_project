@@ -247,11 +247,11 @@ describe('수정(편집기) 진입', () => {
     await sheet.find('.sheet-edit').trigger('click')
     expect(wrapper.emitted('edit-file')).toHaveLength(1)
   })
-  it('⋯ 메뉴: 폰이거나 대상이 아니면 "수정"이 없다', async () => {
+  it('⋯ 메뉴: 폰에서도 한글·오피스는 "수정"이 있고(텍스트 모드), 대상이 아니면 없다', async () => {
     setPhone(true)
     mountCard({ file: doc })
     await wrapper.find('[aria-label="file.moreActions"]').trigger('click')
-    expect(findSheet().find('.sheet-edit').exists()).toBe(false)
+    expect(findSheet().find('.sheet-edit').exists()).toBe(true)
     wrapper.unmount()
     setPhone(false)
     mountCard({ file: { ...doc, name: 'notes.txt' } })

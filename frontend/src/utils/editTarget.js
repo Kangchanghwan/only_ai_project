@@ -14,10 +14,13 @@ export function mediaToolOf(name) {
 /** 폰에서 열 수 있는 media 도구 (영상은 PC 전용) */
 export const MEDIA_PHONE_OK = { photo: true, video: false, sign: true }
 
-/** 이 기기에서 "수정"을 보일지: hwp/office 는 PC 만, 사진은 폰도, 영상은 PC 만 */
+/**
+ * 이 기기에서 "수정"을 보일지: hwp/office 는 PC 와 폰 모두(폰은 편집기 주소에 device=phone 을 붙여 글자만 고치는 텍스트 모드로 연다),
+ * 사진은 폰도, 영상은 PC 만
+ */
 export function canEditOn(name, isPhone) {
   const tool = mediaToolOf(name)
-  return tool ? !isPhone || MEDIA_PHONE_OK[tool] : !isPhone && isEditableName(name)
+  return tool ? !isPhone || MEDIA_PHONE_OK[tool] : isEditableName(name)
 }
 
 export function extOf(name) {

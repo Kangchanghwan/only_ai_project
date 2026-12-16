@@ -307,7 +307,7 @@
     "more3": "Shortcuts: Ctrl+V paste to send · Ctrl+Enter send typed text · Ctrl+C copy one selected file (⌘ instead of Ctrl on Mac)",
     "editTitle": "Edit right after sending",
     "edit1": "Open the ⋯ menu on a file in the room and choose Edit. Hangul and Office files are saved by overwriting the original or with 'Save to room as…'. Photos and videos are saved from 'Save ▾' with 'Upload to the room as a new file' or 'Download'; the original is not overwritten.",
-    "edit2": "Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) and videos (mp4, mov, webm, m4v) can be edited on a PC only. For videos you can convert the format, trim and resize.",
+    "edit2": "Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) can be fully edited on a PC; on a phone you can change the text only. Videos (mp4, mov, webm, m4v) can be edited on a PC only, with format conversion, trimming and resizing.",
     "edit3": "Photos (jpg, png, webp) can be compressed or converted to cut file size, cleared of location info or mosaicked on both PC and phone. Document-to-PDF and OCR (copying text from a photo) are PC only.",
     "summaryTitle": "At a glance",
     "summaryText": "Text kept for 10 minutes",
