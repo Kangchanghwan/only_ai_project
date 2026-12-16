@@ -3,6 +3,7 @@ import { onMounted, onUnmounted } from 'vue'
 import { parseRoute } from '../../utils/router'
 import { parseInvite } from '../../utils/groupInvite'
 import { parseSendLink } from '../../utils/sendLink'
+import { registerAgentTools } from '../../agent/webmcp'
 
 export function useAppBoot(ctx) {
   onMounted(async () => {
@@ -34,6 +35,7 @@ export function useAppBoot(ctx) {
     // 프리렌더 중에는 소켓에 연결하지 않아 정적 HTML에 접속 상태·토스트·룸 파일 목록이 구워지지 않게 한다
     if (window.__PRERENDER__) return
 
+    registerAgentTools(ctx)
     ctx.applyGlobalQrArrival()
 
     window.addEventListener('cs-send-link', ctx.onSendLinkEvent)
