@@ -85,6 +85,83 @@ function sendTextTool(ctx) {
   }
 }
 
+// 텍스트 형식 파일만 보낸다 (확장자 → MIME)
+const FILE_MIME = {
+  txt: 'text/plain', md: 'text/markdown', csv: 'text/csv', tsv: 'text/tab-separated-values',
+  json: 'application/json', html: 'text/html', css: 'text/css', js: 'text/javascript',
+  ts: 'text/plain', py: 'text/plain', java: 'text/plain', c: 'text/plain', cpp: 'text/plain', h: 'text/plain',
+  xml: 'application/xml', yaml: 'application/yaml', yml: 'application/yaml', sql: 'text/plain', log: 'text/plain'
+}
+export const FILE_CONTENT_MAX_BYTES = 1024 * 1024
+const FILE_NAME_MAX = 120
+
+/** 경로 구분자와 제어 문자를 지운 파일 이름 */
+function sanitizeFileName(raw) {
+  // eslint-disable-next-line no-control-regex
+  return String(raw ?? '').replace(/[\\/\u0000-\u001f\u007f]/g, '').trim()
+}
+
+function sendFileFromTextTool(ctx) {
+  return {
+    name: 'send_file_from_text',
+    description: "Sends content you wrote (notes, a table as CSV, code, markdown) as a file to the devices in the user's current Clipboard Share room. Only text-based files are supported: txt, md, csv, tsv, json, html, css, js, ts, py, java, c, cpp, h, xml, yaml, yml, sql, log. Up to 1 MiB.",
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['file_name', 'content'],
+      properties: {
+        file_name: { type: 'string', minLength: 1, maxLength: FILE_NAME_MAX, description: "File name with a text extension, for example 'notes.md' or 'table.csv'." },
+        content: { type: 'string', minLength: 1, description: 'The full text of the file (up to 1 MiB).' },
+        scope: {
+          type: 'string',
+          enum: ['current', 'same_network', 'everyone'],
+          description: "'current' (default) is the open room, 'same_network' is the same network, 'everyone' is the public room (the user confirms first)."
+        }
+      }
+    },
+    annotations: { readOnlyHint: false },
+    async execute(input) {
+      let ok = false
+      try {
+        const out = await run(input)
+        ok = out.sent === true
+        return out
+      } catch {
+        return { sent: false, reason: 'failed' }
+      } finally {
+        safeTrack('webmcp_tool_call', { tool: 'send_file_from_text', ok })
+      }
+    }
+  }
+
+  async function run(input) {
+    const content = input?.content
+    if (typeof content !== 'string' || !content) return { sent: false, reason: 'empty_content' }
+    const name = sanitizeFileName(input?.file_name)
+    if (!name) return { sent: false, reason: 'empty_name' }
+    if (name.length > FILE_NAME_MAX) return { sent: false, reason: 'name_too_long' }
+    const dot = name.lastIndexOf('.')
+    const ext = dot > 0 ? name.slice(dot + 1).toLowerCase() : ''
+    if (!Object.prototype.hasOwnProperty.call(FILE_MIME, ext)) return { sent: false, reason: 'unsupported_type' }
+    const bytes = new TextEncoder().encode(content).length
+    if (bytes > FILE_CONTENT_MAX_BYTES) return { sent: false, reason: 'content_too_large' }
+    const scopeName = input?.scope ?? 'current'
+    if (scopeName !== 'current' && !(scopeName in SCOPE_MAP)) return { sent: false, reason: 'invalid_scope' }
+    if (!ctx.roomManager.roomIds.value.length) return { sent: false, reason: 'not_connected' }
+
+    const override = scopeName === 'current' ? undefined : SCOPE_MAP[scopeName]
+    const target = override || ctx.shareScope.scope.value
+    // 전체 공유는 override를 주면 uploadFiles가 확인창을 건너뛴다. 도구는 그걸 쓰지 않고 사람의 확인을 먼저 받는다
+    if (target === 'global' && !ctx.publicGuard.isConfirmed()) {
+      if (!(await ctx.publicGuard.ensure('global'))) return { sent: false, reason: 'user_declined' }
+    }
+    const file = new File([content], name, { type: FILE_MIME[ext] })
+    const sent = await ctx.uploadFiles([file], override)
+    if (!sent) return { sent: false, reason: 'not_sent' }
+    return { sent: true, fileName: name, bytes, scope: scopeName === 'current' ? roomTypeOf(target) : scopeName }
+  }
+}
+
 function getStatusTool(ctx) {
   return {
     name: 'get_status',
@@ -111,7 +188,7 @@ export async function registerAgentTools(ctx) {
   try {
     const mc = typeof document !== 'undefined' ? document.modelContext : undefined
     if (typeof mc?.registerTool !== 'function') return
-    for (const tool of [sendTextTool(ctx), getStatusTool(ctx)]) {
+    for (const tool of [sendTextTool(ctx), sendFileFromTextTool(ctx), getStatusTool(ctx)]) {
       await mc.registerTool(tool)
     }
   } catch { /* 지원하지 않는 환경: 아무 것도 하지 않는다 */ }
