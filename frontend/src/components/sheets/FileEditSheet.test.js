@@ -64,7 +64,7 @@ describe('FileEditSheet', () => {
   it('iframe 주소·allow, 로딩 문구(오피스는 처음 한 번 안내), open 뒤 ready 상태', async () => {
     await mountSheet({ client: fakeClientFactory({ neverReady: true }) })
     const fr = wrapper.get('[data-testid=edit-frame]')
-    expect(fr.attributes('src')).toMatch(/^https:\/\/office\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&lang=ko$/)
+    expect(fr.attributes('src')).toMatch(/^https:\/\/office\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&device=desktop&lang=ko$/)
     expect(fr.attributes('allow')).toBe('clipboard-read; clipboard-write; fullscreen; tools')
     expect(fr.attributes('allow')).toContain('tools')
     expect(wrapper.get('[data-testid=edit-loading]').text()).toContain('편집기를 불러오는 중…')
@@ -73,6 +73,7 @@ describe('FileEditSheet', () => {
   it('한글은 한글 편집기 주소', async () => {
     await mountSheet({ file: { name: 'a.hwp', roomId: 'r1', size: 1 } })
     expect(wrapper.get('[data-testid=edit-frame]').attributes('src')).toMatch(/^https:\/\/hwp\.clipboardapp\.org\//)
+    expect(wrapper.get('[data-testid=edit-frame]').attributes('src')).toContain('&device=desktop&')
     expect(wrapper.text()).not.toContain('처음 한 번은')
   })
   it('열린 뒤 로딩이 사라지고 open 에 바이트가 넘어간다', async () => {
@@ -287,3 +288,21 @@ describe('FileEditSheet media', () => {
   })
 })
 
+
+describe('FileEditSheet 휴대폰 텍스트 모드', () => {
+  function asPhone() {
+    vi.spyOn(window, 'matchMedia').mockImplementation((q) => ({ matches: q === '(pointer: coarse)', media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }))
+    vi.spyOn(window.screen, 'width', 'get').mockReturnValue(390)
+    vi.spyOn(window.screen, 'height', 'get').mockReturnValue(844)
+  }
+  it('휴대폰이면 오피스 편집기 주소에 device=phone', async () => {
+    asPhone()
+    await mountSheet({ client: fakeClientFactory({ neverReady: true }) })
+    expect(wrapper.get('[data-testid=edit-frame]').attributes('src')).toMatch(/^https:\/\/office\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&device=phone&lang=ko$/)
+  })
+  it('휴대폰이면 한글 편집기 주소에 device=phone', async () => {
+    asPhone()
+    await mountSheet({ file: { name: 'a.hwp', roomId: 'r1', size: 1 }, client: fakeClientFactory({ neverReady: true }) })
+    expect(wrapper.get('[data-testid=edit-frame]').attributes('src')).toMatch(/^https:\/\/hwp\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&device=phone&lang=ko$/)
+  })
+})
