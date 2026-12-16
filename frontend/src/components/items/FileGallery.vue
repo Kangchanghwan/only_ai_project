@@ -184,6 +184,10 @@ watch(() => props.files.length + props.texts.length, (n, o) => {
   if (!selecting.value) return
   if (n === 0 || (deleteWatch && n < o)) exitSelection()
 })
+// 체크를 모두 풀어 0개가 되면 선택 모드를 끈다(1개 이상 → 0개로 바뀔 때만: 잠긴 파일로 0개 진입은 유지)
+watch(selectedTotal, (n, o) => {
+  if (selecting.value && o > 0 && n === 0) exitSelection()
+})
 function onSelectedDelete() {
   deleteWatch = true
   clearTimeout(deleteTimer)
