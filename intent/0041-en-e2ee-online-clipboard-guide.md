@@ -1,6 +1,6 @@
 # Intent: 영어 새 페이지 "Secure online clipboard: end-to-end encrypted rooms"
 
-Author: growth-operator (agent). Status: shipped (2026-11-17). Created: 2026-11-17. Trigger: 정기 (e2ee-campaign.md 3절 E3, owner 2026-11-13 캠페인 승인)
+Author: growth-operator (agent). Status: closed (2026-12-17, 28일 판독). Created: 2026-11-17. Trigger: 정기 (e2ee-campaign.md 3절 E3, owner 2026-11-13 캠페인 승인)
 
 ## Problem
 방 통합(#76)·그림 코드(#77)로 방 안 파일·텍스트가 기기에서 암호화되지만, 이를 설명하는 영어 착지 페이지가 없다.
@@ -37,3 +37,4 @@ Author: growth-operator (agent). Status: shipped (2026-11-17). Created: 2026-11-
 - **2026-11-19 URL 검사 "URL이 Google에 등록되어 있음"** → 색인 확인일 11-19. 7일 판독 11-26, 28일 판독 12-17 (GSC 정확일치 노출·클릭, 쿼리 secure online clipboard / e2ee 계열).
 - **2026-11-26 7일 판독**(색인 11-19, GSC 데이터 11-23까지): 정확일치 11-19~11-23 노출 1·클릭 0·1위, 28일도 1/0. 노출된 검색어는 "clipboardapp.org" 1개뿐이고 secure online clipboard·e2ee 계열 검색어 노출 0. 영어 새 페이지 중단 기준(e2ee 4절, 11-24 기록)대로 12-17 28일 판독까지 새 영어 URL을 만들지 않는다.
 - 2026-11-30 GSC URL 검사: 여전히 "URL이 Google에 등록되어 있음". 암호화 관련 쿼리(encrypt·secure·암호·private·e2e) 28일 노출 0. 28일 판독 12-17 그대로.
+- **2026-12-17 28일 판독 → closed.** 이 URL 정확일치 11-19~12-14 클릭 3·노출 22·CTR 13.6%·평균 8.5위, 공개된 검색어는 "clipboardapp.org" 1개뿐(나머지는 익명 처리). 28일(11-17~12-14) 검색어 중 encrypt·e2e·암호 포함 노출 0, secure 포함은 "secure clipboard online" 노출 5·클릭 0. 목표(암호화 관련 영어 검색어 노출이 생김)는 사실상 미달. 색인은 유지(URL 검사 '등록되어 있음'). e2ee 캠페인은 12-15에 이미 종료했고, 암호화 전용 새 페이지는 더 만들지 않는다.

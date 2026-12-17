@@ -31,6 +31,7 @@
 - (발행 2026-12-03, 12월 새 기능 편) 화면 없는 리눅스 터미널에서 브라우저 방으로: 웹 코드를 그대로 번들한 CLI와 MCP 서버: https://velog.io/@ch_kang/화면-없는-리눅스-터미널에서-브라우저-방으로-웹-코드를-그대로-번들한-CLI와-MCP-서버-온라인-클립보드-개발기 / DEV.to https://dev.to/kangchanghwan/from-a-headless-linux-server-to-a-browser-room-a-terminal-cli-and-mcp-server-bundled-from-my-web-39ep
 - (발행 2026-12-10, 실제 장애 편) Cloudflare R2 직접 접속이 막혔을 때 presigned URL 폴백 만들기 (ERR_SSL_PROTOCOL_ERROR): PR #180·#181·#182, 12-08 차단망 사건: https://velog.io/@ch_kang/Cloudflare-R2-직접-접속이-막혔을-때-presigned-URL-폴백-만들기-ERRSSLPROTOCOLERROR-온라인-클립보드-개발기 / DEV.to https://dev.to/kangchanghwan/when-cloudflare-r2-is-blocked-on-a-network-building-a-fallback-for-presigned-urls-3g85
 
+- (발행 2026-12-17, 12-16 새 기능 편) WebMCP로 웹앱 기능을 AI 에이전트 도구로 내놓기: origin trial 등록과 iframe을 새 탭으로 바꾼 이유 (#199~#203): https://velog.io/@ch_kang/WebMCP%EB%A1%9C-%EC%9B%B9%EC%95%B1-%EA%B8%B0%EB%8A%A5%EC%9D%84-AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EB%8F%84%EA%B5%AC%EB%A1%9C-%EB%82%B4%EB%86%93%EA%B8%B0-origin-trial-%EB%93%B1%EB%A1%9D%EA%B3%BC-iframe%EC%9D%84-%EC%83%88-%ED%83%AD%EC%9C%BC%EB%A1%9C-%EB%B0%94%EA%BE%BC-%EC%9D%B4%EC%9C%A0-%EC%98%A8%EB%9D%BC%EC%9D%B8-%ED%81%B4%EB%A6%BD%EB%B3%B4%EB%93%9C-%EA%B0%9C%EB%B0%9C%EA%B8%B0 / DEV.to https://dev.to/kangchanghwan/exposing-a-web-app-as-webmcp-tools-for-ai-agents-origin-trial-setup-and-why-we-moved-an-editor-out-3pcm
 
 ## 작성과 발행
 - 제목에 구글 검색 키워드 포함 (예: "온라인 클립보드", "Socket.IO", "Cloudflare R2 multipart upload", "presigned URL", "WebRTC", "이어올리기"), 태그 5~8개, 150자 요약.
