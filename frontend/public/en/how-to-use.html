@@ -253,7 +253,7 @@
           <li>Check that both devices are on the same Wi-Fi. Make sure the phone is not on mobile data. Turn mobile data off, reconnect to the Wi-Fi and reload the page.</li>
           <li>The Same network tab decides by public IP. A VPN, or iCloud Private Relay on an iPhone, can make a device look like it is on another network, so turn it off and reload. On a guest Wi-Fi, or on a school or office network, devices may have different public IPs and may not group together.</li>
           <li>If that still fails, connect with a QR code or a room. Press <strong>+ Invite</strong> in the Same network tab and scan the QR code with the phone. A connection request arrives, and when you accept it a room for the two devices opens. Or make a <a href="#room">room</a> and invite the device.</li>
-          <li>If an item you uploaded is missing, check the storage time. The status line on screen says "Text kept 10 min · files up to 1 day". When every device has left the page, uploaded files and text are deleted soon after, so save what you need right away.</li>
+          <li>If an item you uploaded is missing, check the storage time. The status line on screen shows how long things are kept. Text stays while a device is in the room on the Same network tab, for 10 minutes after sending on the Everyone tab, and for 1 day in a private 1:1 room; files are kept for 1 day at most. On the Same network tab, uploaded files and text are deleted 10 minutes after every device has left the page, so save what you need right away.</li>
           <li>If an upload or download stops partway, pick the same file again. Files over 100MB resume from where they stopped.</li>
         </ol>
 
@@ -266,7 +266,7 @@
         </ul>
         <h3>What is encrypted, and what the server sees</h3>
         <ul>
-          <li>Files in a room have their name and contents encrypted on your device with the room key before they upload. Room text is also encrypted, and the server keeps only the encrypted text for 10 minutes. The room key does not go to the server. Files in a room are kept for about 1 day at most, even when the other person is away.</li>
+          <li>Files in a room have their name and contents encrypted on your device with the room key before they upload. Room text is also encrypted, and the server keeps only the encrypted text for 1 day. The room key does not go to the server. Files in a room are kept for about 1 day at most, even when the other person is away.</li>
           <li>The server can see file sizes, upload times, device names, which device is in which room, and IP addresses.</li>
           <li>The Same network and Everyone tabs are not rooms. In those tabs, files are encrypted only when you turn on Lock with a password.</li>
           <li>This is a web app, so you trust the code the site serves. That code is public on <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a>. If you clear your browser data, the room key is lost and you cannot rejoin that room. There is no way yet to remove a device that has joined.</li>
@@ -274,7 +274,7 @@
 
         <h2 id="lock">Lock a file with a password</h2>
         <p>For files others should not see, such as an ID photo or a contract, press <strong>Lock with a password</strong> in the Same network or Everyone tab, set a password of 4 or more characters, and upload. The name and contents are encrypted in the sending browser, and the password is not sent to the server. Tell the receiver the password separately. They press <strong>Unlock</strong> on the locked file and enter it.</p>
-        <p>Device names and file sizes are not locked. Text you did not lock is stored in plain form for 10 minutes. If you forget the password, there is no way to recover it. The steps with screens are in <a href="/guide/send-file-with-password.html">Send a file with a password</a> (Korean) and <a href="/en/guide/firefox-send-alternative.html">Firefox Send alternative</a>.</p>
+        <p>Device names and file sizes are not locked. Text you did not lock is stored in plain form (on the Same network tab while a device is in the room, on the Everyone tab for 10 minutes). If you forget the password, there is no way to recover it. The steps with screens are in <a href="/guide/send-file-with-password.html">Send a file with a password</a> (Korean) and <a href="/en/guide/firefox-send-alternative.html">Firefox Send alternative</a>.</p>
 
         <h2 id="room-edit">Edit files in a room</h2>
         <p>You can edit Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) in a room without downloading them. Press <strong>Edit</strong> in the ⋯ menu on the file row, or press the file name. On a PC the editor opens in a new tab with every editing tool, and Ctrl+S (Cmd+S) in that tab saves to the room. On a phone it opens over the room in a text-only mode, so you can change the text but not the formatting. Saving replaces only the copy in the room. The original stays on the device that first uploaded it, and fonts, tables and line spacing may change a little.</p>
@@ -297,7 +297,7 @@
           <li>When it finishes, a notification says the files were sent. They appear on a PC that has clipboardapp.org open on the same Wi-Fi. If the PC was closed when you sent, open it within the storage time and they show up.</li>
         </ol>
         <div class="card">
-          <p>Items sent by Shortcut go to the <strong>Same network</strong> tab only. If the phone is on mobile data, the PC looks like it is on another network and will not see them. Keep Wi-Fi on. A file can be up to 95MB. For bigger videos, upload from the site. Files and text sent by Shortcut are not locked with a password. Files are kept for 1 day at most and text for 10 minutes. During that time, other people on the same network may see them.</p>
+          <p>Items sent by Shortcut go to the <strong>Same network</strong> tab only. If the phone is on mobile data, the PC looks like it is on another network and will not see them. Keep Wi-Fi on. A file can be up to 95MB. For bigger videos, upload from the site. Files and text sent by Shortcut are not locked with a password. Files are kept for 1 day at most and text stays while a device is on the Same network tab. During that time, other people on the same network may see them.</p>
         </div>
 
         <h2>The 46-second video</h2>
