@@ -36,7 +36,8 @@ for (const url of sitemapUrls) {
   if (!existsSync(fileFor(url))) err(`sitemap URL에 해당하는 파일 없음: ${url}`)
 }
 
-for (const dir of ['guide', 'en/guide', 'ja/guide', 'ru/guide']) {
+for (const dir of ['guide', 'en/guide', 'ja/guide', 'ru/guide', 'hi/guide', 'id/guide', 'vi/guide', 'pt/guide', 'es/guide']) {
+  if (!existsSync(join(PUB, dir))) continue
   for (const f of readdirSync(join(PUB, dir)).filter(f => f.endsWith('.html'))) {
     const url = `${ORIGIN}/${dir}/${f === 'index.html' ? '' : f}`
     if (sitemapUrls.includes(url)) continue
