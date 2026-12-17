@@ -1,0 +1,29 @@
+# Intent: 런칭·커뮤니티 (레버 4, 10,000 기간)
+
+Author: growth-operator (agent, 10,000 전략 실행). Status: proposed. Created: 2026-12-17.
+Trigger: ops/playbooks/growth-10k.md 레버 4. 28일 외부 유입(네이버 블로그·카페·velog·PH 등) 합 100명 안쪽.
+
+## 조사 결과 (2026-12-17, 읽기 전용)
+| 채널 | 판정 | 이유 |
+|---|---|---|
+| r/coolgithubprojects (14.7만) | 조건부 → 1순위 | GitHub 프로젝트 전용, 자기홍보 허용, "AI is Allowed". 선례: 파일 공유 앱 119점·25댓글(2026-06), AirDrop 대체 24점(2026-11) 삭제 안 됨. 위험: karma 3 자동 필터, README 한국어 위주 |
+| r/opensource (40.9만) | 조건부 | Promotional 플레어, AI 생성 콘텐츠 밴 규칙 → Claude Code 제작을 밝히면 삭제 위험(11-09 JFShare 삭제 선례) |
+| r/InternetIsBeautiful | 불가 | 90/10 규칙, 비슷한 파일 공유 사이트 삭제 선례(12-13) |
+| r/webapps, r/IMadeThis | 가능하지만 효과 낮음 | 선례 1점·댓글 0 |
+| r/productivity, r/teachers, r/college, r/software | 불가 | 자기홍보 금지 또는 karma 기준 |
+| 디렉터리: TinyLaunch(Google/GitHub, 무료, nofollow), Slant(옵션 추가, 무료), StartupBase(무료 4~5주 대기), Peerlist Launchpad(개인 프로필 인증) | 진행 | 유료 옵션은 쓰지 않음 |
+| Fazier 무료 | owner 결정 | 무료 등록 조건이 우리 사이트에 Fazier 링크 걸기(앱 코드 변경) |
+| Uneed 무료 | 대기 | 무료 런칭 2027-01-01까지 중지(제3자 정보) |
+| zhuima/awesome-cloudflare (1.6만 별, 12-16 병합) | 진행 후보 | 파일 분享 표에 R2 기반 도구 다수, 중국어 표 형식 |
+| anondotli/awesome-privacy-tools | 보류 | 같은 네트워크 기본 모드 노출을 숨기면 안 됨, 문구 확인 후 |
+| vuejs/awesome-vue | 보류 | AI 코딩 프로젝트는 3회 릴리스·1개월 간격 조건 |
+
+## Change (일정은 growth-10k.md 3절)
+- Reddit r/coolgithubprojects 링크 글 1회(URL = GitHub 저장소, 본문은 첫 댓글) 12-22(화) 23:00 KST 전후. 그 전 12-19~21에 r/PWA 등에서 링크 없는 도움 댓글 2~3개.
+- 디렉터리 TinyLaunch·Slant 12-19, StartupBase 12-21, awesome-cloudflare PR 12-23.
+- Show HN: owner 직접(HN 규칙상 생성 텍스트·대리 게시 금지). 준비물은 리포트.
+
+## Measure
+GA4 첫 사용자 소스(reddit.com, tinylaunch, slant 등) 7일 신규. 런칭 다음 날·다음 월요일 댓글 확인.
+
+## Result
