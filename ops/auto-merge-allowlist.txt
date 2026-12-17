@@ -12,6 +12,14 @@ ops/metrics/**
 ops/playbooks/**
 frontend/public/guide/**
 frontend/public/en/guide/**
+# 언어별 검색 착지 가이드 (owner 2026-12-17 10,000 목표 레버 2, ops/playbooks/growth-10k.md)
+frontend/public/ja/guide/**
+frontend/public/ru/guide/**
+frontend/public/hi/guide/**
+frontend/public/id/guide/**
+frontend/public/vi/guide/**
+frontend/public/pt/guide/**
+frontend/public/es/guide/**
 frontend/public/sitemap.xml
 frontend/public/llms.txt
 frontend/public/llms-full.txt
