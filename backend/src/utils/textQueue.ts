@@ -3,7 +3,7 @@ import type { Sender } from './uploaderStore';
 import logger from './logger';
 
 /**
- * 텍스트 대기열: 받는 기기가 그 순간 없어도 10분 동안 방별로 보관했다가, 늦게 들어오거나
+ * 텍스트 대기열: 받는 기기가 그 순간 없어도 방별로 보관했다가(1:1 1일, 같은 네트워크는 방이 빌 때까지 최대 1일, 전체 공유 10분), 늦게 들어오거나
  * 새로고침한 기기가 목록(GET /api/texts/:roomId)으로 받아 가게 한다.
  *
  * 무엇을 어떻게 보관하는지는 범위와 사용자의 잠금 선택으로 정해진다.
@@ -21,8 +21,21 @@ import logger from './logger';
  * 만료는 서버가 강제한다: 목록·조회 때 만료분을 걸러 지우고, 주기 정리(sweep)로도 지운다.
  */
 
-/** 보관 기간: 10분 */
+/** 전체 공유 보관 기간: 10분 */
 export const TEXT_QUEUE_TTL_MS = 10 * 60 * 1000;
+/** 1:1 비공개 방 보관 기간: 1일 */
+export const TEXT_QUEUE_PRIVATE_TTL_MS = 24 * 60 * 60 * 1000;
+/** 같은 네트워크 방 보관 상한: 1일 (그 안에서도 방이 비고 10분이 지나면 파일과 함께 지운다) */
+export const TEXT_QUEUE_IP_MAX_TTL_MS = 24 * 60 * 60 * 1000;
+/** 전체 공유 방 ID */
+const GLOBAL_ROOM_ID = 'room-shared';
+
+/** 같은 네트워크 방인지 (1:1·그룹 비공개 방과 전체 공유가 아닌 방) */
+export const isIpTextRoom = (roomId: string): boolean => roomId !== GLOBAL_ROOM_ID && !isPrivateRoomId(roomId);
+
+/** 범위별 보관 기간(ms): 1:1 1일, 같은 네트워크 상한 1일, 전체 공유 10분 */
+export const ttlFor = (roomId: string): number =>
+    isPrivateRoomId(roomId) ? TEXT_QUEUE_PRIVATE_TTL_MS : roomId === GLOBAL_ROOM_ID ? TEXT_QUEUE_TTL_MS : TEXT_QUEUE_IP_MAX_TTL_MS;
 /** 방별 보관 개수 상한 */
 export const TEXT_QUEUE_MAX_PER_ROOM = 20;
 /** 같은 네트워크·전체 공유에서 보낸 쪽 하나가 한 방에 보관할 수 있는 개수 */
@@ -92,6 +105,8 @@ export type PublicQueuedText = {
     timestamp: number;
     expiresAt: number;
     sender?: Sender;
+    /** 같은 네트워크 방: 정해진 시각이 아니라 방이 비고 10분 뒤에 지워진다 (expiresAt은 상한) */
+    untilRoomEmpty?: true;
 } & ({ locked: true; lock: { salt: string } } | { enc: TextCipher } | { content: string });
 
 /** 보관하지 않은 이유 (보낸 쪽에 알릴 만한 것만 의미가 있다) */
@@ -146,7 +161,7 @@ export function parseQueuedText(
         roomId,
         textId: m.textId,
         timestamp: typeof m.timestamp === 'number' && Number.isFinite(m.timestamp) ? m.timestamp : now,
-        expiresAt: now + TEXT_QUEUE_TTL_MS,
+        expiresAt: now + ttlFor(roomId),
         ...(sender ? { sender } : {}),
         ...(owner ? { owner } : {}),
     };
@@ -217,6 +232,7 @@ export function toPublicText(e: QueuedText): PublicQueuedText {
         textId: e.textId,
         timestamp: e.timestamp,
         expiresAt: e.expiresAt,
+        ...(isIpTextRoom(e.roomId) ? { untilRoomEmpty: true as const } : {}),
         ...(e.sender ? { sender: e.sender } : {}),
     };
     if (e.lock) return { ...base, locked: true, lock: { salt: e.lock.salt } };
@@ -406,6 +422,17 @@ export class TextQueue {
         return this.drop(roomId, textIds);
     }
 
+    /** 방의 보관 텍스트를 모두 지운다 (메모리 + 저장소). 지운 개수 */
+    clearRoom(roomId: string): number {
+        const ids = (this.rooms.get(roomId) ?? []).map((e) => e.textId);
+        return this.drop(roomId, ids).length;
+    }
+
+    /** 보관 텍스트가 있는 방 ID들 */
+    roomIds(): string[] {
+        return [...this.rooms.keys()];
+    }
+
     /** 모든 방의 만료분 정리. 지운 개수 */
     sweep(): number {
         let n = 0;
@@ -433,7 +460,7 @@ export class TextQueue {
         const entries = raws.map(readStoredText).filter((e): e is QueuedText => !!e).sort((a, b) => a.expiresAt - b.expiresAt);
         let loaded = 0;
         for (const e of entries) {
-            if (e.expiresAt <= now || e.expiresAt > now + TEXT_QUEUE_TTL_MS) {
+            if (e.expiresAt <= now || e.expiresAt > now + ttlFor(e.roomId)) {
                 mark(e.roomId, [e.textId]);
                 continue;
             }

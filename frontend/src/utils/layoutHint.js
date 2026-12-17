@@ -8,7 +8,7 @@
  */
 const KEY = 'layout-hint:v1'
 const HOUR = 60 * 60 * 1000
-/** 기기 배치는 하루, 파일은 보관 기간(약 하루), 텍스트는 보관 기간(10분) 동안만 믿는다 */
+/** 기기 배치는 하루, 파일은 보관 기간(약 하루), 텍스트는 보관 기간(범위별, 최대 하루) 동안만 믿는다 */
 export const DEVICE_HINT_TTL = 24 * HOUR
 export const FILE_HINT_TTL = 24 * HOUR
 export const TEXT_HINT_TTL = 10 * 60 * 1000

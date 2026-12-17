@@ -41,7 +41,7 @@ export function useAppCore(ctx) {
   ctx.initialTextsGeneration = 0
   const INITIAL_TEXTS_WAIT_MS = 4000
   const privateRooms = usePrivateRooms()
-  // 텍스트 10분 보관: 1:1 방은 방 키 암호문, 같은 네트워크·전체 공유는 잠금 꺼짐이면 평문, 켜짐이면 암호문
+  // 텍스트 보관(1:1 1일, 같은 네트워크는 방이 빌 때까지, 전체 공유 10분): 1:1 방은 방 키 암호문, 같은 네트워크·전체 공유는 잠금 꺼짐이면 평문, 켜짐이면 암호문
   const textQueue = useTextQueue({ textShare, privateRooms, lockState, t, getMySocketId: () => socket.mySocketId?.value ?? null })
 
   Object.assign(ctx, {

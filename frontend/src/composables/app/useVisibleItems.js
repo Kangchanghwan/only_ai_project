@@ -34,7 +34,7 @@ export function useVisibleItems(ctx) {
     return ctx.itemsStore.visibleTextItems
       .map((t) => {
         const queued = ctx.textQueue.isQueued(t, now)
-        return { ...t, expiresAt: queued ? t.expiresAt : undefined, remainingMs: queued ? t.expiresAt - now : 0, canCancel: ctx.textQueue.canCancel(t, now) }
+        return { ...t, expiresAt: queued ? t.expiresAt : undefined, canCancel: ctx.textQueue.canCancel(t, now) }
       })
   })
 

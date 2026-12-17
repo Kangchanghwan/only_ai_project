@@ -1,10 +1,10 @@
 <script setup>
 /**
  * TextItemRow.vue - 한 목록 안의 텍스트 행 (FileCard와 같은 행 모양)
- * - 접힌 모양은 FileCard와 같다: 사각 썸네일 자리(텍스트 아이콘), 한 줄 제목(첫 줄), 메타 줄(보낸 사람 · 시간 · 삭제 시각 · 더보기)
+ * - 접힌 모양은 FileCard와 같다: 사각 썸네일 자리(텍스트 아이콘), 한 줄 제목(첫 줄), 메타 줄(보낸 사람 · 올린 후 경과 시간 · 더보기)
  * - 더보기를 눌러야 행이 늘어나며 전체 본문을 보여 준다
  * - 복사(남색 채움) + ⋯ 메뉴(삭제). 모든 본문은 텍스트 노드로만 렌더링한다 (v-html 사용 금지)
- * - 보관 중(10분) 남은 시간/보관 취소, 보관 안 된 내 텍스트 안내, 잠긴 텍스트 풀기는 기존 흐름 그대로
+ * - 보관 취소, 보관 안 된 내 텍스트 안내, 잠긴 텍스트 풀기는 기존 흐름 그대로
  */
 import { ref, computed, watch, nextTick, onMounted, onUpdated, onUnmounted, onBeforeUnmount } from 'vue'
 import { useEventListener } from '@vueuse/core'
@@ -58,11 +58,6 @@ onMounted(() => {
 onUpdated(measureOverflow)
 onUnmounted(() => window.removeEventListener('resize', measureOverflow))
 const canExpand = computed(() => props.text.content != null && (hasMoreLines.value || truncated.value))
-
-function expiresLabel(text) {
-  const minutes = Math.min(10, Math.ceil((text.remainingMs || 0) / 60000))
-  return minutes <= 1 ? t('text.expiresSoon') : t('text.timeLeft', { minutes })
-}
 
 const unlocking = ref(false)
 const unlockPassword = ref('')
@@ -142,12 +137,8 @@ function submitUnlock() {
       <p class="file-meta flex flex-nowrap items-center gap-x-1 whitespace-nowrap overflow-hidden text-xs text-text-secondary mt-0.5 m-0 min-w-0" data-testid="text-meta">
         <span v-if="text.locked && text.content != null" data-testid="text-lock-tag" class="max-[359px]:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
         <SenderLabel v-if="text.sender" :sender="text.sender" class="shrink min-w-0" />
-        <span v-if="text.sender && !text.expiresAt" aria-hidden="true" class="shrink-0">·</span>
-        <span v-if="!text.expiresAt" class="shrink-0 whitespace-nowrap" data-testid="text-time">{{ formatUploadTime(text.timestamp) }}</span>
-        <template v-if="text.expiresAt">
-          <span v-if="text.sender" aria-hidden="true" class="shrink-0">·</span>
-          <span class="shrink-0 whitespace-nowrap tabular-nums" data-testid="text-expires">{{ expiresLabel(text) }}</span>
-        </template>
+        <span v-if="text.sender" aria-hidden="true" class="shrink-0">·</span>
+        <span class="shrink-0 whitespace-nowrap" data-testid="text-time">{{ formatUploadTime(text.timestamp) }}</span>
         <template v-if="canExpand && !expanded">
           <span aria-hidden="true">·</span>
           <button

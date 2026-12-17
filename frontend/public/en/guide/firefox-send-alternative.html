@@ -146,7 +146,7 @@
         "name": "Is it end-to-end encrypted?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Files you lock with a password are. The file name and contents are encrypted in the sending browser (PBKDF2-SHA256 with 600,000 iterations, then AES-GCM with a fresh random key per file), and the server only stores the ciphertext and a value used to check the password. The password and keys are never sent to the server. Text sent while the lock is on is encrypted too and kept for 10 minutes; device labels, file size and send time are not locked. Inside a room, files and text are encrypted on your device without a password."
+          "text": "Files you lock with a password are. The file name and contents are encrypted in the sending browser (PBKDF2-SHA256 with 600,000 iterations, then AES-GCM with a fresh random key per file), and the server only stores the ciphertext and a value used to check the password. The password and keys are never sent to the server. Text sent while the lock is on is encrypted too and stored as ciphertext; device labels, file size and send time are not locked. Inside a room, files and text are encrypted on your device without a password."
         }
       },
       {
@@ -320,7 +320,7 @@
           <h3>Wormhole</h3>
           <p>Encrypts files in the browser before they leave it and puts the key after the # in the share link. Files are deleted from its servers after 24 hours. Good when you want to send one link to someone far away.</p>
           <h3>Clipboard Share</h3>
-          <p>Not a link-sharing service first. Devices on the same Wi-Fi share one space in the browser, and you can lock only the files that need a password. Text you paste also goes across and is kept for 10 minutes for devices that join later; it is encrypted only while the password lock is on, otherwise it is kept as plain text.</p>
+          <p>Not a link-sharing service first. Devices on the same Wi-Fi share one space in the browser, and you can lock only the files that need a password. Text you paste also goes across and is kept for devices that join later (on the Same network tab, for as long as a device is in the room); it is encrypted only while the password lock is on, otherwise it is kept as plain text.</p>
         </div>
 
         <h2>When Clipboard Share fits</h2>
@@ -353,7 +353,7 @@
         <div class="card">
           <ul>
             <li><strong>Locked:</strong> the file contents and the file name. Other people on the same network see a scrambled name instead.</li>
-            <li><strong>Not locked:</strong> text sent while the lock is off (kept as plain text for 10 minutes), the device name tag (the animal name), device and browser info, and the file size and send time.</li>
+            <li><strong>Not locked:</strong> text sent while the lock is off (kept as plain text), the device name tag (the animal name), device and browser info, and the file size and send time.</li>
             <li>The lock is never on by default. Turn it on each time you need it. Locked files have no preview or thumbnail and are received one at a time.</li>
             <li>Some phone browsers cannot open very large locked files. If you see that message, receive it on a PC or in Chrome on Android.</li>
           </ul>
@@ -366,11 +366,11 @@
           <li>If it does not appear (it is on another Wi-Fi or on mobile data), tap <strong>＋ New room</strong> in the tab row, choose <strong>Create a new room</strong>, then tap <strong>Invite</strong> and pick pictures, a QR code or a link.</li>
           <li>A QR code or link works for 10 minutes, and anyone who has it in that time can join after a confirmation, so show it only to people you trust. With pictures, the new device taps <strong>Rooms</strong> → <strong>Enter picture code</strong> and taps the 4 pictures in order, and it only gets in after you tap <strong>Let in</strong> on a device in the room.</li>
         </ol>
-        <p>What the server still sees: file size, send time, device name tags, which device is in which room, and IP addresses. Room files are kept for up to about a day and room text for 10 minutes. Because this is a web app, you are trusting the code the site serves; that code is public on <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a> under the MIT license. If you clear your browser data, the room key goes with it and you cannot get back into that room, and there is no way yet to remove a device that has joined.</p>
+        <p>What the server still sees: file size, send time, device name tags, which device is in which room, and IP addresses. Room files are kept for up to about a day and room text for 1 day. Because this is a web app, you are trusting the code the site serves; that code is public on <a href="https://github.com/Kangchanghwan/only_ai_project" rel="noopener">GitHub</a> under the MIT license. If you clear your browser data, the room key goes with it and you cannot get back into that room, and there is no way yet to remove a device that has joined.</p>
 
         <h2>Questions</h2>
         <h3>Is it end-to-end encrypted?</h3>
-        <p>Files you lock with a password are. The file name and contents are encrypted in the sending browser (PBKDF2-SHA256 with 600,000 iterations, then AES-GCM with a fresh random key per file), and the server only stores the ciphertext and a value used to check the password. The password and keys are never sent to the server. Text sent while the lock is on is encrypted too and kept for 10 minutes; device labels, file size and send time are not locked. Inside a room, files and text are encrypted on your device without a password.</p>
+        <p>Files you lock with a password are. The file name and contents are encrypted in the sending browser (PBKDF2-SHA256 with 600,000 iterations, then AES-GCM with a fresh random key per file), and the server only stores the ciphertext and a value used to check the password. The password and keys are never sent to the server. Text sent while the lock is on is encrypted too and stored as ciphertext; device labels, file size and send time are not locked. Inside a room, files and text are encrypted on your device without a password.</p>
         <h3>Can the server read my files?</h3>
         <p>Not what you share inside a room: files and text there are encrypted on your device, so the server only holds ciphertext, and the room key never goes to the server. In the Same network and Everyone tabs, files and text are encrypted only when you turn on Lock with a password. The server still sees file size, send time, device name tags and IP addresses.</p>
         <h3>Can I send to someone who is not on my Wi-Fi?</h3>

@@ -41,6 +41,8 @@ export interface PublishResponse {
     code?: 'RATE_LIMITED';
     /** text-shared가 대기열에 보관됐으면 만료 시각(epoch ms) */
     expiresAt?: number;
+    /** 같은 네트워크 방: expiresAt은 상한이고, 방이 비고 10분 뒤에 지워진다 */
+    untilRoomEmpty?: true;
     /** 보관하면서 몫을 넘어 밀려난 보낸 쪽 자신의 textId들 */
     evicted?: string[];
     /** 중계는 했지만 보관하지 않은 이유 (TOO_LARGE: 96KiB 초과, FULL: 서버 보관함 가득) */

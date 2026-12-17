@@ -1,7 +1,7 @@
 import { randomBytes, createHash } from 'crypto';
 import {
     TextQueue, TextQueueStore, QueuedText, TextOwner, queuedTextFromMessage, parseQueuedText, toPublicText, readStoredText,
-    TEXT_QUEUE_TTL_MS, TEXT_QUEUE_MAX_PER_ROOM, TEXT_QUEUE_MAX_CT_CHARS, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA,
+    TEXT_QUEUE_TTL_MS, TEXT_QUEUE_PRIVATE_TTL_MS, TEXT_QUEUE_IP_MAX_TTL_MS, ttlFor, TEXT_QUEUE_MAX_PER_ROOM, TEXT_QUEUE_MAX_CT_CHARS, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA,
 } from '../utils/textQueue';
 import { relayTextShared } from '../handlers/socketHandlers';
 
@@ -20,10 +20,10 @@ const plainMsg = (roomId = IP, extra: object = {}) => ({ type: 'text-shared', te
 const privateMsg = (extra: object = {}) => ({ type: 'text-shared', textId: `p-${++seq}`, roomId: PRV, timestamp: 1, enc: enc(), ...extra });
 
 describe('parseQueuedText — 범위·잠금별 보관 정책', () => {
-    test('1:1 방의 암호문 텍스트는 보관한다 (만료 = 지금 + 10분)', () => {
+    test('1:1 방의 암호문 텍스트는 보관한다 (만료 = 지금 + 1일)', () => {
         const e = queuedTextFromMessage(privateMsg(), PRV, 1000);
         expect(e).not.toBeNull();
-        expect(e!.expiresAt).toBe(1000 + TEXT_QUEUE_TTL_MS);
+        expect(e!.expiresAt).toBe(1000 + TEXT_QUEUE_PRIVATE_TTL_MS);
         expect(e!.content).toBeUndefined();
     });
 
@@ -108,20 +108,53 @@ describe('TextQueue', () => {
         q = new TextQueue({ now: clock });
     });
 
-    test('10분이 지나면 목록에서 빠지고 지워진다 (시계 주입)', () => {
-        q.offer(plainMsg(), IP);
+    test('전체 공유는 10분이 지나면 목록에서 빠지고 지워진다 (시계 주입)', () => {
+        q.offer(plainMsg(GLOBAL), GLOBAL);
         now += TEXT_QUEUE_TTL_MS - 1;
-        expect(q.list(IP)).toHaveLength(1);
+        expect(q.list(GLOBAL)).toHaveLength(1);
         now += 1;
-        expect(q.list(IP)).toHaveLength(0);
+        expect(q.list(GLOBAL)).toHaveLength(0);
         expect(q.size()).toBe(0);
+    });
+
+    test('1:1 방은 23시간 뒤에도 있고 25시간 뒤에는 없다', () => {
+        q.offer(privateMsg(), PRV);
+        now += 23 * 3600_000;
+        expect(q.list(PRV)).toHaveLength(1);
+        now += 2 * 3600_000;
+        expect(q.list(PRV)).toHaveLength(0);
+    });
+
+    test('같은 네트워크 방: 만료는 1일 상한이고, 30분 뒤에도 남는다 (방 정리는 RoomManager가 한다)', () => {
+        const r = q.offer(plainMsg(), IP);
+        if (!r.stored) throw new Error('not stored');
+        expect(r.entry.expiresAt).toBe(now + TEXT_QUEUE_IP_MAX_TTL_MS);
+        expect(toPublicText(r.entry)).toMatchObject({ untilRoomEmpty: true });
+        now += 30 * 60_000;
+        expect(q.list(IP)).toHaveLength(1);
+        expect(ttlFor(GLOBAL)).toBe(TEXT_QUEUE_TTL_MS);
+        expect(toPublicText(q.offer(plainMsg(GLOBAL), GLOBAL).stored ? q.list(GLOBAL)[0] : (null as never))).not.toHaveProperty('untilRoomEmpty');
+    });
+
+    test('clearRoom은 그 방 텍스트만 메모리와 저장소에서 지운다', async () => {
+        const removed: string[] = [];
+        const store: TextQueueStore = { put: async () => {}, remove: async (_r, ids) => { removed.push(...ids); }, loadAll: async () => [] };
+        const q2 = new TextQueue({ now: clock, store });
+        q2.offer(plainMsg(), IP);
+        q2.offer(plainMsg(), IP);
+        q2.offer(privateMsg(), PRV);
+        expect(q2.clearRoom(IP)).toBe(2);
+        await Promise.resolve();
+        expect(q2.list(IP)).toHaveLength(0);
+        expect(q2.list(PRV)).toHaveLength(1);
+        expect(removed).toHaveLength(2);
     });
 
     test('sweep은 모든 방의 만료분을 지운다', () => {
         q.offer(privateMsg(), PRV);
         q.offer(lockedMsg(), IP);
         q.offer(plainMsg(GLOBAL), GLOBAL);
-        now += TEXT_QUEUE_TTL_MS;
+        now += TEXT_QUEUE_PRIVATE_TTL_MS;
         expect(q.sweep()).toBe(3);
         expect(q.size()).toBe(0);
     });
@@ -202,6 +235,7 @@ describe('TextQueue', () => {
         now = a.entry.expiresAt;
         const q2 = new TextQueue({ now: clock, store });
         expect(await q2.hydrate()).toBe(1);
+        expect(q2.roomIds()).toEqual([IP]);
         expect(q2.list(IP)).toEqual([expect.objectContaining({ textId: b.entry.textId, content: '안녕', owner: { sid: 's', net: IP } })]);
         await Promise.resolve();
         expect(removed).toContain(a.entry.textId);

@@ -5,6 +5,7 @@ import { deleteUploadersForRoom } from '../utils/uploaderStore';
 import { deleteContentHashesForRoom } from '../utils/contentHashStore';
 import { clearRoomFolders } from '../utils/folderStore';
 import { isPrivateRoomId } from '../utils/privateRoom';
+import { getTextQueue, isIpTextRoom } from '../utils/textQueue';
 import logger from '../utils/logger';
 
 /** 고정 룸 ID */
@@ -86,6 +87,19 @@ export class RoomManager {
         return this.rooms[roomId].users.size;
     }
 
+    /**
+     * 서버 재시작 뒤 복원한 방(아무도 없음)에 정리 타이머를 건다. 유예 시간 안에 아무도 들어오지 않으면 삭제된다.
+     * 이미 사람이 있거나 타이머가 있는 방은 건드리지 않는다.
+     */
+    scheduleEmptyRoomCleanup(roomId: string): void {
+        this.createRoom(roomId);
+        const room = this.rooms[roomId];
+        if (room.users.size > 0 || room.cleanupTimer) return;
+        room.cleanupTimer = setTimeout(() => {
+            this._cleanupRoom(roomId);
+        }, this.gracePeriodMs);
+    }
+
     /** 실제 룸 삭제 로직 (타이머 만료 후 실행) */
     private async _cleanupRoom(roomId: string): Promise<void> {
         // 타이머 만료 시점에 사용자가 재입장했으면 삭제하지 않음
@@ -102,6 +116,9 @@ export class RoomManager {
                 logger.error(`Failed to delete files for room ${roomId}: ${result.error}`);
             }
         }
+
+        // 같은 네트워크 방은 파일과 함께 보관 텍스트도 지운다 (1:1 방은 1일 보관, 전체 공유는 10분 만료)
+        if (isIpTextRoom(roomId)) getTextQueue().clearRoom(roomId);
 
         deleteUploadersForRoom(roomId);
         deleteContentHashesForRoom(roomId);
