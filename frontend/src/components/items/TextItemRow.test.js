@@ -52,6 +52,15 @@ describe('TextItemRow 보관 중·잠긴 텍스트 카드', () => {
     expect(w.emitted('cancel-text')[0]).toEqual(['q1'])
   })
 
+  it('같은 네트워크 방은 카운트다운 대신 "모든 기기가 나가고 10분 뒤 삭제", 1:1은 시간 단위 남은 시간', () => {
+    const ip = mountRow({ ...queued, untilRoomEmpty: true, remainingMs: 20 * 3600_000 })
+    expect(ip.find('[data-testid="text-expires"]').text()).toBe('모든 기기가 나가고 10분 뒤 삭제')
+    const prv = mountRow({ ...queued, remainingMs: 23 * 3600_000 - 1000 })
+    expect(prv.find('[data-testid="text-expires"]').text()).toBe('23시간 남음')
+    const mins = mountRow({ ...queued, remainingMs: 59 * 60000 - 1000 })
+    expect(mins.find('[data-testid="text-expires"]').text()).toBe('59분 남음')
+  })
+
   it('1분 미만은 "곧 삭제", 지울 증명이 없으면 취소 버튼이 없다, 보관 중이 아니면 삭제 시각이 없다', async () => {
     const soon = mountRow({ ...queued, remainingMs: 30000, canCancel: false })
     expect(soon.find('[data-testid="text-expires"]').text()).toBe('곧 삭제')
@@ -79,7 +88,7 @@ describe('TextItemRow 보관 중·잠긴 텍스트 카드', () => {
     await w.find('[data-testid="text-unlock-form"]').trigger('submit')
     w.emitted('unlock-text')[1][0].done({ ok: false, code: 'TEXT_NOT_FOUND' })
     await w.vm.$nextTick()
-    expect(w.find('[data-testid="text-unlock-message"]').text()).toBe('보관 시간(10분)이 지나 열 수 없어요.')
+    expect(w.find('[data-testid="text-unlock-message"]').text()).toBe('보관 시간이 지나 열 수 없어요.')
   })
 
   it('96KB를 넘어 보관되지 않은 내 텍스트는 지금 열린 기기에만 갔다고 알리고 .txt로 보내기를 제안한다', async () => {

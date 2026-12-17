@@ -13,7 +13,7 @@ import { hasPrivateRoomPrefix, newGroupRoomId, isPrivateRoomId, isGroupRoomId } 
 import { getRoomName, setRoomName, isValidEncName } from '../utils/roomNameStore';
 import { issueTicket, verifyTicket, getPrivateInviteTtlSec } from '../utils/privateTicket';
 import { TokenBucket } from '../utils/tokenBucket';
-import { TextQueue, QueuedText, getTextQueue, toPublicText } from '../utils/textQueue';
+import { TextQueue, QueuedText, getTextQueue, toPublicText, isIpTextRoom } from '../utils/textQueue';
 import { getPushNotifier } from '../services/pushNotifier';
 import { isValidPid } from '../services/pushStore';
 import { setupCodeHandlers } from './codeHandlers';
@@ -1164,7 +1164,7 @@ const handlePublish = (
             const r = textQueue.offer(msg, targetRoomId, device ? toSender(device) : undefined, owner);
             outgoing = relayTextShared(outgoing, r.stored ? r.entry : null);
             if (r.stored) {
-                response = { success: true, expiresAt: r.entry.expiresAt, ...(r.evictedOwn.length ? { evicted: r.evictedOwn } : {}) };
+                response = { success: true, expiresAt: r.entry.expiresAt, ...(isIpTextRoom(targetRoomId) ? { untilRoomEmpty: true } : {}), ...(r.evictedOwn.length ? { evicted: r.evictedOwn } : {}) };
             } else if (r.reason === 'TOO_LARGE' || r.reason === 'FULL') {
                 response = { success: true, notStored: r.reason };
             }

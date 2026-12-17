@@ -20,7 +20,7 @@ describe('HelpModal 실제 번역 렌더', () => {
     expect(text).toContain("'그림으로 들어가기'")
     expect(text).toContain('ZIP 하나로 받아요')
     expect(text).toContain('5GB')
-    expect(text).toContain('텍스트는 10분 동안 보관')
+    expect(text).toContain('전체 공유에서는 10분 동안 보관')
     expect(text).toContain('최대 1일')
     expect(text).not.toContain('룸')
     expect(text).not.toContain('순차')

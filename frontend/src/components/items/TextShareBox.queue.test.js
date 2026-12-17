@@ -12,10 +12,15 @@ describe('TextShareBox 보관 방식·받는 기기 수 안내', () => {
   const label = (w) => w.find('[data-testid="text-storage-label"]').text()
 
   it('보관하는 모드(평문·잠금·방)는 모두 보관 기간과 파일 한도만 보여 준다', () => {
+    const keep = {
+      ip: '텍스트·파일 · 모든 기기가 나가고 10분 뒤 삭제',
+      global: '텍스트 10분 · 파일 최대 1일 보관',
+      'prv:prv-1': '텍스트·파일 1일 보관'
+    }
     for (const [mode, scope] of [['plain', 'ip'], ['plain', 'global'], ['locked', 'ip'], ['private', 'prv:prv-1']]) {
       const w = mountBox({ storageMode: mode, scope })
-      expect(label(w)).toBe('텍스트 10분 · 파일 최대 1일 보관')
-      expect(w.find('[data-testid="text-storage"]').text()).toBe('텍스트 10분 · 파일 최대 1일 보관 · 파일당 5GB')
+      expect(label(w)).toBe(keep[scope])
+      expect(w.find('[data-testid="text-storage"]').text()).toBe(`${keep[scope]} · 파일당 5GB`)
     }
     expect(mountBox({ storageMode: 'plain', scope: 'ip' }).findAll('[data-testid="lock-chip"]')).toHaveLength(1)
     expect(mountBox({ storageMode: 'private', scope: 'prv:prv-1' }).find('[data-testid="lock-chip"]').exists()).toBe(false)

@@ -192,7 +192,7 @@
     "wrongPasswordNoCount": "Falsches Passwort.",
     "lockedOut": "Zu viele Fehlversuche. Dieser Text lässt sich nicht mehr öffnen.",
     "unlockFailed": "Der Text konnte nicht geöffnet werden. Bitte versuche es erneut.",
-    "expired": "Die 10 Minuten sind abgelaufen, er lässt sich nicht mehr öffnen.",
+    "expired": "Die Speicherzeit ist abgelaufen, er lässt sich nicht mehr öffnen.",
     "expiresIn": "Wird in {minutes} Min. gelöscht",
     "expiresSoon": "Wird gleich gelöscht",
     "cancelKeep": "Nicht mehr aufbewahren",
@@ -212,7 +212,11 @@
     "showMore": "Mehr anzeigen",
     "collapse": "Zuklappen",
     "timeLeft": "Noch {minutes} Min.",
-    "sentAt": "Gesendet {time}"
+    "sentAt": "Gesendet {time}",
+    "keepLineIp": "Text und Dateien · 10 Min. nach Verlassen aller Geräte gelöscht",
+    "keepLinePrivate": "Text und Dateien 1 Tag gespeichert",
+    "untilRoomEmpty": "10 Min. nach Verlassen aller Geräte gelöscht",
+    "hoursLeft": "Noch {hours} Std."
   },
   "notification": {
     "uploadComplete": "{count} Datei(en) hochgeladen!",
@@ -298,7 +302,7 @@
     "who5": "Der QR-Code und der Link einer gesperrten Datei enthalten ihren Schlüssel, daher kann jeder, der sie hat, die Datei ohne Passwort erhalten. Zeige sie nur dem Empfänger.",
     "who6": "Tiernamen-Schilder sowie Geräte- und Browserinfos bleiben auch bei gesperrten Inhalten sichtbar. Ein Namensschild unterscheidet Geräte, es beweist nicht, wer jemand ist.",
     "keepTitle": "Wie lange etwas bleibt",
-    "keep1": "Text wird 10 Minuten aufbewahrt, sodass auch Geräte, die in der Zwischenzeit beitreten, ihn noch erhalten.",
+    "keep1": "Text wird in 1:1-Räumen 1 Tag aufbewahrt, im selben Netzwerk bis 10 Minuten nach dem Verlassen aller Geräte und bei „Alle“ 10 Minuten.",
     "keep2": "Text über 96KB wird nicht aufbewahrt und erreicht nur Geräte, die gerade geöffnet sind. Sende ihn als .txt-Datei, um ihn einen Tag aufzubewahren.",
     "keep3": "Dateien werden bis zu 1 Tag aufbewahrt. Sie können früher entfernt werden, sobald kein Gerät mehr verbunden ist, also lade gleich herunter, was du brauchst.",
     "moreTitle": "Praktische Extras",
@@ -310,7 +314,7 @@
     "edit2": "Hangul- (hwp, hwpx) und Office-Dateien (docx, xlsx, pptx, doc, xls, ppt, pdf) lassen sich am PC vollständig bearbeiten; am Smartphone kannst du nur den Text ändern. Videos (mp4, mov, webm, m4v) lassen sich nur am PC bearbeiten. Dabei kannst du das Format umwandeln, schneiden und die Größe anpassen.",
     "edit3": "Fotos (jpg, png, webp) kannst du am PC und am Handy komprimieren oder umwandeln, um Dateigröße zu sparen, von Standortdaten befreien oder verpixeln. Dokument als PDF und OCR (Text aus einem Foto kopieren) gibt es nur am PC. Unterschreiben geht auch am Handy über den Stiftknopf neben den Sendewerkzeugen.",
     "summaryTitle": "Auf einen Blick",
-    "summaryText": "Text bleibt 10 Minuten erhalten",
+    "summaryText": "Text: 1 Tag in 1:1 · im selben Netzwerk bis 10 Min. nach Verlassen aller Geräte · 10 Min. bei „Alle“",
     "summaryFiles": "Dateien bleiben bis zu 1 Tag (ggf. kürzer, sobald alle Geräte den Raum verlassen haben)",
     "summarySize": "5 GB pro Datei",
     "tocTitle": "Inhalt"
@@ -455,7 +459,7 @@
     "passwordTooShort": "Das Passwort muss mindestens {min} Zeichen lang sein.",
     "confirmLabel": "Passwort (optional)",
     "confirmPlaceholder": "Zum Versenden ohne Sperre leer lassen",
-    "confirmHint": "Wenn Sie eines eingeben, werden Dateien und Text vor dem Senden auf diesem Gerät gesperrt und nur Personen mit dem Passwort können sie öffnen. Lassen Sie es leer und der Text bleibt 10 Minuten lang als Klartext erhalten.",
+    "confirmHint": "Wenn Sie eines eingeben, werden Dateien und Text vor dem Senden auf diesem Gerät gesperrt und nur Personen mit dem Passwort können sie öffnen. Lassen Sie es leer, bleibt der Text als Klartext erhalten.",
     "confirmAlreadyLocked": "Die Sperre ist für alle aktiviert. Von Ihnen gesendete Dateien werden mit Ihrem Passwort gesperrt.",
     "confirmLockedSend": "Sperren und senden",
     "lockedFile": "Gesperrte Datei",

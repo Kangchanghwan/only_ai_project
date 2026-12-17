@@ -60,7 +60,9 @@ onUnmounted(() => window.removeEventListener('resize', measureOverflow))
 const canExpand = computed(() => props.text.content != null && (hasMoreLines.value || truncated.value))
 
 function expiresLabel(text) {
-  const minutes = Math.min(10, Math.ceil((text.remainingMs || 0) / 60000))
+  if (text.untilRoomEmpty) return t('text.untilRoomEmpty')
+  const minutes = Math.ceil((text.remainingMs || 0) / 60000)
+  if (minutes >= 60) return t('text.hoursLeft', { hours: Math.ceil(minutes / 60) })
   return minutes <= 1 ? t('text.expiresSoon') : t('text.timeLeft', { minutes })
 }
 

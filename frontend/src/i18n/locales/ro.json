@@ -192,7 +192,7 @@
     "wrongPasswordNoCount": "Parolă greșită.",
     "lockedOut": "Prea multe încercări greșite. Textul nu mai poate fi deschis.",
     "unlockFailed": "Textul nu a putut fi deschis. Încearcă din nou.",
-    "expired": "Cele 10 minute au trecut, nu mai poate fi deschis.",
+    "expired": "Timpul de păstrare a expirat, nu mai poate fi deschis.",
     "expiresIn": "Se șterge în {minutes} min",
     "expiresSoon": "Se șterge curând",
     "cancelKeep": "Nu mai păstra",
@@ -212,7 +212,11 @@
     "showMore": "Vezi mai mult",
     "collapse": "Restrânge",
     "timeLeft": "Mai sunt {minutes} min",
-    "sentAt": "Trimis {time}"
+    "sentAt": "Trimis {time}",
+    "keepLineIp": "Text și fișiere · șterse la 10 min după plecarea tuturor dispozitivelor",
+    "keepLinePrivate": "Text și fișiere păstrate 1 zi",
+    "untilRoomEmpty": "Șters la 10 min după plecarea tuturor dispozitivelor",
+    "hoursLeft": "Mai sunt {hours} h"
   },
   "notification": {
     "uploadComplete": "{count} fișier(e) încărcat(e)!",
@@ -298,7 +302,7 @@
     "who5": "Codul QR și linkul unui fișier blocat conțin cheia acestuia, deci oricine le are poate primi fișierul fără parolă. Arată-le doar destinatarului.",
     "who6": "Etichetele cu nume de animale și informațiile despre dispozitiv și browser rămân vizibile chiar și când este blocat. O etichetă diferențiază dispozitivele, dar nu dovedește cine este cineva.",
     "keepTitle": "Cât timp rămân",
-    "keep1": "Textul este păstrat 10 minute, deci dispozitivele care se alătură între timp îl pot primi.",
+    "keep1": "Textul este păstrat 1 zi în camerele 1:1, în aceeași rețea până la 10 minute după ce pleacă toate dispozitivele și 10 minute la Toți.",
     "keep2": "Textul de peste 96KB nu este păstrat și ajunge doar la dispozitivele deschise în acest moment. Trimite-l ca fișier .txt ca să fie păstrat o zi.",
     "keep3": "Fișierele sunt păstrate cel mult 1 zi. Pot fi șterse mai devreme, după ce toate dispozitivele au plecat, așa că descarcă imediat ce ai nevoie.",
     "moreTitle": "Extra utile",
@@ -310,7 +314,7 @@
     "edit2": "Fișierele Hangul (hwp, hwpx) și Office (docx, xlsx, pptx, doc, xls, ppt, pdf) se editează complet pe PC; pe telefon poți modifica doar textul. Videoclipurile (mp4, mov, webm, m4v) se editează doar pe PC. La video poți converti formatul, tăia și redimensiona.",
     "edit3": "Pozele (jpg, png, webp) pot fi comprimate sau convertite pentru a ocupa mai puțin, curățate de locație sau pixelate atât pe PC, cât și pe telefon. Document în PDF și OCR (copierea textului dintr-o poză) doar pe PC. Semnarea merge și pe telefon cu butonul creion de lângă instrumentele de trimitere.",
     "summaryTitle": "Pe scurt",
-    "summaryText": "Textul se păstrează 10 minute",
+    "summaryText": "Text: 1 zi în 1:1 · aceeași rețea până la 10 min după plecarea tuturor · 10 min la Toți",
     "summaryFiles": "Fișierele se păstrează până la 1 zi (pot fi șterse mai devreme dacă toate dispozitivele ies)",
     "summarySize": "5 GB per fișier",
     "tocTitle": "Cuprins"
@@ -455,7 +459,7 @@
     "passwordTooShort": "Parola trebuie să aibă cel puțin {min} caractere.",
     "confirmLabel": "Parolă (opțional)",
     "confirmPlaceholder": "Lasă gol pentru a trimite fără blocare",
-    "confirmHint": "Dacă introduci una, fișierele și textul sunt blocate pe acest dispozitiv înainte de trimitere, iar doar cei care au parola le pot deschide. Dacă o lași goală, textul este păstrat ca text simplu timp de 10 minute.",
+    "confirmHint": "Dacă introduci una, fișierele și textul sunt blocate pe acest dispozitiv înainte de trimitere, iar doar cei care au parola le pot deschide. Dacă o lași goală, textul este păstrat ca text simplu.",
     "confirmAlreadyLocked": "Blocarea este activă pentru Toți. Fișierele pe care le trimiți sunt blocate cu parola ta.",
     "confirmLockedSend": "Blochează și trimite",
     "lockedFile": "Fișier blocat",

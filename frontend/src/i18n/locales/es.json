@@ -192,7 +192,7 @@
     "wrongPasswordNoCount": "Contraseña incorrecta.",
     "lockedOut": "Demasiados intentos fallidos. Ya no se puede abrir este texto.",
     "unlockFailed": "No se pudo abrir el texto. Inténtalo de nuevo.",
-    "expired": "Pasaron sus 10 minutos y ya no se puede abrir.",
+    "expired": "Terminó su tiempo de almacenamiento y ya no se puede abrir.",
     "expiresIn": "Se borra en {minutes} min",
     "expiresSoon": "Se borra pronto",
     "cancelKeep": "Dejar de guardar",
@@ -212,7 +212,11 @@
     "showMore": "Ver más",
     "collapse": "Contraer",
     "timeLeft": "Quedan {minutes} min",
-    "sentAt": "Enviado {time}"
+    "sentAt": "Enviado {time}",
+    "keepLineIp": "Texto y archivos · se borran 10 min tras salir todos los dispositivos",
+    "keepLinePrivate": "Texto y archivos guardados 1 día",
+    "untilRoomEmpty": "Se borra 10 min después de salir todos los dispositivos",
+    "hoursLeft": "Quedan {hours} h"
   },
   "notification": {
     "uploadComplete": "¡{count} archivo(s) subido(s)!",
@@ -298,7 +302,7 @@
     "who5": "El código QR y el enlace de un archivo bloqueado contienen su clave, así que cualquiera que los tenga puede obtener el archivo sin la contraseña. Muéstraselos solo al destinatario.",
     "who6": "Los nombres de animales y la información del dispositivo y del navegador siguen visibles aunque esté bloqueado. Un nombre sirve para distinguir dispositivos, no demuestra quién es alguien.",
     "keepTitle": "Cuánto tiempo se guarda",
-    "keep1": "El texto se guarda 10 minutos, así que los dispositivos que se unan mientras tanto aún pueden recibirlo.",
+    "keep1": "El texto se guarda 1 día en salas 1:1, en la misma red hasta 10 minutos después de que salgan todos los dispositivos, y 10 minutos en Todos.",
     "keep2": "El texto de más de 96KB no se guarda y solo llega a los dispositivos abiertos ahora. Envíalo como archivo .txt para guardarlo un día.",
     "keep3": "Los archivos se guardan hasta 1 día. Pueden eliminarse antes cuando todos los dispositivos se hayan ido, así que descarga lo que necesites enseguida.",
     "moreTitle": "Extras útiles",
@@ -310,7 +314,7 @@
     "edit2": "Los archivos Hangul (hwp, hwpx) y Office (docx, xlsx, pptx, doc, xls, ppt, pdf) se editan por completo en PC; en el móvil solo puedes cambiar el texto. Los vídeos (mp4, mov, webm, m4v) solo se editan en PC. En vídeo puedes convertir el formato, recortar y cambiar el tamaño.",
     "edit3": "Las fotos (jpg, png, webp) se pueden comprimir o convertir para ocupar menos, limpiar de ubicación o pixelar en PC y en el móvil. Documento a PDF y OCR (copiar texto de una foto) solo en PC. La firma también funciona en el móvil con el botón del lápiz junto a las herramientas de envío.",
     "summaryTitle": "De un vistazo",
-    "summaryText": "El texto se conserva 10 minutos",
+    "summaryText": "Texto: 1 día en 1:1 · misma red hasta 10 min tras salir todos · 10 min en Todos",
     "summaryFiles": "Los archivos se conservan hasta 1 día (pueden borrarse antes si todos los dispositivos salen)",
     "summarySize": "5 GB por archivo",
     "tocTitle": "Contenido"
@@ -455,7 +459,7 @@
     "passwordTooShort": "La contraseña debe tener al menos {min} caracteres.",
     "confirmLabel": "Contraseña (opcional)",
     "confirmPlaceholder": "Dejar vacío para enviar sin candado",
-    "confirmHint": "Si ingresa uno, los archivos y el texto se bloquean en este dispositivo antes de enviarlos, y solo las personas con la contraseña pueden abrirlos. Déjelo vacío y el texto se mantendrá como texto sin formato durante 10 minutos.",
+    "confirmHint": "Si ingresa uno, los archivos y el texto se bloquean en este dispositivo antes de enviarlos, y solo las personas con la contraseña pueden abrirlos. Déjelo vacío y el texto se guardará como texto sin formato.",
     "confirmAlreadyLocked": "El bloqueo está activado para todos. Los archivos que envía están bloqueados con su contraseña.",
     "confirmLockedSend": "Bloquear y enviar",
     "lockedFile": "archivo bloqueado",

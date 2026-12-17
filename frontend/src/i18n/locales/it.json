@@ -192,7 +192,7 @@
     "wrongPasswordNoCount": "Password errata.",
     "lockedOut": "Troppi tentativi sbagliati. Questo testo non può più essere aperto.",
     "unlockFailed": "Impossibile aprire il testo. Per favore riprova.",
-    "expired": "I suoi 10 minuti sono scaduti, quindi non può più essere aperto.",
+    "expired": "Il tempo di conservazione è scaduto, quindi non può più essere aperto.",
     "expiresIn": "Eliminato in {minutes} min",
     "expiresSoon": "Cancellato presto",
     "cancelKeep": "Smettila di tenere",
@@ -212,7 +212,11 @@
     "showMore": "Mostra di più",
     "collapse": "Crollo",
     "timeLeft": "Mancano {minutes} min",
-    "sentAt": "Inviato {time}"
+    "sentAt": "Inviato {time}",
+    "keepLineIp": "Testo e file · eliminati 10 min dopo l'uscita di tutti i dispositivi",
+    "keepLinePrivate": "Testo e file conservati 1 giorno",
+    "untilRoomEmpty": "Eliminato 10 min dopo l'uscita di tutti i dispositivi",
+    "hoursLeft": "Mancano {hours} h"
   },
   "notification": {
     "uploadComplete": "File {count} caricati!",
@@ -298,7 +302,7 @@
     "who5": "Il codice QR e il collegamento di un file bloccato contengono la sua chiave, quindi chiunque li abbia può ottenere il file senza password. Show them only to the recipient.",
     "who6": "Le etichette con i nomi degli animali e le informazioni sul dispositivo e sul browser rimangono visibili anche quando sono bloccate. Una targhetta con il nome distingue i dispositivi; non prova chi sia qualcuno.",
     "keepTitle": "Quanto durano le cose",
-    "keep1": "Il testo viene conservato per 10 minuti, quindi i dispositivi che si uniscono nel frattempo possono comunque riceverlo.",
+    "keep1": "Il testo resta 1 giorno nelle stanze 1:1, sulla stessa rete fino a 10 minuti dopo l'uscita di tutti i dispositivi e 10 minuti in Tutti.",
     "keep2": "Il testo superiore a 96 KB non viene conservato e raggiunge solo i dispositivi aperti in questo momento. Invialo come file .txt per conservarlo per un giorno.",
     "keep3": "I file vengono conservati per un massimo di 1 giorno. Possono essere rimossi prima una volta che tutti i dispositivi sono stati abbandonati, quindi scarica subito ciò che ti serve.",
     "moreTitle": "Extra utili",
@@ -310,7 +314,7 @@
     "edit2": "I file Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) si modificano completamente da PC; da telefono puoi cambiare solo il testo. I video (mp4, mov, webm, m4v) si modificano solo da PC. Per i video puoi convertire il formato, tagliare e ridimensionare.",
     "edit3": "Le foto (jpg, png, webp) si possono comprimere o convertire per ridurne il peso, ripulire dalla posizione o pixelare sia da PC sia da telefono. Documento in PDF e OCR (copiare il testo da una foto) solo da PC. La firma funziona anche da telefono con il pulsante penna accanto agli strumenti di invio.",
     "summaryTitle": "In breve",
-    "summaryText": "Il testo resta per 10 minuti",
+    "summaryText": "Testo: 1 giorno in 1:1 · stessa rete fino a 10 min dopo l'uscita di tutti · 10 min in Tutti",
     "summaryFiles": "I file restano fino a 1 giorno (anche meno se tutti i dispositivi escono dalla stanza)",
     "summarySize": "5 GB per file",
     "tocTitle": "Indice"
@@ -455,7 +459,7 @@
     "passwordTooShort": "La password deve contenere almeno {min} caratteri.",
     "confirmLabel": "Password (facoltativa)",
     "confirmPlaceholder": "Lascia vuoto per inviare senza blocco",
-    "confirmHint": "Se ne inserisci uno, i file e il testo verranno bloccati su questo dispositivo prima dell'invio e solo le persone in possesso della password potranno aprirli. Lascialo vuoto e il testo verrà mantenuto come testo normale per 10 minuti.",
+    "confirmHint": "Se ne inserisci uno, i file e il testo verranno bloccati su questo dispositivo prima dell'invio e solo le persone in possesso della password potranno aprirli. Lascialo vuoto e il testo verrà mantenuto come testo normale.",
     "confirmAlreadyLocked": "Il blocco è attivo per tutti. I file inviati sono bloccati con la tua password.",
     "confirmLockedSend": "Blocca e invia",
     "lockedFile": "File bloccato",

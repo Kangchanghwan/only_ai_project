@@ -14,9 +14,9 @@ export const textBytes = (s) => utf8.encode(String(s ?? '')).length
 
 /**
  * @composable useTextQueue
- * @description 텍스트 10분 보관(받는 기기가 없을 때 대기열)의 클라이언트 쪽.
+ * @description 텍스트 보관(받는 기기가 없을 때 대기열)의 클라이언트 쪽.
  *
- * - 서버는 보낸 텍스트를 10분 보관한다. 1:1 방은 방 키 암호문, 같은 네트워크·전체 공유는
+ * - 서버는 보낸 텍스트를 범위별로 보관한다(1:1 1일, 같은 네트워크 방이 빌 때까지, 전체 공유 10분). 1:1 방은 방 키 암호문, 같은 네트워크·전체 공유는
  *   잠금 꺼짐이면 평문 그대로, 잠금 켜짐이면 그 범위 비밀번호로 이 기기에서 암호화한 암호문으로.
  * - 잠긴 텍스트는 같은 비밀번호 묶음(salt)을 이번 접속에서 풀었거나 내가 잠갔으면 자동으로 풀고,
  *   아니면 "잠긴 텍스트" 카드로 둔다. 암호문은 서버가 비밀번호 확인값을 맞힌 기기에만 준다.
@@ -53,7 +53,10 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
     const existing = find(message.textId)
     if (existing) {
       // 내가 보낸 텍스트가 서버를 거쳐 되돌아오면 보관 만료 시각이 붙어 있다
-      if (typeof message.expiresAt === 'number' && existing.roomId === message.roomId) existing.expiresAt = message.expiresAt
+      if (typeof message.expiresAt === 'number' && existing.roomId === message.roomId) {
+        existing.expiresAt = message.expiresAt
+        if (message.untilRoomEmpty === true) existing.untilRoomEmpty = true
+      }
       return null
     }
     const entry = {
@@ -63,7 +66,9 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
       roomId: message.roomId,
       // 서버가 붙인 보낸 사람 (구버전 백엔드는 없음 → 표시 생략)
       ...(message.sender ? { sender: message.sender } : {}),
-      ...(typeof message.expiresAt === 'number' ? { expiresAt: message.expiresAt } : {})
+      ...(typeof message.expiresAt === 'number' ? { expiresAt: message.expiresAt } : {}),
+      // 같은 네트워크 방: expiresAt은 상한일 뿐, 모든 기기가 나가고 10분 뒤에 지워진다
+      ...(message.untilRoomEmpty === true ? { untilRoomEmpty: true } : {})
     }
     if (privateRooms.has(message.roomId)) {
       // 1:1 방은 암호문(enc)만 오며 평문 content는 쓰지 않는다

@@ -192,7 +192,7 @@
     "wrongPasswordNoCount": "Mot de passe incorrect.",
     "lockedOut": "Trop d'essais incorrects. Ce texte ne peut plus être ouvert.",
     "unlockFailed": "Impossible d'ouvrir le texte. Réessayez.",
-    "expired": "Ses 10 minutes sont écoulées, il ne peut plus être ouvert.",
+    "expired": "Sa durée de conservation est écoulée, il ne peut plus être ouvert.",
     "expiresIn": "Supprimé dans {minutes} min",
     "expiresSoon": "Supprimé bientôt",
     "cancelKeep": "Ne plus conserver",
@@ -212,7 +212,11 @@
     "showMore": "Voir plus",
     "collapse": "Réduire",
     "timeLeft": "{minutes} min restantes",
-    "sentAt": "Envoyé {time}"
+    "sentAt": "Envoyé {time}",
+    "keepLineIp": "Texte et fichiers · supprimés 10 min après le départ de tous les appareils",
+    "keepLinePrivate": "Texte et fichiers conservés 1 jour",
+    "untilRoomEmpty": "Supprimé 10 min après le départ de tous les appareils",
+    "hoursLeft": "{hours} h restantes"
   },
   "notification": {
     "uploadComplete": "{count} fichier(s) téléchargé(s)!",
@@ -298,7 +302,7 @@
     "who5": "Le code QR et le lien d’un fichier verrouillé contiennent sa clé, donc toute personne qui les a peut obtenir le fichier sans le mot de passe. Ne les montrez qu’au destinataire.",
     "who6": "Les noms d’animaux et les infos sur l’appareil et le navigateur restent visibles même verrouillés. Un nom sert à distinguer les appareils, il ne prouve pas qui est qui.",
     "keepTitle": "Combien de temps c’est conservé",
-    "keep1": "Le texte est conservé 10 minutes, pour que les appareils qui se joignent entre-temps puissent encore le recevoir.",
+    "keep1": "Le texte est conservé 1 jour dans les salons 1:1, sur le même réseau jusqu'à 10 minutes après le départ de tous les appareils, et 10 minutes pour Tout le monde.",
     "keep2": "Le texte de plus de 96KB n’est pas conservé et n’arrive qu’aux appareils ouverts en ce moment. Envoyez-le en fichier .txt pour le garder un jour.",
     "keep3": "Les fichiers sont conservés jusqu’à 1 jour. Ils peuvent être supprimés plus tôt une fois que tous les appareils sont partis, alors téléchargez tout de suite ce dont vous avez besoin.",
     "moreTitle": "Petits plus pratiques",
@@ -310,7 +314,7 @@
     "edit2": "Les fichiers Hangul (hwp, hwpx) et Office (docx, xlsx, pptx, doc, xls, ppt, pdf) se modifient entièrement sur PC ; sur téléphone, vous ne pouvez changer que le texte. Les vidéos (mp4, mov, webm, m4v) ne se modifient que sur PC. Pour les vidéos : conversion de format, découpe et redimensionnement.",
     "edit3": "Les photos (jpg, png, webp) peuvent être compressées ou converties pour alléger le fichier, privées de leur géolocalisation ou floutées en mosaïque sur PC comme sur téléphone. Document en PDF et OCR (copier le texte d'une photo) : PC uniquement. La signature marche aussi sur téléphone avec le bouton stylo près des outils d'envoi.",
     "summaryTitle": "En un coup d’œil",
-    "summaryText": "Texte conservé 10 minutes",
+    "summaryText": "Texte : 1 jour en 1:1 · même réseau jusqu'à 10 min après le départ de tous · 10 min pour Tout le monde",
     "summaryFiles": "Fichiers conservés jusqu’à 1 jour (parfois moins si tous les appareils quittent la salle)",
     "summarySize": "5 Go par fichier",
     "tocTitle": "Sommaire"
@@ -455,7 +459,7 @@
     "passwordTooShort": "Le mot de passe doit contenir au moins des caractères {min}.",
     "confirmLabel": "Mot de passe (facultatif)",
     "confirmPlaceholder": "Laisser vide pour envoyer sans cadenas",
-    "confirmHint": "Si vous en saisissez un, les fichiers et le texte sont verrouillés sur cet appareil avant l'envoi, et seules les personnes disposant du mot de passe peuvent les ouvrir. Laissez-le vide et le texte est conservé sous forme de texte brut pendant 10 minutes.",
+    "confirmHint": "Si vous en saisissez un, les fichiers et le texte sont verrouillés sur cet appareil avant l'envoi, et seules les personnes disposant du mot de passe peuvent les ouvrir. Laissez-le vide et le texte est conservé sous forme de texte brut.",
     "confirmAlreadyLocked": "Le verrouillage est activé pour tout le monde. Les fichiers que vous envoyez sont verrouillés avec votre mot de passe.",
     "confirmLockedSend": "Verrouiller et envoyer",
     "lockedFile": "Fichier verrouillé",

@@ -192,7 +192,7 @@
     "wrongPasswordNoCount": "Kata sandi salah.",
     "lockedOut": "Terlalu banyak percobaan salah. Teks ini tidak bisa dibuka lagi.",
     "unlockFailed": "Teks tidak bisa dibuka. Coba lagi.",
-    "expired": "Waktu 10 menitnya sudah habis, jadi tidak bisa dibuka lagi.",
+    "expired": "Waktu penyimpanannya sudah habis, jadi tidak bisa dibuka lagi.",
     "expiresIn": "Dihapus dalam {minutes} mnt",
     "expiresSoon": "Segera dihapus",
     "cancelKeep": "Berhenti simpan",
@@ -212,7 +212,11 @@
     "showMore": "Lihat selengkapnya",
     "collapse": "Tutup",
     "timeLeft": "Sisa {minutes} mnt",
-    "sentAt": "Dikirim {time}"
+    "sentAt": "Dikirim {time}",
+    "keepLineIp": "Teks dan file · dihapus 10 mnt setelah semua perangkat keluar",
+    "keepLinePrivate": "Teks dan file disimpan 1 hari",
+    "untilRoomEmpty": "Dihapus 10 mnt setelah semua perangkat keluar",
+    "hoursLeft": "Sisa {hours} jam"
   },
   "notification": {
     "uploadComplete": "{count} file diunggah!",
@@ -298,7 +302,7 @@
     "who5": "Kode QR dan tautan file yang terkunci berisi kuncinya, jadi siapa pun yang memilikinya bisa mendapatkan file tanpa kata sandi. Tunjukkan hanya kepada penerima.",
     "who6": "Label nama hewan serta info perangkat dan browser tetap terlihat meski terkunci. Label nama membedakan perangkat, bukan membuktikan siapa seseorang.",
     "keepTitle": "Berapa lama tersimpan",
-    "keep1": "Teks disimpan selama 10 menit, jadi perangkat yang bergabung dalam waktu itu masih bisa mendapatkannya.",
+    "keep1": "Teks disimpan 1 hari di ruang 1:1, di jaringan yang sama sampai 10 menit setelah semua perangkat keluar, dan 10 menit di Semua orang.",
     "keep2": "Teks di atas 96KB tidak disimpan dan hanya sampai ke perangkat yang sedang terbuka. Kirim sebagai file .txt agar tersimpan sehari.",
     "keep3": "File disimpan paling lama 1 hari. File bisa dihapus lebih cepat setelah semua perangkat keluar, jadi unduh yang kamu butuhkan segera.",
     "moreTitle": "Fitur tambahan",
@@ -310,7 +314,7 @@
     "edit2": "File Hangul (hwp, hwpx) dan Office (docx, xlsx, pptx, doc, xls, ppt, pdf) bisa diedit penuh di PC, sedangkan di ponsel Anda hanya bisa mengubah teksnya. Video (mp4, mov, webm, m4v) hanya bisa diedit di PC. Pada video Anda bisa mengubah format, memotong, dan mengubah ukuran.",
     "edit3": "Foto (jpg, png, webp) bisa dikompres atau dikonversi agar lebih kecil, dihapus info lokasinya, atau diberi mosaik di PC maupun ponsel. Dokumen ke PDF dan OCR (menyalin teks dari foto) hanya di PC. Tanda tangan juga bisa di ponsel lewat tombol pena di samping alat kirim.",
     "summaryTitle": "Sekilas",
-    "summaryText": "Teks disimpan selama 10 menit",
+    "summaryText": "Teks: 1 hari di 1:1 · jaringan sama sampai 10 mnt setelah semua keluar · 10 mnt di Semua orang",
     "summaryFiles": "File disimpan hingga 1 hari (bisa dihapus lebih cepat jika semua perangkat keluar)",
     "summarySize": "5 GB per file",
     "tocTitle": "Daftar isi"
@@ -455,7 +459,7 @@
     "passwordTooShort": "Kata sandi minimal harus berupa karakter {min}.",
     "confirmLabel": "Kata sandi (opsional)",
     "confirmPlaceholder": "Biarkan kosong untuk dikirim tanpa kunci",
-    "confirmHint": "Jika Anda memasukkannya, file dan teks akan dikunci di perangkat ini sebelum dikirim, dan hanya orang yang memiliki kata sandi yang dapat membukanya. Biarkan kosong dan teks disimpan sebagai teks biasa selama 10 menit.",
+    "confirmHint": "Jika Anda memasukkannya, file dan teks akan dikunci di perangkat ini sebelum dikirim, dan hanya orang yang memiliki kata sandi yang dapat membukanya. Biarkan kosong dan teks disimpan sebagai teks biasa.",
     "confirmAlreadyLocked": "Kunci aktif untuk Semua Orang. File yang Anda kirim dikunci dengan kata sandi Anda.",
     "confirmLockedSend": "Kunci dan kirim",
     "lockedFile": "Berkas terkunci",

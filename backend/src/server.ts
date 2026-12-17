@@ -23,7 +23,7 @@ import { registerTextRoutes } from './routes/texts';
 import { registerPushRoutes } from './routes/push';
 import { getPushStore, r2PushPersistence } from './services/pushStore';
 import { isPushEnabled } from './services/pushNotifier';
-import { getTextQueue } from './utils/textQueue';
+import { getTextQueue, isIpTextRoom } from './utils/textQueue';
 import { r2TextQueueStore } from './services/textQueueStore';
 import { reservedBytesForRoom } from './utils/multipartStore';
 import { parseFolderInput, recordFolderFile, getFolderOf, removeFolderFile, clearRoomFolders, FolderInput } from './utils/folderStore';
@@ -627,7 +627,11 @@ if (process.env.NODE_ENV !== 'test') {
     const textQueue = getTextQueue();
     textQueue.setStore(r2TextQueueStore);
     textQueue.hydrate()
-        .then((n) => { if (n > 0) logger.info(`[TextQueue] 보관 텍스트 ${n}개 복원`); })
+        .then((n) => {
+            if (n > 0) logger.info(`[TextQueue] 보관 텍스트 ${n}개 복원`);
+            // 복원된 같은 네트워크 방: 10분 안에 아무도 안 들어오면 파일과 함께 지운다
+            textQueue.roomIds().filter(isIpTextRoom).forEach((id) => roomManager.scheduleEmptyRoomCleanup(id));
+        })
         .catch((error) => logger.error('[TextQueue] 복원 실패:', error instanceof Error ? error.message : error));
 
     // 도착 알림 구독: VAPID가 있을 때만 비공개 버킷에서 되살리고 정리·재기록 타이머를 돌린다

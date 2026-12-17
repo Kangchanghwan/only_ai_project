@@ -192,7 +192,7 @@
     "wrongPasswordNoCount": "Sai mật khẩu.",
     "lockedOut": "Sai quá nhiều lần. Không thể mở văn bản này nữa.",
     "unlockFailed": "Không mở được văn bản. Vui lòng thử lại.",
-    "expired": "Đã quá 10 phút lưu giữ nên không thể mở nữa.",
+    "expired": "Đã hết thời gian lưu giữ nên không thể mở nữa.",
     "expiresIn": "Xóa sau {minutes} phút",
     "expiresSoon": "Sắp bị xóa",
     "cancelKeep": "Ngừng lưu giữ",
@@ -212,7 +212,11 @@
     "showMore": "Xem thêm",
     "collapse": "Thu gọn",
     "timeLeft": "Còn {minutes} phút",
-    "sentAt": "Đã gửi {time}"
+    "sentAt": "Đã gửi {time}",
+    "keepLineIp": "Văn bản và tệp · xóa sau 10 phút kể từ khi mọi thiết bị rời đi",
+    "keepLinePrivate": "Văn bản và tệp lưu 1 ngày",
+    "untilRoomEmpty": "Xóa sau 10 phút kể từ khi mọi thiết bị rời đi",
+    "hoursLeft": "Còn {hours} giờ"
   },
   "notification": {
     "uploadComplete": "Đã tải lên {count} tệp!",
@@ -298,7 +302,7 @@
     "who5": "Mã QR và liên kết của tệp đã khóa chứa khóa của tệp, nên bất kỳ ai có chúng đều có thể lấy tệp mà không cần mật khẩu. Chỉ cho người nhận xem chúng.",
     "who6": "Thẻ tên con vật cùng thông tin thiết bị và trình duyệt vẫn hiển thị dù đã khóa. Thẻ tên giúp phân biệt các thiết bị, chứ không chứng minh ai là ai.",
     "keepTitle": "Lưu giữ bao lâu",
-    "keep1": "Văn bản được lưu 10 phút, nên các thiết bị tham gia trong lúc đó vẫn nhận được.",
+    "keep1": "Văn bản được lưu 1 ngày trong phòng 1:1, trong cùng mạng đến 10 phút sau khi mọi thiết bị rời đi, và 10 phút ở chia sẻ cho mọi người.",
     "keep2": "Văn bản trên 96KB không được lưu và chỉ tới các thiết bị đang mở lúc này. Hãy gửi dưới dạng tệp .txt để lưu một ngày.",
     "keep3": "Tệp được lưu tối đa 1 ngày. Tệp có thể bị xóa sớm hơn khi mọi thiết bị đã rời đi, nên hãy tải ngay thứ bạn cần.",
     "moreTitle": "Tiện ích thêm",
@@ -310,7 +314,7 @@
     "edit2": "Tệp Hangul (hwp, hwpx) và Office (docx, xlsx, pptx, doc, xls, ppt, pdf) sửa đầy đủ được trên PC, còn trên điện thoại bạn chỉ sửa được chữ. Video (mp4, mov, webm, m4v) chỉ sửa được trên PC. Với video, bạn có thể đổi định dạng, cắt và đổi kích thước.",
     "edit3": "Ảnh (jpg, png, webp) có thể nén hoặc chuyển đổi để nhẹ hơn, xóa thông tin vị trí hoặc làm mosaic trên cả PC và điện thoại. Chuyển tài liệu sang PDF và OCR (sao chép chữ từ ảnh) chỉ có trên PC. Chữ ký cũng dùng được trên điện thoại bằng nút bút cạnh công cụ gửi.",
     "summaryTitle": "Tóm tắt nhanh",
-    "summaryText": "Văn bản được giữ 10 phút",
+    "summaryText": "Văn bản: 1 ngày ở 1:1 · cùng mạng đến 10 phút sau khi mọi người rời đi · 10 phút cho mọi người",
     "summaryFiles": "Tệp được giữ tối đa 1 ngày (có thể bị xóa sớm hơn khi mọi thiết bị đã rời)",
     "summarySize": "5 GB mỗi tệp",
     "tocTitle": "Mục lục"
@@ -455,7 +459,7 @@
     "passwordTooShort": "Mật khẩu phải có ít nhất {min} ký tự.",
     "confirmLabel": "Mật khẩu (không bắt buộc)",
     "confirmPlaceholder": "Để trống để gửi không khóa",
-    "confirmHint": "Nếu bạn nhập, tệp và văn bản sẽ được khóa ngay trên thiết bị này trước khi gửi, và chỉ người có mật khẩu mới mở được. Nếu để trống, văn bản được giữ dạng thường trong 10 phút.",
+    "confirmHint": "Nếu bạn nhập, tệp và văn bản sẽ được khóa ngay trên thiết bị này trước khi gửi, và chỉ người có mật khẩu mới mở được. Nếu để trống, văn bản được giữ dạng thường.",
     "confirmAlreadyLocked": "Khóa đã bật cho Mọi người. Tệp bạn gửi sẽ được khóa bằng mật khẩu của bạn.",
     "confirmLockedSend": "Khóa và gửi",
     "lockedFile": "Tệp đã khóa",

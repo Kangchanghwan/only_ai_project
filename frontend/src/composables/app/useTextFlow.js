@@ -29,7 +29,7 @@ export function useTextFlow(ctx) {
     if (!targetRoomId) return false
 
     // 1:1 방: 방 키로 암호화한 enc만 보낸다 (평문 content 없음)
-    // 같은 네트워크·전체 공유: 그 범위 잠금이 켜져 있으면 잠금 키로 암호화해 보낸다 (서버가 10분 보관)
+    // 같은 네트워크·전체 공유: 그 범위 잠금이 켜져 있으면 잠금 키로 암호화해 보낸다 (서버가 범위별로 보관)
     const isPrv = isPrivateScope(targetScope)
     // 잠금을 막 켜서 키를 만드는 중이면 끝날 때까지 기다린다. 어떤 경우에도 잠금이 켜진 채 평문으로 보내지 않는다
     if (!isPrv && ctx.lockState.busy[targetScope] && !(await ctx.lockState.whenLockReady(targetScope))) {
@@ -100,6 +100,7 @@ export function useTextFlow(ctx) {
     if (res?.expiresAt) {
       const entry = ctx.textShare.sharedTexts.value.find((x) => x.id === newText.id)
       if (entry && !entry.expiresAt) entry.expiresAt = res.expiresAt
+      if (entry && res.untilRoomEmpty === true) entry.untilRoomEmpty = true
     }
     if (res?.evicted?.length) {
       // 보낸 쪽 몫을 넘어 내 가장 오래된 보관분이 밀려났다

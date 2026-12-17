@@ -6,7 +6,7 @@ import { checkVerifier, hashMatches } from '../utils/lockProof';
 import { isPrivateRoomId } from '../utils/privateRoom';
 import {
     TextQueue, getTextQueue, toPublicText, isTextId, isQueueRoomId, QueuedText,
-    TEXT_QUEUE_TTL_MS, TEXT_QUEUE_MAX_PER_ROOM,
+    ttlFor, isIpTextRoom, TEXT_QUEUE_MAX_PER_ROOM,
 } from '../utils/textQueue';
 
 /** 삭제 요청 한 번에 받는 비밀번호 증명 수 (같은 비밀번호 묶음=salt 하나에 하나) */
@@ -41,7 +41,7 @@ export function registerTextRoutes(
             return;
         }
         res.setHeader('Cache-Control', 'no-store');
-        res.json({ texts: queue().list(roomId).map(toPublicText), ttlSec: TEXT_QUEUE_TTL_MS / 1000 });
+        res.json({ texts: queue().list(roomId).map(toPublicText), ttlSec: ttlFor(roomId) / 1000, ...(isIpTextRoom(roomId) ? { untilRoomEmpty: true } : {}) });
     });
 
     /** body: {roomId, textIds, verifier}. 같은 비밀번호 묶음의 잠긴 텍스트 암호문을 돌려준다 */

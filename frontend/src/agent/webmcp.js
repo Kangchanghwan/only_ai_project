@@ -30,7 +30,7 @@ function deviceList(ctx, scope) {
 function sendTextTool(ctx) {
   return {
     name: 'send_text',
-    description: "Sends text to the devices in the user's current Clipboard Share room. The text is kept for about 10 minutes.",
+    description: "Sends text to the devices in the user's current Clipboard Share room. The text is kept for 1 day in a 1:1 room, until 10 minutes after every device leaves on the same network (at most 1 day), and for 10 minutes in Everyone.",
     inputSchema: {
       type: 'object',
       additionalProperties: false,

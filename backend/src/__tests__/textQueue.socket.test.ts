@@ -2,7 +2,7 @@ import { httpServer } from '../server';
 import ioClient from 'socket.io-client';
 import { AddressInfo } from 'net';
 import { createHash, randomBytes } from 'crypto';
-import { getTextQueue, TEXT_QUEUE_TTL_MS, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from '../utils/textQueue';
+import { getTextQueue, TEXT_QUEUE_IP_MAX_TTL_MS, TEXT_QUEUE_PRIVATE_TTL_MS, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from '../utils/textQueue';
 import { TEXT_PUBLISH_BUCKET_CAPACITY } from '../handlers/socketHandlers';
 import logger from '../utils/logger';
 import { resetUnlockLimiter } from '../utils/unlockLimiter';
@@ -112,11 +112,11 @@ describe('텍스트 대기열 (10분 보관) — 소켓 + API', () => {
         const lock = makeLock();
         const msg = lockedText(A.reg.ipRoomId, lock);
         const { res } = await publish(A.c, msg, 'ip');
-        expect(res.expiresAt).toBe(now + TEXT_QUEUE_TTL_MS);
+        expect(res.expiresAt).toBe(now + TEXT_QUEUE_IP_MAX_TTL_MS);
         await wait();
         // 보낸 기기에 되돌아온 중계 메시지: 만료 시각, salt만 (암호문·vh·dh 없음)
         const echo = A.messages.find((m) => m.textId === msg.textId);
-        expect(echo).toMatchObject({ locked: true, lock: { salt: lock.salt }, expiresAt: now + TEXT_QUEUE_TTL_MS });
+        expect(echo).toMatchObject({ locked: true, lock: { salt: lock.salt }, expiresAt: now + TEXT_QUEUE_IP_MAX_TTL_MS });
         expect(echo.enc).toBeUndefined();
         expect(JSON.stringify(echo)).not.toContain(lock.vh);
 
@@ -153,12 +153,12 @@ describe('텍스트 대기열 (10분 보관) — 소켓 + API', () => {
         expect(twice.map((t) => t.textId)).toEqual([msg.textId]);
     });
 
-    test('10분이 지나면 목록에서 사라지고 풀 수도 없다 (시계 주입)', async () => {
+    test('보관 상한(1일)이 지나면 목록에서 사라지고 풀 수도 없다 (시계 주입)', async () => {
         const A = await connect(freshIp());
         const lock = makeLock();
         const msg = lockedText(A.reg.ipRoomId, lock);
         await publish(A.c, msg, 'ip');
-        now += TEXT_QUEUE_TTL_MS - 1000;
+        now += TEXT_QUEUE_IP_MAX_TTL_MS - 1000;
         expect(await list(A.reg.ipRoomId)).toHaveLength(1);
         now += 1000;
         expect(await list(A.reg.ipRoomId)).toHaveLength(0);
@@ -172,14 +172,14 @@ describe('텍스트 대기열 (10분 보관) — 소켓 + API', () => {
         const B = await connect(ip);
         const plain = { type: 'text-shared', textId: `${Date.now()}-plain`, content: '안녕', timestamp: 1, roomId: A.reg.ipRoomId };
         const { res } = await publish(A.c, plain, 'ip');
-        expect(res).toEqual({ success: true, expiresAt: now + TEXT_QUEUE_TTL_MS });
+        expect(res).toEqual({ success: true, expiresAt: now + TEXT_QUEUE_IP_MAX_TTL_MS, untilRoomEmpty: true });
         const globalPlain = { ...plain, textId: `${Date.now()}-g`, roomId: A.reg.globalRoomId };
         await publish(A.c, globalPlain, 'global');
         // 잠금 표시 없이 암호문만 보낸 것은 보관하지 않는다
         await publish(A.c, { type: 'text-shared', textId: `${Date.now()}-e`, enc: enc(), roomId: A.reg.ipRoomId }, 'ip');
         await wait();
         // 실시간 중계: 방 안의 기기에 평문 그대로 + 만료 시각
-        expect(B.messages.find((m) => m.textId === plain.textId)).toMatchObject({ content: '안녕', expiresAt: now + TEXT_QUEUE_TTL_MS });
+        expect(B.messages.find((m) => m.textId === plain.textId)).toMatchObject({ content: '안녕', expiresAt: now + TEXT_QUEUE_IP_MAX_TTL_MS });
 
         // 늦게 들어온 같은 네트워크 기기 C, 다른 네트워크 기기 D
         const C = await connect(ip);
@@ -347,14 +347,14 @@ describe('텍스트 대기열 (10분 보관) — 소켓 + API', () => {
         await wait();
         const msg = { type: 'text-shared', textId: `${Date.now()}-prv`, enc: enc(), timestamp: 1, roomId };
         const { res } = await publish(A.c, msg, roomId);
-        expect(res.expiresAt).toBe(now + TEXT_QUEUE_TTL_MS);
+        expect(res.expiresAt).toBe(now + TEXT_QUEUE_PRIVATE_TTL_MS);
 
         // B가 새로고침 뒤 입장권으로 다시 들어와 받는다
         const B2 = await connect(freshIp());
         const join = await ask(B2.c, 'private:join', { tickets: [bTicket] });
         expect(join.ok).toBe(true);
         const texts = await list(roomId, join.rooms[0].roomToken);
-        expect(texts).toEqual([expect.objectContaining({ textId: msg.textId, enc: msg.enc, expiresAt: now + TEXT_QUEUE_TTL_MS })]);
+        expect(texts).toEqual([expect.objectContaining({ textId: msg.textId, enc: msg.enc, expiresAt: now + TEXT_QUEUE_PRIVATE_TTL_MS })]);
 
         const del = await api('/api/texts/delete', roomId, { roomId, all: true }, join.rooms[0].roomToken);
         expect((await readJson(del)).deleted).toEqual([msg.textId]);

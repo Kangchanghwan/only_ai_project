@@ -162,7 +162,11 @@ function handleDrop(event) {
 }
 
 const willQueue = computed(() => props.storageMode !== 'none')
-const storageLabel = computed(() => (props.storageMode === 'none' ? t('text.storageNone') : t('text.keepLine')))
+const storageLabel = computed(() => {
+  if (props.storageMode === 'none') return t('text.storageNone')
+  if (isPrivate.value) return t('text.keepLinePrivate')
+  return props.scope === 'global' ? t('text.keepLine') : t('text.keepLineIp')
+})
 
 
 const draft = ref('')
