@@ -46,5 +46,15 @@ const currentYear = new Date().getFullYear()
       <span class="text-text-secondary/50">·</span>
       <span>&copy; {{ currentYear }}</span>
     </div>
+    <div class="mt-3 flex justify-center">
+      <a href="https://fazier.com" target="_blank" rel="noopener">
+        <img
+          src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
+          width="120"
+          alt="Fazier badge"
+          loading="lazy"
+        />
+      </a>
+    </div>
   </footer>
 </template>
