@@ -27,3 +27,4 @@ Trigger: ops/playbooks/growth-10k.md 레버 4. 28일 외부 유입(네이버 블
 GA4 첫 사용자 소스(reddit.com, tinylaunch, slant 등) 7일 신규. 런칭 다음 날·다음 월요일 댓글 확인.
 
 ## Result
+- 2026-12-17: TinyLaunch 무료 제출(심사 대기, 공개 2027-01-18). Fazier 무료는 배지 조건 → PR #208(푸터 배지, owner 승인 사항) 머지 뒤 제출. Slant는 사이트 전체가 Cloudflare 526(SSL)이고 2026-11 폐업 표기 → 목록에서 뺌. Show HN 초안(제목·첫 댓글) owner에게 전달, 게시는 owner.
