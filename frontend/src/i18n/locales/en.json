@@ -344,11 +344,11 @@
   },
   "seo": {
     "title": "Online Clipboard – Share Text, Images & Files – Clipboard Share",
-    "description": "Free online clipboard, no sign-up, no app. Devices on the same Wi-Fi connect automatically in the browser to share copied text, screenshots and files instantly. Deleted when you leave. Edit sent files in place."
+    "description": "Free online clipboard: paste text, screenshots or files, then open them on your other device. No sign-up, no app, no code to type on the same Wi-Fi."
   },
   "landing": {
     "headline": "The online clipboard between your phone and PC",
-    "intro": "Clipboard Share is a free online clipboard with no sign-up and no app. Devices on the same Wi-Fi connect automatically in the browser, so copied text, screenshots and files show up on your other device right away.",
+    "intro": "Clipboard Share is a free online clipboard with no sign-up and no app. Paste text, a screenshot or a file, then open this page on your other device: on the same Wi-Fi it shows up automatically with no code to type, and from a different network you join the same room with a QR code or link.",
     "howTitle": "How it works",
     "how1": "Open this page on both devices while they are on the same Wi-Fi. Devices on the same network are grouped automatically.",
     "how2": "Paste what you want to move (Ctrl+V / Cmd+V) or drop a file.",
