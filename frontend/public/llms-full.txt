@@ -110,7 +110,7 @@ PC ↔ PC (윈도우·맥) |
 
 ## 방 파일 수정하기
 
-방에 올린 한글(hwp, hwpx)과 오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 다운로드하지 않고 편집기에서 고칠 수 있습니다. 파일 줄의 **⋯** 메뉴에서 **수정**을 누르거나 파일 이름을 누르면 열리고, PC 화면에서만 쓸 수 있습니다. 저장하면 방에 있는 복사본만 고친 내용으로 바뀌고 원본은 처음 올린 기기에 남으며, 서식이 일부 달라질 수 있습니다.
+방에 올린 한글(hwp, hwpx)과 오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 다운로드하지 않고 편집기에서 고칠 수 있습니다. 파일 줄의 **⋯** 메뉴에서 **수정**을 누르거나 파일 이름을 누르면 열립니다. PC에서는 편집기가 새 탭으로 열려 모든 편집을 할 수 있고, 편집기 탭에서 Ctrl+S(또는 파일 메뉴의 저장)를 누르면 방의 파일이 바뀝니다. 휴대폰에서는 도구줄 없이 글자만 고칠 수 있습니다. 저장하면 방에 있는 복사본만 고친 내용으로 바뀌고 원본은 처음 올린 기기에 남으며, 서식이 일부 달라질 수 있습니다.
 
 저장 방법과 한글 파일 내려받기 형식은 [한글 없이 hwp 수정하기](https://www.clipboardapp.org/guide/edit-hwp-without-hangul.html)와 [오피스 없이 파일 수정하기](https://www.clipboardapp.org/guide/edit-office-files-without-office.html)에 정리했습니다.
 
@@ -233,9 +233,9 @@ If the other person is away for a while, files you put in the room are kept for 
 
 ### Edit files in a room
 
-You can edit Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) in a room without downloading them. The editor opens over the room.
-- Press **Edit** in the ⋯ menu on the file row, or press the file name. The editor opens. It works on a PC screen only. It is not shown on a phone screen.
-- Press **Save ▾** at the top right of the editor, then **Save (overwrite original)**. The file in the room is replaced with your edited version. Ctrl+S or Cmd+S saves right away without the menu. To get a copy on your computer, use **Download** in the same menu. For Hangul files you can choose **Download as HWPX** or **Download as HWP**. Close the editor with ✕ at the top right.
+You can edit Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) in a room without downloading them. On a PC the editor opens in a new tab. On a phone it opens over the room in a text-only mode.
+- Press **Edit** in the ⋯ menu on the file row, or press the file name. The editor opens. On a PC you can use every editing tool. On a phone you can change the text only, not the formatting.
+- Press Ctrl+S (Cmd+S) or File > Save in the editor tab, or press **Save ▾** at the top right of the Clipboard Share tab, then **Save (overwrite original)**. The file in the room is replaced with your edited version. To get a copy on your computer, use **Download** in the same menu. For Hangul files you can choose **Download as HWPX** or **Download as HWP**. Close the editor with ✕ at the top right.
 - A file locked with a password stays locked when you save it. An unlocked file is not locked for you. Old formats such as doc and ppt may be saved in the new format (docx, pptx). In that case the original in the room is deleted.
 
 The editor rebuilds the document when it saves. Fonts, tables and line spacing may change a little. Saving overwrites only the copy in the room. The original stays on the device that first uploaded it. Keep the original of important documents separately.
@@ -706,7 +706,7 @@ PC방이나 회사 공용 PC에서 사진 한 장, 문서 하나를 꺼내려고
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 되고, 저장은 원본 덮어쓰기 또는 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. PC에서는 모든 편집이 되고 휴대폰에서는 글자만 고칠 수 있으며, 저장은 원본 덮어쓰기 또는 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1231,7 +1231,7 @@ Source: https://www.clipboardapp.org/guide/office-pc-file-transfer-without-messe
 
 ## 보낸 뒤 바로 고치기
 
-방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. 문서 수정은 PC에서만 되고, 저장은 원본 덮어쓰기 또는 '다른 이름으로 방에 저장'을 고를 수 있습니다.
+방에 올라온 한글(hwp, hwpx)·오피스(docx, xlsx, pptx, doc, xls, ppt, pdf) 파일은 ⋯ 메뉴의 '수정'으로 열어 고칠 수 있습니다. PC에서는 모든 편집이 되고 휴대폰에서는 글자만 고칠 수 있으며, 저장은 원본 덮어쓰기 또는 '다른 이름으로 방에 저장'을 고를 수 있습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -1936,13 +1936,13 @@ Source: https://www.clipboardapp.org/guide/edit-hwp-without-hangul.html
 ## hwp 파일 고치는 방법
 - **PC에서 방 만들기.** PC 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 열고 '새 방 만들기'를 누릅니다. 혼자 쓸 때는 초대 창을 닫으면 됩니다. 폰에 있는 한글 파일을 고칠 때는 폰 카메라로 초대 QR을 찍어 폰도 같은 방에 들어오게 합니다.
 - **한글 파일 올리기.** PC에 있는 파일이면 '파일 선택'으로 고르거나 입력 상자에 끌어다 놓습니다. 카톡이나 메일로 폰에 받은 파일이면 폰에서 '파일 선택'으로 올립니다. 방 목록에 파일이 나타납니다.
-- **수정 열기.** PC 화면에서 파일 줄의 ⋯ 메뉴를 열고 '수정'을 누릅니다. 방 위에 한글 편집기가 열리고, 파일, 편집, 보기, 입력, 서식, 쪽, 표, 도구 메뉴와 글꼴·크기·줄 간격 도구가 보입니다.
-- **고치기.** 문서를 눌러 글자를 고칩니다. 고치면 파일 이름 옆에 '변경됨'이 표시됩니다.
-- **저장하기.** 오른쪽 위 '저장 ▾'에서 고릅니다. '저장 (원본 덮어쓰기)'는 방에 있는 그 파일을 고친 내용으로 바꾸고, '다른 이름으로 방에 저장'은 새 파일로 하나 더 올립니다. 내 PC에 바로 받으려면 'HWP로 내려받기'나 'HWPX로 내려받기'를 누릅니다.
+- **수정 열기.** PC 화면에서 파일 줄의 ⋯ 메뉴를 열고 '수정'을 누릅니다. PC에서는 편집기가 새 탭으로 열리고, 원래 탭에는 '편집기를 새 탭에서 열었어요' 안내와 '편집기 탭으로 가기' 버튼이 남습니다. 원래 탭은 닫지 마세요. 한글 편집기에는 파일, 편집, 보기, 입력, 서식, 쪽, 표, 도구 메뉴와 글꼴·크기·줄 간격 도구가 보입니다.
+- **고치기.** 문서를 눌러 글자를 고칩니다. 고치면 원래 탭의 파일 이름 옆에 '변경됨'이 표시됩니다.
+- **저장하기.** 원래 탭 오른쪽 위 '저장 ▾'에서 고릅니다. '저장 (원본 덮어쓰기)'는 방에 있는 그 파일을 고친 내용으로 바꾸고, '다른 이름으로 방에 저장'은 새 파일로 하나 더 올립니다. 내 PC에 바로 받으려면 'HWP로 내려받기'나 'HWPX로 내려받기'를 누릅니다. 편집기 탭에서 Ctrl+S(맥은 Cmd+S)나 파일 메뉴의 저장을 눌러도 방의 파일이 바뀝니다.
 - **폰에서 받기.** 폰도 방에 들어와 있으면 고친 파일이 폰 목록에도 바뀌어 보입니다. 폰에서 '받기'를 눌러 저장하거나 그대로 카톡·메일로 다시 보내면 됩니다.
 
 ## 알아두면 좋은 것
-- 수정은 PC 화면에서만 쓸 수 있습니다. 폰 화면에서는 ⋯ 메뉴에 '수정'이 보이지 않습니다.
+- 폰 화면에서도 ⋯ 메뉴의 '수정'으로 열 수 있습니다. 폰에서는 도구줄 없이 글자만 고치는 모드로 열리고, 위쪽 '저장 ▾'에서 '저장 (원본 덮어쓰기)'로 저장합니다. 표나 서식을 손보려면 PC에서 여세요.
 - 편집기는 문서를 다시 만들어 저장하기 때문에 글꼴, 표, 줄 간격 같은 서식이 일부 달라질 수 있습니다. 제출할 문서는 저장한 뒤 한 번 더 열어 확인하세요.
 - '저장 (원본 덮어쓰기)'는 방에 있는 복사본만 바꿉니다. 처음 올린 기기에 있던 원래 파일은 그대로 남습니다.
 - hwp와 hwpx 둘 다 열 수 있고, 저장할 때 HWP와 HWPX 중에서 고를 수 있습니다.
@@ -1960,9 +1960,9 @@ Source: https://www.clipboardapp.org/guide/edit-hwp-without-hangul.html
 
 네. 맥 Chrome에서 같은 방법으로 열고 저장할 수 있습니다. 맥에 한글 프로그램이 없어도 됩니다.
 
-### 폰에서 바로 고칠 수는 없나요?
+### 폰에서도 고칠 수 있나요?
 
-한글·오피스 파일 수정은 PC 화면에서만 됩니다. 폰에 있는 파일은 PC와 같은 방에 올린 뒤 PC에서 고치세요.
+네. 폰에서도 ⋯ 메뉴의 '수정'으로 열 수 있지만, 도구줄 없이 글자만 고치는 모드입니다. 날짜나 글자 몇 개는 폰에서 바로 고치고, 표나 서식은 같은 방에 들어온 PC에서 고치세요.
 
 ### 고친 파일이 원래 파일을 덮어쓰나요?
 
@@ -1996,13 +1996,13 @@ Source: https://www.clipboardapp.org/guide/edit-office-files-without-office.html
 ## docx·xlsx 파일 고치는 방법
 - **PC에서 방 만들기.** PC 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 열고 '새 방 만들기'를 누릅니다. 혼자 쓸 때는 초대 창을 닫으면 됩니다. 폰에 있는 파일을 고칠 때는 폰 카메라로 초대 QR을 찍어 폰도 같은 방에 들어오게 합니다.
 - **파일 올리기.** PC에 있는 파일이면 '파일 선택'으로 고르거나 입력 상자에 끌어다 놓습니다. 카톡이나 메일로 폰에 받은 파일이면 폰에서 '파일 선택'으로 올립니다. 방 목록에 파일이 나타납니다.
-- **수정 열기.** PC 화면에서 파일 줄의 ⋯ 메뉴를 열면 '수정', 'QR 코드로 공유', '삭제'가 보입니다. '수정'을 누르면 방 위에 편집기가 열립니다. 이 방에서 docx를 열었을 때는 몇 초 안에 편집기가 떴고, 처음 한 번은 시간이 더 걸릴 수 있다는 안내가 나옵니다. docx는 파일, 홈, 삽입, 그리기, 레이아웃, 참조, 협업, 보기 탭이 보이고, xlsx는 수식과 데이터 탭, pptx는 디자인, 전환, 애니메이션 탭이 보입니다.
-- **고치기.** 문서를 눌러 글자를 고치거나 셀에 값을 입력합니다. 고치면 파일 이름 옆에 '변경됨'이 표시됩니다.
-- **저장하기.** 오른쪽 위 '저장 ▾'를 누르면 '저장 (원본 덮어쓰기)', '다른 이름으로 방에 저장', '내려받기'가 나옵니다. '저장 (원본 덮어쓰기)'는 방에 있는 그 파일을 고친 내용으로 바꾸고, '다른 이름으로 방에 저장'은 새 파일로 하나 더 올립니다. 내 PC에 바로 받으려면 '내려받기'를 누릅니다. 원본 덮어쓰기를 누르면 "저장했습니다: 파일이름" 알림이 뜹니다.
+- **수정 열기.** PC 화면에서 파일 줄의 ⋯ 메뉴를 열면 '수정', 'QR 코드로 공유', '삭제'가 보입니다. '수정'을 누르면 편집기가 열립니다. PC에서는 편집기가 새 탭으로 열리고, 원래 탭에는 '편집기를 새 탭에서 열었어요' 안내와 '편집기 탭으로 가기' 버튼이 남습니다. 원래 탭은 닫지 마세요. 이 방에서 docx를 열었을 때는 몇 초 안에 편집기가 떴고, 처음 한 번은 시간이 더 걸릴 수 있다는 안내가 나옵니다. docx는 파일, 홈, 삽입, 그리기, 레이아웃, 참조, 협업, 보기 탭이 보이고, xlsx는 수식과 데이터 탭, pptx는 디자인, 전환, 애니메이션 탭이 보입니다.
+- **고치기.** 문서를 눌러 글자를 고치거나 셀에 값을 입력합니다. 고치면 원래 탭의 파일 이름 옆에 '변경됨'이 표시됩니다.
+- **저장하기.** 원래 탭 오른쪽 위 '저장 ▾'를 누르면 '저장 (원본 덮어쓰기)', '다른 이름으로 방에 저장', '내려받기'가 나옵니다. '저장 (원본 덮어쓰기)'는 방에 있는 그 파일을 고친 내용으로 바꾸고, '다른 이름으로 방에 저장'은 새 파일로 하나 더 올립니다. 내 PC에 바로 받으려면 '내려받기'를 누릅니다. 원본 덮어쓰기를 누르면 "저장했습니다: 파일이름" 알림이 뜹니다. 편집기 탭에서 Ctrl+S(맥은 Cmd+S)나 파일 메뉴의 저장을 눌러도 방의 파일이 바뀝니다.
 - **폰에서 받기.** 폰도 방에 들어와 있으면 고친 파일이 폰 목록에도 바뀌어 보입니다. 폰에서 '받기'를 눌러 저장하거나 그대로 카톡·메일로 다시 보내면 됩니다.
 
 ## 알아두면 좋은 것
-- 수정은 PC 화면에서만 쓸 수 있습니다. 폰 화면에서는 ⋯ 메뉴에 '수정'이 보이지 않습니다.
+- 폰 화면에서도 ⋯ 메뉴의 '수정'으로 열 수 있습니다. 폰에서는 도구줄 없이 글자만 고치는 모드로 열리고, 위쪽 '저장 ▾'에서 '저장 (원본 덮어쓰기)'로 저장합니다. 표나 서식을 손보려면 PC에서 여세요.
 - 편집기는 문서를 다시 만들어 저장하기 때문에 글꼴, 표, 줄 간격 같은 서식이 일부 달라질 수 있습니다. 제출할 문서는 저장한 뒤 한 번 더 열어 확인하세요.
 - '저장 (원본 덮어쓰기)'는 방에 있는 복사본만 바꿉니다. 처음 올린 기기에 있던 원래 파일은 그대로 남습니다. 시험해 보니 저장 뒤 방 목록의 파일 크기가 바뀌었습니다(docx 35.8KB에서 38.9KB로, 간단한 xlsx 4.7KB에서 8.1KB로).
 - docx, xlsx, pptx 말고 doc, xls, ppt, pdf도 '수정'으로 열 수 있습니다.
@@ -2019,9 +2019,9 @@ Microsoft 계정으로 로그인해 쓰는 오피스 웹 버전이나 구글 문
 
 네. 맥 Chrome에서 같은 방법으로 열고 저장할 수 있습니다. 맥에 워드나 엑셀이 없어도 됩니다.
 
-### 폰에서 바로 고칠 수는 없나요?
+### 폰에서도 고칠 수 있나요?
 
-오피스 파일 수정은 PC 화면에서만 됩니다. 폰에 있는 파일은 PC와 같은 방에 올린 뒤 PC에서 고치세요.
+네. 폰에서도 ⋯ 메뉴의 '수정'으로 열 수 있지만, 도구줄 없이 글자만 고치는 모드입니다. 글자 몇 개는 폰에서 바로 고치고, 표·셀 서식이나 슬라이드 배치는 같은 방에 들어온 PC에서 고치세요.
 
 ### 고친 파일이 원래 파일을 덮어쓰나요?
 
@@ -2406,7 +2406,7 @@ No. There is no account and no app. Any current browser works, on iPhone, Androi
 
 ## Edit right after sending
 
-Files in a room can be edited after they arrive: open the ⋯ menu on a file and choose Edit. Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) open on a PC only and can be overwritten or saved to the room under a new name. Photos (jpg, png, webp) work on PC and phone, and videos (mp4, mov, webm, m4v) on a PC only; both are saved as a new file in the room or downloaded, never overwriting the original.
+Files in a room can be edited after they arrive: open the ⋯ menu on a file and choose Edit. Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) open for full editing on a PC and for text-only editing on a phone, and can be overwritten or saved to the room under a new name. Photos (jpg, png, webp) work on PC and phone, and videos (mp4, mov, webm, m4v) on a PC only; both are saved as a new file in the room or downloaded, never overwriting the original.
 
 [Try it now](https://www.clipboardapp.org/en/)
 
