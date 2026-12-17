@@ -3041,3 +3041,250 @@ Snapdrop и PairDrop хорошо справляются с одной зада�
 
 [Попробовать](https://www.clipboardapp.org/ru/)
 
+---
+
+Source: https://www.clipboardapp.org/ru/guide/onlajn-bufer-obmena-tekstom.html
+
+# Буфер обмена онлайн: как перенести текст и скриншоты с телефона на ПК
+
+По состоянию на декабрь 2026 года онлайн буфер обмена Clipboard Share работает в четыре шага: открыть сайт на обоих устройствах, вставить текст или скриншот на одном, забрать на другом. Это бесплатно, регистрация и установка не нужны, всё происходит прямо в браузере.
+
+Онлайн буфер обмена пригождается, когда скопированное на телефоне нужно вставить на компьютере или наоборот, а отправлять это самому себе в мессенджер или на почту не хочется. Через Clipboard Share можно передать текст, вставленный скриншот или картинку и файлы: до 5GB на файл и до 10GB на всё пространство.
+
+## Как перенести текст и скриншот
+- Подключите телефон и компьютер к одной сети Wi-Fi.
+- Откройте [https://www.clipboardapp.org/ru/](https://www.clipboardapp.org/ru/) в браузере на обоих устройствах. Устройства из одной сети находят друг друга сами на вкладке «**Та же сеть**». Ни кода, ни PIN вводить не нужно.
+- Скопированный текст или скриншот вставьте сочетанием Ctrl+V (⌘+V на Mac) в любом месте страницы, и он сразу уйдёт на другие устройства. На телефоне удерживайте поле ввода и выберите «**Вставить**» или нажмите кнопку «**Вставить**». Если текст набираете вручную, отправьте его кнопкой «**Поделиться**» (на телефоне «**Отправить**»). Для файлов нажмите «**Выбрать файлы**» или перетащите их на страницу.
+- На принимающем устройстве нажмите «**Копировать**» рядом с текстом, и он окажется в буфере обмена. Файл или картинку скачайте кнопкой «**Получить**».
+
+## Телефон на мобильном интернете, компьютер на Wi-Fi
+
+Если устройства в разных сетях, общей вкладки не будет, но можно создать комнату. Нажмите рядом с вкладками «**+ Новая комната**», затем «**Создать новую комнату**» и пригласите второе устройство по QR-коду, ссылке или картинке-коду. Файлы и текст в комнате шифруются на устройствах автоматически.
+
+## Кто видит ваш текст
+- Вкладка «**Та же сеть**» открыта для людей за тем же публичным IP-адресом. Дома это ваши устройства, а в школе, офисе или кафе вся эта сеть. Вкладка «**Все**» публичная: её видит любой посетитель.
+- Для личного используйте комнату или включите «**Защитить паролем**» перед отправкой: файл и текст шифруются в вашем браузере, и открыть их сможет только тот, кто знает пароль. Текст без блокировки хранится открытым 10 минут. Имя устройства не шифруется.
+- Когда все устройства вышли, данные вскоре удаляются, а при активном подключении файлы убираются примерно через сутки. Это место для передачи, а не для долгого хранения, и постоянных ссылок здесь нет.
+
+## Другие способы
+
+Отправить себе сообщение в мессенджере или письмо по почте знакомо всем, но на втором устройстве нужно войти в аккаунт, а переписка засоряется. Кабель надёжен для больших объёмов, но не всегда под рукой. Здесь входа нет, зато и хранилищем это не служит: скачивайте нужное сразу.
+
+Сайт можно установить как веб-приложение, а для Windows есть версия в Microsoft Store. Экран доступен на 21 языке.
+
+## Вопросы и ответы
+
+### Нужна ли регистрация или установка?
+
+Нет. Сервис бесплатный и открывается в браузере. При желании его можно поставить как веб-приложение, а для Windows он есть в Microsoft Store.
+
+### Увидят ли мой текст другие люди?
+
+На вкладке «Та же сеть» его видят устройства за тем же публичным IP-адресом: в школе, офисе или кафе это все, кто там подключён. Вкладка «Все» публичная. Для личного используйте комнату или «Защитить паролем».
+
+### Как долго хранятся текст и файлы?
+
+Текст без блокировки хранится 10 минут. Файлы удаляются примерно через сутки даже при активном подключении, а когда все устройства вышли, данные вскоре удаляются.
+
+### Что делать, если телефон не в той же сети Wi-Fi?
+
+Создайте комнату: «+ Новая комната», затем «Создать новую комнату», и пригласите устройство по QR-коду, ссылке или картинке-коду.
+
+[Открыть Clipboard Share](https://www.clipboardapp.org/ru/)
+
+---
+
+Source: https://www.clipboardapp.org/vi/guide/clipboard-online-dien-thoai-may-tinh.html
+
+# Clipboard online: chuyển văn bản, ảnh và file giữa điện thoại và máy tính
+
+Tính đến tháng 12/2026, bạn dùng clipboard online (bộ nhớ tạm trên web) của Clipboard Share qua 4 bước: mở trang trên cả hai thiết bị, dán hoặc chọn nội dung ở máy gửi, rồi lấy về ở máy còn lại. Dịch vụ miễn phí, không cần đăng ký hay cài đặt, chạy ngay trên trình duyệt.
+
+Clipboard online hữu ích khi bạn vừa sao chép một đoạn văn bản trên điện thoại và muốn dán nó vào máy tính (hoặc ngược lại) mà không muốn nhắn cho chính mình qua ứng dụng chat hay email. Clipboard Share chuyển được văn bản, ảnh chụp màn hình đã dán và file: tối đa 5GB mỗi file và 10GB cho mỗi không gian.
+
+## Các bước chuyển nội dung
+- Kết nối điện thoại và máy tính vào cùng một mạng Wi-Fi.
+- Mở [https://www.clipboardapp.org/vi/](https://www.clipboardapp.org/vi/) trên trình duyệt của cả hai thiết bị. Các máy trong cùng mạng tự thấy nhau ở tab “**Cùng mạng**”, bạn không phải nhập mã hay PIN.
+- Dán nội dung đã sao chép bằng Ctrl+V (⌘+V trên Mac) ở bất kỳ đâu trên trang, nội dung sẽ được gửi ngay. Trên điện thoại, nhấn giữ ô nhập rồi chọn “**Dán**”, hoặc chạm nút “**Dán**”. Nếu gõ tay, hãy gửi bằng nút “**Chia sẻ**” (trên điện thoại là “**Gửi**”). Với file, chọn “**Chọn tệp**” hoặc kéo thả vào trang.
+- Ở máy nhận, chạm “**Sao chép**” cạnh đoạn văn bản để đưa nó vào clipboard. Với file hoặc ảnh, chạm “**Nhận**” để tải về.
+
+## Điện thoại dùng 4G/5G, máy tính dùng Wi-Fi
+
+Khi hai máy không chung mạng, bạn tạo một phòng. Chọn “**+ Phòng mới**” cạnh các tab, rồi “**Tạo phòng mới**”, sau đó mời máy kia bằng mã QR, đường liên kết hoặc mã hình ảnh. File và văn bản trong phòng được mã hóa tự động trên thiết bị.
+
+## Ai có thể thấy nội dung của bạn
+- Tab “**Cùng mạng**” hiển thị cho những người dùng chung một địa chỉ IP công khai. Ở nhà, đó là thiết bị của bạn. Ở trường, công ty hay quán cà phê, đó có thể là tất cả mọi người trong mạng đó. Tab “**Mọi người**” là công khai.
+- Với nội dung riêng tư, hãy dùng phòng, hoặc bật “**Khóa bằng mật khẩu**” trước khi gửi: file và văn bản được mã hóa ngay trên trình duyệt của bạn, chỉ ai biết mật khẩu mới mở được. Văn bản không khóa được lưu dạng thường trong 10 phút. Tên thiết bị không được khóa.
+- Khi mọi thiết bị đã thoát, dữ liệu sẽ sớm bị xóa, còn khi vẫn đang kết nối thì file được dọn sau tối đa khoảng 1 ngày. Đây là nơi để chuyển nội dung, không phải nơi lưu trữ lâu dài hay tạo liên kết cố định.
+
+## So với các cách khác
+
+Nhắn cho chính mình qua ứng dụng chat hoặc email thì quen thuộc, nhưng máy thứ hai phải đăng nhập tài khoản và cuộc trò chuyện dễ lộn xộn. Cáp phù hợp với dữ liệu lớn nhưng không phải lúc nào cũng có sẵn. Ở đây không cần đăng nhập, đổi lại nó không phải nơi lưu trữ, nên hãy tải về những gì cần ngay.
+
+Bạn có thể cài trang thành ứng dụng web, và trên Windows có bản trong Microsoft Store. Giao diện có 21 ngôn ngữ.
+
+## Câu hỏi thường gặp
+
+### Có cần đăng ký hay cài đặt không?
+
+Không. Dịch vụ miễn phí và mở trực tiếp trên trình duyệt. Nếu muốn, bạn có thể cài thành ứng dụng web, và trên Windows có bản trong Microsoft Store.
+
+### Người khác có thấy văn bản của tôi không?
+
+Ở tab “Cùng mạng”, những thiết bị dùng chung địa chỉ IP công khai đều có thể thấy: ở trường, công ty hay quán cà phê là tất cả mọi người trong mạng đó. Tab “Mọi người” là công khai. Với nội dung riêng tư, hãy dùng phòng hoặc “Khóa bằng mật khẩu”.
+
+### Văn bản và file được lưu bao lâu?
+
+Văn bản không khóa được lưu 10 phút. File được dọn sau tối đa khoảng 1 ngày kể cả khi vẫn đang kết nối, và khi mọi thiết bị đã thoát thì dữ liệu sớm bị xóa.
+
+### Điện thoại và máy tính không chung Wi-Fi thì làm sao?
+
+Hãy tạo phòng: chọn “+ Phòng mới”, rồi “Tạo phòng mới”, và mời thiết bị còn lại bằng mã QR, đường liên kết hoặc mã hình ảnh.
+
+[Mở Clipboard Share](https://www.clipboardapp.org/vi/)
+
+---
+
+Source: https://www.clipboardapp.org/pt/guide/area-de-transferencia-online.html
+
+# Área de transferência online: passe texto, prints e arquivos do celular para o PC
+
+Em dezembro de 2026, usar uma área de transferência online (clipboard online) no Clipboard Share leva 4 passos: abrir o site nos dois aparelhos, colar ou escolher o conteúdo em um deles e pegar no outro. É grátis, não pede cadastro nem instalação e funciona direto no navegador.
+
+Esse tipo de clipboard online serve quando você copiou algo no celular e quer colar no PC (ou o contrário) sem mandar mensagem para si mesmo no aplicativo de conversa ou por e-mail. O Clipboard Share leva texto, prints e imagens colados, além de arquivos: até 5GB por arquivo e 10GB por espaço.
+
+## Passo a passo
+- Conecte o celular e o PC à mesma rede Wi-Fi.
+- Abra [https://www.clipboardapp.org/pt/](https://www.clipboardapp.org/pt/) no navegador dos dois. Os aparelhos da mesma rede se encontram sozinhos na aba “**Mesma rede**”, sem digitar código nem PIN.
+- Cole o que você copiou com Ctrl+V (⌘+V no Mac) em qualquer ponto da página, e o envio é imediato. No celular, mantenha a caixa de texto pressionada e escolha “**Colar**”, ou toque no botão “**Colar**”. Se preferir digitar, use o botão “**Compartilhar**” (no celular, “**Enviar**”). Para arquivos, toque em “**Escolher arquivos**” ou arraste para a página.
+- No aparelho que recebe, toque em “**Copiar**” ao lado do texto para levá-lo à área de transferência. Para arquivos e imagens, toque em “**Receber**” e baixe.
+
+## Celular no 4G/5G e PC no Wi-Fi
+
+Se os aparelhos estão em redes diferentes, crie uma sala. Toque em “**+ Nova sala**” ao lado das abas, depois em “**Criar uma nova sala**”, e convide o outro aparelho por QR code, link ou código em imagens. Arquivos e texto dentro da sala são criptografados automaticamente nos aparelhos.
+
+## Quem pode ver o que você envia
+- A aba “**Mesma rede**” aparece para quem está atrás do mesmo IP público. Em casa, são os seus aparelhos. Na escola, na empresa ou em um café, pode ser todo mundo dessa rede. A aba “**Todos**” é pública.
+- Para algo pessoal, use uma sala ou ative “**Bloquear com senha**” antes de enviar: o arquivo ou texto é criptografado no seu navegador e só abre para quem souber a senha. Texto sem bloqueio fica guardado em texto simples por 10 minutos. O nome do aparelho não é bloqueado.
+- Quando todos os aparelhos saem, os dados são apagados logo depois, e com a conexão ativa os arquivos são limpos em cerca de 1 dia no máximo. É um lugar de passagem, não de guarda de longo prazo nem de link permanente.
+
+## Comparado a outras formas
+
+Mandar mensagem ou e-mail para si mesmo é um hábito comum, mas exige entrar na conta no segundo aparelho e deixa a conversa cheia. O cabo é bom para volumes grandes, mas nem sempre está à mão. Aqui não há login, e em troca não funciona como armazenamento: baixe o que precisa na hora.
+
+Dá para instalar o site como aplicativo web, e no Windows há uma versão na Microsoft Store.
+
+## Perguntas frequentes
+
+### Preciso me cadastrar ou instalar alguma coisa?
+
+Não. O serviço é grátis e abre no navegador. Se quiser, dá para instalar como aplicativo web, e no Windows há uma versão na Microsoft Store.
+
+### Outras pessoas podem ver o meu texto?
+
+Na aba “Mesma rede”, quem está atrás do mesmo IP público pode ver: na escola, na empresa ou em um café, é todo mundo dessa rede. A aba “Todos” é pública. Para algo pessoal, use uma sala ou “Bloquear com senha”.
+
+### Por quanto tempo o texto e os arquivos ficam guardados?
+
+O texto sem bloqueio fica 10 minutos. Os arquivos são limpos em cerca de 1 dia no máximo, mesmo com a conexão ativa, e quando todos os aparelhos saem os dados são apagados logo depois.
+
+[Abrir o Clipboard Share](https://www.clipboardapp.org/pt/)
+
+---
+
+Source: https://www.clipboardapp.org/id/guide/kirim-file-dari-hp-ke-laptop.html
+
+# Kirim file dari HP ke laptop lewat browser, tanpa kabel dan aplikasi
+
+Per Desember 2026, mengirim file atau teks dari HP ke laptop dengan Clipboard Share cukup 4 langkah: buka situsnya di kedua perangkat, pilih file atau tempel teks di HP, lalu ambil di laptop. Gratis, tanpa kabel, tanpa aplikasi, dan tanpa daftar akun.
+
+Layanan ini juga berfungsi sebagai online clipboard atau papan klip (clipboard) lintas perangkat: teks yang kamu salin di HP bisa langsung kamu ambil di laptop, begitu pula sebaliknya. Selain teks, kamu bisa mengirim gambar atau tangkapan layar yang ditempel serta file hingga 5GB per file dan 10GB per ruang.
+
+## Langkah-langkah
+- Hubungkan HP dan laptop ke jaringan Wi-Fi yang sama.
+- Buka [https://www.clipboardapp.org/id/](https://www.clipboardapp.org/id/) di browser HP dan laptop. Perangkat dalam satu jaringan saling terhubung otomatis di tab “**Jaringan yang sama**”. Tidak perlu memasukkan kode atau PIN.
+- Ketuk “**Pilih file**” lalu pilih foto atau file dari HP. Untuk teks, tekan lama kotak teks dan pilih “**Tempel**”, atau ketuk tombol “**Tempel**”. Kalau mengetik sendiri, kirim dengan tombol “**Kirim**”. Di laptop, kamu bisa menyeret file ke halaman atau menekan Ctrl+V (⌘+V di Mac) untuk mengirim apa yang baru disalin.
+- Di perangkat penerima, ketuk “**Terima**” untuk mengunduh file, atau “**Salin**” di samping teks untuk memasukkannya ke papan klip.
+
+## HP pakai data seluler, laptop pakai Wi-Fi
+
+Kalau kedua perangkat tidak berada di jaringan yang sama, buat sebuah ruang. Pilih “**+ Ruang baru**” di samping tab, lalu “**Buat ruangan baru**”, dan undang perangkat lain lewat kode QR, tautan, atau kode gambar. File dan teks di dalam ruang dienkripsi otomatis di perangkat.
+
+## Siapa yang bisa melihat kirimanmu
+- Tab “**Jaringan yang sama**” bisa terlihat oleh orang di balik alamat IP publik yang sama. Di rumah itu perangkatmu sendiri, tetapi di sekolah, kantor, atau kafe bisa jadi semua orang di jaringan tersebut. Tab “**Semua orang**” bersifat publik.
+- Untuk yang pribadi, pakai ruang atau aktifkan “**Kunci dengan kata sandi**” sebelum mengirim: file dan teks dienkripsi di browser pengirim, dan hanya orang yang tahu kata sandinya yang bisa membukanya. Teks yang tidak dikunci disimpan sebagai teks biasa selama 10 menit. Nama perangkat tidak ikut terkunci.
+- Setelah semua perangkat keluar, data tak lama kemudian dihapus, dan selama masih terhubung, file dibersihkan paling lama sekitar 1 hari. Ini tempat singgah, bukan penyimpanan jangka panjang atau tautan permanen.
+
+## Dibanding cara lain
+
+Mengirim pesan atau email ke diri sendiri sudah biasa, tetapi perangkat kedua harus login dan percakapannya jadi penuh. Kabel data cocok untuk file besar, tetapi tidak selalu ada. Di sini tidak perlu login, sebagai gantinya ini bukan tempat menyimpan, jadi unduh yang kamu butuhkan segera.
+
+Situsnya bisa dipasang sebagai aplikasi web, dan untuk Windows tersedia versi di Microsoft Store. Tampilannya tersedia dalam 21 bahasa.
+
+## Pertanyaan umum
+
+### Apakah perlu daftar atau instal aplikasi?
+
+Tidak. Layanannya gratis dan langsung dibuka di browser. Kalau mau, bisa dipasang sebagai aplikasi web, dan untuk Windows tersedia versi di Microsoft Store.
+
+### Apakah orang lain bisa melihat file atau teks saya?
+
+Di tab “Jaringan yang sama”, orang di balik IP publik yang sama bisa melihatnya: di sekolah, kantor, atau kafe bisa semua orang di jaringan itu. Tab “Semua orang” bersifat publik. Untuk yang pribadi, pakai ruang atau “Kunci dengan kata sandi”.
+
+### Berapa lama file dan teks disimpan?
+
+Teks yang tidak dikunci disimpan 10 menit. File dibersihkan paling lama sekitar 1 hari walau masih terhubung, dan setelah semua perangkat keluar data tak lama kemudian dihapus.
+
+### Bagaimana kalau HP dan laptop tidak di Wi-Fi yang sama?
+
+Buat ruang: pilih “+ Ruang baru”, lalu “Buat ruangan baru”, dan undang perangkat lain lewat kode QR, tautan, atau kode gambar.
+
+[Buka Clipboard Share](https://www.clipboardapp.org/id/)
+
+---
+
+Source: https://www.clipboardapp.org/es/guide/portapapeles-online.html
+
+# Portapapeles online: pasa texto, capturas y archivos del celular a la PC
+
+En diciembre de 2026, usar el portapapeles online de Clipboard Share lleva 4 pasos: abres la página en los dos dispositivos, pegas o eliges el contenido en uno y lo recoges en el otro. Es gratis, no pide registro ni instalación y funciona directamente en el navegador.
+
+Un portapapeles online sirve cuando copiaste algo en el celular (móvil) y quieres pegarlo en la PC, o al revés, sin escribirte a ti mismo por una app de mensajes o por correo. Clipboard Share transfiere texto, capturas e imágenes pegadas y archivos: hasta 5GB por archivo y 10GB por espacio.
+
+## Paso a paso
+- Conecta el celular y la PC a la misma red Wi-Fi.
+- Abre [https://www.clipboardapp.org/es/](https://www.clipboardapp.org/es/) en el navegador de ambos. Los dispositivos de la misma red se encuentran solos en la pestaña «**Misma red**», sin escribir código ni PIN.
+- Pega lo que copiaste con Ctrl+V (⌘+V en Mac) en cualquier parte de la página y se envía al instante. En el celular, mantén pulsado el cuadro de texto y elige «**Pegar**», o toca el botón «**Pegar**». Si prefieres escribir, envía con el botón «**Compartir**» (en el celular, «**Enviar**»). Para archivos, toca «**Elegir archivos**» o arrástralos a la página.
+- En el dispositivo que recibe, toca «**Copiar**» junto al texto para llevarlo al portapapeles. Para archivos e imágenes, toca «**Recibir**» y descárgalos.
+
+## Celular con datos móviles y PC con Wi-Fi
+
+Si los dispositivos están en redes distintas, crea una sala. Toca «**+ Sala nueva**» junto a las pestañas, luego «**Crear una sala nueva**», e invita al otro dispositivo con un código QR, un enlace o un código de imágenes. Los archivos y el texto dentro de la sala se cifran automáticamente en los dispositivos.
+
+## Quién puede ver lo que envías
+- La pestaña «**Misma red**» puede verla quien esté detrás de la misma IP pública. En casa son tus dispositivos, pero en la escuela, la oficina o una cafetería puede ser todo el que esté en esa red. La pestaña «**Todos**» es pública.
+- Para algo personal, usa una sala o activa «**Bloquear con contraseña**» antes de enviar: el archivo o el texto se cifra en tu navegador y solo lo abre quien conozca la contraseña. El texto sin bloqueo se guarda en texto plano durante 10 minutos. El nombre del dispositivo no se bloquea.
+- Cuando todos los dispositivos salen, los datos se borran poco después, y con la conexión activa los archivos se limpian como máximo en aproximadamente 1 día. Es un lugar de paso, no un almacén a largo plazo ni de enlaces permanentes.
+
+## Frente a otras opciones
+
+Escribirte un mensaje o un correo es lo habitual, pero obliga a iniciar sesión en el segundo dispositivo y llena la conversación. El cable va bien para volúmenes grandes, aunque no siempre lo tienes a mano. Aquí no hay inicio de sesión y, a cambio, no sirve como almacenamiento: descarga lo que necesites al momento.
+
+Puedes instalar la página como aplicación web, y en Windows hay una versión en Microsoft Store.
+
+## Preguntas frecuentes
+
+### ¿Necesito registrarme o instalar algo?
+
+No. El servicio es gratis y se abre en el navegador. Si quieres, puedes instalarlo como aplicación web, y en Windows hay una versión en Microsoft Store.
+
+### ¿Otras personas pueden ver mi texto?
+
+En la pestaña «Misma red» lo ve quien esté detrás de la misma IP pública: en la escuela, la oficina o una cafetería, todo el que esté en esa red. La pestaña «Todos» es pública. Para algo personal, usa una sala o «Bloquear con contraseña».
+
+### ¿Cuánto tiempo se guardan el texto y los archivos?
+
+El texto sin bloqueo se guarda 10 minutos. Los archivos se limpian como máximo en aproximadamente 1 día, incluso con la conexión activa, y cuando todos los dispositivos salen los datos se borran poco después.
+
+[Abrir Clipboard Share](https://www.clipboardapp.org/es/)
+
