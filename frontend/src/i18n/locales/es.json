@@ -194,7 +194,6 @@
     "unlockFailed": "No se pudo abrir el texto. Inténtalo de nuevo.",
     "expired": "Terminó su tiempo de almacenamiento y ya no se puede abrir.",
     "expiresIn": "Se borra en {minutes} min",
-    "expiresSoon": "Se borra pronto",
     "cancelKeep": "Dejar de guardar",
     "keepCancelled": "Se dejó de guardar este texto.",
     "cancelFailed": "No se pudo dejar de guardar. Inténtalo de nuevo.",
@@ -211,12 +210,9 @@
     "notDelivered": "no se entregará",
     "showMore": "Ver más",
     "collapse": "Contraer",
-    "timeLeft": "Quedan {minutes} min",
     "sentAt": "Enviado {time}",
     "keepLineIp": "Texto y archivos · se borran 10 min tras salir todos los dispositivos",
-    "keepLinePrivate": "Texto y archivos guardados 1 día",
-    "untilRoomEmpty": "Se borra 10 min después de salir todos los dispositivos",
-    "hoursLeft": "Quedan {hours} h"
+    "keepLinePrivate": "Texto y archivos guardados 1 día"
   },
   "notification": {
     "uploadComplete": "¡{count} archivo(s) subido(s)!",

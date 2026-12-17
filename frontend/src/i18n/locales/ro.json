@@ -194,7 +194,6 @@
     "unlockFailed": "Textul nu a putut fi deschis. Încearcă din nou.",
     "expired": "Timpul de păstrare a expirat, nu mai poate fi deschis.",
     "expiresIn": "Se șterge în {minutes} min",
-    "expiresSoon": "Se șterge curând",
     "cancelKeep": "Nu mai păstra",
     "keepCancelled": "Textul nu mai este păstrat.",
     "cancelFailed": "Nu s-a putut opri păstrarea. Încearcă din nou.",
@@ -211,12 +210,9 @@
     "notDelivered": "nu va ajunge",
     "showMore": "Vezi mai mult",
     "collapse": "Restrânge",
-    "timeLeft": "Mai sunt {minutes} min",
     "sentAt": "Trimis {time}",
     "keepLineIp": "Text și fișiere · șterse la 10 min după plecarea tuturor dispozitivelor",
-    "keepLinePrivate": "Text și fișiere păstrate 1 zi",
-    "untilRoomEmpty": "Șters la 10 min după plecarea tuturor dispozitivelor",
-    "hoursLeft": "Mai sunt {hours} h"
+    "keepLinePrivate": "Text și fișiere păstrate 1 zi"
   },
   "notification": {
     "uploadComplete": "{count} fișier(e) încărcat(e)!",

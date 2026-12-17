@@ -194,7 +194,6 @@
     "unlockFailed": "Der Text konnte nicht geöffnet werden. Bitte versuche es erneut.",
     "expired": "Die Speicherzeit ist abgelaufen, er lässt sich nicht mehr öffnen.",
     "expiresIn": "Wird in {minutes} Min. gelöscht",
-    "expiresSoon": "Wird gleich gelöscht",
     "cancelKeep": "Nicht mehr aufbewahren",
     "keepCancelled": "Der Text wird nicht mehr aufbewahrt.",
     "cancelFailed": "Aufbewahrung konnte nicht beendet werden. Bitte versuche es erneut.",
@@ -211,12 +210,9 @@
     "notDelivered": "kommt nicht an",
     "showMore": "Mehr anzeigen",
     "collapse": "Zuklappen",
-    "timeLeft": "Noch {minutes} Min.",
     "sentAt": "Gesendet {time}",
     "keepLineIp": "Text und Dateien · 10 Min. nach Verlassen aller Geräte gelöscht",
-    "keepLinePrivate": "Text und Dateien 1 Tag gespeichert",
-    "untilRoomEmpty": "10 Min. nach Verlassen aller Geräte gelöscht",
-    "hoursLeft": "Noch {hours} Std."
+    "keepLinePrivate": "Text und Dateien 1 Tag gespeichert"
   },
   "notification": {
     "uploadComplete": "{count} Datei(en) hochgeladen!",

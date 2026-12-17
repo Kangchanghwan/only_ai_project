@@ -194,7 +194,6 @@
     "unlockFailed": "Không mở được văn bản. Vui lòng thử lại.",
     "expired": "Đã hết thời gian lưu giữ nên không thể mở nữa.",
     "expiresIn": "Xóa sau {minutes} phút",
-    "expiresSoon": "Sắp bị xóa",
     "cancelKeep": "Ngừng lưu giữ",
     "keepCancelled": "Đã ngừng lưu giữ văn bản này.",
     "cancelFailed": "Không thể ngừng lưu giữ. Vui lòng thử lại.",
@@ -211,12 +210,9 @@
     "notDelivered": "sẽ không được gửi",
     "showMore": "Xem thêm",
     "collapse": "Thu gọn",
-    "timeLeft": "Còn {minutes} phút",
     "sentAt": "Đã gửi {time}",
     "keepLineIp": "Văn bản và tệp · xóa sau 10 phút kể từ khi mọi thiết bị rời đi",
-    "keepLinePrivate": "Văn bản và tệp lưu 1 ngày",
-    "untilRoomEmpty": "Xóa sau 10 phút kể từ khi mọi thiết bị rời đi",
-    "hoursLeft": "Còn {hours} giờ"
+    "keepLinePrivate": "Văn bản và tệp lưu 1 ngày"
   },
   "notification": {
     "uploadComplete": "Đã tải lên {count} tệp!",

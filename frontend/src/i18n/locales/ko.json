@@ -194,7 +194,6 @@
     "unlockFailed": "텍스트를 열지 못했어요. 다시 시도해 주세요.",
     "expired": "보관 시간이 지나 열 수 없어요.",
     "expiresIn": "{minutes}분 뒤 삭제",
-    "expiresSoon": "곧 삭제",
     "cancelKeep": "보관 취소",
     "keepCancelled": "보관을 취소했어요.",
     "cancelFailed": "보관을 취소하지 못했어요. 다시 시도해 주세요.",
@@ -211,12 +210,9 @@
     "notDelivered": "전달 안 됨",
     "showMore": "더보기",
     "collapse": "접기",
-    "timeLeft": "{minutes}분 남음",
     "sentAt": "보낸 시각 {time}",
     "keepLineIp": "텍스트·파일 · 모든 기기가 나가고 10분 뒤 삭제",
-    "keepLinePrivate": "텍스트·파일 1일 보관",
-    "untilRoomEmpty": "모든 기기가 나가고 10분 뒤 삭제",
-    "hoursLeft": "{hours}시간 남음"
+    "keepLinePrivate": "텍스트·파일 1일 보관"
   },
   "notification": {
     "uploadComplete": "{count}개 파일 업로드 완료!",

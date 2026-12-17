@@ -194,7 +194,6 @@
     "unlockFailed": "Text se nepodařilo otevřít. Zkuste to znovu.",
     "expired": "Doba uložení vypršela, text už nelze otevřít.",
     "expiresIn": "Smaže se za {minutes} min",
-    "expiresSoon": "Brzy se smaže",
     "cancelKeep": "Neuchovávat",
     "keepCancelled": "Text se už neuchovává.",
     "cancelFailed": "Uchovávání se nepodařilo zrušit. Zkuste to znovu.",
@@ -211,12 +210,9 @@
     "notDelivered": "nedorazí",
     "showMore": "Zobrazit více",
     "collapse": "Sbalit",
-    "timeLeft": "Zbývá {minutes} min",
     "sentAt": "Odesláno {time}",
     "keepLineIp": "Text a soubory · smazáno 10 min po odchodu všech zařízení",
-    "keepLinePrivate": "Text a soubory uloženy 1 den",
-    "untilRoomEmpty": "Smazáno 10 min po odchodu všech zařízení",
-    "hoursLeft": "Zbývá {hours} h"
+    "keepLinePrivate": "Text a soubory uloženy 1 den"
   },
   "notification": {
     "uploadComplete": "{count} soubor(ů) nahráno!",

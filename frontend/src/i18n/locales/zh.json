@@ -194,7 +194,6 @@
     "unlockFailed": "无法打开文本，请重试。",
     "expired": "已超过保存时间，无法打开。",
     "expiresIn": "{minutes} 分钟后删除",
-    "expiresSoon": "即将删除",
     "cancelKeep": "取消保存",
     "keepCancelled": "已取消保存。",
     "cancelFailed": "无法取消保存，请重试。",
@@ -211,12 +210,9 @@
     "notDelivered": "不会送达",
     "showMore": "查看更多",
     "collapse": "收起",
-    "timeLeft": "还剩{minutes}分钟",
     "sentAt": "{time}发送",
     "keepLineIp": "文本和文件 · 所有设备离开 10 分钟后删除",
-    "keepLinePrivate": "文本和文件保留 1 天",
-    "untilRoomEmpty": "所有设备离开 10 分钟后删除",
-    "hoursLeft": "还剩{hours}小时"
+    "keepLinePrivate": "文本和文件保留 1 天"
   },
   "notification": {
     "uploadComplete": "{count} 个文件上传完成！",

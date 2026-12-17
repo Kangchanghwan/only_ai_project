@@ -194,7 +194,6 @@
     "unlockFailed": "Texten kunde inte öppnas. Försök igen.",
     "expired": "Lagringstiden har gått ut, den kan inte längre öppnas.",
     "expiresIn": "Raderas om {minutes} min",
-    "expiresSoon": "Raderas snart",
     "cancelKeep": "Sluta spara",
     "keepCancelled": "Texten sparas inte längre.",
     "cancelFailed": "Det gick inte att sluta spara. Försök igen.",
@@ -211,12 +210,9 @@
     "notDelivered": "levereras inte",
     "showMore": "Visa mer",
     "collapse": "Dölj",
-    "timeLeft": "{minutes} min kvar",
     "sentAt": "Skickat {time}",
     "keepLineIp": "Text och filer · raderas 10 min efter att alla enheter lämnat",
-    "keepLinePrivate": "Text och filer sparas 1 dag",
-    "untilRoomEmpty": "Raderas 10 min efter att alla enheter lämnat",
-    "hoursLeft": "{hours} tim kvar"
+    "keepLinePrivate": "Text och filer sparas 1 dag"
   },
   "notification": {
     "uploadComplete": "{count} fil(er) uppladdade!",

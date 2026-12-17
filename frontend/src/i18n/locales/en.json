@@ -194,7 +194,6 @@
     "unlockFailed": "Couldn't open the text. Please try again.",
     "expired": "Its storage time is up, so it can't be opened anymore.",
     "expiresIn": "Deleted in {minutes} min",
-    "expiresSoon": "Deleted soon",
     "cancelKeep": "Stop keeping",
     "keepCancelled": "Stopped keeping this text.",
     "cancelFailed": "Couldn't stop keeping this text. Please try again.",
@@ -211,12 +210,9 @@
     "notDelivered": "won't be delivered",
     "showMore": "Show more",
     "collapse": "Collapse",
-    "timeLeft": "{minutes} min left",
     "sentAt": "Sent {time}",
     "keepLineIp": "Text and files · deleted 10 min after all devices leave",
-    "keepLinePrivate": "Text and files kept 1 day",
-    "untilRoomEmpty": "Deleted 10 min after all devices leave",
-    "hoursLeft": "{hours} h left"
+    "keepLinePrivate": "Text and files kept 1 day"
   },
   "notification": {
     "uploadComplete": "{count} file(s) uploaded!",

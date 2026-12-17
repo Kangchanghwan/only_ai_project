@@ -194,7 +194,6 @@
     "unlockFailed": "باز کردن متن ممکن نشد. دوباره امتحان کنید.",
     "expired": "زمان نگهداری تمام شده و دیگر باز نمی‌شود.",
     "expiresIn": "حذف تا {minutes} دقیقهٔ دیگر",
-    "expiresSoon": "به‌زودی حذف می‌شود",
     "cancelKeep": "توقف نگهداری",
     "keepCancelled": "این متن دیگر نگهداری نمی‌شود.",
     "cancelFailed": "توقف نگهداری ممکن نشد. دوباره امتحان کنید.",
@@ -211,12 +210,9 @@
     "notDelivered": "نمی‌رسد",
     "showMore": "نمایش بیشتر",
     "collapse": "بستن",
-    "timeLeft": "{minutes} دقیقه مانده",
     "sentAt": "ارسال {time}",
     "keepLineIp": "متن و فایل · ۱۰ دقیقه پس از خروج همهٔ دستگاه‌ها حذف می‌شود",
-    "keepLinePrivate": "متن و فایل ۱ روز نگه داشته می‌شود",
-    "untilRoomEmpty": "۱۰ دقیقه پس از خروج همهٔ دستگاه‌ها حذف می‌شود",
-    "hoursLeft": "{hours} ساعت مانده"
+    "keepLinePrivate": "متن و فایل ۱ روز نگه داشته می‌شود"
   },
   "notification": {
     "uploadComplete": "{count} فایل آپلود شد!",

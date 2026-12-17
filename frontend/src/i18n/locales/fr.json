@@ -194,7 +194,6 @@
     "unlockFailed": "Impossible d'ouvrir le texte. Réessayez.",
     "expired": "Sa durée de conservation est écoulée, il ne peut plus être ouvert.",
     "expiresIn": "Supprimé dans {minutes} min",
-    "expiresSoon": "Supprimé bientôt",
     "cancelKeep": "Ne plus conserver",
     "keepCancelled": "Ce texte n'est plus conservé.",
     "cancelFailed": "Impossible d'arrêter la conservation. Réessayez.",
@@ -211,12 +210,9 @@
     "notDelivered": "ne sera pas transmis",
     "showMore": "Voir plus",
     "collapse": "Réduire",
-    "timeLeft": "{minutes} min restantes",
     "sentAt": "Envoyé {time}",
     "keepLineIp": "Texte et fichiers · supprimés 10 min après le départ de tous les appareils",
-    "keepLinePrivate": "Texte et fichiers conservés 1 jour",
-    "untilRoomEmpty": "Supprimé 10 min après le départ de tous les appareils",
-    "hoursLeft": "{hours} h restantes"
+    "keepLinePrivate": "Texte et fichiers conservés 1 jour"
   },
   "notification": {
     "uploadComplete": "{count} fichier(s) téléchargé(s)!",

@@ -194,7 +194,6 @@
     "unlockFailed": "Não foi possível abrir o texto. Tente novamente.",
     "expired": "O tempo de armazenamento acabou e ele não pode mais ser aberto.",
     "expiresIn": "Apagado em {minutes} min",
-    "expiresSoon": "Apagado em breve",
     "cancelKeep": "Parar de guardar",
     "keepCancelled": "Este texto não está mais guardado.",
     "cancelFailed": "Não foi possível parar de guardar. Tente novamente.",
@@ -211,12 +210,9 @@
     "notDelivered": "não será entregue",
     "showMore": "Ver mais",
     "collapse": "Recolher",
-    "timeLeft": "Faltam {minutes} min",
     "sentAt": "Enviado {time}",
     "keepLineIp": "Texto e arquivos · apagados 10 min após todos os dispositivos saírem",
-    "keepLinePrivate": "Texto e arquivos guardados por 1 dia",
-    "untilRoomEmpty": "Apagado 10 min após todos os dispositivos saírem",
-    "hoursLeft": "Faltam {hours} h"
+    "keepLinePrivate": "Texto e arquivos guardados por 1 dia"
   },
   "notification": {
     "uploadComplete": "{count} arquivo(s) enviado(s)!",

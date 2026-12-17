@@ -194,7 +194,6 @@
     "unlockFailed": "Teks tidak bisa dibuka. Coba lagi.",
     "expired": "Waktu penyimpanannya sudah habis, jadi tidak bisa dibuka lagi.",
     "expiresIn": "Dihapus dalam {minutes} mnt",
-    "expiresSoon": "Segera dihapus",
     "cancelKeep": "Berhenti simpan",
     "keepCancelled": "Teks ini tidak disimpan lagi.",
     "cancelFailed": "Gagal berhenti menyimpan. Coba lagi.",
@@ -211,12 +210,9 @@
     "notDelivered": "tidak akan terkirim",
     "showMore": "Lihat selengkapnya",
     "collapse": "Tutup",
-    "timeLeft": "Sisa {minutes} mnt",
     "sentAt": "Dikirim {time}",
     "keepLineIp": "Teks dan file · dihapus 10 mnt setelah semua perangkat keluar",
-    "keepLinePrivate": "Teks dan file disimpan 1 hari",
-    "untilRoomEmpty": "Dihapus 10 mnt setelah semua perangkat keluar",
-    "hoursLeft": "Sisa {hours} jam"
+    "keepLinePrivate": "Teks dan file disimpan 1 hari"
   },
   "notification": {
     "uploadComplete": "{count} file diunggah!",

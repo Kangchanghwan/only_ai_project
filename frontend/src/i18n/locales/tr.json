@@ -194,7 +194,6 @@
     "unlockFailed": "Metin açılamadı. Lütfen tekrar deneyin.",
     "expired": "Saklama süresi doldu, artık açılamaz.",
     "expiresIn": "{minutes} dk sonra silinir",
-    "expiresSoon": "Birazdan silinir",
     "cancelKeep": "Saklamayı durdur",
     "keepCancelled": "Bu metin artık saklanmıyor.",
     "cancelFailed": "Saklama durdurulamadı. Lütfen tekrar deneyin.",
@@ -211,12 +210,9 @@
     "notDelivered": "iletilmeyecek",
     "showMore": "Daha fazla",
     "collapse": "Daralt",
-    "timeLeft": "{minutes} dk kaldı",
     "sentAt": "{time} gönderildi",
     "keepLineIp": "Metin ve dosyalar · tüm cihazlar çıktıktan 10 dk sonra silinir",
-    "keepLinePrivate": "Metin ve dosyalar 1 gün saklanır",
-    "untilRoomEmpty": "Tüm cihazlar çıktıktan 10 dk sonra silinir",
-    "hoursLeft": "{hours} sa kaldı"
+    "keepLinePrivate": "Metin ve dosyalar 1 gün saklanır"
   },
   "notification": {
     "uploadComplete": "{count} dosya yüklendi!",

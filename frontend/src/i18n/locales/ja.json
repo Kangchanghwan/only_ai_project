@@ -194,7 +194,6 @@
     "unlockFailed": "テキストを開けませんでした。もう一度お試しください。",
     "expired": "保管期間が過ぎたため開けません。",
     "expiresIn": "{minutes}分後に削除",
-    "expiresSoon": "まもなく削除",
     "cancelKeep": "保管を取り消す",
     "keepCancelled": "保管を取り消しました。",
     "cancelFailed": "保管を取り消せませんでした。もう一度お試しください。",
@@ -211,12 +210,9 @@
     "notDelivered": "届きません",
     "showMore": "もっと見る",
     "collapse": "閉じる",
-    "timeLeft": "残り{minutes}分",
     "sentAt": "{time}に送信",
     "keepLineIp": "テキストとファイル · すべての端末が退出して10分後に削除",
-    "keepLinePrivate": "テキストとファイルは1日保管",
-    "untilRoomEmpty": "すべての端末が退出して10分後に削除",
-    "hoursLeft": "残り{hours}時間"
+    "keepLinePrivate": "テキストとファイルは1日保管"
   },
   "notification": {
     "uploadComplete": "{count} 個のファイルをアップロードしました！",

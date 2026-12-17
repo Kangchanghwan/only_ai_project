@@ -194,7 +194,6 @@
     "unlockFailed": "تعذّر فتح النص. حاول مرة أخرى.",
     "expired": "انتهت مدة الحفظ ولم يعد بالإمكان فتحه.",
     "expiresIn": "يُحذف بعد {minutes} د",
-    "expiresSoon": "يُحذف قريبًا",
     "cancelKeep": "إيقاف الحفظ",
     "keepCancelled": "لم يعد هذا النص محفوظًا.",
     "cancelFailed": "تعذّر إيقاف الحفظ. حاول مرة أخرى.",
@@ -211,12 +210,9 @@
     "notDelivered": "لن يصل",
     "showMore": "عرض المزيد",
     "collapse": "طي",
-    "timeLeft": "تبقّى {minutes} د",
     "sentAt": "أُرسل {time}",
     "keepLineIp": "النص والملفات · يُحذف بعد 10 دقائق من مغادرة كل الأجهزة",
-    "keepLinePrivate": "يُحفظ النص والملفات يومًا واحدًا",
-    "untilRoomEmpty": "يُحذف بعد 10 دقائق من مغادرة كل الأجهزة",
-    "hoursLeft": "تبقّى {hours} س"
+    "keepLinePrivate": "يُحفظ النص والملفات يومًا واحدًا"
   },
   "notification": {
     "uploadComplete": "تم تحميل {count} ملف!",

@@ -194,7 +194,6 @@
     "unlockFailed": "De tekst kon niet worden geopend. Probeer het opnieuw.",
     "expired": "De bewaartijd is voorbij, hij kan niet meer worden geopend.",
     "expiresIn": "Verwijderd over {minutes} min",
-    "expiresSoon": "Wordt zo verwijderd",
     "cancelKeep": "Niet meer bewaren",
     "keepCancelled": "Deze tekst wordt niet meer bewaard.",
     "cancelFailed": "Bewaren kon niet worden gestopt. Probeer het opnieuw.",
@@ -211,12 +210,9 @@
     "notDelivered": "komt niet aan",
     "showMore": "Meer tonen",
     "collapse": "Inklappen",
-    "timeLeft": "Nog {minutes} min",
     "sentAt": "Verzonden {time}",
     "keepLineIp": "Tekst en bestanden · 10 min nadat alle apparaten weg zijn gewist",
-    "keepLinePrivate": "Tekst en bestanden 1 dag bewaard",
-    "untilRoomEmpty": "10 min nadat alle apparaten weg zijn gewist",
-    "hoursLeft": "Nog {hours} u"
+    "keepLinePrivate": "Tekst en bestanden 1 dag bewaard"
   },
   "notification": {
     "uploadComplete": "{count} bestand(en) geüpload!",

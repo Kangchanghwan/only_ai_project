@@ -194,7 +194,6 @@
     "unlockFailed": "ไม่สามารถเปิดข้อความได้ โปรดลองอีกครั้ง",
     "expired": "หมดเวลาเก็บแล้ว จึงไม่สามารถเปิดได้อีกต่อไป",
     "expiresIn": "ลบใน {minutes} ขั้นต่ำ",
-    "expiresSoon": "ลบเร็วๆ นี้",
     "cancelKeep": "หยุดเก็บ.",
     "keepCancelled": "หยุดเก็บข้อความนี้แล้ว",
     "cancelFailed": "ไม่สามารถหยุดเก็บข้อความนี้ได้ โปรดลองอีกครั้ง",
@@ -211,12 +210,9 @@
     "notDelivered": "จะไม่ถูกส่ง",
     "showMore": "แสดงเพิ่มเติม",
     "collapse": "ทรุด",
-    "timeLeft": "เหลือ {minutes} นาที",
     "sentAt": "ส่งเมื่อ {time}",
     "keepLineIp": "ข้อความและไฟล์ · ลบหลังอุปกรณ์ทั้งหมดออก 10 นาที",
-    "keepLinePrivate": "ข้อความและไฟล์เก็บ 1 วัน",
-    "untilRoomEmpty": "ลบหลังอุปกรณ์ทั้งหมดออก 10 นาที",
-    "hoursLeft": "เหลือ {hours} ชม."
+    "keepLinePrivate": "ข้อความและไฟล์เก็บ 1 วัน"
   },
   "notification": {
     "uploadComplete": "อัปโหลดไฟล์ {count} แล้ว!",
