@@ -184,3 +184,32 @@ describe('선택을 모두 풀면 선택 모드가 저절로 꺼진다', () => {
     w.unmount()
   })
 })
+
+describe('전체 선택 뱃지: 잠금 파일은 세지 않는다', () => {
+  const lockedFile = { name: 'lk.pdf', size: 1000, type: 'application/pdf', roomId: 'r', created: 500, url: 'http://x/lk', locked: true }
+  const mixed = [files[0], files[1], lockedFile]
+  const oneText = [texts[0]]
+  const badge = (w) => w.get('[data-testid="select-all"] [data-testid="dc-badge"]').text()
+  it('같은 네트워크: 일반 2 + 잠금 1 + 텍스트 1 이면 뱃지는 3', () => {
+    const w = mk({ files: mixed, texts: oneText })
+    expect(badge(w)).toBe('3')
+    w.unmount()
+  })
+  it('같은 네트워크: 위 상황에서 전체 선택을 누르면 3/3', async () => {
+    const w = mk({ files: mixed, texts: oneText })
+    await w.get('[data-testid="select-all"]').trigger('click')
+    expect(badge(w)).toBe('3/3')
+    w.unmount()
+  })
+  it('1:1 비공개 방: 같은 구성이면 잠금 파일도 세어 뱃지는 4', () => {
+    const w = mk({ files: mixed, texts: oneText, scope: 'prv:' + 'a'.repeat(24) })
+    expect(badge(w)).toBe('4')
+    w.unmount()
+  })
+  it('같은 네트워크: 잠금 파일 1개뿐이면 뱃지 없음, 전체 선택 버튼 disabled', () => {
+    const w = mk({ files: [lockedFile], texts: [] })
+    expect(w.find('[data-testid="select-all"] [data-testid="dc-badge"]').exists()).toBe(false)
+    expect(w.get('[data-testid="select-all"]').attributes('disabled')).toBeDefined()
+    w.unmount()
+  })
+})

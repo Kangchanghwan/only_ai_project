@@ -378,7 +378,7 @@ onUnmounted(() => {
     <PcBottomBar
       v-if="mobile && !injectedSel && !isLoading && hasItems"
       :selecting="selecting"
-      :total="files.length + texts.length"
+      :total="selectableTotal"
       :selected-total="selectedTotal"
       :selectable-total="selectableTotal"
       :download-count="selecting ? selectedCount : selectableFiles.length"
