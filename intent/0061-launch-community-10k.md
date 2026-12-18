@@ -28,3 +28,4 @@ GA4 첫 사용자 소스(reddit.com, tinylaunch, slant 등) 7일 신규. 런칭 
 
 ## Result
 - 2026-12-17: TinyLaunch 무료 제출(심사 대기, 공개 2027-01-18). Fazier 무료는 배지 조건 → PR #208(푸터 배지, owner 승인 사항) 머지 뒤 제출. Slant는 사이트 전체가 Cloudflare 526(SSL)이고 2026-11 폐업 표기 → 목록에서 뺌. Show HN 초안(제목·첫 댓글) owner에게 전달, 게시는 owner.
+- 2026-12-18: Fazier 무료(Basic) 제출 https://fazier.com/launches/clipboard-share (공개 예약 12-18 태평양시 00:00 = 12-18 17:00 KST). 배지 확인 통과, 다른 런칭 3곳(LookupLab·AgentTracer·PixelDisk)에 각 제품 기능을 짚는 질문 댓글, 메이커 첫 댓글 등록. 마지막 화면에 Premium($49)이 기본 체크돼 결제 페이지가 한 번 열렸으나 아무것도 입력하지 않고 나와 유료 옵션을 모두 해제한 뒤 무료로 제출(교훈: Fazier 제출 마지막 화면은 체크 해제부터). 측정: GA 첫 사용자 소스 fazier.com 7일(12-25).

@@ -29,7 +29,7 @@
 | Microsoft Store | 개인 개발자 계정, 게시자 CokeBear (로그인 lgodl1598@naver.com 개인 MS 계정) | 2026-10-18 owner 가입·신원 확인 | 게시됨 (2026-10-18) | 앱 "Clipboard Share - 온라인 클립보드" https://apps.microsoft.com/detail/9N2BTKVCPCC5 · 관리·추적은 ops/playbooks/ms-store.md |
 | SaaSHub | cokebear (표시명 CokeBear) https://www.saashub.com/u/cokebear | 이메일+비밀번호 (lgodl3512@gmail.com, Vault "SaaSHub (cokebear)", Google OAuth 없음, 가입 hCaptcha 1회 통과, Gmail 인증 완료) | 사용 중 (2026-10-21 가입) | 프로필 bio에 Clipboard Share 제작자 명시. 제품 Clipboard Share 무료 심사 대기 |
 | TinyLaunch | CokeBear | Google OAuth (lgodl3512@gmail.com) | 제출 2026-12-17, 무료 Standard 큐 심사 대기 | https://www.tinylaunch.com/launch/41387-clipboard-share (관리 https://www.tinylaunch.com/dashboard/launches/41387). 가장 빠른 무료 날짜 2027-01-18 00:00 PT 공개. 프리미엄 업셀은 "Continue with free launch" |
-| Fazier | CokeBear | 이메일+비밀번호 (Vault "Fazier (CokeBear)", Google passkey 창에서 막혀 이메일 가입) | 무료 제출 대기 | 무료(Basic) 조건: 홈페이지·푸터 배지(PR #208), 다른 런칭 3곳에 구체적 댓글, 영어판, DR>0. 배지 머지 뒤 Verify Badge → 제출, 심사 최대 30일 |
+| Fazier | CokeBear | 이메일+비밀번호 (Vault "Fazier (CokeBear)", Google passkey 창에서 막혀 이메일 가입) | 무료 제출 2026-12-18 https://fazier.com/launches/clipboard-share (공개 12-18 PT 00:00) | 무료(Basic) 조건: 홈페이지·푸터 배지(PR #208), 다른 런칭 3곳에 구체적 댓글, 영어판, DR>0. 배지 머지 뒤 Verify Badge → 제출, 심사 최대 30일. 마지막 업그레이드 화면에 Premium이 기본 체크돼 있으니 체크를 모두 풀고 제출 |
 | AlternativeTo | user-7504 (표시명 CokeBear) | owner가 Google로 가입. 로그인은 반드시 "Google" 버튼 (Vault의 "ALTERNATIV NET" 비밀번호는 맞지 않음, 시도 금지) | 앱 심사 대기 (일반 큐, 매우 김) | 앱 "Clipboard Share Web" https://alternativeto.net/software/clipboard-share-web/ (승인 전 비공개, 링크 공유 금지). 유료 우선심사($5/$15) 거절. 대안 연결: LocalSend, PairDrop, AirDrop |
 
 ## 새 계정 에티켓
