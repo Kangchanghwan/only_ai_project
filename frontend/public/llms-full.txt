@@ -3330,7 +3330,7 @@ Source: https://www.clipboardapp.org/ru/guide/onlajn-bufer-obmena-tekstom.html
 
 ## Кто видит ваш текст
 - Вкладка «**Та же сеть**» открыта для людей за тем же публичным IP-адресом. Дома это ваши устройства, а в школе, офисе или кафе вся эта сеть. Вкладка «**Все**» публичная: её видит любой посетитель.
-- Для личного используйте комнату или включите «**Защитить паролем**» перед отправкой: файл и текст шифруются в вашем браузере, и открыть их сможет только тот, кто знает пароль. Текст без блокировки хранится открытым 10 минут. Имя устройства не шифруется.
+- Для личного используйте комнату или включите «**Защитить паролем**» перед отправкой: файл и текст шифруются в вашем браузере, и открыть их сможет только тот, кто знает пароль. Текст без блокировки хранится в открытом виде. Имя устройства не шифруется.
 - Когда все устройства вышли, данные вскоре удаляются, а при активном подключении файлы убираются примерно через сутки. Это место для передачи, а не для долгого хранения, и постоянных ссылок здесь нет.
 
 ## Другие способы
@@ -3351,7 +3351,7 @@ Source: https://www.clipboardapp.org/ru/guide/onlajn-bufer-obmena-tekstom.html
 
 ### Как долго хранятся текст и файлы?
 
-Текст без блокировки хранится 10 минут. Файлы удаляются примерно через сутки даже при активном подключении, а когда все устройства вышли, данные вскоре удаляются.
+На вкладке «Та же сеть» текст хранится, пока там есть хотя бы одно устройство, а через 10 минут после выхода всех устройств текст и файлы удаляются. На вкладке «Все» текст хранится 10 минут, в комнате 1:1 хранится 1 день. Файлы хранятся не дольше 1 дня, поэтому скачивайте нужное сразу.
 
 ### Что делать, если телефон не в той же сети Wi-Fi?
 
@@ -3381,7 +3381,7 @@ Khi hai máy không chung mạng, bạn tạo một phòng. Chọn “**+ Phòng
 
 ## Ai có thể thấy nội dung của bạn
 - Tab “**Cùng mạng**” hiển thị cho những người dùng chung một địa chỉ IP công khai. Ở nhà, đó là thiết bị của bạn. Ở trường, công ty hay quán cà phê, đó có thể là tất cả mọi người trong mạng đó. Tab “**Mọi người**” là công khai.
-- Với nội dung riêng tư, hãy dùng phòng, hoặc bật “**Khóa bằng mật khẩu**” trước khi gửi: file và văn bản được mã hóa ngay trên trình duyệt của bạn, chỉ ai biết mật khẩu mới mở được. Văn bản không khóa được lưu dạng thường trong 10 phút. Tên thiết bị không được khóa.
+- Với nội dung riêng tư, hãy dùng phòng, hoặc bật “**Khóa bằng mật khẩu**” trước khi gửi: file và văn bản được mã hóa ngay trên trình duyệt của bạn, chỉ ai biết mật khẩu mới mở được. Văn bản không khóa được lưu dạng thường. Tên thiết bị không được khóa.
 - Khi mọi thiết bị đã thoát, dữ liệu sẽ sớm bị xóa, còn khi vẫn đang kết nối thì file được dọn sau tối đa khoảng 1 ngày. Đây là nơi để chuyển nội dung, không phải nơi lưu trữ lâu dài hay tạo liên kết cố định.
 
 ## So với các cách khác
@@ -3402,7 +3402,7 @@ Không. Dịch vụ miễn phí và mở trực tiếp trên trình duyệt. N�
 
 ### Văn bản và file được lưu bao lâu?
 
-Văn bản không khóa được lưu 10 phút. File được dọn sau tối đa khoảng 1 ngày kể cả khi vẫn đang kết nối, và khi mọi thiết bị đã thoát thì dữ liệu sớm bị xóa.
+Ở tab “Cùng mạng”, văn bản được giữ khi vẫn còn thiết bị trong đó, và văn bản cùng file bị xóa 10 phút sau khi mọi thiết bị rời đi. Ở tab “Mọi người”, văn bản được lưu 10 phút, còn trong phòng 1:1 là 1 ngày. File được lưu tối đa 1 ngày, nên hãy tải ngay thứ bạn cần.
 
 ### Điện thoại và máy tính không chung Wi-Fi thì làm sao?
 
@@ -3432,7 +3432,7 @@ Se os aparelhos estão em redes diferentes, crie uma sala. Toque em “**+ Nova 
 
 ## Quem pode ver o que você envia
 - A aba “**Mesma rede**” aparece para quem está atrás do mesmo IP público. Em casa, são os seus aparelhos. Na escola, na empresa ou em um café, pode ser todo mundo dessa rede. A aba “**Todos**” é pública.
-- Para algo pessoal, use uma sala ou ative “**Bloquear com senha**” antes de enviar: o arquivo ou texto é criptografado no seu navegador e só abre para quem souber a senha. Texto sem bloqueio fica guardado em texto simples por 10 minutos. O nome do aparelho não é bloqueado.
+- Para algo pessoal, use uma sala ou ative “**Bloquear com senha**” antes de enviar: o arquivo ou texto é criptografado no seu navegador e só abre para quem souber a senha. Texto sem bloqueio fica guardado em texto simples. O nome do aparelho não é bloqueado.
 - Quando todos os aparelhos saem, os dados são apagados logo depois, e com a conexão ativa os arquivos são limpos em cerca de 1 dia no máximo. É um lugar de passagem, não de guarda de longo prazo nem de link permanente.
 
 ## Comparado a outras formas
@@ -3453,7 +3453,7 @@ Na aba “Mesma rede”, quem está atrás do mesmo IP público pode ver: na esc
 
 ### Por quanto tempo o texto e os arquivos ficam guardados?
 
-O texto sem bloqueio fica 10 minutos. Os arquivos são limpos em cerca de 1 dia no máximo, mesmo com a conexão ativa, e quando todos os aparelhos saem os dados são apagados logo depois.
+Na aba “Mesma rede”, o texto fica guardado enquanto houver algum aparelho conectado, e texto e arquivos são apagados 10 minutos depois que todos os aparelhos saem. Em “Todos” o texto fica 10 minutos e numa sala 1:1, 1 dia. Os arquivos ficam no máximo 1 dia, então baixe logo o que precisar.
 
 [Abrir o Clipboard Share](https://www.clipboardapp.org/pt/)
 
@@ -3479,7 +3479,7 @@ Kalau kedua perangkat tidak berada di jaringan yang sama, buat sebuah ruang. Pil
 
 ## Siapa yang bisa melihat kirimanmu
 - Tab “**Jaringan yang sama**” bisa terlihat oleh orang di balik alamat IP publik yang sama. Di rumah itu perangkatmu sendiri, tetapi di sekolah, kantor, atau kafe bisa jadi semua orang di jaringan tersebut. Tab “**Semua orang**” bersifat publik.
-- Untuk yang pribadi, pakai ruang atau aktifkan “**Kunci dengan kata sandi**” sebelum mengirim: file dan teks dienkripsi di browser pengirim, dan hanya orang yang tahu kata sandinya yang bisa membukanya. Teks yang tidak dikunci disimpan sebagai teks biasa selama 10 menit. Nama perangkat tidak ikut terkunci.
+- Untuk yang pribadi, pakai ruang atau aktifkan “**Kunci dengan kata sandi**” sebelum mengirim: file dan teks dienkripsi di browser pengirim, dan hanya orang yang tahu kata sandinya yang bisa membukanya. Teks yang tidak dikunci disimpan sebagai teks biasa. Nama perangkat tidak ikut terkunci.
 - Setelah semua perangkat keluar, data tak lama kemudian dihapus, dan selama masih terhubung, file dibersihkan paling lama sekitar 1 hari. Ini tempat singgah, bukan penyimpanan jangka panjang atau tautan permanen.
 
 ## Dibanding cara lain
@@ -3500,7 +3500,7 @@ Di tab “Jaringan yang sama”, orang di balik IP publik yang sama bisa melihat
 
 ### Berapa lama file dan teks disimpan?
 
-Teks yang tidak dikunci disimpan 10 menit. File dibersihkan paling lama sekitar 1 hari walau masih terhubung, dan setelah semua perangkat keluar data tak lama kemudian dihapus.
+Di tab “Jaringan yang sama”, teks tetap ada selama masih ada perangkat di sana, lalu teks dan file dihapus 10 menit setelah semua perangkat keluar. Di tab “Semua orang” teks disimpan 10 menit, dan di ruang 1:1 selama 1 hari. File disimpan paling lama 1 hari, jadi segera unduh yang Anda perlukan.
 
 ### Bagaimana kalau HP dan laptop tidak di Wi-Fi yang sama?
 
@@ -3530,7 +3530,7 @@ Si los dispositivos están en redes distintas, crea una sala. Toca «**+ Sala nu
 
 ## Quién puede ver lo que envías
 - La pestaña «**Misma red**» puede verla quien esté detrás de la misma IP pública. En casa son tus dispositivos, pero en la escuela, la oficina o una cafetería puede ser todo el que esté en esa red. La pestaña «**Todos**» es pública.
-- Para algo personal, usa una sala o activa «**Bloquear con contraseña**» antes de enviar: el archivo o el texto se cifra en tu navegador y solo lo abre quien conozca la contraseña. El texto sin bloqueo se guarda en texto plano durante 10 minutos. El nombre del dispositivo no se bloquea.
+- Para algo personal, usa una sala o activa «**Bloquear con contraseña**» antes de enviar: el archivo o el texto se cifra en tu navegador y solo lo abre quien conozca la contraseña. El texto sin bloqueo se guarda en texto plano. El nombre del dispositivo no se bloquea.
 - Cuando todos los dispositivos salen, los datos se borran poco después, y con la conexión activa los archivos se limpian como máximo en aproximadamente 1 día. Es un lugar de paso, no un almacén a largo plazo ni de enlaces permanentes.
 
 ## Frente a otras opciones
@@ -3551,7 +3551,7 @@ En la pestaña «Misma red» lo ve quien esté detrás de la misma IP pública: 
 
 ### ¿Cuánto tiempo se guardan el texto y los archivos?
 
-El texto sin bloqueo se guarda 10 minutos. Los archivos se limpian como máximo en aproximadamente 1 día, incluso con la conexión activa, y cuando todos los dispositivos salen los datos se borran poco después.
+En la pestaña «Misma red», el texto se guarda mientras quede algún dispositivo, y el texto y los archivos se borran 10 minutos después de que salgan todos. En «Todos» el texto se guarda 10 minutos y en una sala 1:1, 1 día. Los archivos se guardan como máximo 1 día, así que descarga lo que necesites enseguida.
 
 [Abrir Clipboard Share](https://www.clipboardapp.org/es/)
 
