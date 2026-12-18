@@ -308,7 +308,7 @@
     "editTitle": "Upravte hned po odeslání",
     "edit1": "Otevřete nabídku ⋯ u souboru v místnosti a zvolte Upravit. Soubory Hangul a Office uložíte přepsáním originálu nebo do místnosti pod jiným názvem. Fotky a videa uložíte z nabídky Uložit jako nový soubor v místnosti, nebo je stáhnete; originál se nepřepisuje.",
     "edit2": "Soubory Hangul (hwp, hwpx) a Office (docx, xlsx, pptx, doc, xls, ppt, pdf) upravíte plně na počítači, v telefonu jde měnit jen text. Videa (mp4, mov, webm, m4v) upravíte jen na počítači. U videa lze převést formát, ořezat a změnit velikost.",
-    "edit3": "Fotky (jpg, png, webp) lze na počítači i telefonu komprimovat nebo převést pro menší velikost, zbavit polohy nebo rozmazat mozaikou. Dokument do PDF a OCR (kopírování textu z fotky) jen na počítači. Podpis funguje i v telefonu přes tlačítko pera vedle nástrojů pro odeslání.",
+    "edit3": "Fotky (jpg, png, webp) lze na počítači i telefonu komprimovat nebo převést pro menší velikost, zbavit polohy nebo rozmazat mozaikou. Dokument do PDF jen na počítači. OCR (kopírování textu z fotky) funguje i v telefonu, jen pomaleji než na počítači. Podpis funguje i v telefonu přes tlačítko pera vedle nástrojů pro odeslání.",
     "summaryTitle": "Přehledně",
     "summaryText": "Text: 1 den v 1:1 · v téže síti 10 min po odchodu všech · 10 min pro všechny",
     "summaryFiles": "Soubory se uchovají až 1 den (dříve se mohou smazat, jakmile odejdou všechna zařízení)",

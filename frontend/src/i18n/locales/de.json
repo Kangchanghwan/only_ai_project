@@ -308,7 +308,7 @@
     "editTitle": "Direkt nach dem Senden bearbeiten",
     "edit1": "Öffne das ⋯-Menü einer Datei im Raum und wähle Bearbeiten. Hangul- und Office-Dateien speicherst du durch Überschreiben des Originals oder unter neuem Namen im Raum. Fotos und Videos speicherst du über das Menü Speichern als neue Datei im Raum oder per Download; das Original wird nicht überschrieben.",
     "edit2": "Hangul- (hwp, hwpx) und Office-Dateien (docx, xlsx, pptx, doc, xls, ppt, pdf) lassen sich am PC vollständig bearbeiten; am Smartphone kannst du nur den Text ändern. Videos (mp4, mov, webm, m4v) lassen sich nur am PC bearbeiten. Dabei kannst du das Format umwandeln, schneiden und die Größe anpassen.",
-    "edit3": "Fotos (jpg, png, webp) kannst du am PC und am Handy komprimieren oder umwandeln, um Dateigröße zu sparen, von Standortdaten befreien oder verpixeln. Dokument als PDF und OCR (Text aus einem Foto kopieren) gibt es nur am PC. Unterschreiben geht auch am Handy über den Stiftknopf neben den Sendewerkzeugen.",
+    "edit3": "Fotos (jpg, png, webp) kannst du am PC und am Handy komprimieren oder umwandeln, um Dateigröße zu sparen, von Standortdaten befreien oder verpixeln. Dokument als PDF gibt es nur am PC. OCR (Text aus einem Foto kopieren) geht auch am Handy, nur langsamer als am PC. Unterschreiben geht auch am Handy über den Stiftknopf neben den Sendewerkzeugen.",
     "summaryTitle": "Auf einen Blick",
     "summaryText": "Text: 1 Tag in 1:1 · im selben Netzwerk bis 10 Min. nach Verlassen aller Geräte · 10 Min. bei „Alle“",
     "summaryFiles": "Dateien bleiben bis zu 1 Tag (ggf. kürzer, sobald alle Geräte den Raum verlassen haben)",

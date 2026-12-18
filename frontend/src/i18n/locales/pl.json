@@ -308,7 +308,7 @@
     "editTitle": "Edytuj zaraz po wysłaniu",
     "edit1": "Otwórz menu ⋯ pliku w pokoju i wybierz Edytuj. Pliki Hangul i Office zapisujesz, nadpisując oryginał albo zapisując w pokoju pod inną nazwą. Zdjęcia i filmy zapisujesz z menu Zapisz jako nowy plik w pokoju albo pobierasz; oryginał nie jest nadpisywany.",
     "edit2": "Pliki Hangul (hwp, hwpx) i Office (docx, xlsx, pptx, doc, xls, ppt, pdf) edytujesz w pełni na komputerze, a na telefonie możesz zmieniać tylko tekst. Wideo (mp4, mov, webm, m4v) edytujesz tylko na komputerze. W wideo możesz zmienić format, przyciąć i zmienić rozmiar.",
-    "edit3": "Zdjęcia (jpg, png, webp) możesz skompresować lub przekonwertować, by zajmowały mniej miejsca, pozbawić lokalizacji lub zamazać mozaiką na komputerze i telefonie. Dokument do PDF i OCR (kopiowanie tekstu ze zdjęcia) tylko na komputerze. Podpis działa też na telefonie przez przycisk pióra obok narzędzi wysyłania.",
+    "edit3": "Zdjęcia (jpg, png, webp) możesz skompresować lub przekonwertować, by zajmowały mniej miejsca, pozbawić lokalizacji lub zamazać mozaiką na komputerze i telefonie. Dokument do PDF tylko na komputerze. OCR (kopiowanie tekstu ze zdjęcia) działa też na telefonie, tylko wolniej niż na komputerze. Podpis działa też na telefonie przez przycisk pióra obok narzędzi wysyłania.",
     "summaryTitle": "W skrócie",
     "summaryText": "Tekst: 1 dzień w 1:1 · ta sama sieć do 10 min po wyjściu wszystkich · 10 min dla wszystkich",
     "summaryFiles": "Pliki są przechowywane do 1 dnia (mogą zniknąć wcześniej, gdy wszystkie urządzenia wyjdą)",

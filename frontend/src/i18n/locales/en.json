@@ -308,7 +308,7 @@
     "editTitle": "Edit right after sending",
     "edit1": "Open the ⋯ menu on a file in the room and choose Edit. Hangul and Office files are saved by overwriting the original or with 'Save to room as…'. Photos and videos are saved from 'Save ▾' with 'Upload to the room as a new file' or 'Download'; the original is not overwritten.",
     "edit2": "Hangul (hwp, hwpx) and Office files (docx, xlsx, pptx, doc, xls, ppt, pdf) can be fully edited on a PC; on a phone you can change the text only. Videos (mp4, mov, webm, m4v) can be edited on a PC only, with format conversion, trimming and resizing.",
-    "edit3": "Photos (jpg, png, webp) can be compressed or converted to cut file size, cleared of location info or mosaicked on both PC and phone. Document-to-PDF and OCR (copying text from a photo) are PC only.",
+    "edit3": "Photos (jpg, png, webp) can be compressed or converted to cut file size, cleared of location info or mosaicked on both PC and phone. Document-to-PDF is PC only. OCR (copying text from a photo) also works on a phone, just more slowly than on a PC.",
     "summaryTitle": "At a glance",
     "summaryText": "Text kept: 1 day in 1:1 · until 10 min after all devices leave on the same network · 10 min in Everyone",
     "summaryFiles": "Files kept up to 1 day (may be deleted sooner once every device leaves)",

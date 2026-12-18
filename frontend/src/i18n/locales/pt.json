@@ -308,7 +308,7 @@
     "editTitle": "Edite logo depois de enviar",
     "edit1": "Abra o menu ⋯ de um arquivo na sala e escolha Editar. Arquivos Hangul e Office são salvos sobrescrevendo o original ou na sala com outro nome. Fotos e vídeos são salvos pelo menu Salvar, enviando como novo arquivo para a sala, ou baixados; o original não é sobrescrito.",
     "edit2": "Arquivos Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) podem ser editados por completo no PC; no celular só dá para alterar o texto. Vídeos (mp4, mov, webm, m4v) só podem ser editados no PC. Nos vídeos dá para converter o formato, cortar e redimensionar.",
-    "edit3": "Fotos (jpg, png, webp) podem ser comprimidas ou convertidas para ocupar menos espaço, ficar sem localização ou ganhar mosaico no PC e no celular. Documento em PDF e OCR (copiar texto de uma foto) só no PC. A assinatura também funciona no celular, pelo botão de caneta ao lado das ferramentas de envio.",
+    "edit3": "Fotos (jpg, png, webp) podem ser comprimidas ou convertidas para ocupar menos espaço, ficar sem localização ou ganhar mosaico no PC e no celular. Documento em PDF só no PC. O OCR (copiar texto de uma foto) também funciona no celular, só que mais devagar que no PC. A assinatura também funciona no celular, pelo botão de caneta ao lado das ferramentas de envio.",
     "summaryTitle": "Resumo",
     "summaryText": "Texto: 1 dia em 1:1 · mesma rede até 10 min após todos saírem · 10 min em Todos",
     "summaryFiles": "Arquivos ficam até 1 dia (podem ser apagados antes se todos os dispositivos saírem)",

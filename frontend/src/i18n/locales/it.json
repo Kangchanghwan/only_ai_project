@@ -308,7 +308,7 @@
     "editTitle": "Modifica subito dopo l'invio",
     "edit1": "Apri il menu ⋯ di un file nella stanza e scegli Modifica. I file Hangul e Office si salvano sovrascrivendo l'originale o nella stanza con un altro nome. Foto e video si salvano dal menu Salva, caricandoli nella stanza come nuovo file, oppure si scaricano; l'originale non viene sovrascritto.",
     "edit2": "I file Hangul (hwp, hwpx) e Office (docx, xlsx, pptx, doc, xls, ppt, pdf) si modificano completamente da PC; da telefono puoi cambiare solo il testo. I video (mp4, mov, webm, m4v) si modificano solo da PC. Per i video puoi convertire il formato, tagliare e ridimensionare.",
-    "edit3": "Le foto (jpg, png, webp) si possono comprimere o convertire per ridurne il peso, ripulire dalla posizione o pixelare sia da PC sia da telefono. Documento in PDF e OCR (copiare il testo da una foto) solo da PC. La firma funziona anche da telefono con il pulsante penna accanto agli strumenti di invio.",
+    "edit3": "Le foto (jpg, png, webp) si possono comprimere o convertire per ridurne il peso, ripulire dalla posizione o pixelare sia da PC sia da telefono. Documento in PDF solo da PC. L'OCR (copiare il testo da una foto) funziona anche da telefono, ma più lentamente che da PC. La firma funziona anche da telefono con il pulsante penna accanto agli strumenti di invio.",
     "summaryTitle": "In breve",
     "summaryText": "Testo: 1 giorno in 1:1 · stessa rete fino a 10 min dopo l'uscita di tutti · 10 min in Tutti",
     "summaryFiles": "I file restano fino a 1 giorno (anche meno se tutti i dispositivi escono dalla stanza)",

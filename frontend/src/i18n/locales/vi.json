@@ -308,7 +308,7 @@
     "editTitle": "Sửa ngay sau khi gửi",
     "edit1": "Mở menu ⋯ của tệp trong phòng và chọn Sửa. Tệp Hangul và Office được lưu bằng cách ghi đè bản gốc hoặc lưu vào phòng với tên khác. Ảnh và video được lưu từ menu Lưu thành tệp mới trong phòng, hoặc tải xuống; bản gốc không bị ghi đè.",
     "edit2": "Tệp Hangul (hwp, hwpx) và Office (docx, xlsx, pptx, doc, xls, ppt, pdf) sửa đầy đủ được trên PC, còn trên điện thoại bạn chỉ sửa được chữ. Video (mp4, mov, webm, m4v) chỉ sửa được trên PC. Với video, bạn có thể đổi định dạng, cắt và đổi kích thước.",
-    "edit3": "Ảnh (jpg, png, webp) có thể nén hoặc chuyển đổi để nhẹ hơn, xóa thông tin vị trí hoặc làm mosaic trên cả PC và điện thoại. Chuyển tài liệu sang PDF và OCR (sao chép chữ từ ảnh) chỉ có trên PC. Chữ ký cũng dùng được trên điện thoại bằng nút bút cạnh công cụ gửi.",
+    "edit3": "Ảnh (jpg, png, webp) có thể nén hoặc chuyển đổi để nhẹ hơn, xóa thông tin vị trí hoặc làm mosaic trên cả PC và điện thoại. Chuyển tài liệu sang PDF chỉ có trên PC. OCR (sao chép chữ từ ảnh) cũng dùng được trên điện thoại, chỉ chậm hơn trên PC. Chữ ký cũng dùng được trên điện thoại bằng nút bút cạnh công cụ gửi.",
     "summaryTitle": "Tóm tắt nhanh",
     "summaryText": "Văn bản: 1 ngày ở 1:1 · cùng mạng đến 10 phút sau khi mọi người rời đi · 10 phút cho mọi người",
     "summaryFiles": "Tệp được giữ tối đa 1 ngày (có thể bị xóa sớm hơn khi mọi thiết bị đã rời)",

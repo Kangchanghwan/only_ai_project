@@ -308,7 +308,7 @@
     "editTitle": "Modifier juste après l'envoi",
     "edit1": "Ouvrez le menu ⋯ d'un fichier de la salle et choisissez Modifier. Les fichiers Hangul et Office s'enregistrent en écrasant l'original ou dans la salle sous un autre nom. Les photos et vidéos s'enregistrent depuis le menu Enregistrer, en nouveau fichier dans la salle, ou se téléchargent ; l'original n'est pas écrasé.",
     "edit2": "Les fichiers Hangul (hwp, hwpx) et Office (docx, xlsx, pptx, doc, xls, ppt, pdf) se modifient entièrement sur PC ; sur téléphone, vous ne pouvez changer que le texte. Les vidéos (mp4, mov, webm, m4v) ne se modifient que sur PC. Pour les vidéos : conversion de format, découpe et redimensionnement.",
-    "edit3": "Les photos (jpg, png, webp) peuvent être compressées ou converties pour alléger le fichier, privées de leur géolocalisation ou floutées en mosaïque sur PC comme sur téléphone. Document en PDF et OCR (copier le texte d'une photo) : PC uniquement. La signature marche aussi sur téléphone avec le bouton stylo près des outils d'envoi.",
+    "edit3": "Les photos (jpg, png, webp) peuvent être compressées ou converties pour alléger le fichier, privées de leur géolocalisation ou floutées en mosaïque sur PC comme sur téléphone. Document en PDF : PC uniquement. L'OCR (copier le texte d'une photo) marche aussi sur téléphone, mais plus lentement que sur PC. La signature marche aussi sur téléphone avec le bouton stylo près des outils d'envoi.",
     "summaryTitle": "En un coup d’œil",
     "summaryText": "Texte : 1 jour en 1:1 · même réseau jusqu'à 10 min après le départ de tous · 10 min pour Tout le monde",
     "summaryFiles": "Fichiers conservés jusqu’à 1 jour (parfois moins si tous les appareils quittent la salle)",
