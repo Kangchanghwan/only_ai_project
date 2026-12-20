@@ -8,6 +8,14 @@
 
 Socket.IO 기반 실시간 공유 서버와 Vue 3 프론트엔드로 구성된 모노레포입니다. 파일은 Cloudflare R2에 저장되고, 서버는 방 상태와 중계만 맡습니다.
 
+## In English
+
+Clipboard Share is a free online clipboard. Open https://www.clipboardapp.org on your phone and your PC on the same Wi-Fi and they find each other in the browser, with no sign-up and nothing to install. Paste text or a screenshot, or choose files (up to 5GB each), and they appear on the other device right away. If the devices are on different networks, open a private room and invite the other device by QR code, link or picture code. Items are deleted automatically, so it is for handing things over now, not for long-term storage.
+
+English page: https://www.clipboardapp.org/en/ · How to use: https://www.clipboardapp.org/en/how-to-use.html
+
+Built with a Vue 3 frontend and a Socket.IO relay server; files are stored in Cloudflare R2. The rest of this README is in Korean.
+
 ## For AI agents and LLMs
 
 - Site summary for LLMs: https://www.clipboardapp.org/llms.txt , full guide text: https://www.clipboardapp.org/llms-full.txt
