@@ -79,3 +79,12 @@ date,group,query,engine,impressions,clicks,position,serp_rank,url
 2026-12-14,C,폰 컴퓨터 파일 옮기기 앱 없이,google,0,0,,,GSC 12-05~12-11 google gl=kr 10위 밖
 2026-12-14,D,share files on same wifi,google,0,0,,,GSC 12-05~12-11
 2026-12-14,D,file share phone to pc without app,google,0,0,,,GSC 12-05~12-11
+2026-12-21,A,online clipboard file share,google,10,0,7.6,,GSC 12-12~12-18
+2026-12-21,A,clipboard file transfer,google,3,0,6.7,,GSC 12-12~12-18
+2026-12-21,A,online clipboard file transfer,google,17,0,5.4,,GSC 12-12~12-18
+2026-12-21,B,online clipboard,google,42425,80,7.8,,GSC 12-12~12-18
+2026-12-21,C,같은 와이파이 파일 공유,google,4,0,8.3,6,https://www.clipboardapp.org/guide/same-wifi-file-share.html GSC 12-12~12-18
+2026-12-21,C,폰 pc 파일 공유,google,0,0,,,GSC 12-12~12-18
+2026-12-21,C,폰 컴퓨터 파일 옮기기 앱 없이,google,0,0,,,GSC 12-12~12-18
+2026-12-21,D,share files on same wifi,google,0,0,,,GSC 12-12~12-18
+2026-12-21,D,file share phone to pc without app,google,0,0,,,GSC 12-12~12-18
