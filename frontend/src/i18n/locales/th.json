@@ -173,7 +173,13 @@
     "saved": "บันทึกแล้ว",
     "iosSaveHint": "แตะ \"ดาวน์โหลด\" ในพรอมต์ของ Safari",
     "saveAgainConfirm": "คุณเพิ่งบันทึกสิ่งนี้ ดาวน์โหลดอีกครั้ง?",
-    "newFeature": "ใหม่"
+    "newFeature": "ใหม่",
+    "convertPdf": "แปลงเป็น PDF",
+    "convertingPdf": "กำลังแปลงเป็น PDF",
+    "convertDone": "แปลงเป็น PDF แล้ว: {name}",
+    "convertFail": "แปลงเป็น PDF ไม่สำเร็จ",
+    "convertFailPhone": "การแปลง PDF ไม่เสร็จ ลองใช้บนคอมพิวเตอร์",
+    "convertBusy": "โปรดรอให้การแปลง PDF อื่นเสร็จก่อน"
   },
   "text": {
     "share": "แบ่งปันข้อความ",

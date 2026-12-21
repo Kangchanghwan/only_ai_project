@@ -173,7 +173,13 @@
     "saved": "Kaydedildi",
     "iosSaveHint": "Safari penceresinde 'İndir'e dokunun",
     "saveAgainConfirm": "Az önce kaydedildi. Tekrar indirilsin mi?",
-    "newFeature": "Yeni"
+    "newFeature": "Yeni",
+    "convertPdf": "PDF'ye dönüştür",
+    "convertingPdf": "PDF'ye dönüştürülüyor",
+    "convertDone": "PDF'ye dönüştürüldü: {name}",
+    "convertFail": "PDF'ye dönüştürülemedi",
+    "convertFailPhone": "PDF dönüştürme tamamlanmadı. Bilgisayarda deneyin.",
+    "convertBusy": "Diğer PDF dönüştürme bitene kadar bekleyin"
   },
   "text": {
     "share": "Metin Paylaş",

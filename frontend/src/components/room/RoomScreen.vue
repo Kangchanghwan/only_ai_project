@@ -13,7 +13,7 @@ import RoomScreenView from './RoomScreenView.vue'
 const {
   activeRoomId, fileManager, groupRooms, handleCancelQueuedText, handleClearAllTexts, handleClearStorage,
   handleCopyImage, handleCopySelectedToClipboard, handleCopyText, handleDeleteFile, handleDeleteSelected,
-  handleDownloadFile, handleDownloadParallel, handleEditFile, handleLeaveRooms, handleLoadMore,
+  handleDownloadFile, handleDownloadParallel, handleEditFile, handleConvertPdf, handleLeaveRooms, handleLoadMore,
   handlePasteContent, handlePrivateLeave, handleRemoveText, handleRenameRoom, handleRerollIdentity,
   handleScanResult, handleSendTextAsFile, handleShareText, handleUnlockText, handleUploadFiles,
   initialTextsLoading, isConnecting, notification, onSelectScope, pairFlow, prefillText, privateRooms,
@@ -73,6 +73,7 @@ watchEffect(() => {
     @select-scope="onSelectScope"
     @download-file="handleDownloadFile"
     @edit-file="handleEditFile"
+    @convert-pdf="handleConvertPdf"
     @download-parallel="handleDownloadParallel"
     @copy-selected-to-clipboard="handleCopySelectedToClipboard"
     @delete-file="handleDeleteFile"

@@ -173,7 +173,13 @@
     "saved": "Salvat",
     "iosSaveHint": "Atinge „Descarcă” în fereastra Safari",
     "saveAgainConfirm": "Tocmai ai salvat fișierul. Îl descarci din nou?",
-    "newFeature": "New"
+    "newFeature": "New",
+    "convertPdf": "Convertește în PDF",
+    "convertingPdf": "Se convertește în PDF",
+    "convertDone": "Convertit în PDF: {name}",
+    "convertFail": "Nu s-a putut converti în PDF",
+    "convertFailPhone": "Conversia în PDF nu s-a terminat. Încearcă pe un PC.",
+    "convertBusy": "Așteaptă să se termine cealaltă conversie în PDF"
   },
   "text": {
     "share": "Partajează text",

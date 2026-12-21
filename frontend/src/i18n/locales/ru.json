@@ -173,7 +173,13 @@
     "saved": "Сохранено",
     "iosSaveHint": "Нажмите «Загрузить» в окне Safari",
     "saveAgainConfirm": "Файл только что сохранён. Скачать ещё раз?",
-    "newFeature": "Новое"
+    "newFeature": "Новое",
+    "convertPdf": "Преобразовать в PDF",
+    "convertingPdf": "Преобразование в PDF",
+    "convertDone": "Преобразовано в PDF: {name}",
+    "convertFail": "Не удалось преобразовать в PDF",
+    "convertFailPhone": "Преобразование в PDF не завершилось. Попробуйте на компьютере.",
+    "convertBusy": "Дождитесь окончания другого преобразования в PDF"
   },
   "text": {
     "share": "Поделиться текстом",

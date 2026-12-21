@@ -173,7 +173,13 @@
     "saved": "Uloženo",
     "iosSaveHint": "Klepněte v okně Safari na „Stáhnout“",
     "saveAgainConfirm": "Právě uloženo. Stáhnout znovu?",
-    "newFeature": "New"
+    "newFeature": "New",
+    "convertPdf": "Převést na PDF",
+    "convertingPdf": "Převádí se na PDF",
+    "convertDone": "Převedeno na PDF: {name}",
+    "convertFail": "Převod na PDF se nepodařil",
+    "convertFailPhone": "Převod na PDF nebyl dokončen. Zkuste to na počítači.",
+    "convertBusy": "Počkejte, až skončí jiný převod na PDF"
   },
   "text": {
     "share": "Sdílet text",

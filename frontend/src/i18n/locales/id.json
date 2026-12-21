@@ -173,7 +173,13 @@
     "saved": "Tersimpan",
     "iosSaveHint": "Ketuk 'Unduh' di jendela Safari",
     "saveAgainConfirm": "Baru saja disimpan. Unduh lagi?",
-    "newFeature": "Baru"
+    "newFeature": "Baru",
+    "convertPdf": "Ubah ke PDF",
+    "convertingPdf": "Mengubah ke PDF",
+    "convertDone": "Diubah ke PDF: {name}",
+    "convertFail": "Gagal mengubah ke PDF",
+    "convertFailPhone": "Konversi PDF belum selesai. Coba di PC.",
+    "convertBusy": "Tunggu konversi PDF lain selesai"
   },
   "text": {
     "share": "Bagikan Teks",

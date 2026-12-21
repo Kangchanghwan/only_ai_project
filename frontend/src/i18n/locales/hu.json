@@ -173,7 +173,13 @@
     "saved": "Mentve",
     "iosSaveHint": "Koppints a Safari ablakában a „Letöltés” gombra",
     "saveAgainConfirm": "Épp most mentetted. Letöltöd újra?",
-    "newFeature": "New"
+    "newFeature": "New",
+    "convertPdf": "Átalakítás PDF-fé",
+    "convertingPdf": "Átalakítás PDF-fé folyamatban",
+    "convertDone": "PDF-fé alakítva: {name}",
+    "convertFail": "Nem sikerült PDF-fé alakítani",
+    "convertFailPhone": "A PDF-átalakítás nem fejeződött be. Próbálja számítógépen.",
+    "convertBusy": "Várja meg a másik PDF-átalakítás végét"
   },
   "text": {
     "share": "Szöveg megosztása",

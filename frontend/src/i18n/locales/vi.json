@@ -173,7 +173,13 @@
     "saved": "Đã lưu",
     "iosSaveHint": "Chạm 'Tải xuống' trong cửa sổ Safari",
     "saveAgainConfirm": "Bạn vừa lưu xong. Tải lại lần nữa?",
-    "newFeature": "Mới"
+    "newFeature": "Mới",
+    "convertPdf": "Chuyển sang PDF",
+    "convertingPdf": "Đang chuyển sang PDF",
+    "convertDone": "Đã chuyển sang PDF: {name}",
+    "convertFail": "Không thể chuyển sang PDF",
+    "convertFailPhone": "Chuyển PDF chưa hoàn tất. Hãy thử trên máy tính.",
+    "convertBusy": "Hãy đợi lần chuyển PDF khác xong"
   },
   "text": {
     "share": "Chia sẻ văn bản",

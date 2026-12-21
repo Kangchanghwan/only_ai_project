@@ -173,7 +173,13 @@
     "saved": "저장됨",
     "iosSaveHint": "Safari 창에서 '다운로드'를 눌러 주세요",
     "saveAgainConfirm": "방금 받았어요. 한 번 더 받을까요?",
-    "newFeature": "새 기능"
+    "newFeature": "새 기능",
+    "convertPdf": "PDF로 변환",
+    "convertingPdf": "PDF 변환 중",
+    "convertDone": "PDF로 변환했어요: {name}",
+    "convertFail": "PDF로 변환하지 못했어요",
+    "convertFailPhone": "PDF 변환이 끝나지 않았어요. PC에서 시도해 보세요.",
+    "convertBusy": "다른 PDF 변환이 끝난 뒤에 해 주세요"
   },
   "text": {
     "share": "텍스트 공유",

@@ -12,6 +12,7 @@ import SenderLabel from '../devices/SenderLabel.vue'
 import FileTypeIcon from '../icons/FileTypeIcon.vue'
 import { trackEvent } from '../../utils/analytics'
 import { canEditOn, mediaBadgeFor } from '../../utils/editTarget'
+import { canConvertToPdf } from '../../utils/convertPdf'
 import { isPhone } from '../../utils/isPhone'
 import { trackStoreFallback } from '../../utils/storeFallback'
 import { useScopeAccent } from '../../composables/ui/useScopeAccent'
@@ -36,7 +37,7 @@ const props = defineProps({
   selectMode: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['copy-image', 'toggle-selection', 'download-file', 'delete-file', 'edit-file', 'long-press'])
+const emit = defineEmits(['copy-image', 'toggle-selection', 'download-file', 'delete-file', 'edit-file', 'convert-pdf', 'long-press'])
 
 const {
   bg: accentBg,
@@ -180,6 +181,12 @@ const showNewBadge = computed(() => canEdit.value && mediaBadgeFor(props.file.na
 const editLabel = computed(() => (String(locale?.value ?? '').startsWith('ko') ? '수정' : 'Edit'))
 function handleSheetEdit() {
   emit('edit-file', props.file, 'menu')
+  closeActionsSheet()
+}
+
+const canConvert = computed(() => canConvertToPdf(props.file.name))
+function handleSheetConvert() {
+  emit('convert-pdf', props.file)
   closeActionsSheet()
 }
 
@@ -356,6 +363,15 @@ const qrModalShown = useShownOnce(() => isQRModalOpen.value) // 처음 열 때 Q
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span class="text-sm font-medium">{{ editLabel }}</span>
               <span v-if="showNewBadge" class="ml-1 px-1.5 text-[10px] font-extrabold bg-ink text-on-ink" data-testid="edit-new-badge">{{ t('file.newFeature') }}</span>
+            </button>
+            <button
+              v-if="canConvert"
+              class="sheet-convert-pdf w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"
+              data-testid="sheet-convert-pdf"
+              @click="handleSheetConvert"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 15h6"/></svg>
+              <span class="text-sm font-medium">{{ t('file.convertPdf') }}</span>
             </button>
             <button
               class="sheet-download w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"

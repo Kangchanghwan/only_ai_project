@@ -173,7 +173,13 @@
     "saved": "Opgeslagen",
     "iosSaveHint": "Tik in het Safari-venster op 'Download'",
     "saveAgainConfirm": "Net opgeslagen. Opnieuw downloaden?",
-    "newFeature": "New"
+    "newFeature": "New",
+    "convertPdf": "Omzetten naar PDF",
+    "convertingPdf": "Omzetten naar PDF bezig",
+    "convertDone": "Omgezet naar PDF: {name}",
+    "convertFail": "Omzetten naar PDF mislukt",
+    "convertFailPhone": "De PDF-omzetting is niet voltooid. Probeer het op een pc.",
+    "convertBusy": "Wacht tot de andere PDF-omzetting klaar is"
   },
   "text": {
     "share": "Tekst delen",

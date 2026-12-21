@@ -173,7 +173,13 @@
     "saved": "Guardado",
     "iosSaveHint": "Toca «Descargar» en la ventana de Safari",
     "saveAgainConfirm": "Acabas de guardarlo. ¿Descargar de nuevo?",
-    "newFeature": "Nuevo"
+    "newFeature": "Nuevo",
+    "convertPdf": "Convertir a PDF",
+    "convertingPdf": "Convirtiendo a PDF",
+    "convertDone": "Convertido a PDF: {name}",
+    "convertFail": "No se pudo convertir a PDF",
+    "convertFailPhone": "La conversión a PDF no terminó. Inténtalo en un PC.",
+    "convertBusy": "Espera a que termine la otra conversión a PDF"
   },
   "text": {
     "share": "Compartir Texto",
