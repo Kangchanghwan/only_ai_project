@@ -3361,6 +3361,66 @@ Source: https://www.clipboardapp.org/ru/guide/onlajn-bufer-obmena-tekstom.html
 
 ---
 
+Source: https://www.clipboardapp.org/ru/guide/peredat-tekst-s-telefona-na-kompyuter.html
+
+# Как передать текст с телефона на компьютер онлайн, без почты и мессенджера
+
+По состоянию на декабрь 2026 года передать текст с телефона на компьютер через Clipboard Share можно за пять коротких шагов: открыть сайт на обоих устройствах, скопировать текст на телефоне, нажать «**Вставить**» и забрать его на компьютере кнопкой «**Копировать**». Это бесплатно, регистрация и установка не нужны.
+
+Адрес, номер заказа, ссылка или длинное сообщение остались на телефоне, а работать нужно на компьютере. Можно отправить письмо самому себе, написать в мессенджер, в который придётся входить и на ПК, или перепечатывать вручную и надеяться, что ни один символ не потеряется. Онлайн буфер обмена проще: текст появляется на втором устройстве отдельной записью, и остаётся только скопировать её. Общая идея такого сервиса описана в руководстве [«Буфер обмена онлайн»](https://www.clipboardapp.org/ru/guide/onlajn-bufer-obmena-tekstom.html), а здесь разобран именно текст.
+
+## Как передать текст с телефона на ПК
+- Подключите телефон и компьютер к одной сети Wi-Fi. Компьютер по кабелю тоже подойдёт, если он подключён к тому же роутеру.
+- Откройте [https://www.clipboardapp.org/ru/](https://www.clipboardapp.org/ru/) в браузере на телефоне и на компьютере. Устройства из одной сети находят друг друга сами на вкладке «**Та же сеть**». Ни кода, ни PIN вводить не нужно.
+- Выделите нужный текст на телефоне и скопируйте его, как обычно. Ссылки, коды и целые абзацы подойдут.
+- На странице нажмите кнопку «**Вставить**» и разрешите доступ к буферу обмена, когда браузер спросит. Можно удержать поле ввода и выбрать «**Вставить**». Если текст набираете сами, отправьте его кнопкой «**Отправить**».
+- На компьютере нажмите «**Копировать**» рядом с текстом и вставьте его в нужное место через Ctrl+V (⌘+V на Mac).
+
+## Наоборот: с компьютера на телефон
+
+Скопируйте текст на компьютере и нажмите Ctrl+V (⌘+V на Mac) в любом месте страницы: он сразу уйдёт на другие устройства. Если текст набран в поле на странице, отправьте его кнопкой «**Поделиться**» или сочетанием Ctrl+Enter (⌘+Enter на Mac). На телефоне нажмите «**Копировать**» рядом с текстом и вставьте его в любое приложение. Скриншоты и картинки передаются тем же способом, подробности есть в [руководстве про скриншоты](https://www.clipboardapp.org/ru/guide/onlajn-bufer-obmena-tekstom.html).
+
+## Телефон на мобильном интернете, компьютер на Wi-Fi
+
+Если устройства в разных сетях, общей вкладки «Та же сеть» не будет, но можно создать комнату. Нажмите рядом с вкладками «**+ Новая комната**», затем «**Создать новую комнату**» и пригласите второе устройство по QR-коду, картинкам или ссылке. QR-код приглашения действует 10 минут. Текст и файлы в комнате шифруются автоматически.
+
+## Очень длинный текст
+
+Текст больше 96KB не сохраняется: его получают только устройства, открытые в этот момент. Если он нужен надолго или второе устройство подключится позже, сохраните его в файл .txt и отправьте кнопкой «**Выбрать файлы**»: файлы хранятся до 1 дня. Как передавать файлы целиком, описано в руководстве [про передачу файлов по Wi-Fi](https://www.clipboardapp.org/ru/guide/peredat-fajl-s-telefona-na-kompyuter-po-wi-fi.html).
+
+## Что полезно знать
+- Фоновой синхронизации нет: браузер читает буфер обмена только в тот момент, когда вы нажимаете «**Вставить**». Сайт не следит за всем, что вы копируете.
+- Коды подтверждения быстро устаревают, поэтому откройте страницу на компьютере заранее, до того как запросите код.
+- Вкладка «**Та же сеть**» открыта для людей за тем же публичным IP-адресом. Дома это ваши устройства, а в школе, офисе или кафе вся эта сеть. Вкладка «**Все**» публичная. Пароли и личное лучше отправлять через комнату или включить «**Защитить паролем**»: без этого текст хранится в открытом виде.
+- Текст хранится недолго: на вкладке «Та же сеть» он удаляется через 10 минут после выхода всех устройств, на вкладке «Все» через 10 минут, в комнате 1:1 через 1 день. Это место для передачи, а не для долгого хранения.
+- Сайт можно установить как приложение: на Android и ПК (Chrome, Edge) для этого есть значок установки в адресной строке, на iPhone в Safari нужно нажать «Поделиться» и выбрать «На экран «Домой»». Установленное приложение можно выбрать в кнопке «Поделиться» других приложений.
+
+## Вопросы и ответы
+
+### Можно ли передать текст с iPhone на Windows и с Android на Mac?
+
+Да. Любая пара устройств с современным браузером работает одинаково, аккаунты Apple или Microsoft для этого не нужны.
+
+### Нужна ли регистрация или установка?
+
+Нет. Сервис бесплатный и открывается в браузере. При желании его можно поставить как веб-приложение, а для Windows он есть в Microsoft Store.
+
+### Есть ли ограничение на длину текста?
+
+Текст больше 96KB не сохраняется и доходит только до устройств, открытых прямо сейчас. Чтобы он хранился сутки, отправьте его файлом .txt.
+
+### Как долго хранится текст?
+
+На вкладке «Та же сеть» текст хранится, пока там есть хотя бы одно устройство, а через 10 минут после выхода всех устройств текст и файлы удаляются. На вкладке «Все» текст хранится 10 минут, в комнате 1:1 хранится 1 день. Файлы хранятся не дольше 1 дня, поэтому скачивайте нужное сразу.
+
+### Что делать, если телефон на мобильном интернете, а не в той же сети Wi-Fi?
+
+Создайте комнату: «+ Новая комната», затем «Создать новую комнату», и пригласите устройство по QR-коду, ссылке или картинкам.
+
+[Открыть Clipboard Share](https://www.clipboardapp.org/ru/)
+
+---
+
 Source: https://www.clipboardapp.org/vi/guide/clipboard-online-dien-thoai-may-tinh.html
 
 # Clipboard online: chuyển văn bản, ảnh và file giữa điện thoại và máy tính
@@ -3552,6 +3612,65 @@ En la pestaña «Misma red» lo ve quien esté detrás de la misma IP pública: 
 ### ¿Cuánto tiempo se guardan el texto y los archivos?
 
 En la pestaña «Misma red», el texto se guarda mientras quede algún dispositivo, y el texto y los archivos se borran 10 minutos después de que salgan todos. En «Todos» el texto se guarda 10 minutos y en una sala 1:1, 1 día. Los archivos se guardan como máximo 1 día, así que descarga lo que necesites enseguida.
+
+[Abrir Clipboard Share](https://www.clipboardapp.org/es/)
+
+---
+
+Source: https://www.clipboardapp.org/es/guide/pasar-archivos-del-celular-a-la-pc-sin-cable.html
+
+# Pasar archivos del celular a la PC sin cable
+
+En diciembre de 2026, pasar archivos del celular (móvil) a la PC sin cable con Clipboard Share lleva 4 pasos: abres la misma página en los dos dispositivos, eliges los archivos en el celular y los descargas en la PC. Es gratis, no pide cuenta ni instalación y funciona directamente en el navegador.
+
+Sirve para fotos, videos, PDF y cualquier otro archivo. Cada archivo puede pesar hasta 5GB y llega tal cual, sin comprimir. Si lo que quieres pasar es solo un texto o una captura, la guía del [portapapeles online](https://www.clipboardapp.org/es/guide/portapapeles-online.html) explica ese caso.
+
+## Paso a paso
+- Conecta el celular y la PC a la misma red Wi-Fi.
+- Abre [https://www.clipboardapp.org/es/](https://www.clipboardapp.org/es/) en el navegador de ambos. Los dispositivos de la misma red se encuentran solos en la pestaña «**Misma red**», sin escribir código ni PIN.
+- En el celular, toca «**Elegir archivos**» y elige lo que quieras pasar. Para fotos, elígelas de tu galería. Puedes marcar varios archivos a la vez.
+- En la PC, toca «**Recibir**» junto a cada archivo para descargarlo. Si son varios, márcalos y toca «**Descargar**» para obtener un solo ZIP (los de más de 200MB se descargan por separado).
+
+## Al revés: de la PC al celular
+
+En la PC, arrastra los archivos a la página o pega con Ctrl+V (⌘+V en Mac). En el celular aparecen en la lista y los guardas con «**Recibir**». En un iPhone, mantén pulsado el archivo para guardarlo en Fotos.
+
+## Si el celular usa datos móviles y la PC usa Wi-Fi
+
+Los dispositivos solo se encuentran solos cuando están en la misma red. Si están en redes distintas, crea una sala: toca «**+ Sala nueva**» junto a las pestañas, luego «**Crear una sala nueva**», e invita al celular con un código QR, un enlace o un código de imágenes. Una sala solo la ven los dispositivos que entran en ella, y sus archivos y su texto se cifran automáticamente en los dispositivos.
+
+## Si usas Chrome o Edge en la PC: guardado automático
+
+En Chrome o Edge en la PC puedes activar «**Autoguardado**» en la barra inferior: lo que llegue se guarda en la carpeta que elijas, sin pulsar «**Recibir**» cada vez. Funciona mientras la pestaña siga abierta, solo con archivos, y no en la pestaña «**Todos**» ni en el celular.
+
+## Quién puede ver lo que envías
+- La pestaña «**Misma red**» puede verla quien esté detrás de la misma IP pública. En casa son tus dispositivos, pero en la escuela, la oficina o una cafetería puede ser todo el que esté en esa red. La pestaña «**Todos**» es pública.
+- Para documentos personales, usa una sala o activa «**Bloquear con contraseña**» antes de enviar: el archivo se bloquea en tu navegador y solo lo abre quien conozca la contraseña. El nombre del dispositivo no se bloquea.
+- Los archivos se guardan como máximo 1 día y se borran antes si salen todos los dispositivos. Es un lugar de paso, no un almacén a largo plazo.
+
+## Frente al cable y otras opciones
+
+El cable va bien cuando tienes que copiar miles de fotos o copias de decenas de GB, pero hay que tenerlo a mano. Un mensajero suele comprimir las fotos, y una nube pide iniciar sesión en los dos lados. Aquí abres la misma página en los dos dispositivos, sin cuenta, y el archivo llega como lo subiste. A cambio, no sirve como copia de seguridad: descarga lo que necesites al momento.
+
+Puedes instalar la página como aplicación web, y en Windows hay una versión en Microsoft Store.
+
+## Preguntas frecuentes
+
+### ¿Se reduce la calidad de las fotos y los videos?
+
+No. Los archivos se envían tal cual, sin comprimir, así que una foto o un video se descarga con el mismo tamaño y la misma calidad con que se subió. Eso incluye las fotos HEIC del iPhone: siguen siendo HEIC, y si Windows no las abre puedes cambiar en el iPhone Ajustes, Cámara, Formatos, «Más compatible» para las próximas fotos.
+
+### ¿De qué tamaño pueden ser los archivos?
+
+Cada archivo puede pesar hasta 5GB, con un máximo de 10GB por espacio. Si se corta la conexión durante una subida de más de 100MB, elige el mismo archivo otra vez y continúa donde se quedó.
+
+### ¿Cuánto tiempo se guardan los archivos?
+
+En la pestaña «Misma red», el texto y los archivos se borran 10 minutos después de que salgan todos los dispositivos. En una sala 1:1 el texto se guarda 1 día. Los archivos se guardan como máximo 1 día, así que descarga lo que necesites enseguida.
+
+### ¿Necesito instalar algo en el celular o en la PC?
+
+No. No hay cuenta ni aplicación: basta un navegador actual, en iPhone, Android, Windows, Mac, iPad o Chromebook. Si quieres, puedes instalarlo como aplicación web, y en Windows hay una versión en Microsoft Store.
 
 [Abrir Clipboard Share](https://www.clipboardapp.org/es/)
 
