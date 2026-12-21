@@ -11,6 +11,7 @@ import TextShareBox from '../items/TextShareBox.vue'
 import RoomAvatars from './RoomAvatars.vue'
 import DevicesSheet from '../mobile/DevicesSheet.vue'
 import { onRoomConnected } from '../../utils/activationMetrics'
+import { useEmptyStateMetrics } from '../../composables/room/useEmptyStateMetrics'
 import TransferProgress from '../items/TransferProgress.vue'
 import { SENDER_CONTEXT_KEY } from '../../utils/senderContext'
 import LandingContent from '../../layouts/LandingContent.vue'
@@ -38,7 +39,7 @@ import { readListHint, saveListHint, readDeviceHint } from '../../utils/layoutHi
 import { isGroupRoomId } from '../../utils/groupRoom'
 import MobileShell from '../mobile/MobileShell.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const roomView = useRoomViewStore().view
 // 연결·기기·방·1:1 상태는 props 대신 저장소(stores/roomView.js)에서 읽는다 (RoomScreen 컨테이너가 채운다)
@@ -307,6 +308,17 @@ function toggleRoomMenu(e) {
   roomMenuOpen.value = !roomMenuOpen.value
 }
 const narrow = useMediaQuery(NARROW_QUERY)
+// 빈 화면 측정: PC는 같은 네트워크 초대 패널(showIpPanel), 휴대폰은 공유 탭의 초대 카드(MobileShell이 알려 줌)
+// 내가 명단에 들어온 뒤(혼자인 게 확실할 때)만 센다. 예전 기기 카드(ConnectionCard)와 같은 기준
+const mobileInviteCardShown = ref(false)
+const ipAlone = computed(() => props.scope === 'ip' && ipRoomDevices.value.length > 0 && ipOthers.value.length === 0)
+useEmptyStateMetrics({
+  shown: () => ipAlone.value && (narrow.value ? mobileInviteCardShown.value : showIpPanel.value),
+  alone: () => ipAlone.value,
+  ipOthers: () => ipOthers.value.length,
+  isIp: () => props.scope === 'ip',
+  locale: () => locale.value
+})
 const mobileScopeKind = computed(() => (isPrivateScope(props.scope) ? 'private' : props.scope === 'global' ? 'global' : 'ip'))
 const mobileRoomLabel = computed(() => {
   if (currentRoom.value) return roomDisplayName(privateRooms.value, currentRoom.value.roomId, t('group.unnamed'), peerLabel) || t('group.unnamed')
@@ -378,6 +390,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
     :other-room-id="isGroupRoom ? currentRoom?.roomId : ''"
     @invite-qr="mobileInviteQr"
     @invite-share="mobileInviteShare"
+    @invite-card="mobileInviteCardShown = $event"
     @scan-result="$emit('scan-result', $event)"
    
     @create="$emit('group-create')"
