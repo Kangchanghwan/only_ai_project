@@ -14,6 +14,15 @@ defineProps({
     type: Boolean,
     default: false
   },
+  /** PDF로 변환: 변환 중(진행률 없음) → 올리는 중(진행률) 2단으로 보여 준다 */
+  convert: {
+    type: Boolean,
+    default: false
+  },
+  convertDone: {
+    type: Boolean,
+    default: false
+  },
   encPercent: {
     type: Number,
     default: 0
@@ -41,6 +50,7 @@ defineProps({
       <span class="status-indicator">
         <template v-if="status === 'completed'">✓</template>
         <template v-else-if="status === 'failed'">✗</template>
+        <template v-else-if="convert && !convertDone"></template>
         <template v-else>{{ percent }}%</template>
       </span>
       <button
@@ -52,7 +62,16 @@ defineProps({
         @click="emit('cancel')"
       ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-    <div v-if="locked && status === 'uploading'" class="progress-bar locked-bar" data-testid="locked-progress">
+    <div v-if="convert && status === 'uploading'" class="progress-bar locked-bar" data-testid="convert-progress">
+      <div class="convert-half">
+        <div v-if="!convertDone" class="convert-busy"></div>
+        <div v-else class="progress-fill lock-enc" style="width: 100%"></div>
+      </div>
+      <div class="convert-half">
+        <div class="progress-fill lock-up" :style="{ width: (convertDone ? percent : 0) + '%' }"></div>
+      </div>
+    </div>
+    <div v-else-if="locked && status === 'uploading'" class="progress-bar locked-bar" data-testid="locked-progress">
       <div class="progress-fill lock-enc" :style="{ width: encPercent / 2 + '%' }"></div>
       <div class="progress-fill lock-up" :style="{ width: percent / 2 + '%' }"></div>
     </div>
@@ -63,7 +82,11 @@ defineProps({
         :style="{ width: percent + '%' }"
       ></div>
     </div>
-    <div v-if="locked && status === 'uploading'" class="lock-steps">
+    <div v-if="convert && status === 'uploading'" class="lock-steps" data-testid="convert-steps">
+      <span :class="convertDone ? 'done' : 'on'">{{ t('file.convertingPdf') }}</span>
+      <span :class="convertDone ? (percent >= 100 ? 'done' : 'on') : ''">{{ t('lock.progress.uploading') }}{{ convertDone ? ` ${percent}%` : '' }}</span>
+    </div>
+    <div v-else-if="locked && status === 'uploading'" class="lock-steps">
       <span :class="encPercent >= 100 ? 'done' : 'on'">{{ t('lock.progress.encrypting') }} {{ encPercent }}%</span>
       <span :class="percent >= 100 ? 'done' : (encPercent > 0 ? 'on' : '')">{{ t('lock.progress.uploading') }} {{ percent }}%</span>
     </div>
@@ -160,6 +183,27 @@ defineProps({
 .progress-fill.lock-up {
   background: color-mix(in srgb, var(--color-ink) 45%, transparent);
   transition: width 0.12s linear;
+}
+.convert-half {
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.convert-busy {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 40%;
+  background: var(--color-ink);
+  animation: convert-slide 1.1s ease-in-out infinite;
+}
+@keyframes convert-slide {
+  from { left: -40%; }
+  to { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .convert-busy { animation: none; left: 0; width: 100%; opacity: 0.5; }
 }
 .lock-steps {
   display: flex;

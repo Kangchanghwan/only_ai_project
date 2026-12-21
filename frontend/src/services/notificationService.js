@@ -24,9 +24,12 @@ class NotificationService {
    * @param {string} uploadId - 업로드 고유 ID
    * @param {string} fileName - 파일명
    */
-  addUpload(uploadId, fileName, { cancellable = false } = {}) {
+  addUpload(uploadId, fileName, { cancellable = false, convert = false } = {}) {
     this.uploads.value.set(uploadId, {
       fileName,
+      // PDF로 변환: 변환 중 → 올리는 중 두 단계를 한 카드에 보여 준다
+      convert,
+      convertDone: false,
       percent: 0,
       status: 'uploading',
       error: null,
@@ -50,6 +53,7 @@ class NotificationService {
         upload.locked = true
         upload.encPercent = extra.encPercent ?? 0
       }
+      if (extra?.convertDone) upload.convertDone = true
       this.uploads.value = new Map(this.uploads.value)
     }
   }

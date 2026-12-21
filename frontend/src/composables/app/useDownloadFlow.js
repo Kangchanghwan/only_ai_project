@@ -46,11 +46,11 @@ export function useDownloadFlow(ctx) {
     }
   }
 
-  function makeEditHooks(createEditRoomHooks) {
+  function makeEditHooks(createEditRoomHooks, uploadExtra = {}) {
     return createEditRoomHooks({
       lockState: ctx.lockState,
       files: () => ctx.fileManager.files.value,
-      upload: (f, scope, lock) => ctx.uploadFiles([f], scope, lock, { via: 'edit' }), // 수정 저장은 file_upload 에 via:'edit' 를 붙여 일반 업로드와 구분한다
+      upload: (f, scope, lock) => ctx.uploadFiles([f], scope, lock, { via: 'edit', ...uploadExtra }), // 수정 저장은 file_upload 에 via:'edit' 를 붙여 일반 업로드와 구분한다
       remove: async (f) => { await ctx.fileManager.deleteFile(f.roomId, f.name); ctx.publishFileDeleted(f) },
       isPrivate: (scope) => isPrivateScope(scope),
       shareText: (text, scope) => ctx.handleAddText(text, scope),
@@ -64,12 +64,14 @@ export function useDownloadFlow(ctx) {
     converting = true
     const id = crypto.randomUUID()
     const phone = isPhone()
-    const label = (n) => `${t('file.convertingPdf')} · ${n}`
-    ctx.notification.addUpload(id, label(file.locked ? (ctx.lockState.nameFor(file.roomId, file.name) || '') : file.name))
+    // 카드 하나에 "변환 중 → 올리는 중 N%" 두 단계를 보여 준다 (업로드 카드를 따로 만들지 않는다)
+    ctx.notification.addUpload(id, file.locked ? (ctx.lockState.nameFor(file.roomId, file.name) || '') : file.name, { convert: true })
     try {
       const { createEditRoomHooks } = await import('../../services/editRoom.js')
       const { convertToPdf } = await import('../../services/convertClient.js')
-      const hooks = makeEditHooks(createEditRoomHooks)
+      const hooks = makeEditHooks(createEditRoomHooks, {
+        progressSink: (percent) => ctx.notification.updateUpload(id, percent, { convertDone: true }),
+      })
       const got = await hooks.getBytes(file)
       const kind = convertKindOf(got.name)
       if (!kind) throw new Error('UNSUPPORTED')
@@ -81,6 +83,7 @@ export function useDownloadFlow(ctx) {
       })
       const taken = ctx.fileManager.files.value.filter((f) => f.roomId === file.roomId).map((f) => (f.locked ? ctx.lockState.nameFor(f.roomId, f.name) : f.name) || '')
       const pdfName = pdfNameFor(got.name, taken)
+      ctx.notification.updateUpload(id, 0, { convertDone: true })
       const r = await hooks.saveAs(file, new File([out.bytes], pdfName, { type: 'application/pdf' }), ctx.roomManager.scopeForRoom(file.roomId))
       if (!r || !r.ok) throw new Error(r && r.code === 'LOCK' ? 'LOCK' : 'UPLOAD')
       trackEvent('convert_pdf', { result: 'ok', room: editRoomKind(ctx.roomManager.scopeForRoom(file.roomId)) })

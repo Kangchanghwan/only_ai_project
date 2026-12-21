@@ -10,6 +10,16 @@ import { openFileInNewTab } from '../../utils/openFile'
 import { createUploadProgress } from '../../utils/uploadProgress'
 import { t } from '../../i18n/translate'
 
+/** 카드 없이 진행률만 넘기는 진행 어댑터 (실패 안내는 호출한 쪽이 한다) */
+function sinkProgress(sink) {
+  const noop = () => {}
+  return {
+    queue: noop, start: noop, cancelled: noop, complete: noop,
+    progress: (file, percent) => sink(percent),
+    fail: (file, error) => console.error('[upload] 실패:', file?.name, error?.code || error?.name, error?.message),
+  }
+}
+
 export function useUploadFlow(ctx) {
   // ========================================
   // 파일 및 클립보드 핸들러
@@ -80,7 +90,8 @@ export function useUploadFlow(ctx) {
 
     // 배치 presign 1회 + 제한 병렬 업로드. 성공한 파일은 useFileManager가 목록에 바로 반영한다.
     // 진행 카드는 실제 전송이 시작된 파일에만 만든다 (거절/사전 실패 파일은 토스트만).
-    const progress = createUploadProgress(ctx.notification)
+    // progressSink: PDF 변환처럼 호출한 쪽이 자기 카드에 업로드 진행률을 이어 그릴 때는 카드를 새로 만들지 않는다
+    const progress = extra.progressSink ? sinkProgress(extra.progressSink) : createUploadProgress(ctx.notification)
 
     // 이 범위에 비밀번호 잠금이 켜져 있으면 이 기기에서 잠근 뒤 올린다 (확인창에서 방금 켠 경우 포함)
     // 1:1 방은 항상 방 키로 잠금 업로드한다. 일반(공개) 업로드 경로는 절대 쓰지 않는다

@@ -51,6 +51,8 @@ const cancellableCount = computed(() => {
         :cancellable="!!upload.cancellable"
         :locked="!!upload.locked"
         :enc-percent="upload.encPercent || 0"
+        :convert="!!upload.convert"
+        :convert-done="!!upload.convertDone"
         @cancel="emit('cancel-upload', id)"
       />
     </div>
