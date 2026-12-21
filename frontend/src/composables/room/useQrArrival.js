@@ -1,6 +1,7 @@
 /**
  * QR을 찍고 들어온 쪽(휴대폰): 같은 네트워크인지 판정하고, 다른 네트워크면 QR 증명을 붙인 기존 연결 요청을 저절로 보낸다.
- * - 판정: 내 소켓이 들어 있는 첫 같은 네트워크 목록에 QR의 PC(소켓 ID 또는 이름표 키)가 있으면 같은 네트워크. 아무것도 하지 않는다.
+ * - 판정: 내 소켓이 들어 있는 첫 같은 네트워크 목록에 QR의 PC(소켓 ID 또는 이름표 키)가 있으면 같은 네트워크.
+ *   이때 이번 방문만 같은 네트워크 탭을 연다(저장된 탭이 전체여도 PC와 같은 화면을 보게).
  * - 방 탭 QR(꼬리표 r): 내가 가진 방 중 꼬리표가 맞는 방이 있으면 네트워크와 상관없이 그 방을 연다 (가장 먼저 본다).
  * - 다른 네트워크: 이미 같은 방이면 그 방으로 이동, 아니면 PC를 '다른 네트워크 기기' 맨 위에 두고 연결 요청.
  * - 이미 같은 방이어서 내가 방을 열 때는 notifyRoomOpen으로 PC에도 그 방을 열라고 알린다 (PC가 같은 네트워크 탭에 남지 않게).
@@ -33,7 +34,7 @@ export function resultOfReason(reason) {
  *   getPairStates?: () => object, getSessions?: () => object[],
  *   getRoomIds?: () => Promise<string[]>|string[],
  *   invite: (device: object, opts: object) => Promise<{ok: boolean, sessionId?: string, code?: string}>,
- *   openRoom?: (roomId: string) => void,
+ *   openRoom?: (roomId: string) => void, openSameNetwork?: () => void,
  *   notifyRoomOpen?: (roomId: string, toSocketId: string) => void,
  *   notify?: { showError: Function }, t?: Function, track?: Function,
  *   session?: () => Storage|null, setTimer?: Function, clearTimer?: Function
@@ -41,7 +42,7 @@ export function resultOfReason(reason) {
  */
 export function useQrArrival({
   getIpDevices, getGlobalDevices, getMySocketId, getMyKey = () => null,
-  getPairStates = () => ({}), getSessions = () => [], getRoomIds = () => [], invite, openRoom = () => {},
+  getPairStates = () => ({}), getSessions = () => [], getRoomIds = () => [], invite, openRoom = () => {}, openSameNetwork = () => {},
   notifyRoomOpen = () => {},
   notify = { showError: () => {} }, t = (k) => k, track = () => {},
   session = () => { try { return window.sessionStorage } catch { return null } },
@@ -132,7 +133,11 @@ export function useQrArrival({
         return
       }
     }
-    if ((getIpDevices() || []).some(matches)) { finish('same_network'); return }
+    if ((getIpDevices() || []).some(matches)) {
+      try { openSameNetwork() } catch { /* 탭 전환 실패 무시 */ }
+      finish('same_network')
+      return
+    }
 
     const global = getGlobalDevices() || []
     const found = global.find((d) => d?.socketId === link.s) || (link.k ? global.find((d) => presenceKey(d) === link.k) : null)

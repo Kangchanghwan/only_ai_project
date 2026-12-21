@@ -36,6 +36,8 @@ export function useRoomRouting(ctx) {
     },
     invite: (device, opts) => ctx.pairFlow.invite(device, opts),
     openRoom: (roomId) => ctx.shareScope.setScope(scopeForPrivateRoom(roomId)),
+    // 같은 네트워크 QR: 저장값은 두고 이번 방문만 같은 네트워크 탭
+    openSameNetwork: () => ctx.shareScope.setScope('ip', { remember: false }),
     notifyRoomOpen,
     notify: ctx.notification,
     t,

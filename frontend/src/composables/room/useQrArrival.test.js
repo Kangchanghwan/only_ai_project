@@ -11,17 +11,18 @@ function setup(over = {}) {
   const track = vi.fn()
   const invite = vi.fn(async () => ({ ok: true, sessionId: 'S1' }))
   const openRoom = vi.fn()
+  const openSameNetwork = vi.fn()
   const notifyRoomOpen = vi.fn()
   const notify = { showError: vi.fn(), showSuccess: vi.fn() }
   let timerFn = null
   const q = useQrArrival({
     getIpDevices: () => state.ip, getGlobalDevices: () => state.global, getMySocketId: () => state.me,
     getPairStates: () => state.states, getSessions: () => state.sessions,
-    invite, openRoom, notifyRoomOpen, notify, t: (k) => k, track,
+    invite, openRoom, openSameNetwork, notifyRoomOpen, notify, t: (k) => k, track,
     setTimer: (fn) => { timerFn = fn; return 1 }, clearTimer: () => { timerFn = null },
     ...over,
   })
-  return { q, state, track, invite, openRoom, notifyRoomOpen, notify, fireTimeout: () => timerFn?.() }
+  return { q, state, track, invite, openRoom, openSameNetwork, notifyRoomOpen, notify, fireTimeout: () => timerFn?.() }
 }
 const flush = () => new Promise((r) => setTimeout(r, 0))
 
@@ -72,6 +73,17 @@ describe('useQrArrival', () => {
     s.q.update(); await flush()
     expect(s.invite).not.toHaveBeenCalled()
     expect(s.track).toHaveBeenCalledWith('qr_code_fallback', { result: 'same_network' })
+    expect(s.openSameNetwork).toHaveBeenCalledTimes(1)
+    expect(s.openRoom).not.toHaveBeenCalled()
+  })
+
+  it('다른 네트워크면 같은 네트워크 탭으로 바꾸지 않는다', async () => {
+    const s = setup()
+    s.q.start(link)
+    s.state.ip = [ME]; s.state.global = [ME, PC]
+    s.q.update()
+    await vi.waitFor(() => expect(s.invite).toHaveBeenCalledTimes(1))
+    expect(s.openSameNetwork).not.toHaveBeenCalled()
   })
 
   it('내 소켓이 든 목록이 오기 전에는 판정하지 않는다', async () => {
