@@ -57,7 +57,7 @@ const props = defineProps({
   otherMore: { type: Number, default: 0 },
   otherRoomId: { type: String, default: '' }
 })
-const emit = defineEmits(['select', 'invite-qr', 'invite-share', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content'])
+const emit = defineEmits(['select', 'invite-qr', 'invite-share', 'create', 'enter-code', 'reroll', 'share-text', 'upload-files', 'paste-content', 'invite-card'])
 
 const tab = ref('share')
 const inviteEnabled = computed(() => props.inviteMode === 'ip' || props.inviteMode === 'group')
@@ -67,6 +67,8 @@ const showInviteChip = computed(() => inviteEnabled.value && alone.value)
 const emptyLayout = computed(() => props.showEmpty || props.emptyPending)
 // 첫 방문 로딩 중에도 '혼자' 가정으로 초대 카드를 그린다(정적 첫 화면 #mobile-boot 와 같은 모양). 명단이 와서 다른 기기가 있으면 사라진다
 const showInviteCard = computed(() => showInviteChip.value && !props.expectOthers && emptyLayout.value && props.inviteMode !== 'group')
+// 초대 카드가 공유 탭에 실제로 보이는지 부모에 알린다 (빈 화면 측정 empty_state_view용, 화면 변화 없음)
+watch(() => showInviteCard.value && tab.value === 'share', (v) => emit('invite-card', v), { immediate: true })
 const otherNetworkTotal = computed(() => props.otherNetwork.length + props.otherMore)
 // 하단 내비 배지: 공유 탭 = 지금 보는 방의 새 항목, 방 탭 = 다른 방의 새 항목이나 대기 중인 요청
 // 새 항목 수는 저장소(stores/unread.js)가 단일 원천이다

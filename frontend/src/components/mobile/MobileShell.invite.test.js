@@ -175,3 +175,17 @@ describe('탭 전환 페이드는 첫 마운트에 없다 (LCP)', () => {
     w.unmount()
   })
 })
+
+describe('모바일 초대 카드 표시 알림 (empty_state_view 측정용)', () => {
+  it('혼자 + 항목 0개면 invite-card(true), 다른 기기가 있으면 false', () => {
+    const a = mk({ inviteMode: 'ip', showEmpty: true })
+    expect(a.emitted('invite-card').at(-1)).toEqual([true])
+    a.unmount()
+    const b = mk({ inviteMode: 'ip', showEmpty: true, others: [dev(1)] })
+    expect(b.emitted('invite-card').at(-1)).toEqual([false])
+    b.unmount()
+    const c = mk({ inviteMode: 'ip', showEmpty: false })
+    expect(c.emitted('invite-card').at(-1)).toEqual([false])
+    c.unmount()
+  })
+})

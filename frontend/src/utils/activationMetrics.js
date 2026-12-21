@@ -158,7 +158,7 @@ export function createActivationMetrics(overrides = {}) {
 
 const singleton = createActivationMetrics()
 export const {
-  onRoomConnected, checkReturn
+  onEmptyStateView, markAlone, onIpConnected, onRoomConnected, checkReturn
 } = singleton
 export const initActivationMetrics = () => {
   if (typeof window === 'undefined') return
