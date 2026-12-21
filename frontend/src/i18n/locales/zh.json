@@ -173,7 +173,13 @@
     "saved": "已保存",
     "iosSaveHint": "请在 Safari 弹窗中点按“下载”",
     "saveAgainConfirm": "刚刚已保存。要再下载一次吗?",
-    "newFeature": "新"
+    "newFeature": "新",
+    "convertPdf": "转换为 PDF",
+    "convertingPdf": "正在转换为 PDF",
+    "convertDone": "已转换为 PDF：{name}",
+    "convertFail": "无法转换为 PDF",
+    "convertFailPhone": "PDF 转换未完成。请在电脑上试试。",
+    "convertBusy": "请等其他 PDF 转换完成后再试"
   },
   "text": {
     "share": "分享文本",

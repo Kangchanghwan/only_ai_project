@@ -68,6 +68,7 @@ const emit = defineEmits([
   'copy-image',
   'download-file',
   'edit-file',
+  'convert-pdf',
   'download-parallel',
   'copy-selected-to-clipboard',
   'delete-file',
@@ -319,6 +320,7 @@ onUnmounted(() => {
                 @toggle-selection="(_f, ev) => toggleFileSelection(fi.file, ev)"
                 @delete-file="$emit('delete-file', fi.file)"
                 @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
+                @convert-pdf="() => $emit('convert-pdf', fi.file)"
               />
               <FileCard
                 v-else
@@ -331,6 +333,7 @@ onUnmounted(() => {
                 @toggle-selection="(_f, ev) => toggleFileSelection(fi.file, ev)"
                 @download-file="$emit('download-file', fi.file)"
                 @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
+                @convert-pdf="() => $emit('convert-pdf', fi.file)"
                 @delete-file="$emit('delete-file', fi.file)"
               />
             </template>
@@ -346,6 +349,7 @@ onUnmounted(() => {
             @toggle-selection="(_f, ev) => toggleFileSelection(item.file, ev)"
             @delete-file="$emit('delete-file', item.file)"
             @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
+            @convert-pdf="() => $emit('convert-pdf', item.file)"
           />
           <FileCard
             v-else
@@ -358,6 +362,7 @@ onUnmounted(() => {
             @toggle-selection="(_f, ev) => toggleFileSelection(item.file, ev)"
             @download-file="$emit('download-file', item.file)"
             @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
+            @convert-pdf="() => $emit('convert-pdf', item.file)"
             @delete-file="$emit('delete-file', item.file)"
           />
         </template>

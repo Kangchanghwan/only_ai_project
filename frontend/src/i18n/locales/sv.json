@@ -173,7 +173,13 @@
     "saved": "Sparad",
     "iosSaveHint": "Tryck på ”Hämta” i Safari-rutan",
     "saveAgainConfirm": "Nyss sparad. Hämta igen?",
-    "newFeature": "New"
+    "newFeature": "New",
+    "convertPdf": "Konvertera till PDF",
+    "convertingPdf": "Konverterar till PDF",
+    "convertDone": "Konverterad till PDF: {name}",
+    "convertFail": "Kunde inte konvertera till PDF",
+    "convertFailPhone": "PDF-konverteringen blev inte klar. Försök på en dator.",
+    "convertBusy": "Vänta tills den andra PDF-konverteringen är klar"
   },
   "text": {
     "share": "Dela text",

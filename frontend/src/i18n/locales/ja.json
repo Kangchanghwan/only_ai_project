@@ -173,7 +173,13 @@
     "saved": "保存しました",
     "iosSaveHint": "Safariの表示で「ダウンロード」を押してください",
     "saveAgainConfirm": "さきほど保存しました。もう一度ダウンロードしますか?",
-    "newFeature": "新機能"
+    "newFeature": "新機能",
+    "convertPdf": "PDFに変換",
+    "convertingPdf": "PDFに変換中",
+    "convertDone": "PDFに変換しました: {name}",
+    "convertFail": "PDFに変換できませんでした",
+    "convertFailPhone": "PDF変換が完了しませんでした。PCで試してください。",
+    "convertBusy": "別のPDF変換が終わるまでお待ちください"
   },
   "text": {
     "share": "テキストを共有",

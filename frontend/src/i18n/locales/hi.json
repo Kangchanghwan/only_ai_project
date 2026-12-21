@@ -173,7 +173,13 @@
     "saved": "सहेजा गया",
     "iosSaveHint": "सफ़ारी प्रॉम्प्ट में 'डाउनलोड' पर टैप करें",
     "saveAgainConfirm": "आपने अभी इसे सहेजा है. फिर से डाउनलोड करें?",
-    "newFeature": "नया"
+    "newFeature": "नया",
+    "convertPdf": "PDF में बदलें",
+    "convertingPdf": "PDF में बदला जा रहा है",
+    "convertDone": "PDF में बदल दिया: {name}",
+    "convertFail": "PDF में नहीं बदल सका",
+    "convertFailPhone": "PDF बदलना पूरा नहीं हुआ। पीसी पर आज़माएँ।",
+    "convertBusy": "दूसरे PDF बदलाव के पूरा होने तक रुकें"
   },
   "text": {
     "share": "पाठ साझा करें",

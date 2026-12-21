@@ -7,7 +7,9 @@ import { isGroupRoomId } from '../../utils/groupRoom'
 import { withVia } from '../../utils/folderMetrics'
 import { trackEvent } from '../../utils/analytics'
 import { reportError } from '../../utils/userErrors.js'
-import { t } from '../../i18n/translate'
+import { t, currentLocale } from '../../i18n/translate'
+import { isPhone } from '../../utils/isPhone'
+import { convertKindOf, pdfNameFor } from '../../utils/convertPdf'
 
 export function useDownloadFlow(ctx) {
   // ========================================
@@ -53,6 +55,47 @@ export function useDownloadFlow(ctx) {
       isPrivate: (scope) => isPrivateScope(scope),
       shareText: (text, scope) => ctx.handleAddText(text, scope),
     })
+  }
+
+  // PDF로 변환: 숨은 편집기로 변환해 방에 새 파일로 올린다 (원본은 그대로, 수정본 저장과 같은 saveAs 경로). 한 번에 한 파일
+  let converting = false
+  async function handleConvertPdf(file) {
+    if (converting) { ctx.notification.showInfo?.(t('file.convertBusy')); return }
+    converting = true
+    const id = crypto.randomUUID()
+    const phone = isPhone()
+    const label = (n) => `${t('file.convertingPdf')} · ${n}`
+    ctx.notification.addUpload(id, label(file.locked ? (ctx.lockState.nameFor(file.roomId, file.name) || '') : file.name))
+    try {
+      const { createEditRoomHooks } = await import('../../services/editRoom.js')
+      const { convertToPdf } = await import('../../services/convertClient.js')
+      const hooks = makeEditHooks(createEditRoomHooks)
+      const got = await hooks.getBytes(file)
+      const kind = convertKindOf(got.name)
+      if (!kind) throw new Error('UNSUPPORTED')
+      if (got.bytes.byteLength > hooks.maxBytes) throw new Error('TOO_LARGE')
+      const out = await convertToPdf({
+        name: got.name, bytes: got.bytes, kind, phone,
+        locale: currentLocale(), theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+        timeouts: phone ? { ready: 90000, open: 90000, export: 90000 } : {},
+      })
+      const taken = ctx.fileManager.files.value.filter((f) => f.roomId === file.roomId).map((f) => (f.locked ? ctx.lockState.nameFor(f.roomId, f.name) : f.name) || '')
+      const pdfName = pdfNameFor(got.name, taken)
+      const r = await hooks.saveAs(file, new File([out.bytes], pdfName, { type: 'application/pdf' }), ctx.roomManager.scopeForRoom(file.roomId))
+      if (!r || !r.ok) throw new Error(r && r.code === 'LOCK' ? 'LOCK' : 'UPLOAD')
+      trackEvent('convert_pdf', { result: 'ok', room: editRoomKind(ctx.roomManager.scopeForRoom(file.roomId)) })
+      ctx.notification.completeUpload(id)
+      setTimeout(() => ctx.notification.removeUpload(id), 1500)
+      ctx.notification.showSuccess(t('file.convertDone', { name: r.name || pdfName }))
+    } catch (e) {
+      const msg = phone && !['LOCK', 'UPLOAD', 'TOO_LARGE'].includes(e?.message) ? t('file.convertFailPhone') : t('file.convertFail')
+      trackEvent('convert_pdf', { result: 'fail', code: String(e?.code || e?.message || 'FAILED').slice(0, 20) })
+      ctx.notification.failUpload(id, msg)
+      setTimeout(() => ctx.notification.removeUpload(id), 5000)
+      ctx.notification.showError(msg)
+    } finally {
+      converting = false
+    }
   }
 
   async function handleDownloadFile(file) {
@@ -145,6 +188,7 @@ export function useDownloadFlow(ctx) {
     editSheet,
     onSelectScope,
     handleEditFile,
+    handleConvertPdf,
     handleDownloadFile,
     multiDownload,
     handleDownloadParallel,

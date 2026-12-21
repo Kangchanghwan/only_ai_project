@@ -173,7 +173,13 @@
     "saved": "Збережено",
     "iosSaveHint": "Натисніть «Завантажити» у вікні Safari",
     "saveAgainConfirm": "Щойно збережено. Завантажити ще раз?",
-    "newFeature": "Нове"
+    "newFeature": "Нове",
+    "convertPdf": "Перетворити на PDF",
+    "convertingPdf": "Перетворення на PDF",
+    "convertDone": "Перетворено на PDF: {name}",
+    "convertFail": "Не вдалося перетворити на PDF",
+    "convertFailPhone": "Перетворення на PDF не завершилося. Спробуйте на комп'ютері.",
+    "convertBusy": "Зачекайте, поки завершиться інше перетворення на PDF"
   },
   "text": {
     "share": "Поділитися текстом",

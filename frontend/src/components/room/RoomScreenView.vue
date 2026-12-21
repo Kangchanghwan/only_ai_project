@@ -89,6 +89,7 @@ const emit = defineEmits([
   'upload-files',
   'download-file',
   'edit-file',
+  'convert-pdf',
   'download-parallel',
   'copy-selected-to-clipboard',
   'delete-file',
@@ -412,6 +413,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
         @copy-image="$emit('copy-image', $event)"
         @download-file="$emit('download-file', $event)"
         @edit-file="(f, how) => $emit('edit-file', f, how)"
+        @convert-pdf="(f) => $emit('convert-pdf', f)"
         @download-parallel="$emit('download-parallel', $event)"
         @copy-selected-to-clipboard="$emit('copy-selected-to-clipboard', $event)"
         @delete-file="$emit('delete-file', $event)"
@@ -577,6 +579,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
                 @copy-image="$emit('copy-image', $event)"
                 @download-file="$emit('download-file', $event)"
                 @edit-file="(f, how) => $emit('edit-file', f, how)"
+                @convert-pdf="(f) => $emit('convert-pdf', f)"
                 @download-parallel="$emit('download-parallel', $event)"
                 @copy-selected-to-clipboard="$emit('copy-selected-to-clipboard', $event)"
                 @delete-file="$emit('delete-file', $event)"

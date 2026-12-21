@@ -173,7 +173,13 @@
     "saved": "ذخیره شد",
     "iosSaveHint": "در پنجرهٔ Safari روی «دانلود» بزنید",
     "saveAgainConfirm": "همین الان ذخیره شد. دوباره دانلود شود؟",
-    "newFeature": "جدید"
+    "newFeature": "جدید",
+    "convertPdf": "تبدیل به PDF",
+    "convertingPdf": "در حال تبدیل به PDF",
+    "convertDone": "به PDF تبدیل شد: {name}",
+    "convertFail": "تبدیل به PDF انجام نشد",
+    "convertFailPhone": "تبدیل PDF تمام نشد. روی رایانه امتحان کنید.",
+    "convertBusy": "تا پایان تبدیل PDF دیگر صبر کنید"
   },
   "text": {
     "share": "اشتراک‌گذاری متن",
