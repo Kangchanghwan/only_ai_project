@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import logger from '../utils/logger';
+import { maskUrl } from '../utils/logRedact';
 
 /** 운영에서 성공(2xx/3xx) + 빠른 요청 중 로그로 남기는 비율. env REQUEST_LOG_SAMPLE_RATE(0~1)로 조정 */
 const getSampleRate = (): number => {
@@ -22,7 +23,7 @@ export const requestLogger = (req: Request, res: Response, next: NextFunction): 
   // 요청 시작 로그 (운영에서는 샘플링에 걸린 요청만)
   const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
 
-  if (!quiet) logger.info(`[REQ] ${req.method} ${req.originalUrl} - IP: ${clientIp}`);
+  if (!quiet) logger.info(`[REQ] ${req.method} ${maskUrl(req.originalUrl)} - IP: ${clientIp}`);
 
   // 응답 완료 시 로그
   res.on('finish', () => {
@@ -30,7 +31,7 @@ export const requestLogger = (req: Request, res: Response, next: NextFunction): 
     const statusCode = res.statusCode;
 
     // 상태 코드에 따라 로그 레벨 결정
-    const logMessage = `[RES] ${req.method} ${req.originalUrl} - ${statusCode} - ${duration}ms`;
+    const logMessage = `[RES] ${req.method} ${maskUrl(req.originalUrl)} - ${statusCode} - ${duration}ms`;
 
     if (statusCode >= 500) {
       logger.error(logMessage);
@@ -44,7 +45,7 @@ export const requestLogger = (req: Request, res: Response, next: NextFunction): 
   // 응답 에러 시 로그
   res.on('error', (error) => {
     const duration = Date.now() - startTime;
-    logger.error(`[RES] ${req.method} ${req.originalUrl} - ERROR - ${duration}ms`, error);
+    logger.error(`[RES] ${req.method} ${maskUrl(req.originalUrl)} - ERROR - ${duration}ms`, error);
   });
 
   next();

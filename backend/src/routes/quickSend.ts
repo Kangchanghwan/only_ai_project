@@ -31,6 +31,7 @@ import { TokenBucket } from '../utils/tokenBucket';
 import type { R2Service } from '../services/r2Service';
 import type { DeviceLabel } from '../utils/deviceInfo';
 import logger from '../utils/logger';
+import { maskRoomId } from '../utils/logRedact';
 
 /** 요청 하나의 파일 합계 한도. Cloudflare 무료 요청 본문 한도(100MB)보다 조금 작게 */
 export const QUICK_SEND_MAX_BYTES = 95 * 1024 * 1024;
@@ -300,7 +301,7 @@ export const registerQuickSendRoutes = (app: Express, deps: QuickSendDeps): void
             const declared = Number.parseInt(String(req.body?.count ?? ''), 10);
             const shown = files.length > 0 && Number.isFinite(declared) && declared >= files.length && declared <= 500 ? declared : files.length;
             const what = files.length > 0 && hasText ? M.both(shown) : files.length > 0 ? M.files(shown) : M.text;
-            logger.info(`[QuickSend] ${roomId} files=${files.length} text=${hasText} receivers=${receivers}`);
+            logger.info(`[QuickSend] ${maskRoomId(roomId)} files=${files.length} text=${hasText} receivers=${receivers}`);
             res.json({ ok: true, files: files.length, text: hasText, receivers, message: M.sent(what, receivers) });
         } catch (error) {
             if (quotaHold) releaseDailyQuota(quotaHold.key, quotaHold.bytes);
