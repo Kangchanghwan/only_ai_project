@@ -17,7 +17,7 @@ describe('HelpModal 실제 번역 렌더', () => {
     const m = modalText('ko')
     const text = m.text()
     expect(text).toContain('사용 방법')
-    expect(text).toContain("'그림으로 들어가기'")
+    expect(text).toContain("'그림 코드 입력'")
     expect(text).toContain('ZIP 하나로 받아요')
     expect(text).toContain('5GB')
     expect(text).toContain('전체 공유에서는 10분 동안 보관')
