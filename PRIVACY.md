@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-10-26
+Last updated: 2026-12-22
 
 ## Overview
 
@@ -10,12 +10,13 @@ This Privacy Policy describes how we collect, use, and handle your information w
 
 ### Temporary Storage
 - **Files and Images**: Files you upload are temporarily stored in our system and are accessible via a unique room code.
-- **Text Content**: Text you share is delivered to the other devices in the same sharing scope and kept on the server for up to 10 minutes, so devices that join or reload within that time still receive it. Unless you turn on the password lock, text in the "Same network" and "Everyone" scopes is kept as plain text and anyone in that scope can read it. With the lock on, or in a 1:1 room, it is encrypted in your browser and only the ciphertext is kept. Text content is never written to server logs or analytics.
+- **Text Content**: Text you share is delivered to the other devices in the same sharing scope and kept on the server for a limited time (see Data Storage and Retention), so devices that join or reload within that time still receive it. Unless you turn on the password lock, text in the "Same network" and "Everyone" scopes is kept as plain text and anyone in that scope can read it. With the lock on, or in a 1:1 or group room, it is encrypted in your browser and only the ciphertext is kept. Text content is never written to server logs or analytics.
 - **Room Codes**: Unique identifiers used to connect users to shared rooms.
 
 ### Automatic Information
 - **Connection Data**: We collect basic connection information to maintain real-time synchronization between users.
-- **Usage Analytics**: We may collect anonymous usage statistics to improve our service.
+- **Usage Analytics**: We use Google Analytics 4 to count visits and feature use, such as how many files were shared and their type and size range. We do not send file names, text content, or room codes to it.
+- **Server Logs**: Request logs are kept to find errors. File names are reduced to their extension and room codes are shortened before they are written.
 
 ## How We Use Your Information
 
@@ -27,7 +28,12 @@ We use the collected information to:
 
 ## Data Storage and Retention
 
-- **Temporary Storage**: All uploaded files and shared content are temporary. We do not permanently store your files. Shared text is deleted from the server 10 minutes after it is sent.
+- **Temporary Storage**: All uploaded files and shared content are temporary. We do not permanently store your files.
+- **Files**: Deleted 10 minutes after every device leaves the "Same network" or "Everyone" scope, and after about 1 day at most. Files in 1:1 and group rooms are kept for about 1 day.
+- **Text**:
+  - Same network: kept while a device is in the room, for up to 1 day, and deleted 10 minutes after every device leaves.
+  - Everyone: deleted 10 minutes after it is sent.
+  - 1:1 and group rooms: only ciphertext is kept, for up to 1 day.
 - **Automatic Deletion**: Files and data may be automatically deleted after a certain period of inactivity.
 - **No Long-term Storage**: We do not maintain long-term archives of your shared content.
 
@@ -57,7 +63,7 @@ We may use essential cookies to maintain your session and provide our service. W
 Our service may use third-party services for:
 - File storage (Cloudflare R2)
 - Real-time communication (WebSocket connections)
-- Analytics (if applicable)
+- Analytics (Google Analytics 4)
 
 These services may have their own privacy policies.
 

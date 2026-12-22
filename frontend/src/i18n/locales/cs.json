@@ -367,7 +367,7 @@
     "useCase5": "Když chcete ze fotky smazat polohu nebo opravit dokument Hangul či Office přímo v místnosti",
     "safetyTitle": "Je to bezpečné?",
     "safety1": "Výchozí rozsah sdílení je „Stejná síť“, takže obsah uvidí jen zařízení se stejnou veřejnou IP adresou. Chcete-li posílat všem, vyberte kartu „Veřejné sdílení“ nebo web otevřete přes jeho QR kód; při prvním odeslání se vás ještě jednou zeptáme.",
-    "safety2": "Když odejdou všechna zařízení, soubory a texty se brzy smažou; i při připojení se soubory uklidí nejpozději po 1 dni. Bez účtu a historie.",
+    "safety2": "Když odejdou všechna zařízení, soubory a texty se brzy smažou; i při připojení se soubory uklidí nejpozději po 1 dni. Účet není potřeba.",
     "safety3": "Přenosy jsou šifrované přes HTTPS a zdrojový kód je veřejně dostupný na GitHubu.",
     "faqTitle": "Časté dotazy",
     "faq1q": "Je to opravdu zdarma?",

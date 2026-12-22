@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import logger from '../utils/logger';
+import { maskUrl } from '../utils/logRedact';
 
 /**
  * Express 전역 에러 핸들러: 미들웨어/본문 파싱 단계의 예외를 로그로 남기고 JSON으로 응답한다.
@@ -19,7 +20,7 @@ export default function errorHandler(err: unknown, req: Request, res: Response, 
     const status = typeof raw === 'number' && raw >= 400 && raw < 500 ? raw : 500;
 
     if (status < 500) {
-        logger.warn('[API] 요청 오류:', req.method, req.path, status, e.type ?? 'client-error');
+        logger.warn('[API] 요청 오류:', req.method, maskUrl(req.path), status, e.type ?? 'client-error');
         const message = e.type === 'entity.parse.failed' ? '잘못된 요청 본문'
             : status === 413 ? '요청 본문이 너무 큽니다'
             : '잘못된 요청';
@@ -27,6 +28,6 @@ export default function errorHandler(err: unknown, req: Request, res: Response, 
         return;
     }
 
-    logger.error('[API] 처리되지 않은 오류:', req.method, req.path, e.message, e.stack);
+    logger.error('[API] 처리되지 않은 오류:', req.method, maskUrl(req.path), e.message, e.stack);
     res.status(500).json({ error: '서버 내부 오류' });
 }

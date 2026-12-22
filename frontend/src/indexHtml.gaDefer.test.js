@@ -29,6 +29,13 @@ describe('index.html: gtag/js 는 load 이후로 미룬다', () => {
       expect(gaTags()).toHaveLength(1)
     } finally { delete document.readyState; vi.unstubAllGlobals() }
   })
+  it('주소의 # 뒤(다운로드 링크의 방 ID·파일 이름)는 GA에 넘기지 않는다', () => {
+    vi.stubGlobal('location', { hostname: 'www.clipboardapp.org', search: '?utm_source=x', href: 'https://www.clipboardapp.org/?utm_source=x#/download?r=room-1a2b3c4d5e6f&f=WyLruYTrsIAucGRmIl0' })
+    window.requestIdleCallback = vi.fn()
+    new Function(gaScript)()
+    vi.unstubAllGlobals()
+    expect(window.dataLayer[1][2]).toEqual({ page_location: 'https://www.clipboardapp.org/?utm_source=x' })
+  })
   it('내부 트래픽 표시가 있으면 로드하지 않는다', () => {
     vi.stubGlobal('location', { hostname: 'www.clipboardapp.org', search: '', href: 'https://www.clipboardapp.org/' })
     localStorage.setItem('cs_internal', '1')

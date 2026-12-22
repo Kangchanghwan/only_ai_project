@@ -7,6 +7,7 @@ import { clearRoomFolders } from '../utils/folderStore';
 import { isPrivateRoomId } from '../utils/privateRoom';
 import { getTextQueue, isIpTextRoom } from '../utils/textQueue';
 import logger from '../utils/logger';
+import { maskRoomId } from '../utils/logRedact';
 
 /** 고정 룸 ID */
 export const SHARED_ROOM_ID = 'room-shared';
@@ -56,7 +57,7 @@ export class RoomManager {
         if (this.rooms[roomId].cleanupTimer) {
             clearTimeout(this.rooms[roomId].cleanupTimer);
             delete this.rooms[roomId].cleanupTimer;
-            logger.info(`Cancelled cleanup timer for room ${roomId} (user rejoined)`);
+            logger.info(`Cancelled cleanup timer for room ${maskRoomId(roomId)} (user rejoined)`);
         }
 
         this.rooms[roomId].users.set(socketId, deviceInfo);
@@ -73,7 +74,7 @@ export class RoomManager {
 
         // 빈 룸: grace period 후 삭제 스케줄링
         if (this.rooms[roomId].users.size <= 0) {
-            logger.info(`Room ${roomId} is empty. Scheduling cleanup in ${this.gracePeriodMs / 1000}s`);
+            logger.info(`Room ${maskRoomId(roomId)} is empty. Scheduling cleanup in ${this.gracePeriodMs / 1000}s`);
 
             // 이미 예약된 타이머가 있으면 먼저 취소한다 (중복 호출 시 타이머가 새어 중복 정리되는 것을 막는다)
             if (this.rooms[roomId].cleanupTimer) clearTimeout(this.rooms[roomId].cleanupTimer);
@@ -111,9 +112,9 @@ export class RoomManager {
         if (!isPrivateRoomId(roomId)) {
             const result = await this.storageService.deleteRoomFiles(roomId);
             if (result.success) {
-                logger.info(`Deleted ${result.deletedCount} files for room ${roomId}`);
+                logger.info(`Deleted ${result.deletedCount} files for room ${maskRoomId(roomId)}`);
             } else {
-                logger.error(`Failed to delete files for room ${roomId}: ${result.error}`);
+                logger.error(`Failed to delete files for room ${maskRoomId(roomId)}: ${result.error}`);
             }
         }
 

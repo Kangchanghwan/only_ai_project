@@ -15,6 +15,8 @@
 
 GA4 속성: `a215937843p519550737` (Clipboard Share - Production).
 
+**2026-12-22부터 GA4 향상된 측정의 '이탈 클릭'과 '파일 다운로드'를 껐다** (방 파일의 이름과 방 ID가 `file_name`·`link_url`로 쌓였기 때문. 다시 켜지 않는다). 앱이 직접 보내는 `file_download`는 그대로다. 자동으로 잡히던 몫만큼 12-22 전후 `file_download`·`click` 수가 줄어 보이니 사용 감소로 읽지 않는다.
+
 ## 빠른 수집 경로 (2026-10-02 검증)
 - GA4는 URL에 기간을 넣으면 바로 열린다: `https://analytics.google.com/analytics/web/?authuser=0#/a215937843p519550737/reports/<보고서>?params=_u..nav%3Dmaui%26_u.date00%3DYYYYMMDD%26_u.date01%3DYYYYMMDD`
   - `reportinghub` = 활성 사용자(기간을 28일로 주면 au28), `explorer?r=lifecycle-traffic-acquisition-v2` = 채널별 세션, `explorer?r=top-events` = 이벤트 수 (file_download는 10위 밖일 수 있음: 주요 이벤트 합계 - file_upload - text_share 로 계산 가능)

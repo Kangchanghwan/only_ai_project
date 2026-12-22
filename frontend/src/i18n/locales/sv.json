@@ -367,7 +367,7 @@
     "useCase5": "När du vill ta bort platsinfo från ett foto eller rätta ett Hangul- eller Office-dokument direkt i rummet",
     "safetyTitle": "Är det säkert?",
     "safety1": "Som standard delar du bara i ”Samma nätverk”, så bara enheter med samma publika IP-adress ser det. Vill du skicka till alla väljer du fliken ”Offentligt” eller öppnar webbplatsen med QR-koden för offentlig delning; vid första sändningen frågar vi en gång till.",
-    "safety2": "När alla enheter lämnat raderas filer och text strax därefter; även under anslutning rensas filer efter högst 1 dag. Inget konto, ingen historik.",
+    "safety2": "När alla enheter lämnat raderas filer och text strax därefter; även under anslutning rensas filer efter högst 1 dag. Inget konto behövs.",
     "safety3": "Överföringar krypteras med HTTPS och källkoden är öppen på GitHub.",
     "faqTitle": "Vanliga frågor",
     "faq1q": "Är det verkligen gratis?",

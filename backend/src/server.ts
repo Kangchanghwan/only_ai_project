@@ -31,6 +31,7 @@ import { extractClientIp, deriveIpRoomId } from './utils/clientIp';
 import { recordContentHash, getContentHash, deleteContentHash, deleteContentHashesForRoom } from './utils/contentHashStore';
 import { recordUploader, getUploader, deleteUploader, deleteUploadersForRoom, toSender, Sender } from './utils/uploaderStore';
 import { quotaKeyFromRequest, reserveDailyQuota, releaseDailyQuota, dailyQuotaFailureBody } from './utils/dailyQuota';
+import { maskKey, maskRoomId } from './utils/logRedact';
 
 // === Multer 설정 (직접 업로드용) ===
 
@@ -245,7 +246,7 @@ async function validateUploadSizes(roomId: string, sizes: unknown[]): Promise<Si
         }
     }
     if (hasLegacy) {
-        logger.warn(`[API] size 없이 presign 요청 (구버전 클라이언트, 크기 미강제): ${roomId}`);
+        logger.warn(`[API] size 없이 presign 요청 (구버전 클라이언트, 크기 미강제): ${maskRoomId(roomId)}`);
     }
     if (requested === 0) return null;
 
@@ -294,12 +295,8 @@ app.post('/api/r2/presigned-url', rejectPrivateRoom, roomIdFromBody, async (req,
         quotaHold = reserveQuotaOrReject(req, res, [size]);
         if (!quotaHold) return;
 
-        logger.info(`[API] Presigned URL 요청 - 원본 파일명: ${fileName}`);
-
         const r2Service = getR2Service();
         const generatedFileName = r2Service.generateFileName(fileName);
-
-        logger.info(`[API] Presigned URL 요청 - 변환된 파일명: ${generatedFileName}`);
 
         const result = await r2Service.getUploadPresignedUrl(roomId, generatedFileName, contentType, undefined, size ?? undefined);
 
@@ -372,7 +369,7 @@ app.post('/api/r2/presigned-urls', rejectPrivateRoom, roomIdFromBody, async (req
         targets.forEach((t, i) => { recordContentHash(roomId, t.fileName, (files[i] as { h?: unknown })?.h); });
         targets.forEach((t, i) => { const fo = folderCheck.folders[i]; if (fo) recordFolderFile(roomId, t.fileName, fo); });
 
-        logger.info(`[API] 배치 Presigned URL 생성: ${roomId}, ${targets.length}개`);
+        logger.info(`[API] 배치 Presigned URL 생성: ${maskRoomId(roomId)}, ${targets.length}개`);
 
         res.json({ files: targets });
     } catch (error) {
@@ -491,7 +488,7 @@ app.post('/api/r2/upload', upload.single('file'), rejectPrivateRoom, roomIdFromB
         recordContentHash(roomId, result.fileName, req.body.h);
         if (folderCheck.folders[0]) recordFolderFile(roomId, result.fileName, folderCheck.folders[0]);
 
-        logger.info(`[API] 직접 업로드 성공: ${roomId}/${generatedFileName}`);
+        logger.info(`[API] 직접 업로드 성공: ${maskKey(`${roomId}/${generatedFileName}`)}`);
 
         res.json({
             success: true,

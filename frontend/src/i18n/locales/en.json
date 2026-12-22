@@ -367,7 +367,7 @@
     "useCase5": "Compressing or mosaicking a photo, or fixing a Hangul or Office file, right in the room",
     "safetyTitle": "Is it safe?",
     "safety1": "By default, sharing is limited to 'Same network', so only devices with the same public IP can see it. To send to everyone, pick the 'Public' tab or open the site with the Public QR; you'll be asked to confirm once on your first send.",
-    "safety2": "When every device leaves, files and text are deleted shortly after, and even while connected, files are cleaned up after at most 1 day. No account, no history.",
+    "safety2": "When every device leaves, files and text are deleted shortly after, and even while connected, files are cleaned up after at most 1 day. No account needed.",
     "safety3": "Transfers are encrypted with HTTPS and the source code is public on GitHub. With 'Lock with a password' on, files are encrypted on your device before upload, and only people with the password can open them.",
     "faqTitle": "Frequently asked questions",
     "faq1q": "Is it really free?",
