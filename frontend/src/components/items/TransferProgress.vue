@@ -6,6 +6,8 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import UploadProgressItem from './UploadProgressItem.vue'
+import { retryUpload, forgetUpload } from '../../utils/uploadProgress'
+import { notificationService } from '../../services/notificationService'
 
 const { t } = useI18n()
 
@@ -13,6 +15,11 @@ const props = defineProps({
   uploads: { type: Map, default: () => new Map() }
 })
 const emit = defineEmits(['cancel-upload', 'cancel-all'])
+
+function dismiss(id) {
+  forgetUpload(id)
+  notificationService.removeUpload(id)
+}
 
 /** 취소할 수 있는 진행 중 업로드 수 (다운로드·완료·실패 제외) */
 const cancellableCount = computed(() => {
@@ -53,7 +60,10 @@ const cancellableCount = computed(() => {
         :enc-percent="upload.encPercent || 0"
         :convert="!!upload.convert"
         :convert-done="!!upload.convertDone"
+        :retryable="!!upload.retryable"
         @cancel="emit('cancel-upload', id)"
+        @retry="retryUpload(id)"
+        @dismiss="dismiss(id)"
       />
     </div>
   </div>

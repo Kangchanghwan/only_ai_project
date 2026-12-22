@@ -93,7 +93,7 @@ PC ↔ PC (윈도우·맥) |
 
 방은 들어온 기기끼리만 보는 공간이라 와이파이가 달라도 연결됩니다. 탭 줄의 **+ 새 방**(방이 없을 때는 '+ 새 방 만들기')을 누르면 '방 추가' 창이 열리고, 방 이름을 적거나 비워 둔 채 **새 방 만들기**를 누릅니다. 방이 둘 이상이면 '내 방 N' 탭에서 목록을 엽니다. 방 탭에서는 '비밀번호로 잠그기' 대신 '이 방은 자동 암호화'가 보이고, 따로 잠글 필요가 없습니다.
 - 초대: 방 이름 줄의 **+ 초대**에 그림, QR, 링크, 터미널 탭이 있습니다. QR과 링크는 10분 동안 쓸 수 있고, 가진 사람은 누구나 들어올 수 있으니 믿는 사람에게만 보여 주세요.
-- 그림으로 들어가기: 새 기기에서 '+ 새 방' → **그림으로 들어가기**를 누르고 그림 4개를 순서대로 누릅니다. 방에 있는 기기에서 **들이기**를 눌러야 들어옵니다. 기기 목록에 상대가 보이면 그 카드의 **방으로 연결**로 둘만 쓰는 방을 만들 수도 있습니다.
+- 그림 코드로 들어가기: 새 기기에서 '+ 새 방' → **그림 코드 입력**을 누르고 그림 4개를 순서대로 누릅니다. 방에 있는 기기에서 **들이기**를 눌러야 들어옵니다. 기기 목록에 상대가 보이면 그 카드의 **방으로 연결**로 둘만 쓰는 방을 만들 수도 있습니다.
 - 나가기: 방 이름 줄의 ⋯ → **방 나가기**를 누르면 이 기기에서만 방이 지워지고 다른 기기는 계속 쓸 수 있습니다. 방 이름 옆 ✎로 이름을 바꿉니다.
 
 ### 무엇이 암호화되고, 서버는 무엇을 보나요
@@ -237,7 +237,7 @@ If the other device does not show up in the list, go through these in order.
 
 A room is a space that only the devices inside it can see, so it works even when the devices are not on the same Wi-Fi. Press **+ New room** in the tab row (it reads "+ New room" at first), enter a room name or leave it empty, and create the room. With two or more rooms, open the list from the "My rooms" tab. In a room tab, the toolbar shows an automatic-encryption note instead of "Lock with a password", so you do not need to lock anything.
 - Invite: **+ Invite** in the room name row has Pictures, QR, Link and Terminal tabs. A QR code or link works for 10 minutes, and anyone who has it can join, so show it only to people you trust.
-- Join with pictures: on the new device, press **+ New room**, then **Join with pictures**, and tap the 4 pictures in order. Someone in the room has to press **Let in**. If the other device is in your device list, you can also press **Connect in a room** on its card.
+- Join with a picture code: on the new device, press **+ New room**, then **Enter picture code**, and tap the 4 pictures in order. Someone in the room has to press **Let in**. If the other device is in your device list, you can also press **Connect in a room** on its card.
 - Leave: press ⋯ in the room name row, then **Leave room**. It removes the room from this device only, and the other devices can keep using it. The ✎ next to the name renames the room.
 
 ### What is encrypted, and what the server sees
@@ -2215,6 +2215,8 @@ hwp, hwpx, docx, doc, xlsx, xls, pptx, ppt, jpg, png, webp 파일에 'PDF로 변
 
 폰 화면 크기(가로 390px)로 확인했을 때도 파일 ⋯ 메뉴에 'PDF로 변환'이 보였습니다. 폰에서 끝나지 않으면 같은 방에 들어온 PC에서 해 보세요.
 
+[지금 바로 써보기](https://www.clipboardapp.org/)
+
 ---
 
 Source: https://www.clipboardapp.org/guide/excel-to-pdf.html
@@ -2270,6 +2272,8 @@ hwp, hwpx, docx, doc, xlsx, xls, pptx, ppt, jpg, png, webp 파일에 'PDF로 변
 
 폰 화면 크기(가로 390px)로 확인했을 때도 파일 ⋯ 메뉴에 'PDF로 변환'이 보였습니다. 폰에서 끝나지 않으면 같은 방에 들어온 PC에서 해 보세요.
 
+[지금 바로 써보기](https://www.clipboardapp.org/)
+
 ---
 
 Source: https://www.clipboardapp.org/guide/ppt-to-pdf.html
@@ -2324,6 +2328,8 @@ hwp, hwpx, docx, doc, xlsx, xls, pptx, ppt, jpg, png, webp 파일에 'PDF로 변
 ### 폰에서도 되나요?
 
 폰 화면 크기(가로 390px)로 확인했을 때도 파일 ⋯ 메뉴에 'PDF로 변환'이 보였습니다. 폰에서 끝나지 않으면 같은 방에 들어온 PC에서 해 보세요.
+
+[지금 바로 써보기](https://www.clipboardapp.org/)
 
 ---
 

@@ -544,22 +544,6 @@ class SocketService {
     })
   }
 
-  /** 전체 공유 방에서 이름으로 기기 찾기 */
-  findDevice({ adj, animal, suffix }) {
-    return new Promise((resolve) => {
-      if (!this.socket?.connected) {
-        resolve({ ok: false, code: 'TIMEOUT' })
-        return
-      }
-      const timer = setTimeout(() => resolve({ ok: false, code: 'TIMEOUT' }), ROSTER_ACK_TIMEOUT_MS)
-      const payload = suffix ? { adj, animal, suffix } : { adj, animal }
-      this.socket.emit('devices:find', payload, (res) => {
-        clearTimeout(timer)
-        resolve(res || { ok: false, code: 'TIMEOUT' })
-      })
-    })
-  }
-
   /** 등록해 둔 pair 리스너와 pair:done 토큰 병합을 현재 소켓에 붙인다 */
   _attachPairListeners() {
     if (!this.socket) return

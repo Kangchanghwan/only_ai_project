@@ -99,14 +99,6 @@ describe('SocketService - 명단 증분', () => {
     expect(socketService.globalRoomTotal.value).toBe(61)
   })
 
-  it('findDevice: ack 결과를 그대로 돌려주고 연결이 없으면 TIMEOUT', async () => {
-    socketService.socket.emit = vi.fn((ev, payload, cb) => cb({ ok: true, device: dev('x') }))
-    expect((await socketService.findDevice({ adj: 1, animal: 2, suffix: 3 })).device.socketId).toBe('x')
-    expect(socketService.socket.emit).toHaveBeenCalledWith('devices:find', { adj: 1, animal: 2, suffix: 3 }, expect.any(Function))
-    socketService.socket = null
-    expect(await socketService.findDevice({ adj: 1, animal: 2 })).toEqual({ ok: false, code: 'TIMEOUT' })
-  })
-
   it('연결을 끊으면 새 상태도 초기화한다', () => {
     socketService._applyRoomUsers({ roomId: 'room-shared', devices: [dev('me')], rev: 1, total: 60, truncated: true })
     socketService.disconnect()

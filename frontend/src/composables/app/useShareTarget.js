@@ -36,6 +36,38 @@ export function useShareTarget(ctx) {
   }
 
   /**
+   * 공유받은 내용은 전송이 성공할 때까지 이 함수의 메모리에만 들고 있는다 (저장소·서버에 따로 남기지 않음).
+   * 보내지 못하면 확인 시트를 다시 띄우고, 취소하면 버린다.
+   */
+  async function sendShared(files, text) {
+    while (files.length > 0 || text) {
+      const scope = await requestShareConfirmation(files.length, Boolean(text))
+      if (!scope) {
+        console.log('[App] 사용자가 공유를 취소함')
+        return
+      }
+      // 첫 연결이 실패했으면 다시 붙어 본다. 남아 있는 옛 소켓은 먼저 끊어 소켓이 둘이 되지 않게 한다
+      if (ctx.roomManager.roomIds.value.length === 0) {
+        ctx.socket.disconnect()
+        await ctx.connectToRoom()
+        if (ctx.roomManager.roomIds.value.length === 0) continue
+      }
+
+      // 고른 곳(방·전체 공유 등)으로 화면도 옮긴다. 안 그러면 파일은 방에 올라가는데 화면은 같은 네트워크 탭에 남는다
+      if (ctx.shareScope.scope.value !== scope) ctx.shareScope.setScope(scope)
+
+      if (files.length > 0) {
+        // 전송 단계에 들어간 파일은 진행 카드(실패 시 '다시 시도')가 맡는다: 두 번 보내지 않도록 여기서 뺀다
+        let attempted = false
+        const ok = await ctx.uploadFiles(files, scope, undefined, { onAttempt: () => { attempted = true } })
+        if (ok || attempted) files = []
+      }
+
+      if (text && await ctx.handleAddText(text, scope)) text = ''
+    }
+  }
+
+  /**
    * Service Worker에서 공유 데이터를 가져와 확인 시트를 거쳐 업로드/텍스트 공유 처리
    */
   async function handleShareTargetData() {
@@ -74,22 +106,7 @@ export function useShareTarget(ctx) {
         return
       }
 
-      const scope = await requestShareConfirmation(fileList.length, Boolean(combinedText))
-      if (!scope) {
-        console.log('[App] 사용자가 공유를 취소함')
-        return
-      }
-
-      // 고른 곳(방·전체 공유 등)으로 화면도 옮긴다. 안 그러면 파일은 방에 올라가는데 화면은 같은 네트워크 탭에 남는다
-      if (ctx.shareScope.scope.value !== scope) ctx.shareScope.setScope(scope)
-
-      if (fileList.length > 0) {
-        await ctx.uploadFiles(fileList, scope)
-      }
-
-      if (combinedText) {
-        await ctx.handleAddText(combinedText, scope)
-      }
+      await sendShared(fileList, combinedText)
     } catch (error) {
       console.error('[App] Share target 처리 실패:', error)
     }

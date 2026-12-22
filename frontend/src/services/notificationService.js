@@ -77,12 +77,13 @@ class NotificationService {
    * @param {string} uploadId - 업로드 고유 ID
    * @param {string} error - 에러 메시지
    */
-  failUpload(uploadId, error) {
+  failUpload(uploadId, error, { retryable = false } = {}) {
     const upload = this.uploads.value.get(uploadId)
     if (upload) {
       upload.status = 'failed'
       upload.cancellable = false
       upload.error = error
+      upload.retryable = retryable
       this.uploads.value = new Map(this.uploads.value)
     }
   }

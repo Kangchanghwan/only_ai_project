@@ -3,8 +3,6 @@ import { t } from '../i18n/translate.js'
 import { FRIENDLY_ERROR_CODES } from './apiErrors.js'
 import { trackEvent } from './analytics.js'
 
-/** 실패 항목을 목록에 남겨 두는 시간(ms) */
-export const FAILED_UPLOAD_REMOVE_DELAY_MS = 3000
 /** 완료 항목을 목록에 남겨 두는 시간(ms) */
 const COMPLETED_UPLOAD_REMOVE_DELAY_MS = 1500
 /** 취소 토스트/GA4 이벤트를 한 번에 묶는 시간(ms). "모두 취소" 시 개수를 합치기 위함 */
@@ -12,6 +10,22 @@ export const CANCEL_BATCH_DELAY_MS = 150
 
 // 진행 중/대기 중 업로드의 취소 함수 (uploadId -> () => boolean). 업로드 호출이 여러 개여도 공유된다.
 const cancelers = new Map()
+
+// 실패 카드의 다시 시도 함수 (uploadId -> () => Promise)
+const retriers = new Map()
+/** 같은 파일을 다시 올려도 결과가 같은 실패 */
+const NOT_RETRYABLE_CODES = new Set(['FILE_EMPTY', 'FILE_TOO_LARGE', 'ROOM_SIZE_EXCEEDED', 'FILE_SIZE_EXCEEDED'])
+
+/** 실패 카드의 '다시 시도'. 전송이 시작되면 옛 카드는 사라진다 */
+export async function retryUpload(uploadId) {
+  const retry = retriers.get(uploadId)
+  if (retry) await retry()
+}
+
+/** 실패 카드 '닫기': 들고 있던 파일을 놓는다 */
+export function forgetUpload(uploadId) {
+  retriers.delete(uploadId)
+}
 
 /** 업로드 카드 하나를 취소한다. 취소 요청이 접수되면 true */
 export function cancelUpload(uploadId) {
@@ -34,7 +48,7 @@ export function cancelAllUploads() {
  * - 실제 전송이 시작된(onStart) 파일만 진행 항목을 가진다.
  *   크기 초과/빈 파일처럼 검증에서 거절된 파일, presign 실패 등 전송 시작 전에 실패한 파일은
  *   항목을 만들지 않고 에러 토스트만 띄운다 (항목이 "진행 중"으로 남는 문제 방지).
- * - 전송 중 실패한 항목은 실패 상태로 표시한 뒤 자동 제거한다.
+ * - 실패한 항목은 닫기 전까지 남는다. 다시 해 볼 만한 실패는 '다시 시도'를 갖는다.
  */
 export function createUploadProgress(notification) {
   const ids = new Map() // file -> uploadId
@@ -120,7 +134,10 @@ export function createUploadProgress(notification) {
       remove(uploadId, COMPLETED_UPLOAD_REMOVE_DELAY_MS)
       ids.delete(file)
     },
-    fail(file, error) {
+    fail(file, error, retry) {
+      const retryable = !!retry && !NOT_RETRYABLE_CODES.has(error?.code)
+      // 전송 시작 전 실패(주소 발급 실패 등)도 다시 시도할 수 있게 카드를 만든다
+      if (retryable) ensureCard(file)
       const uploadId = ids.get(file)
       if (uploadId) {
         cancelers.delete(uploadId)
@@ -130,8 +147,19 @@ export function createUploadProgress(notification) {
       console.error('[upload] 실패:', file?.name, error?.code || error?.name, error?.message)
       const message = errorMessage(file, error)
       if (uploadId) {
-        notification.failUpload(uploadId, message)
-        remove(uploadId, FAILED_UPLOAD_REMOVE_DELAY_MS)
+        notification.failUpload(uploadId, message, { retryable })
+        if (retryable) {
+          let busy = false
+          retriers.set(uploadId, async () => {
+            if (busy) return
+            busy = true
+            try {
+              await retry(() => { retriers.delete(uploadId); notification.removeUpload(uploadId) })
+            } finally {
+              busy = false
+            }
+          })
+        }
         ids.delete(file)
       }
       notification.showError(message)

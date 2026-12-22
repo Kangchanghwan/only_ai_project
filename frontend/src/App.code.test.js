@@ -103,7 +103,7 @@ describe('App 그림 코드 (PC)', () => {
     await flush()
     await vi.waitFor(() => expect(q('room-add-sheet')).not.toBeNull()) // 시트는 처음 열 때 불러온다
     expect(q('room-add-create').textContent).toContain('새 방 만들기')
-    expect(q('room-add-enter').textContent).toContain('그림으로 들어가기')
+    expect(q('room-add-enter').textContent).toContain('그림 코드 입력')
     expect(createPrivate).not.toHaveBeenCalled()
     q('room-add-create').click()
     await vi.waitFor(() => expect(q('group-invite-qr')).not.toBeNull())
@@ -183,7 +183,7 @@ describe('App 그림 코드 (PC)', () => {
     expect(toasts('들어왔어요')).toBe(0)
   })
 
-  it('빈 방 안내/＋방에서 "그림으로 들어가기"를 열면 시트가 뜨고 창 드롭 오버레이가 막힌다', async () => {
+  it('빈 방 안내/＋방에서 "그림 코드 입력"를 열면 시트가 뜨고 창 드롭 오버레이가 막힌다', async () => {
     w = await mountApp()
     const overlay = () => w.findComponent({ name: 'WindowDropOverlay' })
     expect(overlay().props('blocked')).toBe(false)
@@ -199,7 +199,7 @@ describe('App 그림 코드 (PC)', () => {
     expect(mock().joiners[0].cancel).toHaveBeenCalled()
   })
 
-  it('선택 시트의 "그림으로 들어가기"도 입력 시트를 연다', async () => {
+  it('선택 시트의 "그림 코드 입력"도 입력 시트를 연다', async () => {
     w = await mountApp()
     room(w).vm.$emit('group-add')
     await flush()

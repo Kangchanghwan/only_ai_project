@@ -2,9 +2,14 @@
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-const emit = defineEmits(['cancel'])
+const emit = defineEmits(['cancel', 'retry', 'dismiss'])
 
 defineProps({
+  /** 실패했고 다시 올려 볼 수 있다 */
+  retryable: {
+    type: Boolean,
+    default: false
+  },
   cancellable: {
     type: Boolean,
     default: false
@@ -61,6 +66,10 @@ defineProps({
         :title="t('notification.cancel')"
         @click="emit('cancel')"
       ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div v-if="status === 'failed'" class="fail-actions">
+      <button v-if="retryable" type="button" class="fail-btn" data-testid="upload-retry" :aria-label="`${t('notification.retry')} ${fileName}`" @click="emit('retry')">{{ t('notification.retry') }}</button>
+      <button type="button" class="fail-btn" data-testid="upload-dismiss" :aria-label="`${t('help.close')} ${fileName}`" @click="emit('dismiss')">{{ t('help.close') }}</button>
     </div>
     <div v-if="convert && status === 'uploading'" class="progress-bar locked-bar" data-testid="convert-progress">
       <div class="convert-half">
@@ -137,6 +146,30 @@ defineProps({
 
 .cancel-btn:hover {
   background: color-mix(in srgb, var(--color-ink) 15%, transparent);
+}
+
+.fail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 4px;
+}
+
+.fail-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  color: var(--color-text-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fail-btn:hover {
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 
 .status-indicator {

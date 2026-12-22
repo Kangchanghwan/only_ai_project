@@ -39,10 +39,12 @@ export function useConnection(ctx) {
     ctx.setupSocketListeners()
 
     // 파일 목록 다시 로드
-    ctx.textShare.clearAllTexts()
+    // 이제 들어 있지 않은 방(와이파이가 바뀐 경우의 이전 방)의 글만 비운다
+    const mine = new Set([...ctx.allRoomIds.value, ...(ctx.privateRooms?.rooms || []).map((r) => r.roomId)])
+    for (const x of [...ctx.textShare.sharedTexts.value]) if (!mine.has(x.roomId)) ctx.textShare.removeText(x.id)
     ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
-    // 보관 중인 텍스트를 다시 받는다. 같은 textId는 한 번만 보인다
-    ctx.textQueue.loadRooms(ctx.allRoomIds.value)
+    // 보관 중인 텍스트를 다시 받아 textId로 합친다
+    ctx.textQueue.loadRooms(ctx.allRoomIds.value, { reconcile: true })
     // 1:1 방은 서버가 소켓별로 입장을 기억하므로 입장권으로 다시 들어간다 (끝나면 파일 목록도 다시 불러온다)
     ctx.rejoinPrivateRooms()
     ctx.push.sync()

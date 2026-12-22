@@ -97,16 +97,24 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
    * 방들의 보관 중 텍스트를 불러온다 (접속·재연결·1:1 방 재입장 뒤). 이미 있는 textId는 건너뛴다.
    * @returns {Promise<number>} 새로 들어온 개수
    */
-  async function loadRooms(roomIds) {
+  async function loadRooms(roomIds, { reconcile = false } = {}) {
     let added = 0
     await Promise.all([...new Set(roomIds)].filter(Boolean).map(async (roomId) => {
       try {
+        // 요청 전에 있던 글만 정리 대상이다 (요청 중에 새로 도착한 글은 목록에 없을 수 있다)
+        const before = reconcile ? texts.value.filter((x) => x.roomId === roomId).map((x) => x.id) : []
         const list = await service.list(roomId)
         if (list === null) {
           supported.value = false
           return
         }
         supported.value = true
+        const listed = new Set(list.map((m) => m.textId))
+        for (const id of before) {
+          const x = find(id)
+          // 서버가 보관했던 글이 목록에 없으면 삭제·만료된 것. 보관한 적 없는 글(만료 시각 없음)은 남긴다
+          if (x && !listed.has(id) && !x.sending && !x.notStored && (x.wasKept || typeof x.expiresAt === 'number')) textShare.removeText(id)
+        }
         for (const m of list) if (await ingest({ ...m, roomId })) added++
       } catch (error) {
         console.warn('[TextQueue] 보관 텍스트 불러오기 실패:', error?.message || error)
@@ -210,7 +218,9 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
   function markEvicted(ids) {
     for (const id of ids || []) {
       const x = find(id)
-      if (x) delete x.expiresAt
+      if (!x) continue
+      delete x.expiresAt
+      x.wasKept = true
     }
   }
 
