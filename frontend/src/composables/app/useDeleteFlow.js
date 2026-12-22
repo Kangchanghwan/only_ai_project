@@ -45,19 +45,34 @@ export function useDeleteFlow(ctx) {
     if (pendingDelete) { clearTimeout(pendingDelete.timer); pendingDelete = null }
   })
 
+  async function commitRemoveText(textId, roomId) {
+    // 보관 중이면 서버 대기열에서도 지운다. 지울 증명이 없으면(남이 잠근 텍스트) 이 기기 목록에서만 뺀다
+    const res = await ctx.textQueue.removeFromServer(roomId, { textIds: [textId] })
+    const removed = ctx.textShare.removeText(textId)
+    if (!removed || res?.forbidden?.includes(textId)) return
+    ctx.socket.publishMessage({ type: 'text-removed', textId, roomId: removed.roomId }, ctx.publishTargetForRoom(removed.roomId))
+  }
+
+  /** 여러 글을 한 번의 실행 취소 대상으로 묶어 지운다 */
+  function removeTexts(textIds, message) {
+    const targets = textIds.map((id) => ctx.textShare.sharedTexts.value.find((x) => x.id === id)).filter(Boolean)
+      .map((x) => ({ id: x.id, roomId: x.roomId }))
+    if (targets.length === 0) return 0
+    startPendingDelete(targets.map((x) => x.id), message, async () => {
+      for (const x of targets) {
+        try {
+          await commitRemoveText(x.id, x.roomId)
+        } catch (error) {
+          console.warn('[App] 텍스트 삭제 실패:', error)
+        }
+      }
+    })
+    return targets.length
+  }
+
   async function handleRemoveText(textId) {
     if (ctx.roomManager.roomIds.value.length === 0) return
-
-    const target = ctx.textShare.sharedTexts.value.find((x) => x.id === textId)
-    if (!target) return
-    const roomId = target.roomId
-    startPendingDelete([textId], t('notification.textRemoved'), async () => {
-      // 보관 중이면 서버 대기열에서도 지운다. 지울 증명이 없으면(남이 잠근 텍스트) 이 기기 목록에서만 뺀다
-      const res = await ctx.textQueue.removeFromServer(roomId, { textIds: [textId] })
-      const removed = ctx.textShare.removeText(textId)
-      if (!removed || res?.forbidden?.includes(textId)) return
-      ctx.socket.publishMessage({ type: 'text-removed', textId, roomId: removed.roomId }, ctx.publishTargetForRoom(removed.roomId))
-    })
+    removeTexts([textId], t('notification.textRemoved'))
   }
 
   /** 보관 취소: 서버에서 지우고 다른 기기 목록에서도 사라지게 한다 */
@@ -239,10 +254,9 @@ export function useDeleteFlow(ctx) {
       }
     }
 
-    // 고른 텍스트는 한 줄씩 기존 텍스트 삭제 흐름(되돌리기 알림 포함)으로 지운다
-    for (const id of textIds) {
-      await handleRemoveText(id)
-      successCount++
+    // 고른 텍스트는 한 번에 묶어 되돌리기 알림 하나로 지운다. 아래 완료 알림은 이미 지운 파일만 센다
+    if (textIds.length > 0 && ctx.roomManager.roomIds.value.length > 0) {
+      removeTexts(textIds, textIds.length === 1 ? t('notification.textRemoved') : t('notification.textsCleared'))
     }
 
     if (successCount > 0) {
