@@ -118,7 +118,7 @@ cd frontend && npm test       # Vitest + Vue Test Utils (happy-dom)
 ```env
 PORT=3001
 ALLOWED_ORIGINS=http://localhost:5173
-ROOM_GRACE_PERIOD_SEC=300
+ROOM_GRACE_PERIOD_SEC=600
 ROOM_ID_SECRET=<긴 임의 문자열>          # IP 방 ID HMAC 시크릿(운영 필수)
 R2_ACCOUNT_ID= R2_ACCESS_KEY_ID= R2_SECRET_ACCESS_KEY= R2_BUCKET_NAME= R2_PUBLIC_URL=
 R2_LOCKED_BUCKET_NAME=                  # 비우면 잠금 기능 꺼짐
