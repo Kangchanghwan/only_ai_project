@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { createUploadProgress, FAILED_UPLOAD_REMOVE_DELAY_MS } from './uploadProgress.js'
+import { createUploadProgress } from './uploadProgress.js'
 import { notificationService } from '../services/notificationService.js'
 import { useNotification } from '../composables/ui/useNotification.js'
 import { useFileManager } from '../composables/items/useFileManager.js'
@@ -55,7 +55,7 @@ describe('업로드 진행 카드 (거절/실패 파일)', () => {
     expect(notificationService.notification.value).toBe("✗ Couldn't upload 'a.bin'. Please try again.")
   })
 
-  it('전송 중 실패(네트워크)한 카드는 실패로 표시된 뒤 자동 제거된다', () => {
+  it('전송 중 실패(네트워크)한 카드는 닫기 전까지 남는다', () => {
     const notification = useNotification()
     const progress = createUploadProgress(notification)
     const file = { name: 'n.bin', size: 10 }
@@ -66,7 +66,7 @@ describe('업로드 진행 카드 (거절/실패 파일)', () => {
     progress.fail(file, new Error('network'))
     expect([...notificationService.uploads.value.values()][0].status).toBe('failed')
 
-    vi.advanceTimersByTime(FAILED_UPLOAD_REMOVE_DELAY_MS)
-    expect(notificationService.uploads.value.size).toBe(0)
+    vi.advanceTimersByTime(60000)
+    expect(notificationService.uploads.value.size).toBe(1)
   })
 })

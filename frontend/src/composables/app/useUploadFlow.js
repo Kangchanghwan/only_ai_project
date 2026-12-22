@@ -116,6 +116,29 @@ export function useUploadFlow(ctx) {
     const folderBatch = [] // 폴더 공유: 올라간 파일 알림 묶음
 
     const hashCtx = contentHashCtx(targetScope, targetRoomId, isPrv ? null : lock)
+    // 실패 카드의 '다시 시도': 같은 파일·같은 방·같은 잠금 조건으로만 다시 올린다. 비밀번호는 저장하지 않는다
+    const wasLocked = !!lock
+    const salt = lock?.salt
+    const retryFor = (file) => (dismiss) => {
+      const sameRoom = ctx.roomManager.roomIdForScope(targetScope) === targetRoomId && (!isPrv || !!ctx.privateRooms.lockFor(targetRoomId))
+      if (!sameRoom) {
+        ctx.notification.showError(t('notification.shareRoomNotFound'))
+        return false
+      }
+      let nextLock = lockOverride
+      if (!isPrv && wasLocked && lockOverride === undefined) {
+        const current = ctx.lockState.getLock(targetScope)
+        // 잠금이었던 업로드는 같은 잠금 키가 있을 때만 다시 올린다 (평문으로 올리지 않는다)
+        if (!current || current.salt !== salt) {
+          ctx.notification.showError(t('lock.errors.setFailed'))
+          return false
+        }
+        nextLock = current
+      }
+      return uploadFiles([file], targetScope, nextLock, { ...extra, onAttempt: dismiss })
+    }
+
+    extra.onAttempt?.()
     const summary = await ctx.fileManager.uploadFiles(targetRoomId, files, {
       lock,
       ...(hashCtx.kind === 'global' ? {} : { hashOf: (file) => roomHashOf(file, hashCtx) }),
@@ -190,7 +213,8 @@ export function useUploadFlow(ctx) {
 
         progress.complete(file)
       },
-      onError: (file, error) => progress.fail(file, error),
+      // 수정 저장은 수정 시트가 내용을 들고 있어 거기서 다시 누른다
+      onError: (file, error) => progress.fail(file, error, extra.via === 'edit' ? undefined : retryFor(file)),
       onResume: () => ctx.notification.showInfo(t('notification.uploadResumed'))
     })
 
