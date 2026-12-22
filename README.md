@@ -30,7 +30,7 @@ Built with a Vue 3 frontend and a Socket.IO relay server; files are stored in Cl
 | 자동 연결 | 같은 네트워크(공인 IP 기준 `ip` 범위)의 기기는 접속만 하면 같은 방에 자동 입장합니다. 전체 공유(`global`) 범위로 바꿀 수도 있고, 접속 기기는 동물 이름표로 표시됩니다. |
 | 1:1 방 | QR 코드/코드로 짝을 맺는 비공개 방. 방 안의 파일·텍스트(파일명 포함)는 기기에서 암호화되고 방 키는 서버로 가지 않습니다. |
 | 비밀번호 잠금 | 같은 네트워크/전체 범위의 파일과 텍스트를 비밀번호로 잠가 비공개 버킷에 보관합니다. |
-| 텍스트 공유 | 텍스트 탭 + 10분 텍스트 큐(나중에 접속·새로고침한 기기도 받음, 텍스트당 96KiB, 방당 20개). |
+| 텍스트 공유 | 나중에 접속·새로고침한 기기도 받습니다. 텍스트 보관(같은 네트워크: 기기가 방에 있는 동안 최대 1일, 모두 나가면 10분 뒤 삭제 / 전체 공유: 10분 / 1:1·그룹 방: 암호문 1일). 텍스트당 96KiB, 방당 20개. |
 | 파일 공유 | 파일 선택·드래그 앤 드롭·붙여넣기(Ctrl/Cmd+V). 파일당 최대 5GB, 100MB 초과는 64MiB 조각 멀티파트 업로드(이어올리기). 보관은 최대 약 1일. |
 | 도착 알림 | Web Push(VAPID). 키가 없으면 기능과 UI가 꺼집니다. |
 | PWA / Share Target | 설치형 PWA, 다른 앱의 공유 시트에서 바로 보내기, 오프라인 안내 페이지. |
@@ -98,7 +98,7 @@ REST API(`backend/src/server.ts`, `routes/`)
 | `GET/DELETE /api/r2/files/:roomId[/:fileName]`, `GET /api/r2/size/:roomId` | 목록·삭제·용량 |
 | `POST /api/r2/multipart/*`(create/sign/parts/complete/abort) | 대용량 멀티파트 업로드 (잠금 변형 포함) |
 | `/api/r2/locked/*` | 비밀번호 잠금 파일 메타·해제·삭제 |
-| `/api/texts/:roomId`, `/api/texts/unlock`, `/api/texts/delete` | 10분 텍스트 큐 |
+| `/api/texts/:roomId`, `/api/texts/unlock`, `/api/texts/delete` | 보관 중인 텍스트 조회·풀기·삭제 |
 | `/api/push/key`, `/api/push/subscribe`, `/api/push/unsubscribe` | Web Push |
 | `POST /api/quick-send` | 링크/공유 시트 빠른 전송 |
 
@@ -118,7 +118,7 @@ cd frontend && npm test       # Vitest + Vue Test Utils (happy-dom)
 ```env
 PORT=3001
 ALLOWED_ORIGINS=http://localhost:5173
-ROOM_GRACE_PERIOD_SEC=300
+ROOM_GRACE_PERIOD_SEC=600
 ROOM_ID_SECRET=<긴 임의 문자열>          # IP 방 ID HMAC 시크릿(운영 필수)
 R2_ACCOUNT_ID= R2_ACCESS_KEY_ID= R2_SECRET_ACCESS_KEY= R2_BUCKET_NAME= R2_PUBLIC_URL=
 R2_LOCKED_BUCKET_NAME=                  # 비우면 잠금 기능 꺼짐

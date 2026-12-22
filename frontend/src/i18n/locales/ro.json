@@ -368,7 +368,7 @@
     "useCase5": "Când vrei să ștergi locația dintr-o poză sau să corectezi un document Hangul ori Office direct în cameră",
     "safetyTitle": "Este sigur?",
     "safety1": "Implicit, partajarea se face doar în „Aceeași rețea”, deci o văd doar dispozitivele cu aceeași adresă IP publică. Ca să trimiți către toți, alege fila „Public” sau deschide site-ul cu codul QR pentru partajarea publică; la prima trimitere îți cerem încă o confirmare.",
-    "safety2": "Când pleacă toate dispozitivele, fișierele și textele sunt șterse la scurt timp; chiar și conectat, fișierele sunt curățate după cel mult 1 zi. Fără cont, fără istoric.",
+    "safety2": "Când pleacă toate dispozitivele, fișierele și textele sunt șterse la scurt timp; chiar și conectat, fișierele sunt curățate după cel mult 1 zi. Nu ai nevoie de cont.",
     "safety3": "Transferurile sunt criptate cu HTTPS, iar codul sursă este public pe GitHub.",
     "faqTitle": "Întrebări frecvente",
     "faq1q": "Este chiar gratuit?",

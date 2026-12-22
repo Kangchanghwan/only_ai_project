@@ -1004,7 +1004,7 @@ const removeFromAllRooms = async (socket: ExtendedSocket, io: Server, roomManage
             await roomManager.removeUserFromRoom(roomId, socket.id);
             broadcastUsers(io, roomManager, roomId);
         } catch (error) {
-            logger.error(`퇴장 처리 에러 [${socket.id}] @ ${roomId}:`, error);
+            logger.error(`퇴장 처리 에러 [${socket.id}] @ ${shortRoom(roomId)}:`, error);
         }
     }
 
@@ -1017,7 +1017,7 @@ const removeFromAllRooms = async (socket: ExtendedSocket, io: Server, roomManage
 
             logger.log(`사용자 퇴장 [${socket.id}] ← ${roomId} (남은 인원: ${remainingUsers})`);
         } catch (error) {
-            logger.error(`퇴장 처리 에러 [${socket.id}] @ ${roomId}:`, error);
+            logger.error(`퇴장 처리 에러 [${socket.id}] @ ${shortRoom(roomId)}:`, error);
         }
     }
 };

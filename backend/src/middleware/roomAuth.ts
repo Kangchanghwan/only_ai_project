@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction, RequestHandler } from 'express';
 import { ROOM_TOKEN_HEADER, verifyRoomToken } from '../utils/roomToken';
 import logger from '../utils/logger';
+import { maskUrl } from '../utils/logRedact';
 
 /**
  * ROOM_TOKEN_ENFORCE=false 이면 "보고 전용" 모드: 토큰이 없거나 틀려도 통과시키고 경고 로그만 남긴다.
@@ -29,12 +30,12 @@ export const requireRoomToken = (getRoomId: (req: Request) => unknown): RequestH
         }
 
         if (!isRoomTokenEnforced()) {
-            logger.warn(`[RoomAuth] 토큰 ${result} (보고 전용 모드, 통과) ${req.method} ${req.route?.path ?? req.path}`);
+            logger.warn(`[RoomAuth] 토큰 ${result} (보고 전용 모드, 통과) ${req.method} ${req.route?.path ?? maskUrl(req.path)}`);
             next();
             return;
         }
 
-        logger.warn(`[RoomAuth] 토큰 ${result} → 401 ${req.method} ${req.route?.path ?? req.path}`);
+        logger.warn(`[RoomAuth] 토큰 ${result} → 401 ${req.method} ${req.route?.path ?? maskUrl(req.path)}`);
         res.status(401).json({
             error: '룸 인증이 필요합니다',
             code: result === 'expired' ? 'ROOM_TOKEN_EXPIRED' : 'ROOM_TOKEN_INVALID',

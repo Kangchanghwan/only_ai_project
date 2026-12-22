@@ -368,7 +368,7 @@
     "useCase5": "Saat ingin menghapus lokasi dari foto atau memperbaiki dokumen Hangul atau Office langsung di ruangan",
     "safetyTitle": "Apakah ini aman?",
     "safety1": "Secara default, berbagi hanya untuk 'Jaringan yang sama', jadi hanya perangkat dengan IP publik yang sama yang bisa melihatnya. Untuk mengirim ke semua orang, pilih tab 'Publik' atau buka situs lewat QR Berbagi Publik; Anda akan diminta konfirmasi sekali lagi saat pertama kali mengirim.",
-    "safety2": "Saat semua perangkat keluar, file dan teks segera dihapus; meski masih terhubung, file dibersihkan paling lama setelah 1 hari. Tanpa akun, tanpa riwayat.",
+    "safety2": "Saat semua perangkat keluar, file dan teks segera dihapus; meski masih terhubung, file dibersihkan paling lama setelah 1 hari. Tidak perlu akun.",
     "safety3": "Transfer dienkripsi dengan HTTPS dan kode sumbernya terbuka di GitHub.",
     "faqTitle": "Pertanyaan yang sering diajukan",
     "faq1q": "Apakah benar-benar gratis?",

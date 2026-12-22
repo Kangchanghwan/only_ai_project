@@ -368,7 +368,7 @@
     "useCase5": "Pour effacer la géolocalisation d'une photo ou corriger un document Hangul ou Office directement dans la salle",
     "safetyTitle": "Est-ce sûr?",
     "safety1": "Par défaut, le partage se limite au « Même réseau » : seuls les appareils ayant la même IP publique le voient. Pour envoyer à tout le monde, choisissez l’onglet « Public » ou ouvrez le site avec le QR du partage public ; une confirmation vous sera demandée une fois à votre premier envoi.",
-    "safety2": "Quand tous les appareils partent, fichiers et textes sont supprimés peu après ; même connecté, un fichier est nettoyé au bout de 1 jour maximum. Ni compte ni historique.",
+    "safety2": "Quand tous les appareils partent, fichiers et textes sont supprimés peu après ; même connecté, un fichier est nettoyé au bout de 1 jour maximum. Aucun compte requis.",
     "safety3": "Les transferts sont chiffrés en HTTPS et le code source est public sur GitHub.",
     "faqTitle": "Questions fréquentes",
     "faq1q": "Est-ce vraiment gratuit?",

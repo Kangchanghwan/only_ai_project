@@ -368,7 +368,7 @@
     "useCase5": "Gdy chcesz usunąć lokalizację ze zdjęcia albo poprawić dokument Hangul lub Office prosto w pokoju",
     "safetyTitle": "Czy to bezpieczne?",
     "safety1": "Domyślnie udostępniasz tylko w „Tej samej sieci”, więc widzą to wyłącznie urządzenia z tym samym publicznym IP. Aby wysłać do wszystkich, wybierz kartę „Publiczne” albo otwórz stronę przez kod QR udostępniania publicznego; przy pierwszym wysłaniu poprosimy jeszcze raz o potwierdzenie.",
-    "safety2": "Gdy wszystkie urządzenia wyjdą, pliki i teksty są wkrótce usuwane; nawet przy połączeniu pliki są czyszczone najpóźniej po 1 dniu. Bez konta i historii.",
+    "safety2": "Gdy wszystkie urządzenia wyjdą, pliki i teksty są wkrótce usuwane; nawet przy połączeniu pliki są czyszczone najpóźniej po 1 dniu. Konto nie jest potrzebne.",
     "safety3": "Transfery są szyfrowane przez HTTPS, a kod źródłowy jest publicznie dostępny na GitHub.",
     "faqTitle": "Najczęściej zadawane pytania",
     "faq1q": "Czy to naprawdę darmowe?",

@@ -368,7 +368,7 @@
     "useCase5": "Wenn du Standortdaten aus einem Foto entfernen oder ein Hangul- oder Office-Dokument gleich im Raum korrigieren willst",
     "safetyTitle": "Ist es sicher?",
     "safety1": "Standardmäßig wird nur im „Gleichen Netzwerk“ geteilt, daher sehen es nur Geräte mit derselben öffentlichen IP. Um an alle zu senden, wähle den Tab „Alle“ oder öffne die Seite über den QR-Code für „Alle“; beim ersten Senden wirst du noch einmal um Bestätigung gebeten.",
-    "safety2": "Wenn alle Geräte weg sind, werden Dateien und Texte kurz darauf gelöscht; auch bei bestehender Verbindung werden Dateien nach spätestens 1 Tag bereinigt. Kein Konto, kein Verlauf.",
+    "safety2": "Wenn alle Geräte weg sind, werden Dateien und Texte kurz darauf gelöscht; auch bei bestehender Verbindung werden Dateien nach spätestens 1 Tag bereinigt. Kein Konto nötig.",
     "safety3": "Übertragungen sind mit HTTPS verschlüsselt, und der Quellcode ist öffentlich auf GitHub.",
     "faqTitle": "Häufige Fragen",
     "faq1q": "Ist es wirklich kostenlos?",

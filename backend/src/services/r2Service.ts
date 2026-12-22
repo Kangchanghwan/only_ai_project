@@ -18,6 +18,7 @@ import logger from '../utils/logger';
 import { invalidateFileList } from '../utils/listCache';
 import { deleteRecordsForRoom } from '../utils/multipartStore';
 import { LockObjectMetadata, readLockMeta, ptSizeOf } from '../utils/lockFormat';
+import { maskKey, maskRoomId } from '../utils/logRedact';
 
 /** 썸네일 객체 프리픽스 (룸 프리픽스 밖에 두어 목록 API에 노출되지 않게 한다) */
 const THUMB_PREFIX = 'thumbs';
@@ -324,7 +325,7 @@ class R2Service {
 
     const uploadUrl = await getSignedUrl(this.client, command, { expiresIn });
 
-    logger.info(`[R2Service] 업로드 Presigned URL 생성: ${key}`);
+    logger.info(`[R2Service] 업로드 Presigned URL 생성: ${maskKey(key)}`);
 
     return {
       uploadUrl,
@@ -353,7 +354,7 @@ class R2Service {
     const parsedOffset = Number.parseInt(continuationToken ?? '', 10);
     const offset = Number.isFinite(parsedOffset) && parsedOffset > 0 ? parsedOffset : 0;
 
-    logger.info(`[R2Service] 파일 로드 시작: ${roomId} (offset=${offset}, limit=${limit})`);
+    logger.info(`[R2Service] 파일 로드 시작: ${maskRoomId(roomId)} (offset=${offset}, limit=${limit})`);
 
     // R2의 ListObjectsV2는 키(이름)순이라 MaxKeys로 자르면 최신 파일이 뒤 페이지에 숨는다.
     // 룸 크기는 제한돼 있으므로 프리픽스의 객체를 전부 모은 뒤 최신순으로 정렬해 페이지를 자른다.
@@ -414,7 +415,7 @@ class R2Service {
   ): Promise<{ fileUrl: string; fileName: string }> {
     const key = `${roomId}/${fileName}`;
 
-    logger.info(`[R2Service] 직접 업로드 시작: ${key}, 크기: ${buffer.length} bytes`);
+    logger.info(`[R2Service] 직접 업로드 시작: ${maskKey(key)}, 크기: ${buffer.length} bytes`);
 
     const command = new PutObjectCommand({
       Bucket: this.bucketName,
@@ -426,7 +427,7 @@ class R2Service {
     await this.client.send(command);
     this.invalidateRoomSize(roomId);
 
-    logger.info(`[R2Service] 직접 업로드 완료: ${key}`);
+    logger.info(`[R2Service] 직접 업로드 완료: ${maskKey(key)}`);
 
     return {
       fileUrl: this.getFileUrl(roomId, fileName),
@@ -454,7 +455,7 @@ class R2Service {
       ContentType: contentType,
     }));
     this.invalidateRoomSize(roomId);
-    logger.info(`[R2Service] 스트림 업로드 완료: ${key} (${size} bytes)`);
+    logger.info(`[R2Service] 스트림 업로드 완료: ${maskKey(key)} (${size} bytes)`);
     return { fileUrl: this.getFileUrl(roomId, fileName), fileName };
   }
 
@@ -464,12 +465,12 @@ class R2Service {
   async deleteFile(roomId: string, fileName: string): Promise<void> {
     const key = `${roomId}/${fileName}`;
 
-    logger.info(`[R2Service] 파일 삭제 시작: ${key}`);
+    logger.info(`[R2Service] 파일 삭제 시작: ${maskKey(key)}`);
 
     await this.deleteKeys([key, this.getThumbKey(roomId, fileName)]);
     this.invalidateRoomSize(roomId);
 
-    logger.info(`[R2Service] 파일 삭제 완료: ${key}`);
+    logger.info(`[R2Service] 파일 삭제 완료: ${maskKey(key)}`);
   }
 
   /**
@@ -477,7 +478,7 @@ class R2Service {
    */
   async deleteAllFiles(roomId: string, opts: { includeLocked?: boolean } = {}): Promise<number> {
     const includeLocked = opts.includeLocked ?? true;
-    logger.info(`[R2Service] 룸 전체 파일 삭제 시작: ${roomId}`);
+    logger.info(`[R2Service] 룸 전체 파일 삭제 시작: ${maskRoomId(roomId)}`);
 
     // 진행 중 멀티파트는 미완료 파트가 저장 용량을 차지하므로 먼저 중단한다
     const abortedCount = await this.abortRoomMultipartUploads(roomId);
@@ -518,7 +519,7 @@ class R2Service {
       new CreateMultipartUploadCommand({ Bucket: this.bucketName, Key: key, ContentType: contentType })
     );
     if (!res.UploadId) throw new Error('UploadId를 받지 못했습니다');
-    logger.info(`[R2Service] 멀티파트 시작: ${key}`);
+    logger.info(`[R2Service] 멀티파트 시작: ${maskKey(key)}`);
     return { uploadId: res.UploadId, key, fileName: safeName };
   }
 
@@ -649,7 +650,7 @@ class R2Service {
           await this.abortMultipartUpload(u.Key, u.UploadId, bucket);
           aborted++;
         } catch (error) {
-          logger.warn(`[R2Service] 멀티파트 Abort 실패: ${u.Key}`, error);
+          logger.warn(`[R2Service] 멀티파트 Abort 실패: ${maskKey(u.Key)}`, error);
         }
       }
       keyMarker = res.IsTruncated ? res.NextKeyMarker : undefined;
@@ -725,7 +726,7 @@ class R2Service {
       })
     );
     if (!res.UploadId) throw new Error('UploadId를 받지 못했습니다');
-    logger.info(`[R2Service] 잠금 멀티파트 시작: ${key}`);
+    logger.info(`[R2Service] 잠금 멀티파트 시작: ${maskKey(key)}`);
     return { uploadId: res.UploadId, key };
   }
 

@@ -29,6 +29,7 @@ import {
     dailyQuotaFailureBody,
 } from '../utils/dailyQuota';
 import { LOCK_PART_SIZE, ctSizeOf, ptSizeOf, normalizeLockMeta } from '../utils/lockFormat';
+import { maskKey } from '../utils/logRedact';
 
 /**
  * 같은 핸들러를 일반 업로드와 비밀번호 잠금 업로드가 함께 쓴다.
@@ -353,7 +354,7 @@ export function registerMultipartRoutes(
                     return;
                 }
                 if (isClientPartError(error)) {
-                    logger.warn(`[API] 멀티파트 완료 거절(클라이언트 입력): ${key} (${(error as { name?: string })?.name})`);
+                    logger.warn(`[API] 멀티파트 완료 거절(클라이언트 입력): ${maskKey(key)} (${(error as { name?: string })?.name})`);
                     fail(res, 400, '업로드한 파트 정보가 올바르지 않습니다', 'INVALID_PARTS');
                     return;
                 }
@@ -368,14 +369,14 @@ export function registerMultipartRoutes(
                 await r2.deleteObjectKey(key, ...bucket).catch((e) => logger.error('[API] 불일치 객체 삭제 실패:', e));
                 if (record && !record.recovered) releaseDailyQuota(record.ipKey, record.size);
                 deleteRecord(uploadId);
-                logger.warn(`[API] 멀티파트 크기 불일치 → 삭제: ${key} (expected=${expected}, actual=${actual})`);
+                logger.warn(`[API] 멀티파트 크기 불일치 → 삭제: ${maskKey(key)} (expected=${expected}, actual=${actual})`);
                 fail(res, 422, '업로드된 파일 크기가 선언한 크기와 다릅니다', 'SIZE_MISMATCH');
                 return;
             }
 
             deleteRecord(uploadId);
             const fileName = key.slice(roomId.length + 1);
-            logger.info(`[API] 멀티파트 완료: ${key} (${actual} bytes${variant.locked ? ', 잠금' : ''})`);
+            logger.info(`[API] 멀티파트 완료: ${maskKey(key)} (${actual} bytes${variant.locked ? ', 잠금' : ''})`);
             if (variant.locked) {
                 // 평문 크기: 레코드가 있으면 선언값, 복구된 경우 암호문 크기에서 역산
                 res.json({ success: true, id: fileName, locked: true, size: record?.pt ?? ptSizeOf(actual!), ctSize: actual });

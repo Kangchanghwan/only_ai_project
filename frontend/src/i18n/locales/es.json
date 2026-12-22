@@ -368,7 +368,7 @@
     "useCase5": "Cuando quieres quitar la ubicación de una foto o corregir un documento Hangul u Office en la propia sala",
     "safetyTitle": "¿Es seguro?",
     "safety1": "Por defecto se comparte solo en la «Misma red», así que lo ven únicamente los dispositivos con la misma IP pública. Para enviarlo a todos, elige la pestaña «Todos» o abre el sitio con el QR de Compartir con todos; la primera vez te pediremos confirmar una vez más.",
-    "safety2": "Cuando todos los dispositivos salen, los archivos y textos se eliminan poco después; aunque sigas conectado, los archivos se limpian tras 1 día como máximo. Sin cuenta ni historial.",
+    "safety2": "Cuando todos los dispositivos salen, los archivos y textos se eliminan poco después; aunque sigas conectado, los archivos se limpian tras 1 día como máximo. No necesitas cuenta.",
     "safety3": "Las transferencias se cifran con HTTPS y el código fuente es público en GitHub.",
     "faqTitle": "Preguntas frecuentes",
     "faq1q": "¿Es realmente gratis?",

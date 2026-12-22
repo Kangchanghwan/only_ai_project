@@ -368,7 +368,7 @@
     "useCase5": "Bir fotoğrafın konum bilgisini silmek veya Hangul ya da Office belgesini doğrudan odada düzeltmek istediğinizde",
     "safetyTitle": "Güvenli mi?",
     "safety1": "Varsayılan paylaşım kapsamı “Aynı ağ” olduğundan yalnızca aynı genel IP’yi kullanan cihazlar görür. Herkese göndermek için “Herkese Açık” sekmesini seçin veya siteyi herkese açık paylaşım QR’ıyla açın; ilk gönderimde bir kez daha onay istenir.",
-    "safety2": "Tüm cihazlar çıkınca dosya ve metinler kısa süre sonra silinir; bağlıyken bile dosyalar en geç 1 gün sonra temizlenir. Hesap yok, geçmiş yok.",
+    "safety2": "Tüm cihazlar çıkınca dosya ve metinler kısa süre sonra silinir; bağlıyken bile dosyalar en geç 1 gün sonra temizlenir. Hesap gerekmez.",
     "safety3": "Aktarımlar HTTPS ile şifrelenir ve kaynak kod GitHub'da herkese açıktır.",
     "faqTitle": "Sık sorulan sorular",
     "faq1q": "Gerçekten ücretsiz mi?",

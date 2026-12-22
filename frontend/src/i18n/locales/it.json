@@ -368,7 +368,7 @@
     "useCase5": "Per cancellare la posizione da una foto o correggere un documento Hangul o Office direttamente nella stanza",
     "safetyTitle": "È sicuro?",
     "safety1": "Per impostazione predefinita, la condivisione è limitata a \"Stessa rete\", quindi solo i dispositivi con lo stesso IP pubblico possono vederla. Per inviare a tutti, seleziona la scheda \"Pubblico\" o apri il sito con il QR pubblico; ti verrà chiesto di confermare una volta al primo invio.",
-    "safety2": "Quando ogni dispositivo viene disconnesso, i file e il testo vengono eliminati poco dopo e, anche durante la connessione, i file vengono ripuliti dopo al massimo 1 giorno. Nessun account, nessuna cronologia.",
+    "safety2": "Quando ogni dispositivo viene disconnesso, i file e il testo vengono eliminati poco dopo e, anche durante la connessione, i file vengono ripuliti dopo al massimo 1 giorno. Nessun account necessario.",
     "safety3": "I trasferimenti sono crittografati con HTTPS e il codice sorgente è pubblico su GitHub. Con l'opzione \"Blocca con password\" attivata, i file vengono crittografati sul dispositivo prima del caricamento e solo le persone in possesso della password possono aprirli.",
     "faqTitle": "Domande frequenti",
     "faq1q": "È davvero gratuito?",

@@ -90,7 +90,8 @@
         else window.addEventListener('load', csScheduleGa);
         gtag('js', new Date());
         // 앱이 시작하면서 주소의 쿼리(utm_*)를 지우므로, gtag.js가 늦게 떠도 출처가 남도록 첫 주소를 직접 넘긴다
-        gtag('config', 'G-GT656L9026', { page_location: location.href });
+        // # 뒤는 넘기지 않는다: 다운로드 링크(#/download?r=방ID&f=파일이름)가 들어 있을 수 있다
+        gtag('config', 'G-GT656L9026', { page_location: location.href.split('#')[0] });
       }
     </script>
 
