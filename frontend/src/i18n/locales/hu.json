@@ -283,7 +283,7 @@
     "connect2": "Telefonon olvasd be a kamerával a számítógép képernyőjén lévő QR-kódot, vagy írd be a címsorba: clipboardapp.org.",
     "connect3": "Másik Wi-Fi-n vagy mobiladaton lévő eszköz csatlakoztatásához hozz létre egy szobát. Hozz létre új szobát a „+ Új szoba” gombbal, és a másik eszközt QR-kóddal, képekkel vagy linkkel hívd be. A meghívó QR-kód 10 percig működik.",
     "connect4": "Az új eszközön koppints a „Képkód megadása” gombra, majd sorrendben koppints a szoba egyik eszközén megjelenő 4 képre. Az eszköz előtt ülő valakinek a „Beengedés” gombra kell koppintania, mielőtt csatlakozhatsz.",
-    "connect5": "Koppints egy eszközkártyán a „Csatlakozás” gombra, hogy csak kettőtök számára nyíljon szoba. Akkor kapcsolódtok, ha ellenőriztétek, hogy mindkét képernyőn ugyanaz a kép látszik.",
+    "connect5": "Koppints az eszközlistában egy eszköznél a „Csatlakozás” gombra, és megnyílik egy szoba csak kettőtöknek. Akkor csatlakoztok, ha mindkét képernyőn ugyanaz a kép látszik.",
     "connect6": "A kapcsolat ellenőrzéséhez nézd meg a másik eszköz képernyőjén a(z) „Én” kártyán lévő állatnevet, és keresd meg ezt a nevet a saját listádban.",
     "connect7": "Ha sok eszköz van a „Mindenki” csoportban, csak a legfrissebbek látszanak. Ha nem látod a másik eszközt, hozz létre egy szobát a csatlakozáshoz.",
     "sendTitle": "Küldés",

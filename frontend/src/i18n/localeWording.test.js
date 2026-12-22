@@ -18,3 +18,12 @@ describe('안내 문구', () => {
     }
   })
 })
+
+describe('PC 도움말의 연결 안내', () => {
+  it('모든 언어에서 실제 연결 버튼 이름을 쓴다', () => {
+    const files = import.meta.glob('./locales/*.json', { eager: true, import: 'default' })
+    const bad = Object.entries(files).filter(([, m]) => !m.help.connect5.includes(m.mobile.pairOneToOne)).map(([f]) => f)
+    expect(Object.keys(files)).toHaveLength(24)
+    expect(bad).toEqual([])
+  })
+})

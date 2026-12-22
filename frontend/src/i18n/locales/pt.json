@@ -283,7 +283,7 @@
     "connect2": "No celular, escaneie com a câmera o QR code na tela do PC, ou digite clipboardapp.org na barra de endereço.",
     "connect3": "Para conectar um dispositivo em outro Wi-Fi ou com dados móveis, crie uma sala. Crie uma sala nova em “+ Nova sala” e traga o outro dispositivo com um QR code, imagens ou um link. O QR code de convite vale por 10 minutos.",
     "connect4": "No dispositivo novo, toque em “Digitar código de imagens” e toque, na ordem, nas 4 imagens mostradas em um dispositivo da sala. Alguém nesse dispositivo precisa tocar em “Deixar entrar” antes de você entrar.",
-    "connect5": "Toque em “Conectar” no cartão de um dispositivo para abrir uma sala só para vocês dois. Vocês ficam conectados depois de conferir que as duas telas mostram a mesma imagem.",
+    "connect5": "Toque em “Conectar” em um dispositivo da lista para abrir uma sala só para vocês dois. Vocês se conectam quando as duas telas mostram a mesma imagem.",
     "connect6": "Para conferir a conexão, veja o nome do animal no cartão «Eu» na tela do outro dispositivo e procure esse nome na sua lista.",
     "connect7": "Quando há muitos dispositivos em “Todos”, só os mais recentes aparecem. Se o outro dispositivo não aparecer, crie uma sala para conectar.",
     "sendTitle": "Enviar",

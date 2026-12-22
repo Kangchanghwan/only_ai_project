@@ -283,7 +283,7 @@
     "connect2": "Na telefonie zeskanuj aparatem kod QR z ekranu komputera albo wpisz w pasku adresu clipboardapp.org.",
     "connect3": "Aby połączyć urządzenie w innej sieci Wi-Fi lub na danych mobilnych, utwórz pokój. Utwórz nowy pokój przyciskiem „+ Nowy pokój” i zaproś drugie urządzenie kodem QR, obrazkami lub linkiem. Kod QR zaproszenia działa przez 10 minut.",
     "connect4": "Na nowym urządzeniu stuknij „Wpisz kod z obrazków” i po kolei stuknij 4 obrazki widoczne na urządzeniu w pokoju. Ktoś przy tym urządzeniu musi stuknąć „Wpuść”, zanim będziesz mógł dołączyć.",
-    "connect5": "Stuknij „Połącz” na karcie urządzenia, aby otworzyć pokój tylko dla was dwóch. Połączycie się po sprawdzeniu, że oba ekrany pokazują ten sam obrazek.",
+    "connect5": "Dotknij „Połącz” przy urządzeniu na liście, aby otworzyć pokój tylko dla was dwojga. Połączycie się, gdy oba ekrany pokażą ten sam obrazek.",
     "connect6": "Aby sprawdzić połączenie, zobacz nazwę zwierzęcia na karcie „Ja” na ekranie drugiego urządzenia i znajdź tę nazwę na swojej liście.",
     "connect7": "Gdy w grupie „Wszyscy” jest dużo urządzeń, widać tylko najnowsze. Jeśli nie widzisz drugiego urządzenia, utwórz pokój, aby się połączyć.",
     "sendTitle": "Wysyłanie",

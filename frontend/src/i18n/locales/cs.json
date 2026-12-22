@@ -283,7 +283,7 @@
     "connect2": "V telefonu naskenujte fotoaparátem QR kód na obrazovce počítače, nebo do adresního řádku napište clipboardapp.org.",
     "connect3": "Chcete-li připojit zařízení na jiné síti Wi-Fi nebo s mobilními daty, vytvořte místnost. Novou místnost vytvoříte přes „+ Nová místnost“ a druhé zařízení přizvete pomocí QR kódu, obrázků nebo odkazu. QR kód pozvánky platí 10 minut.",
     "connect4": "Na novém zařízení klepněte na „Zadat obrázkový kód“ a v pořadí klepněte na 4 obrázky zobrazené na některém zařízení v místnosti. Někdo u tohoto zařízení musí klepnout na „Pustit dovnitř“, než se budete moci připojit.",
-    "connect5": "Klepnutím na „Připojit“ na kartě zařízení otevřete místnost jen pro vás dva. Připojíte se poté, co ověříte, že obě obrazovky ukazují stejný obrázek.",
+    "connect5": "Klepněte u zařízení v seznamu na „Připojit“ a otevře se místnost jen pro vás dva. Připojíte se, až obě obrazovky ukážou stejný obrázek.",
     "connect6": "Připojení ověříte tak, že se na obrazovce druhého zařízení podíváte na jméno zvířete na kartě „Já“ a najdete ho ve svém seznamu.",
     "connect7": "Když je ve skupině „Všichni“ mnoho zařízení, zobrazí se jen ta nejnovější. Pokud druhé zařízení nevidíte, vytvořte místnost a připojte se.",
     "sendTitle": "Odeslání",

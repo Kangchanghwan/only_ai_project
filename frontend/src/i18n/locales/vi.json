@@ -283,7 +283,7 @@
     "connect2": "Trên điện thoại, hãy quét mã QR trên màn hình máy tính bằng camera, hoặc gõ clipboardapp.org vào thanh địa chỉ.",
     "connect3": "Để kết nối thiết bị ở Wi-Fi khác hoặc dùng dữ liệu di động, hãy tạo một phòng. Tạo phòng mới từ “+ Phòng mới” rồi mời thiết bị còn lại vào bằng mã QR, hình hoặc liên kết. Mã QR mời có hiệu lực trong 10 phút.",
     "connect4": "Trên thiết bị mới, chạm vào “Nhập mã hình ảnh” rồi chạm lần lượt vào 4 hình đang hiện trên một thiết bị trong phòng. Người ở thiết bị đó phải chạm vào “Cho vào” thì bạn mới vào được.",
-    "connect5": "Chạm vào “Kết nối” trên thẻ thiết bị để mở một phòng chỉ dành cho hai bạn. Hai thiết bị được kết nối sau khi bạn kiểm tra thấy cả hai màn hình hiện cùng một hình.",
+    "connect5": "Chạm “Kết nối” ở một thiết bị trong danh sách để mở phòng chỉ dành cho hai bạn. Hai bạn kết nối khi cả hai màn hình hiện cùng một hình.",
     "connect6": "Để kiểm tra đã kết nối chưa, hãy xem tên con vật trên thẻ “Tôi” ở màn hình thiết bị kia, rồi tìm tên đó trong danh sách của bạn.",
     "connect7": "Khi có nhiều thiết bị trong “Mọi người”, chỉ những thiết bị mới nhất được hiển thị. Nếu không thấy thiết bị kia, hãy tạo một phòng để kết nối.",
     "sendTitle": "Gửi",

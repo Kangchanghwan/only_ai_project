@@ -283,7 +283,7 @@
     "connect2": "Scanne am Smartphone den QR-Code auf dem PC-Bildschirm mit der Kamera oder gib clipboardapp.org in die Adressleiste ein.",
     "connect3": "Um ein Gerät in einem anderen WLAN oder mit mobilen Daten zu verbinden, erstelle einen Raum. Erstelle über „+ Neuer Raum“ einen neuen Raum und hole das andere Gerät per QR-Code, Bildern oder Link dazu. Ein QR-Code zur Einladung gilt 10 Minuten.",
     "connect4": "Tippe auf dem neuen Gerät auf „Bildcode eingeben“ und tippe der Reihe nach auf die 4 Bilder, die auf einem Gerät im Raum angezeigt werden. Jemand an diesem Gerät muss auf „Hereinlassen“ tippen, bevor du beitreten kannst.",
-    "connect5": "Tippe auf einer Gerätekarte auf „Verbinden“, um einen Raum nur für euch beide zu öffnen. Ihr seid verbunden, sobald ihr geprüft habt, dass beide Bildschirme dasselbe Bild zeigen.",
+    "connect5": "Tippe in der Geräteliste bei einem Gerät auf „Verbinden“, um einen Raum nur für euch beide zu öffnen. Ihr verbindet euch, sobald beide Bildschirme dasselbe Bild zeigen.",
     "connect6": "Ob ihr verbunden seid: Schau auf dem Bildschirm des anderen Geräts nach dem Tiernamen auf der Karte „Ich“ und such diesen Namen in deiner Liste.",
     "connect7": "Wenn viele Geräte bei „Alle“ sind, werden nur die neuesten angezeigt. Wenn das andere Gerät fehlt, erstelle einen Raum, um euch zu verbinden.",
     "sendTitle": "Senden",

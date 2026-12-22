@@ -283,7 +283,7 @@
     "connect2": "På en mobil skannar du QR-koden på datorskärmen med kameran, eller skriver clipboardapp.org i adressfältet.",
     "connect3": "Vill du ansluta en enhet på ett annat Wi-Fi eller med mobildata, skapa ett rum. Skapa ett nytt rum med ”+ Nytt rum” och ta in den andra enheten med en QR-kod, bilder eller en länk. En QR-kod för inbjudan fungerar i 10 minuter.",
     "connect4": "Tryck på ”Ange bildkod” på den nya enheten och tryck i ordning på de 4 bilder som visas på en enhet i rummet. Någon vid den enheten måste trycka på ”Släpp in” innan du kan gå med.",
-    "connect5": "Tryck på ”Anslut” på ett enhetskort för att öppna ett rum bara för er två. Ni är anslutna när ni har kontrollerat att båda skärmarna visar samma bild.",
+    "connect5": "Tryck på ”Anslut” vid en enhet i enhetslistan för att öppna ett rum bara för er två. Ni ansluts när båda skärmarna visar samma bild.",
     "connect6": "Kontrollera anslutningen så här: titta på djurnamnet på kortet ”Jag” på den andra enhetens skärm och leta efter det namnet i din lista.",
     "connect7": "När många enheter finns i ”Alla” visas bara de senaste. Om du inte ser den andra enheten kan du skapa ett rum för att ansluta.",
     "sendTitle": "Skicka",

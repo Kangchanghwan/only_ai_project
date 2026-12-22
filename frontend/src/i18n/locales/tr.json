@@ -283,7 +283,7 @@
     "connect2": "Telefonda, PC ekranındaki QR kodunu kameranızla tarayın veya adres çubuğuna clipboardapp.org yazın.",
     "connect3": "Farklı bir Wi-Fi ağındaki ya da mobil verideki bir cihazı bağlamak için oda oluşturun. “+ Yeni oda” ile yeni bir oda oluşturun ve diğer cihazı QR kodu, resimler veya bağlantıyla davet edin. Davet QR kodu 10 dakika çalışır.",
     "connect4": "Yeni cihazda “Resim kodunu gir” düğmesine dokunun ve odadaki bir cihazda gösterilen 4 resme sırayla dokunun. Siz katılmadan önce o cihazdaki birinin “İçeri al” düğmesine dokunması gerekir.",
-    "connect5": "İki kişilik özel bir oda açmak için bir cihaz kartında “Bağlan” düğmesine dokunun. İki ekranın da aynı resmi gösterdiğini doğruladıktan sonra bağlanırsınız.",
+    "connect5": "Cihaz listesinde bir cihazda “Bağlan”a dokunun; yalnızca ikinizin olduğu bir oda açılır. İki ekranda da aynı resim göründüğünde bağlanırsınız.",
     "connect6": "Bağlantıyı kontrol etmek için diğer cihazın ekranındaki “Ben” kartında yazan hayvan adına bakın ve bu adı kendi listenizde bulun.",
     "connect7": "“Herkes” içinde çok sayıda cihaz olduğunda yalnızca en yeniler gösterilir. Diğer cihazı göremiyorsanız bağlanmak için bir oda oluşturun.",
     "sendTitle": "Gönder",

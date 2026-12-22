@@ -283,7 +283,7 @@
     "connect2": "En el móvil, escanea con la cámara el código QR de la pantalla del PC, o escribe clipboardapp.org en la barra de direcciones.",
     "connect3": "Para conectar un dispositivo en otra red Wi-Fi o con datos móviles, crea una sala. Crea una sala nueva desde «+ Sala nueva» y trae el otro dispositivo con un código QR, imágenes o un enlace. Un código QR de invitación funciona durante 10 minutos.",
     "connect4": "En el dispositivo nuevo, toca «Introducir código de imágenes» y toca en orden las 4 imágenes que se muestran en un dispositivo de la sala. Alguien de ese dispositivo tiene que tocar «Dejar entrar» antes de que puedas entrar.",
-    "connect5": "Toca «Conectar» en la tarjeta de un dispositivo para abrir una sala solo para vosotros dos. Quedáis conectados cuando comprobáis que ambas pantallas muestran la misma imagen.",
+    "connect5": "Toca «Conectar» en un dispositivo de la lista para abrir una sala solo para los dos. Os conectáis cuando ambas pantallas muestran la misma imagen.",
     "connect6": "Para comprobar la conexión, mira el nombre del animal en la tarjeta «Yo» de la pantalla del otro dispositivo y busca ese nombre en tu lista.",
     "connect7": "Cuando hay muchos dispositivos en «Todos», solo se muestran los más recientes. Si no ves el otro dispositivo, crea una sala para conectarlos.",
     "sendTitle": "Enviar",

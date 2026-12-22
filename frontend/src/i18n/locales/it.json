@@ -283,7 +283,7 @@
     "connect2": "Su un telefono, scansiona il codice QR sullo schermo del PC con la fotocamera o digita clipboardapp.org nella barra degli indirizzi.",
     "connect3": "Per connettere un dispositivo a una rete Wi-Fi o a dati mobili diversi, crea una stanza. Crea una nuova stanza da \"+ Nuova stanza\" e inserisci l'altro dispositivo con un codice QR, immagini o un collegamento. Un codice QR di invito funziona per 10 minuti.",
     "connect4": "Sul nuovo dispositivo, tocca \"Inserisci il codice a immagini\" e tocca le 4 immagini mostrate su un dispositivo nella stanza, in ordine. Qualcuno su quel dispositivo deve toccare \"Accedi\" prima che tu possa partecipare.",
-    "connect5": "Tocca \"Collega\" sulla scheda del dispositivo per aprire una stanza solo per voi due. Ti connetti dopo aver verificato che entrambi gli schermi mostrino la stessa immagine.",
+    "connect5": "Tocca «Collega» su un dispositivo dell’elenco per aprire una stanza solo per voi due. Vi collegate quando entrambi gli schermi mostrano la stessa immagine.",
     "connect6": "Per verificare di essere connesso, guarda il nome dell'animale sulla scheda \"Io\" sullo schermo dell'altro dispositivo e trova quel nome nell'elenco.",
     "connect7": "Quando molti dispositivi sono presenti in Tutti, vengono visualizzati solo quelli più recenti. Se non vedi l'altro dispositivo, crea una stanza per collegarvi.",
     "sendTitle": "Inviare",

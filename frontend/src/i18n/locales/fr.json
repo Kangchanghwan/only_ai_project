@@ -283,7 +283,7 @@
     "connect2": "Sur un téléphone, scannez avec l’appareil photo le code QR affiché sur l’écran du PC, ou saisissez clipboardapp.org dans la barre d’adresse.",
     "connect3": "Pour connecter un appareil sur un autre Wi-Fi ou en données mobiles, créez une salle. Créez une nouvelle salle avec « + Nouvelle salle » et faites venir l’autre appareil avec un code QR, des images ou un lien. Un code QR d’invitation est valable 10 minutes.",
     "connect4": "Sur le nouvel appareil, touchez « Saisir le code en images » puis touchez dans l’ordre les 4 images affichées sur un appareil de la salle. Quelqu’un sur cet appareil doit toucher « Laisser entrer » avant que vous puissiez entrer.",
-    "connect5": "Touchez « Connecter » sur la carte d’un appareil pour ouvrir une salle rien que pour vous deux. Vous êtes connectés après avoir vérifié que les deux écrans affichent la même image.",
+    "connect5": "Touchez « Connecter » sur un appareil de la liste pour ouvrir une salle rien que pour vous deux. Vous êtes connectés une fois que les deux écrans affichent la même image.",
     "connect6": "Pour vérifier la connexion, regardez le nom d’animal sur la carte « Moi » à l’écran de l’autre appareil, puis cherchez ce nom dans votre liste.",
     "connect7": "Quand de nombreux appareils sont dans « Tout le monde », seuls les plus récents s’affichent. Si l’autre appareil n’apparaît pas, créez une salle pour vous connecter.",
     "sendTitle": "Envoi",

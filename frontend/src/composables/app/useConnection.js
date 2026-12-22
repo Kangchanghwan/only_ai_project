@@ -40,7 +40,7 @@ export function useConnection(ctx) {
 
     // 파일 목록 다시 로드
     // 이제 들어 있지 않은 방(와이파이가 바뀐 경우의 이전 방)의 글만 비운다
-    const mine = new Set(ctx.allRoomIds.value)
+    const mine = new Set([...ctx.allRoomIds.value, ...(ctx.privateRooms?.rooms || []).map((r) => r.roomId)])
     for (const x of [...ctx.textShare.sharedTexts.value]) if (!mine.has(x.roomId)) ctx.textShare.removeText(x.id)
     ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
     // 보관 중인 텍스트를 다시 받아 textId로 합친다

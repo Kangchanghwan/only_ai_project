@@ -283,7 +283,7 @@
     "connect2": "On a phone, scan the QR code on the PC screen with the camera, or type clipboardapp.org in the address bar.",
     "connect3": "To connect a device on a different Wi-Fi or on mobile data, make a room. Create a new room from '+ New room' and bring in the other device with a QR code, pictures, or a link. An invite QR code works for 10 minutes.",
     "connect4": "On the new device, tap 'Enter picture code' and tap the 4 pictures shown on a device in the room, in order. Someone on that device has to tap 'Let in' before you can join.",
-    "connect5": "Tap 'Connect' on a device card to open a room just for the two of you. You connect after checking that both screens show the same picture.",
+    "connect5": "Tap 'Connect' on a device in the device list to open a room just for the two of you. You connect after checking that both screens show the same picture.",
     "connect6": "To check that you're connected, look at the animal name on the 'Me' card on the other device's screen and find that name in your list.",
     "connect7": "When many devices are in Everyone, only the most recent ones are shown. If you don't see the other device, make a room to connect.",
     "sendTitle": "Send",
