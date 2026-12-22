@@ -367,7 +367,7 @@
     "useCase5": "Khi muốn xóa vị trí khỏi ảnh hoặc sửa tài liệu Hangul, Office ngay trong phòng",
     "safetyTitle": "Có an toàn không?",
     "safety1": "Phạm vi chia sẻ mặc định là “Cùng mạng”, nên chỉ các thiết bị dùng chung IP công cộng mới thấy. Để gửi cho mọi người, hãy chọn tab “Công khai” hoặc mở trang bằng mã QR chia sẻ công khai; lần gửi đầu tiên bạn sẽ được hỏi xác nhận thêm một lần.",
-    "safety2": "Khi mọi thiết bị rời đi, tệp và văn bản sẽ sớm bị xóa; dù đang kết nối, tệp vẫn được dọn sau tối đa 1 ngày. Không tài khoản, không lưu lịch sử.",
+    "safety2": "Khi mọi thiết bị rời đi, tệp và văn bản sẽ sớm bị xóa; dù đang kết nối, tệp vẫn được dọn sau tối đa 1 ngày. Không cần tài khoản.",
     "safety3": "Dữ liệu truyền đi được mã hóa bằng HTTPS và mã nguồn được công khai trên GitHub.",
     "faqTitle": "Câu hỏi thường gặp",
     "faq1q": "Có thực sự miễn phí không?",
