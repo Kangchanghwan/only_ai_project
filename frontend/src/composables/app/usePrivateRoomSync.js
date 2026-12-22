@@ -103,7 +103,7 @@ export function usePrivateRoomSync(ctx) {
     else if (expiredGroup > 0) ctx.notification.showInfo(t('group.expired'))
     if (joined.length > 0) {
       trackEvent('pair_rejoin', { count: joined.length })
-      ctx.textQueue.loadRooms(joined)
+      ctx.textQueue.loadRooms(joined, { reconcile: true })
       // 방금 보낸 ip/global 목록 요청이 오는 중이면 같이 쓰고, 새로 들어간 방만 더 요청한다 (같은 방 두 번 요청·첫 응답 폐기 방지)
       await ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE, reuseInflight: true })
     }

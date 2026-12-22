@@ -69,6 +69,9 @@ export function useTextFlow(ctx) {
         : { ...base, content: newText.content }
     const target = ctx.publishTargetForScope(targetScope)
     let res = { success: true }
+    // 서버 답을 받기 전에는 재연결 정리에서 빼 둔다
+    const pendingEntry = ctx.textShare.sharedTexts.value.find((x) => x.id === newText.id)
+    if (pendingEntry) pendingEntry.sending = true
     try {
       if (typeof ctx.socket.publishWithAck === 'function') res = await ctx.socket.publishWithAck(message, target)
       else ctx.socket.publishMessage(message, target)
@@ -78,6 +81,7 @@ export function useTextFlow(ctx) {
       ctx.notification.showError(t('notification.connectFailed'))
       return false
     }
+    if (pendingEntry) delete pendingEntry.sending
     if (res?.success === false) {
       // 속도 제한 등으로 서버가 받지 않았다: 아무에게도 가지 않았으므로 입력을 남긴다
       ctx.textShare.removeText(newText.id)
