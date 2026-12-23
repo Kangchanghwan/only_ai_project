@@ -1,6 +1,6 @@
 # Intent: 영어 hwp 착지 페이지 2개 (PDF 변환, 열기·수정)
 
-Author: growth-operator (agent). Status: shipped(머지 후). Created: 2026-12-23.
+Author: growth-operator (agent). Status: shipped. Created: 2026-12-23.
 Trigger: intent 0065에서 낸 한국어 hwp 페이지의 영어판이 없다. 한국 학교·관공서에서 hwp를 받은 외국인·유학생이 영어로 찾는 검색어("hwp to pdf", "how to open hwp file")를 받는 페이지가 영어 가이드에 없다.
 
 ## Problem
