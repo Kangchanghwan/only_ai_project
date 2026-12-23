@@ -3257,6 +3257,101 @@ No, a link only pre-fills text. Files go through the Choose files button, or thr
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/hwp-to-pdf.html
+
+# HWP to PDF: convert an HWP file online without Hancom Office
+
+You have a `.hwp` file and you need a PDF, but the computer in front of you does not have Hancom Office. You can convert it in the browser: upload the file to a Clipboard Share room, open its ⋯ menu and choose **Convert to PDF**. The PDF shows up as a new file next to the original.
+
+HWP is the file format of Hangul, the word processor from Hancom that you will run into with Korean schools and public offices. The steps below use the free website only: no account and no install. Checked in December 2026.
+
+## How to convert HWP to PDF
+- **Create a room.** On a PC, open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) and press **+ New room** next to the tabs, then **Create a new room**. An invite window opens; press **Close** if you are working on this computer only.
+- **Upload the HWP file.** Press **Choose files** and pick your `.hwp` or `.hwpx` file. It appears in the room list.
+- **Choose Convert to PDF.** Press ⋯ on the file. The menu has **Edit**, **Convert to PDF**, **Share via QR code** and **Delete**. Pick **Convert to PDF**.
+- **Wait for the message.** A progress card shows **Converting to PDF** and **Uploading**. When it is done you see **Converted to PDF:** followed by the new file name. A one-page test file with two lines took about 12 seconds on a Mac.
+- **Save the PDF.** Press **Receive** on the PDF to download it. Open it and check the pages before you send or submit it.
+
+## Good to know
+- The PDF made from an HWP file holds each page as a picture. You can view and print it, but you cannot select or copy the text.
+- Your HWP file stays as it was. If you convert the same file again, the new PDF gets a number, such as `_1`, at the end of its name.
+- Need to change a date or a name before converting? Choose **Edit** in the same menu, save, then convert. See [how to open an HWP file without Hancom Office](https://www.clipboardapp.org/en/guide/open-hwp-file-without-hancom.html).
+- If the document has tables, pictures or unusual fonts, open the PDF and compare it with what you expected.
+- Each file can be up to 5GB.
+- Only devices in the room can open its files, and they are encrypted on your device. Files are deleted automatically, at most after 1 day, so save what you need.
+- The **Same network** tab is shared with everyone behind the same public IP address. On school, office or cafe Wi-Fi, use a room.
+
+## Questions
+
+### Can I convert HWP to PDF without Hancom Office?
+
+Yes. The steps above need only a web browser. If Hancom Office is already on your computer, you can of course use that instead.
+
+### Is it free? Do I need an account?
+
+It is free, with no sign-up and nothing to install.
+
+### Why can I not copy text from the PDF?
+
+For HWP files, each page of the PDF is a picture. It is fine for reading, printing and submitting, not for copying text out.
+
+### Does it work on a phone?
+
+The ⋯ menu on a phone also has **Convert to PDF**. We only timed the conversion on a computer. If it does not finish on your phone, join the same room from a PC with **+ Invite** and convert it there.
+
+[Convert an HWP file](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/open-hwp-file-without-hancom.html
+
+# How to open an HWP file without Hancom Office
+
+A Korean school or public office sent you a `.hwp` file and your computer does not know what to do with it. You can open it in the browser: upload it to a Clipboard Share room, open the file's ⋯ menu and choose **Edit**. The document opens in an HWP editor where you can read it, fill it in and save it as HWP again.
+
+HWP is the file format of Hangul, the word processor from Hancom. You do not need Hancom Office, an account or an install for these steps. The editor menus are in English when you use the English site. Checked on a Mac in December 2026.
+
+## Open and edit an HWP file on a computer
+- **Create a room.** On a PC, open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) and press **+ New room** next to the tabs, then **Create a new room**. An invite window opens; press **Close** if you are working on this computer only.
+- **Upload the HWP file.** Press **Choose files** and pick your `.hwp` or `.hwpx` file. If the file is on your phone, press **+ Invite** on the computer, scan the QR code with the phone and upload it from there.
+- **Choose Edit.** Press ⋯ on the file and pick **Edit**. On a PC the editor opens in a new tab with File, Edit, View, Insert, Format, Page, Table and Tools menus. Keep the room tab open while you work.
+- **Read it or fill it in.** Click in the page and type. After a change, the room tab shows **Modified** next to the file name.
+- **Save.** Press Ctrl+S (Cmd+S on a Mac) in the editor to replace the copy in the room. The **Save ▾** button in the room tab also offers **Save (overwrite original)**, **Save to room as…**, **Download as HWP** and **Download as HWPX**.
+
+## Opening HWP on a phone
+
+The same **Edit** item is in the ⋯ menu on a phone. There it opens a text-only mode without a toolbar, which suits reading and quick fixes. **Save ▾** is at the top of the screen. For tables or formatting, use a computer in the same room.
+
+## Good to know
+- Only need to read, print or submit it? [Convert the HWP file to PDF](https://www.clipboardapp.org/en/guide/hwp-to-pdf.html) from the same menu.
+- **Save (overwrite original)** replaces the copy in the room. The file that was on your device before you uploaded it is not touched.
+- Open the saved file and check it before you hand it in.
+- The editor shows the document as written. It does not translate the Korean text.
+- Only devices in the room can open its files, and they are encrypted on your device. Files are deleted automatically, at most after 1 day, so save what you need.
+- The **Same network** tab is shared with everyone behind the same public IP address. On school, office or cafe Wi-Fi, use a room.
+
+## Questions
+
+### What is a .hwp file?
+
+It is a document made with Hangul, the word processor from Hancom. `.hwpx` is a related format, and both can be uploaded and opened this way.
+
+### Can I edit an HWP file online for free?
+
+Yes. Upload it to a room and choose Edit. There is no payment, sign-up or install.
+
+### Does it work on a Mac?
+
+Yes. The computer steps on this page were checked on a Mac.
+
+### Can I keep the original and save a new copy?
+
+Yes. Choose **Save to room as…** to add a new file, or download it as HWP or HWPX.
+
+[Open an HWP file](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html
 
 # PCとスマホでクリップボードを共有する方法（Windows・iPhone・Android）
