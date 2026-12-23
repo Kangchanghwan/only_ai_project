@@ -372,6 +372,8 @@ export function useFileManager() {
       lock = null,
       // 폴더 공유: { id, path, root? } 또는 파일별로 그 값을 돌려주는 함수. 없으면 일반 업로드
       folder: folderOption = null,
+      // 편집기가 원본 자리에 저장할 때만 true. 아니면 서버가 같은 이름에 번호를 붙여 둘 다 남긴다
+      overwrite = false,
       // 내용 지문: (file) => Promise<64hex|null>. 실패(null)해도 업로드는 진행한다. 없으면 지문 없이 올린다
       hashOf = null
     } = options
@@ -467,7 +469,7 @@ export function useFileManager() {
       try {
         targets = await r2Service.getUploadUrls(
           roomId,
-          small.map(file => ({ fileName: file.name, contentType: file.type || 'application/octet-stream', size: file.size, ...(folderOf(file) ? { folder: folderOf(file) } : {}), ...hPart(file) }))
+          small.map(file => ({ fileName: file.name, contentType: file.type || 'application/octet-stream', size: file.size, ...(folderOf(file) ? { folder: folderOf(file) } : {}), ...(overwrite ? { overwrite: true } : {}), ...hPart(file) }))
         )
       } catch (err) {
         console.error('[useFileManager] 배치 presign 실패:', err)
@@ -489,6 +491,7 @@ export function useFileManager() {
         const res = await multipartUpload(roomId, file, {
           api: r2Service.multipartApi,
           folder: folderOf(file) || undefined,
+          ...(overwrite ? { overwrite: true } : {}),
           ...hPart(file),
           signal: handle.controller.signal,
           onCommit: () => { handle.state = 'committed' },
@@ -564,6 +567,7 @@ export function useFileManager() {
       let proxied = null
       const viaProxy = () => r2Service.uploadViaProxy(roomId, file, {
         folder: folderOf(file) || undefined,
+        ...(overwrite ? { overwrite: true } : {}),
         ...hPart(file),
         signal: handle.controller.signal,
         onProgress: percent => onProgress?.(file, percent)

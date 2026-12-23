@@ -187,7 +187,7 @@
     "clearAll": "Cancella tutti i testi",
     "autoShareHint": "Il testo viene condiviso automaticamente quando incolli (Ctrl+V/Cmd+V)",
     "delete": "Eliminare",
-    "prefillNote": "Questo testo proviene da un collegamento. Controllalo, quindi premi \"Condividi\" per inviarlo.",
+    "prefillNote": "Questo testo proviene da un collegamento. Controllalo, quindi premi \"Invia\" per inviarlo.",
     "sentStatus": "Condiviso. Ora appare nell'elenco dei testi sui dispositivi collegati.",
     "sendFailedStatus": "Impossibile condividere. Per favore riprova.",
     "lockedTitle": "Testo bloccato",

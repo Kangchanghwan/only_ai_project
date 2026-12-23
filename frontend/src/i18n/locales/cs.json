@@ -187,7 +187,7 @@
     "clearAll": "Vymazat všechny texty",
     "autoShareHint": "Text se po vložení (Ctrl+V / Cmd+V) sdílí automaticky",
     "delete": "Smazat",
-    "prefillNote": "Tento text přišel z odkazu. Zkontrolujte ho a stiskněte „Sdílet“ pro odeslání.",
+    "prefillNote": "Tento text přišel z odkazu. Zkontrolujte ho a stiskněte „Odeslat“ pro odeslání.",
     "sentStatus": "Sdíleno. Text se zobrazí v seznamu na připojených zařízeních.",
     "sendFailedStatus": "Sdílení se nezdařilo. Zkuste to znovu.",
     "lockedTitle": "Zamčený text",

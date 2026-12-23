@@ -187,7 +187,7 @@
     "clearAll": "Összes szöveg törlése",
     "autoShareHint": "A szöveg beillesztéskor (Ctrl+V / Cmd+V) automatikusan megosztásra kerül",
     "delete": "Törlés",
-    "prefillNote": "Ez a szöveg egy linkből érkezett. Ellenőrizd, majd nyomd meg a „Megosztás” gombot a küldéshez.",
+    "prefillNote": "Ez a szöveg egy linkből érkezett. Ellenőrizd, majd nyomd meg a „Küldés” gombot a küldéshez.",
     "sentStatus": "Megosztva. Megjelent a csatlakozott eszközök szöveglistájában.",
     "sendFailedStatus": "Nem sikerült megosztani. Próbáld újra.",
     "lockedTitle": "Zárolt szöveg",

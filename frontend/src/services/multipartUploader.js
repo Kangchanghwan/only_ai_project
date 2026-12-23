@@ -201,7 +201,7 @@ export async function multipartUpload(roomId, file, opts) {
     }
   }
   if (!session) {
-    const created = await api.create(roomId, { fileName: file.name, contentType, size: file.size, ...(opts.folder ? { folder: opts.folder } : {}), ...(opts.h ? { h: opts.h } : {}) })
+    const created = await api.create(roomId, { fileName: file.name, contentType, size: file.size, ...(opts.folder ? { folder: opts.folder } : {}), ...(opts.h ? { h: opts.h } : {}), ...(opts.overwrite ? { overwrite: true } : {}) })
     session = { uploadId: created.uploadId, key: created.key, partSize: created.partSize, createdAt: now() }
     save(session)
   }

@@ -187,7 +187,7 @@
     "clearAll": "Rensa alla texter",
     "autoShareHint": "Text delas automatiskt när du klistrar in (Ctrl+V / Cmd+V)",
     "delete": "Ta bort",
-    "prefillNote": "Den här texten kom från en länk. Kontrollera den och tryck på ”Dela” för att skicka.",
+    "prefillNote": "Den här texten kom från en länk. Kontrollera den och tryck på ”Skicka” för att skicka.",
     "sentStatus": "Delat. Texten syns nu i textlistan på anslutna enheter.",
     "sendFailedStatus": "Det gick inte att dela. Försök igen.",
     "lockedTitle": "Låst text",

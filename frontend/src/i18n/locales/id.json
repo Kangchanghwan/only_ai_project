@@ -187,7 +187,7 @@
     "clearAll": "Hapus Semua Teks",
     "autoShareHint": "Teks dibagikan otomatis saat ditempel (Ctrl+V / Cmd+V)",
     "delete": "Hapus",
-    "prefillNote": "Teks ini berasal dari tautan. Periksa, lalu tekan \"Bagikan\" untuk mengirim.",
+    "prefillNote": "Teks ini berasal dari tautan. Periksa, lalu tekan \"Kirim\" untuk mengirim.",
     "sentStatus": "Dibagikan. Sekarang muncul di daftar teks perangkat yang terhubung.",
     "sendFailedStatus": "Gagal membagikan. Coba lagi.",
     "lockedTitle": "Teks terkunci",

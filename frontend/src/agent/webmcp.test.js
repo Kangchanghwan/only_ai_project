@@ -70,7 +70,7 @@ describe('webmcp tools', () => {
     const tools = await setup(ctx)
     const out = await tools.send_text.execute({ text: 'hello' })
     expect(ctx.handleAddText).toHaveBeenCalledWith('hello', undefined)
-    expect(out).toEqual({ sent: true, scope: 'same_network', devices: 1, keptMinutes: 10 })
+    expect(out).toEqual({ sent: true, scope: 'same_network', devices: 1, keptMinutes: 1440, deletedMinutesAfterEveryoneLeaves: 10 })
   })
 
   it('same_network maps to ip', async () => {

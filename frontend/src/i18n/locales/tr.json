@@ -187,7 +187,7 @@
     "clearAll": "Tüm Metinleri Temizle",
     "autoShareHint": "Yapıştırdığınızda (Ctrl+V / Cmd+V) metin otomatik paylaşılır",
     "delete": "Sil",
-    "prefillNote": "Bu metin bir bağlantıdan geldi. Kontrol edip göndermek için \"Paylaş\"a dokunun.",
+    "prefillNote": "Bu metin bir bağlantıdan geldi. Kontrol edip göndermek için \"Gönder\"a dokunun.",
     "sentStatus": "Paylaşıldı. Bağlı cihazların metin listesinde görünüyor.",
     "sendFailedStatus": "Paylaşılamadı. Lütfen tekrar deneyin.",
     "lockedTitle": "Kilitli metin",

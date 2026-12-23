@@ -220,7 +220,7 @@ export function registerMultipartRoutes(
             const lockId = variant.locked ? randomBytes(16).toString('hex') : null;
             const { uploadId, key } = lockId && lockMeta
                 ? await r2.createLockedMultipartUpload(roomId, lockId, lockMeta)
-                : await r2.createMultipartUpload(roomId, fileName, contentType);
+                : await r2.createMultipartUpload(roomId, fileName, contentType, { size: declared, overwrite: req.body?.overwrite === true });
             putRecord(uploadId, {
                 roomId,
                 key,

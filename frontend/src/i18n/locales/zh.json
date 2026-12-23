@@ -187,7 +187,7 @@
     "clearAll": "清除所有文本",
     "autoShareHint": "粘贴(Ctrl+V / Cmd+V)后文字会自动分享",
     "delete": "删除",
-    "prefillNote": "这段文字来自链接。确认内容后点击“分享”即可发送。",
+    "prefillNote": "这段文字来自链接。确认内容后点击“发送”即可发送。",
     "sentStatus": "已分享，已出现在已连接设备的文本列表中。",
     "sendFailedStatus": "分享失败，请重试。",
     "lockedTitle": "已锁定的文本",

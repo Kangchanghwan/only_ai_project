@@ -34,3 +34,10 @@ describe('media 편집 대상', () => {
     ['a.txt', false, false], ['a.txt', true, false], ['a.gif', true, false],
   ])('canEditOn(%s, phone=%s) = %s', (n, phone, ok) => expect(canEditOn(n, phone)).toBe(ok))
 })
+
+describe('storedNameOf: 서버와 같은 규칙', () => {
+  it('한글·영문이 아닌 글자도 남긴다', () => {
+    expect(storedNameOf('資料 会議.pdf')).toBe('資料_会議.pdf')
+    expect(storedNameOf('отчёт (1).pdf')).toBe('отчёт_1.pdf')
+  })
+})

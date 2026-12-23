@@ -26,6 +26,21 @@ describe('editRoom.replace (원본 덮어쓰기)', () => {
     expect(r).toEqual({ ok: true, next: orig, removed: true })
     expect(remove).not.toHaveBeenCalled()
   })
+  it('원본 자리에 저장할 때만 덮어쓰라고 알린다 (이름 대소문자도 원본 그대로)', async () => {
+    const orig = { roomId: 'r', name: '보고서.DOCX' }
+    const { hooks, upload } = setup([orig])
+    await hooks.replace(orig, mk('보고서.docx', orig), 'ip')
+    expect(upload.mock.calls[0][0].name).toBe('보고서.DOCX')
+    expect(upload.mock.calls[0][3]).toEqual({ overwrite: true })
+  })
+  it('doc → docx 인데 같은 이름 docx 가 이미 있으면 덮지 않고, 번호가 붙은 새 항목을 돌려준다', async () => {
+    const orig = { roomId: 'r', name: 'a.doc' }
+    const added = { roomId: 'r', name: 'a_2.docx' }
+    const { hooks, upload } = setup([orig, { roomId: 'r', name: 'a.docx' }])
+    const r = await hooks.replace(orig, mk('a.docx', added), 'ip')
+    expect(upload.mock.calls[0][3]).toEqual({})
+    expect(r.next).toBe(added)
+  })
   it('doc → docx: 올린 뒤 원본 doc 을 지우고 새 항목을 돌려준다', async () => {
     const orig = { roomId: 'r', name: 'a.doc' }
     const added = { roomId: 'r', name: 'a.docx' }

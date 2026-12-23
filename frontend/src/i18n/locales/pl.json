@@ -187,7 +187,7 @@
     "clearAll": "Wyczyść wszystkie teksty",
     "autoShareHint": "Tekst jest udostępniany automatycznie po wklejeniu (Ctrl+V / Cmd+V)",
     "delete": "Usuń",
-    "prefillNote": "Ten tekst pochodzi z linku. Sprawdź go i naciśnij „Udostępnij”, aby wysłać.",
+    "prefillNote": "Ten tekst pochodzi z linku. Sprawdź go i naciśnij „Wyślij”, aby wysłać.",
     "sentStatus": "Udostępniono. Tekst pojawił się na liście na połączonych urządzeniach.",
     "sendFailedStatus": "Nie udało się udostępnić. Spróbuj ponownie.",
     "lockedTitle": "Zablokowany tekst",

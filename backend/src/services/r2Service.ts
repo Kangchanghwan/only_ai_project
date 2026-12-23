@@ -70,6 +70,7 @@ class R2Service {
   private lockedListCache = new Map<string, { files: LockedFileEntry[]; expires: number }>();
 
   /** 비어 있음이 확인된 룸 (roomId → 확인 시각). 쓰기·presign이 일어나면 즉시 지운다 */
+  private static readonly NAME_HOLD_MS = 60 * 1000;
   private knownEmpty = new Map<string, number>();
   static readonly KNOWN_EMPTY_TTL_MS = 15 * 60_000;
 
@@ -174,9 +175,9 @@ class R2Service {
     // 공백, 탭, 줄바꿈을 언더스코어로 변환
     let sanitized = baseName.replace(/\s+/g, '_');
 
-    // URL-safe 문자만 허용 (영문, 숫자, 한글, 점, 하이픈, 언더스코어)
-    // Unicode property escape를 사용하여 한글을 안정적으로 매칭
-    sanitized = sanitized.replace(/[^a-zA-Z0-9\p{Script=Hangul}._-]/gu, '');
+    // 모든 언어의 글자·결합 부호·숫자와 점, 하이픈, 언더스코어만 허용한다 (주소에는 인코딩해서 넣는다).
+    // 프런트 utils/editTarget.js 의 storedNameOf 와 같은 규칙이어야 한다
+    sanitized = sanitized.replace(/[^\p{L}\p{M}\p{N}._-]/gu, '');
 
     // 빈 문자열이면 기본값 사용
     if (!sanitized) {
@@ -186,10 +187,80 @@ class R2Service {
     // 파일명 길이 제한 (확장자 포함 255자)
     const maxBaseLength = 255 - extension.length;
     if (sanitized.length > maxBaseLength) {
-      sanitized = sanitized.slice(0, maxBaseLength);
+      // 글자 하나가 두 칸을 쓰는 문자(서로게이트 쌍)의 가운데에서 잘리면 반쪽을 버린다
+      sanitized = sanitized.slice(0, maxBaseLength).replace(/[\uD800-\uDBFF]$/, '');
     }
 
     return sanitized + extension;
+  }
+
+  /** 방금 내준 저장 이름. 아직 올라가지 않은 이름을 다른 파일에 또 주지 않기 위한 메모리 기록 (키 → 크기·만료) */
+  private issuedNames = new Map<string, { size: number | null; until: number }>();
+
+  /**
+   * 방에서 겹치지 않는 저장 이름들을 정한다. 이미 있으면 "이름_2.ext"처럼 번호를 붙인다.
+   * 같은 이름·같은 크기로 방금 내준 이름은, 올라간 파일이 없으면 다시 준다(실패 뒤 다시 시도).
+   * overwrite 인 파일(편집기의 덮어쓰기 저장)은 이름을 그대로 쓴다.
+   */
+  async reserveFileNames(
+    roomId: string,
+    files: Array<{ fileName: string; size?: unknown; overwrite?: unknown }>,
+    holdMs: number = R2Service.NAME_HOLD_MS
+  ): Promise<string[]> {
+    const wants = files.map((f) => this.sanitizeFileName(f.fileName));
+    if (files.every((f) => f.overwrite === true)) return wants;
+
+    const prefix = `${roomId}/`;
+    let taken = new Set<string>();
+    try {
+      taken = new Set((await this.listAllKeys(prefix)).map((k) => k.slice(prefix.length)));
+    } catch (error) {
+      // 목록을 못 읽어도 업로드는 막지 않는다 (이때는 방금 내준 이름만 피한다)
+      logger.warn(`[R2Service] 이름 겹침 확인 실패: ${error instanceof Error ? error.name : 'error'}`);
+    }
+    const now = Date.now();
+    for (const [k, v] of this.issuedNames) if (v.until <= now) this.issuedNames.delete(k);
+
+    const inBatch = new Set<string>();
+    return wants.map((want, i) => {
+      if (files[i].overwrite === true) return want;
+      const size = typeof files[i].size === 'number' ? (files[i].size as number) : null;
+      const free = (name: string): boolean => {
+        if (taken.has(name) || inBatch.has(name)) return false;
+        const issued = this.issuedNames.get(prefix + name);
+        return !issued || (size !== null && issued.size === size);
+      };
+      const dot = want.lastIndexOf('.');
+      const base = dot > 0 ? want.slice(0, dot) : want;
+      const ext = dot > 0 ? want.slice(dot) : '';
+      let name = want;
+      for (let n = 2; !free(name); n++) name = this.sanitizeFileName(`${base.slice(0, 255 - ext.length - 8)}_${n}${ext}`);
+      inBatch.add(name);
+      this.issuedNames.set(prefix + name, { size, until: now + holdMs });
+      return name;
+    });
+  }
+
+  /** 취소된 업로드의 이름을 다시 쓸 수 있게 한다 */
+  releaseFileName(key: string): void {
+    this.issuedNames.delete(key);
+  }
+
+  /** 파일이 남아 있는 공개 범위 방 ID (서버를 다시 켠 뒤 삭제 예약을 되살릴 때 쓴다). 1:1·그룹 방은 빼고 돌려준다 */
+  async listOpenRoomIds(): Promise<string[]> {
+    const ids = new Set<string>();
+    const buckets = [this.bucketName, ...(this.lockedBucketName ? [this.lockedBucketName] : [])];
+    for (const bucket of buckets) {
+      let continuationToken: string | undefined;
+      do {
+        const res = await this.client.send(
+          new ListObjectsV2Command({ Bucket: bucket, Prefix: 'room-', Delimiter: '/', ContinuationToken: continuationToken })
+        );
+        for (const p of res.CommonPrefixes || []) if (p.Prefix) ids.add(p.Prefix.replace(/\/$/, ''));
+        continuationToken = res.NextContinuationToken;
+      } while (continuationToken);
+    }
+    return [...ids];
   }
 
   /**
@@ -227,9 +298,10 @@ class R2Service {
     expiresIn: number = 3600
   ): Promise<UploadTarget[]> {
     this.knownEmpty.delete(roomId);
+    const names = await this.reserveFileNames(roomId, files);
     return Promise.all(
-      files.map(async ({ fileName, contentType, size }) => {
-        const safeName = this.sanitizeFileName(fileName);
+      files.map(async ({ contentType, size }, i) => {
+        const safeName = names[i];
         const target: UploadTarget = await this.getUploadPresignedUrl(roomId, safeName, contentType, expiresIn, size);
 
         if (contentType.startsWith('image/')) {
@@ -291,6 +363,7 @@ class R2Service {
 
   /** 키 목록을 DeleteObjects 최대 크기 단위로 나눠 삭제합니다 */
   private async deleteKeys(keys: string[], bucket: string = this.bucketName): Promise<void> {
+    for (const k of keys) this.issuedNames.delete(k); // 지운 이름은 바로 다시 쓸 수 있다
     for (let i = 0; i < keys.length; i += DELETE_BATCH_SIZE) {
       const chunk = keys.slice(i, i + DELETE_BATCH_SIZE);
       await this.client.send(
@@ -510,10 +583,12 @@ class R2Service {
   async createMultipartUpload(
     roomId: string,
     fileName: string,
-    contentType: string
+    contentType: string,
+    opts: { size?: number; overwrite?: boolean } = {}
   ): Promise<{ uploadId: string; key: string; fileName: string }> {
     this.knownEmpty.delete(roomId);
-    const safeName = this.sanitizeFileName(fileName);
+    // 큰 파일은 올리는 데 오래 걸리므로 이름을 1시간 잡아 둔다 (취소하면 푼다)
+    const [safeName] = await this.reserveFileNames(roomId, [{ fileName, ...opts }], 60 * 60 * 1000);
     const key = `${roomId}/${safeName}`;
     const res = await this.client.send(
       new CreateMultipartUploadCommand({ Bucket: this.bucketName, Key: key, ContentType: contentType })
@@ -607,6 +682,7 @@ class R2Service {
   }
 
   async abortMultipartUpload(key: string, uploadId: string, bucket: string = this.bucketName): Promise<void> {
+    this.releaseFileName(key);
     await this.client.send(
       new AbortMultipartUploadCommand({ Bucket: bucket, Key: key, UploadId: uploadId })
     );

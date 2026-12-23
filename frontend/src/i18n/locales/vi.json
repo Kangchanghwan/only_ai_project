@@ -187,7 +187,7 @@
     "clearAll": "Xóa tất cả văn bản",
     "autoShareHint": "Văn bản được chia sẻ tự động khi bạn dán (Ctrl+V / Cmd+V)",
     "delete": "Xóa",
-    "prefillNote": "Văn bản này đến từ một liên kết. Kiểm tra rồi nhấn \"Chia sẻ\" để gửi.",
+    "prefillNote": "Văn bản này đến từ một liên kết. Kiểm tra rồi nhấn \"Gửi\" để gửi.",
     "sentStatus": "Đã chia sẻ. Văn bản đã hiện trong danh sách trên các thiết bị đã kết nối.",
     "sendFailedStatus": "Không chia sẻ được. Vui lòng thử lại.",
     "lockedTitle": "Văn bản đã khóa",

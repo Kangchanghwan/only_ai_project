@@ -6,7 +6,8 @@ import { isGroupRoomId } from '../utils/groupRoom'
 import { countOtherDevices, countRoomDevices } from '../utils/devices'
 import { trackEvent } from '../utils/analytics'
 
-const KEPT_MINUTES = 10
+// 서버가 텍스트를 보관하는 최대 시간(분). backend utils/textQueue.ts 의 ttlFor 와 같아야 한다
+const KEPT_MINUTES = { everyone: 10, same_network: 1440, private: 1440, group: 1440 }
 // 도구가 쓰는 범위 이름 → 앱의 실제 범위 id ('current'는 덮어쓰지 않고 현재 범위를 그대로 쓴다)
 export const SCOPE_MAP = { same_network: 'ip', everyone: 'global' }
 
@@ -80,7 +81,10 @@ function sendTextTool(ctx) {
       const n = countOtherDevices(deviceList(ctx, target), ctx.devicesStore.mySocketId, ctx.devicesStore.myIdentity)
       if (Number.isFinite(n)) out.devices = n
     } catch { /* 기기 수를 못 구하면 생략 */ }
-    out.keptMinutes = KEPT_MINUTES
+    const kept = KEPT_MINUTES[roomTypeOf(target)]
+    if (kept) out.keptMinutes = kept
+    // 같은 네트워크는 기기가 모두 나가면 하루를 채우지 않고 10분 뒤 지워진다
+    if (target === 'ip') out.deletedMinutesAfterEveryoneLeaves = 10
     return out
   }
 }

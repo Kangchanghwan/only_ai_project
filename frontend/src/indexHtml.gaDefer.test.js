@@ -21,8 +21,9 @@ describe('index.html: gtag/js 는 load 이후로 미룬다', () => {
     try {
       // eslint-disable-next-line no-new-func
       new Function(gaScript)()
-      expect(window.dataLayer.map((a) => a[0])).toEqual(['js', 'config'])
-      expect(window.dataLayer[1][2]).toEqual({ page_location: 'https://www.clipboardapp.org/?utm_source=x' })
+      expect(window.dataLayer.map((a) => a[0])).toEqual(['consent', 'set', 'js', 'config'])
+      expect(window.dataLayer[0][2]).toMatchObject({ ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+      expect(window.dataLayer[3][2]).toEqual({ allow_google_signals: false, allow_ad_personalization_signals: false, page_location: 'https://www.clipboardapp.org/?utm_source=x' })
       expect(gaTags()).toHaveLength(0)
       expect(rIC).toHaveBeenCalledWith(expect.any(Function), { timeout: 3000 })
       rIC.mock.calls[0][0](); rIC.mock.calls[0][0]()
@@ -34,7 +35,7 @@ describe('index.html: gtag/js 는 load 이후로 미룬다', () => {
     window.requestIdleCallback = vi.fn()
     new Function(gaScript)()
     vi.unstubAllGlobals()
-    expect(window.dataLayer[1][2]).toEqual({ page_location: 'https://www.clipboardapp.org/?utm_source=x' })
+    expect(window.dataLayer[3][2]).toEqual({ allow_google_signals: false, allow_ad_personalization_signals: false, page_location: 'https://www.clipboardapp.org/?utm_source=x' })
   })
   it('내부 트래픽 표시가 있으면 로드하지 않는다', () => {
     vi.stubGlobal('location', { hostname: 'www.clipboardapp.org', search: '', href: 'https://www.clipboardapp.org/' })

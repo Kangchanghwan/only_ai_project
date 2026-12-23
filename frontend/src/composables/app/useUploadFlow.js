@@ -143,6 +143,7 @@ export function useUploadFlow(ctx) {
       lock,
       ...(hashCtx.kind === 'global' ? {} : { hashOf: (file) => roomHashOf(file, hashCtx) }),
       ...(folderMode ? { folder: extra.folder } : {}),
+      ...(extra.overwrite === true ? { overwrite: true } : {}),
       onQueue: (file, handle) => progress.queue(file, handle),
       onStart: (file) => progress.start(file),
       onCancel: (file, info) => progress.cancelled(file, info),
