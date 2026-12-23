@@ -38,12 +38,17 @@ export function createEditRoomHooks({ lockState, files, upload, remove, shareTex
         if (!lock) return { ok: false, code: 'LOCK' }
       }
       const before = new Set(files().filter((f) => f.roomId === current.roomId).map((f) => f.name))
-      const ok = await upload(file, scope, lock)
-      if (!ok) return { ok: false }
       const stored = storedNameOf(file.name)
       const sameKey = !current.locked && String(current.name).toLowerCase() === stored.toLowerCase()
+      // 서버는 이름이 겹치면 번호를 붙인다. 원본 자리에 저장할 때만 원본과 똑같은 이름으로 덮어쓰라고 알린다
+      const upFile = sameKey && file.name !== current.name ? new File([file], current.name, { type: file.type }) : file
+      const ok = await upload(upFile, scope, lock, sameKey ? { overwrite: true } : {})
+      if (!ok) return { ok: false }
       if (sameKey) return { ok: true, next: current, removed: true }
-      const added = files().find((f) => f.roomId === current.roomId && !before.has(f.name) && storedNameOf(realName(f) || '') === stored)
+      const fresh = files().filter((f) => f.roomId === current.roomId && !before.has(f.name))
+      const dot = stored.lastIndexOf('.')
+      const added = fresh.find((f) => storedNameOf(realName(f) || '') === stored)
+        || fresh.find((f) => !f.locked && dot > 0 && f.name.startsWith(`${stored.slice(0, dot)}_`) && f.name.endsWith(stored.slice(dot)))
       let removed = true
       try { await remove(current) } catch { removed = false }
       return { ok: true, next: added || { ...current, name: stored, locked: !!current.locked }, removed }

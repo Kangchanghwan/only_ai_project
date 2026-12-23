@@ -13,6 +13,7 @@
  *   - count: 단축어가 파일을 1개씩 나눠 보낼 때 전체 개수 (선택, 응답 문구용)
  * - 응답: { ok, files, text, receivers, message }  message는 단축어가 그대로 보여 준다
  */
+import { decodeUploadName } from '../utils/uploadName';
 import type { Express, Request, Response, NextFunction } from 'express';
 import type { Server } from 'socket.io';
 import multer from 'multer';
@@ -107,9 +108,7 @@ const pickLang = (req: Request): Lang => {
 
 /** 단축어가 보내는 파일명은 비어 있거나 경로가 섞일 수 있어 정리한다 */
 const safeOriginalName = (name: string | undefined, index: number): string => {
-    // multer는 파일명을 latin1로 읽는다. 한글 파일명을 되살린다
-    let n = name ?? '';
-    try { n = Buffer.from(n, 'latin1').toString('utf8'); } catch { /* 그대로 */ }
+    let n = decodeUploadName(name ?? '');
     n = n.split(/[\\/]/).pop()?.trim() ?? '';
     return n || `shared-${index + 1}`;
 };
@@ -266,7 +265,7 @@ export const registerQuickSendRoutes = (app: Express, deps: QuickSendDeps): void
 
                 for (let i = 0; i < files.length; i++) {
                     const f = files[i];
-                    const generated = r2.generateFileName(safeOriginalName(f.originalname, i));
+                    const [generated] = await r2.reserveFileNames(roomId, [{ fileName: safeOriginalName(f.originalname, i), size: f.size }]);
                     const result = await r2.uploadFileStream(roomId, generated, createReadStream(f.path), f.size, f.mimetype || 'application/octet-stream');
                     recordUploader(roomId, result.fileName, sender);
                     deps.io.to(roomId).emit('message', {

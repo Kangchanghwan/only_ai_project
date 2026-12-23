@@ -187,7 +187,7 @@
     "clearAll": "Effacer tous les textes",
     "autoShareHint": "Le texte est partagé automatiquement lorsque vous collez (Ctrl+V / Cmd+V)",
     "delete": "Supprimer",
-    "prefillNote": "Ce texte provient d'un lien. Vérifiez-le, puis appuyez sur « Partager » pour l'envoyer.",
+    "prefillNote": "Ce texte provient d'un lien. Vérifiez-le, puis appuyez sur « Envoyer » pour l'envoyer.",
     "sentStatus": "Partagé. Il apparaît maintenant dans la liste des textes des appareils connectés.",
     "sendFailedStatus": "Échec du partage. Veuillez réessayer.",
     "lockedTitle": "Texte verrouillé",

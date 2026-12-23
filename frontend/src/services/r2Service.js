@@ -128,7 +128,7 @@ class R2Service {
 
     if (response.status === 404) {
       console.warn('[R2Service] 배치 presign 엔드포인트 없음(404) - 파일별 단일 presign으로 폴백')
-      return Promise.all(files.map(file => this.getUploadUrl(roomId, file.fileName, file.contentType, file.size, file.folder, file.h)))
+      return Promise.all(files.map(file => this.getUploadUrl(roomId, file.fileName, file.contentType, file.size, file.folder, file.h, file.overwrite)))
     }
 
     if (!response.ok) {
@@ -149,11 +149,11 @@ class R2Service {
    * @param {{id: string, path: string[]}} [folder] - 폴더 공유 파일이면 폴더 정보
    * @returns {Promise<{uploadUrl: string, fileUrl: string, fileName: string}>}
    */
-  async getUploadUrl(roomId, fileName, contentType, size, folder, h) {
+  async getUploadUrl(roomId, fileName, contentType, size, folder, h, overwrite) {
     const response = await this.fetchWithRoomAuth(roomId, `${this.apiUrl}/api/r2/presigned-url`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ roomId, fileName, contentType, size, ...(folder ? { folder } : {}), ...(h ? { h } : {}), ...socketIdField() }),
+      body: JSON.stringify({ roomId, fileName, contentType, size, ...(folder ? { folder } : {}), ...(h ? { h } : {}), ...(overwrite ? { overwrite: true } : {}), ...socketIdField() }),
     })
 
     if (!response.ok) {
@@ -618,7 +618,7 @@ class R2Service {
   async uploadWithPresignedUrl(roomId, file, options = {}) {
     console.log('[R2Service] Presigned URL 방식 사용')
 
-    const { onProgress, folder, h } = options
+    const { onProgress, folder, h, overwrite } = options
 
     try {
       // 1. 백엔드에서 Presigned URL 받기
@@ -634,6 +634,7 @@ class R2Service {
           size: file.size,
           ...(folder ? { folder } : {}),
           ...(h ? { h } : {}),
+          ...(overwrite ? { overwrite: true } : {}),
         }),
       })
 

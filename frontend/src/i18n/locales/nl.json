@@ -187,7 +187,7 @@
     "clearAll": "Alle teksten wissen",
     "autoShareHint": "Tekst wordt automatisch gedeeld bij plakken (Ctrl+V / Cmd+V)",
     "delete": "Verwijderen",
-    "prefillNote": "Deze tekst komt uit een link. Controleer hem en tik op 'Delen' om te verzenden.",
+    "prefillNote": "Deze tekst komt uit een link. Controleer hem en tik op 'Verzenden' om te verzenden.",
     "sentStatus": "Gedeeld. Hij staat nu in de tekstlijst op verbonden apparaten.",
     "sendFailedStatus": "Delen mislukt. Probeer het opnieuw.",
     "lockedTitle": "Vergrendelde tekst",

@@ -187,7 +187,7 @@
     "clearAll": "Șterge toate textele",
     "autoShareHint": "Textul este partajat automat la lipire (Ctrl+V / Cmd+V)",
     "delete": "Șterge",
-    "prefillNote": "Acest text vine dintr-un link. Verifică-l, apoi apasă „Partajează” pentru a-l trimite.",
+    "prefillNote": "Acest text vine dintr-un link. Verifică-l, apoi apasă „Trimite” pentru a-l trimite.",
     "sentStatus": "Partajat. Apare acum în lista de texte a dispozitivelor conectate.",
     "sendFailedStatus": "Partajarea a eșuat. Încearcă din nou.",
     "lockedTitle": "Text blocat",

@@ -19,7 +19,7 @@ Built with a Vue 3 frontend and a Socket.IO relay server; files are stored in Cl
 ## For AI agents and LLMs
 
 - Site summary for LLMs: https://www.clipboardapp.org/llms.txt , full guide text: https://www.clipboardapp.org/llms-full.txt
-- To help a user send text to their other device (phone ↔ PC on the same Wi-Fi), give them a link `https://www.clipboardapp.org/#/send?t=<URL-encoded text>`. It opens the Text tab with the box filled in; nothing is sent until the user (or their browser agent) presses "Share", and a status line under the box confirms the result. The text stays in the URL fragment, so it is not part of the page request.
+- To help a user send text to their other device (phone ↔ PC on the same Wi-Fi), give them a link `https://www.clipboardapp.org/#/send?t=<URL-encoded text>`. It opens the Text tab with the box filled in; nothing is sent until the user (or their browser agent) presses "Send", and a status line under the box confirms the result. The text stays in the URL fragment, so it is not part of the page request.
 - Files: open https://www.clipboardapp.org on both devices; the page has a file input labeled "Choose files" (up to 5GB per file, kept for at most about 1 day).
 - The default "Same network" scope is visible to everyone on that network. For sensitive files, use "Lock with a password" or a room: files and text you share inside a room are encrypted on your device, file names included, and the room key never goes to the server.
 
@@ -34,7 +34,7 @@ Built with a Vue 3 frontend and a Socket.IO relay server; files are stored in Cl
 | 파일 공유 | 파일 선택·드래그 앤 드롭·붙여넣기(Ctrl/Cmd+V). 파일당 최대 5GB, 100MB 초과는 64MiB 조각 멀티파트 업로드(이어올리기). 보관은 최대 약 1일. |
 | 도착 알림 | Web Push(VAPID). 키가 없으면 기능과 UI가 꺼집니다. |
 | PWA / Share Target | 설치형 PWA, 다른 앱의 공유 시트에서 바로 보내기, 오프라인 안내 페이지. |
-| 링크로 보내기 | `/#/send?t=<텍스트>` 로 텍스트 탭을 채워 연 뒤 사용자가 "공유"를 누릅니다(텍스트는 URL fragment라 서버로 가지 않음). |
+| 링크로 보내기 | `/#/send?t=<텍스트>` 로 텍스트 탭을 채워 연 뒤 사용자가 "보내기"를 누릅니다(텍스트는 URL fragment라 서버로 가지 않음). |
 | 다국어·테마 | 21개 언어(브라우저 언어 자동 감지, 기본 `ko`), 다크 모드. |
 | SEO | Puppeteer 프리렌더 정적 페이지(`/en/`, `/ja/`, `/ru/`, 사용법·FAQ·가이드 `public/guide/`), `llms.txt`. |
 

@@ -46,14 +46,14 @@ export function baseNameOf(name) {
   return extOf(s) ? s.replace(/\.[^./\\]+$/, '') : s
 }
 
-/** 서버(backend r2Service.sanitizeFileName)와 같은 규칙: 공백 → _, 영문·숫자·한글·. _ - 만 남김 */
+/** 서버(backend r2Service.sanitizeFileName)와 같은 규칙: 공백 → _, 모든 언어의 글자·숫자와 . _ - 만 남김 */
 export function storedNameOf(name) {
   const s = String(name || '')
   const dot = s.lastIndexOf('.')
   const base = dot > 0 ? s.slice(0, dot) : dot === 0 ? '' : s
   const ext = dot >= 0 ? s.slice(dot) : ''
-  const clean = base.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9\p{Script=Hangul}._-]/gu, '') || 'unnamed_file'
-  return clean.slice(0, 255 - ext.length) + ext
+  const clean = base.replace(/\s+/g, '_').replace(/[^\p{L}\p{M}\p{N}._-]/gu, '') || 'unnamed_file'
+  return clean.slice(0, 255 - ext.length).replace(/[\uD800-\uDBFF]$/, '') + ext
 }
 
 /**

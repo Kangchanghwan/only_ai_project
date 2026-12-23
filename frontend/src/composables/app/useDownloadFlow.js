@@ -50,7 +50,7 @@ export function useDownloadFlow(ctx) {
     return createEditRoomHooks({
       lockState: ctx.lockState,
       files: () => ctx.fileManager.files.value,
-      upload: (f, scope, lock) => ctx.uploadFiles([f], scope, lock, { via: 'edit', ...uploadExtra }), // 수정 저장은 file_upload 에 via:'edit' 를 붙여 일반 업로드와 구분한다
+      upload: (f, scope, lock, extra = {}) => ctx.uploadFiles([f], scope, lock, { via: 'edit', ...uploadExtra, ...extra }), // 수정 저장은 file_upload 에 via:'edit' 를 붙여 일반 업로드와 구분한다
       remove: async (f) => { await ctx.fileManager.deleteFile(f.roomId, f.name); ctx.publishFileDeleted(f) },
       isPrivate: (scope) => isPrivateScope(scope),
       shareText: (text, scope) => ctx.handleAddText(text, scope),

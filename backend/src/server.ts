@@ -13,6 +13,7 @@ import { createApiRateLimiter } from './middleware/apiRateLimit';
 import { getCachedFileList, setCachedFileList, invalidateFileList } from './utils/listCache';
 import errorHandler from './middleware/errorHandler';
 import { getR2Service } from './services/r2Service';
+import { decodeUploadName } from './utils/uploadName';
 import { checkFileSize, checkRoomSize, SizeCheckFailure } from './utils/uploadLimits';
 import { registerQuickSendRoutes } from './routes/quickSend';
 import { requireRoomToken } from './middleware/roomAuth';
@@ -296,7 +297,7 @@ app.post('/api/r2/presigned-url', rejectPrivateRoom, roomIdFromBody, async (req,
         if (!quotaHold) return;
 
         const r2Service = getR2Service();
-        const generatedFileName = r2Service.generateFileName(fileName);
+        const [generatedFileName] = await r2Service.reserveFileNames(roomId, [{ fileName, size, overwrite: req.body.overwrite }]);
 
         const result = await r2Service.getUploadPresignedUrl(roomId, generatedFileName, contentType, undefined, size ?? undefined);
 
@@ -475,7 +476,7 @@ app.post('/api/r2/upload', upload.single('file'), rejectPrivateRoom, roomIdFromB
         }
 
         const r2Service = getR2Service();
-        const generatedFileName = r2Service.generateFileName(file.originalname);
+        const [generatedFileName] = await r2Service.reserveFileNames(roomId, [{ fileName: decodeUploadName(file.originalname), size: file.size, overwrite: req.body.overwrite === 'true' }]);
         const result = await r2Service.uploadFile(
             roomId,
             generatedFileName,
@@ -630,6 +631,14 @@ if (process.env.NODE_ENV !== 'test') {
             textQueue.roomIds().filter(isIpTextRoom).forEach((id) => roomManager.scheduleEmptyRoomCleanup(id));
         })
         .catch((error) => logger.error('[TextQueue] 복원 실패:', error instanceof Error ? error.message : error));
+
+    // 재시작 전 삭제 예약은 메모리에만 있어 사라진다. 파일이 남은 공개 범위 방에 다시 건다 (10분 안에 아무도 안 들어오면 삭제)
+    getR2Service().listOpenRoomIds()
+        .then((ids) => {
+            ids.forEach((id) => roomManager.scheduleEmptyRoomCleanup(id));
+            if (ids.length > 0) logger.info(`[Room] 파일이 남은 방 ${ids.length}개에 삭제 예약`);
+        })
+        .catch((error) => logger.error('[Room] 삭제 예약 복원 실패:', error instanceof Error ? error.message : error));
 
     // 도착 알림 구독: VAPID가 있을 때만 비공개 버킷에서 되살리고 정리·재기록 타이머를 돌린다
     if (isPushEnabled()) {

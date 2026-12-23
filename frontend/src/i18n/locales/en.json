@@ -187,7 +187,7 @@
     "clearAll": "Clear All Texts",
     "autoShareHint": "Text is automatically shared when you paste (Ctrl+V / Cmd+V)",
     "delete": "Delete",
-    "prefillNote": "This text came from a link. Check it, then press 'Share' to send it.",
+    "prefillNote": "This text came from a link. Check it, then press 'Send'.",
     "sentStatus": "Shared. It now appears in the text list on connected devices.",
     "sendFailedStatus": "Couldn't share. Please try again.",
     "lockedTitle": "Locked text",

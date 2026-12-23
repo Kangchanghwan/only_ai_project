@@ -607,7 +607,7 @@ QR 코드를 띄우고 상대가 카메라로 찍으면 다운로드 화면이 �
 
 ### 올린 파일은 언제 사라지나요?
 
-모든 기기가 페이지를 떠나면 잠시 뒤 파일과 텍스트가 함께 삭제됩니다. 텍스트는 늦게 들어오는 기기를 위해 서버에 보관됩니다. 같은 네트워크에서는 기기가 방에 있는 동안 남고(모든 기기가 나가고 10분 뒤 삭제), 전체 공유는 보낸 뒤 10분, 1:1 비공개 방은 하루입니다(잠그지 않으면 평문, 잠그면 암호문). 보관용이 아니라 건네주기 위한 자리이니, 받을 파일은 미루지 말고 바로 저장하세요.
+모든 기기가 페이지를 떠나면 잠시 뒤 파일과 텍스트가 함께 삭제됩니다. 텍스트는 늦게 들어오는 기기를 위해 서버에 보관됩니다. 같은 네트워크에서는 기기가 방에 있는 동안 남고(모든 기기가 나가고 10분 뒤 삭제), 전체 공유는 보낸 뒤 10분, 1:1 방과 그룹 방은 최대 하루입니다. 1:1 방과 그룹 방의 텍스트는 언제나 암호화되어 보관되고, 같은 네트워크와 전체 공유의 텍스트는 비밀번호로 잠갔을 때만 암호화됩니다. 보관용이 아니라 건네주기 위한 자리이니, 받을 파일은 미루지 말고 바로 저장하세요.
 
 ### 전송이 안전한가요?
 
@@ -1030,13 +1030,13 @@ Source: https://www.clipboardapp.org/guide/copy-verification-code-phone-to-pc.ht
 
 PC에서 로그인이나 결제를 하다 보면 인증번호가 폰으로 옵니다. 6자리를 눈으로 보고 치다가 한 자리를 틀리거나, 제한 시간이 지나 다시 받는 일이 반복됩니다. 여섯 자리 숫자 하나 옮기려고 카톡 PC 버전을 켜는 것도 번거롭습니다.
 
-폰과 PC가 같은 와이파이에 있다면, 폰에서 인증번호를 복사해 입력 상자에 붙여넣고 **공유**를 누르면 PC 화면에 바로 나타납니다. PC에서 **복사**를 누르고 입력칸에 Ctrl+V만 하면 됩니다.
+폰과 PC가 같은 와이파이에 있다면, 폰에서 인증번호를 복사해 입력 상자에 붙여넣고 **보내기**를 누르면 PC 화면에 바로 나타납니다. PC에서 **복사**를 누르고 입력칸에 Ctrl+V만 하면 됩니다.
 
 ## 옮기는 방법
 - 폰과 PC를 같은 와이파이에 연결합니다. 유선으로 연결된 PC라도 같은 공유기에 물려 있으면 됩니다.
 - 양쪽 기기의 브라우저에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 엽니다. 같은 네트워크에 있는 기기는 **같은 네트워크** 탭에 자동으로 함께 묶입니다. 입력할 코드도, 눌러야 할 초대 버튼도 없습니다. 인증번호를 자주 옮긴다면 폰 홈 화면에 추가해 두면 더 빠릅니다.
 - 문자 앱에서 인증번호를 길게 눌러 복사합니다. 아이폰은 문자 위의 숫자를 길게 눌러 복사, 갤럭시는 메시지를 길게 눌러 텍스트 복사를 고르면 됩니다.
-- Clipboard Share 페이지의 입력 상자('여기에 입력하거나 파일을 끌어다 놓으세요')를 길게 눌러 인증번호를 붙여넣은 뒤 **공유**를 누릅니다. 입력 상자 아래 도구 줄의 **붙여넣기** 버튼(폰 화면에서는 클립보드 모양 아이콘)을 누르면 복사한 내용이 바로 공유됩니다. 이 버튼을 처음 쓸 때 브라우저가 클립보드 접근 허용을 물을 수 있습니다.
+- Clipboard Share 페이지의 입력 상자('여기에 입력하거나 파일을 끌어다 놓으세요')를 길게 눌러 인증번호를 붙여넣은 뒤 **보내기**를 누릅니다. 입력 상자 아래 도구 줄의 **붙여넣기** 버튼(폰 화면에서는 클립보드 모양 아이콘)을 누르면 복사한 내용이 바로 공유됩니다. 이 버튼을 처음 쓸 때 브라우저가 클립보드 접근 허용을 물을 수 있습니다.
 - PC 화면의 텍스트 목록에 인증번호가 나타납니다. 옆의 **복사** 버튼을 누르면 클립보드에 들어가니, 인증번호 입력칸에 Ctrl+V로 붙여넣으세요. PC에서 폰으로 보낼 때는 페이지에 Ctrl+V만 하면 자동으로 공유됩니다.
 
 ## 알아두면 좋은 것
@@ -1054,7 +1054,7 @@ PC에서 로그인이나 결제를 하다 보면 인증번호가 폰으로 옵�
 
 ### 문자 앱이 자동으로 연동되나요?
 
-아닙니다. 폰의 문자를 자동으로 읽어가지 않고, 복사한 뒤 입력 상자에 붙여넣고 '공유'를 누르거나 '붙여넣기' 버튼을 눌렀을 때만 공유됩니다. 클립보드 접근 허용은 붙여넣기 버튼을 쓸 때 브라우저가 묻습니다.
+아닙니다. 폰의 문자를 자동으로 읽어가지 않고, 복사한 뒤 입력 상자에 붙여넣고 '보내기'를 누르거나 '붙여넣기' 버튼을 눌렀을 때만 공유됩니다. 클립보드 접근 허용은 붙여넣기 버튼을 쓸 때 브라우저가 묻습니다.
 
 [지금 바로 써보기](https://www.clipboardapp.org/)
 
@@ -3139,7 +3139,7 @@ Source: https://www.clipboardapp.org/guide/ask-ai-to-send-to-phone.html
 
 # ChatGPT·Claude에게 '폰으로 보내 줘' 하기
 
-2026년 10월 기준, AI에게 대화 속 텍스트를 폰으로 보내고 싶다고 하면 `https://www.clipboardapp.org/#/send?t=` 뒤에 URL 인코딩한 텍스트를 붙인 링크를 만들어 달라고 요청하면 됩니다. 그 링크를 폰에서 열고 '공유'를 누르는 2단계면 끝나고, 가입과 설치는 필요 없습니다.
+2026년 10월 기준, AI에게 대화 속 텍스트를 폰으로 보내고 싶다고 하면 `https://www.clipboardapp.org/#/send?t=` 뒤에 URL 인코딩한 텍스트를 붙인 링크를 만들어 달라고 요청하면 됩니다. 그 링크를 폰에서 열고 '보내기'를 누르는 2단계면 끝나고, 가입과 설치는 필요 없습니다.
 
 같은 와이파이의 기기가 브라우저에서 자동으로 연결되고, 가입·설치 없이 쓸 수 있습니다. 파일은 한 개당 5GB까지, 최대 약 1일 보관됩니다. 필요한 파일만 비밀번호로 잠글 수 있고, 기기끼리 만든 방은 자동으로 암호화됩니다. 이 글은 텍스트를 보내는 링크 기능(링크로 텍스트 미리 채우기)을 다룹니다. 이 기능은 서비스 코드에서 확인한 내용만 적었고, 특정 AI 제품이 이 링크를 지원한다는 뜻은 아닙니다.
 
@@ -3148,17 +3148,17 @@ Source: https://www.clipboardapp.org/guide/ask-ai-to-send-to-phone.html
 `https://www.clipboardapp.org/#/send?t=<URL 인코딩한 텍스트>`
 
 예를 들어 '안녕'을 보내려면 `https://www.clipboardapp.org/#/send?t=%EC%95%88%EB%85%95` 처럼 만듭니다.
-- 링크를 열면 목록 위 입력 상자('여기에 입력하거나 파일을 끌어다 놓으세요')가 채워지고, '링크로 받은 텍스트예요. 내용을 확인한 뒤 ‘공유’를 누르면 보내져요.'라는 안내가 나옵니다.
-- 자동으로 전송되지 않습니다. 사람이든 에이전트든 '공유'를 눌러야 보내집니다.
+- 링크를 열면 목록 위 입력 상자('여기에 입력하거나 파일을 끌어다 놓으세요')가 채워지고, '링크로 받은 텍스트예요. 내용을 확인한 뒤 ‘보내기’를 누르면 보내져요.'라는 안내가 나옵니다.
+- 자동으로 전송되지 않습니다. 사람이든 에이전트든 '보내기'를 눌러야 보내집니다.
 - 링크로 미리 채울 수 있는 텍스트는 최대 20000자입니다. 입력란에 이미 내용이 있으면 덮어쓰지 않습니다.
 - 보낼 곳은 링크로 정할 수 없습니다. 화면 위쪽에서 고른 탭('같은 네트워크', '전체 공유' 또는 방) 그대로 보내집니다.
-- 텍스트는 주소의 `#` 뒤에 들어가서 페이지를 요청할 때 서버로 가지 않고, 페이지가 열리면 주소창에서 지워집니다. 다만 '공유'를 누르면 텍스트는 서비스를 거쳐 연결된 기기로 전달됩니다.
+- 텍스트는 주소의 `#` 뒤에 들어가서 페이지를 요청할 때 서버로 가지 않고, 페이지가 열리면 주소창에서 지워집니다. 다만 '보내기'를 누르면 텍스트는 서비스를 거쳐 연결된 기기로 전달됩니다.
 
 ## 사람이 하는 단계
 - AI에게 보낼 텍스트를 알려 주고, 위 형식의 링크로 만들어 달라고 요청합니다. 링크 안의 텍스트는 URL 인코딩되어 있어야 합니다.
-- 받을 기기(폰)의 브라우저에서 링크를 엽니다. 링크를 폰으로 옮기기 번거롭다면, 폰에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 열어 두고 PC에서 링크를 열어 '공유'를 눌러도 됩니다.
+- 받을 기기(폰)의 브라우저에서 링크를 엽니다. 링크를 폰으로 옮기기 번거롭다면, 폰에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 열어 두고 PC에서 링크를 열어 '보내기'를 눌러도 됩니다.
 - 화면 위쪽에서 **같은 네트워크** 탭이 골라져 있는지 확인합니다. 이 탭은 보내는 기기와 받는 기기가 같은 와이파이에 있어야 서로 보입니다. 와이파이가 다르면 탭 줄의 **＋ 새 방 만들기**로 두 기기를 한 방에 넣고 그 방 탭에서 보내세요.
-- 입력란에 채워진 내용을 확인하고 **공유** 버튼을 누릅니다. 입력란 아래에 '공유했어요. 연결된 기기의 텍스트 목록에 나타나요.'가 나오면 성공입니다.
+- 입력란에 채워진 내용을 확인하고 **보내기** 버튼을 누릅니다. 입력란 아래에 '공유했어요. 연결된 기기의 텍스트 목록에 나타나요.'가 나오면 성공입니다.
 - 받는 기기에서 [https://www.clipboardapp.org/](https://www.clipboardapp.org/) 를 열면 목록에 그 글이 보입니다. 글 오른쪽의 **복사** 버튼(좁은 화면에서는 겹친 네모 아이콘)을 누르면 복사됩니다.
 
 ## 브라우저 에이전트가 하는 단계
@@ -3167,7 +3167,7 @@ Source: https://www.clipboardapp.org/guide/ask-ai-to-send-to-phone.html
 - 링크 `https://www.clipboardapp.org/#/send?t=…` 를 엽니다.
 - 목록 위 입력 상자에 내용이 채워졌는지 확인합니다.
 - 화면 위쪽에서 고른 탭이 사용자가 원한 곳인지 확인합니다. 모르면 사용자에게 묻고, 기본 탭 '같은 네트워크'를 바꾸지 않습니다.
-- **공유** 버튼을 누릅니다. 전체 공유로 처음 보낼 때는 확인 창이 뜹니다.
+- **보내기** 버튼을 누릅니다. 전체 공유로 처음 보낼 때는 확인 창이 뜹니다.
 - 입력란 아래 상태 문구가 '공유했어요…'인지 읽어 결과를 확인합니다. '공유하지 못했어요. 다시 시도해 주세요.'가 나오면 실패입니다.
 - 파일을 보내야 하면 페이지의 **파일 선택** 입력(접근성 이름도 '파일 선택')으로 파일을 고릅니다. 링크로는 파일을 채울 수 없습니다.
 
@@ -3182,7 +3182,7 @@ Source: https://www.clipboardapp.org/guide/ask-ai-to-send-to-phone.html
 
 ### AI가 직접 제 폰으로 보내 주나요?
 
-AI가 만든 링크를 사람이 열고 '공유'를 눌러야 보내집니다. 링크는 입력란만 채우고 자동으로 전송하지 않습니다. 브라우저를 조작할 수 있는 에이전트라면 사용자의 허락 아래 같은 단계를 대신 누를 수 있습니다.
+AI가 만든 링크를 사람이 열고 '보내기'를 눌러야 보내집니다. 링크는 입력란만 채우고 자동으로 전송하지 않습니다. 브라우저를 조작할 수 있는 에이전트라면 사용자의 허락 아래 같은 단계를 대신 누를 수 있습니다.
 
 ### 긴 텍스트도 링크에 넣을 수 있나요?
 
@@ -3200,7 +3200,7 @@ Source: https://www.clipboardapp.org/en/guide/ask-ai-to-send-text-to-your-phone.
 
 # Ask an AI assistant to send text to your phone
 
-As of October 2026, the way to get text from an AI chat onto another device is to ask the assistant for a link that starts with `https://www.clipboardapp.org/#/send?t=` and ends with your text, URL-encoded. Open that link on the receiving device and press Share. That is two steps, with no sign-up and nothing to install.
+As of October 2026, the way to get text from an AI chat onto another device is to ask the assistant for a link that starts with `https://www.clipboardapp.org/#/send?t=` and ends with your text, URL-encoded. Open that link on the receiving device and press Send. That is two steps, with no sign-up and nothing to install.
 
 Devices on the same Wi-Fi connect automatically in the browser. There is no sign-up and no install, files can be up to 5GB each and are kept for about a day at most, you can lock just the files that need it with a password, and a room you open between your devices is encrypted automatically. This guide covers the text link only. It describes what the site's code does; it does not mean any particular AI product already supports these links, so you may need to ask the assistant to build the link by hand.
 
@@ -3209,8 +3209,8 @@ Devices on the same Wi-Fi connect automatically in the browser. There is no sign
 `https://www.clipboardapp.org/#/send?t=<URL-encoded text>`
 
 For example, the word "hello" becomes `https://www.clipboardapp.org/#/send?t=hello`, and a space is written as `%20`.
-- Opening the link fills the box above the list ("Type here, or drag and drop files"). A note under it says the text came from a link and asks you to check it and press Share.
-- Nothing is sent automatically. A person, or an agent acting for one, has to press Share.
+- Opening the link fills the box above the list ("Type here, or drag and drop files"). A note under it says the text came from a link and asks you to check it and press Send.
+- Nothing is sent automatically. A person, or an agent acting for one, has to press Send.
 - The link can pre-fill up to 20,000 characters. If the box already has text in it, the link does not overwrite it.
 - The link cannot choose the audience. The text goes to whichever tab is selected at the top of the screen: Same network, Everyone, or a room.
 - The text sits after the `#`, so it is not part of the page request, and the page removes it from the address bar once it loads. Pressing Share does send the text through the service to the connected devices.
@@ -3219,7 +3219,7 @@ For example, the word "hello" becomes `https://www.clipboardapp.org/#/send?t=hel
 - Tell the assistant which text to send and ask for a link in the format above, with the text URL-encoded.
 - Open the link in a browser on the device that should receive the text. If getting the link onto the phone is the hard part, open the link on your PC instead and keep [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) open on the phone.
 - Check that the **Same network** tab is selected at the top of the screen. On this tab, both devices need to be on the same Wi-Fi to see each other. If they are not, put both devices in a room with **＋ New room** in the tab row and send from that room's tab.
-- Read the text in the box, then press **Share**. The line under the box says "Shared. It now appears in the text list on connected devices." when it worked.
+- Read the text in the box, then press **Send**. The line under the box says "Shared. It now appears in the text list on connected devices." when it worked.
 - On the other device, open [the site](https://www.clipboardapp.org/en/), find the text in the list and press its **Copy** button (an icon of two overlapping squares on narrow screens).
 
 ## Steps for a browser agent
@@ -3228,7 +3228,7 @@ If you let an agent control your browser, this is the sequence. Keep it to the t
 - Open `https://www.clipboardapp.org/#/send?t=…`.
 - Check that the box above the list now contains the text.
 - Check that the selected tab matches what the user wanted. If you are unsure, ask, and leave the default **Same network** tab alone.
-- Press **Share**. The first time you send to Everyone, a confirmation dialog appears.
+- Press **Send**. The first time you send to Everyone, a confirmation dialog appears.
 - Read the status line under the box. "Shared…" means success; "Couldn't share. Please try again." means it failed.
 - For files, use the page's file input, whose accessible name is **Choose files**. A link cannot attach files.
 
@@ -3243,7 +3243,7 @@ If you let an agent control your browser, this is the sequence. Keep it to the t
 
 ### Will the assistant send it to my phone by itself?
 
-No. A link only fills in the box, and someone has to press Share. An assistant that can drive your browser can press it for you, if you ask it to.
+No. A link only fills in the box, and someone has to press Send. An assistant that can drive your browser can press it for you, if you ask it to.
 
 ### How long can the text in the link be?
 

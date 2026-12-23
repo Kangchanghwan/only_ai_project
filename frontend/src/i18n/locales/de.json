@@ -187,7 +187,7 @@
     "clearAll": "Alle Texte löschen",
     "autoShareHint": "Text wird beim Einfügen automatisch geteilt (Strg+V / Cmd+V)",
     "delete": "Löschen",
-    "prefillNote": "Dieser Text stammt aus einem Link. Prüfe ihn und tippe dann auf „Teilen“, um ihn zu senden.",
+    "prefillNote": "Dieser Text stammt aus einem Link. Prüfe ihn und tippe dann auf „Senden“, um ihn zu senden.",
     "sentStatus": "Geteilt. Er erscheint jetzt in der Textliste der verbundenen Geräte.",
     "sendFailedStatus": "Teilen fehlgeschlagen. Bitte versuche es erneut.",
     "lockedTitle": "Gesperrter Text",

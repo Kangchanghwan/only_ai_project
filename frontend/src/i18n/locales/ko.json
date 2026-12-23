@@ -187,7 +187,7 @@
     "clearAll": "모든 텍스트 삭제",
     "autoShareHint": "텍스트를 붙여넣으면 자동으로 공유됩니다 (Ctrl+V / Cmd+V)",
     "delete": "삭제",
-    "prefillNote": "링크로 받은 텍스트예요. 내용을 확인한 뒤 '공유'를 누르면 보내져요.",
+    "prefillNote": "링크로 받은 텍스트예요. 내용을 확인한 뒤 '보내기'를 누르면 보내져요.",
     "sentStatus": "공유했어요. 연결된 기기의 텍스트 목록에 나타나요.",
     "sendFailedStatus": "공유하지 못했어요. 다시 시도해 주세요.",
     "lockedTitle": "잠긴 텍스트",

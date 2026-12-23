@@ -187,7 +187,7 @@
     "clearAll": "Limpar todos os textos",
     "autoShareHint": "O texto é compartilhado automaticamente ao colar (Ctrl+V / Cmd+V)",
     "delete": "Excluir",
-    "prefillNote": "Este texto veio de um link. Confira e toque em \"Compartilhar\" para enviar.",
+    "prefillNote": "Este texto veio de um link. Confira e toque em \"Enviar\" para enviar.",
     "sentStatus": "Compartilhado. Agora aparece na lista de textos dos dispositivos conectados.",
     "sendFailedStatus": "Não foi possível compartilhar. Tente novamente.",
     "lockedTitle": "Texto bloqueado",

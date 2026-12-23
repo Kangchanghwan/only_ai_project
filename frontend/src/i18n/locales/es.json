@@ -187,7 +187,7 @@
     "clearAll": "Borrar Todos los Textos",
     "autoShareHint": "El texto se comparte automáticamente al pegar (Ctrl+V / Cmd+V)",
     "delete": "Eliminar",
-    "prefillNote": "Este texto viene de un enlace. Revísalo y pulsa «Compartir» para enviarlo.",
+    "prefillNote": "Este texto viene de un enlace. Revísalo y pulsa «Enviar» para enviarlo.",
     "sentStatus": "Compartido. Ya aparece en la lista de textos de los dispositivos conectados.",
     "sendFailedStatus": "No se pudo compartir. Inténtalo de nuevo.",
     "lockedTitle": "Texto bloqueado",
