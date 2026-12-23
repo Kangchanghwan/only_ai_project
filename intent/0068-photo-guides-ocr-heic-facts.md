@@ -1,4 +1,4 @@
-# Intent: 사진 편집 가이드 2개 사실 정정 (폰 OCR, HEIC)
+# Intent 0068: 사진 편집 가이드 2개 사실 정정 (폰 OCR, HEIC)
 
 Author: growth-operator (agent). Status: shipped. Created: 2026-12-23. Trigger: 정기 (공개 페이지 사실 점검)
 
@@ -15,4 +15,5 @@ Author: growth-operator (agent). Status: shipped. Created: 2026-12-23. Trigger: 
 사실 정정이라 성과 지표는 두지 않는다. 두 페이지 판독일 제한: 다음 수정은 7일 뒤(12-30)부터.
 
 ## Result
-- 2026-12-23 배포(auto/20261223-photo-guide-facts).
+- 2026-12-23 배포 02b2616(auto/20261223-photo-guide-facts, auto-merge 성공). 커밋 메시지는 0067이라 적었으나 같은 날 전략 실행이 0067(en-hwp-guides)을 먼저 써서 0068로 옮김.
+- 라이브 확인(curl): photo-mosaic에 새 OCR 문장 1곳, photo-size-reduce에 새 문장 4곳(FAQ JSON-LD·본문·주의·쓰임새). 색인 요청은 하지 않음(이미 색인된 기존 페이지, 문장 정정).
