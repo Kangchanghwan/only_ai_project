@@ -37,8 +37,16 @@ const RU_LINKS = [
   { key: 'landing.guide2', href: '/ru/guide/foto-s-iphone-na-kompyuter-bez-provoda.html' },
   { key: 'landing.guide3', href: '/ru/guide/analog-snapdrop.html' }
 ]
-// zh·vi는 홈 페이지만 있고 가이드 폴더가 없다. 영어 가이드로 잘못 이어지지 않도록 링크를 숨긴다.
-const LINKS = { ko: KO_LINKS, ja: JA_LINKS, ru: RU_LINKS, zh: [], vi: [], es: [], pt: [], it: [], id: [], de: [], fr: [], tr: [], hi: [], th: [] }
+// es·pt·id 가이드는 2026-12-17~21에 생겼다(10,000 목표 레버 2). 언어 홈에서 이어 주지 않으면 크롤러가 늦게 찾는다.
+const ES_LINKS = [
+  { key: 'landing.guide1', href: '/es/guide/portapapeles-online.html' },
+  { key: 'landing.guide2', href: '/es/guide/pasar-archivos-del-celular-a-la-pc-sin-cable.html' }
+]
+const PT_LINKS = [{ key: 'landing.guide1', href: '/pt/guide/area-de-transferencia-online.html' }]
+const ID_LINKS = [{ key: 'landing.guide1', href: '/id/guide/kirim-file-dari-hp-ke-laptop.html' }]
+// zh는 가이드 폴더가 없다. vi는 가이드가 있지만 /vi/ 설명 실험(intent 0064, 14일 판독 2027-01-03) 동안 홈을 건드리지 않는다.
+// 링크가 없는 언어는 영어 가이드로 잘못 이어지지 않도록 숨긴다.
+const LINKS = { ko: KO_LINKS, ja: JA_LINKS, ru: RU_LINKS, zh: [], vi: [], es: ES_LINKS, pt: PT_LINKS, it: [], id: ID_LINKS, de: [], fr: [], tr: [], hi: [], th: [] }
 
 // 언어별 페이지와, 그 언어로 고정한 '이 언어로 보기' 문구 (보는 사람이 읽을 수 있어야 해서 i18n 키를 쓰지 않는다)
 const LANG_PAGES = {

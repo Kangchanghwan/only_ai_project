@@ -9,6 +9,9 @@ import en from '../i18n/locales/en.json'
 import ja from '../i18n/locales/ja.json'
 import ru from '../i18n/locales/ru.json'
 import zh from '../i18n/locales/zh.json'
+import es from '../i18n/locales/es.json'
+import pt from '../i18n/locales/pt.json'
+import id from '../i18n/locales/id.json'
 import vi from '../i18n/locales/vi.json'
 
 const KO_HREFS = [
@@ -209,7 +212,16 @@ describe('LandingContent.vue', () => {
     expect(hrefs(b)).toHaveLength(3)
   })
 
-  it('/zh/ 와 /vi/ 는 가이드 폴더가 없어 가이드 링크를 숨긴다', () => {
+  it('/es/ /pt/ /id/ 에서는 그 언어 가이드로 링크한다', () => {
+    for (const [lang, msgs, n] of [['es', es, 2], ['pt', pt, 1], ['id', id, 1]]) {
+      window.history.replaceState({}, '', `/${lang}/`)
+      const w = mountWith(lang, { messages: { ko, en, [lang]: msgs } }).w
+      expect(hrefs(w).every((h) => h.startsWith(`/${lang}/guide/`))).toBe(true)
+      expect(hrefs(w)).toHaveLength(n)
+    }
+  })
+
+  it('/zh/ 와 /vi/ 는 가이드 링크를 숨긴다 (zh는 가이드 없음, vi는 0064 판독 중)', () => {
     window.history.replaceState({}, '', '/zh/')
     const a = mountWith('zh', { messages: { ko, en, zh } }).w
     expect(hrefs(a)).toHaveLength(0)
