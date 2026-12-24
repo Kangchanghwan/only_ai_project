@@ -207,6 +207,12 @@ function setup() {
       else metrics.fail('share_text', 'FAILED')
       client?.reply?.('shareText', d?.id, ok)
     }),
+    client.on('canShareFrame', (d) => { client?.reply?.('canShareFrame', d?.id, mediaTool === 'video') }),
+    client.on('shareFrame', async (d) => { // 영상에서 꺼낸 프레임(PNG)을 방에 새 파일로 올린다. 편집 중인 변경은 그대로 둔다
+      let ok = false
+      try { ok = await addFrame(d) } catch (e) { metrics.fail('upload', codeOf(e)) }
+      client?.reply?.('shareFrame', d?.id, ok)
+    }),
     client.on('error', (d) => { fail(s.value.engineDown, 'engine', codeOf(d)) }),
   )
   if (useTab && !openEditorTab()) return // 막히면 버튼(retryOpenTab)을 누를 때 boot 한다
@@ -282,6 +288,18 @@ async function addToRoom(how) {
     busy.value = false
     working.value = false
   }
+}
+
+async function addFrame(d) {
+  if (mediaTool !== 'video' || !(d?.bytes instanceof ArrayBuffer) || !d.bytes.byteLength) return false
+  const up = String(d.name || '').replace(/[\\/]/g, '_') || `${baseNameOf(name.value)}_frame.png`
+  const f = new File([d.bytes], up, { type: 'image/png' })
+  if (f.size > props.hooks.maxBytes) { metrics.fail('upload', 'TOO_LARGE'); return false }
+  const r = await props.hooks.add(current, f, props.scope)
+  if (!r?.ok) { failUpload(r); return false }
+  trackEvent('media_edit_save', { tool: 'frame', method: 'room' })
+  metrics.save('frame', 'menu', false)
+  return true
 }
 
 async function saveAsToRoom() {
