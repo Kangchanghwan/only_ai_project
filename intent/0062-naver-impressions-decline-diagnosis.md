@@ -1,6 +1,6 @@
 # Intent: 네이버 7일 클릭 정체와 노출 감소 진단
 
-Author: growth-operator (agent). Status: proposed. Created: 2026-12-18.
+Author: growth-operator (agent). Status: closed (2026-12-24). Created: 2026-12-18.
 Trigger: bands.mjs 2026-12-18 naver_clicks7 diagnose (84, 3주 연속 악화 드리프트).
 
 ## Problem
@@ -27,4 +27,6 @@ Trigger: bands.mjs 2026-12-18 naver_clicks7 diagnose (84, 3주 연속 악화 드
 - 12-24 0056 14일 판독 때 30일 웹문서 표를 같이 읽어 노출 감소가 이어지는지 본다. 7일 노출이 6,000 아래로 더 내려가면 페이지별 표로 다시 진단한다.
 
 ## Result
-(12-24 판독 때 채움)
+- 12-24 읽음: 7일 클릭 92 / 노출 6.9천(12-22 업데이트, 12-18 84 / 6.8천), 30일 3.9백 / 3.5만(12-16 4.0백 / 3.6만). 노출 감소는 12-18 이후 멈췄고 7일 노출이 6,000 아래로 내려가지 않아 페이지별 재진단 조건에 해당하지 않는다. bands naver_clicks7 ok(+10%).
+- 30일 웹문서 상위: iphone-video 55/2,599, kakaotalk-video 46/2,869, pc-to-pc 40/2,581, phone-video 35/3,686, iphone-galaxy 32/2,380, galaxy-photo 31/2,876, office-pc 27/3,241, galaxy-to-macbook 24/1,871, send-link 20/3,023, same-wifi 19/1,476. 12월 새 기능 페이지(0059, 0065)는 아직 상위 30에 없다.
+- 결론: 진단 종료. 노출 기반 넓히기는 0059·0065와 네이버 블로그 주제 확장으로 계속 보고, 0056 28일 판독(2027-01-07)에서 다시 확인한다.
