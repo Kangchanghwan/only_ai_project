@@ -18,3 +18,4 @@ intent 0059와 같은 기준. 색인일부터 7일·28일 뒤에 GSC URL별 클�
 - 성공(28일): 3개 합 노출 300 이상, 클릭 12 이상. 21일이 지나도 색인되지 않으면 그 자체를 결과로 적는다.
 
 ## Result
+- 2026-12-24 URL 검사(재요청 없음): word·excel·ppt-to-pdf 3개 모두 크롤링됨-색인 안 됨(12-23 크롤링). 조치: photo-to-pdf 관련 글에 3개, pc-bang-file-transfer에 word-to-pdf 링크(141dc65). 다음 URL 검사 12-31.

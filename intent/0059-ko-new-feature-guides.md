@@ -20,3 +20,4 @@ Trigger: ops/playbooks/growth-10k.md 레버 3. intent 0057: 한국 7일 신규 1
 - 성공(28일): 5개 합 노출 500 이상, 클릭 20 이상. 21일 미색인 페이지는 그 자체를 결과로.
 
 ## Result
+- 2026-12-24 URL 검사(재요청 없음): 색인됨 2/5. photo-text-extract-ocr·photo-location-remove = 색인 생성됨. video-trim-convert = 크롤링됨-색인 안 됨(12-23 크롤링). phone-edit-hwp = 발견됨-색인 안 됨. phone-edit-excel-word = 'Google에 아직 알려지지 않은 URL'. 색인일 기준 판독: 색인된 2개는 12-24부터 7일(12-31)·28일(01-21). 조치: 같은 날 내부 링크 보강(141dc65): iphone-video-to-pc-transfer·kakaotalk-video-to-pc → video-trim-convert, pc-bang-file-transfer → phone-edit-hwp·word-to-pdf. 미색인 3개는 12-31에 다시 URL 검사(21일 기준 01-07).
