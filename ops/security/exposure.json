@@ -49,15 +49,15 @@
     },
     "vue-i18n": {
       "exposure": "none",
-      "reason": "문제가 되는 escapeParameter와 v-html을 쓰지 않는다"
+      "reason": "문제가 되는 기능(escapeParameter, 서버 렌더링, mergeLocaleMessage)을 쓰지 않는다"
     },
     "@intlify/core-base": {
       "exposure": "none",
-      "reason": "문제가 되는 escapeParameter와 v-html을 쓰지 않는다"
+      "reason": "문제가 되는 기능(escapeParameter, 서버 렌더링, mergeLocaleMessage)을 쓰지 않는다"
     },
     "@intlify/shared": {
       "exposure": "none",
-      "reason": "문제가 되는 escapeParameter와 v-html을 쓰지 않는다"
+      "reason": "문제가 되는 기능(escapeParameter, 서버 렌더링, mergeLocaleMessage)을 쓰지 않는다"
     },
     "socket.io-parser": {
       "exposure": "internal",
