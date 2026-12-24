@@ -35,8 +35,13 @@ WORKDIR /usr/src/app
 # Copy package files
 COPY backend/package*.json ./
 
+# 배포 때마다 OS 패키지를 최신 수정판으로 올린다
+RUN apk upgrade --no-cache
+
 # Install ONLY production dependencies
-RUN npm ci --omit=dev
+# 설치가 끝나면 npm을 지운다. 실행에는 node만 쓴다 (2026-12-23 점검: npm 안에 든 취약점 53건)
+RUN npm ci --omit=dev \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # Copy built files from builder stage
 COPY --from=builder /usr/src/app/dist ./dist

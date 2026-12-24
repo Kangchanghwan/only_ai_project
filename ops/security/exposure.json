@@ -1,0 +1,12 @@
+{
+  "_설명": "라이브러리마다 외부 입력이 닿는지 적는다. public=로그인 없이 닿음, internal=외부 입력이 닿지 않음, none=해당 기능을 쓰지 않음. 없으면 '확인 필요'로 알린다. reason에는 코드에서 확인한 근거만 쓴다.",
+  "backend": {
+    "multer": { "exposure": "public", "reason": "로그인 없이 쓰는 파일 업로드를 처리한다" },
+    "engine.io": { "exposure": "public", "reason": "모든 접속자의 실시간 연결을 처리한다" },
+    "ws": { "exposure": "public", "reason": "모든 접속자의 실시간 연결을 처리한다" },
+    "socket.io-parser": { "exposure": "public", "reason": "모든 접속자의 실시간 메시지를 해석한다" },
+    "fast-xml-parser": { "exposure": "internal", "reason": "R2 저장소의 응답만 읽는다" },
+    "proxy-addr": { "exposure": "none", "reason": "trust proxy 설정을 쓰지 않는다" }
+  },
+  "frontend": {}
+}
