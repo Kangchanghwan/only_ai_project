@@ -8,6 +8,12 @@
 2. 읽기: intent/goal.md, 최근 ops/reports/ 3개, 상태가 proposed/accepted인 intent/*.md, 루틴 메모리. 2026-10-17~11-14와 2026-11-16~12-14에는 ops/playbooks/video-campaign.md(사용법 영상 캠페인, 11-16부터는 5절)도 읽고, 그날 날짜에 해당하는 일정(2절 블로그, 3절 측정)을 오늘 할 일에 넣는다. 2026-11-14~12-15에는 ops/playbooks/e2ee-campaign.md(방 종단간 암호화 캠페인)도 읽고 3절 일정 중 오늘 날짜 항목을 오늘 할 일에 넣는다.
 3. 어제 연 PR·auto 브랜치 결과 확인: GitHub Actions(https://github.com/Kangchanghwan/only_ai_project/actions)에서 auto-merge 성공/실패. 실패면 원인을 읽고 오늘 고치거나 intent에 기록.
 
+## 0-1. 취약점 알림 (8시 실행에서만, owner 결정 2026-12-24, vulnerability.md)
+1. worktree에서 `node ops/scripts/vuln-report.mjs --state ~/.aside/u/0/memory/routines/clipboard-share-jbrdsecelltlpqrv/vuln-seen.json` 1회 실행.
+2. 첫 줄이 "새 취약점 없음"이면 보고에 쓰지 않는다. "검사 멈춤"이거나 명령이 실패하면 보고의 "막힘"에 적는다.
+3. "새 취약점 있음"이면 [새로] 표시된 라이브러리를 표 순서 그대로 별도 알림 1개(제목 "취약점 알림 MM/DD")로 보낸다. 라이브러리마다 최고 등급, 외부에서 닿는지, 권하는 결정(고친다/미룬다/해당 없다)을 한 줄씩 쓴다. "닿는지 확인 필요"는 코드에서 쓰는 곳을 찾아 근거를 확인하고, 못 하면 못 했다고 쓴다.
+4. 결정은 owner가 한다. 이 루프는 취약점을 고치거나 닫거나 배포하지 않는다. 고치지 않은 취약점은 블로그·이슈·ops/reports 등 공개되는 곳에 쓰지 않는다.
+
 ## 1. 수집 (metrics.md)
 GA4·GSC·네이버 서치어드바이저 값을 읽어 `ops/metrics/daily.csv`에 오늘 행 1개 추가.
 같은 날 metrics.md "보정 28일 사용자" 절대로 `ops/metrics/adjusted.csv`에 1행 추가하고, 보고 지표 줄에 "(보정 M)"을 붙인다.
