@@ -387,7 +387,8 @@
     "guide1": "Telefon ve PC arasında pano paylaşımı (uygulamasız)",
     "guide2": "Android, Windows ve Mac için AirDrop alternatifi",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Panoya kopyalanacak dosya yok",

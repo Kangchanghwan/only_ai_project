@@ -387,7 +387,8 @@
     "guide1": "اشتراک‌گذاری کلیپ‌بورد بین موبایل و PC (بدون اپ)",
     "guide2": "جایگزین AirDrop برای Android، Windows و Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "فایلی برای کپی در کلیپ‌بورد وجود ندارد",

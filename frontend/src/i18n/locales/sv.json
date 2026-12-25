@@ -387,7 +387,8 @@
     "guide1": "Dela ditt urklipp mellan mobil och dator (utan app)",
     "guide2": "AirDrop-alternativ för Android, Windows och Mac",
     "guide3": "AirDrop-alternativ mellan Android och Mac",
-    "guide4": "Klistra in text du kopierat på mobilen på datorn"
+    "guide4": "Klistra in text du kopierat på mobilen på datorn",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Det finns inga filer att kopiera till urklipp",

@@ -387,7 +387,8 @@
     "guide1": "Partagez votre presse-papiers entre mobile et PC (sans application)",
     "guide2": "Alternative à AirDrop pour Android, Windows et Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Aucun fichier à copier dans le presse-papiers",

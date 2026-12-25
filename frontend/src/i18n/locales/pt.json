@@ -387,7 +387,8 @@
     "guide1": "Área de transferência online: passe texto, prints e arquivos do celular para o PC",
     "guide2": "Alternativa ao AirDrop para Android, Windows e Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Não há arquivos para copiar para a área de transferência",

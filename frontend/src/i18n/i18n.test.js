@@ -144,7 +144,8 @@ describe('i18n seo/landing (검색엔진용 카피)', () => {
     // 기준은 ko.json. 새 키를 추가하면 모든 로케일이 자동으로 검사 대상이 된다.
     const requiredLanding = Object.keys(ko.landing)
     // 한국어 전용 가이드라 다른 언어에는 대응 문서가 없다 (빈 문자열이면 링크에서 걸러진다)
-    const mayBeEmpty = new Set(['guide3', 'guide4'])
+    // guideAll: 가이드 허브(/guide/ 등)가 있는 언어(ko·en·ja·ru)만 채운다
+    const mayBeEmpty = new Set(['guide3', 'guide4', 'guideAll'])
     for (const [path, mod] of entries) {
       const json = mod.default || mod
       expect(json.seo, `${path}에 seo 섹션 없음`).toBeTruthy()

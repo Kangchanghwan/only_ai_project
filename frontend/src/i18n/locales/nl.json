@@ -387,7 +387,8 @@
     "guide1": "Je klembord delen tussen telefoon en pc (zonder app)",
     "guide2": "AirDrop-alternatief voor Android, Windows en Mac",
     "guide3": "AirDrop-alternatief tussen Android en Mac",
-    "guide4": "Tekst die je op je telefoon kopieerde op de pc plakken"
+    "guide4": "Tekst die je op je telefoon kopieerde op de pc plakken",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Geen bestanden om naar het klembord te kopiëren",

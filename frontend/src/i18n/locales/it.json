@@ -387,7 +387,8 @@
     "guide1": "Condividi i tuoi appunti tra telefono e PC (nessuna app)",
     "guide2": "Alternativa ad AirDrop per Android, Windows e Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Non ci sono file da copiare negli appunti",

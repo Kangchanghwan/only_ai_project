@@ -15,27 +15,32 @@ import { copyLocaleFor, savedLocale } from '../i18n/index.js'
 const props = defineProps({ /** 모바일 셸 도움말 안: 모바일 표현의 문구를 쓴다 */ mobile: { type: Boolean, default: false } })
 const { t, te, locale } = useI18n()
 
+// guideAll: 첫 화면(가장 자주 크롤링되는 페이지)에서 가이드 허브로. 새 가이드가 허브를 거쳐 빨리 발견되게 한다(2026-12-25, 색인 병목).
 const KO_LINKS = [
   { key: 'landing.moreHowToUse', href: '/how-to-use.html' },
   { key: 'landing.moreFaq', href: '/faq.html' },
   { key: 'landing.guide1', href: '/guide/iphone-to-windows-photo-transfer.html' },
   { key: 'landing.guide2', href: '/guide/pc-bang-file-transfer.html' },
   { key: 'landing.guide3', href: '/guide/android-mac-airdrop-alternative.html' },
-  { key: 'landing.guide4', href: '/guide/copy-text-phone-to-pc.html' }
+  { key: 'landing.guide4', href: '/guide/copy-text-phone-to-pc.html' },
+  { key: 'landing.guideAll', href: '/guide/' }
 ]
 const EN_LINKS = [
   { key: 'landing.guide1', href: '/en/guide/share-clipboard-between-phone-and-pc.html' },
-  { key: 'landing.guide2', href: '/en/guide/airdrop-alternative-android-windows-mac.html' }
+  { key: 'landing.guide2', href: '/en/guide/airdrop-alternative-android-windows-mac.html' },
+  { key: 'landing.guideAll', href: '/en/guide/' }
 ]
 const JA_LINKS = [
   { key: 'landing.guide1', href: '/ja/guide/clipboard-share-pc-smartphone.html' },
   { key: 'landing.guide2', href: '/ja/guide/smartphone-pc-file-transfer-wifi.html' },
-  { key: 'landing.guide3', href: '/ja/guide/iphone-windows-photo-transfer-wireless.html' }
+  { key: 'landing.guide3', href: '/ja/guide/iphone-windows-photo-transfer-wireless.html' },
+  { key: 'landing.guideAll', href: '/ja/guide/' }
 ]
 const RU_LINKS = [
   { key: 'landing.guide1', href: '/ru/guide/peredat-fajl-s-telefona-na-kompyuter-po-wi-fi.html' },
   { key: 'landing.guide2', href: '/ru/guide/foto-s-iphone-na-kompyuter-bez-provoda.html' },
-  { key: 'landing.guide3', href: '/ru/guide/analog-snapdrop.html' }
+  { key: 'landing.guide3', href: '/ru/guide/analog-snapdrop.html' },
+  { key: 'landing.guideAll', href: '/ru/guide/' }
 ]
 // es·pt·id 가이드는 2026-12-17~21에 생겼다(10,000 목표 레버 2). 언어 홈에서 이어 주지 않으면 크롤러가 늦게 찾는다.
 const ES_LINKS = [

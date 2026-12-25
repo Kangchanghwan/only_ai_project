@@ -387,7 +387,8 @@
     "guide1": "Udostępnianie schowka między telefonem a PC (bez aplikacji)",
     "guide2": "Alternatywa dla AirDrop na Android, Windows i Mac",
     "guide3": "Alternatywa dla AirDrop między Androidem a Makiem",
-    "guide4": "Wklej na komputerze tekst skopiowany na telefonie"
+    "guide4": "Wklej na komputerze tekst skopiowany na telefonie",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Brak plików do skopiowania do schowka",

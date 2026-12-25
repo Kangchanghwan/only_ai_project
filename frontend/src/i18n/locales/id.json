@@ -387,7 +387,8 @@
     "guide1": "Kirim file dari HP ke laptop lewat browser, tanpa kabel dan aplikasi",
     "guide2": "Alternatif AirDrop untuk Android, Windows, dan Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Tidak ada file untuk disalin ke clipboard",

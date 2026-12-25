@@ -387,7 +387,8 @@
     "guide1": "Share your clipboard between phone and PC (no app)",
     "guide2": "AirDrop alternative for Android, Windows and Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": "All guides"
   },
   "errors": {
     "noFilesToCopy": "There are no files to copy to the clipboard",
