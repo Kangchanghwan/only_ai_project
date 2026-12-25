@@ -387,7 +387,8 @@
     "guide1": "แบ่งปันคลิปบอร์ดของคุณระหว่างโทรศัพท์และพีซี (ไม่มีแอพ)",
     "guide2": "ทางเลือก AirDrop สำหรับ Android, Windows และ Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "ไม่มีไฟล์ที่จะคัดลอกไปยังคลิปบอร์ด",

@@ -387,7 +387,8 @@
     "guide1": "Portapapeles online: pasa texto, capturas y archivos del celular a la PC",
     "guide2": "Pasar archivos del celular a la PC sin cable",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "No hay archivos para copiar al portapapeles",

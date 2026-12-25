@@ -387,7 +387,8 @@
     "guide1": "مشاركة الحافظة بين الهاتف و PC (بدون تطبيق)",
     "guide2": "بديل AirDrop لأجهزة Android و Windows و Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "لا توجد ملفات لنسخها إلى الحافظة",

@@ -387,7 +387,8 @@
     "guide1": "在手机和PC之间共享剪贴板（无需应用）",
     "guide2": "适用于Android、Windows和Mac的AirDrop替代方案",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "没有可复制到剪贴板的文件",

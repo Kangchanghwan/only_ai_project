@@ -387,7 +387,8 @@
     "guide1": "Спільний буфер обміну між телефоном і ПК (без застосунку)",
     "guide2": "Альтернатива AirDrop для Android, Windows і Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Немає файлів для копіювання в буфер обміну",

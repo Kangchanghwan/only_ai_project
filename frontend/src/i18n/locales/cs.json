@@ -387,7 +387,8 @@
     "guide1": "Sdílejte schránku mezi telefonem a PC (bez aplikace)",
     "guide2": "Alternativa k AirDropu pro Android, Windows a Mac",
     "guide3": "Alternativa k AirDropu mezi Androidem a Macem",
-    "guide4": "Vložení textu zkopírovaného v telefonu do počítače"
+    "guide4": "Vložení textu zkopírovaného v telefonu do počítače",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Žádné soubory ke zkopírování do schránky",

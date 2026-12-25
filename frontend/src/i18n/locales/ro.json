@@ -387,7 +387,8 @@
     "guide1": "Distribuie clipboard-ul între telefon și PC (fără aplicație)",
     "guide2": "Alternativă la AirDrop pentru Android, Windows și Mac",
     "guide3": "Alternativă la AirDrop între Android și Mac",
-    "guide4": "Lipește pe PC textul copiat pe telefon"
+    "guide4": "Lipește pe PC textul copiat pe telefon",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Nu există fișiere de copiat în clipboard",

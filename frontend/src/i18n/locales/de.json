@@ -387,7 +387,8 @@
     "guide1": "Teile deine Zwischenablage zwischen Handy und PC (ohne App)",
     "guide2": "AirDrop-Alternative für Android, Windows und Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Keine Dateien zum Kopieren in die Zwischenablage",

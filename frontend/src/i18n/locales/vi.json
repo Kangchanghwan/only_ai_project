@@ -387,7 +387,8 @@
     "guide1": "Chia sẻ clipboard giữa điện thoại và PC (không cần ứng dụng)",
     "guide2": "Giải pháp thay thế AirDrop cho Android, Windows và Mac",
     "guide3": "",
-    "guide4": ""
+    "guide4": "",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Không có tệp nào để sao chép vào bộ nhớ tạm",

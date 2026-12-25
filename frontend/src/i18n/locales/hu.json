@@ -387,7 +387,8 @@
     "guide1": "Vágólap megosztása telefon és PC között (alkalmazás nélkül)",
     "guide2": "AirDrop-alternatíva Androidhoz, Windowshoz és Machez",
     "guide3": "AirDrop-alternatíva Android és Mac között",
-    "guide4": "A telefonon másolt szöveg beillesztése a számítógépre"
+    "guide4": "A telefonon másolt szöveg beillesztése a számítógépre",
+    "guideAll": ""
   },
   "errors": {
     "noFilesToCopy": "Nincs a vágólapra másolható fájl",
