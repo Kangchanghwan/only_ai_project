@@ -3,7 +3,8 @@
  *  요청 { cbEdit:1, id, method, args } → 응답 { cbEdit:1, id, ok, result | error:{code,message} }, 이벤트 { cbEdit:1, event, ... }
  * 받는 쪽 검사: event.origin === 편집기 출처 && event.source === getWindow() (iframe.contentWindow 또는 window.open 이 돌려준 창) 일 때만 받는다.
  * 부모 -> 편집기 이벤트: { cbEdit:1, event:'<event>Result', id, ok } (reply), { cbEdit:1, event:'notice', text, level } (새 탭 편집기에 저장 결과 알림)
- * 바이트(ArrayBuffer)는 transfer 목록으로 넘긴다.
+ * 바이트(ArrayBuffer)는 transfer 목록으로 넘긴다. ready 의 features 에 'blob' 이 있는 편집기와는 Blob 으로 주고받는다(참조만 오가서 수 GB 도 복사되지 않는다).
+ * export 제한 시간은 progress 가 올 때마다 다시 센다: 오래 걸리는 영상 변환은 진행 중인 한 끊지 않는다.
  */
 const TIMEOUTS = { ready: 120000, open: 120000, export: 60000, other: 10000 }
 
@@ -45,6 +46,7 @@ export function createEditorClient({ getWindow, origin, timeouts = {}, win = win
         readyWaiters = []
         ws.forEach((w) => { clearTimeout(w.timer); w.resolve(d) })
       }
+      if (d.event === 'progress') for (const p of pending.values()) if (p.method === 'export') p.arm()
       emitEvent(d.event, d)
       return
     }
@@ -78,20 +80,26 @@ export function createEditorClient({ getWindow, origin, timeouts = {}, win = win
     const id = `${Date.now().toString(36)}-${++seq}`
     const ms = timeout ?? (method === 'open' ? T.open : method === 'export' ? T.export : T.other)
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        pending.delete(id)
-        reject(new EditorError('TIMEOUT', `${method} timeout`))
-      }, ms)
-      pending.set(id, { resolve, reject, timer })
+      const p = { method, resolve, reject, timer: null, arm() {
+        clearTimeout(p.timer)
+        p.timer = setTimeout(() => {
+          pending.delete(id)
+          reject(new EditorError('TIMEOUT', `${method} timeout`))
+        }, ms)
+      } }
+      p.arm()
+      pending.set(id, p)
       try {
         frameWin.postMessage({ cbEdit: 1, id, method, args }, targetOrigin, transfer || [])
       } catch (e) {
         pending.delete(id)
-        clearTimeout(timer)
+        clearTimeout(p.timer)
         reject(new EditorError('POST_FAILED', e?.message))
       }
     })
   }
+
+  const takesBlob = () => !!readyInfo?.features?.includes?.('blob')
 
   function on(event, fn) {
     if (!handlers.has(event)) handlers.set(event, new Set())
@@ -114,8 +122,10 @@ export function createEditorClient({ getWindow, origin, timeouts = {}, win = win
     whenReady,
     on,
     destroy,
-    open: (name, buffer) => call('open', { name, bytes: buffer }, { transfer: [buffer] }),
-    export: (format) => call('export', format ? { format } : {}),
+    /** 편집기가 Blob 을 받을 수 있는지 (ready 뒤에만 안다) */
+    takesBlob,
+    open: (name, data) => (data instanceof Blob ? call('open', { name, blob: data }) : call('open', { name, bytes: data }, { transfer: [data] })),
+    export: (format) => call('export', { ...(format ? { format } : {}), ...(takesBlob() ? { blob: true } : {}) }),
     markSaved: () => call('markSaved'),
     state: () => call('state'),
     setTheme: (theme) => call('setTheme', { theme }),

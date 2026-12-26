@@ -10,13 +10,13 @@ const ev = (n) => tracked.filter(([x]) => x === n).map(([, p]) => p)
 let w, client, hooks
 function fakeClient(over = {}) {
   const h = {}
-  return { emit: (e, d = {}) => (h[e] || []).forEach((f) => f({ event: e, ...d })), on: (e, f) => { (h[e] ||= []).push(f); return () => {} }, whenReady: async () => ({}), open: vi.fn(async () => ({})),
+  return { emit: (e, d = {}) => (h[e] || []).forEach((f) => f({ event: e, ...d })), on: (e, f) => { (h[e] ||= []).push(f); return () => {} }, whenReady: async () => ({}), takesBlob: () => true, open: vi.fn(async () => ({})),
     export: vi.fn(async () => ({ bytes: new ArrayBuffer(4), ext: 'docx', mime: 'x' })), markSaved: vi.fn(async () => ({})), reply: vi.fn(), setTheme: vi.fn(async () => ({})), destroy: vi.fn(), ...over }
 }
 async function mk(name = '보고서.docx', { c, share, openMode } = {}) {
   client = c || fakeClient()
   const next = { roomId: 'r', name }
-  hooks = { maxBytes: 1e9, getBytes: vi.fn(async (f) => ({ name: f.name, bytes: new ArrayBuffer(3) })), share: share || vi.fn(async () => ({ ok: true, next })), replace: vi.fn(async (cur) => ({ ok: true, next: cur, removed: true })), add: vi.fn(async () => ({ ok: true })), saveAs: vi.fn() }
+  hooks = { maxBytes: 1e9, getBytes: vi.fn(async (f) => ({ name: f.name, bytes: new ArrayBuffer(3) })), getBlob: vi.fn(async (f) => ({ name: f.name, blob: f.blob })), share: share || vi.fn(async () => ({ ok: true, next })), replace: vi.fn(async (cur) => ({ ok: true, next: cur, removed: true })), add: vi.fn(async () => ({ ok: true })), saveAs: vi.fn() }
   w = mount(FileEditSheet, { props: { file: { local: true, name, size: 3, blob: new Blob(['abc']) }, scope: 'ip', hooks, nameHint: name, editMeta: { trigger: 'empty_state', roomKind: 'ip' }, clientFactory: () => client, ...(openMode ? { openMode } : {}) }, attachTo: document.body })
   await flushPromises()
 }

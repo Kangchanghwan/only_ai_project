@@ -7,6 +7,7 @@ import { r2Service } from './r2Service.js'
 import { fetchOriginal } from '../utils/storeFallback.js'
 import { storedNameOf } from '../utils/editTarget.js'
 import { fromB64u } from '../utils/lockCrypto.js'
+import { createBlobParts } from '../utils/blobParts.js'
 
 /** 이번 접속에서 이미 푼 비밀번호 묶음(salt)으로 업로드용 잠금을 다시 만든다 (없으면 null) */
 export async function lockFromKeyring(lockState, salt) {
@@ -15,6 +16,14 @@ export async function lockFromKeyring(lockState, salt) {
   const digest = await globalThis.crypto.subtle.digest('SHA-256', fromB64u(entry.verifier))
   const vh = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
   return { salt, encKey: entry.encKey, verifier: entry.verifier, vh }
+}
+
+/** 일부 학교·회사 망은 저장소 직접 주소를 막는다: 요청이 실패하면 공개 store 주소로 다시 받는다 (받기·복사와 같은 규칙) */
+async function fetchForEdit(file) {
+  let res
+  try { res = await fetchOriginal(file, 'edit') } catch (e) { throw Object.assign(new Error('network', { cause: e }), { code: 'NETWORK' }) }
+  if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { code: 'HTTP_' + res.status })
+  return res
 }
 
 /** 방에 올리지 않은 이 기기의 파일을 수정 시트가 다루는 모양으로 감싼다 */
@@ -31,6 +40,7 @@ export function createLocalEditHooks(room, { lockState, files, upload, shareText
   return {
     ...room,
     getBytes: async (file) => (file.local ? { name: file.name, bytes: await file.blob.arrayBuffer() } : room.getBytes(file)),
+    getBlob: async (file, o) => (file.local ? { name: file.name, blob: file.blob } : room.getBlob(file, o)),
     async share(file) {
       const before = new Set(files().map(key))
       const sent = await upload(file)
@@ -148,11 +158,34 @@ export function createEditRoomHooks({ lockState, files, upload, remove, shareTex
         const blob = await decryptInMemory(entry)
         return { name: entry.name, bytes: await blob.arrayBuffer() }
       }
-      // 일부 학교·회사 망은 저장소 직접 주소를 막는다: 요청이 실패하면 공개 store 주소로 다시 받는다 (받기·복사와 같은 규칙)
-      let res
-      try { res = await fetchOriginal(file, 'edit') } catch (e) { throw Object.assign(new Error('network', { cause: e }), { code: 'NETWORK' }) }
-      if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { code: 'HTTP_' + res.status })
-      return { name: file.name, bytes: await res.arrayBuffer() }
+      return { name: file.name, bytes: await (await fetchForEdit(file)).arrayBuffer() }
+    },
+    /** 영상처럼 큰 파일: 메모리에 펼치지 않고 Blob 으로 받는다. signal 이 끊기면 받기를 멈춘다 */
+    async getBlob(file, { onProgress, signal } = {}) {
+      const parts = createBlobParts()
+      if (file.locked) {
+        const entry = await prepareLockedEntry({ roomId: file.roomId, id: file.name, lockState })
+        await decryptInMemory({ ...entry, onProgress, sink: (chunk) => { signal?.throwIfAborted(); parts.push(chunk) } })
+        return { name: entry.name, blob: await parts.finish() }
+      }
+      const res = await fetchForEdit(file)
+      const total = Number(res.headers.get('content-length')) || file.size || 0
+      const reader = res.body.getReader()
+      let loaded = 0
+      try {
+        for (;;) {
+          signal?.throwIfAborted()
+          const { done, value } = await reader.read()
+          if (done) break
+          parts.push(value)
+          loaded += value.byteLength
+          if (total) onProgress?.(Math.min(100, Math.floor((loaded / total) * 100)))
+        }
+      } catch (e) {
+        reader.cancel().catch(() => {})
+        throw e?.name === 'AbortError' ? e : Object.assign(new Error('network', { cause: e }), { code: 'NETWORK' })
+      }
+      return { name: file.name, blob: await parts.finish() }
     },
   }
 }
