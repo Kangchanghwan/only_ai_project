@@ -179,7 +179,11 @@
     "convertDone": "Omgezet naar PDF: {name}",
     "convertFail": "Omzetten naar PDF mislukt",
     "convertFailPhone": "De PDF-omzetting is niet voltooid. Probeer het op een pc.",
-    "convertBusy": "Wacht tot de andere PDF-omzetting klaar is"
+    "convertBusy": "Wacht tot de andere PDF-omzetting klaar is",
+    "received": "Ontvangen",
+    "receivedByCount": "Ontvangen ×{count}",
+    "receivedDevices": "Apparaten die het ontvingen: {count}",
+    "receivedMore": "+{count} meer"
   },
   "text": {
     "share": "Tekst delen",
@@ -218,7 +222,8 @@
     "collapse": "Inklappen",
     "sentAt": "Verzonden {time}",
     "keepLineIp": "Tekst en bestanden · 10 min nadat alle apparaten weg zijn gewist",
-    "keepLinePrivate": "Tekst en bestanden 1 dag bewaard"
+    "keepLinePrivate": "Tekst en bestanden 1 dag bewaard",
+    "openLink": "Openen"
   },
   "notification": {
     "uploadComplete": "{count} bestand(en) geüpload!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} uploads geannuleerd",
     "undo": "Ongedaan maken",
     "textsCleared": "Alle teksten gewist",
-    "textRemoved": "Tekst gewist"
+    "textRemoved": "Tekst gewist",
+    "sharePreparing": "Bestand wordt klaargemaakt om te delen",
+    "shareReady": "Klaar om te delen",
+    "shareFailed": "Delen mislukt. Probeer het opnieuw"
   },
   "clipboard": {
     "empty": "Klembord is leeg.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Dit formaat kan hier niet worden bewerkt. Kies een HWP-, Word-, Excel-, PowerPoint-, PDF-, foto- of videobestand",
     "privacy": "Het bestand opent op dit apparaat. Er wordt niets verstuurd totdat je het naar de kamer uploadt",
     "openFile": "Bestand openen"
+  },
+  "photoSave": {
+    "saving": "Foto’s en video’s opslaan ({count})",
+    "done": "Foto’s en video’s opgeslagen: {count}",
+    "ready": "Klaar om op te slaan: {count}",
+    "save": "Opslaan",
+    "failed": "Niet opgeslagen: {count}. Download opnieuw"
   }
 }

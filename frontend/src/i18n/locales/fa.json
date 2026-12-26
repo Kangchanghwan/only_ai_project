@@ -179,7 +179,11 @@
     "convertDone": "به PDF تبدیل شد: {name}",
     "convertFail": "تبدیل به PDF انجام نشد",
     "convertFailPhone": "تبدیل PDF تمام نشد. روی رایانه امتحان کنید.",
-    "convertBusy": "تا پایان تبدیل PDF دیگر صبر کنید"
+    "convertBusy": "تا پایان تبدیل PDF دیگر صبر کنید",
+    "received": "دریافت شد",
+    "receivedByCount": "دریافت شد ×{count}",
+    "receivedDevices": "دستگاه‌هایی که دریافت کردند: {count}",
+    "receivedMore": "+{count} دیگر"
   },
   "text": {
     "share": "اشتراک‌گذاری متن",
@@ -218,7 +222,8 @@
     "collapse": "بستن",
     "sentAt": "ارسال {time}",
     "keepLineIp": "متن و فایل · ۱۰ دقیقه پس از خروج همهٔ دستگاه‌ها حذف می‌شود",
-    "keepLinePrivate": "متن و فایل ۱ روز نگه داشته می‌شود"
+    "keepLinePrivate": "متن و فایل ۱ روز نگه داشته می‌شود",
+    "openLink": "باز کردن"
   },
   "notification": {
     "uploadComplete": "{count} فایل آپلود شد!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} آپلود لغو شد",
     "undo": "واگرد",
     "textsCleared": "همه متن‌ها پاک شد",
-    "textRemoved": "متن پاک شد"
+    "textRemoved": "متن پاک شد",
+    "sharePreparing": "در حال آماده‌سازی فایل برای اشتراک‌گذاری",
+    "shareReady": "آمادهٔ اشتراک‌گذاری",
+    "shareFailed": "اشتراک‌گذاری انجام نشد. دوباره تلاش کنید"
   },
   "clipboard": {
     "empty": "کلیپ‌بورد خالی است.",
@@ -1066,5 +1074,12 @@
     "unsupported": "این قالب اینجا قابل ویرایش نیست. فایل HWP، Word، Excel، PowerPoint، PDF، عکس یا ویدیو انتخاب کنید",
     "privacy": "فایل در همین دستگاه باز می‌شود. تا وقتی آن را در اتاق بارگذاری نکنید چیزی فرستاده نمی‌شود",
     "openFile": "باز کردن فایل"
+  },
+  "photoSave": {
+    "saving": "در حال ذخیرهٔ عکس‌ها و ویدیوها ({count})",
+    "done": "عکس‌ها و ویدیوهای ذخیره‌شده: {count}",
+    "ready": "آمادهٔ ذخیره: {count}",
+    "save": "ذخیره",
+    "failed": "{count} مورد ذخیره نشد. دوباره دریافت کنید"
   }
 }

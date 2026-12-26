@@ -26,7 +26,7 @@ describe('useMultiDownload', () => {
     expect(arg.names).toEqual(['a.jpg', 'b.jpg', 'a (2).jpg'])
     expect(notification.updateUpload).toHaveBeenCalledWith(expect.any(String), 50)
     expect(notification.showSuccess).toHaveBeenCalledWith('multiDownload.zipDone:{"count":3}')
-    expect(onSuccess).toHaveBeenCalledWith(3, 'zip')
+    expect(onSuccess).toHaveBeenCalledWith(3, 'zip', expect.any(Array))
   })
 
   it('파일 1개면 브라우저로 바로 받고 "다운로드를 시작했어요"(완료라고 말하지 않음)', async () => {
@@ -35,7 +35,7 @@ describe('useMultiDownload', () => {
     expect(downloadZip).not.toHaveBeenCalled()
     expect(download.downloadFile).toHaveBeenCalledTimes(1)
     expect(notification.showSuccess).toHaveBeenCalledWith('multiDownload.fileStarted')
-    expect(onSuccess).toHaveBeenCalledWith(1, 'native')
+    expect(onSuccess).toHaveBeenCalledWith(1, 'native', [expect.objectContaining({ name: 'a.jpg' })])
   })
 
   it('큰 파일이 섞이면 시트를 열고 첫 건(ZIP)만 시작한다. 큰 파일은 사용자가 눌러야 받는다', async () => {
@@ -115,7 +115,7 @@ describe('useMultiDownload: 방(잠긴) 파일', () => {
     expect(downloadLockedFile).toHaveBeenCalledWith(expect.objectContaining({ name: 'big' }))
     expect(download.downloadFile).not.toHaveBeenCalled()
     expect(items[1].state).toBe('done')
-    expect(onSuccess).toHaveBeenCalledWith(1, 'locked')
+    expect(onSuccess).toHaveBeenCalledWith(1, 'locked', [expect.objectContaining({ name: 'big' })])
   })
 
   it('이름을 풀지 못하면 ZIP을 시작하지 않고 실패를 알린다', async () => {
@@ -123,5 +123,20 @@ describe('useMultiDownload: 방(잠긴) 파일', () => {
     await m.start([lf('a', 1), lf('b', 1)])
     expect(downloadZip).not.toHaveBeenCalled()
     expect(notification.showError).toHaveBeenCalledWith('multiDownload.zipFailed')
+  })
+})
+
+describe('useMultiDownload: 휴대폰 사진 저장', () => {
+  it('사진 저장이 되는 묶음이면 ZIP을 만들지 않고, 아니면 지금처럼 ZIP', async () => {
+    const downloadZip = vi.fn(async () => {})
+    const onSuccess = vi.fn()
+    const savePhotos = { can: vi.fn((f) => f.length <= 2), run: vi.fn(async (f, onSaved) => onSaved(f)) }
+    const md = useMultiDownload({ download: {}, t: (k) => k, onSuccess, savePhotos, downloadZip, zipInMemory: () => false })
+    const files = (n) => Array.from({ length: n }, (_, i) => ({ name: `${i}.jpg`, size: 10, roomId: 'r' }))
+    await md.start(files(2))
+    expect(downloadZip).not.toHaveBeenCalled()
+    expect(onSuccess).toHaveBeenCalledWith(2, 'photos', expect.any(Array))
+    await md.start(files(3))
+    expect(downloadZip).toHaveBeenCalledTimes(1)
   })
 })

@@ -321,6 +321,7 @@ onUnmounted(() => {
                 @delete-file="$emit('delete-file', fi.file)"
                 @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
                 @convert-pdf="() => $emit('convert-pdf', fi.file)"
+                @copy-image="$emit('copy-image', fi.file)"
               />
               <FileCard
                 v-else
@@ -329,7 +330,7 @@ onUnmounted(() => {
                 :is-selected="selectedFiles.has(fileKey(fi.file))"
                 :scope="scope"
                 :mobile="mobile" :select-mode="selecting" @long-press="(_f, ev) => enterSelection(fi.file, ev)"
-                @copy-image="$emit('copy-image', fi.file.url)"
+                @copy-image="$emit('copy-image', fi.file)"
                 @toggle-selection="(_f, ev) => toggleFileSelection(fi.file, ev)"
                 @download-file="$emit('download-file', fi.file)"
                 @edit-file="(_f, how) => $emit('edit-file', fi.file, how)"
@@ -350,6 +351,7 @@ onUnmounted(() => {
             @delete-file="$emit('delete-file', item.file)"
             @edit-file="(_f, how) => $emit('edit-file', item.file, how)"
             @convert-pdf="() => $emit('convert-pdf', item.file)"
+            @copy-image="$emit('copy-image', item.file)"
           />
           <FileCard
             v-else
@@ -358,7 +360,7 @@ onUnmounted(() => {
             :is-selected="selectedFiles.has(fileKey(item.file))"
             :scope="scope"
             :mobile="mobile" :select-mode="selecting" @long-press="(_f, ev) => enterSelection(item.file, ev)"
-            @copy-image="$emit('copy-image', item.file.url)"
+            @copy-image="$emit('copy-image', item.file)"
             @toggle-selection="(_f, ev) => toggleFileSelection(item.file, ev)"
             @download-file="$emit('download-file', item.file)"
             @edit-file="(_f, how) => $emit('edit-file', item.file, how)"

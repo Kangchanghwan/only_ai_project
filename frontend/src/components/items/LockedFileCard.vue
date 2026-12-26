@@ -16,8 +16,12 @@ import { useFileRow } from '../../composables/items/useFileRow'
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useOverlay } from '../../composables/ui/useOverlay'
 import { useI18n } from 'vue-i18n'
-import { formatFileSize, formatUploadTime } from '../../utils/fileUtils'
+import { formatFileSize, formatUploadTime, getFileType } from '../../utils/fileUtils'
 import SenderLabel from '../devices/SenderLabel.vue'
+import ReceivedDevices from './ReceivedDevices.vue'
+import { useReceived } from '../../composables/items/useReceived'
+import { canShareAsFile, shareRoomFile } from '../../services/nativeShare'
+import { socketService } from '../../services/socketService'
 import { useScopeAccent } from '../../composables/ui/useScopeAccent'
 import { useLockState } from '../../composables/items/useLockState'
 import { usePrivateRooms } from '../../composables/room/usePrivateRooms'
@@ -42,7 +46,7 @@ const props = defineProps({
   selectMode: { type: Boolean, default: false },
   mobile: { type: Boolean, default: false }
 })
-const emit = defineEmits(['delete-file', 'toggle-selection', 'edit-file', 'convert-pdf', 'long-press'])
+const emit = defineEmits(['delete-file', 'toggle-selection', 'edit-file', 'convert-pdf', 'copy-image', 'long-press'])
 const {
   bg: accentBg,
   text: accentText,
@@ -53,6 +57,8 @@ const {
   accentColor
 } = useScopeAccent(() => props.scope)
 const lockState = useLockState()
+const received = useReceived()
+const isReceived = computed(() => received.of(props.file).length > 0)
 const notification = useNotification()
 
 const { press, markActionClick, onRowKey, onRowClick } = useFileRow(props, emit, { selectable: () => props.selectable })
@@ -227,6 +233,7 @@ async function open(pw) {
     phase.value = 'done'
     percent.value = 0
     markSaved()
+    socketService.notifyReceived([props.file])
     trackEvent('locked_download_complete', withVia({ size_mb: Math.round((props.file.size || 0) / 1024 / 1024) }, [props.file]))
   } catch (err) {
     phase.value = 'idle'
@@ -314,6 +321,19 @@ function handleSheetConvert() {
   emit('convert-pdf', props.file)
 }
 
+// 원래 이름을 알고 바로 받을 수 있을 때만: 이 기기에서 풀어 클립보드·공유 시트로 넘긴다
+const canCopy = computed(() => getFileType(knownName.value || '') === 'image' && canReceiveDirectly.value)
+function handleSheetCopy() {
+  closeActionsSheet()
+  emit('copy-image', props.file)
+}
+// 링크는 열쇠가 들어 있어 따로 QR 메뉴로 주고, 공유는 파일을 넘길 수 있을 때만 보인다
+const canShare = computed(() => canReceiveDirectly.value && canShareAsFile(knownName.value, props.file.size))
+function handleSheetShare() {
+  closeActionsSheet()
+  shareRoomFile(props.file, { lockState, notification, onShared: () => trackEvent('file_native_share', { kind: 'locked' }) })
+}
+
 function handleSheetDelete() {
   closeActionsSheet()
   emit('delete-file', props.file)
@@ -375,11 +395,11 @@ onUnmounted(() => clearInterval(revealTimer))
       >{{ displayName }}</p>
       <p class="file-meta flex flex-nowrap items-center gap-x-1 whitespace-nowrap truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="locked-meta">
         <span v-if="isPlain" data-testid="locked-lock-tag" class="max-[359px]:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
-        <SenderLabel v-if="file.uploader" :sender="file.uploader" class="shrink min-w-0" />
+        <SenderLabel v-if="file.uploader" :sender="file.uploader" :received-count="received.of(file).length" class="shrink min-w-0" />
         <span v-if="file.uploader" aria-hidden="true">·</span>
-        <span class="whitespace-nowrap">{{ meta.size }}</span>
+        <span class="whitespace-nowrap" :class="{ 'shrink-0': isReceived }">{{ meta.size }}</span>
         <span aria-hidden="true">·</span>
-        <span class="whitespace-nowrap">{{ meta.time }}</span>
+        <span class="whitespace-nowrap" :class="{ 'min-w-0 truncate': isReceived }">{{ meta.time }}</span>
       </p>
     </div>
 
@@ -534,6 +554,7 @@ onUnmounted(() => clearInterval(revealTimer))
         >
           <div class="w-full sm:w-80 bg-surface rounded-none p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]" @click.stop>
             <p class="px-4 py-2 text-xs text-text-secondary truncate m-0">{{ isPlain ? displayName : t('lock.lockedFile') }}</p>
+            <ReceivedDevices :devices="received.of(file)" />
             <button
               v-if="canEdit"
               class="sheet-edit w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"
@@ -543,6 +564,24 @@ onUnmounted(() => clearInterval(revealTimer))
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span class="text-sm font-medium">{{ editLabel }}</span>
               <span v-if="showNewBadge" class="ml-1 px-1.5 text-[10px] font-extrabold bg-ink text-on-ink" data-testid="edit-new-badge">{{ t('file.newFeature') }}</span>
+            </button>
+            <button
+              v-if="canCopy"
+              class="sheet-copy w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"
+              data-testid="locked-copy-image"
+              @click="handleSheetCopy"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              <span class="text-sm font-medium">{{ t('file.copyImage') }}</span>
+            </button>
+            <button
+              v-if="canShare"
+              class="sheet-share w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"
+              data-testid="locked-share"
+              @click="handleSheetShare"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              <span class="text-sm font-medium">{{ t('file.share') }}</span>
             </button>
             <button
               v-if="canConvert"

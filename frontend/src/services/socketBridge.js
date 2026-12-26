@@ -36,5 +36,7 @@ export const subscribeReconnected = (socket, fn) => socket.onReconnected(fn)
 export const subscribeIpRoomChanged = (socket, fn) => socket.onIpRoomChanged?.(fn)
 /** 인원수 갱신 구독 (useSocket 이 usersInRoom 을 맞춘다). 화면 동작은 없고, 해제 함수를 돌려준다 */
 export const subscribeUserLeft = (socket) => socket.onUserLeft(() => {})
+/** 내가 보낸 파일을 다른 기기가 받음 ({ roomId, fileNames, from }) */
+export const subscribeFileReceived = (socketService, fn) => socketService.onPair?.('file-received', fn)
 /** 서버가 보낸 방 이름 변경 ({ roomId, name }) */
 export const subscribeRoomName = (socketService, fn) => socketService.onPair?.('room-name', (p) => { if (p && typeof p.roomId === 'string') fn(p.roomId, p.name) })

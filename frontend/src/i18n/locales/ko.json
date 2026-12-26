@@ -179,7 +179,11 @@
     "convertDone": "PDF로 변환했어요: {name}",
     "convertFail": "PDF로 변환하지 못했어요",
     "convertFailPhone": "PDF 변환이 끝나지 않았어요. PC에서 시도해 보세요.",
-    "convertBusy": "다른 PDF 변환이 끝난 뒤에 해 주세요"
+    "convertBusy": "다른 PDF 변환이 끝난 뒤에 해 주세요",
+    "received": "받음",
+    "receivedByCount": "{count}대 받음",
+    "receivedDevices": "받은 기기 {count}대",
+    "receivedMore": "외 {count}대"
   },
   "text": {
     "share": "텍스트 공유",
@@ -218,7 +222,8 @@
     "collapse": "접기",
     "sentAt": "보낸 시각 {time}",
     "keepLineIp": "텍스트·파일 · 모든 기기가 나가고 10분 뒤 삭제",
-    "keepLinePrivate": "텍스트·파일 1일 보관"
+    "keepLinePrivate": "텍스트·파일 1일 보관",
+    "openLink": "열기"
   },
   "notification": {
     "uploadComplete": "{count}개 파일 업로드 완료!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count}개 업로드를 취소했어요",
     "undo": "실행 취소",
     "textsCleared": "텍스트를 모두 지웠어요",
-    "textRemoved": "텍스트를 지웠어요"
+    "textRemoved": "텍스트를 지웠어요",
+    "sharePreparing": "공유할 파일을 준비하고 있어요",
+    "shareReady": "공유할 준비가 됐어요",
+    "shareFailed": "공유하지 못했어요. 다시 시도해 주세요"
   },
   "clipboard": {
     "empty": "클립보드가 비어있습니다.",
@@ -1066,5 +1074,12 @@
     "unsupported": "이 형식은 여기서 고칠 수 없어요. 한글·워드·엑셀·PPT·PDF·사진·영상 파일을 골라 주세요",
     "privacy": "파일은 이 기기에서 열려요. 방에 올리기를 누르기 전에는 전송되지 않아요",
     "openFile": "파일 열기"
+  },
+  "photoSave": {
+    "saving": "사진·영상 {count}개 저장 중",
+    "done": "사진·영상 {count}개를 저장했어요",
+    "ready": "사진·영상 {count}개를 저장할 준비가 됐어요",
+    "save": "저장하기",
+    "failed": "{count}개를 저장하지 못했어요. 다시 받아 주세요"
   }
 }

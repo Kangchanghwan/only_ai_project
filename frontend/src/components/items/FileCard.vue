@@ -9,6 +9,10 @@ import { r2Service } from '../../services/r2Service'
 const FileQRCodeModal = lazyComponent(() => import('../sheets/FileQRCodeModal.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
 import SenderLabel from '../devices/SenderLabel.vue'
+import ReceivedDevices from './ReceivedDevices.vue'
+import { useReceived } from '../../composables/items/useReceived'
+import { useNotification } from '../../composables/ui/useNotification'
+import { canShareAsFile, shareRoomFile } from '../../services/nativeShare'
 import FileTypeIcon from '../icons/FileTypeIcon.vue'
 import { trackEvent } from '../../utils/analytics'
 import { canEditOn, mediaBadgeFor } from '../../utils/editTarget'
@@ -18,6 +22,9 @@ import { trackStoreFallback } from '../../utils/storeFallback'
 import { useScopeAccent } from '../../composables/ui/useScopeAccent'
 
 const { t, locale } = useI18n()
+const notification = useNotification()
+const received = useReceived()
+const isReceived = computed(() => received.of(props.file).length > 0)
 
 const props = defineProps({
   file: {
@@ -165,7 +172,7 @@ function handleSheetQR(event) {
 }
 
 function handleSheetCopy() {
-  emit('copy-image', props.file.url)
+  emit('copy-image', props.file)
   closeActionsSheet()
 }
 
@@ -197,13 +204,18 @@ function handleSheetDelete(event) {
 
 async function handleShare(event) {
   event.stopPropagation()
+  // 사진·문서는 파일 그대로 넘긴다. 형식·크기 때문에 안 되면 링크를 넘긴다
+  if (canShareAsFile(props.file.name, props.file.size)) {
+    await shareRoomFile(props.file, { notification, onShared: () => trackEvent('file_native_share', { kind: 'file' }) })
+    return
+  }
   if (navigator.share) {
     try {
       await navigator.share({
         title: props.file.name,
         url: props.file.url
       })
-      trackEvent('file_native_share')
+      trackEvent('file_native_share', { kind: 'link' })
     } catch (e) {
       // 사용자가 공유 취소 시 무시
     }
@@ -270,11 +282,11 @@ const qrModalShown = useShownOnce(() => isQRModalOpen.value) // 처음 열 때 Q
     <div class="file-info flex-1 min-w-0">
       <p class="file-name text-sm font-medium text-text-primary truncate m-0" :title="file.name" data-testid="file-name">{{ file.name }}</p>
       <p class="file-meta flex flex-nowrap items-center gap-x-1 whitespace-nowrap truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="file-meta">
-        <SenderLabel v-if="file.uploader" :sender="file.uploader" class="shrink min-w-0" />
+        <SenderLabel v-if="file.uploader" :sender="file.uploader" :received-count="received.of(file).length" class="shrink min-w-0" />
         <span v-if="file.uploader" aria-hidden="true">·</span>
-        <span class="whitespace-nowrap">{{ fileMetadata.size }}</span>
+        <span class="whitespace-nowrap" :class="{ 'shrink-0': isReceived }">{{ fileMetadata.size }}</span>
         <span aria-hidden="true">·</span>
-        <span class="whitespace-nowrap">{{ fileMetadata.uploadTime }}</span>
+        <span class="whitespace-nowrap" :class="{ 'min-w-0 truncate': isReceived }">{{ fileMetadata.uploadTime }}</span>
       </p>
     </div>
 
@@ -331,6 +343,7 @@ const qrModalShown = useShownOnce(() => isQRModalOpen.value) // 처음 열 때 Q
         >
           <div class="w-full sm:w-80 bg-surface rounded-none p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]" @click.stop>
             <p class="px-4 py-2 text-xs text-text-secondary truncate m-0">{{ file.name }}</p>
+            <ReceivedDevices :devices="received.of(file)" />
             <button
               v-if="canEdit"
               class="sheet-edit w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"

@@ -88,7 +88,7 @@ const shownShareConfirmSheet = useShownOnce(() => isShareConfirmOpen.value)
       />
 
       <!-- 알림 토스트 -->
-      <NotificationToast :message="notification.notification.value" :undo="undoToast" @undo="undoPendingDelete" />
+      <NotificationToast :message="notification.notification.value" :undo="undoToast || notification.action.value" @undo="undoToast ? undoPendingDelete() : notification.runAction()" />
 
       <PublicShareConfirm v-if="shownPublicShareConfirm"
         :is-open="publicGuard.isOpen.value"

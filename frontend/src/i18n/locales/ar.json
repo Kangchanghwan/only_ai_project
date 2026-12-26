@@ -179,7 +179,11 @@
     "convertDone": "تم التحويل إلى PDF: {name}",
     "convertFail": "تعذر التحويل إلى PDF",
     "convertFailPhone": "لم يكتمل تحويل PDF. جرّب على الكمبيوتر.",
-    "convertBusy": "انتظر حتى ينتهي تحويل PDF الآخر"
+    "convertBusy": "انتظر حتى ينتهي تحويل PDF الآخر",
+    "received": "تم الاستلام",
+    "receivedByCount": "تم الاستلام ×{count}",
+    "receivedDevices": "الأجهزة التي استلمته: {count}",
+    "receivedMore": "+{count} أخرى"
   },
   "text": {
     "share": "مشاركة النص",
@@ -218,7 +222,8 @@
     "collapse": "طي",
     "sentAt": "أُرسل {time}",
     "keepLineIp": "النص والملفات · يُحذف بعد 10 دقائق من مغادرة كل الأجهزة",
-    "keepLinePrivate": "يُحفظ النص والملفات يومًا واحدًا"
+    "keepLinePrivate": "يُحفظ النص والملفات يومًا واحدًا",
+    "openLink": "فتح"
   },
   "notification": {
     "uploadComplete": "تم تحميل {count} ملف!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "تم إلغاء {count} عمليات رفع",
     "undo": "تراجع",
     "textsCleared": "تم مسح كل النصوص",
-    "textRemoved": "تم حذف النص"
+    "textRemoved": "تم حذف النص",
+    "sharePreparing": "جارٍ تجهيز الملف للمشاركة",
+    "shareReady": "جاهز للمشاركة",
+    "shareFailed": "تعذّرت المشاركة. حاول مرة أخرى"
   },
   "clipboard": {
     "empty": "الحافظة فارغة.",
@@ -1066,5 +1074,12 @@
     "unsupported": "لا يمكن تعديل هذا التنسيق هنا. اختر ملف HWP أو Word أو Excel أو PowerPoint أو PDF أو صورة أو فيديو",
     "privacy": "يُفتح الملف على هذا الجهاز. لا يُرسل شيء حتى ترفعه إلى الغرفة",
     "openFile": "فتح ملف"
+  },
+  "photoSave": {
+    "saving": "جارٍ حفظ الصور والفيديوهات ({count})",
+    "done": "الصور والفيديوهات المحفوظة: {count}",
+    "ready": "جاهز للحفظ: {count}",
+    "save": "حفظ",
+    "failed": "تعذّر حفظ {count}. نزّلها مرة أخرى"
   }
 }

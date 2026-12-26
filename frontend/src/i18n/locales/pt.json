@@ -179,7 +179,11 @@
     "convertDone": "Convertido em PDF: {name}",
     "convertFail": "Não foi possível converter em PDF",
     "convertFailPhone": "A conversão para PDF não terminou. Tente em um PC.",
-    "convertBusy": "Aguarde a outra conversão em PDF terminar"
+    "convertBusy": "Aguarde a outra conversão em PDF terminar",
+    "received": "Recebido",
+    "receivedByCount": "Recebido ×{count}",
+    "receivedDevices": "Dispositivos que receberam: {count}",
+    "receivedMore": "+{count} outros"
   },
   "text": {
     "share": "Compartilhar texto",
@@ -218,7 +222,8 @@
     "collapse": "Recolher",
     "sentAt": "Enviado {time}",
     "keepLineIp": "Texto e arquivos · apagados 10 min após todos os dispositivos saírem",
-    "keepLinePrivate": "Texto e arquivos guardados por 1 dia"
+    "keepLinePrivate": "Texto e arquivos guardados por 1 dia",
+    "openLink": "Abrir"
   },
   "notification": {
     "uploadComplete": "{count} arquivo(s) enviado(s)!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} envios cancelados",
     "undo": "Desfazer",
     "textsCleared": "Todos os textos foram apagados",
-    "textRemoved": "Texto apagado"
+    "textRemoved": "Texto apagado",
+    "sharePreparing": "Preparando o arquivo para compartilhar",
+    "shareReady": "Pronto para compartilhar",
+    "shareFailed": "Não foi possível compartilhar. Tente novamente"
   },
   "clipboard": {
     "empty": "A área de transferência está vazia.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Este formato não pode ser editado aqui. Escolha um arquivo HWP, Word, Excel, PowerPoint, PDF, foto ou vídeo",
     "privacy": "O arquivo abre neste dispositivo. Nada é enviado até você carregá-lo na sala",
     "openFile": "Abrir arquivo"
+  },
+  "photoSave": {
+    "saving": "Salvando fotos e vídeos ({count})",
+    "done": "Fotos e vídeos salvos: {count}",
+    "ready": "Pronto para salvar: {count}",
+    "save": "Salvar",
+    "failed": "Não foram salvos: {count}. Receba novamente"
   }
 }

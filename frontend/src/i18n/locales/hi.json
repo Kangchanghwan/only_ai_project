@@ -179,7 +179,11 @@
     "convertDone": "PDF में बदल दिया: {name}",
     "convertFail": "PDF में नहीं बदल सका",
     "convertFailPhone": "PDF बदलना पूरा नहीं हुआ। पीसी पर आज़माएँ।",
-    "convertBusy": "दूसरे PDF बदलाव के पूरा होने तक रुकें"
+    "convertBusy": "दूसरे PDF बदलाव के पूरा होने तक रुकें",
+    "received": "प्राप्त हुआ",
+    "receivedByCount": "प्राप्त हुआ ×{count}",
+    "receivedDevices": "जिन डिवाइस ने प्राप्त किया: {count}",
+    "receivedMore": "+{count} और"
   },
   "text": {
     "share": "पाठ साझा करें",
@@ -218,7 +222,8 @@
     "collapse": "गिर जाना",
     "sentAt": "{time} को भेजा गया",
     "keepLineIp": "टेक्स्ट और फ़ाइलें · सभी डिवाइस के जाने के 10 मिनट बाद हटेंगी",
-    "keepLinePrivate": "टेक्स्ट और फ़ाइलें 1 दिन रखी जाती हैं"
+    "keepLinePrivate": "टेक्स्ट और फ़ाइलें 1 दिन रखी जाती हैं",
+    "openLink": "खोलें"
   },
   "notification": {
     "uploadComplete": "{count} फ़ाइल(फ़ाइलें) अपलोड की गईं!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} अपलोड रद्द कर दिया गया",
     "undo": "पूर्ववत",
     "textsCleared": "सभी पाठ साफ़ कर दिए गए",
-    "textRemoved": "पाठ हटा दिया गया"
+    "textRemoved": "पाठ हटा दिया गया",
+    "sharePreparing": "शेयर करने के लिए फ़ाइल तैयार की जा रही है",
+    "shareReady": "शेयर करने के लिए तैयार",
+    "shareFailed": "शेयर नहीं हो सका। फिर से कोशिश करें"
   },
   "clipboard": {
     "empty": "क्लिपबोर्ड खाली है.",
@@ -1066,5 +1074,12 @@
     "unsupported": "यह फ़ॉर्मैट यहाँ संपादित नहीं हो सकता। HWP, Word, Excel, PowerPoint, PDF, फ़ोटो या वीडियो फ़ाइल चुनें",
     "privacy": "फ़ाइल इसी डिवाइस पर खुलती है। रूम में अपलोड करने तक कुछ नहीं भेजा जाता",
     "openFile": "फ़ाइल खोलें"
+  },
+  "photoSave": {
+    "saving": "फ़ोटो और वीडियो सहेजे जा रहे हैं ({count})",
+    "done": "सहेजे गए फ़ोटो और वीडियो: {count}",
+    "ready": "सहेजने के लिए तैयार: {count}",
+    "save": "सहेजें",
+    "failed": "नहीं सहेजे जा सके: {count}। फिर से डाउनलोड करें"
   }
 }

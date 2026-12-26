@@ -48,17 +48,3 @@ export async function fetchOriginal(file, path) {
   trackStoreFallback(path, file.size, reason)
   return fetch(file.url)
 }
-
-/** store 공개 URL(`<publicUrl>/<roomId>/<fileName>`)에서 roomId/name을 복원한다. 실패하면 url만 돌려준다. */
-export function fileFromStoreUrl(url) {
-  const base = r2Service.publicUrl + '/'
-  if (typeof url === 'string' && url.startsWith(base)) {
-    const [roomId, ...rest] = url.slice(base.length).split('/')
-    if (roomId && rest.length) {
-      try {
-        return { url, roomId, name: decodeURIComponent(rest.join('/')) }
-      } catch { /* fallthrough */ }
-    }
-  }
-  return { url }
-}

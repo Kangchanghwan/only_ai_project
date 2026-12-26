@@ -179,7 +179,11 @@
     "convertDone": "แปลงเป็น PDF แล้ว: {name}",
     "convertFail": "แปลงเป็น PDF ไม่สำเร็จ",
     "convertFailPhone": "การแปลง PDF ไม่เสร็จ ลองใช้บนคอมพิวเตอร์",
-    "convertBusy": "โปรดรอให้การแปลง PDF อื่นเสร็จก่อน"
+    "convertBusy": "โปรดรอให้การแปลง PDF อื่นเสร็จก่อน",
+    "received": "รับแล้ว",
+    "receivedByCount": "รับแล้ว ×{count}",
+    "receivedDevices": "อุปกรณ์ที่รับแล้ว: {count}",
+    "receivedMore": "อีก {count} เครื่อง"
   },
   "text": {
     "share": "แบ่งปันข้อความ",
@@ -218,7 +222,8 @@
     "collapse": "ทรุด",
     "sentAt": "ส่งเมื่อ {time}",
     "keepLineIp": "ข้อความและไฟล์ · ลบหลังอุปกรณ์ทั้งหมดออก 10 นาที",
-    "keepLinePrivate": "ข้อความและไฟล์เก็บ 1 วัน"
+    "keepLinePrivate": "ข้อความและไฟล์เก็บ 1 วัน",
+    "openLink": "เปิด"
   },
   "notification": {
     "uploadComplete": "อัปโหลดไฟล์ {count} แล้ว!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "การอัปโหลด {count} ถูกยกเลิก",
     "undo": "เลิกทำ",
     "textsCleared": "ล้างข้อความทั้งหมดแล้ว",
-    "textRemoved": "ลบข้อความแล้ว"
+    "textRemoved": "ลบข้อความแล้ว",
+    "sharePreparing": "กำลังเตรียมไฟล์สำหรับแชร์",
+    "shareReady": "พร้อมแชร์แล้ว",
+    "shareFailed": "แชร์ไม่สำเร็จ โปรดลองอีกครั้ง"
   },
   "clipboard": {
     "empty": "คลิปบอร์ดว่างเปล่า",
@@ -1066,5 +1074,12 @@
     "unsupported": "แก้ไขรูปแบบนี้ที่นี่ไม่ได้ โปรดเลือกไฟล์ HWP, Word, Excel, PowerPoint, PDF, รูปภาพ หรือวิดีโอ",
     "privacy": "ไฟล์จะเปิดบนอุปกรณ์นี้ และจะไม่ถูกส่งจนกว่าคุณจะอัปโหลดไปยังห้อง",
     "openFile": "เปิดไฟล์"
+  },
+  "photoSave": {
+    "saving": "กำลังบันทึกรูปและวิดีโอ ({count})",
+    "done": "บันทึกรูปและวิดีโอแล้ว: {count}",
+    "ready": "พร้อมบันทึก: {count}",
+    "save": "บันทึก",
+    "failed": "บันทึกไม่สำเร็จ: {count} โปรดดาวน์โหลดอีกครั้ง"
   }
 }

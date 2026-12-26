@@ -11,6 +11,10 @@ class NotificationService {
     // 반응형 상태: 현재 표시 중인 알림 메시지
     this.notification = ref(null)
 
+    // 버튼이 달린 알림: { message, label, run } (한 번 더 눌러야 하는 일: 공유 시트 열기 등)
+    this.action = ref(null)
+    this.actionTimer = null
+
     // 업로드 진행률 상태: Map<uploadId, { fileName, percent, status, error }>
     this.uploads = ref(new Map())
 
@@ -143,6 +147,23 @@ class NotificationService {
     }
 
     console.log('[NotificationService] 알림 숨김')
+  }
+
+  /**
+   * 버튼이 달린 알림을 띄운다. 누르면 run 을 그 자리에서(사용자 동작 안에서) 부른다
+   */
+  showAction(message, label, run, duration = 30000) {
+    this.hideNotification()
+    clearTimeout(this.actionTimer)
+    this.action.value = { message, label, run }
+    this.actionTimer = setTimeout(() => { this.action.value = null }, duration)
+  }
+
+  runAction() {
+    const a = this.action.value
+    clearTimeout(this.actionTimer)
+    this.action.value = null
+    return a?.run()
   }
 
   /**

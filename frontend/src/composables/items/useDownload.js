@@ -9,6 +9,8 @@ import { t } from '../../i18n/translate.js'
  * 기존 fetch → Blob 방식으로 폴백한다.
  */
 import { r2Service } from '../../services/r2Service'
+import { getFileType } from '../../utils/fileUtils.js'
+import { writeImageToClipboard } from '../../utils/clipboardImage.js'
 import { fetchOriginal, trackStoreFallback } from '../../utils/storeFallback.js'
 import { isR2DirectBlocked, ensureR2DirectReachable } from '../../utils/r2Reachability.js'
 
@@ -118,13 +120,19 @@ export function useDownload() {
       const fileToClipboard = files[0]
       console.log(`파일을 클립보드에 복사 중: ${fileToClipboard.name}`)
 
-      const response = await fetchOriginal(fileToClipboard, 'copy_files')
-      if (response.ok === false) throw new Error(`HTTP error! status: ${response.status}`)
-      const blob = await response.blob()
-
-      await navigator.clipboard.write([
-        new ClipboardItem({ [blob.type]: blob })
-      ])
+      const readBlob = async () => {
+        const response = await fetchOriginal(fileToClipboard, 'copy_files')
+        if (response.ok === false) throw new Error(`HTTP error! status: ${response.status}`)
+        return response.blob()
+      }
+      if (getFileType(fileToClipboard.name) === 'image') {
+        await writeImageToClipboard(readBlob)
+      } else {
+        const blob = await readBlob()
+        await navigator.clipboard.write([
+          new ClipboardItem({ [blob.type]: blob })
+        ])
+      }
 
       console.log('클립보드 복사 성공')
       return {

@@ -179,7 +179,11 @@
     "convertDone": "PDF-fé alakítva: {name}",
     "convertFail": "Nem sikerült PDF-fé alakítani",
     "convertFailPhone": "A PDF-átalakítás nem fejeződött be. Próbálja számítógépen.",
-    "convertBusy": "Várja meg a másik PDF-átalakítás végét"
+    "convertBusy": "Várja meg a másik PDF-átalakítás végét",
+    "received": "Fogadva",
+    "receivedByCount": "Fogadva ×{count}",
+    "receivedDevices": "Eszközök, amelyek fogadták: {count}",
+    "receivedMore": "+{count} további"
   },
   "text": {
     "share": "Szöveg megosztása",
@@ -218,7 +222,8 @@
     "collapse": "Összecsukás",
     "sentAt": "Elküldve {time}",
     "keepLineIp": "Szöveg és fájlok · az összes eszköz kilépése után 10 perccel törlődik",
-    "keepLinePrivate": "Szöveg és fájlok 1 napig tárolva"
+    "keepLinePrivate": "Szöveg és fájlok 1 napig tárolva",
+    "openLink": "Megnyitás"
   },
   "notification": {
     "uploadComplete": "{count} fájl feltöltve!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} feltöltés megszakítva",
     "undo": "Visszavonás",
     "textsCleared": "Minden szöveg törölve",
-    "textRemoved": "Szöveg törölve"
+    "textRemoved": "Szöveg törölve",
+    "sharePreparing": "A megosztandó fájl előkészítése",
+    "shareReady": "Készen áll a megosztásra",
+    "shareFailed": "Nem sikerült megosztani. Próbáld újra"
   },
   "clipboard": {
     "empty": "A vágólap üres.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Ez a formátum itt nem szerkeszthető. Válasszon HWP-, Word-, Excel-, PowerPoint-, PDF-, fotó- vagy videófájlt",
     "privacy": "A fájl ezen az eszközön nyílik meg. Semmi sem kerül elküldésre, amíg fel nem tölti a szobába",
     "openFile": "Fájl megnyitása"
+  },
+  "photoSave": {
+    "saving": "Fotók és videók mentése ({count})",
+    "done": "Mentett fotók és videók: {count}",
+    "ready": "Mentésre kész: {count}",
+    "save": "Mentés",
+    "failed": "Nem sikerült menteni: {count}. Töltsd le újra"
   }
 }
