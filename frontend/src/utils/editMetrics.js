@@ -10,6 +10,7 @@ import { extOf, sizeBucket } from './uploadMeta'
 const KINDS = new Set(['hwp', 'office', 'photo', 'video', 'sign'])
 const ROOM_KINDS = new Set(['global', 'ip', 'private', 'group'])
 const STAGES = new Set(['too_large', 'fetch', 'load', 'open', 'export', 'upload', 'lock', 'engine', 'share_text'])
+const TRIGGERS = new Set(['name', 'sign_button', 'empty_state', 'link']) // empty_state·link: 방에 올리지 않은 이 기기의 파일
 const CODE_OK = /^[A-Za-z0-9_.:-]+$/
 
 /** 확장자(점 없이) → 허용 목록 값 | none | other */
@@ -66,7 +67,7 @@ export function createEditMetrics({ kind, fileName = '', size = 0, locked = fals
       size_bucket: sizeBucket(size),
       locked: locked ? 'yes' : 'no',
       room_kind: ROOM_KINDS.has(roomKind) ? roomKind : 'other',
-      trigger: trigger === 'name' || trigger === 'sign_button' ? trigger : 'menu',
+      trigger: TRIGGERS.has(trigger) ? trigger : 'menu',
     })),
     ready: safe(() => {
       if (readyAt != null) return
@@ -102,10 +103,12 @@ export function createEditMetrics({ kind, fileName = '', size = 0, locked = fals
       })
     }),
     /** 닫을 때 한 번. 바뀐 채로 닫으면 discarded, 저장했고 안 바뀌었으면 saved */
-    close: safe((dirty) => {
+    /** loading: 편집기가 다 열리기 전에 닫은 경우. 오류로 세지 않되, 느려서 닫았는지 알 수 있게 기다린 시간을 남긴다 */
+    close: safe((dirty, loading = false) => {
       if (closed) return
       closed = true
-      send('edit_close', { kind: k, outcome: dirty ? 'discarded' : saved ? 'saved' : 'no_change' })
+      if (loading) send('edit_close', { kind: k, outcome: 'closed_loading', load_ms_bucket: loadMsBucket(now() - t0) })
+      else send('edit_close', { kind: k, outcome: dirty ? 'discarded' : saved ? 'saved' : 'no_change' })
     }),
   }
 }

@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Připojí se hned přes stejnou síť",
     "otherNet": "Jiná síť",
     "otherNetDesc": "Přijde žádost o spojení 1:1"
+  },
+  "editStart": {
+    "title": "Jste tu sami? Nejdřív upravte soubor",
+    "desc": "Otevřete ho v tomto zařízení a pošlete, až bude hotový",
+    "doc": "Upravit dokument",
+    "docPhone": "Upravit text dokumentu",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Upravit fotku",
+    "photoHint": "Zmenšit, rozmazat, odstranit polohu",
+    "video": "Upravit video",
+    "videoHint": "Oříznout, převést, uložit snímek",
+    "videoPc": "Úprava videa funguje na počítači",
+    "unsupported": "Tento formát zde nelze upravit. Vyberte soubor HWP, Word, Excel, PowerPoint, PDF, fotku nebo video",
+    "privacy": "Soubor se otevře v tomto zařízení. Nic se neodešle, dokud ho nenahrajete do místnosti",
+    "openFile": "Otevřít soubor"
   }
 }

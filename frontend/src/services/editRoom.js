@@ -4,6 +4,7 @@
  */
 import { prepareLockedEntry, decryptInMemory } from './lockedDownloader.js'
 import { r2Service } from './r2Service.js'
+import { fetchOriginal } from '../utils/storeFallback.js'
 import { storedNameOf } from '../utils/editTarget.js'
 import { fromB64u } from '../utils/lockCrypto.js'
 
@@ -14,6 +15,41 @@ export async function lockFromKeyring(lockState, salt) {
   const digest = await globalThis.crypto.subtle.digest('SHA-256', fromB64u(entry.verifier))
   const vh = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
   return { salt, encKey: entry.encKey, verifier: entry.verifier, vh }
+}
+
+/** 방에 올리지 않은 이 기기의 파일을 수정 시트가 다루는 모양으로 감싼다 */
+export const localEditFile = (blob) => ({ local: true, name: blob.name, size: blob.size, blob })
+
+/**
+ * 이 기기의 파일용 훅: 읽기는 메모리에서만 하고, 사용자가 "방에 올리기"를 눌렀을 때(share)만 올린다.
+ * 잠금·공개 범위 확인은 일반 업로드와 같은 규칙을 따르도록 범위와 잠금을 지정하지 않고 넘긴다.
+ * 올린 뒤에는 그 방 파일이 "지금 파일"이 되어 다음 저장부터 replace·saveAs 를 그대로 쓴다.
+ */
+export function createLocalEditHooks(room, { lockState, files, upload, shareText }) {
+  const key = (f) => `${f.roomId}/${f.name}`
+  const realName = (f) => (f.locked ? lockState.nameFor(f.roomId, f.name) : f.name)
+  return {
+    ...room,
+    getBytes: async (file) => (file.local ? { name: file.name, bytes: await file.blob.arrayBuffer() } : room.getBytes(file)),
+    async share(file) {
+      const before = new Set(files().map(key))
+      const sent = await upload(file)
+      if (sent === null) return { ok: false, cancelled: true } // 전체 공유 확인창에서 취소
+      if (!sent) return { ok: false }
+      // 이름이 맞는 새 항목만 "지금 파일"로 삼는다. 그 사이 들어온 다른 사람 파일을 잡으면 다음 저장이 그 파일을 덮어쓴다
+      const fresh = files().filter((f) => !before.has(key(f)))
+      const want = storedNameOf(file.name)
+      const dot = want.lastIndexOf('.')
+      const next = fresh.find((f) => storedNameOf(realName(f) || '') === want)
+        || fresh.find((f) => !f.locked && dot > 0 && f.name.startsWith(`${want.slice(0, dot)}_`) && f.name.endsWith(want.slice(dot)))
+      return { ok: true, next: next || null }
+    },
+    async shareText(text) {
+      const v = String(text ?? '').trim()
+      if (!v) return false
+      try { return !!(await shareText(v)) } catch { return false }
+    },
+  }
 }
 
 export function createEditRoomHooks({ lockState, files, upload, remove, shareText, isPrivate = () => false, lockedMeta = (roomId, id) => r2Service.lockedMeta(roomId, id) }) {
@@ -112,9 +148,10 @@ export function createEditRoomHooks({ lockState, files, upload, remove, shareTex
         const blob = await decryptInMemory(entry)
         return { name: entry.name, bytes: await blob.arrayBuffer() }
       }
-      const url = (await r2Service.getDownloadUrl(file.roomId, file.name).catch(() => null)) || file.url
-      const res = await fetch(url)
-      if (!res.ok) throw new Error('HTTP ' + res.status)
+      // 일부 학교·회사 망은 저장소 직접 주소를 막는다: 요청이 실패하면 공개 store 주소로 다시 받는다 (받기·복사와 같은 규칙)
+      let res
+      try { res = await fetchOriginal(file, 'edit') } catch (e) { throw Object.assign(new Error('network', { cause: e }), { code: 'NETWORK' }) }
+      if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { code: 'HTTP_' + res.status })
       return { name: file.name, bytes: await res.arrayBuffer() }
     },
   }

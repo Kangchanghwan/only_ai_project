@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Intră direct prin aceeași rețea",
     "otherNet": "Altă rețea",
     "otherNetDesc": "Primești o cerere de conexiune 1:1"
+  },
+  "editStart": {
+    "title": "Nu mai e nimeni? Editează mai întâi un fișier",
+    "desc": "Deschide-l pe acest dispozitiv și trimite-l când e gata",
+    "doc": "Editează documentul",
+    "docPhone": "Editează textul",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Editează fotografia",
+    "photoHint": "Micșorează, estompează, șterge locația",
+    "video": "Editează videoclipul",
+    "videoHint": "Taie, convertește, salvează un cadru",
+    "videoPc": "Editarea video funcționează pe computer",
+    "unsupported": "Acest format nu poate fi editat aici. Alege un fișier HWP, Word, Excel, PowerPoint, PDF, foto sau video",
+    "privacy": "Fișierul se deschide pe acest dispozitiv. Nu se trimite nimic până nu îl încarci în cameră",
+    "openFile": "Deschide fișierul"
   }
 }

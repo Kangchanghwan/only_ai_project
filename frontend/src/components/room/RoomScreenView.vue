@@ -20,6 +20,7 @@ import PrivateRoomStrip from './PrivateRoomStrip.vue'
 const MyRoomsModal = lazyComponent(() => import('../sheets/MyRoomsModal.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
 import InvitePanel from './InvitePanel.vue'
+import EditStartCard from './EditStartCard.vue'
 import { EMPTY_STATE_QR_URL } from '../../utils/emptyState'
 const PhoneConnectSheet = lazyComponent(() => import('../sheets/PhoneConnectSheet.vue'))
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
@@ -90,6 +91,7 @@ const emit = defineEmits([
   'upload-files',
   'download-file',
   'edit-file',
+  'edit-local',
   'convert-pdf',
   'download-parallel',
   'copy-selected-to-clipboard',
@@ -468,6 +470,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
         @upload-files="$emit('upload-files', $event)"
         @paste-content="$emit('paste-content')"
       />
+      <EditStartCard v-if="ipAlone && !listLoading" layout="below" @pick="$emit('edit-local', $event)" />
     </template>
     <template #help>
       <div class="help-extra" data-testid="help-extra">
@@ -617,7 +620,10 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
                   </div>
                 </template>
                 <template v-if="!peerLeft" #composer>
-                  <InvitePanel v-if="showIpPanel" class="mt-4 mb-4" accent="ip" :room-id="'ip'" :legacy-url="qrUrl || EMPTY_STATE_QR_URL" :hint="t('room.emptyState.qrLine')" :note="t('roomQr.line2Ip')" />
+                  <div v-if="showIpPanel" class="mt-4 mb-4 grid gap-3 md:grid-cols-[1.15fr_1fr]" data-testid="alone-row">
+                    <InvitePanel accent="ip" :room-id="'ip'" :legacy-url="qrUrl || EMPTY_STATE_QR_URL" :hint="t('room.emptyState.qrLine')" :note="t('roomQr.line2Ip')" />
+                    <EditStartCard layout="side" @pick="$emit('edit-local', $event)" />
+                  </div>
                   <InvitePanel v-if="showInvitePanel" class="mt-4 mb-4" :room-id="currentRoom.roomId" :group="isGroupRoom" :legacy-url="roomView.roomQrUrl || ''" />
                   <TextShareBox
                     :scope="scope"

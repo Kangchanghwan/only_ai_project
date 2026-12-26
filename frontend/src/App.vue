@@ -38,7 +38,7 @@ const ctx = runAppSections({})
 useAppStore().setContext(ctx)
 const {
   roomManager, socket, notification, download, shareScope, publicGuard, privateRooms, currentRoute, qrHost, pairFlow,
-  incomingSession, isMobile, groupRooms, groupInvite, groupInviteCandidates, groupInviteContext, legacyStatus, legacyPeerName, handleUploadFiles, FileEditSheet, editSheet,
+  incomingSession, isMobile, groupRooms, groupInvite, groupInviteCandidates, groupInviteContext, legacyStatus, legacyPeerName, handleUploadFiles, FileEditSheet, EditStartSheet, editStart, handleEditLocal, editSheet,
   multiDownload, undoToast, undoPendingDelete, confirmSheet, answerConfirm, isShareConfirmOpen, shareConfirmSummary,
   handleShareConfirm, handleShareCancel
 } = ctx
@@ -147,6 +147,8 @@ const shownShareConfirmSheet = useShownOnce(() => isShareConfirmOpen.value)
       <GroupJoinSheet v-if="shownGroupJoinSheet" :sheet="groupRooms.joinSheet.value" @confirm="groupRooms.confirmJoin" @cancel="groupRooms.cancelJoin" />
 
       <FileEditSheet v-if="editSheet" :file="editSheet.file" :tool="editSheet.tool" :scope="editSheet.scope" :hooks="editSheet.hooks" :name-hint="editSheet.nameHint" :edit-meta="editSheet.meta" @close="editSheet = null" />
+
+      <EditStartSheet v-if="editStart && !editSheet" :tool="editStart" @pick="handleEditLocal($event, 'link')" @close="editStart = null" />
 
       <!-- 모바일 Share Sheet 공유 확인 시트 -->
       <ShareConfirmSheet v-if="shownShareConfirmSheet"

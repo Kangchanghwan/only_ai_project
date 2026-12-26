@@ -332,6 +332,16 @@ const qrModalShown = useShownOnce(() => isQRModalOpen.value) // 처음 열 때 Q
           <div class="w-full sm:w-80 bg-surface rounded-none p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]" @click.stop>
             <p class="px-4 py-2 text-xs text-text-secondary truncate m-0">{{ file.name }}</p>
             <button
+              v-if="canEdit"
+              class="sheet-edit w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"
+              data-testid="sheet-edit-file"
+              @click="handleSheetEdit"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span class="text-sm font-medium">{{ editLabel }}</span>
+              <span v-if="showNewBadge" class="ml-1 px-1.5 text-[10px] font-extrabold bg-ink text-on-ink" data-testid="edit-new-badge">{{ t('file.newFeature') }}</span>
+            </button>
+            <button
               v-if="fileMetadata.isImage"
               class="sheet-copy w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"
               @click="handleSheetCopy"
@@ -353,16 +363,6 @@ const qrModalShown = useShownOnce(() => isQRModalOpen.value) // 처음 열 때 Q
             >
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
               <span class="text-sm font-medium">{{ t('room.qrShareTitle') }}</span>
-            </button>
-            <button
-              v-if="canEdit"
-              class="sheet-edit w-full flex items-center gap-3 px-4 min-h-[48px] rounded-none hover:bg-black/5 text-text-primary"
-              data-testid="sheet-edit-file"
-              @click="handleSheetEdit"
-            >
-              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span class="text-sm font-medium">{{ editLabel }}</span>
-              <span v-if="showNewBadge" class="ml-1 px-1.5 text-[10px] font-extrabold bg-ink text-on-ink" data-testid="edit-new-badge">{{ t('file.newFeature') }}</span>
             </button>
             <button
               v-if="canConvert"

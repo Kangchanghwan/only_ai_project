@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Vào ngay qua cùng một mạng",
     "otherNet": "Mạng khác",
     "otherNetDesc": "Bạn sẽ nhận yêu cầu kết nối 1:1"
+  },
+  "editStart": {
+    "title": "Chỉ có mình bạn? Hãy sửa tệp trước",
+    "desc": "Mở trên thiết bị này và gửi khi đã xong",
+    "doc": "Sửa tài liệu",
+    "docPhone": "Sửa chữ trong tài liệu",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Sửa ảnh",
+    "photoHint": "Giảm dung lượng, làm mờ, xóa vị trí",
+    "video": "Sửa video",
+    "videoHint": "Cắt, chuyển định dạng, lưu khung hình",
+    "videoPc": "Sửa video dùng được trên máy tính",
+    "unsupported": "Không thể sửa định dạng này tại đây. Hãy chọn tệp HWP, Word, Excel, PowerPoint, PDF, ảnh hoặc video",
+    "privacy": "Tệp mở trên thiết bị này. Không có gì được gửi cho đến khi bạn tải lên phòng",
+    "openFile": "Mở tệp"
   }
 }

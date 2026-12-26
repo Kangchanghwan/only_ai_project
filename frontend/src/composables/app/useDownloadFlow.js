@@ -6,6 +6,8 @@ import { isPrivateScope, privateRoomIdOfScope } from '../room/useShareScope'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { withVia } from '../../utils/folderMetrics'
 import { trackEvent } from '../../utils/analytics'
+import { canEditOn, mediaToolOf } from '../../utils/editTarget'
+import { parseEditStart } from '../../utils/editStart'
 import { reportError } from '../../utils/userErrors.js'
 import { t, currentLocale } from '../../i18n/translate'
 import { isPhone } from '../../utils/isPhone'
@@ -21,6 +23,8 @@ export function useDownloadFlow(ctx) {
   // ========================================
   const FileEditSheet = defineAsyncComponent(() => import('../../components/sheets/FileEditSheet.vue'))
   const editSheet = ref(null)
+  const EditStartSheet = defineAsyncComponent(() => import('../../components/sheets/EditStartSheet.vue'))
+  const editStart = ref(null) // ?edit= 링크로 들어온 도구('doc' | 'photo' | 'video'), 없으면 null
 
   function onSelectScope(scope) {
     if (scope !== ctx.shareScope.scope.value) trackEvent('room_switch', { to: editRoomKind(scope) })
@@ -44,6 +48,46 @@ export function useDownloadFlow(ctx) {
       hooks: makeEditHooks(createEditRoomHooks),
       meta: { trigger: trigger === 'name' ? 'name' : 'menu', roomKind: editRoomKind(ctx.roomManager.scopeForRoom(file.roomId)) },
     }
+  }
+
+  /**
+   * 방에 올리지 않은 이 기기의 파일을 바로 편집기로 연다 (빈 화면 카드, ?edit= 링크). 이 단계에서는 아무것도 전송하지 않는다.
+   * trigger: 'empty_state' | 'link'
+   */
+  async function handleEditLocal(blob, trigger) {
+    if (!blob || editSheet.value) return
+    if (!canEditOn(blob.name, isPhone())) {
+      ctx.notification.showError(t(mediaToolOf(blob.name) === 'video' ? 'editStart.videoPc' : 'editStart.unsupported'))
+      return
+    }
+    editStart.value = null
+    const { createEditRoomHooks, createLocalEditHooks, localEditFile } = await import('../../services/editRoom.js')
+    const scope = ctx.shareScope.scope.value
+    editSheet.value = {
+      file: localEditFile(blob),
+      scope,
+      nameHint: blob.name,
+      hooks: createLocalEditHooks(makeEditHooks(createEditRoomHooks), {
+        lockState: ctx.lockState,
+        files: () => ctx.fileManager.files.value,
+        // 전체 공유 확인창에서 취소하면 null (실패와 구분해 오류로 보이지 않게)
+        upload: async (f) => ((await ctx.publicGuard.ensure(ctx.shareScope.getScope())) ? ctx.uploadFiles([f], undefined, undefined, { via: 'edit' }) : null),
+        shareText: (text) => ctx.handleAddText(text),
+      }),
+      meta: { trigger, roomKind: editRoomKind(scope) },
+    }
+  }
+
+  /** 가이드·블로그의 ?edit= 링크로 열렸으면 파일 열기 화면을 띄우고 주소에서 지운다 */
+  function applyEditStartArrival() {
+    const tool = parseEditStart(window.location.search)
+    if (!tool) return
+    const params = new URLSearchParams(window.location.search)
+    params.delete('edit')
+    const qs = params.toString()
+    window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash)
+    editStart.value = tool
+    trackEvent('edit_start_arrive', { tool })
   }
 
   function makeEditHooks(createEditRoomHooks, uploadExtra = {}) {
@@ -189,6 +233,10 @@ export function useDownloadFlow(ctx) {
   Object.assign(ctx, {
     FileEditSheet,
     editSheet,
+    EditStartSheet,
+    editStart,
+    handleEditLocal,
+    applyEditStartArrival,
     onSelectScope,
     handleEditFile,
     handleConvertPdf,
