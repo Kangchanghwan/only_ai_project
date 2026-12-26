@@ -3471,6 +3471,117 @@ Yes. Choose **Save to room as…** to add a new file, or download it as HWP or H
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/share-text-online.html
+
+# Share text online: paste it, then open it on another device
+
+You have a paragraph, a command or a long link on one screen and need it on another one. Email and messengers work, but the second device has to be signed in to them. An [online clipboard](https://www.clipboardapp.org/en/) can do the same job: you paste, the other device opens the same page, and the text is there.
+
+This guide covers text only. Which path you take depends on one thing: whether the two devices share an internet connection.
+
+## If both devices are on the same Wi-Fi
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) in a browser on each device. Devices on the same Wi-Fi or internet connection are grouped under the **Same network** tab. There is no code to type and no account.
+- Type it into the send box, or copy it and press Ctrl+V (Cmd+V on a Mac) anywhere on the page. Pasting shares it right away. On a phone, tap the **Paste** button once and allow clipboard access.
+- Text you type is shared with **Send** or Ctrl+Enter. The page confirms with "Text shared!".
+- The text appears in the list on the other device. Tap **Copy** to put it on that device's clipboard, then paste it where you need it.
+
+## If the devices are on different networks
+
+A phone on mobile data and a laptop on Wi-Fi do not share a connection, so the Same network tab will not match them. Make a room and bring the other device in.
+- Press **+ New room**, give the room a name (or leave it empty for an automatic one) and choose **Create a new room**.
+- Send or paste your text while the room tab is selected. The room shows the line "Text and files kept 1 day".
+- Press **+ Invite** in the room header. The invite window has four tabs: Pictures, QR, Link and Terminal. Scan the QR with the other device's camera, or press **Copy link** and open that link on the other device.
+- The other device is asked "Join 'room name'?" with the note that every device in the room can see the files and text shared there. After it presses **Join**, the text you already sent is in its list.
+- The invite QR code works for 10 minutes. Anyone who has the QR code or link can join, so show it only to people you trust.
+- On a phone, the room controls sit in the bottom bar: **Rooms** has **New room** and your rooms, and the **Invite** button is in the room header on the Share tab.
+- The invite link opens the room on the other device. It is not a link to one piece of text. A link that opens the page with text already filled in exists too, and nothing is sent until you press Send; the [AI assistant guide](https://www.clipboardapp.org/en/guide/ask-ai-to-send-text-to-your-phone.html) explains it.
+
+## Text over 96KB
+
+Ordinary notes, code snippets and long URLs are far below the limit. When the text is over 96KB, the page tells you "Text over 96KB isn't kept, so only devices open right now got it" and the item shows **Send as a .txt file · kept for a day**. Press that button and the text is uploaded as a .txt file, which the other device saves with **Receive**. Without it, only devices that have the page open at that moment get the text.
+
+## Keep it private
+- The **Same network** tab is for devices on the same internet connection. In a school, office or café that can include people you do not know, so use a room for anything personal.
+- A room is labeled "Auto-encrypted room" and needs no password. On the Same network and Everyone tabs, **Lock with a password** (at least 4 characters) locks the text on your device before it is sent. The other device sees "Locked text" and an **Unlock** button.
+- How long the text stays, and how to remove it early, is on the [temporary clipboard](https://www.clipboardapp.org/en/guide/temporary-online-clipboard.html) page.
+
+## Questions
+
+### Do I need an account to share text online this way?
+
+No. Open the page on each device and paste. There is nothing to install and no sign-in.
+
+### Is there a limit on how much text I can paste?
+
+Text up to 96KB is kept for the periods listed on the temporary clipboard page. Over 96KB it is not kept and only devices that are open right then receive it; use Send as a .txt file to keep it for a day.
+
+### Can I share text with a device that is not on my Wi-Fi?
+
+Yes. Make a room with + New room, press + Invite, and open the QR code or link on the other device within 10 minutes. The other device presses Join and sees what the room holds.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/temporary-online-clipboard.html
+
+# Temporary online clipboard: text and files that delete themselves
+
+Most things you move between devices are needed for a minute: a code, a link, a paragraph for a form. A temporary [online clipboard](https://www.clipboardapp.org/en/) should hold it long enough to pick it up and then let go. This page lists how long Clipboard Share keeps text and files in each space, how to remove something sooner, and what changes on shared Wi-Fi.
+
+Nothing here is permanent storage. Items are meant to be picked up and deleted.
+
+## How long things are kept
+
+The retention depends on where you send, and the line under the send box shows the rule for the current tab.
+- **Same network:** "Text and files · deleted 10 min after all devices leave". Everything in that space is removed 10 minutes after the last device has left.
+- **Everyone:** "Text kept 10 min · files up to 1 day". This is the space any visitor can see.
+- **A room:** "Text and files kept 1 day". Text in a 1:1 room is kept for 1 day as well.
+- **Files in general:** kept for up to 1 day each, and they can be removed sooner once every device has left, so download what you need right away.
+- **Text over 96KB:** not kept at all. Only devices that have the page open at that moment receive it. "Send as a .txt file · kept for a day" turns it into a file.
+
+## Delete it yourself
+
+You do not have to wait for the timer.
+- Open the **⋯** menu on a text. It shows when it was sent ("Sent just now") with two choices: **Stop keeping** and **Delete**.
+- **Delete** removes the text. On a phone the page shows "Text removed" with an **Undo** button for a moment.
+- **Stop keeping** ends the storage of that text. The page answers "Stopped keeping this text." and the text leaves the list, including on the other devices in the room.
+- For a file, open its **⋯** menu and choose **Delete**. The page confirms with the file name and "deleted".
+
+## What "public" means here
+
+People search for a public clipboard or an internet clipboard expecting a board anyone can read. Clipboard Share has two spaces that can be seen by more than your own devices.
+- **Everyone** is the space any visitor can see. The page says so at the top: "Everyone, including strangers, can see what you send here."
+- **Same network** is shared by devices on the same internet connection (the same public IP address). At home that is your own devices. At a school, office or café, strangers may see it too.
+
+## On shared Wi-Fi
+- **Lock with a password.** The button sits under the send box on Same network and Everyone. Choose a password of at least 4 characters, press **Turn on lock**, and text you send in that tab is locked on your device before it is sent. Tell the recipient the password another way. On Everyone the page asks "Send to everyone?" and you confirm with **Lock and send**.
+- **Locked text looks locked.** Other devices see "Locked text. Only devices that know the password can see it." and an **Unlock** button.
+- **Or make a new room.** A room only shows its content to devices that joined, and it needs no password. The [encrypted rooms](https://www.clipboardapp.org/en/guide/end-to-end-encrypted-online-clipboard.html) guide explains what a room protects and what it does not.
+- Animal name tags and device and browser info stay visible even when an item is locked. A name tag tells devices apart; it does not prove who someone is.
+
+## Not for keeping
+
+Because everything expires, do not use this as the only copy of anything. Copy what matters into your own notes or files before you close the tab.
+
+## Questions
+
+### How long does text stay on the clipboard?
+
+On the Same network tab it is deleted 10 minutes after all devices leave. On Everyone it is kept 10 minutes. In a room it is kept 1 day. Text over 96KB is not kept.
+
+### How do I delete something before the timer runs out?
+
+Open the ⋯ menu on the text and choose Delete, or choose Stop keeping to end its storage. For a file, open its ⋯ menu and choose Delete.
+
+### Is a temporary online clipboard safe on public Wi-Fi?
+
+The Same network tab is shared by devices on the same internet connection, so strangers on a public network may see what you send there. Turn on Lock with a password, or use a room.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html
 
 # PCとスマホでクリップボードを共有する方法（Windows・iPhone・Android）
