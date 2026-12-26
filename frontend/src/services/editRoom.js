@@ -4,6 +4,7 @@
  */
 import { prepareLockedEntry, decryptInMemory } from './lockedDownloader.js'
 import { r2Service } from './r2Service.js'
+import { fetchOriginal } from '../utils/storeFallback.js'
 import { storedNameOf } from '../utils/editTarget.js'
 import { fromB64u } from '../utils/lockCrypto.js'
 
@@ -147,9 +148,10 @@ export function createEditRoomHooks({ lockState, files, upload, remove, shareTex
         const blob = await decryptInMemory(entry)
         return { name: entry.name, bytes: await blob.arrayBuffer() }
       }
-      const url = (await r2Service.getDownloadUrl(file.roomId, file.name).catch(() => null)) || file.url
-      const res = await fetch(url)
-      if (!res.ok) throw new Error('HTTP ' + res.status)
+      // 일부 학교·회사 망은 저장소 직접 주소를 막는다: 요청이 실패하면 공개 store 주소로 다시 받는다 (받기·복사와 같은 규칙)
+      let res
+      try { res = await fetchOriginal(file, 'edit') } catch (e) { throw Object.assign(new Error('network', { cause: e }), { code: 'NETWORK' }) }
+      if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { code: 'HTTP_' + res.status })
       return { name: file.name, bytes: await res.arrayBuffer() }
     },
   }

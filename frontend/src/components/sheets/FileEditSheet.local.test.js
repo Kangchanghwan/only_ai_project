@@ -90,6 +90,6 @@ describe('여는 중에 닫기', () => {
     reject(Object.assign(new Error('x'), { code: 'DESTROYED' }))
     await flushPromises()
     expect(ev('edit_fail')).toEqual([])
-    expect(ev('edit_close')).toHaveLength(1)
+    expect(ev('edit_close')).toEqual([{ kind: 'office', outcome: 'closed_loading', load_ms_bucket: '<2s' }])
   })
 })

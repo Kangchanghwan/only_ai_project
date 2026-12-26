@@ -117,7 +117,7 @@ const setMsg = (m) => {
     if (useTab) client?.notice?.(m, [s.value.upfail, s.value.exfail, s.value.lockOff].includes(m) ? 'error' : 'info')
   }
 }
-// 여는 중에 사용자가 닫으면 기다리던 요청이 모두 실패로 끝난다. 이건 오류가 아니므로 세지 않는다 (edit_close 에 no_change 로 남는다)
+// 여는 중에 사용자가 닫으면 기다리던 요청이 모두 실패로 끝난다. 이건 오류가 아니므로 세지 않는다 (edit_close 에 closed_loading 과 기다린 시간으로 남는다)
 const fail = (text, stage, code) => { if (gone) return; phase.value = 'error'; errorText.value = text; metrics.fail(stage || 'load', code) }
 const shownError = computed(() => (tooBig ? tooBigText() : errorText.value))
 
@@ -425,7 +425,7 @@ let finished = false
 function finish() {
   if (finished) return
   finished = gone = true
-  metrics.close(dirty.value)
+  metrics.close(dirty.value, phase.value === 'loading')
   clearInterval(popupTimer)
   if (useTab) { try { livePopup()?.close() } catch { /* 이미 닫힘 */ } }
   emit('close')

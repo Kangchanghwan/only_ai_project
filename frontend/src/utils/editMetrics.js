@@ -103,10 +103,12 @@ export function createEditMetrics({ kind, fileName = '', size = 0, locked = fals
       })
     }),
     /** 닫을 때 한 번. 바뀐 채로 닫으면 discarded, 저장했고 안 바뀌었으면 saved */
-    close: safe((dirty) => {
+    /** loading: 편집기가 다 열리기 전에 닫은 경우. 오류로 세지 않되, 느려서 닫았는지 알 수 있게 기다린 시간을 남긴다 */
+    close: safe((dirty, loading = false) => {
       if (closed) return
       closed = true
-      send('edit_close', { kind: k, outcome: dirty ? 'discarded' : saved ? 'saved' : 'no_change' })
+      if (loading) send('edit_close', { kind: k, outcome: 'closed_loading', load_ms_bucket: loadMsBucket(now() - t0) })
+      else send('edit_close', { kind: k, outcome: dirty ? 'discarded' : saved ? 'saved' : 'no_change' })
     }),
   }
 }
