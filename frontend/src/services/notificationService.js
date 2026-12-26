@@ -154,15 +154,20 @@ class NotificationService {
    */
   showAction(message, label, run, duration = 30000) {
     this.hideNotification()
-    clearTimeout(this.actionTimer)
+    this.clearAction()
     this.action.value = { message, label, run }
     this.actionTimer = setTimeout(() => { this.action.value = null }, duration)
   }
 
-  runAction() {
-    const a = this.action.value
+  /** 버튼 알림을 치운다 (새 공유를 시작했거나 오류를 보여야 할 때) */
+  clearAction() {
     clearTimeout(this.actionTimer)
     this.action.value = null
+  }
+
+  runAction() {
+    const a = this.action.value
+    this.clearAction()
     return a?.run()
   }
 
@@ -183,6 +188,7 @@ class NotificationService {
    * @param {number} duration - 표시 시간 (밀리초, 에러는 기본 5초)
    */
   showError(message, duration = 5000) {
+    this.clearAction()
     this.showNotification(`✗ ${message}`, duration)
   }
 

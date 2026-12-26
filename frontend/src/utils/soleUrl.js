@@ -6,12 +6,12 @@ const UNSAFE = /[\s\u0000-\u001f\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2
 /**
  * 텍스트 전체가 웹 주소 하나일 때만 그 주소를 돌려준다. 아니면 null.
  * http·https만 받는다 (javascript:, intent: 등은 열지 않는다).
- * `https://bank.com@evil.com`처럼 아이디를 끼워 다른 사이트로 보이게 한 주소도 열지 않는다.
+ * 역슬래시(`https://evil.com\@bank.com`)나 `https://bank.com@evil.com`처럼 아이디를 끼워 다른 사이트로 보이게 한 주소도 열지 않는다.
  */
 export function soleUrl(text) {
   if (typeof text !== 'string') return null
   const s = text.trim()
-  if (!s || s.length > MAX_URL_LENGTH || UNSAFE.test(s) || !/^https?:\/\//i.test(s)) return null
+  if (!s || s.length > MAX_URL_LENGTH || UNSAFE.test(s) || s.includes('\\') || !/^https?:\/\//i.test(s)) return null
   try {
     const u = new URL(s)
     if ((u.protocol !== 'http:' && u.protocol !== 'https:') || !u.hostname || u.username || u.password) return null

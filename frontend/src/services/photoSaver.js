@@ -49,6 +49,7 @@ function saveBlob(blob, name) {
 
 /** @param {(files:Array)=>void} onSaved 저장한(또는 공유 시트로 넘긴) 파일들 */
 export async function savePhotos(files, { lockState, notification, onSaved = () => {}, ios = isIOS(), read = readRoomFile, save = saveBlob, gapMs = SAVE_GAP_MS }) {
+  notification.clearAction()
   const id = `photos-${Date.now()}`
   notification.addUpload(id, t('photoSave.saving', { count: files.length }))
   const ready = []

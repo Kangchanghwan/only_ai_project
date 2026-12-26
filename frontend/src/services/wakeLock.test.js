@@ -76,7 +76,12 @@ describe('전송 중 화면 유지', () => {
     uploads.value = new Map([['a', { status: 'failed' }]])
     await nextTick(); await tick()
     expect(active).toBe(0)
+    uploads.value = new Map([['b', { status: 'uploading' }]])
+    await nextTick(); await tick()
+    expect(active).toBe(1)
     stop()
+    await tick()
+    expect(active).toBe(0)
   })
 
   it('지원하지 않는 브라우저에서도 전송은 그대로 한다', async () => {

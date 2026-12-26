@@ -21,6 +21,7 @@ export function useNotification() {
     /** 버튼이 달린 알림 (읽기 전용). 띄우기·버튼 실행 */
     action: readonly(notificationService.action),
     showAction: notificationService.showAction.bind(notificationService),
+    clearAction: notificationService.clearAction.bind(notificationService),
     runAction: notificationService.runAction.bind(notificationService),
 
     /**

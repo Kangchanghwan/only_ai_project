@@ -3,6 +3,7 @@ import { ExtendedSocket } from '../types';
 import { RoomManager } from '../managers/RoomManager';
 import { getUploader, toSender, Sender } from '../utils/uploaderStore';
 import { hasPrivateRoomPrefix } from '../utils/privateRoom';
+import type { DeviceInfo } from '../utils/deviceInfo';
 import { TokenBucket } from '../utils/tokenBucket';
 
 /** 한 번에 알릴 수 있는 파일 수 (ZIP으로 여러 개를 받을 때) */
@@ -14,6 +15,15 @@ export const RECEIVED_REFILL_PER_SEC = 1;
 
 const sameIdentity = (a: Sender['identity'], b: Sender['identity']): boolean =>
     !!a && !!b && a.adj === b.adj && a.animal === b.animal && a.suffix === b.suffix;
+
+/**
+ * 올린 뒤 다시 연결했으면 소켓 ID가 바뀌었으므로 이름표·기기·브라우저가 모두 같은 기기를 찾는다.
+ * 비공개 방에서는 이름표가 겹칠 수 있어, 딱 하나일 때만 그 기기로 본다.
+ */
+const findReconnected = (devices: DeviceInfo[], uploader: Sender): DeviceInfo | undefined => {
+    const same = devices.filter((d) => sameIdentity(d.identity, uploader.identity) && d.deviceLabel === uploader.deviceLabel && d.browser === uploader.browser);
+    return same.length === 1 ? same[0] : undefined;
+};
 
 /**
  * "받음" 알림: 받는 기기가 파일을 받기 시작하면 그 파일을 보낸 기기 하나에만 전한다.
@@ -41,9 +51,7 @@ export const setupReceivedHandler = (socket: ExtendedSocket, io: Server, roomMan
             const uploader = getUploader(roomId, name);
             // 내가 올린 파일을 내가(또는 같은 이름표를 쓰는 내 다른 탭이) 받은 것은 알리지 않는다
             if (!uploader || uploader.socketId === socket.id || sameIdentity(uploader.identity, me.identity)) continue;
-            // 올린 뒤 다시 연결했으면 소켓 ID가 바뀌었으므로 같은 이름표로 찾는다 (한 방에서 이름표는 겹치지 않는다)
-            const target = roomManager.getUser(roomId, uploader.socketId)
-                ?? roomManager.getRoomUsers(roomId).find((d) => sameIdentity(d.identity, uploader.identity));
+            const target = roomManager.getUser(roomId, uploader.socketId) ?? findReconnected(roomManager.getRoomUsers(roomId), uploader);
             if (!target) continue;
             byTarget.set(target.socketId, [...(byTarget.get(target.socketId) ?? []), name]);
         }

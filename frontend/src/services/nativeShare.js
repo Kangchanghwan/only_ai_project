@@ -51,6 +51,7 @@ export async function openShareSheet(files, { notification, message, label, onSh
 
 /** 방 파일 하나를 파일 그대로 공유한다 (받는 앱에 사라지는 링크가 아니라 사진·문서가 들어간다) */
 export async function shareRoomFile(file, { lockState = null, notification, onShared }) {
+  notification.clearAction()
   notification.showInfo(t('notification.sharePreparing'), 60000)
   try {
     const f = await withScreenOn(() => readRoomFile(file, { lockState, reason: 'share_file' }))

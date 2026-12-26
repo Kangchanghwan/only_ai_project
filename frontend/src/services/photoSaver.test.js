@@ -7,7 +7,7 @@ const PHONE = { phone: true, ios: false }
 describe('휴대폰 사진 여러 장 저장', () => {
   let notification
   beforeEach(() => {
-    notification = Object.fromEntries(['addUpload', 'updateUpload', 'completeUpload', 'failUpload', 'removeUpload', 'showSuccess', 'showError', 'showAction', 'hideNotification'].map((k) => [k, vi.fn()]))
+    notification = Object.fromEntries(['addUpload', 'updateUpload', 'completeUpload', 'failUpload', 'removeUpload', 'showSuccess', 'showError', 'showAction', 'clearAction', 'hideNotification'].map((k) => [k, vi.fn()]))
   })
 
   it('휴대폰에서 사진·영상만 골랐고 한도 안일 때만 쓴다', () => {

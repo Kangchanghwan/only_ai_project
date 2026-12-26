@@ -64,8 +64,13 @@ export async function withScreenOn(fn) {
 /** 진행 카드(업로드·ZIP·변환)가 하나라도 진행 중이면 화면을 켜 둔다 */
 export function keepScreenOnWhileUploading(uploads) {
   let release = null
-  return watch(() => [...(uploads?.value?.values() || [])].some((u) => u.status === 'uploading'), (busy) => {
+  const stop = watch(() => [...(uploads?.value?.values() || [])].some((u) => u.status === 'uploading'), (busy) => {
     if (busy && !release) release = holdScreen()
     else if (!busy && release) { release(); release = null }
   }, { immediate: true })
+  return () => {
+    stop()
+    release?.()
+    release = null
+  }
 }

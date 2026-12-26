@@ -8,6 +8,8 @@ type Client = ReturnType<typeof ioClient>;
 type Identity = NonNullable<Sender['identity']>;
 interface Conn { c: Client; ipRoomId: string; globalRoomId: string; identity: Identity; got: Array<{ roomId: string; fileNames: string[]; from: Sender }> }
 
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+
 describe('Socket.IO - 받음 알림', () => {
     let port: number;
     const clients: Client[] = [];
@@ -30,7 +32,7 @@ describe('Socket.IO - 받음 알림', () => {
     const connect = (ip: string): Promise<Conn> =>
         new Promise((resolve) => {
             const c = (ioClient as unknown as (url: string, opts: Record<string, unknown>) => Client)(`http://localhost:${port}`, {
-                transports: ['polling'], extraHeaders: { 'x-forwarded-for': ip }, auth: { roster: 2 },
+                transports: ['polling'], extraHeaders: { 'x-forwarded-for': ip, 'user-agent': UA }, auth: { roster: 2 },
             });
             clients.push(c);
             const got: Conn['got'] = [];

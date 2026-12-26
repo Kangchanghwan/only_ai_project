@@ -12,7 +12,7 @@ describe('파일 그대로 공유', () => {
     for (const [k, value] of Object.entries(over)) Object.defineProperty(navigator, k, { value, configurable: true })
   }
   beforeEach(() => {
-    notification = { showInfo: vi.fn(), showError: vi.fn(), showAction: vi.fn(), hideNotification: vi.fn() }
+    notification = { showInfo: vi.fn(), showError: vi.fn(), showAction: vi.fn(), clearAction: vi.fn(), hideNotification: vi.fn() }
     readRoomFile.mockClear()
     setNav({ share: vi.fn(async () => {}), canShare: () => true, userActivation: { isActive: true } })
   })

@@ -54,6 +54,13 @@ describe('텍스트 보관본 봉인', () => {
         expect(isSealedText(objects.get(key))).toBe(true);
     });
 
+    test('쓸 수 없는 평문 보관본은 지운다', async () => {
+        objects.set(`_texts/${ROOM}/bad.json`, { roomId: ROOM, textId: 'other', timestamp: 1, expiresAt: Date.now() + 60_000, content: SECRET_TEXT });
+        objects.set(`_texts/${ROOM}/bad2.json`, { content: SECRET_TEXT });
+        expect(await new TextQueue({ store: r2TextQueueStore }).hydrate()).toBe(0);
+        expect(objects.size).toBe(0);
+    });
+
     test('봉인된 보관본도 만료되면 저장소에서 지워진다', async () => {
         share(new TextQueue({ store: r2TextQueueStore }));
         await settle();

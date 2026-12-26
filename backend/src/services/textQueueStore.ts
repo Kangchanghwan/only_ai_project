@@ -38,6 +38,7 @@ export const r2TextQueueStore: TextQueueStore = {
         const keys = (await r2.listLockedKeys(TEXT_QUEUE_PREFIX)).slice(0, TEXT_QUEUE_MAX_TOTAL * 2);
         const out: unknown[] = [];
         let unreadable = 0;
+        const brokenPlain: string[] = [];
         for (const key of keys) {
             const value = await r2.getLockedJson(key).catch(() => null);
             if (!value) continue;
@@ -49,12 +50,16 @@ export const r2TextQueueStore: TextQueueStore = {
             }
             // 봉인하기 전 버전이 평문으로 남긴 보관본: 읽은 김에 같은 자리에 봉인해 다시 쓴다
             const legacy = readStoredText(value);
-            if (!legacy || textQueueKey(legacy.roomId, legacy.textId) !== key) continue;
+            if (!legacy || textQueueKey(legacy.roomId, legacy.textId) !== key) {
+                brokenPlain.push(key); // 쓸 수 없는 평문은 남겨 두지 않는다
+                continue;
+            }
             out.push(legacy);
             if (legacy.expiresAt > Date.now()) {
                 await r2.putLockedJson(key, sealText(key, legacy)).catch(() => logger.error('[TextQueue] 옛 보관본 봉인 실패'));
             }
         }
+        if (brokenPlain.length > 0) await r2.deleteLockedKeys(brokenPlain).catch(() => undefined);
         if (unreadable > 0) logger.error(`[TextQueue] 열 수 없는 보관본 ${unreadable}개 (서버 비밀값이 바뀌었을 수 있음)`);
         return out;
     },
