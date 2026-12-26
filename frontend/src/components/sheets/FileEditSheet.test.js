@@ -15,8 +15,9 @@ function fakeClientFactory(opts = {}) {
     handlers,
     emit: (ev, d = {}) => (handlers[ev] || []).forEach((f) => f({ cbEdit: 1, event: ev, ...d })),
     on: (ev, fn) => { (handlers[ev] ||= []).push(fn); return () => {} },
+    takesBlob: () => opts.takesBlob !== false,
     whenReady: () => (opts.neverReady ? new Promise(() => {}) : Promise.resolve({ editor: 'office' })),
-    open: vi.fn(async (name, buf) => { c.calls.push(['open', name, buf.byteLength]); if (opts.openFail) throw new Error('x'); return {} }),
+    open: vi.fn(async (name, buf) => { c.calls.push(['open', name, buf.byteLength ?? buf]); if (opts.openFail) throw new Error('x'); return {} }),
     export: vi.fn(async (fmt) => { c.calls.push(['export', fmt]); return { bytes: new ArrayBuffer(4), ext: opts.ext || 'docx', mime: 'application/octet-stream' } }),
     markSaved: vi.fn(async () => ({})),
     reply: vi.fn(() => true),
@@ -33,6 +34,7 @@ async function mountSheet({ shareText, file = { name: 'a.docx', roomId: 'r1', si
   const hooks = {
     maxBytes: 5 * 1024 ** 3,
     getBytes: getBytes || vi.fn(async () => ({ name: file.name, bytes: new ArrayBuffer(10) })),
+    getBlob: vi.fn(async () => ({ name: file.name, blob: new Blob(['0123456789']) })),
     ...(shareText ? { shareText } : {}),
     add: add || vi.fn(async () => ({ ok: true })),
     replace: replace || vi.fn(async (cur, f, scope) => ({ ok: await (upload || (async () => true))(f, scope), next: cur, removed: true })),
@@ -312,9 +314,23 @@ describe('FileEditSheet media', () => {
     await flushPromises()
     expect(wrapper.get('[data-testid=edit-msg]').text()).toBe('처리 중 42%')
   })
-  it('영상은 500MB 까지, 사진은 200MB 초과면 열지 않는다', async () => {
-    await mountSheet({ file: { name: 'a.mp4', roomId: 'r1', size: 300 * 1024 * 1024 } })
+  it('영상은 GB 단위도 Blob 으로 열고 Blob 결과를 올린다. 사진은 200MB 초과면 열지 않는다', async () => {
+    const hooks = await mountSheet({ file: { name: 'a.mp4', roomId: 'r1', size: 1.5 * 1024 ** 3 } })
     expect(wrapper.find('[data-testid=edit-error]').exists()).toBe(false)
+    expect(hooks.getBytes).not.toHaveBeenCalled()
+    expect(client.calls[0][2]).toBeInstanceOf(Blob)
+    client.export = vi.fn(async () => ({ bytes: new ArrayBuffer(0), blob: new Blob(['result']), ext: 'mp4', mime: 'video/mp4' }))
+    client.emit('saveRequest', { id: '1', via: 'button' }); await flushPromises()
+    expect(hooks.add.mock.calls[0][1].size).toBe(6)
+    const { signal } = hooks.getBlob.mock.calls[0][1]
+    expect(signal.aborted).toBe(false)
+    wrapper.unmount()
+    expect(signal.aborted).toBe(true) // 닫으면 받던 것을 멈춘다
+    await mountSheet({ file: { name: 'a.mp4', roomId: 'r1', size: 6 * 1024 ** 3 } })
+    expect(wrapper.get('[data-testid=edit-error]').text()).toContain('GB')
+    wrapper.unmount()
+    await mountSheet({ file: { name: 'a.mp4', roomId: 'r1', size: 10 }, client: fakeClientFactory({ takesBlob: false }) })
+    expect(client.calls[0][2]).toBe(10) // Blob 을 모르는 편집기에는 예전처럼 바이트로
     wrapper.unmount()
     await mountSheet({ file: { name: 'a.jpg', roomId: 'r1', size: 300 * 1024 * 1024 } })
     expect(wrapper.find('[data-testid=edit-error]').exists()).toBe(true)

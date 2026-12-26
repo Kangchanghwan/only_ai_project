@@ -21,13 +21,14 @@ import { isPhone } from '../../utils/isPhone'
 import { trackEvent } from '../../utils/analytics'
 import { createEditMetrics, codeOf, safeExt } from '../../utils/editMetrics'
 import { editorLangOf } from '../../utils/editorLang'
+import { maxVideoBytes } from '../../utils/blobParts'
 
 const props = defineProps({
   // 사인(tool='sign')은 파일 없이 새로 만든다 (file=null)
   file: { type: Object, default: null },
   tool: { type: String, default: '' },
   scope: { type: String, default: null },
-  // { maxBytes, getBytes(file)=>{name,bytes},
+  // { maxBytes, getBytes(file)=>{name,bytes},  getBlob(file, { onProgress, signal })=>{name,blob}  영상은 메모리에 펼치지 않는다,
   //   replace(current, File, scope)=>Promise<{ ok, next, removed }>  원본 자리에 덮어쓴다 (hwp·office),
   //   saveAs(current, File, scope)=>Promise<{ ok, next, name }>  다른 이름으로 새 파일 (hwp·office),
   //   share(File)=>Promise<{ ok, next, cancelled }>  이 기기의 파일을 처음 방에 올린다 (file.local 일 때만),
@@ -45,11 +46,11 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const MAX_EDIT_BYTES = 200 * 1024 * 1024 // 브라우저 메모리 보호
-const MAX_VIDEO_BYTES = 500 * 1024 * 1024
-const MEDIA_EXPORT_TIMEOUT = 10 * 60 * 1000 // 영상 변환은 오래 걸린다
+const MEDIA_EXPORT_TIMEOUT = 10 * 60 * 1000 // 영상 변환은 오래 걸린다 (진행률이 오면 다시 센다)
+const sizeLabel = (mb) => (mb >= 1024 ? `${Math.floor(mb / 1024)}GB` : `${mb}MB`)
 const STR = {
-  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: (mb) => `파일이 커서 이 화면에서 수정할 수 없어요 (최대 ${mb}MB)`, localNote: '이 기기에만 있어요', share: '방에 올리기', shareOk: '방에 올렸어요: ', localSaved: '내려받았어요. 방에 보내려면 저장 ▾ › 방에 올리기', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', saveAs2: '다른 이름으로 방에 저장', askName: '방에 저장할 새 파일 이름', copySuffix: '_수정', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인', tabOpen: '편집기를 새 탭에서 열었어요', tabHint: '편집기 탭에서 고친 뒤 저장(Ctrl+S 또는 파일 메뉴의 저장)하면 이 방의 원본이 바뀝니다. 이 탭은 닫지 마세요.', tabGo: '편집기 탭으로 가기', tabBlocked: '브라우저가 새 탭을 막았어요. 아래 버튼을 눌러 편집기를 여세요.', tabOpenBtn: '편집기 열기', leaveWarn: '편집기 탭에 저장하지 않은 변경이 있습니다.' },
-  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: (mb) => `This file is too large to edit on this screen (max ${mb} MB)`, localNote: 'Only on this device', share: 'Upload to the room', shareOk: 'Uploaded to the room: ', localSaved: 'Downloaded. To send it, choose Save ▾ › Upload to the room', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', saveAs2: 'Save to room as…', askName: 'New file name to save in the room', copySuffix: '_edited', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature', tabOpen: 'The editor is open in a new tab', tabHint: 'Edit in the editor tab and save (Ctrl+S or File > Save) to replace the original in this room. Keep this tab open.', tabGo: 'Go to the editor tab', tabBlocked: 'The browser blocked the new tab. Press the button below to open the editor.', tabOpenBtn: 'Open the editor', leaveWarn: 'The editor tab has unsaved changes.' },
+  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: (mb) => `파일이 커서 이 화면에서 수정할 수 없어요 (최대 ${sizeLabel(mb)})`, localNote: '이 기기에만 있어요', share: '방에 올리기', shareOk: '방에 올렸어요: ', localSaved: '내려받았어요. 방에 보내려면 저장 ▾ › 방에 올리기', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', saveAs2: '다른 이름으로 방에 저장', askName: '방에 저장할 새 파일 이름', copySuffix: '_수정', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인', tabOpen: '편집기를 새 탭에서 열었어요', tabHint: '편집기 탭에서 고친 뒤 저장(Ctrl+S 또는 파일 메뉴의 저장)하면 이 방의 원본이 바뀝니다. 이 탭은 닫지 마세요.', tabGo: '편집기 탭으로 가기', tabBlocked: '브라우저가 새 탭을 막았어요. 아래 버튼을 눌러 편집기를 여세요.', tabOpenBtn: '편집기 열기', leaveWarn: '편집기 탭에 저장하지 않은 변경이 있습니다.' },
+  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: (mb) => `This file is too large to edit on this screen (max ${sizeLabel(mb)})`, localNote: 'Only on this device', share: 'Upload to the room', shareOk: 'Uploaded to the room: ', localSaved: 'Downloaded. To send it, choose Save ▾ › Upload to the room', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', saveAs2: 'Save to room as…', askName: 'New file name to save in the room', copySuffix: '_edited', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature', tabOpen: 'The editor is open in a new tab', tabHint: 'Edit in the editor tab and save (Ctrl+S or File > Save) to replace the original in this room. Keep this tab open.', tabGo: 'Go to the editor tab', tabBlocked: 'The browser blocked the new tab. Press the button below to open the editor.', tabOpenBtn: 'Open the editor', leaveWarn: 'The editor tab has unsaved changes.' },
 }
 const i18n = useI18n()
 const s = computed(() => (String(i18n.locale?.value ?? '').startsWith('ko') ? STR.ko : STR.en))
@@ -68,7 +69,7 @@ const metrics = createEditMetrics({
   trigger: props.editMeta?.trigger || (mediaTool === 'sign' ? 'sign_button' : 'menu'),
 })
 const phoneDevice = isPhone()
-const maxBytes = mediaTool === 'video' ? MAX_VIDEO_BYTES : MAX_EDIT_BYTES
+const maxBytes = mediaTool === 'video' ? maxVideoBytes(props.hooks.maxBytes) : MAX_EDIT_BYTES
 const ORIGINS = {
   hwp: import.meta.env.VITE_HWP_EDITOR_ORIGIN || 'https://hwp.clipboardapp.org',
   office: import.meta.env.VITE_OFFICE_EDITOR_ORIGIN || 'https://office.clipboardapp.org',
@@ -110,6 +111,7 @@ const tabBlocked = ref(false)
 
 // 상단 바에 보이고, 새 탭 경로면 편집기 탭에도 같은 문구를 알린다(Clipboard Share 화면이 안 보이므로)
 let gone = false // 닫혔거나 언마운트됨
+const aborter = new AbortController() // 닫으면 받던 영상을 멈춘다
 const setMsg = (m) => {
   barMsg.value = m; clearTimeout(msgTimer)
   if (m && !/…$/.test(m)) {
@@ -150,21 +152,23 @@ async function boot() {
       metrics.ready()
       return
     }
-    const f = props.hooks.getBytes(props.file)
+    const f = mediaTool === 'video'
+      ? props.hooks.getBlob(props.file, { signal: aborter.signal, onProgress: (p) => { if (phase.value === 'loading') stepText.value = `${s.value.fileBusy} ${p}%` } })
+      : props.hooks.getBytes(props.file)
     stepText.value = s.value.fileBusy
     const ready = client.whenReady()
     ready.catch(() => {}) // 아래 await 에서 처리한다
     f.catch(() => {})
     let got
     try { got = await f } catch (e) { return fail(s.value.failFile, 'fetch', codeOf(e)) }
-    if (got.bytes.byteLength > maxBytes) { return fail(tooBigText(), 'too_large', 'SIZE') }
+    if ((got.blob?.size ?? got.bytes.byteLength) > maxBytes) { return fail(tooBigText(), 'too_large', 'SIZE') }
     name.value = got.name || name.value
     stepText.value = ''
     try { await ready } catch (e) { return fail(s.value.fail, 'load', codeOf(e)) }
     try {
-      const buf = got.bytes
-      got.bytes = null // 편집기에 넘긴 뒤에는 쥐고 있지 않는다
-      await client.open(name.value, buf)
+      const data = got.blob && !client.takesBlob() ? await got.blob.arrayBuffer() : got.blob || got.bytes
+      got = null // 편집기에 넘긴 뒤에는 쥐고 있지 않는다
+      await client.open(name.value, data)
     } catch (e) { return fail(s.value.fail, 'open', codeOf(e)) }
     dirty.value = false
     phase.value = 'ready'
@@ -242,13 +246,13 @@ function triggerDownload(buf, filename, mime) {
   document.body.appendChild(a)
   a.click()
   a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 10000)
+  setTimeout(() => URL.revokeObjectURL(url), 60000)
 }
 
 async function exportDoc(format) {
   const r = await client.export(format)
   const ext = String(r.ext || '').replace(/^\./, '').toLowerCase()
-  return { bytes: r.bytes, ext: ext || origExt, mime: r.mime }
+  return { data: r.blob || r.bytes, ext: ext || origExt, mime: r.mime }
 }
 // 저장 실패 측정: 잠금 키를 모르면 lock, 그 밖의 실패는 upload (코드만)
 function failUpload(r) {
@@ -278,7 +282,7 @@ async function addToRoom(how) {
     let out
     try { out = await exportDoc(undefined) } catch (e) { metrics.fail('export', codeOf(e)); setMsg(s.value.exfail); return }
     const up = mediaOutName(out.ext)
-    const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
+    const f = new File([out.data], up, { type: out.mime || 'application/octet-stream' })
     if (f.size > props.hooks.maxBytes) { metrics.fail('upload', 'TOO_LARGE'); setMsg(s.value.upfail); return }
     setMsg(s.value.upping)
     const r = isLocal.value ? await props.hooks.share(f) : await props.hooks.add(current, f, props.scope)
@@ -328,7 +332,7 @@ async function saveAsToRoom() {
   busy.value = true
   setMsg(s.value.upping)
   try {
-    const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
+    const f = new File([out.data], up, { type: out.mime || 'application/octet-stream' })
     if (f.size > props.hooks.maxBytes) { metrics.fail('upload', 'TOO_LARGE'); setMsg(s.value.upfail); return }
     const r = await props.hooks.saveAs(current, f, props.scope)
     if (r && r.ok) {
@@ -364,7 +368,7 @@ async function uploadToRoom(how) {
     const note = converted(out.ext)
     if (note) setMsg(note + s.value.upping)
     const up = savedName(name.value, out.ext)
-    const f = new File([out.bytes], up, { type: out.mime || 'application/octet-stream' })
+    const f = new File([out.data], up, { type: out.mime || 'application/octet-stream' })
     if (f.size > props.hooks.maxBytes) { metrics.fail('upload', 'TOO_LARGE'); setMsg(s.value.upfail); return }
     const first = isLocal.value
     const r = first ? await props.hooks.share(f) : await props.hooks.replace(current, f, props.scope)
@@ -395,7 +399,7 @@ async function downloadAs(format, hint = false) {
   try {
     const out = await exportDoc(format || undefined)
     metrics.exported(origExt, out.ext)
-    triggerDownload(out.bytes, isMedia ? mediaOutName(out.ext) : `${baseNameOf(name.value) || 'document'}.${out.ext}`, out.mime)
+    triggerDownload(out.data, isMedia ? mediaOutName(out.ext) : `${baseNameOf(name.value) || 'document'}.${out.ext}`, out.mime)
     if (isMedia) { setMsg(hint ? s.value.localSaved : ''); trackEvent('media_edit_save', { tool: mediaTool, method: 'download' }) }
     const note = converted(out.ext)
     if (note) setMsg(note.replace(/ · $/, ''))
@@ -446,6 +450,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   gone = true
+  aborter.abort()
   document.removeEventListener('keydown', onKey)
   window.removeEventListener('beforeunload', onBeforeUnload)
   clearInterval(popupTimer)
