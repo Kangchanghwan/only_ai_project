@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Saving photos and videos ({count})",
     "done": "Photos and videos saved: {count}",
+    "started": "Started saving photos and videos: {count}. If your browser asks, tap Allow",
     "ready": "Ready to save photos and videos: {count}",
     "save": "Save",
     "failed": "Couldn't save: {count}. Please download again"

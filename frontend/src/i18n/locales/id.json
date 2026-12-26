@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Menyimpan foto dan video ({count})",
     "done": "Foto dan video tersimpan: {count}",
+    "started": "Mulai menyimpan foto dan video: {count}. Jika browser bertanya, ketuk Izinkan",
     "ready": "Siap disimpan: {count}",
     "save": "Simpan",
     "failed": "Gagal disimpan: {count}. Unduh lagi"

@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Sparar foton och videor ({count})",
     "done": "Sparade foton och videor: {count}",
+    "started": "Började spara: {count}. Tryck på Tillåt om webbläsaren frågar",
     "ready": "Redo att spara: {count}",
     "save": "Spara",
     "failed": "Kunde inte sparas: {count}. Ladda ner igen"

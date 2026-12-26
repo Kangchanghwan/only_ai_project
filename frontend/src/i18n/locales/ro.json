@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Se salvează fotografiile și videoclipurile ({count})",
     "done": "Fotografii și videoclipuri salvate: {count}",
+    "started": "Salvarea a început: {count}. Dacă browserul întreabă, atinge „Permite”",
     "ready": "Gata de salvare: {count}",
     "save": "Salvează",
     "failed": "Nesalvate: {count}. Descarcă din nou"

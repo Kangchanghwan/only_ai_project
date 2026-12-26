@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Enregistrement des photos et vidéos ({count})",
     "done": "Photos et vidéos enregistrées : {count}",
+    "started": "Enregistrement lancé : {count}. Si le navigateur le demande, touchez « Autoriser »",
     "ready": "Prêt à enregistrer : {count}",
     "save": "Enregistrer",
     "failed": "Échec de l’enregistrement : {count}. Téléchargez à nouveau"

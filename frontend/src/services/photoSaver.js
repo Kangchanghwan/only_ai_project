@@ -15,6 +15,8 @@ export const PHOTO_MAX_COUNT = 30
 export const PHOTO_MAX_BYTES = 200 * 1024 * 1024
 /** 이어서 저장할 때 띄우는 간격: 브라우저가 앞 저장을 시작할 시간 */
 const SAVE_GAP_MS = 400
+/** 두 문장 안내라 기본보다 오래 보여 준다 */
+const STARTED_MS = 6000
 
 const nameOf = (f) => f.zipName || f.name
 
@@ -47,7 +49,11 @@ function saveBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(href), 60000)
 }
 
-/** @param {(files:Array)=>void} onSaved 저장한(또는 공유 시트로 넘긴) 파일들 */
+/**
+ * 안드로이드에서는 브라우저가 "여러 파일을 받을까요?"를 묻고, 허용했는지는 웹에 알려 주지 않는다.
+ * 그래서 "저장했어요"가 아니라 "저장을 시작했어요"라고 알린다.
+ * @param {(files:Array)=>void} onSaved 저장을 시작한(또는 공유 시트로 넘긴) 파일들
+ */
 export async function savePhotos(files, { lockState, notification, onSaved = () => {}, ios = isIOS(), read = readRoomFile, save = saveBlob, gapMs = SAVE_GAP_MS }) {
   notification.clearAction()
   const id = `photos-${Date.now()}`
@@ -84,7 +90,8 @@ export async function savePhotos(files, { lockState, notification, onSaved = () 
   }
   const finish = () => {
     if (failed) notification.showError(failMessage)
-    else notification.showSuccess(t('photoSave.done', { count: saved.length }))
+    else if (ios) notification.showSuccess(t('photoSave.done', { count: saved.length }))
+    else notification.showInfo(t('photoSave.started', { count: saved.length }), STARTED_MS)
     onSaved(saved)
   }
   if (!ios) return finish()

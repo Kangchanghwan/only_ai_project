@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Guardando fotos y videos ({count})",
     "done": "Fotos y videos guardados: {count}",
+    "started": "Se empezó a guardar: {count}. Si el navegador lo pregunta, toque «Permitir»",
     "ready": "Listo para guardar: {count}",
     "save": "Guardar",
     "failed": "No se guardaron: {count}. Vuelva a recibirlos"

@@ -7,7 +7,7 @@ const PHONE = { phone: true, ios: false }
 describe('휴대폰 사진 여러 장 저장', () => {
   let notification
   beforeEach(() => {
-    notification = Object.fromEntries(['addUpload', 'updateUpload', 'completeUpload', 'failUpload', 'removeUpload', 'showSuccess', 'showError', 'showAction', 'clearAction', 'hideNotification'].map((k) => [k, vi.fn()]))
+    notification = Object.fromEntries(['addUpload', 'updateUpload', 'completeUpload', 'failUpload', 'removeUpload', 'showSuccess', 'showInfo', 'showError', 'showAction', 'clearAction', 'hideNotification'].map((k) => [k, vi.fn()]))
   })
 
   it('휴대폰에서 사진·영상만 골랐고 한도 안일 때만 쓴다', () => {
@@ -29,6 +29,9 @@ describe('휴대폰 사진 여러 장 저장', () => {
     await savePhotos(photos(10), { notification, onSaved, ios: false, read: async (f) => new File(['x'], f.name), save, gapMs: 0 })
     expect(save.mock.calls.map((c) => c[1])).toEqual(photos(10).map((f) => f.name))
     expect(onSaved.mock.calls[0][0]).toHaveLength(10)
+    // 브라우저가 실제로 저장했는지는 알 수 없으므로 "저장했어요"라고 하지 않는다
+    expect(notification.showSuccess).not.toHaveBeenCalled()
+    expect(notification.showInfo.mock.calls[0][0]).toContain('시작했어요')
     expect(notification.showError).not.toHaveBeenCalled()
   })
 
@@ -51,6 +54,7 @@ describe('휴대폰 사진 여러 장 저장', () => {
     await savePhotos(photos(4), { notification, onSaved, ios: true, read: async (f) => new File(['x'], f.name), save, gapMs: 0 })
     expect(save).not.toHaveBeenCalled()
     expect(share.mock.calls[0][0].files).toHaveLength(4)
+    expect(notification.showSuccess).toHaveBeenCalledTimes(1)
     expect(onSaved).toHaveBeenCalledTimes(1)
   })
 })

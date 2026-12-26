@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 
 const files = import.meta.glob('./locales/*.json', { eager: true })
-const KEYS = ['text.openLink', 'file.received', 'file.receivedByCount', 'file.receivedDevices', 'file.receivedMore', 'notification.sharePreparing', 'notification.shareReady', 'notification.shareFailed', 'photoSave.saving', 'photoSave.done', 'photoSave.ready', 'photoSave.save', 'photoSave.failed']
-const WITH_COUNT = ['file.receivedByCount', 'file.receivedDevices', 'file.receivedMore', 'photoSave.saving', 'photoSave.done', 'photoSave.ready', 'photoSave.failed']
+const KEYS = ['text.openLink', 'file.received', 'file.receivedByCount', 'file.receivedDevices', 'file.receivedMore', 'notification.sharePreparing', 'notification.shareReady', 'notification.shareFailed', 'photoSave.saving', 'photoSave.done', 'photoSave.started', 'photoSave.ready', 'photoSave.save', 'photoSave.failed']
+const WITH_COUNT = ['file.receivedByCount', 'file.receivedDevices', 'file.receivedMore', 'photoSave.saving', 'photoSave.done', 'photoSave.started', 'photoSave.ready', 'photoSave.failed']
 const at = (o, k) => k.split('.').reduce((v, p) => v?.[p], o)
 
 describe('열기·받음·공유·사진 저장 문구 (24개 언어)', () => {

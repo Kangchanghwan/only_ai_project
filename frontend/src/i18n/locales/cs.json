@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Ukládání fotek a videí ({count})",
     "done": "Uložené fotky a videa: {count}",
+    "started": "Ukládání fotek a videí začalo: {count}. Pokud se prohlížeč zeptá, klepněte na „Povolit“",
     "ready": "Připraveno k uložení: {count}",
     "save": "Uložit",
     "failed": "Neuloženo: {count}. Stáhněte je znovu"
