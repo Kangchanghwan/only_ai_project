@@ -6,7 +6,7 @@
  * PC 의 한글·오피스는 편집기를 새 탭(window.open)으로 열고, 이 시트는 파일을 건네고 저장본을 받는 길잡이로 남는다.
  *   (2026-12-16: Chrome 은 다른 출처 iframe 에 WebMCP(document.modelContext)를 열지 않아 새 탭이어야 편집기 도구가 보인다)
  *   편집기 탭이 닫히면 시트도 닫는다. 편집기 탭에서 저장하면 saveRequest 에 응답(saveRequestResult)하고 결과를 notice 로 알린다.
- * 사진·영상·사인과 휴대폰은 예전처럼 iframe 이다. 방에 올리지 않은 이 기기의 파일(file.local)도 iframe 으로 연다:
+ * 글(txt·md·csv)·사진·영상·사인과 휴대폰은 iframe 이다. 방에 올리지 않은 이 기기의 파일(file.local)도 iframe 으로 연다:
  *   "방에 올리기"를 누르기 전에는 아무것도 전송하지 않고, 올린 뒤에는 그 방 파일을 이어서 고친다.
  * 이 시트를 열기 전(수정을 누르기 전)에는 iframe·새 탭도, 편집기 주소로 가는 요청도 없다.
  * 뒤로 가기·Esc·✕ 는 시트만 닫는다. 바뀐 내용이 있으면 닫기 전에 묻는다.
@@ -46,6 +46,7 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const MAX_EDIT_BYTES = 200 * 1024 * 1024 // 브라우저 메모리 보호
+const MAX_TEXT_BYTES = 20 * 1024 * 1024 // 글 편집기가 버벅이지 않는 크기
 const MEDIA_EXPORT_TIMEOUT = 10 * 60 * 1000 // 영상 변환은 오래 걸린다 (진행률이 오면 다시 센다)
 const sizeLabel = (mb) => (mb >= 1024 ? `${Math.floor(mb / 1024)}GB` : `${mb}MB`)
 const STR = {
@@ -57,7 +58,7 @@ const s = computed(() => (String(i18n.locale?.value ?? '').startsWith('ko') ? ST
 
 const fileName0 = props.nameHint || props.file?.name || ''
 const mediaTool = props.tool === 'sign' || !props.file ? 'sign' : mediaToolOf(fileName0) // 'photo' | 'video' | 'sign' | null
-const kind = mediaTool ? 'media' : editorKindOf(fileName0) // 'hwp' | 'office' | 'media'
+const kind = mediaTool ? 'media' : editorKindOf(fileName0) // 'hwp' | 'office' | 'text' | 'media'
 const isMedia = kind === 'media'
 // 수정 기능 측정 (edit_*). media_edit_open / media_edit_save 는 2026-12-17 이후 지운다 (edit_open / edit_save 로 대체)
 const metrics = createEditMetrics({
@@ -69,11 +70,12 @@ const metrics = createEditMetrics({
   trigger: props.editMeta?.trigger || (mediaTool === 'sign' ? 'sign_button' : 'menu'),
 })
 const phoneDevice = isPhone()
-const maxBytes = mediaTool === 'video' ? maxVideoBytes(props.hooks.maxBytes) : MAX_EDIT_BYTES
+const maxBytes = mediaTool === 'video' ? maxVideoBytes(props.hooks.maxBytes) : kind === 'text' ? MAX_TEXT_BYTES : MAX_EDIT_BYTES
 const ORIGINS = {
   hwp: import.meta.env.VITE_HWP_EDITOR_ORIGIN || 'https://hwp.clipboardapp.org',
   office: import.meta.env.VITE_OFFICE_EDITOR_ORIGIN || 'https://office.clipboardapp.org',
   media: import.meta.env.VITE_MEDIA_EDITOR_ORIGIN || 'https://media.clipboardapp.org',
+  text: import.meta.env.VITE_MEDIA_EDITOR_ORIGIN || 'https://media.clipboardapp.org', // txt·md·csv 는 미디어 편집기의 글 화면이 연다 (저장은 문서처럼 원본에 덮어쓴다)
 }
 const origin = String(ORIGINS[kind]).replace(/\/+$/, '')
 const { currentTheme } = useTheme()
@@ -81,10 +83,10 @@ const initialTheme = currentTheme.value === 'light' ? 'light' : 'dark'
 // 편집기 화면 언어는 브라우저 언어가 아니라 사이트 화면 언어를 따른다 (office 는 전체 언어, hwp/media 는 ko/en)
 const langParam = editorLangOf(kind, i18n.locale?.value)
 // device=phone 이면 한글·오피스 편집기는 도구줄을 숨기고 글자 고치기만 되는 휴대폰 텍스트 모드로 열린다
-const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}` : '') + `&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}`
+const frameSrc = `${origin}/?embed=cs&theme=${initialTheme}` + (isMedia ? `&tool=${mediaTool}` : kind === 'text' ? '&tool=text' : '') + `&device=${phoneDevice ? 'phone' : 'desktop'}&lang=${langParam}`
 // PC 의 한글·오피스는 새 탭으로 연다 (openMode 'auto' 에서 시험용 clientFactory 가 있으면 예전 iframe 경로)
 // 이 기기의 파일은 파일 고르기 창을 거쳐 오므로 새 탭을 열면 팝업 차단에 걸린다 → iframe
-const useTab = !props.file?.local && !isMedia && !phoneDevice && (props.openMode === 'tab' || (props.openMode === 'auto' && !props.clientFactory))
+const useTab = !props.file?.local && !isMedia && kind !== 'text' && !phoneDevice && (props.openMode === 'tab' || (props.openMode === 'auto' && !props.clientFactory))
 
 const name = ref(fileName0 || (isMedia && mediaTool === 'sign' ? s.value.signTitle : ''))
 // 덮어쓴 뒤의 "지금 파일" (잠긴 파일·확장자 변환은 저장할 때 새 항목이 생기고 원본은 지운다)

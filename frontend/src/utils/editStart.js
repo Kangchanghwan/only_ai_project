@@ -1,7 +1,7 @@
 /**
  * 방에 올리지 않은 이 기기의 파일을 편집기로 여는 입구(빈 화면 카드, ?edit= 링크)의 규칙.
  */
-const DOC_ACCEPT = '.hwp,.hwpx,.docx,.xlsx,.pptx,.doc,.xls,.ppt,.pdf'
+const DOC_ACCEPT = '.hwp,.hwpx,.docx,.xlsx,.pptx,.doc,.xls,.ppt,.pdf,.txt,.md,.csv'
 const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp'
 const VIDEO_ACCEPT = '.mp4,.mov,.webm,.m4v,video/mp4,video/quicktime,video/webm'
 

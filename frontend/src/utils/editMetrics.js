@@ -7,7 +7,7 @@
 import { trackEvent } from './analytics'
 import { extOf, sizeBucket } from './uploadMeta'
 
-const KINDS = new Set(['hwp', 'office', 'photo', 'video', 'sign'])
+const KINDS = new Set(['hwp', 'office', 'text', 'photo', 'video', 'sign'])
 const ROOM_KINDS = new Set(['global', 'ip', 'private', 'group'])
 const STAGES = new Set(['too_large', 'fetch', 'load', 'open', 'export', 'upload', 'lock', 'engine', 'share_text'])
 const TRIGGERS = new Set(['name', 'sign_button', 'empty_state', 'link']) // empty_state·link: 방에 올리지 않은 이 기기의 파일

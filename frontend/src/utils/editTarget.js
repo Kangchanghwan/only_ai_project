@@ -1,9 +1,10 @@
 /**
  * "수정" 대상 판별과 수정본 이름 짓기.
- * 한글(hwp, hwpx)은 한글 편집기, 오피스(docx, xlsx, pptx, doc, xls, ppt, pdf)는 오피스 편집기로 간다. 대소문자는 무시한다.
+ * 한글(hwp, hwpx)은 한글 편집기, 오피스(docx, xlsx, pptx, doc, xls, ppt, pdf)는 오피스 편집기, 글(txt, md, csv)은 미디어 편집기의 글 화면으로 간다. 대소문자는 무시한다.
  */
 const HWP = new Set(['hwp', 'hwpx'])
 const OFFICE = new Set(['docx', 'xlsx', 'pptx', 'doc', 'xls', 'ppt', 'pdf'])
+const TEXT = new Set(['txt', 'md', 'csv'])
 
 /** 파일 이름 → 'photo' | 'video' | null (사진·영상·사인 편집기 대상). gif 는 정지 이미지로 처리하면 움직임이 사라지므로 제외 */
 export function mediaToolOf(name) {
@@ -28,11 +29,12 @@ export function extOf(name) {
   return m ? m[1].toLowerCase() : ''
 }
 
-/** 파일 이름 → 'hwp' | 'office' | null */
+/** 파일 이름 → 'hwp' | 'office' | 'text' | null */
 export function editorKindOf(name) {
   const ext = extOf(name)
   if (HWP.has(ext)) return 'hwp'
   if (OFFICE.has(ext)) return 'office'
+  if (TEXT.has(ext)) return 'text'
   return null
 }
 

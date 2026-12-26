@@ -242,6 +242,28 @@ describe('FileEditSheet', () => {
   })
 })
 
+describe('FileEditSheet 글 (txt·md·csv)', () => {
+  it('미디어 편집기의 글 화면을 iframe 으로 열고, 문서처럼 원본에 덮어쓴다', async () => {
+    const replace = vi.fn(async (cur) => ({ ok: true, next: cur, removed: true }))
+    await mountSheet({ file: { name: '명단.csv', roomId: 'r1', size: 100 }, replace, client: fakeClientFactory({ ext: 'csv' }) })
+    expect(wrapper.get('[data-testid=edit-frame]').attributes('src')).toMatch(/^https:\/\/media\.clipboardapp\.org\/\?embed=cs&theme=(light|dark)&tool=text&device=desktop&lang=ko$/)
+    client.emit('saveRequest', { via: 'key' })
+    await flushPromises()
+    expect(replace).toHaveBeenCalledTimes(1)
+    expect(replace.mock.calls[0][1].name).toBe('명단.csv')
+  })
+  it('PC 에서도 새 탭을 열지 않는다', async () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue(null)
+    mount(FileEditSheet, { props: { file: { name: 'a.md', roomId: 'r1', size: 1 }, scope: 'ip', hooks: { maxBytes: 1e9, getBytes: async () => ({ name: 'a.md', bytes: new ArrayBuffer(1) }) } } }).unmount()
+    expect(open).not.toHaveBeenCalled()
+  })
+  it('20MB 를 넘으면 열지 않고 안내한다', async () => {
+    await mountSheet({ file: { name: 'a.txt', roomId: 'r1', size: 21 * 1024 * 1024 } })
+    expect(wrapper.find('[data-testid=edit-frame]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('최대 20MB')
+  })
+})
+
 describe('FileEditSheet media', () => {
   it('사진: tool/device/lang 주소, open 뒤 저장 메뉴는 새 파일로 올리기 → add (원본 -edited 이름, replace 미호출)', async () => {
     const file = { name: '여행 사진.jpg', roomId: 'r1', size: 100 }

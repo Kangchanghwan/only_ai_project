@@ -4,7 +4,8 @@ import { storedNameOf, editorKindOf, isEditableName, savedName, baseNameOf } fro
 describe('editorKindOf', () => {
   it.each(['a.hwp', 'a.HWPX', 'b.Hwp'])('한글 %s', (n) => expect(editorKindOf(n)).toBe('hwp'))
   it.each(['a.docx', 'a.XLSX', 'a.pptx', 'a.doc', 'a.xls', 'a.ppt', 'a.PDF'])('오피스 %s', (n) => expect(editorKindOf(n)).toBe('office'))
-  it.each(['a.png', 'a.txt', 'hwp', 'a.hwp.bak', '', null, undefined, 'a.docm'])('대상 아님 %s', (n) => {
+  it.each(['a.txt', 'a.MD', 'b.Csv'])('글 %s', (n) => { expect(editorKindOf(n)).toBe('text'); expect(isEditableName(n)).toBe(true) })
+  it.each(['a.png', 'a.log', 'hwp', 'a.hwp.bak', '', null, undefined, 'a.docm'])('대상 아님 %s', (n) => {
     expect(editorKindOf(n)).toBeNull()
     expect(isEditableName(n)).toBe(false)
   })
@@ -31,7 +32,7 @@ describe('media 편집 대상', () => {
   it.each([
     ['a.hwp', false, true], ['a.hwp', true, true], ['a.docx', false, true], ['a.docx', true, true], ['a.pdf', true, true], ['a.xlsx', true, true],
     ['a.jpg', false, true], ['a.jpg', true, true], ['a.mp4', false, true], ['a.mp4', true, false],
-    ['a.txt', false, false], ['a.txt', true, false], ['a.gif', true, false],
+    ['a.txt', false, true], ['a.csv', true, true], ['a.log', false, false], ['a.log', true, false], ['a.gif', true, false],
   ])('canEditOn(%s, phone=%s) = %s', (n, phone, ok) => expect(canEditOn(n, phone)).toBe(ok))
 })
 
