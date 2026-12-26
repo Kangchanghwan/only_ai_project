@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "同じネットワークならすぐ入れます",
     "otherNet": "別のネットワーク",
     "otherNetDesc": "1:1の接続リクエストが届きます"
+  },
+  "editStart": {
+    "title": "ひとりのときは、先にファイルを編集",
+    "desc": "この端末で開いて、できあがったら送れます",
+    "doc": "文書を編集",
+    "docPhone": "文書の文字を編集",
+    "docHint": "HWP・Word・Excel・PowerPoint・PDF",
+    "photo": "写真を編集",
+    "photoHint": "容量を減らす・モザイク・位置情報の削除",
+    "video": "動画を編集",
+    "videoHint": "カット・形式変換・場面の保存",
+    "videoPc": "動画の編集はパソコンでできます",
+    "unsupported": "この形式はここでは編集できません。HWP・Word・Excel・PowerPoint・PDF・写真・動画を選んでください",
+    "privacy": "ファイルはこの端末で開きます。ルームにアップロードするまで送信されません",
+    "openFile": "ファイルを開く"
   }
 }

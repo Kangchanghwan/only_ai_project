@@ -10,6 +10,7 @@ import { extOf, sizeBucket } from './uploadMeta'
 const KINDS = new Set(['hwp', 'office', 'photo', 'video', 'sign'])
 const ROOM_KINDS = new Set(['global', 'ip', 'private', 'group'])
 const STAGES = new Set(['too_large', 'fetch', 'load', 'open', 'export', 'upload', 'lock', 'engine', 'share_text'])
+const TRIGGERS = new Set(['name', 'sign_button', 'empty_state', 'link']) // empty_state·link: 방에 올리지 않은 이 기기의 파일
 const CODE_OK = /^[A-Za-z0-9_.:-]+$/
 
 /** 확장자(점 없이) → 허용 목록 값 | none | other */
@@ -66,7 +67,7 @@ export function createEditMetrics({ kind, fileName = '', size = 0, locked = fals
       size_bucket: sizeBucket(size),
       locked: locked ? 'yes' : 'no',
       room_kind: ROOM_KINDS.has(roomKind) ? roomKind : 'other',
-      trigger: trigger === 'name' || trigger === 'sign_button' ? trigger : 'menu',
+      trigger: TRIGGERS.has(trigger) ? trigger : 'menu',
     })),
     ready: safe(() => {
       if (readyAt != null) return

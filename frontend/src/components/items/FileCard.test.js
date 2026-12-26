@@ -234,7 +234,7 @@ describe('수정(편집기) 진입', () => {
     await wrapper.get('[data-testid="file-name"]').trigger('click')
     expect(wrapper.emitted('edit-file')).toBeUndefined()
   })
-  it('⋯ 메뉴: 대상이면 "수정"이 다운로드 위에 있고, edit-file 을 낸다', async () => {
+  it('⋯ 메뉴: 대상이면 "수정"이 맨 위에 있고, edit-file 을 낸다', async () => {
     setPhone(false)
     mountCard({ file: doc })
     await wrapper.find('[aria-label="file.moreActions"]').trigger('click')
@@ -242,7 +242,7 @@ describe('수정(편집기) 진입', () => {
     const buttons = [...sheet.element.querySelectorAll('button')].map((b) => b.className)
     const iEdit = buttons.findIndex((c) => c.includes('sheet-edit'))
     const iDl = buttons.findIndex((c) => c.includes('sheet-download'))
-    expect(iEdit).toBeGreaterThanOrEqual(0)
+    expect(iEdit).toBe(0) // 맨 위
     expect(iEdit).toBeLessThan(iDl)
     await sheet.find('.sheet-edit').trigger('click')
     expect(wrapper.emitted('edit-file')).toHaveLength(1)

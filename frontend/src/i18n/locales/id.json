@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Langsung masuk lewat jaringan yang sama",
     "otherNet": "Jaringan berbeda",
     "otherNetDesc": "Permintaan koneksi 1:1 akan masuk"
+  },
+  "editStart": {
+    "title": "Sendirian? Edit file dulu",
+    "desc": "Buka di perangkat ini dan kirim setelah selesai",
+    "doc": "Edit dokumen",
+    "docPhone": "Edit teks dokumen",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Edit foto",
+    "photoHint": "Perkecil, buramkan, hapus lokasi",
+    "video": "Edit video",
+    "videoHint": "Potong, konversi, simpan bingkai",
+    "videoPc": "Edit video tersedia di komputer",
+    "unsupported": "Format ini tidak bisa diedit di sini. Pilih file HWP, Word, Excel, PowerPoint, PDF, foto, atau video",
+    "privacy": "File dibuka di perangkat ini. Tidak ada yang dikirim sampai Anda mengunggahnya ke ruang",
+    "openFile": "Buka file"
   }
 }

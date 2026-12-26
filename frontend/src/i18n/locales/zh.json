@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "在同一网络下可直接加入",
     "otherNet": "不同网络",
     "otherNetDesc": "会收到 1:1 连接请求"
+  },
+  "editStart": {
+    "title": "只有你一个人？先把文件改好",
+    "desc": "在本设备上打开，改好后再发送",
+    "doc": "编辑文档",
+    "docPhone": "编辑文档文字",
+    "docHint": "HWP、Word、Excel、PowerPoint、PDF",
+    "photo": "编辑照片",
+    "photoHint": "压缩大小、打码、删除位置信息",
+    "video": "编辑视频",
+    "videoHint": "剪辑、转换格式、保存画面",
+    "videoPc": "视频编辑请在电脑上使用",
+    "unsupported": "此格式无法在这里编辑。请选择 HWP、Word、Excel、PowerPoint、PDF、照片或视频文件",
+    "privacy": "文件在本设备上打开。在你上传到房间之前不会发送",
+    "openFile": "打开文件"
   }
 }

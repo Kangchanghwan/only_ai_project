@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Ugyanazon a hálózaton azonnal csatlakozik",
     "otherNet": "Másik hálózat",
     "otherNetDesc": "1:1 kapcsolatkérést kapsz"
+  },
+  "editStart": {
+    "title": "Egyedül van itt? Szerkesszen előbb egy fájlt",
+    "desc": "Nyissa meg ezen az eszközön, és küldje el, ha kész",
+    "doc": "Dokumentum szerkesztése",
+    "docPhone": "Dokumentum szövegének szerkesztése",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Fotó szerkesztése",
+    "photoHint": "Kicsinyítés, elmosás, helyadatok törlése",
+    "video": "Videó szerkesztése",
+    "videoHint": "Vágás, átalakítás, képkocka mentése",
+    "videoPc": "A videószerkesztés számítógépen működik",
+    "unsupported": "Ez a formátum itt nem szerkeszthető. Válasszon HWP-, Word-, Excel-, PowerPoint-, PDF-, fotó- vagy videófájlt",
+    "privacy": "A fájl ezen az eszközön nyílik meg. Semmi sem kerül elküldésre, amíg fel nem tölti a szobába",
+    "openFile": "Fájl megnyitása"
   }
 }

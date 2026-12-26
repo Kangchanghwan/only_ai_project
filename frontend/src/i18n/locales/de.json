@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Tritt direkt über dasselbe Netzwerk bei",
     "otherNet": "Anderes Netzwerk",
     "otherNetDesc": "Du erhältst eine 1:1-Verbindungsanfrage"
+  },
+  "editStart": {
+    "title": "Allein hier? Bearbeite zuerst eine Datei",
+    "desc": "Auf diesem Gerät öffnen und senden, wenn sie fertig ist",
+    "doc": "Dokument bearbeiten",
+    "docPhone": "Dokumenttext bearbeiten",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Foto bearbeiten",
+    "photoHint": "Verkleinern, verpixeln, Standort entfernen",
+    "video": "Video bearbeiten",
+    "videoHint": "Schneiden, umwandeln, Einzelbild sichern",
+    "videoPc": "Videos lassen sich am Computer bearbeiten",
+    "unsupported": "Dieses Format kann hier nicht bearbeitet werden. Wähle eine HWP-, Word-, Excel-, PowerPoint-, PDF-, Foto- oder Videodatei",
+    "privacy": "Die Datei wird auf diesem Gerät geöffnet. Gesendet wird erst, wenn du sie in den Raum hochlädst",
+    "openFile": "Datei öffnen"
   }
 }

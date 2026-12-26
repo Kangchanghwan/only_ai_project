@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Joins right away on the same network",
     "otherNet": "Different network",
     "otherNetDesc": "You get a 1:1 connection request"
+  },
+  "editStart": {
+    "title": "On your own? Edit a file first",
+    "desc": "Open it on this device and send it when it is ready",
+    "doc": "Edit a document",
+    "docPhone": "Edit document text",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Edit a photo",
+    "photoHint": "Shrink, blur, remove location data",
+    "video": "Edit a video",
+    "videoHint": "Trim, convert, save a frame",
+    "videoPc": "Video editing works on a computer",
+    "unsupported": "This format cannot be edited here. Choose an HWP, Word, Excel, PowerPoint, PDF, photo or video file",
+    "privacy": "The file opens on this device. Nothing is sent until you choose Upload to the room",
+    "openFile": "Open a file"
   }
 }

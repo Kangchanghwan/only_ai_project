@@ -37,6 +37,7 @@ export function useAppBoot(ctx) {
 
     registerAgentTools(ctx)
     ctx.applyGlobalQrArrival()
+    ctx.applyEditStartArrival()
 
     window.addEventListener('cs-send-link', ctx.onSendLinkEvent)
     window.addEventListener('cs-group-invite', ctx.onGroupInviteEvent)

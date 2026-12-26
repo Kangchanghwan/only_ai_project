@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Komt direct binnen via hetzelfde netwerk",
     "otherNet": "Ander netwerk",
     "otherNetDesc": "Je krijgt een 1:1-verbindingsverzoek"
+  },
+  "editStart": {
+    "title": "Alleen hier? Bewerk eerst een bestand",
+    "desc": "Open het op dit apparaat en verstuur het als het klaar is",
+    "doc": "Document bewerken",
+    "docPhone": "Documenttekst bewerken",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Foto bewerken",
+    "photoHint": "Verkleinen, vervagen, locatie verwijderen",
+    "video": "Video bewerken",
+    "videoHint": "Knippen, omzetten, beeld opslaan",
+    "videoPc": "Video bewerken kan op een computer",
+    "unsupported": "Dit formaat kan hier niet worden bewerkt. Kies een HWP-, Word-, Excel-, PowerPoint-, PDF-, foto- of videobestand",
+    "privacy": "Het bestand opent op dit apparaat. Er wordt niets verstuurd totdat je het naar de kamer uploadt",
+    "openFile": "Bestand openen"
   }
 }

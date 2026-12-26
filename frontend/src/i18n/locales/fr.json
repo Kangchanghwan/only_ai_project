@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Rejoint directement via le même réseau",
     "otherNet": "Autre réseau",
     "otherNetDesc": "Vous recevez une demande de connexion 1:1"
+  },
+  "editStart": {
+    "title": "Vous êtes seul ? Modifiez d’abord un fichier",
+    "desc": "Ouvrez-le sur cet appareil et envoyez-le une fois prêt",
+    "doc": "Modifier un document",
+    "docPhone": "Modifier le texte",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Modifier une photo",
+    "photoHint": "Réduire, flouter, supprimer la position",
+    "video": "Modifier une vidéo",
+    "videoHint": "Couper, convertir, enregistrer une image",
+    "videoPc": "La retouche vidéo fonctionne sur ordinateur",
+    "unsupported": "Ce format ne peut pas être modifié ici. Choisissez un fichier HWP, Word, Excel, PowerPoint, PDF, photo ou vidéo",
+    "privacy": "Le fichier s’ouvre sur cet appareil. Rien n’est envoyé tant que vous ne l’importez pas dans le salon",
+    "openFile": "Ouvrir un fichier"
   }
 }

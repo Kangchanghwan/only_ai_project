@@ -56,3 +56,15 @@ describe('PC 같은 네트워크 빈 화면: empty_state_view', () => {
     expect(track).toHaveBeenCalledWith('connected_any', { way: 'ip_first' })
   })
 })
+
+describe('PC 빈 화면: 편집 시작 카드', () => {
+  it('혼자일 때만 초대 패널 옆에 나온다', async () => {
+    const w = mk({ ipRoomDevices: [me] })
+    expect(w.find('[data-testid="edit-start-card"]').exists()).toBe(true)
+    await w.setProps({ ipRoomDevices: [me, other] })
+    expect(w.find('[data-testid="edit-start-card"]').exists()).toBe(false)
+  })
+  it('전체 공유에는 나오지 않는다', () => {
+    expect(mk({ scope: 'global', ipRoomDevices: [me] }).find('[data-testid="edit-start-card"]').exists()).toBe(false)
+  })
+})

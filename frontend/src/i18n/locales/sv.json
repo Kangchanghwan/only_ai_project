@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Går direkt med via samma nätverk",
     "otherNet": "Annat nätverk",
     "otherNetDesc": "Du får en 1:1-anslutningsförfrågan"
+  },
+  "editStart": {
+    "title": "Ensam här? Redigera en fil först",
+    "desc": "Öppna den på den här enheten och skicka när den är klar",
+    "doc": "Redigera dokument",
+    "docPhone": "Redigera dokumenttext",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Redigera foto",
+    "photoHint": "Förminska, sudda, ta bort plats",
+    "video": "Redigera video",
+    "videoHint": "Klipp, konvertera, spara en bildruta",
+    "videoPc": "Videoredigering fungerar på dator",
+    "unsupported": "Det här formatet kan inte redigeras här. Välj en HWP-, Word-, Excel-, PowerPoint-, PDF-, foto- eller videofil",
+    "privacy": "Filen öppnas på den här enheten. Inget skickas förrän du laddar upp den till rummet",
+    "openFile": "Öppna fil"
   }
 }

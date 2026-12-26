@@ -1051,5 +1051,20 @@
     "sameWifiDesc": "Aynı ağdan hemen katılır",
     "otherNet": "Farklı ağ",
     "otherNetDesc": "1:1 bağlantı isteği gelir"
+  },
+  "editStart": {
+    "title": "Tek başına mısın? Önce bir dosya düzenle",
+    "desc": "Bu cihazda aç, hazır olunca gönder",
+    "doc": "Belge düzenle",
+    "docPhone": "Belge metnini düzenle",
+    "docHint": "HWP, Word, Excel, PowerPoint, PDF",
+    "photo": "Fotoğraf düzenle",
+    "photoHint": "Küçült, bulanıklaştır, konumu sil",
+    "video": "Video düzenle",
+    "videoHint": "Kırp, dönüştür, kare kaydet",
+    "videoPc": "Video düzenleme bilgisayarda çalışır",
+    "unsupported": "Bu biçim burada düzenlenemez. HWP, Word, Excel, PowerPoint, PDF, fotoğraf veya video dosyası seç",
+    "privacy": "Dosya bu cihazda açılır. Odaya yükleyene kadar hiçbir şey gönderilmez",
+    "openFile": "Dosya aç"
   }
 }
