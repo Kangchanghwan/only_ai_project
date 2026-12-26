@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Foto’s en video’s opslaan ({count})",
     "done": "Foto’s en video’s opgeslagen: {count}",
+    "started": "Opslaan gestart: {count}. Tik op Toestaan als de browser erom vraagt",
     "ready": "Klaar om op te slaan: {count}",
     "save": "Opslaan",
     "failed": "Niet opgeslagen: {count}. Download opnieuw"

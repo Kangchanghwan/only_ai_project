@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Salvataggio di foto e video ({count})",
     "done": "Foto e video salvati: {count}",
+    "started": "Salvataggio avviato: {count}. Se il browser lo chiede, tocca “Consenti”",
     "ready": "Pronto per il salvataggio: {count}",
     "save": "Salva",
     "failed": "Non salvati: {count}. Scaricali di nuovo"

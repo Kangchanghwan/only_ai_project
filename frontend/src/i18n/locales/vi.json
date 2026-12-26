@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Đang lưu ảnh và video ({count})",
     "done": "Đã lưu ảnh và video: {count}",
+    "started": "Đã bắt đầu lưu: {count}. Nếu trình duyệt hỏi, hãy chạm “Cho phép”",
     "ready": "Sẵn sàng lưu: {count}",
     "save": "Lưu",
     "failed": "Không lưu được: {count}. Hãy tải lại"

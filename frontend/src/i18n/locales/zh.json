@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "正在保存照片和视频（{count}个）",
     "done": "已保存{count}个照片和视频",
+    "started": "已开始保存{count}个照片和视频。如果浏览器询问，请点“允许”",
     "ready": "{count}个照片和视频已准备好保存",
     "save": "保存",
     "failed": "有{count}个未能保存，请重新接收"

@@ -4,7 +4,8 @@ import { useDialogFocus } from '../../composables/ui/useDialogFocus'
 import { useFileRow } from '../../composables/items/useFileRow'
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { formatFileSize, getFileType, formatUploadTime } from '../../utils/fileUtils'
+import { formatFileSize, getFileType } from '../../utils/fileUtils'
+import { useRelativeTime } from '../../composables/ui/useRelativeTime'
 import { r2Service } from '../../services/r2Service'
 const FileQRCodeModal = lazyComponent(() => import('../sheets/FileQRCodeModal.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
@@ -67,10 +68,10 @@ const fileMetadata = computed(() => {
   return {
     type: type,
     isImage: type === 'image',
-    size: formatFileSize(props.file.size),
-    uploadTime: formatUploadTime(props.file.created)
+    size: formatFileSize(props.file.size)
   }
 })
+const uploadTime = useRelativeTime(() => props.file.created)
 
 // 이미지 미리보기: 원본(최대 수십 MB) 대신 업로드 시 생성된 썸네일(thumbs/…jpg)을 쓰고,
 // 썸네일이 없으면(구버전 업로드·생성 실패) 원본으로 한 번만 폴백한다.
@@ -286,7 +287,7 @@ const qrModalShown = useShownOnce(() => isQRModalOpen.value) // 처음 열 때 Q
         <span v-if="file.uploader" aria-hidden="true">·</span>
         <span class="whitespace-nowrap" :class="{ 'shrink-0': isReceived }">{{ fileMetadata.size }}</span>
         <span aria-hidden="true">·</span>
-        <span class="whitespace-nowrap" :class="{ 'min-w-0 truncate': isReceived }">{{ fileMetadata.uploadTime }}</span>
+        <span class="whitespace-nowrap" :class="{ 'min-w-0 truncate': isReceived }">{{ uploadTime }}</span>
       </p>
     </div>
 

@@ -16,7 +16,8 @@ import { useFileRow } from '../../composables/items/useFileRow'
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useOverlay } from '../../composables/ui/useOverlay'
 import { useI18n } from 'vue-i18n'
-import { formatFileSize, formatUploadTime, getFileType } from '../../utils/fileUtils'
+import { formatFileSize, getFileType } from '../../utils/fileUtils'
+import { useRelativeTime } from '../../composables/ui/useRelativeTime'
 import SenderLabel from '../devices/SenderLabel.vue'
 import ReceivedDevices from './ReceivedDevices.vue'
 import { useReceived } from '../../composables/items/useReceived'
@@ -87,7 +88,8 @@ let revealTimer = null
 const knownName = computed(() => lockState.nameFor(props.file.roomId, props.file.name))
 const displayName = computed(() => revealing.value || knownName.value || placeholderName)
 const isPlain = computed(() => !!revealing.value || !!knownName.value)
-const meta = computed(() => ({ size: formatFileSize(props.file.size), time: formatUploadTime(props.file.created) }))
+const uploadTime = useRelativeTime(() => props.file.created)
+const meta = computed(() => ({ size: formatFileSize(props.file.size), time: uploadTime.value }))
 const busy = computed(() => phase.value === 'checking' || phase.value === 'downloading')
 
 // 받기가 끝난 직후 몇 초: "저장됨"을 보이고, 실수로 다시 누른 두 번째 받기를 막는다.

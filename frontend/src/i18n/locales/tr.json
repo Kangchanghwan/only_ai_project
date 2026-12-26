@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Fotoğraf ve videolar kaydediliyor ({count})",
     "done": "Kaydedilen fotoğraf ve video: {count}",
+    "started": "Kaydetme başladı: {count}. Tarayıcı sorarsa “İzin ver”e dokunun",
     "ready": "Kaydetmeye hazır: {count}",
     "save": "Kaydet",
     "failed": "Kaydedilemedi: {count}. Lütfen tekrar indirin"

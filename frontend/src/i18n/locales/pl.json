@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Zapisywanie zdjęć i filmów ({count})",
     "done": "Zapisane zdjęcia i filmy: {count}",
+    "started": "Rozpoczęto zapisywanie: {count}. Jeśli przeglądarka zapyta, wybierz „Zezwól”",
     "ready": "Gotowe do zapisania: {count}",
     "save": "Zapisz",
     "failed": "Nie zapisano: {count}. Pobierz ponownie"

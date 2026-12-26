@@ -1078,6 +1078,7 @@
   "photoSave": {
     "saving": "Fotók és videók mentése ({count})",
     "done": "Mentett fotók és videók: {count}",
+    "started": "A mentés elindult: {count}. Ha a böngésző rákérdez, koppints az „Engedélyezés” gombra",
     "ready": "Mentésre kész: {count}",
     "save": "Mentés",
     "failed": "Nem sikerült menteni: {count}. Töltsd le újra"
