@@ -13,7 +13,7 @@ const props = defineProps({
   sender: { type: Object, default: null },
   /** 업로드/공유 시각 (ISO 문자열 또는 epoch ms). 없으면 시간 생략 */
   time: { type: [String, Number], default: null },
-  /** 내가 보낸 파일을 받은 기기 수. 1 이상이면 "나" 자리에 "✓ 받음"을 보여 준다 */
+  /** 내가 보낸 파일을 받은 기기 수. 1 이상이면 "나" 자리에 "✓ 받음"을 보여 준다. 좁은 화면에서는 이 표시 대신 뒤의 시간이 먼저 잘린다 */
   receivedCount: { type: Number, default: 0 },
   /** true면 긴 이름·시간을 줄바꿈해 다 보여 준다(기본은 한 줄 말줄임) */
   wrap: { type: Boolean, default: false }
@@ -49,7 +49,6 @@ const timeText = computed(() => {
 </script>
 
 <template>
-  <!-- 좁은 화면에서는 이 표시 대신 뒤의 시간이 먼저 잘린다 -->
   <span
     v-if="receivedText"
     class="inline-flex items-center gap-1 text-xs font-bold text-ink whitespace-nowrap"
