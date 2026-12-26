@@ -179,7 +179,11 @@
     "convertDone": "已转换为 PDF：{name}",
     "convertFail": "无法转换为 PDF",
     "convertFailPhone": "PDF 转换未完成。请在电脑上试试。",
-    "convertBusy": "请等其他 PDF 转换完成后再试"
+    "convertBusy": "请等其他 PDF 转换完成后再试",
+    "received": "已接收",
+    "receivedByCount": "{count}台已接收",
+    "receivedDevices": "已接收的设备：{count}台",
+    "receivedMore": "另外{count}台"
   },
   "text": {
     "share": "分享文本",
@@ -218,7 +222,8 @@
     "collapse": "收起",
     "sentAt": "{time}发送",
     "keepLineIp": "文本和文件 · 所有设备离开 10 分钟后删除",
-    "keepLinePrivate": "文本和文件保留 1 天"
+    "keepLinePrivate": "文本和文件保留 1 天",
+    "openLink": "打开"
   },
   "notification": {
     "uploadComplete": "{count} 个文件上传完成！",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "已取消 {count} 个上传",
     "undo": "撤销",
     "textsCleared": "已清除全部文本",
-    "textRemoved": "已删除文本"
+    "textRemoved": "已删除文本",
+    "sharePreparing": "正在准备要分享的文件",
+    "shareReady": "可以分享了",
+    "shareFailed": "分享失败，请重试"
   },
   "clipboard": {
     "empty": "剪贴板为空。",
@@ -1066,5 +1074,12 @@
     "unsupported": "此格式无法在这里编辑。请选择 HWP、Word、Excel、PowerPoint、PDF、照片或视频文件",
     "privacy": "文件在本设备上打开。在你上传到房间之前不会发送",
     "openFile": "打开文件"
+  },
+  "photoSave": {
+    "saving": "正在保存照片和视频（{count}个）",
+    "done": "已保存{count}个照片和视频",
+    "ready": "{count}个照片和视频已准备好保存",
+    "save": "保存",
+    "failed": "有{count}个未能保存，请重新接收"
   }
 }

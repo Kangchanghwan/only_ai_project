@@ -11,6 +11,7 @@ import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import SenderLabel from '../devices/SenderLabel.vue'
 import { formatUploadTime } from '../../utils/fileUtils'
+import { soleUrl } from '../../utils/soleUrl'
 import { useFileRow } from '../../composables/items/useFileRow'
 
 const { t } = useI18n()
@@ -43,6 +44,8 @@ const expanded = ref(false)
 const lines = computed(() => (typeof props.text.content === 'string' ? props.text.content.split(/\r\n|\r|\n/) : []))
 /** 제목 줄: 비어 있지 않은 첫 줄 */
 const firstLine = computed(() => (lines.value.find((l) => l.trim() !== '') ?? '').trim())
+/** 텍스트가 웹 주소 하나뿐이면 바로 열 수 있게 한다 */
+const linkUrl = computed(() => (props.text.content != null ? soleUrl(props.text.content) : null))
 const hasMoreLines = computed(() => lines.value.filter((l) => l.trim() !== '').length > 1)
 // 줄바꿈이 없어도 첫 줄이 길어 잘리면 더보기를 보여 준다
 const titleRef = ref(null)
@@ -138,7 +141,7 @@ function submitUnlock() {
         <span v-if="text.locked && text.content != null" data-testid="text-lock-tag" class="max-[359px]:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
         <SenderLabel v-if="text.sender" :sender="text.sender" class="shrink min-w-0" />
         <span v-if="text.sender" aria-hidden="true" class="shrink-0">·</span>
-        <span class="shrink-0 whitespace-nowrap" data-testid="text-time">{{ formatUploadTime(text.timestamp) }}</span>
+        <span :class="linkUrl ? 'min-w-0 truncate' : 'shrink-0 whitespace-nowrap'" data-testid="text-time">{{ formatUploadTime(text.timestamp) }}</span>
         <template v-if="canExpand && !expanded">
           <span aria-hidden="true">·</span>
           <button
@@ -153,6 +156,16 @@ function submitUnlock() {
     </div>
 
     <div class="file-actions flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+      <a
+        v-if="linkUrl"
+        :href="linkUrl"
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        class="shrink-0 min-h-[44px] min-w-[44px] px-3 sm:px-4 rounded-none border border-border bg-background text-text-primary text-sm font-extrabold no-underline inline-flex items-center justify-center gap-1"
+        :aria-label="t('text.openLink')"
+        :title="linkUrl"
+        data-testid="text-open-link"
+      ><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="hidden sm:inline">{{ t('text.openLink') }}</span></a>
       <button
         v-if="text.content != null"
         type="button"

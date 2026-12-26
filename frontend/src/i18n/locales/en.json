@@ -179,7 +179,11 @@
     "convertDone": "Converted to PDF: {name}",
     "convertFail": "Could not convert to PDF",
     "convertFailPhone": "The PDF conversion did not finish. Try it on a PC.",
-    "convertBusy": "Wait for the other PDF conversion to finish"
+    "convertBusy": "Wait for the other PDF conversion to finish",
+    "received": "Received",
+    "receivedByCount": "Received ×{count}",
+    "receivedDevices": "Devices that received it: {count}",
+    "receivedMore": "+{count} more"
   },
   "text": {
     "share": "Share Text",
@@ -218,7 +222,8 @@
     "collapse": "Collapse",
     "sentAt": "Sent {time}",
     "keepLineIp": "Text and files · deleted 10 min after all devices leave",
-    "keepLinePrivate": "Text and files kept 1 day"
+    "keepLinePrivate": "Text and files kept 1 day",
+    "openLink": "Open"
   },
   "notification": {
     "uploadComplete": "{count} file(s) uploaded!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} uploads canceled",
     "undo": "Undo",
     "textsCleared": "All texts cleared",
-    "textRemoved": "Text removed"
+    "textRemoved": "Text removed",
+    "sharePreparing": "Preparing the file to share",
+    "shareReady": "Ready to share",
+    "shareFailed": "Couldn't share. Please try again"
   },
   "clipboard": {
     "empty": "Clipboard is empty.",
@@ -1066,5 +1074,12 @@
     "unsupported": "This format cannot be edited here. Choose an HWP, Word, Excel, PowerPoint, PDF, photo or video file",
     "privacy": "The file opens on this device. Nothing is sent until you choose Upload to the room",
     "openFile": "Open a file"
+  },
+  "photoSave": {
+    "saving": "Saving photos and videos ({count})",
+    "done": "Photos and videos saved: {count}",
+    "ready": "Ready to save photos and videos: {count}",
+    "save": "Save",
+    "failed": "Couldn't save: {count}. Please download again"
   }
 }

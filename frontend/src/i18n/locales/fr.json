@@ -179,7 +179,11 @@
     "convertDone": "Converti en PDF : {name}",
     "convertFail": "Impossible de convertir en PDF",
     "convertFailPhone": "La conversion en PDF n'a pas abouti. Essayez sur un PC.",
-    "convertBusy": "Attendez la fin de l'autre conversion en PDF"
+    "convertBusy": "Attendez la fin de l'autre conversion en PDF",
+    "received": "Reçu",
+    "receivedByCount": "Reçu ×{count}",
+    "receivedDevices": "Appareils qui l’ont reçu : {count}",
+    "receivedMore": "+{count} autres"
   },
   "text": {
     "share": "Partager le texte",
@@ -218,7 +222,8 @@
     "collapse": "Réduire",
     "sentAt": "Envoyé {time}",
     "keepLineIp": "Texte et fichiers · supprimés 10 min après le départ de tous les appareils",
-    "keepLinePrivate": "Texte et fichiers conservés 1 jour"
+    "keepLinePrivate": "Texte et fichiers conservés 1 jour",
+    "openLink": "Ouvrir"
   },
   "notification": {
     "uploadComplete": "{count} fichier(s) téléchargé(s)!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} envois annulés",
     "undo": "Annuler",
     "textsCleared": "Tous les textes ont été effacés",
-    "textRemoved": "Texte supprimé"
+    "textRemoved": "Texte supprimé",
+    "sharePreparing": "Préparation du fichier à partager",
+    "shareReady": "Prêt à partager",
+    "shareFailed": "Échec du partage. Réessayez"
   },
   "clipboard": {
     "empty": "Le presse-papiers est vide.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Ce format ne peut pas être modifié ici. Choisissez un fichier HWP, Word, Excel, PowerPoint, PDF, photo ou vidéo",
     "privacy": "Le fichier s’ouvre sur cet appareil. Rien n’est envoyé tant que vous ne l’importez pas dans le salon",
     "openFile": "Ouvrir un fichier"
+  },
+  "photoSave": {
+    "saving": "Enregistrement des photos et vidéos ({count})",
+    "done": "Photos et vidéos enregistrées : {count}",
+    "ready": "Prêt à enregistrer : {count}",
+    "save": "Enregistrer",
+    "failed": "Échec de l’enregistrement : {count}. Téléchargez à nouveau"
   }
 }

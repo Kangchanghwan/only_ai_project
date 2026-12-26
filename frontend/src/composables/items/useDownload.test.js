@@ -65,7 +65,7 @@ describe('useDownload', () => {
       // fetch mock 설정
       global.fetch.mockResolvedValue({
         ok: true,
-        blob: () => Promise.resolve(new Blob(['test'], { type: 'image/png' }))
+        blob: () => Promise.resolve(new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' }))
       })
 
       await download.downloadFile(file)
@@ -98,7 +98,7 @@ describe('useDownload', () => {
         { name: 'test1.png', url: 'https://example.com/test1.png' }
       ]
 
-      const mockBlob = new Blob(['test'], { type: 'image/png' })
+      const mockBlob = new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' })
       global.fetch.mockResolvedValue({
         blob: () => Promise.resolve(mockBlob)
       })
@@ -125,7 +125,7 @@ describe('useDownload', () => {
         { name: 'test2.jpg', url: 'https://example.com/test2.jpg' }
       ]
 
-      const mockBlob = new Blob(['test'], { type: 'image/png' })
+      const mockBlob = new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' })
       global.fetch.mockResolvedValue({
         blob: () => Promise.resolve(mockBlob)
       })
@@ -190,7 +190,7 @@ describe('useDownload', () => {
       r2Service.getDownloadUrl.mockRejectedValue(new Error('404'))
       global.fetch.mockResolvedValue({
         ok: true,
-        blob: () => Promise.resolve(new Blob(['test'], { type: 'image/png' }))
+        blob: () => Promise.resolve(new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' }))
       })
 
       const result = await download.downloadFile(file)

@@ -179,7 +179,11 @@
     "convertDone": "Konverterad till PDF: {name}",
     "convertFail": "Kunde inte konvertera till PDF",
     "convertFailPhone": "PDF-konverteringen blev inte klar. Försök på en dator.",
-    "convertBusy": "Vänta tills den andra PDF-konverteringen är klar"
+    "convertBusy": "Vänta tills den andra PDF-konverteringen är klar",
+    "received": "Mottagen",
+    "receivedByCount": "Mottagen ×{count}",
+    "receivedDevices": "Enheter som tagit emot: {count}",
+    "receivedMore": "+{count} till"
   },
   "text": {
     "share": "Dela text",
@@ -218,7 +222,8 @@
     "collapse": "Dölj",
     "sentAt": "Skickat {time}",
     "keepLineIp": "Text och filer · raderas 10 min efter att alla enheter lämnat",
-    "keepLinePrivate": "Text och filer sparas 1 dag"
+    "keepLinePrivate": "Text och filer sparas 1 dag",
+    "openLink": "Öppna"
   },
   "notification": {
     "uploadComplete": "{count} fil(er) uppladdade!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} uppladdningar avbröts",
     "undo": "Ångra",
     "textsCleared": "Alla texter raderades",
-    "textRemoved": "Texten raderades"
+    "textRemoved": "Texten raderades",
+    "sharePreparing": "Förbereder filen för delning",
+    "shareReady": "Redo att dela",
+    "shareFailed": "Det gick inte att dela. Försök igen"
   },
   "clipboard": {
     "empty": "Urklipp är tomt.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Det här formatet kan inte redigeras här. Välj en HWP-, Word-, Excel-, PowerPoint-, PDF-, foto- eller videofil",
     "privacy": "Filen öppnas på den här enheten. Inget skickas förrän du laddar upp den till rummet",
     "openFile": "Öppna fil"
+  },
+  "photoSave": {
+    "saving": "Sparar foton och videor ({count})",
+    "done": "Sparade foton och videor: {count}",
+    "ready": "Redo att spara: {count}",
+    "save": "Spara",
+    "failed": "Kunde inte sparas: {count}. Ladda ner igen"
   }
 }

@@ -179,7 +179,11 @@
     "convertDone": "Convertito in PDF: {name}",
     "convertFail": "Impossibile convertire in PDF",
     "convertFailPhone": "La conversione in PDF non è terminata. Prova su un PC.",
-    "convertBusy": "Attendi la fine dell'altra conversione in PDF"
+    "convertBusy": "Attendi la fine dell'altra conversione in PDF",
+    "received": "Ricevuto",
+    "receivedByCount": "Ricevuto ×{count}",
+    "receivedDevices": "Dispositivi che l’hanno ricevuto: {count}",
+    "receivedMore": "+{count} altri"
   },
   "text": {
     "share": "Condividi testo",
@@ -218,7 +222,8 @@
     "collapse": "Crollo",
     "sentAt": "Inviato {time}",
     "keepLineIp": "Testo e file · eliminati 10 min dopo l'uscita di tutti i dispositivi",
-    "keepLinePrivate": "Testo e file conservati 1 giorno"
+    "keepLinePrivate": "Testo e file conservati 1 giorno",
+    "openLink": "Apri"
   },
   "notification": {
     "uploadComplete": "File {count} caricati!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "Caricamenti {count} annullati",
     "undo": "Disfare",
     "textsCleared": "Tutti i testi sono stati cancellati",
-    "textRemoved": "Testo rimosso"
+    "textRemoved": "Testo rimosso",
+    "sharePreparing": "Preparazione del file da condividere",
+    "shareReady": "Pronto per la condivisione",
+    "shareFailed": "Condivisione non riuscita. Riprova"
   },
   "clipboard": {
     "empty": "Gli appunti sono vuoti.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Questo formato non si può modificare qui. Scegli un file HWP, Word, Excel, PowerPoint, PDF, foto o video",
     "privacy": "Il file si apre su questo dispositivo. Non viene inviato nulla finché non lo carichi nella stanza",
     "openFile": "Apri file"
+  },
+  "photoSave": {
+    "saving": "Salvataggio di foto e video ({count})",
+    "done": "Foto e video salvati: {count}",
+    "ready": "Pronto per il salvataggio: {count}",
+    "save": "Salva",
+    "failed": "Non salvati: {count}. Scaricali di nuovo"
   }
 }

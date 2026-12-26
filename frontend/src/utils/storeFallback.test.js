@@ -5,7 +5,7 @@ vi.mock('../services/r2Service.js', () => ({
 }))
 vi.mock('./analytics.js', () => ({ trackEvent: vi.fn() }))
 
-import { fetchOriginal, fileFromStoreUrl } from './storeFallback.js'
+import { fetchOriginal } from './storeFallback.js'
 import { openFileInNewTab } from './openFile.js'
 import { useDownload } from '../composables/items/useDownload.js'
 import { useClipboard } from '../composables/items/useClipboard.js'
@@ -13,7 +13,7 @@ import { r2Service } from '../services/r2Service.js'
 import { trackEvent } from './analytics.js'
 
 const file = { name: 'a b.png', roomId: 'r1', url: 'https://store.example/r1/a%20b.png', size: 3 * 1048576 }
-const okRes = { ok: true, blob: () => Promise.resolve(new Blob(['x'], { type: 'image/png' })) }
+const okRes = { ok: true, blob: () => Promise.resolve(new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' })) }
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -51,10 +51,6 @@ describe('fetchOriginal', () => {
     expect(trackEvent).toHaveBeenCalledWith('store_fallback', { path: 'copy_image', size_mb: 3, reason: 'cors' })
   })
 
-  it('fileFromStoreUrl이 roomId/name을 복원한다', () => {
-    expect(fileFromStoreUrl(file.url)).toEqual({ url: file.url, roomId: 'r1', name: 'a b.png' })
-    expect(fileFromStoreUrl('https://other/x.png')).toEqual({ url: 'https://other/x.png' })
-  })
 })
 
 describe('복사 경로', () => {
@@ -76,10 +72,10 @@ describe('복사 경로', () => {
     expect(trackEvent).toHaveBeenCalledWith('store_fallback', expect.objectContaining({ path: 'copy_files', reason: 'presign_failed' }))
   })
 
-  it('copyImage: store URL에서 룸/파일명을 복원해 presigned 우선', async () => {
+  it('copyImage: presigned 우선', async () => {
     r2Service.getDownloadUrl.mockResolvedValue('https://pre.example/x')
     fetch.mockResolvedValue(okRes)
-    const r = await useClipboard().copyImage(file.url)
+    const r = await useClipboard().copyImage(file)
     expect(r.success).toBe(true)
     expect(r2Service.getDownloadUrl).toHaveBeenCalledWith('r1', 'a b.png')
     expect(fetch).toHaveBeenCalledWith('https://pre.example/x')
@@ -89,7 +85,7 @@ describe('복사 경로', () => {
   it('copyImage: 발급 실패 시 store 폴백 + 이벤트', async () => {
     r2Service.getDownloadUrl.mockRejectedValue(new Error('x'))
     fetch.mockResolvedValue(okRes)
-    await useClipboard().copyImage(file.url)
+    await useClipboard().copyImage(file)
     expect(fetch).toHaveBeenCalledWith(file.url)
     expect(trackEvent).toHaveBeenCalledWith('store_fallback', expect.objectContaining({ path: 'copy_image' }))
   })

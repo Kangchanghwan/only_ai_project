@@ -179,7 +179,11 @@
     "convertDone": "Convertit în PDF: {name}",
     "convertFail": "Nu s-a putut converti în PDF",
     "convertFailPhone": "Conversia în PDF nu s-a terminat. Încearcă pe un PC.",
-    "convertBusy": "Așteaptă să se termine cealaltă conversie în PDF"
+    "convertBusy": "Așteaptă să se termine cealaltă conversie în PDF",
+    "received": "Primit",
+    "receivedByCount": "Primit ×{count}",
+    "receivedDevices": "Dispozitive care l-au primit: {count}",
+    "receivedMore": "+{count} altele"
   },
   "text": {
     "share": "Partajează text",
@@ -218,7 +222,8 @@
     "collapse": "Restrânge",
     "sentAt": "Trimis {time}",
     "keepLineIp": "Text și fișiere · șterse la 10 min după plecarea tuturor dispozitivelor",
-    "keepLinePrivate": "Text și fișiere păstrate 1 zi"
+    "keepLinePrivate": "Text și fișiere păstrate 1 zi",
+    "openLink": "Deschide"
   },
   "notification": {
     "uploadComplete": "{count} fișier(e) încărcat(e)!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} încărcări anulate",
     "undo": "Anulează",
     "textsCleared": "Toate textele au fost șterse",
-    "textRemoved": "Textul a fost șters"
+    "textRemoved": "Textul a fost șters",
+    "sharePreparing": "Se pregătește fișierul pentru partajare",
+    "shareReady": "Gata de partajare",
+    "shareFailed": "Partajarea nu a reușit. Încearcă din nou"
   },
   "clipboard": {
     "empty": "Clipboard-ul este gol.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Acest format nu poate fi editat aici. Alege un fișier HWP, Word, Excel, PowerPoint, PDF, foto sau video",
     "privacy": "Fișierul se deschide pe acest dispozitiv. Nu se trimite nimic până nu îl încarci în cameră",
     "openFile": "Deschide fișierul"
+  },
+  "photoSave": {
+    "saving": "Se salvează fotografiile și videoclipurile ({count})",
+    "done": "Fotografii și videoclipuri salvate: {count}",
+    "ready": "Gata de salvare: {count}",
+    "save": "Salvează",
+    "failed": "Nesalvate: {count}. Descarcă din nou"
   }
 }

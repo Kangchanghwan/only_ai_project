@@ -1,4 +1,5 @@
-import { fetchOriginal, fileFromStoreUrl } from '../../utils/storeFallback.js'
+import { writeImageToClipboard } from '../../utils/clipboardImage.js'
+import { readRoomFile } from '../../services/roomFile.js'
 /**
  * @composable useClipboard
  * @description 클립보드 관련 기능을 제공하는 컴포저블.
@@ -29,24 +30,16 @@ export function useClipboard() {
   /**
    * 이미지를 클립보드에 복사합니다.
    *
-   * 이미지 URL을 fetch하여 Blob으로 변환한 후 클립보드에 씁니다.
-   * CORS 정책에 따라 일부 이미지는 복사되지 않을 수 있습니다.
+   * 브라우저가 PNG만 받으므로 JPG·WebP 등은 이 기기에서 PNG로 바꿔 넣습니다.
+   * 잠긴 파일(비공개 방)은 이 기기에서 풀어서 넣습니다.
    *
-   * @param {string} imageUrl - 복사할 이미지 URL
+   * @param {{name: string, url?: string, roomId?: string, locked?: boolean}} file - 복사할 이미지 파일
+   * @param {{lockState?: object}} [opts] 잠긴 파일을 풀 때 필요
    * @returns {Promise<{success: boolean, error?: Error}>} 복사 결과
    */
-  async function copyImage(imageUrl) {
+  async function copyImage(file, { lockState = null } = {}) {
     try {
-      console.log('이미지 복사 시작:', imageUrl)
-
-      const response = await fetchOriginal(fileFromStoreUrl(imageUrl), 'copy_image')
-      const blob = await response.blob()
-
-      await navigator.clipboard.write([
-        new ClipboardItem({ [blob.type]: blob })
-      ])
-
-      console.log('이미지 복사 성공')
+      await writeImageToClipboard(() => readRoomFile(file, { lockState, reason: 'copy_image' }))
       return { success: true }
     } catch (err) {
       console.error('이미지 복사 실패:', err)

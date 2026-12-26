@@ -9,6 +9,9 @@ import { roomHashOf } from '../../utils/contentFingerprint'
 import { openFileInNewTab } from '../../utils/openFile'
 import { createUploadProgress } from '../../utils/uploadProgress'
 import { t } from '../../i18n/translate'
+import { onUnmounted } from 'vue'
+import { useReceived } from '../items/useReceived'
+import { keepScreenOnWhileUploading } from '../../services/wakeLock'
 
 /** 카드 없이 진행률만 넘기는 진행 어댑터 (실패 안내는 호출한 쪽이 한다) */
 function sinkProgress(sink) {
@@ -21,6 +24,9 @@ function sinkProgress(sink) {
 }
 
 export function useUploadFlow(ctx) {
+  const received = useReceived()
+  onUnmounted(keepScreenOnWhileUploading(ctx.notification.uploads))
+
   // ========================================
   // 파일 및 클립보드 핸들러
   // ========================================
@@ -149,6 +155,7 @@ export function useUploadFlow(ctx) {
       onCancel: (file, info) => progress.cancelled(file, info),
       onProgress: (file, percent, extra) => progress.progress(file, percent, extra),
       onComplete: (file, result) => {
+        received.clear(targetRoomId, result.fileName)
         try { uploadedForMeta.push({ name: file?.name, size: file?.size }) } catch { /* 측정 전용 */ }
         if (folderMode) {
           const f = extra.folder(file)
@@ -258,13 +265,15 @@ export function useUploadFlow(ctx) {
     }
   }
 
-  async function handleCopyImage(imageUrl) {
-    ctx.notification.showInfo(t('notification.copying'))
-    const result = await ctx.clipboard.copyImage(imageUrl)
+  async function handleCopyImage(file) {
+    ctx.notification.showInfo(t('notification.copying'), 60000)
+    const result = await ctx.clipboard.copyImage(file, { lockState: ctx.lockState })
     if (result.success) {
       ctx.notification.showSuccess(t('file.copied'))
+    } else if (file.locked) {
+      // 잠긴 파일은 새 탭으로 열 주소가 없다
+      ctx.notification.showError(t('file.copyFailed'))
     } else {
-      const file = ctx.fileManager.files.value.find(f => f.url === imageUrl) || { name: '', url: imageUrl }
       await openFileInNewTab(file)
       ctx.notification.showInfo(t('notification.openedNewTab'))
     }

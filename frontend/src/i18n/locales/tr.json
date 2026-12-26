@@ -179,7 +179,11 @@
     "convertDone": "PDF'ye dönüştürüldü: {name}",
     "convertFail": "PDF'ye dönüştürülemedi",
     "convertFailPhone": "PDF dönüştürme tamamlanmadı. Bilgisayarda deneyin.",
-    "convertBusy": "Diğer PDF dönüştürme bitene kadar bekleyin"
+    "convertBusy": "Diğer PDF dönüştürme bitene kadar bekleyin",
+    "received": "Alındı",
+    "receivedByCount": "Alındı ×{count}",
+    "receivedDevices": "Alan cihazlar: {count}",
+    "receivedMore": "+{count} cihaz daha"
   },
   "text": {
     "share": "Metin Paylaş",
@@ -218,7 +222,8 @@
     "collapse": "Daralt",
     "sentAt": "{time} gönderildi",
     "keepLineIp": "Metin ve dosyalar · tüm cihazlar çıktıktan 10 dk sonra silinir",
-    "keepLinePrivate": "Metin ve dosyalar 1 gün saklanır"
+    "keepLinePrivate": "Metin ve dosyalar 1 gün saklanır",
+    "openLink": "Aç"
   },
   "notification": {
     "uploadComplete": "{count} dosya yüklendi!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} yükleme iptal edildi",
     "undo": "Geri al",
     "textsCleared": "Tüm metinler silindi",
-    "textRemoved": "Metin silindi"
+    "textRemoved": "Metin silindi",
+    "sharePreparing": "Paylaşılacak dosya hazırlanıyor",
+    "shareReady": "Paylaşıma hazır",
+    "shareFailed": "Paylaşılamadı. Lütfen tekrar deneyin"
   },
   "clipboard": {
     "empty": "Pano boş.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Bu biçim burada düzenlenemez. HWP, Word, Excel, PowerPoint, PDF, fotoğraf veya video dosyası seç",
     "privacy": "Dosya bu cihazda açılır. Odaya yükleyene kadar hiçbir şey gönderilmez",
     "openFile": "Dosya aç"
+  },
+  "photoSave": {
+    "saving": "Fotoğraf ve videolar kaydediliyor ({count})",
+    "done": "Kaydedilen fotoğraf ve video: {count}",
+    "ready": "Kaydetmeye hazır: {count}",
+    "save": "Kaydet",
+    "failed": "Kaydedilemedi: {count}. Lütfen tekrar indirin"
   }
 }

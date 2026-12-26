@@ -179,7 +179,11 @@
     "convertDone": "Diubah ke PDF: {name}",
     "convertFail": "Gagal mengubah ke PDF",
     "convertFailPhone": "Konversi PDF belum selesai. Coba di PC.",
-    "convertBusy": "Tunggu konversi PDF lain selesai"
+    "convertBusy": "Tunggu konversi PDF lain selesai",
+    "received": "Diterima",
+    "receivedByCount": "Diterima ×{count}",
+    "receivedDevices": "Perangkat yang menerima: {count}",
+    "receivedMore": "+{count} lainnya"
   },
   "text": {
     "share": "Bagikan Teks",
@@ -218,7 +222,8 @@
     "collapse": "Tutup",
     "sentAt": "Dikirim {time}",
     "keepLineIp": "Teks dan file · dihapus 10 mnt setelah semua perangkat keluar",
-    "keepLinePrivate": "Teks dan file disimpan 1 hari"
+    "keepLinePrivate": "Teks dan file disimpan 1 hari",
+    "openLink": "Buka"
   },
   "notification": {
     "uploadComplete": "{count} file diunggah!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} unggahan dibatalkan",
     "undo": "Urungkan",
     "textsCleared": "Semua teks telah dihapus",
-    "textRemoved": "Teks telah dihapus"
+    "textRemoved": "Teks telah dihapus",
+    "sharePreparing": "Menyiapkan file untuk dibagikan",
+    "shareReady": "Siap dibagikan",
+    "shareFailed": "Gagal membagikan. Coba lagi"
   },
   "clipboard": {
     "empty": "Clipboard kosong.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Format ini tidak bisa diedit di sini. Pilih file HWP, Word, Excel, PowerPoint, PDF, foto, atau video",
     "privacy": "File dibuka di perangkat ini. Tidak ada yang dikirim sampai Anda mengunggahnya ke ruang",
     "openFile": "Buka file"
+  },
+  "photoSave": {
+    "saving": "Menyimpan foto dan video ({count})",
+    "done": "Foto dan video tersimpan: {count}",
+    "ready": "Siap disimpan: {count}",
+    "save": "Simpan",
+    "failed": "Gagal disimpan: {count}. Unduh lagi"
   }
 }

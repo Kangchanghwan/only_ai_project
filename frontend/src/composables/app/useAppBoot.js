@@ -91,6 +91,7 @@ export function useAppBoot(ctx) {
     document.removeEventListener('visibilitychange', ctx.onNowVisibility)
     navigator.serviceWorker?.removeEventListener('message', ctx.onServiceWorkerMessage)
     if (ctx.cleanupUserLeft) ctx.cleanupUserLeft()
+    if (ctx.cleanupFileReceived) ctx.cleanupFileReceived()
     if (ctx.cleanupOnMessage) ctx.cleanupOnMessage()
     document.removeEventListener('paste', ctx.handlePaste)
     window.removeEventListener('cs-send-link', ctx.onSendLinkEvent)

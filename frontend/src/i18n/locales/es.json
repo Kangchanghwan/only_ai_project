@@ -179,7 +179,11 @@
     "convertDone": "Convertido a PDF: {name}",
     "convertFail": "No se pudo convertir a PDF",
     "convertFailPhone": "La conversión a PDF no terminó. Inténtalo en un PC.",
-    "convertBusy": "Espera a que termine la otra conversión a PDF"
+    "convertBusy": "Espera a que termine la otra conversión a PDF",
+    "received": "Recibido",
+    "receivedByCount": "Recibido ×{count}",
+    "receivedDevices": "Dispositivos que lo recibieron: {count}",
+    "receivedMore": "+{count} más"
   },
   "text": {
     "share": "Compartir Texto",
@@ -218,7 +222,8 @@
     "collapse": "Contraer",
     "sentAt": "Enviado {time}",
     "keepLineIp": "Texto y archivos · se borran 10 min tras salir todos los dispositivos",
-    "keepLinePrivate": "Texto y archivos guardados 1 día"
+    "keepLinePrivate": "Texto y archivos guardados 1 día",
+    "openLink": "Abrir"
   },
   "notification": {
     "uploadComplete": "¡{count} archivo(s) subido(s)!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} subidas canceladas",
     "undo": "Deshacer",
     "textsCleared": "Se borraron todos los textos",
-    "textRemoved": "Se borró el texto"
+    "textRemoved": "Se borró el texto",
+    "sharePreparing": "Preparando el archivo para compartir",
+    "shareReady": "Listo para compartir",
+    "shareFailed": "No se pudo compartir. Inténtelo de nuevo"
   },
   "clipboard": {
     "empty": "El portapapeles está vacío.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Este formato no se puede editar aquí. Elige un archivo HWP, Word, Excel, PowerPoint, PDF, foto o vídeo",
     "privacy": "El archivo se abre en este dispositivo. No se envía nada hasta que lo subas a la sala",
     "openFile": "Abrir archivo"
+  },
+  "photoSave": {
+    "saving": "Guardando fotos y videos ({count})",
+    "done": "Fotos y videos guardados: {count}",
+    "ready": "Listo para guardar: {count}",
+    "save": "Guardar",
+    "failed": "No se guardaron: {count}. Vuelva a recibirlos"
   }
 }

@@ -44,6 +44,8 @@ const PAIR_EVENTS = ['pair:incoming', 'pair:accepted', 'pair:signal', 'pair:ende
   'code:incoming', 'code:signal', 'code:request', 'code:end', 'connect',
   // 방 이름 바뀜 알림(암호문)
   'room-name',
+  // 내가 보낸 파일을 다른 기기가 받음
+  'file-received',
   // 그룹 방 특정 기기 초대 (다른 네트워크 기기 목록에서 "이 방에 초대")
   'group:invite-request', 'group:invite-accepted', 'group:invite-ended', 'group:invite-payload']
 
@@ -788,6 +790,17 @@ class SocketService {
       setTimeout(() => { if (this.socket?.connected) this._flushPendingNotices() }, 1500)
     })
     return 'sent'
+  }
+
+  /** 받기를 시작한 파일을 서버에 알린다. 서버는 그 파일을 보낸 기기에만 전하고 저장하지 않는다. 못 보내면 버린다 */
+  notifyReceived(files) {
+    if (!this.socket?.connected) return
+    const byRoom = new Map()
+    for (const f of files || []) {
+      if (!f?.roomId || !f.name || f.roomId === this.globalRoomId.value) continue
+      byRoom.set(f.roomId, [...(byRoom.get(f.roomId) || []), f.name])
+    }
+    for (const [roomId, fileNames] of byRoom) this.socket.emit('file-received', { roomId, fileNames: fileNames.slice(0, 200) })
   }
 
   _queueNotice(message, target) {

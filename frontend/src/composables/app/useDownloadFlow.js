@@ -11,6 +11,8 @@ import { parseEditStart } from '../../utils/editStart'
 import { reportError } from '../../utils/userErrors.js'
 import { t, currentLocale } from '../../i18n/translate'
 import { isPhone } from '../../utils/isPhone'
+import { canSavePhotos, savePhotos } from '../../services/photoSaver'
+import { socketService } from '../../services/socketService'
 import { convertKindOf, pdfNameFor } from '../../utils/convertPdf'
 
 export function useDownloadFlow(ctx) {
@@ -159,6 +161,7 @@ export function useDownloadFlow(ctx) {
       trackEvent('file_download', withVia({ file_count: 1 }, [file]))
       ctx.notification.showSuccess(t('file.downloadComplete'))
       ctx.nextTime.markSuccess('download', ctx.scopeForRoom(file.roomId))
+      socketService.notifyReceived([file])
     } else {
       reportError('download', result.error)
       ctx.notification.failUpload(downloadId, t('errors.downloadUser'))
@@ -190,7 +193,13 @@ export function useDownloadFlow(ctx) {
         return { success: false, error }
       }
     },
-    onSuccess: (count, method) => {
+    // 휴대폰에서 사진·영상만 골랐으면 ZIP 대신 한 장씩 저장한다
+    savePhotos: {
+      can: (files) => canSavePhotos(files),
+      run: (files, onSaved) => savePhotos(files, { lockState: ctx.lockState, notification: ctx.notification, onSaved })
+    },
+    onSuccess: (count, method, files) => {
+      socketService.notifyReceived(files)
       // GA4 주요 이벤트: ZIP은 다 받은 파일 수, 하나씩 받기는 브라우저에 넘긴 파일 수
       trackEvent('file_download', withVia({ file_count: count, method }, multiFiles))
       ctx.nextTime.markSuccess('download', ctx.shareScope.scope.value)

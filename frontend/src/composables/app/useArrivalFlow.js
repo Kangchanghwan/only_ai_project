@@ -6,7 +6,9 @@ import { isGroupRoomId } from '../../utils/groupRoom'
 import { applyFileMessage } from '../../utils/applyFileMessage'
 import { hasEncFolder, resolveFolderMessage } from '../../utils/privateFolder'
 import { trackEvent } from '../../utils/analytics'
-import { attachSocketBridge, subscribeUserLeft } from '../../services/socketBridge'
+import { useReceived } from '../items/useReceived'
+import { socketService } from '../../services/socketService'
+import { attachSocketBridge, subscribeUserLeft, subscribeFileReceived } from '../../services/socketBridge'
 import { usePush } from '../ui/usePush'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
@@ -135,6 +137,10 @@ export function useArrivalFlow(ctx) {
         ctx.notification.showInfo(t('inRoom.textsCleared', { where: roomWhere(message.roomId) }))
       }
     }
+
+    // 내가 보낸 파일을 누가 받았는지: 이 화면에만 두고 알림은 띄우지 않는다
+    ctx.cleanupFileReceived?.()
+    ctx.cleanupFileReceived = subscribeFileReceived(socketService, (p) => { if (ctx.isMyRoom(p?.roomId)) useReceived().add(p) })
 
     // 인원수만 갱신한다. 예전 "현재 N명이 룸에 있습니다" 토스트는 어느 방인지 알 수 없고, 전체 공유에서는
     // 모르는 사람이 나갈 때마다 떠서 없앴다. 나감은 방 이름을 붙인 presence 토스트가 알린다

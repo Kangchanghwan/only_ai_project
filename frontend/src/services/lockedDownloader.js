@@ -13,6 +13,7 @@ import {
 } from '../utils/lockCrypto.js'
 import { buildLockedLink } from '../utils/lockedLink.js'
 import { decryptToWriter } from './lockedStream.js'
+import { withScreenOn } from './wakeLock.js'
 import { looksBlocked, markR2DirectBlocked } from '../utils/r2Reachability.js'
 
 export { decryptToWriter }
@@ -250,7 +251,7 @@ export async function openLockedFile({ roomId, id, password, lockState, onName, 
   onName?.(name)
 
   if (download) {
-    await downloadLocked({
+    await withScreenOn(() => downloadLocked({
       url: res.url,
       fallbackUrl: res.fallbackUrl || null,
       size: res.size,
@@ -259,7 +260,7 @@ export async function openLockedFile({ roomId, id, password, lockState, onName, 
       np: fromB64u(res.np),
       name,
       onProgress
-    })
+    }))
   }
   return { name }
 }

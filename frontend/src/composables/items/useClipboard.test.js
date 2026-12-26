@@ -32,13 +32,13 @@ describe('useClipboard', () => {
 
   describe('이미지 복사', () => {
     it('이미지를 클립보드에 복사할 수 있어야 한다', async () => {
-      const mockBlob = new Blob(['test'], { type: 'image/png' })
+      const mockBlob = new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], { type: 'image/png' })
 
       global.fetch.mockResolvedValue({
         blob: () => Promise.resolve(mockBlob)
       })
 
-      await clipboard.copyImage('https://example.com/image.png')
+      await clipboard.copyImage({ name: 'image.png', url: 'https://example.com/image.png' })
 
       expect(fetch).toHaveBeenCalledWith('https://example.com/image.png')
       expect(navigator.clipboard.write).toHaveBeenCalled()
@@ -47,7 +47,7 @@ describe('useClipboard', () => {
     it('이미지 복사 실패시 에러를 처리해야 한다', async () => {
       global.fetch.mockRejectedValue(new Error('Network error'))
 
-      const result = await clipboard.copyImage('https://example.com/image.png')
+      const result = await clipboard.copyImage({ name: 'image.png', url: 'https://example.com/image.png' })
 
       expect(result.success).toBe(false)
       expect(result.error).toBeDefined()

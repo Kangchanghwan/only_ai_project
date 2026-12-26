@@ -179,7 +179,11 @@
     "convertDone": "In PDF umgewandelt: {name}",
     "convertFail": "Umwandlung in PDF fehlgeschlagen",
     "convertFailPhone": "Die PDF-Umwandlung wurde nicht fertig. Versuche es am PC.",
-    "convertBusy": "Warte, bis die andere PDF-Umwandlung fertig ist"
+    "convertBusy": "Warte, bis die andere PDF-Umwandlung fertig ist",
+    "received": "Empfangen",
+    "receivedByCount": "Empfangen ×{count}",
+    "receivedDevices": "Geräte, die es empfangen haben: {count}",
+    "receivedMore": "+{count} weitere"
   },
   "text": {
     "share": "Text teilen",
@@ -218,7 +222,8 @@
     "collapse": "Zuklappen",
     "sentAt": "Gesendet {time}",
     "keepLineIp": "Text und Dateien · 10 Min. nach Verlassen aller Geräte gelöscht",
-    "keepLinePrivate": "Text und Dateien 1 Tag gespeichert"
+    "keepLinePrivate": "Text und Dateien 1 Tag gespeichert",
+    "openLink": "Öffnen"
   },
   "notification": {
     "uploadComplete": "{count} Datei(en) hochgeladen!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count} Uploads abgebrochen",
     "undo": "Rückgängig",
     "textsCleared": "Alle Texte gelöscht",
-    "textRemoved": "Text gelöscht"
+    "textRemoved": "Text gelöscht",
+    "sharePreparing": "Datei wird zum Teilen vorbereitet",
+    "shareReady": "Bereit zum Teilen",
+    "shareFailed": "Teilen fehlgeschlagen. Bitte erneut versuchen"
   },
   "clipboard": {
     "empty": "Zwischenablage ist leer.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Dieses Format kann hier nicht bearbeitet werden. Wähle eine HWP-, Word-, Excel-, PowerPoint-, PDF-, Foto- oder Videodatei",
     "privacy": "Die Datei wird auf diesem Gerät geöffnet. Gesendet wird erst, wenn du sie in den Raum hochlädst",
     "openFile": "Datei öffnen"
+  },
+  "photoSave": {
+    "saving": "Fotos und Videos werden gespeichert ({count})",
+    "done": "Fotos und Videos gespeichert: {count}",
+    "ready": "Bereit zum Speichern: {count}",
+    "save": "Speichern",
+    "failed": "Nicht gespeichert: {count}. Bitte erneut empfangen"
   }
 }

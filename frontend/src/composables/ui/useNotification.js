@@ -18,6 +18,12 @@ export function useNotification() {
      */
     notification: readonly(notificationService.notification),
 
+    /** 버튼이 달린 알림 (읽기 전용). 띄우기·버튼 실행 */
+    action: readonly(notificationService.action),
+    showAction: notificationService.showAction.bind(notificationService),
+    clearAction: notificationService.clearAction.bind(notificationService),
+    runAction: notificationService.runAction.bind(notificationService),
+
     /**
      * @property {import('vue').Readonly<Map>} uploads
      * 현재 업로드 진행 상태 (읽기 전용).

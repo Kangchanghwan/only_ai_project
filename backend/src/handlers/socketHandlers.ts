@@ -17,6 +17,7 @@ import { TextQueue, QueuedText, getTextQueue, toPublicText, isIpTextRoom } from 
 import { getPushNotifier } from '../services/pushNotifier';
 import { isValidPid } from '../services/pushStore';
 import { setupCodeHandlers } from './codeHandlers';
+import { setupReceivedHandler } from './receivedHandler';
 import { buildSnapshot, bumpRev, dropRev, getRosterFullMax, parseFindQuery, findDevice, allowFind } from '../utils/roster';
 import logger from '../utils/logger';
 
@@ -789,6 +790,7 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
         setupGroupInviteHandlers(socket, io, roomManager, groupInvites);
         setupCodeHandlers(socket, io, roomManager, (joiner, roomId) => admitToGroupRoom(joiner, io, roomManager, roomId));
         setupRosterHandlers(socket, roomManager);
+        setupReceivedHandler(socket, io, roomManager);
 
         socket.on('publish', (msg: any, target: PublishTarget, ack?: (error: Error | null, response?: PublishResponse) => void) =>
             handlePublish(socket, io, roomManager, textQueue, msg, target, ack)

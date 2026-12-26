@@ -179,7 +179,11 @@
     "convertDone": "PDFに変換しました: {name}",
     "convertFail": "PDFに変換できませんでした",
     "convertFailPhone": "PDF変換が完了しませんでした。PCで試してください。",
-    "convertBusy": "別のPDF変換が終わるまでお待ちください"
+    "convertBusy": "別のPDF変換が終わるまでお待ちください",
+    "received": "受信済み",
+    "receivedByCount": "{count}台が受信",
+    "receivedDevices": "受け取った端末 {count}台",
+    "receivedMore": "ほか{count}台"
   },
   "text": {
     "share": "テキストを共有",
@@ -218,7 +222,8 @@
     "collapse": "閉じる",
     "sentAt": "{time}に送信",
     "keepLineIp": "テキストとファイル · すべての端末が退出して10分後に削除",
-    "keepLinePrivate": "テキストとファイルは1日保管"
+    "keepLinePrivate": "テキストとファイルは1日保管",
+    "openLink": "開く"
   },
   "notification": {
     "uploadComplete": "{count} 個のファイルをアップロードしました！",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "{count}件のアップロードをキャンセルしました",
     "undo": "元に戻す",
     "textsCleared": "テキストをすべて削除しました",
-    "textRemoved": "テキストを削除しました"
+    "textRemoved": "テキストを削除しました",
+    "sharePreparing": "共有するファイルを準備しています",
+    "shareReady": "共有の準備ができました",
+    "shareFailed": "共有できませんでした。もう一度お試しください"
   },
   "clipboard": {
     "empty": "クリップボードが空です。",
@@ -1066,5 +1074,12 @@
     "unsupported": "この形式はここでは編集できません。HWP・Word・Excel・PowerPoint・PDF・写真・動画を選んでください",
     "privacy": "ファイルはこの端末で開きます。ルームにアップロードするまで送信されません",
     "openFile": "ファイルを開く"
+  },
+  "photoSave": {
+    "saving": "写真・動画{count}件を保存中",
+    "done": "写真・動画{count}件を保存しました",
+    "ready": "写真・動画{count}件を保存する準備ができました",
+    "save": "保存する",
+    "failed": "{count}件を保存できませんでした。もう一度受け取ってください"
   }
 }

@@ -50,7 +50,7 @@ export function formatFileSize(bytes) {
  * @param {string} fileName - 파일명
  * @returns {string} 소문자 확장자 (점 제외)
  */
-function getFileExtension(fileName) {
+export function getFileExtension(fileName) {
   if (!fileName || typeof fileName !== 'string') {
     return ''
   }

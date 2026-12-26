@@ -179,7 +179,11 @@
     "convertDone": "Đã chuyển sang PDF: {name}",
     "convertFail": "Không thể chuyển sang PDF",
     "convertFailPhone": "Chuyển PDF chưa hoàn tất. Hãy thử trên máy tính.",
-    "convertBusy": "Hãy đợi lần chuyển PDF khác xong"
+    "convertBusy": "Hãy đợi lần chuyển PDF khác xong",
+    "received": "Đã nhận",
+    "receivedByCount": "Đã nhận ×{count}",
+    "receivedDevices": "Thiết bị đã nhận: {count}",
+    "receivedMore": "+{count} thiết bị khác"
   },
   "text": {
     "share": "Chia sẻ văn bản",
@@ -218,7 +222,8 @@
     "collapse": "Thu gọn",
     "sentAt": "Đã gửi {time}",
     "keepLineIp": "Văn bản và tệp · xóa sau 10 phút kể từ khi mọi thiết bị rời đi",
-    "keepLinePrivate": "Văn bản và tệp lưu 1 ngày"
+    "keepLinePrivate": "Văn bản và tệp lưu 1 ngày",
+    "openLink": "Mở"
   },
   "notification": {
     "uploadComplete": "Đã tải lên {count} tệp!",
@@ -252,7 +257,10 @@
     "uploadsCancelled": "Đã hủy {count} lượt tải lên",
     "undo": "Hoàn tác",
     "textsCleared": "Đã xóa tất cả văn bản",
-    "textRemoved": "Đã xóa văn bản"
+    "textRemoved": "Đã xóa văn bản",
+    "sharePreparing": "Đang chuẩn bị tệp để chia sẻ",
+    "shareReady": "Sẵn sàng chia sẻ",
+    "shareFailed": "Không chia sẻ được. Hãy thử lại"
   },
   "clipboard": {
     "empty": "Clipboard trống.",
@@ -1066,5 +1074,12 @@
     "unsupported": "Không thể sửa định dạng này tại đây. Hãy chọn tệp HWP, Word, Excel, PowerPoint, PDF, ảnh hoặc video",
     "privacy": "Tệp mở trên thiết bị này. Không có gì được gửi cho đến khi bạn tải lên phòng",
     "openFile": "Mở tệp"
+  },
+  "photoSave": {
+    "saving": "Đang lưu ảnh và video ({count})",
+    "done": "Đã lưu ảnh và video: {count}",
+    "ready": "Sẵn sàng lưu: {count}",
+    "save": "Lưu",
+    "failed": "Không lưu được: {count}. Hãy tải lại"
   }
 }
