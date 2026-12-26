@@ -46,3 +46,4 @@ intent 0066·0067과 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 
 - "internet clipboard", "virtual clipboard" 같은 변형어를 새 페이지가 실제로 받는지는 색인 뒤에야 안다.
 
 ## Result
+- 2026-12-26: 배포 e9cc8d1(auto/20261226-en-text-guides 자동 머지), 라이브 200. 메인 검수에서 확인 안 된 문장 3개 뺌(잠금 비밀번호 횟수 초과 뒤 결과, 1:1 방 여는 'Connect' 버튼, 'Leave room' 동작). 라이브 판정은 별도 하위 에이전트: canonical·noindex·내부 링크 19개·금지어·허브·sitemap·들어오는 링크 모두 pass. GSC 색인 요청 2건(둘 다 '등록되지 않음' 상태에서 요청). 참고: 라이브 확인 중 Everyone 공간에 비밀번호로 잠근 더미 텍스트 1개를 보냈다가 삭제했다. 색인 확인 01-02 URL 검사(재요청 금지).
