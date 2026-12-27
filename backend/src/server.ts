@@ -35,6 +35,7 @@ import { recordContentHash, getContentHash, deleteContentHash, deleteContentHash
 import { recordUploader, getUploader, deleteUploader, deleteUploadersForRoom, toSender, Sender } from './utils/uploaderStore';
 import { quotaKeyFromRequest, reserveDailyQuota, releaseDailyQuota, dailyQuotaFailureBody } from './utils/dailyQuota';
 import { maskKey, maskRoomId } from './utils/logRedact';
+import { createShutdown } from './utils/shutdown';
 
 // === Multer 설정 (직접 업로드용) ===
 
@@ -662,38 +663,16 @@ if (process.env.NODE_ENV !== 'test') {
 
 // === Graceful Shutdown ===
 
-const gracefulShutdown = (signal: string) => {
-    logger.info(`${signal} 시그널 수신: 서버 종료 시작`);
-
-    // 모든 룸 삭제 타이머 취소
-    roomManager.cancelAllTimers();
-
-    // Socket.IO 연결 종료
-    io.close(() => {
-        logger.info('Socket.IO 연결 종료 완료');
-    });
-
-    // HTTP 서버 종료
-    httpServer.close(() => {
-        logger.info('HTTP 서버 종료 완료');
-        process.exit(0);
-    });
-
-    // 10초 후 강제 종료
-    setTimeout(() => {
-        logger.error('타임아웃으로 강제 종료');
-        process.exit(1);
-    }, 10000);
-};
+const shutdown = createShutdown({ httpServer, io, onStart: () => roomManager.cancelAllTimers() });
 
 // 시그널 핸들러
-process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
-process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 // 예외 처리
 process.on('uncaughtException', (error) => {
     logger.error('Uncaught Exception:', error);
-    gracefulShutdown('UNCAUGHT_EXCEPTION');
+    shutdown('UNCAUGHT_EXCEPTION', 1);
 });
 
 process.on('unhandledRejection', (reason, promise) => {
