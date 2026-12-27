@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises } from '@vue/test-utils'
 import { ref, nextTick, defineComponent, h } from 'vue'
 import { readFileSync, readdirSync } from 'node:fs'
 import i18n from '../i18n/index.js'
@@ -154,6 +154,8 @@ describe('QA 11: 방 탭 밖에서 방이 바뀌면 공유 탭', () => {
     expect(w.get('[data-testid="tab-rooms"]').isVisible()).toBe(true)
     await w.setProps({ scope: 'prv:' + 'prv-g-' + 'ef56'.repeat(6) })
     expect(w.get('[data-testid="tab-share"]').isVisible()).toBe(true)
+    // 지연 로딩한 방 탭 불러오기가 끝난 뒤 정리한다 (끝나기 전에 파일이 끝나면 처리 안 된 오류)
+    await flushPromises(); await vi.dynamicImportSettled()
     w.unmount()
   })
 })

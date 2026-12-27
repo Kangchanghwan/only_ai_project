@@ -1,7 +1,7 @@
 import { useRoomViewStore } from '../stores/roomView'
 // 구조 정리 전 기준선: 하단 배지. 세는 규칙(내 전송 제외)은 App.vue 메시지 처리에 있어 소스 규칙으로 함께 고정한다.
-import { describe, it, expect, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import i18n from '../i18n/index.js'
@@ -40,6 +40,8 @@ describe('기준선: 하단 배지', () => {
     await w.get('[data-testid="nav-share"]').trigger('click')
     await w.vm.$nextTick()
     expect(store.countFor('r1')).toBe(0)
+    // 방·설정 탭은 지연 로딩이다. 불러오기가 끝나기 전에 파일이 끝나면 워커가 닫히며 처리 안 된 오류가 난다(CI 간헐 실패)
+    await flushPromises(); await vi.dynamicImportSettled()
     w.unmount()
   })
   it('BottomNav: 99+ 상한, 접근성 라벨에 개수', () => {
