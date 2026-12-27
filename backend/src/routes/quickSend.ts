@@ -21,6 +21,7 @@ import { createReadStream, promises as fsp } from 'fs';
 import { tmpdir } from 'os';
 import { randomBytes } from 'crypto';
 import { extractClientIp, deriveIpRoomId } from '../utils/clientIp';
+import { isAllowedOrigin } from '../utils/allowedOrigin';
 import { checkFileSize, checkRoomSize } from '../utils/uploadLimits';
 import { reservedBytesForRoom } from '../utils/multipartStore';
 import { quotaKeyFromRequest, reserveDailyQuota, releaseDailyQuota } from '../utils/dailyQuota';
@@ -80,6 +81,7 @@ const MESSAGES = {
         quota: '오늘 보낼 수 있는 용량을 다 썼어요.',
         roomFull: '이 네트워크의 보관함이 가득 찼어요. clipboardapp.org에서 오래된 파일을 지워 주세요.',
         noIp: '네트워크를 확인하지 못했어요. 와이파이에 연결돼 있는지 확인해 주세요.',
+        badOrigin: '허용되지 않은 사이트에서 보낸 요청이에요.',
         failed: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     },
     en: {
@@ -96,6 +98,7 @@ const MESSAGES = {
         quota: "You've used today's upload allowance.",
         roomFull: 'Storage for this network is full. Delete old files on clipboardapp.org.',
         noIp: "Couldn't detect your network. Check that you're on Wi-Fi.",
+        badOrigin: 'This request came from a site that is not allowed.',
         failed: "Couldn't send. Please try again in a moment.",
     },
 };
@@ -147,6 +150,11 @@ export const registerQuickSendRoutes = (app: Express, deps: QuickSendDeps): void
         const M = MESSAGES[lang];
         // 본문을 읽지 않고 거절하므로 연결을 닫아 남은 본문이 다음 요청으로 오해되지 않게 한다
         res.setHeader('Connection', 'close');
+        // 외부 사이트가 방문자의 브라우저로 그 네트워크 방에 파일을 넣지 못하게 한다 (단축어는 Origin 이 없다)
+        if (!isAllowedOrigin(req.headers.origin)) {
+            res.status(403).json({ ok: false, code: 'BAD_ORIGIN', message: M.badOrigin });
+            return;
+        }
         const ip = extractClientIp({ headers: req.headers, address: req.socket.remoteAddress });
         if (!ip) {
             res.status(400).json({ ok: false, code: 'NO_IP', message: M.noIp });
