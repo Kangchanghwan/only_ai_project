@@ -121,9 +121,14 @@ export class RoomManager {
         // 같은 네트워크 방은 파일과 함께 보관 텍스트도 지운다 (1:1 방은 1일 보관, 전체 공유는 10분 만료)
         if (isIpTextRoom(roomId)) getTextQueue().clearRoom(roomId);
 
-        deleteUploadersForRoom(roomId);
-        deleteContentHashesForRoom(roomId);
-        clearRoomFolders(roomId);
+        // 파일을 지운 방만 그 파일의 업로더·지문·폴더 기록을 함께 지운다.
+        // 비공개 방(1:1·그룹)은 파일이 남으므로 기록도 남긴다: 지우면 다시 들어온 기기에서 '나'·보낸 사람 표시와
+        // 폴더 묶음이 사라진다. 이 기록들은 24시간 TTL과 파일 삭제 때 따로 지워진다.
+        if (!isPrivateRoomId(roomId)) {
+            deleteUploadersForRoom(roomId);
+            deleteContentHashesForRoom(roomId);
+            clearRoomFolders(roomId);
+        }
         delete this.rooms[roomId];
     }
 
