@@ -12,6 +12,7 @@ import requestLogger from './middleware/requestLogger';
 import { createApiRateLimiter } from './middleware/apiRateLimit';
 import { getCachedFileList, setCachedFileList, invalidateFileList } from './utils/listCache';
 import errorHandler from './middleware/errorHandler';
+import { securityMonitor } from './services/securityAlert';
 import { getR2Service } from './services/r2Service';
 import { decodeUploadName } from './utils/uploadName';
 import { checkFileSize, checkRoomSize, SizeCheckFailure } from './utils/uploadLimits';
@@ -90,6 +91,9 @@ app.use('/api', (_req, res, next) => {
 
 // 공통 IP별 요청 제한 (넉넉한 토큰 버킷)
 app.use('/api', createApiRateLimiter().middleware);
+
+// 공격 의심 요청 감지 (운영자 폰 알림). 응답이 끝난 뒤 세기만 한다
+app.use('/api', securityMonitor());
 
 // 요청 로깅 미들웨어
 app.use(requestLogger);

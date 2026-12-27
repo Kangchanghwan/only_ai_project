@@ -26,6 +26,7 @@ export const requireRoomToken = (getRoomId: (req: Request) => unknown): RequestH
         }
         if (typeof roomId !== 'string') {
             logger.warn(`[RoomAuth] roomId 형식 오류 → 400 ${req.method} ${req.route?.path ?? maskUrl(req.path)}`);
+            res.locals.security = 'room_id_format';
             res.status(400).json({ error: 'roomId 형식이 올바르지 않습니다', code: 'INVALID_ROOM_ID' });
             return;
         }
@@ -43,6 +44,7 @@ export const requireRoomToken = (getRoomId: (req: Request) => unknown): RequestH
         }
 
         logger.warn(`[RoomAuth] 토큰 ${result} → 401 ${req.method} ${req.route?.path ?? maskUrl(req.path)}`);
+        if (result === 'expired') res.locals.security = 'skip'; // 오래 열어 둔 탭에서 정상적으로 난다
         res.status(401).json({
             error: '룸 인증이 필요합니다',
             code: result === 'expired' ? 'ROOM_TOKEN_EXPIRED' : 'ROOM_TOKEN_INVALID',

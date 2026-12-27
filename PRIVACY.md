@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-12-22
+Last updated: 2026-12-27
 
 ## Overview
 
@@ -17,6 +17,7 @@ This Privacy Policy describes how we collect, use, and handle your information w
 - **Connection Data**: We collect basic connection information to maintain real-time synchronization between users.
 - **Usage Analytics**: We use Google Analytics 4 to count visits and feature use, such as how many files were shared and their type and size range. We do not send file names, text content, or room codes to it.
 - **Server Logs**: Request logs are kept to find errors. File names are reduced to their extension and room codes are shortened before they are written.
+- **Security Alerts**: If requests look like an attack (for example, repeated failed authentication or tampered requests), we keep the IP address and country they came from for up to 7 days so we can block it. For other requests, IP addresses are counted in memory only for this check and are not written to logs by it.
 
 ## How We Use Your Information
 
