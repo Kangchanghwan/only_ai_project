@@ -5,7 +5,7 @@
  * - 감지: 방 ID 형식 조작(1번), 없는 API 주소 훑기(1분 10번), 인증 실패 반복(5분 10번). 뒤의 둘은 접속 IP별로 센다.
  *   기준은 2026-12-23~27 운영 로그로 맞췄다(인증 실패 10번 기준 헛알림 0회).
  * - 묶음: 같은 종류는 10분에 한 번만 알리고, 그 사이 더 온 것은 10분 뒤 한 번에 요약한다.
- * - IP: 세는 동안 메모리에만 두고 로그에는 쓰지 않는다. 알림이 울렸을 때만 알림 내용에 담기고, 중계 서버가 7일 뒤 지운다.
+ * - IP: 횟수를 셀 때 메모리에서만 쓴다. 알림에도 로그에도 남기지 않는다 (공격자가 IP를 계속 바꿔 쓸모가 없었다, 2026-12-27).
  * - 전달: 중계 서버(ALERT_URL) → 폰 앱. 1분 안에 폰이 받지 못하면 웹 알림(OWNER_PUSH_SUBSCRIPTION)으로 한 번 더.
  *   둘 다 안 되면 ERROR 로그를 남겨 ops-watcher가 메일로 알린다.
  * - ALERT_URL·ALERT_TOKEN이 없으면 전부 no-op.
@@ -30,7 +30,6 @@ export const ALERT_CONFIRM_MS = 60_000;
 /** 세고 있는 IP 수 상한. 넘으면 오래된 것부터 버린다 (IP를 바꿔 가며 메모리를 채우지 못하게) */
 export const MAX_TRACKED = 5000;
 const MAX_PATHS = 3;
-const MAX_IPS = 5;
 const HTTP_TIMEOUT_MS = 15_000;
 
 export interface AlertMessage { title: string; text: string }
@@ -40,7 +39,7 @@ export interface AlertDeps {
 }
 
 interface Hits { times: number[] }
-interface Burst { total: number; paths: Map<string, number>; ips: Map<string, number>; firstAt: number; timer: ReturnType<typeof setTimeout> | null }
+interface Burst { total: number; paths: Map<string, number>; firstAt: number; timer: ReturnType<typeof setTimeout> | null }
 
 const kstTime = (t: number): string =>
     new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t);
@@ -66,16 +65,14 @@ export class SecurityMonitor {
     }
 
     /** 의심 요청 하나를 센다. 기준을 넘으면 알림을 보낸다. 요청 처리에는 영향을 주지 않는다 */
-    record(kind: SecurityKind, ip: string, request: string, country = ''): void {
+    record(kind: SecurityKind, ip: string, request: string): void {
         const rule = SECURITY_RULES[kind];
         const t = this.now();
-        const who = country ? `${ip} (${country})` : ip;
 
         const burst = this.bursts.get(kind);
         if (burst) { // 이미 알린 공격이 이어지는 중: 세기만 하고 10분 뒤 요약한다
             burst.total += 1;
             bump(burst.paths, request, 200);
-            bump(burst.ips, who, 200);
             return;
         }
 
@@ -90,8 +87,8 @@ export class SecurityMonitor {
 
         this.hits.delete(key);
         const count = h.times.length;
-        this.send(rule.title, [`${kstTime(t)} · ${count}번 · 모두 거절함`, `요청: ${request}`, `IP: ${who}`]);
-        const next: Burst = { total: 0, paths: new Map(), ips: new Map(), firstAt: t, timer: null };
+        this.send(rule.title, [`${kstTime(t)} · ${count}번 · 모두 거절함`, `요청: ${request}`]);
+        const next: Burst = { total: 0, paths: new Map(), firstAt: t, timer: null };
         next.timer = setTimeout(() => this.finish(kind), ALERT_COOLDOWN_MS);
         next.timer.unref?.();
         this.bursts.set(kind, next);
@@ -105,12 +102,11 @@ export class SecurityMonitor {
         this.send(`${SECURITY_RULES[kind].title} (계속됨)`, [
             `${kstTime(b.firstAt)}부터 10분 동안 ${b.total}번 더 · 모두 거절함`,
             `요청: ${topKeys(b.paths, MAX_PATHS).join(', ')}`,
-            `IP: ${topKeys(b.ips, MAX_IPS).join(', ')}`,
         ]);
     }
 
     private send(title: string, lines: string[]): void {
-        logger.info(`[Security] ${title}`); // IP와 요청 내용은 로그에 남기지 않는다
+        logger.info(`[Security] ${title}`); // 요청 내용은 로그에 남기지 않는다
         this.deliver({ title, text: lines.join('\n') })
             .catch((error) => logger.error('[Security] 보안 알림을 전달하지 못했습니다:', error instanceof Error ? error.message : 'error'));
     }
@@ -212,9 +208,8 @@ export const securityMonitor = (monitor: () => SecurityMonitor = getSecurityMoni
                 const kind = kindOf(req, res);
                 if (!kind) return;
                 const ip = extractClientIp({ headers: req.headers, address: req.socket.remoteAddress }) ?? '알 수 없음';
-                const country = String(req.headers['cf-ipcountry'] ?? '').replace(/[^A-Z0-9]/gi, '').slice(0, 2);
                 const path = maskUrl(req.originalUrl).split('?')[0].slice(0, 80);
-                monitor().record(kind, ip.slice(0, 45), `${req.method} ${path}`, country);
+                monitor().record(kind, ip.slice(0, 45), `${req.method} ${path}`);
             } catch (error) {
                 logger.error('[Security] 감지 오류:', error instanceof Error ? error.message : 'error');
             }

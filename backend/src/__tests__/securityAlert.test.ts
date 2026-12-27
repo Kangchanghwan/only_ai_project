@@ -18,13 +18,13 @@ describe('SecurityMonitor: 기준과 묶음', () => {
   });
   afterEach(() => { m.reset(); jest.useRealTimers(); });
 
-  test('방 ID 형식 조작은 한 번에 알리고 시각·요청·IP·나라를 담는다', () => {
-    m.record('room_id_format', '203.0.113.7', 'POST /api/r2/presigned-url', 'KR');
+  test('방 ID 형식 조작은 한 번에 알리고 시각·요청을 담는다. IP는 담지 않는다', () => {
+    m.record('room_id_format', '203.0.113.7', 'POST /api/r2/presigned-url');
     expect(sent).toHaveLength(1);
     expect(sent[0].title).toContain('방 ID 조작');
     expect(sent[0].text).toContain('04:42');
     expect(sent[0].text).toContain('POST /api/r2/presigned-url');
-    expect(sent[0].text).toContain('203.0.113.7 (KR)');
+    expect(JSON.stringify(sent)).not.toMatch(/203\.0\.113\.7|IP/);
   });
 
   test('인증 실패는 한 IP에서 5분 안에 10번이어야 알린다', () => {
@@ -48,6 +48,7 @@ describe('SecurityMonitor: 기준과 묶음', () => {
     expect(sent).toHaveLength(2);
     expect(sent[1].text).toContain('300번 더');
     expect(sent[1].text).toContain('외 2');
+    expect(sent[1].text).not.toMatch(/ip-/i);
     jest.advanceTimersByTime(ALERT_COOLDOWN_MS * 3);
     expect(sent).toHaveLength(2);
     m.record('room_id_format', 'a', 'POST /p');
@@ -85,15 +86,15 @@ describe('securityMonitor 미들웨어: 무엇을 세나', () => {
   beforeEach(() => { rec.length = 0; });
   const up = (roomId: unknown) => fetch(`${base}/api/up`, {
     method: 'POST', body: JSON.stringify({ roomId }),
-    headers: { 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.9', 'cf-ipcountry': 'NL' },
+    headers: { 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.9' },
   });
 
   test('배열 방 ID → 형식 조작, 토큰 없음 → 인증 실패, 실제 접속 IP를 쓴다', async () => {
     await up(['room-shared']);
     await up('room-shared');
     expect(rec).toEqual([
-      ['room_id_format', '198.51.100.9', 'POST /api/up', 'NL'],
-      ['auth_fail', '198.51.100.9', 'POST /api/up', 'NL'],
+      ['room_id_format', '198.51.100.9', 'POST /api/up'],
+      ['auth_fail', '198.51.100.9', 'POST /api/up'],
     ]);
   });
 
