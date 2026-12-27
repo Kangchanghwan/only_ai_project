@@ -1,6 +1,9 @@
 import { RoomManager, SHARED_ROOM_ID } from '../managers/RoomManager';
 import { StorageService } from '../services/StorageService';
 import { DeviceInfo } from '../utils/deviceInfo';
+import { recordUploader, getUploader, resetUploaders } from '../utils/uploaderStore';
+import { recordContentHash, getContentHash, resetContentHashes } from '../utils/contentHashStore';
+import { recordFolderFile, getFolderOf, resetFolders } from '../utils/folderStore';
 
 const device = (socketId: string): DeviceInfo => ({
     socketId,
@@ -229,6 +232,36 @@ describe('RoomManager - Storage Integration', () => {
             await roomManager.removeUserFromRoom('room-x', 'a');
             await jest.advanceTimersByTimeAsync(6000);
             expect(mockStorageService.deleteRoomFiles).toHaveBeenCalledWith('room-x');
+        });
+
+        it('빈 그룹 방이 정리돼도 남은 파일의 업로더·지문·폴더 기록은 남는다 (다시 들어온 기기의 \'나\' 표시)', async () => {
+            resetUploaders(); resetContentHashes(); resetFolders();
+            const group = 'prv-g-0123456789abcdef01234567';
+            const h = 'a'.repeat(64);
+            recordUploader(group, 'f1', { socketId: 'a', deviceLabel: 'windows_pc', browser: 'Chrome' } as any);
+            recordContentHash(group, 'f1', h);
+            recordFolderFile(group, 'f1', { id: 'F1', ep: 'enc-path' });
+            const folderBefore = getFolderOf(group, 'f1');
+            expect(folderBefore).toBeDefined();
+            roomManager.addUserToRoom(group, 'a', device('a'));
+            await roomManager.removeUserFromRoom(group, 'a');
+            await jest.advanceTimersByTimeAsync(6000);
+            expect(roomManager.getRoomData(group)).toBeUndefined();
+            expect(getUploader(group, 'f1')?.socketId).toBe('a');
+            expect(getContentHash(group, 'f1')).toBe(h);
+            expect(getFolderOf(group, 'f1')).toEqual(folderBefore);
+        });
+
+        it('같은 네트워크 방은 파일과 함께 업로더·지문 기록도 지운다', async () => {
+            mockStorageService.deleteRoomFiles.mockResolvedValue({ success: true, deletedCount: 1 } as any);
+            resetUploaders(); resetContentHashes();
+            recordUploader('room-y', 'f1', { socketId: 'a', deviceLabel: 'windows_pc', browser: 'Chrome' } as any);
+            recordContentHash('room-y', 'f1', 'b'.repeat(64));
+            roomManager.addUserToRoom('room-y', 'a', device('a'));
+            await roomManager.removeUserFromRoom('room-y', 'a');
+            await jest.advanceTimersByTimeAsync(6000);
+            expect(getUploader('room-y', 'f1')).toBeUndefined();
+            expect(getContentHash('room-y', 'f1')).toBeUndefined();
         });
     });
 });
