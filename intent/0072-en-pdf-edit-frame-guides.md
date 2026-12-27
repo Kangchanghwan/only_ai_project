@@ -41,3 +41,5 @@ intent 0071과 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 클릭
 - 영어권에서 "edit pdf online" 계열은 대형 도구가 상위를 차지해, 이 페이지가 롱테일(without software, edit pdf text)만 받을 수 있다.
 
 ## Result
+- 2026-12-27: 배포 0a459b7(auto/20261227-en-feature-guides 자동 머지), 라이브 200. 메인 검수: 사실 문장은 라이브 영어 화면·en.json(edit2, videoPc)과 대조해 통과, 폰 PDF 편집은 폰 크기 시험에서 글자가 바뀌지 않아 'PC 브라우저 기준'으로 씀. 라이브 판정은 별도 하위 에이전트: canonical·noindex·내부 링크 9개씩 전부 200·허브·sitemap·들어오는 링크 5줄 pass. 금지어 검사에 걸린 'first'는 화면 라벨 인용 "On your own? Edit a file first"와 CSS 선택자라 '최초' 주장이 아님 → pass. GSC 색인 요청 2건(둘 다 'URL이 Google에 등록되어 있지 않음'에서 요청). 시험 파일·결과 파일은 지우고 시험 방은 나갔다. 색인 확인 01-03 URL 검사(재요청 금지).
+- 관찰(owner 참고): 이 기기 모드에서 Download로 저장한 직후에도 닫을 때 'You have unsaved changes' 확인창이 뜬다(12-24 한국어 화면의 '변경됨' 표시 잔류와 같은 계열로 보임, 추정).
