@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { readFileSync } from 'node:fs'
 import { ref } from 'vue'
@@ -316,5 +316,37 @@ describe('TextItemRow 메타 한 줄 · 경과 시간 · 보낸 시각은 ⋯ �
     const menu = w.get('[data-testid="text-menu"]')
     expect(menu.get('[data-testid="text-sent-at"]').text()).toBe('보낸 시각 4분 전')
     expect(menu.element.firstElementChild.getAttribute('data-testid')).toBe('text-sent-at')
+  })
+})
+
+describe('TextItemRow ⋯ 메뉴는 하단 바에 가려지지 않는다', () => {
+  let w, bar
+  afterEach(() => { w?.unmount(); bar?.remove(); vi.restoreAllMocks() })
+  const rect = (top, height) => ({ top, height, bottom: top + height, left: 0, right: 0, width: 0 })
+  const open = async (btnTop, barTop) => {
+    bar = document.createElement('div')
+    bar.className = 'download-controls'
+    document.body.append(bar)
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function () {
+      if (this === bar) return rect(barTop, 61)
+      if (this.dataset?.testid === 'text-more') return rect(btnTop, 44)
+      if (this.dataset?.testid === 'text-menu') return rect(btnTop + 44, 81)
+      return rect(0, 0)
+    })
+    w = mountRow({ id: 'k', content: 'hello', timestamp: Date.now() })
+    await w.get('[data-testid="text-more"]').trigger('click')
+    await w.vm.$nextTick()
+    return w.get('[data-testid="text-menu"]').classes()
+  }
+  it('하단 바에 걸리면 위로 열린다', async () => {
+    expect(await open(461, 542)).toContain('bottom-full')
+  })
+  it('아래 자리가 충분하면 아래로 열린다', async () => {
+    expect(await open(200, 542)).toContain('top-full')
+  })
+  it('위에도 자리가 없으면 아래로 열고 하단 바(z-30)보다 앞에 둔다', async () => {
+    const cls = await open(40, 100)
+    expect(cls).toContain('top-full')
+    expect(cls).toContain('z-40')
   })
 })

@@ -31,6 +31,22 @@ const { press, markActionClick, onRowKey, onRowClick } = useFileRow({ get mobile
 const openMenu = ref(false)
 const menuRoot = ref(null)
 const moreBtn = ref(null)
+const menuEl = ref(null)
+// 아래 자리가 모자라면(하단 바·화면 끝·모바일 목록 끝) 메뉴를 버튼 위로 연다: 하단 바에 덮이면 "삭제" 자리에서 "모두 삭제"가 눌린다
+const menuUp = ref(false)
+async function toggleMenu() {
+  menuUp.value = false
+  openMenu.value = !openMenu.value
+  if (!openMenu.value) return
+  await nextTick()
+  const menu = menuEl.value?.getBoundingClientRect()
+  if (!menu) return
+  const bar = document.querySelector('.download-controls')?.getBoundingClientRect()
+  const list = menuRoot.value.closest('.overflow-y-auto')?.getBoundingClientRect()
+  const floor = Math.min(window.innerHeight, bar?.height ? bar.top : Infinity, list?.height ? list.bottom : Infinity)
+  const roomAbove = moreBtn.value.getBoundingClientRect().top - Math.max(0, list?.top ?? 0)
+  menuUp.value = menu.bottom > floor && roomAbove >= menu.height
+}
 // 열려 있을 때만 문서 리스너를 둔다: 바깥을 누르거나 Esc면 닫힌다(다른 행의 ⋯를 눌러도 닫히므로 한 번에 하나만 열린다)
 const onMenuDown = (e) => { if (menuRoot.value && !menuRoot.value.contains(e.target)) openMenu.value = false }
 const onMenuKey = (e) => {
@@ -191,9 +207,10 @@ function submitUnlock() {
           :aria-label="t('file.moreActions')"
           :aria-expanded="openMenu"
           data-testid="text-more"
-          @click="openMenu = !openMenu"
+          @click="toggleMenu"
         ><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg></button>
-        <div v-if="openMenu" role="menu" data-testid="text-menu" class="absolute right-0 top-full z-20 bg-surface border-2 border-ink min-w-[8rem]">
+        <!-- z-40: 위아래 모두 자리가 없을 때도 하단 바(z-30)보다 앞에 보인다 -->
+        <div v-if="openMenu" ref="menuEl" role="menu" data-testid="text-menu" class="absolute right-0 z-40 bg-surface border-2 border-ink min-w-[8rem]" :class="menuUp ? 'bottom-full' : 'top-full'">
           <p class="m-0 px-4 py-2 text-xs text-text-secondary whitespace-nowrap border-b border-border" data-testid="text-sent-at">{{ t('text.sentAt', { time: formatUploadTime(text.timestamp) }) }}</p>
           <button
             v-if="text.expiresAt && text.canCancel"
