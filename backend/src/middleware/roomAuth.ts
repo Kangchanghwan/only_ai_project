@@ -11,15 +11,22 @@ export const isRoomTokenEnforced = (): boolean => process.env.ROOM_TOKEN_ENFORCE
 
 /**
  * roomId에 대한 룸 토큰(X-Room-Token 헤더)을 요구하는 미들웨어.
- * roomId를 못 찾으면 그대로 통과시켜 라우트 핸들러의 400 검증에 맡긴다.
+ * roomId가 아예 없으면 통과시켜 라우트 핸들러의 400 검증에 맡긴다.
+ * 값은 있는데 문자열이 아니면(배열·객체 등) 여기서 400으로 끊는다. `["room-x"]`는 템플릿 문자열에서
+ * `room-x`로 바뀌므로, 통과시키면 토큰 없이 그 방에 업로드할 수 있었다 (2026-12-27 실제 시도).
  *
  * @param getRoomId 요청에서 대상 roomId를 꺼내는 함수 (params 또는 body)
  */
 export const requireRoomToken = (getRoomId: (req: Request) => unknown): RequestHandler =>
     (req: Request, res: Response, next: NextFunction) => {
         const roomId = getRoomId(req);
-        if (typeof roomId !== 'string' || roomId.length === 0) {
+        if (roomId === undefined || roomId === null || roomId === '') {
             next();
+            return;
+        }
+        if (typeof roomId !== 'string') {
+            logger.warn(`[RoomAuth] roomId 형식 오류 → 400 ${req.method} ${req.route?.path ?? maskUrl(req.path)}`);
+            res.status(400).json({ error: 'roomId 형식이 올바르지 않습니다', code: 'INVALID_ROOM_ID' });
             return;
         }
 

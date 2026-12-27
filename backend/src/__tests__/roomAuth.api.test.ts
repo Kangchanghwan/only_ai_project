@@ -112,6 +112,41 @@ describe('REST API - 룸 토큰 인증', () => {
     expect(res.status).toBe(400);
   });
 
+  test.each([
+    ['배열', [ROOM]],
+    ['비공개 방 배열', ['prv-0123456789abcdef01234567']],
+    ['중첩 배열', [[ROOM]]],
+    ['객체', { toString: ROOM }],
+    ['숫자', 1],
+    ['불리언', true],
+  ])('roomId가 문자열이 아니면(%s) 토큰 검사를 건너뛰지 않고 400', async (_name, roomId) => {
+    const post = (path: string, body: object) => fetch(`${baseUrl}${path}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    const file = { fileName: 'a.txt', contentType: 'text/plain' };
+    const results = await Promise.all([
+      post('/api/r2/presigned-url', { roomId, ...file, overwrite: true }),
+      post('/api/r2/presigned-urls', { roomId, files: [file] }),
+      post('/api/r2/multipart/create', { roomId, ...file, size: 10 }),
+    ]);
+    for (const res of results) {
+      expect(res.status).toBe(400);
+      expect((await readJson(res)).code).toBe('INVALID_ROOM_ID');
+    }
+  });
+
+  test('직접 업로드·파트 업로드에서 roomId를 여러 번 보내 배열로 만들어도 400', async () => {
+    const form = new FormData();
+    form.append('roomId', ROOM);
+    form.append('roomId', ROOM);
+    form.append('file', new Blob(['hello'], { type: 'text/plain' }), 'hello.txt');
+    const direct = await fetch(`${baseUrl}/api/r2/upload`, { method: 'POST', body: form });
+    const part = await fetch(`${baseUrl}/api/r2/multipart/part?roomId=${ROOM}&roomId=${ROOM}&partNumber=1`, { method: 'PUT', body: 'x' });
+    expect([direct.status, part.status]).toEqual([400, 400]);
+    expect((await readJson(direct)).code).toBe('INVALID_ROOM_ID');
+    expect((await readJson(part)).code).toBe('INVALID_ROOM_ID');
+  });
+
   test('CORS preflight가 X-Room-Token 헤더를 허용한다', async () => {
     const res = await fetch(`${baseUrl}/api/r2/files/${ROOM}`, {
       method: 'OPTIONS',
