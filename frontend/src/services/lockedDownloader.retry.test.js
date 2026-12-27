@@ -41,7 +41,8 @@ describe('잠긴 파일 받기: 연결 실패는 같은 주소로 한 번만 더
     }
     const blob = await decryptInMemory({ url: PRESIGNED, size: plain.length, ctSize: ct.length, dkRaw, np, fetchImpl })
     expect(calls).toEqual([PRESIGNED, PRESIGNED])
-    expect(new Uint8Array(await blob.arrayBuffer())).toEqual(plain)
+    // 1MB를 항목별로 비교하면 CI에서 5초를 넘긴다 → 바이트 비교
+    expect(Buffer.compare(Buffer.from(await blob.arrayBuffer()), Buffer.from(plain))).toBe(0)
   })
 
   it('계속 끊기면 두 번에서 멈춘다', async () => {
