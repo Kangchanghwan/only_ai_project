@@ -132,6 +132,8 @@ Required `.env` variables:
 
 The app automatically loads origins from `ALLOWED_ORIGINS`, falling back to defaults defined in server.ts.
 
+Socket.IO connections and `/api/quick-send` also refuse other sites (`utils/allowedOrigin.ts`): `https://clipboardapp.org` and every `https://*.clipboardapp.org` subdomain are always allowed, and requests without an `Origin` header (CLI, iOS Shortcut) pass. CORS alone does not stop WebSockets.
+
 ## Project-Specific Patterns
 
 ### Room Number Format

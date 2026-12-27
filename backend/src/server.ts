@@ -30,6 +30,7 @@ import { r2TextQueueStore } from './services/textQueueStore';
 import { reservedBytesForRoom } from './utils/multipartStore';
 import { parseFolderInput, recordFolderFile, getFolderOf, removeFolderFile, clearRoomFolders, FolderInput } from './utils/folderStore';
 import { extractClientIp, deriveIpRoomId } from './utils/clientIp';
+import { allowSocketRequest, isAllowedOrigin } from './utils/allowedOrigin';
 import { recordContentHash, getContentHash, deleteContentHash, deleteContentHashesForRoom } from './utils/contentHashStore';
 import { recordUploader, getUploader, deleteUploader, deleteUploadersForRoom, toSender, Sender } from './utils/uploaderStore';
 import { quotaKeyFromRequest, reserveDailyQuota, releaseDailyQuota, dailyQuotaFailureBody } from './utils/dailyQuota';
@@ -106,13 +107,12 @@ httpServer.requestTimeout = 15 * 60 * 1000;
 
 const io = new Server<ClientToServerEvents, ServerToClientEvents, InterServerEvents, SocketData>(httpServer, {
     cors: {
-        origin: process.env.ALLOWED_ORIGINS?.split(',') || [
-            'http://localhost:3000',
-            'http://localhost:3020',
-        ],
+        origin: (origin, callback) => callback(null, isAllowedOrigin(origin)),
         methods: ['GET', 'POST'],
         credentials: true,
     },
+    // cors 는 웹소켓을 막지 못한다. 외부 사이트의 접속은 여기서 거절한다
+    allowRequest: allowSocketRequest,
     // 연결 타임아웃 설정
     pingTimeout: 15000,      // 15초 (끊긴 소켓 최대 약 25초 내 감지)
     pingInterval: 10000,     // 10초
