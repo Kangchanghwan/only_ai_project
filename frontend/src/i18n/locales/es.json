@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Se superaría el límite de almacenamiento de la sala.",
     "connectUser": "No se pudo conectar con el servidor. Comprueba tu conexión a internet y recarga la página.",
     "uploadUser": "No se pudo subir «{name}». Inténtalo de nuevo.",
+    "uploadNetwork": "No se pudo subir «{name}» por un problema de red. Inténtalo de nuevo con otra red.",
     "downloadUser": "No se pudo descargar el archivo. Puede que ya se haya eliminado.",
     "deleteUser": "No se pudo eliminar. Inténtalo de nuevo."
   },

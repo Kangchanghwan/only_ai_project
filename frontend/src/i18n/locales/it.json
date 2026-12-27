@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Ciò supererebbe il limite di spazio di archiviazione della stanza.",
     "connectUser": "Impossibile connettersi al server. Controlla la tua connessione Internet e aggiorna la pagina.",
     "uploadUser": "Impossibile caricare \"{name}\". Per favore riprova.",
+    "uploadNetwork": "Impossibile caricare \"{name}\" per un problema di rete. Riprova con un'altra rete.",
     "downloadUser": "Impossibile scaricare il file. Potrebbe essere stato cancellato.",
     "deleteUser": "Impossibile eliminarlo. Per favore riprova."
   },

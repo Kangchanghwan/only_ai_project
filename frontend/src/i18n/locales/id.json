@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Ini akan melebihi batas penyimpanan ruangan.",
     "connectUser": "Tidak dapat terhubung ke server. Periksa koneksi internet lalu muat ulang halaman.",
     "uploadUser": "Gagal mengunggah '{name}'. Coba lagi.",
+    "uploadNetwork": "Gagal mengunggah '{name}' karena masalah jaringan. Coba lagi di jaringan lain.",
     "downloadUser": "Gagal mengunduh file. Mungkin file sudah dihapus.",
     "deleteUser": "Gagal menghapus. Coba lagi."
   },

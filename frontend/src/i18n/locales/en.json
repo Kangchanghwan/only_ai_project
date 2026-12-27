@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "This would exceed the room storage limit.",
     "connectUser": "Couldn't connect to the server. Check your internet connection and refresh the page.",
     "uploadUser": "Couldn't upload '{name}'. Please try again.",
+    "uploadNetwork": "Couldn't upload '{name}' because of a network problem. Please try again on a different network.",
     "downloadUser": "Couldn't download the file. It may have been deleted.",
     "deleteUser": "Couldn't delete it. Please try again."
   },

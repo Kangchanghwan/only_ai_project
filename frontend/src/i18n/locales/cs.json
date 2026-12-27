@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Došlo by k překročení limitu úložiště místnosti.",
     "connectUser": "Nepodařilo se připojit k serveru. Zkontrolujte internet a obnovte stránku.",
     "uploadUser": "Soubor „{name}“ se nepodařilo nahrát. Zkuste to znovu.",
+    "uploadNetwork": "Soubor „{name}“ se kvůli problému se sítí nepodařilo nahrát. Zkuste to znovu v jiné síti.",
     "downloadUser": "Soubor se nepodařilo stáhnout. Možná už byl smazán.",
     "deleteUser": "Nepodařilo se smazat. Zkuste to znovu."
   },

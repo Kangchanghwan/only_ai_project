@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "룸 용량 제한을 초과합니다.",
     "connectUser": "서버에 연결하지 못했어요. 인터넷을 확인하고 새로고침해 주세요.",
     "uploadUser": "'{name}' 파일을 올리지 못했어요. 다시 올려 주세요.",
+    "uploadNetwork": "네트워크 문제로 '{name}' 파일을 올리지 못했어요. 다른 네트워크에서 다시 시도해 주세요.",
     "downloadUser": "파일을 받지 못했어요. 이미 지워졌을 수 있어요.",
     "deleteUser": "지우지 못했어요. 다시 시도해 주세요."
   },

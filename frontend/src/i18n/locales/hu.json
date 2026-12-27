@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Ez túllépné a szoba tárhelykorlátját.",
     "connectUser": "Nem sikerült csatlakozni a szerverhez. Ellenőrizd az internetkapcsolatot, és töltsd újra az oldalt.",
     "uploadUser": "Nem sikerült feltölteni: „{name}”. Próbáld újra.",
+    "uploadNetwork": "Hálózati hiba miatt nem sikerült feltölteni: „{name}”. Próbáld újra egy másik hálózaton.",
     "downloadUser": "Nem sikerült letölteni a fájlt. Lehet, hogy már törölték.",
     "deleteUser": "Nem sikerült törölni. Próbáld újra."
   },

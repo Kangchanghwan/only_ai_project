@@ -126,7 +126,7 @@ describe('multipartUpload', () => {
       if (calls <= 2) throw Object.assign(new Error('boom'), { network: true })
       return `"e${new URL(url).searchParams.get('p')}"`
     })
-    const res = await multipartUpload('room', fakeFile(P), { api, concurrency: 1, deps: { putPart, sleep, storage: memoryStorage() } })
+    const res = await multipartUpload('room', fakeFile(P), { api, concurrency: 1, deps: { putPart, sleep, random: () => 0.5, storage: memoryStorage() } })
     expect(sleep.mock.calls.map((c) => c[0])).toEqual([1000, 2000])
     expect(res.retries).toBe(2)
   })
@@ -137,7 +137,7 @@ describe('multipartUpload', () => {
     const storage = memoryStorage()
     const putPart = vi.fn(async () => { throw Object.assign(new Error('boom'), { network: true }) })
     const file = fakeFile(P * 2)
-    await expect(multipartUpload('room', file, { api, concurrency: 1, deps: { putPart, sleep, storage } })).rejects.toMatchObject({ partsDone: 0 })
+    await expect(multipartUpload('room', file, { api, concurrency: 1, deps: { putPart, sleep, random: () => 0.5, storage } })).rejects.toMatchObject({ partsDone: 0 })
     expect(putPart).toHaveBeenCalledTimes(5)
     expect(sleep.mock.calls.map((c) => c[0])).toEqual([1000, 2000, 4000, 8000])
     expect(storage.getItem(fingerprintOf('room', file))).not.toBeNull()
@@ -277,7 +277,7 @@ describe('오프라인 일시정지', () => {
     online = false
     const api = makeApi()
     const putPart = okPut()
-    const promise = multipartUpload('room', fakeFile(P * 2), { api, concurrency: 2, deps: { putPart, storage: memoryStorage() } })
+    const promise = multipartUpload('room', fakeFile(P * 2), { api, concurrency: 2, deps: { putPart, sleep: instantSleep(), storage: memoryStorage() } })
     await new Promise((r) => setTimeout(r, 30))
     expect(putPart).not.toHaveBeenCalled()
 
@@ -307,7 +307,9 @@ describe('오프라인 일시정지', () => {
     window.dispatchEvent(new Event('online'))
     const res = await promise
     expect(res.retries).toBe(0)
-    expect(sleep).not.toHaveBeenCalled()
+    // 복귀하자마자가 아니라 1초 넘게 기다렸다 보낸다
+    expect(sleep).toHaveBeenCalledTimes(1)
+    expect(sleep.mock.calls[0][0]).toBeGreaterThanOrEqual(1000)
   })
 })
 
@@ -361,24 +363,76 @@ describe('취소 (UI 취소 버튼 경로)', () => {
   })
 })
 
-describe('multipartUpload: R2 직접 PUT 차단 시 프록시 재서명', () => {
-  it('blocked 오류는 재시도 횟수·대기 없이 서명 캐시를 비우고 다시 sign 받아 보낸다', async () => {
+describe('재시도 상한 (재시도 폭주 방지)', () => {
+  let online
+  beforeEach(() => {
+    online = true
+    vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online)
+  })
+  afterEach(() => vi.restoreAllMocks())
+  const netErr = () => Object.assign(new Error('net'), { network: true })
+
+  it('R2가 막혀 모든 파트가 실패하면: 한 파트가 끝난 즉시 나머지도 멈춘다 (첫 오류 유지, 서버 abort 없음)', async () => {
     const api = makeApi()
-    let proxyMode = false
-    api.sign = vi.fn(async (_r, { partNumbers }) => ({ urls: partNumbers.map((n) => ({ partNumber: n, url: proxyMode ? `https://app/api/r2/multipart/part?p=${n}` : `https://r2/u?p=${n}` })) }))
-    const sleep = vi.fn(async () => {})
     const putPart = vi.fn(async (url) => {
-      if (!url.includes('/multipart/part?')) {
-        proxyMode = true
-        throw Object.assign(new Error('Network error'), { network: true, blocked: true })
-      }
-      return '"etag"'
+      if (url.endsWith('p=1')) throw Object.assign(new Error('gone'), { status: 404 })
+      return new Promise(() => {})
     })
-    const res = await multipartUpload('room', fakeFile(P), { api, concurrency: 1, deps: { putPart, sleep, storage: null } })
-    expect(res.retries).toBe(0)
-    expect(sleep).not.toHaveBeenCalled()
+    const signals = []
+    const spy = vi.fn((url, blob, o) => {
+      signals.push(o.signal)
+      return Promise.race([putPart(url), new Promise((_r, rej) => o.signal.addEventListener('abort', () => rej(Object.assign(new Error('x'), { code: 'UPLOAD_CANCELED' }))))])
+    })
+    await expect(multipartUpload('room', fakeFile(P * 9), { api, concurrency: 4, deps: { putPart: spy, sleep: instantSleep(), storage: null } })).rejects.toMatchObject({ status: 404 })
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(4)
+    expect(signals.every((s) => s.aborted)).toBe(true)
+    expect(api.abort).not.toHaveBeenCalled()
+  })
+
+  it('404는 다시 보내지 않는다', async () => {
+    const putPart = vi.fn(async () => { throw Object.assign(new Error('nf'), { status: 404 }) })
+    await expect(multipartUpload('room', fakeFile(P), { api: makeApi(), concurrency: 1, deps: { putPart, sleep: instantSleep(), storage: null } })).rejects.toMatchObject({ status: 404 })
+    expect(putPart).toHaveBeenCalledTimes(1)
+  })
+
+  it('403이 계속되면 재서명은 한 번만 한다', async () => {
+    const api = makeApi()
+    const putPart = vi.fn(async () => { throw Object.assign(new Error('no'), { status: 403 }) })
+    await expect(multipartUpload('room', fakeFile(P), { api, concurrency: 1, deps: { putPart, sleep: instantSleep(), storage: null } })).rejects.toMatchObject({ status: 403 })
+    expect(putPart).toHaveBeenCalledTimes(2)
     expect(api.sign).toHaveBeenCalledTimes(2)
-    expect(putPart.mock.calls.map((c) => c[0])).toEqual(['https://r2/u?p=1', 'https://app/api/r2/multipart/part?p=1'])
-    expect(api.complete).toHaveBeenCalledTimes(1)
+  })
+
+  it('retryDelays로 횟수를 줄일 수 있다 (폴더 공유)', async () => {
+    const putPart = vi.fn(async () => { throw netErr() })
+    await expect(multipartUpload('room', fakeFile(P), { api: makeApi(), concurrency: 1, retryDelays: [2000], deps: { putPart, sleep: instantSleep(), storage: null } })).rejects.toThrow('net')
+    expect(putPart).toHaveBeenCalledTimes(2)
+  })
+
+  it('연결이 끊겼다 붙었다를 되풀이하면: 재전송 사이는 1초 이상이고 끝내 실패로 끝난다', async () => {
+    const sleep = instantSleep()
+    const putPart = vi.fn(async () => {
+      online = false
+      setTimeout(() => { online = true; window.dispatchEvent(new Event('online')) }, 0)
+      throw netErr()
+    })
+    await expect(multipartUpload('room', fakeFile(P), { api: makeApi(), concurrency: 1, deps: { putPart, sleep, storage: null } })).rejects.toThrow('net')
+    // 처음 1 + 오프라인 복귀 10 + 재시도 4
+    expect(putPart).toHaveBeenCalledTimes(15)
+    const settles = sleep.mock.calls.map((c) => c[0])
+    expect(Math.min(...settles)).toBeGreaterThanOrEqual(750)
+    expect(settles.filter((ms) => ms >= 1000 && ms <= 1500).length).toBeGreaterThanOrEqual(10)
+  })
+
+  it('재시도를 기다리는 중 취소하면 더 보내지 않는다', async () => {
+    const ctrl = new AbortController()
+    const putPart = vi.fn(async () => { throw netErr() })
+    const sleep = vi.fn(() => new Promise(() => {}))
+    const p = multipartUpload('room', fakeFile(P * 4), { api: makeApi(), concurrency: 2, signal: ctrl.signal, deps: { putPart, sleep, storage: null } })
+    await vi.waitFor(() => expect(sleep).toHaveBeenCalledTimes(2))
+    ctrl.abort()
+    await expect(p).rejects.toMatchObject({ code: 'UPLOAD_CANCELED' })
+    await new Promise((r) => setTimeout(r, 10))
+    expect(putPart).toHaveBeenCalledTimes(2)
   })
 })

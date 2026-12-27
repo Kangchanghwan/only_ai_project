@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Aceasta ar depăși limita de stocare a camerei.",
     "connectUser": "Nu ne-am putut conecta la server. Verifică internetul și reîncarcă pagina.",
     "uploadUser": "Nu am putut încărca „{name}”. Încearcă din nou.",
+    "uploadNetwork": "Nu am putut încărca „{name}” din cauza unei probleme de rețea. Încearcă din nou pe altă rețea.",
     "downloadUser": "Nu am putut descărca fișierul. Este posibil să fi fost deja șters.",
     "deleteUser": "Nu am putut șterge. Încearcă din nou."
   },

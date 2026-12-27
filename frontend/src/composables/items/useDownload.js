@@ -12,7 +12,6 @@ import { r2Service } from '../../services/r2Service'
 import { getFileType } from '../../utils/fileUtils.js'
 import { writeImageToClipboard } from '../../utils/clipboardImage.js'
 import { fetchOriginal, trackStoreFallback } from '../../utils/storeFallback.js'
-import { isR2DirectBlocked, ensureR2DirectReachable } from '../../utils/r2Reachability.js'
 
 // 여러 파일 받기는 useMultiDownload.js (ZIP 묶음 + 하나씩 받기). 연달아 트리거하면 브라우저가 막는다.
 
@@ -33,8 +32,8 @@ export function useDownload() {
    * 폴백: 파일을 fetch로 받아 Blob URL로 다운로드한다 (교차 출처라 download 속성이
    * 무시되는 경우를 위한 기존 방식. 파일 전체가 메모리에 올라간다).
    */
-  async function downloadViaBlob(file, reason = 'presign_failed') {
-    trackStoreFallback('download_blob', file.size, reason)
+  async function downloadViaBlob(file) {
+    trackStoreFallback('download_blob', file.size, 'presign_failed')
     const response = await fetch(file.url)
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`)
@@ -63,10 +62,7 @@ export function useDownload() {
       // 공개 store 도메인은 presigned보다 느리므로, presigned 발급에 실패했으면 한 번 더 시도하고
       // 그래도 안 될 때만 store(Blob) 방식을 최후 폴백으로 쓴다.
       const url = presignedUrl || await resolveDownloadUrl(file)
-      if (url && !(await ensureR2DirectReachable(url))) {
-        // R2 직접 접속이 막힌 망: <a>로 이동하면 탭이 R2 오류 화면으로 넘어가므로 store(Blob)로 받는다
-        await downloadViaBlob(file, 'r2_blocked')
-      } else if (url) {
+      if (url) {
         triggerDownload(url, file.name)
       } else {
         await downloadViaBlob(file)
@@ -85,16 +81,6 @@ export function useDownload() {
    * @returns {Promise<{success: boolean, error?: Error}>} 다운로드 결과
    */
   async function downloadFile(file) {
-    // R2 직접 접속 불가 세션: presigned 대신 공개 store 도메인(Blob) 경로로 받는다
-    if (isR2DirectBlocked()) {
-      try {
-        await downloadViaBlob(file, 'r2_blocked')
-        return { success: true }
-      } catch (err) {
-        console.error('파일 다운로드 실패:', err)
-        return { success: false, error: err }
-      }
-    }
     const presignedUrl = await resolveDownloadUrl(file)
     return downloadWithUrl(file, presignedUrl)
   }

@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Det skulle överskrida rummets lagringsgräns.",
     "connectUser": "Det gick inte att ansluta till servern. Kontrollera internetanslutningen och ladda om sidan.",
     "uploadUser": "Det gick inte att ladda upp ”{name}”. Försök igen.",
+    "uploadNetwork": "Det gick inte att ladda upp ”{name}” på grund av ett nätverksproblem. Försök igen på ett annat nätverk.",
     "downloadUser": "Det gick inte att ladda ner filen. Den kan redan ha tagits bort.",
     "deleteUser": "Det gick inte att ta bort. Försök igen."
   },

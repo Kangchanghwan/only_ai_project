@@ -1,10 +1,9 @@
 // @vitest-environment node
-import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { decryptInMemory, withLockedFallback } from './lockedDownloader.js'
+import { decryptInMemory, withFetchRetry } from './lockedDownloader.js'
 import { createFileKey, encryptRecord, recordCount, RECORD_SIZE } from '../utils/lockCrypto.js'
-import { isR2DirectBlocked, resetR2DirectBlocked } from '../utils/r2Reachability.js'
 
 vi.mock('../i18n/translate.js', () => ({ t: (k) => k }))
 vi.mock('./r2Service.js', () => ({ r2Service: {} }))
@@ -23,58 +22,55 @@ async function encryptAll(plain) {
 }
 const okBody = (ct) => ({ ok: true, body: new ReadableStream({ start(c) { c.enqueue(ct); c.close() } }) })
 const PRESIGNED = 'https://clipboard-share-locked.acc.r2.cloudflarestorage.com/room/id?X-Amz-Signature=x'
-const PROXY = 'https://api.test/api/r2/locked/file/room/id?exp=1&sig=s'
+const noSleep = () => Promise.resolve()
 
-describe('R2 직접 접속이 막힌 망에서 방(잠긴) 파일 받기', () => {
-  beforeEach(() => resetR2DirectBlocked())
-  afterEach(() => { resetR2DirectBlocked(); vi.restoreAllMocks() })
+describe('잠긴 파일 받기: 연결 실패는 같은 주소로 한 번만 더', () => {
+  afterEach(() => vi.useRealTimers())
 
   const plain = new Uint8Array(RECORD_SIZE + 777).map((_, i) => (i * 11) % 253)
   let enc
   beforeAll(async () => { enc = await encryptAll(plain) }, 60000)
 
-  it('presigned가 네트워크 오류면 플래그를 켜고 우리 도메인 경로로 받아 그대로 푼다 (수정·메모리 받기 경로)', async () => {
+  it('한 번 끊겼다가 되면 그대로 푼다', async () => {
     const { ct, dkRaw, np } = enc
     const calls = []
     const fetchImpl = async (url) => {
       calls.push(url)
-      if (url === PRESIGNED) throw new TypeError('Failed to fetch')
+      if (calls.length === 1) throw new TypeError('Failed to fetch')
       return okBody(ct)
     }
-    const blob = await decryptInMemory({ url: PRESIGNED, fallbackUrl: PROXY, size: plain.length, ctSize: ct.length, dkRaw, np, fetchImpl })
-    expect(new Uint8Array(await blob.arrayBuffer())).toEqual(plain)
-    expect(calls).toEqual([PRESIGNED, PROXY])
-    expect(isR2DirectBlocked()).toBe(true)
-  }, 60000)
-
-  it('HTTP 오류(403 등)는 우회하지 않는다', async () => {
-    const fetchImpl = vi.fn(async () => ({ ok: false, status: 403 }))
-    const res = await withLockedFallback(fetchImpl, PROXY)(PRESIGNED)
-    expect(res.status).toBe(403)
-    expect(fetchImpl).toHaveBeenCalledTimes(1)
-    expect(isR2DirectBlocked()).toBe(false)
+    const blob = await decryptInMemory({ url: PRESIGNED, size: plain.length, ctSize: ct.length, dkRaw, np, fetchImpl })
+    expect(calls).toEqual([PRESIGNED, PRESIGNED])
+    // 1MB를 항목별로 비교하면 CI에서 5초를 넘긴다 → 바이트 비교
+    expect(Buffer.compare(Buffer.from(await blob.arrayBuffer()), Buffer.from(plain))).toBe(0)
   })
 
-  it('우회 경로가 없거나 이미 우회 경로면 원래 오류를 던진다', async () => {
-    const fail = vi.fn(async () => { throw new TypeError('Failed to fetch') })
-    await expect(withLockedFallback(fail, null)(PRESIGNED)).rejects.toThrow('Failed to fetch')
-    await expect(withLockedFallback(fail, PROXY)(PROXY)).rejects.toThrow('Failed to fetch')
-    expect(fail).toHaveBeenCalledTimes(2)
-    expect(isR2DirectBlocked()).toBe(false)
+  it('계속 끊기면 두 번에서 멈춘다', async () => {
+    const f = vi.fn(async () => { throw new TypeError('Failed to fetch') })
+    await expect(withFetchRetry(f, { sleep: noSleep })(PRESIGNED)).rejects.toThrow('Failed to fetch')
+    expect(f).toHaveBeenCalledTimes(2)
   })
 
-  it('오프라인이면 차단으로 보지 않는다', async () => {
-    vi.stubGlobal('navigator', { onLine: false })
-    const fail = vi.fn(async () => { throw new TypeError('Failed to fetch') })
-    await expect(withLockedFallback(fail, PROXY)(PRESIGNED)).rejects.toThrow()
-    expect(fail).toHaveBeenCalledTimes(1)
-    expect(isR2DirectBlocked()).toBe(false)
-    vi.unstubAllGlobals()
+  it('이미 한 번 다시 해 본 작업(retried)은 더 하지 않는다', async () => {
+    const { ct, dkRaw, np } = enc
+    const f = vi.fn(async () => { throw new TypeError('Failed to fetch') })
+    await expect(decryptInMemory({ url: PRESIGNED, size: plain.length, ctSize: ct.length, dkRaw, np, fetchImpl: f, retried: true })).rejects.toThrow()
+    expect(f).toHaveBeenCalledTimes(1)
+  })
+
+  it('HTTP 오류(403 등)와 취소는 다시 하지 않는다', async () => {
+    const f = vi.fn(async () => ({ ok: false, status: 403 }))
+    expect((await withFetchRetry(f, { sleep: noSleep })(PRESIGNED)).status).toBe(403)
+    expect(f).toHaveBeenCalledTimes(1)
+    const ctrl = new AbortController(); ctrl.abort()
+    const g = vi.fn(async () => { throw new Error('aborted') })
+    await expect(withFetchRetry(g, { sleep: noSleep })(PRESIGNED, { signal: ctrl.signal })).rejects.toThrow('aborted')
+    expect(g).toHaveBeenCalledTimes(1)
   })
 })
 
 describe('서비스워커: R2 직접 받기 네트워크 오류를 구분해 알린다', () => {
-  it('fetch가 네트워크 오류면 LOCK_DOWNLOAD_NETWORK (탭이 우리 도메인 경로로 재시도)', async () => {
+  it('fetch가 네트워크 오류면 LOCK_DOWNLOAD_NETWORK (탭이 한 번 더 시도)', async () => {
     const src = readFileSync(fileURLToPath(new URL('../../public/sw.js', import.meta.url)), 'utf-8')
     const listeners = {}
     const sent = []

@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Bu, odanın depolama sınırını aşacak.",
     "connectUser": "Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.",
     "uploadUser": "“{name}” yüklenemedi. Lütfen tekrar deneyin.",
+    "uploadNetwork": "“{name}” bir ağ sorunu nedeniyle yüklenemedi. Lütfen başka bir ağda tekrar deneyin.",
     "downloadUser": "Dosya indirilemedi. Silinmiş olabilir.",
     "deleteUser": "Silinemedi. Lütfen tekrar deneyin."
   },

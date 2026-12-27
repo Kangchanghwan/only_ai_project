@@ -193,7 +193,7 @@ async function handleLockedDownload(token) {
   try {
     upstream = await fetch(job.url);
   } catch {
-    // 네트워크 오류(R2 직접 접속이 막힌 망 등): 탭이 우리 도메인 경로로 다시 시도할 수 있게 구분해 알린다
+    // 네트워크 오류: 탭이 한 번 더 시도할 수 있게 구분해 알린다
     notifyLocked(job.clientId, { token, error: 'LOCK_DOWNLOAD_NETWORK' });
     return new Response('Download failed', { status: 502 });
   }
@@ -388,8 +388,7 @@ function zipAskClientForKey(clientId, token, index) {
       const d = e.data || {};
       const ok = d.ok === true && typeof d.url === 'string' && /^https:\/\//.test(d.url) &&
         d.dk instanceof Uint8Array && d.dk.length === 32 && d.np instanceof Uint8Array;
-      const fallbackUrl = typeof d.fallbackUrl === 'string' && /^https:\/\//.test(d.fallbackUrl) ? d.fallbackUrl : null;
-      if (ok) resolve({ url: d.url, fallbackUrl, dk: d.dk, np: d.np });
+      if (ok) resolve({ url: d.url, dk: d.dk, np: d.np });
       else reject(new Error('ZIP_KEY_FAILED'));
     };
     client.postMessage({ type: 'ZIP_NEED_KEY', token, index }, [channel.port2]);
@@ -408,9 +407,9 @@ async function zipLockedReader(keyInfo, size, fetchImpl) {
   try {
     upstream = await fetchImpl(keyInfo.url);
   } catch {
-    // R2 직접 접속이 막힌 망: 탭이 함께 준 우리 도메인 경로로 한 번 더
-    if (!keyInfo.fallbackUrl || keyInfo.fallbackUrl === keyInfo.url) throw new Error('ZIP_DOWNLOAD_FAILED');
-    try { upstream = await fetchImpl(keyInfo.fallbackUrl); } catch { throw new Error('ZIP_DOWNLOAD_FAILED'); }
+    // 연결 자체가 실패하면 같은 주소로 1초 뒤 한 번만 더 해 본다
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try { upstream = await fetchImpl(keyInfo.url); } catch { throw new Error('ZIP_DOWNLOAD_FAILED'); }
   }
   if (!upstream.ok || !upstream.body) throw new Error('ZIP_DOWNLOAD_FAILED');
   const raw = upstream.body.getReader();

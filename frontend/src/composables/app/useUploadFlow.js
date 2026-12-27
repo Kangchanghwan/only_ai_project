@@ -152,7 +152,10 @@ export function useUploadFlow(ctx) {
       ...(extra.overwrite === true ? { overwrite: true } : {}),
       onQueue: (file, handle) => progress.queue(file, handle),
       onStart: (file) => progress.start(file),
-      onCancel: (file, info) => progress.cancelled(file, info),
+      onCancel: (file, info) => {
+        if (folderMode) extra.onCancelled?.(file)
+        progress.cancelled(file, info)
+      },
       onProgress: (file, percent, extra) => progress.progress(file, percent, extra),
       onComplete: (file, result) => {
         received.clear(targetRoomId, result.fileName)
@@ -222,11 +225,21 @@ export function useUploadFlow(ctx) {
         progress.complete(file)
       },
       // 수정 저장은 수정 시트가 내용을 들고 있어 거기서 다시 누른다
-      onError: (file, error) => progress.fail(file, error, extra.via === 'edit' ? undefined : retryFor(file)),
+      onError: (file, error) => {
+        if (folderMode) {
+          if (error?.code !== 'UPLOAD_HALTED') extra.onFailed?.(file, error)
+          // 폴더 공유는 폴더 쪽만 다시 보낸다(같은 파일이 두 번 올라가지 않게). 버튼도 그쪽 재시도를 부른다
+          if (error?.code === 'UPLOAD_HALTED') progress.discard?.(file)
+          else progress.fail(file, error, extra.onRetry ? (dismiss) => { dismiss(); return extra.onRetry() } : undefined)
+          return
+        }
+        progress.fail(file, error, extra.via === 'edit' ? undefined : retryFor(file))
+      },
       onResume: () => ctx.notification.showInfo(t('notification.uploadResumed'))
     })
 
     if (folderMode) {
+      if (summary.halted) extra.onHalted?.()
       // file-uploaded 한 통에 최대 50개. 받는 쪽 applyFileMessage 가 파일별 folder 를 보존한다
       for (let i = 0; i < folderBatch.length; i += 50) {
         try {
