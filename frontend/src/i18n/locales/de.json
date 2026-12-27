@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Das würde das Speicherlimit des Raums überschreiten.",
     "connectUser": "Keine Verbindung zum Server. Prüfe deine Internetverbindung und lade die Seite neu.",
     "uploadUser": "„{name}“ konnte nicht hochgeladen werden. Bitte versuche es erneut.",
+    "uploadNetwork": "„{name}“ konnte wegen eines Netzwerkproblems nicht hochgeladen werden. Bitte versuche es in einem anderen Netzwerk erneut.",
     "downloadUser": "Die Datei konnte nicht heruntergeladen werden. Vielleicht wurde sie schon gelöscht.",
     "deleteUser": "Löschen fehlgeschlagen. Bitte versuche es erneut."
   },

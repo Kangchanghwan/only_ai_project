@@ -2,6 +2,7 @@ import { reportError } from './userErrors.js'
 import { t } from '../i18n/translate.js'
 import { FRIENDLY_ERROR_CODES } from './apiErrors.js'
 import { trackEvent } from './analytics.js'
+import { isNetworkFailure } from './uploadRetry.js'
 
 /** 완료 항목을 목록에 남겨 두는 시간(ms) */
 const COMPLETED_UPLOAD_REMOVE_DELAY_MS = 1500
@@ -92,8 +93,11 @@ export function createUploadProgress(notification) {
   /** 이미 할 일을 알려 주는 서버 오류(한도·크기 등)는 그대로, 나머지는 원인 대신 "다시 올려 주세요" */
   function errorMessage(file, error) {
     if (error?.code === 'FILE_EMPTY' || FRIENDLY_ERROR_CODES.has(error?.code)) return error.message
+    const name = file?.name ?? ''
+    // 앞선 파일들이 네트워크 문제로 연달아 실패해 보내지 않은 파일: 원인은 이미 기록했다
+    if (error?.code === 'UPLOAD_HALTED') return t('errors.uploadNetwork', { name })
     reportError('upload', error)
-    return t('errors.uploadUser', { name: file?.name ?? '' })
+    return t(isNetworkFailure(error) ? 'errors.uploadNetwork' : 'errors.uploadUser', { name })
   }
 
   return {
@@ -124,6 +128,15 @@ export function createUploadProgress(notification) {
       cancelBatch.push({ size: info.size ?? file.size ?? 0, method: info.method, percent: percents.get(file) ?? 0 })
       percents.delete(file)
       if (!cancelTimer) cancelTimer = setTimeout(flushCancels, CANCEL_BATCH_DELAY_MS)
+    },
+    /** 카드만 조용히 치운다 (폴더 공유에서 이번에 보내지 않은 파일: 폴더 쪽이 나중에 다시 보낸다) */
+    discard(file) {
+      const uploadId = ids.get(file)
+      if (!uploadId) return
+      cancelers.delete(uploadId)
+      percents.delete(file)
+      ids.delete(file)
+      notification.removeUpload(uploadId)
     },
     complete(file) {
       const uploadId = ids.get(file)

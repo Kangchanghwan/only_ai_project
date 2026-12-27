@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Przekroczyłoby to limit miejsca w pokoju.",
     "connectUser": "Nie udało się połączyć z serwerem. Sprawdź internet i odśwież stronę.",
     "uploadUser": "Nie udało się przesłać „{name}”. Spróbuj ponownie.",
+    "uploadNetwork": "Nie udało się przesłać „{name}” z powodu problemu z siecią. Spróbuj ponownie w innej sieci.",
     "downloadUser": "Nie udało się pobrać pliku. Mógł już zostać usunięty.",
     "deleteUser": "Nie udało się usunąć. Spróbuj ponownie."
   },

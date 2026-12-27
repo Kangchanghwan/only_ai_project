@@ -84,7 +84,11 @@ describe('useFileManager - upload_perf / upload_perf_fail', () => {
   it('단일 PUT 실패는 upload_perf_fail을 보내고 upload_perf는 보내지 않는다', async () => {
     const err = Object.assign(new Error('HTTP 500'), { status: 500 })
     r2Service.putToPresignedUrl.mockRejectedValue(err)
-    const summary = await fm.uploadFiles('room-1', [fake('a.mp4', 16 * MB)])
+    vi.useFakeTimers() // 재시도 대기(약 2초, 6초)를 건너뛴다
+    const run = fm.uploadFiles('room-1', [fake('a.mp4', 16 * MB)])
+    await vi.advanceTimersByTimeAsync(15000)
+    const summary = await run
+    vi.useRealTimers()
     expect(summary.failCount).toBe(1)
     const fails = perfCalls('upload_perf_fail')
     expect(fails).toHaveLength(1)

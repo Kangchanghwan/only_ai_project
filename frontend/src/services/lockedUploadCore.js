@@ -21,6 +21,7 @@ import { ctSize, CT_PART_SIZE, encryptPart, prepareLockedFile } from '../utils/l
  * @param {AbortSignal} [opts.signal]
  * @param {()=>void} [opts.onCommit]
  * @param {(p:{encPercent:number, upPercent:number})=>void} [opts.onProgress]
+ * @param {number[]} [opts.retryDelays] 파트별 재시도 대기 시간 (multipartUpload와 같다)
  * @param {object} opts.api 잠금 멀티파트 API 어댑터 { create, sign, parts, complete, abort }
  * @param {Function} opts.putPart (url, blob, {signal}) => ETag
  * @returns {Promise<{id:string, size:number, ctSize:number}>}
@@ -91,6 +92,7 @@ export async function lockedUploadCore(roomId, file, lock, opts = {}) {
       report()
     },
     concurrency: opts.concurrency,
+    retryDelays: opts.retryDelays,
     deps: { putPart, storage: null }
   })
 

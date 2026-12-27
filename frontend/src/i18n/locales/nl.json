@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Dit zou de opslaglimiet van de ruimte overschrijden.",
     "connectUser": "Kan geen verbinding maken met de server. Controleer je internetverbinding en vernieuw de pagina.",
     "uploadUser": "Uploaden van '{name}' is mislukt. Probeer het opnieuw.",
+    "uploadNetwork": "Uploaden van '{name}' is mislukt door een netwerkprobleem. Probeer het opnieuw op een ander netwerk.",
     "downloadUser": "Het bestand kon niet worden gedownload. Misschien is het al verwijderd.",
     "deleteUser": "Verwijderen is mislukt. Probeer het opnieuw."
   },

@@ -12,7 +12,7 @@ import { useLockState } from './useLockState.js'
 import { ctPartCount } from '../../utils/lockCrypto.js'
 import { makeFolderEp, resolveFileFolders } from '../../utils/privateFolder.js'
 import { perfNow, trackUploadPerf, trackUploadPerfFail } from '../../utils/uploadPerf.js'
-import { isR2DirectBlocked, markR2DirectBlocked, looksBlocked } from '../../utils/r2Reachability.js'
+import { createUploadBreaker, sendWithRetry, SMALL_RETRY_DELAYS, PART_RETRY_DELAYS, FOLDER_PART_RETRY_DELAYS } from '../../utils/uploadRetry.js'
 
 /** 동시에 진행하는 업로드 수 (모바일 망·메모리 보호) */
 const DEFAULT_UPLOAD_CONCURRENCY = 3
@@ -400,6 +400,27 @@ export function useFileManager() {
     const hOf = (file) => hashes.get(file) || null
     const hPart = (file) => (hOf(file) ? { h: hOf(file) } : {})
 
+    // 재시도는 한 층에서만 한다: 폴더 공유는 폴더 쪽이 다시 보내므로 여기서는 줄인다
+    const smallRetryDelays = folderOption ? [] : SMALL_RETRY_DELAYS
+    const partRetryDelays = folderOption ? FOLDER_PART_RETRY_DELAYS : PART_RETRY_DELAYS
+    // 네트워크 문제로 연달아 실패하면 아직 시작하지 않은 파일은 보내지 않고 실패로 돌린다
+    const breaker = createUploadBreaker()
+    /** 파일 하나를 보내고 결과를 차단기에 알린다 */
+    const guarded = (uploadOne) => async (file, index) => {
+      if (breaker.isOpen() && handles.get(file)?.state === 'queued') {
+        handles.get(file).state = 'halted'
+        throw breaker.haltError()
+      }
+      try {
+        const result = await uploadOne(file, index)
+        if (result) breaker.success()
+        return result
+      } catch (err) {
+        breaker.failure(err)
+        throw err
+      }
+    }
+
     pruneStaleUploads() // 24시간 지난 이어올리기 항목 정리
 
     const outcomes = new Map() // file -> { result } | { error }
@@ -480,7 +501,7 @@ export function useFileManager() {
     for (const file of small) register(file, 'single')
 
     // 3-a. 큰 파일: 멀티파트 (파일은 순차, 파트는 파일 내부에서 병렬)
-    const largeRun = runWithConcurrency(large, 1, async (file) => {
+    const largeRun = runWithConcurrency(large, 1, guarded(async (file) => {
       const handle = handles.get(file)
       if (handle.state !== 'queued') return undefined // 대기 중 취소됨
       handle.state = 'running'
@@ -494,6 +515,7 @@ export function useFileManager() {
           ...(overwrite ? { overwrite: true } : {}),
           ...hPart(file),
           signal: handle.controller.signal,
+          retryDelays: partRetryDelays,
           onCommit: () => { handle.state = 'committed' },
           onProgress: percent => onProgress?.(file, percent),
           onResume: () => onResume?.(file)
@@ -534,7 +556,7 @@ export function useFileManager() {
         }
         throw err
       }
-    }).then(settled => {
+    })).then(settled => {
       settled.forEach((outcome, index) => {
         if (outcome.status === 'rejected') {
           console.error('[useFileManager] 멀티파트 업로드 실패:', large[index].name, outcome.reason)
@@ -544,7 +566,7 @@ export function useFileManager() {
     })
 
     // 3-b. 작은 파일: 제한 병렬 PUT
-    await runWithConcurrency(small, concurrency, async (file, index) => {
+    await runWithConcurrency(small, concurrency, guarded(async (file, index) => {
       const target = targets[index]
       const handle = handles.get(file)
       if (handle.state !== 'queued') return undefined // 대기 중 취소됨 → 업로드·publish 하지 않는다
@@ -564,31 +586,17 @@ export function useFileManager() {
         : Promise.resolve(null)
 
       const perfStart = perfNow()
-      let proxied = null
-      const viaProxy = () => r2Service.uploadViaProxy(roomId, file, {
-        folder: folderOf(file) || undefined,
-        ...(overwrite ? { overwrite: true } : {}),
-        ...hPart(file),
-        signal: handle.controller.signal,
-        onProgress: percent => onProgress?.(file, percent)
-      })
+      let retries = 0
       try {
-        if (isR2DirectBlocked()) {
-          proxied = await viaProxy()
-        } else {
-          try {
-            await r2Service.putToPresignedUrl(target.uploadUrl, file, contentType, {
-              onProgress: percent => onProgress?.(file, percent),
-              signal: handle.controller.signal
-            })
-          } catch (putErr) {
-            // R2 직접 접속 차단망(학교 등): 네트워크 오류면 서버 프록시 경로로 자동 재시도
-            if (putErr?.code !== 'NETWORK' || !looksBlocked() || handle.controller.signal.aborted) throw putErr
-            console.warn('[useFileManager] R2 직접 PUT 실패 → 서버 프록시 경로로 재시도:', file.name)
-            markR2DirectBlocked()
-            proxied = await viaProxy()
-          }
-        }
+        await sendWithRetry(() => r2Service.putToPresignedUrl(target.uploadUrl, file, contentType, {
+          onProgress: percent => onProgress?.(file, percent),
+          signal: handle.controller.signal
+        }), {
+          delays: smallRetryDelays,
+          signal: handle.controller.signal,
+          shouldStop: breaker.isOpen,
+          onRetry: () => { retries++ }
+        })
       } catch (err) {
         if (endedByCancel(handle, err)) {
           cancelFile(file, 'single')
@@ -597,16 +605,16 @@ export function useFileManager() {
         trackUploadPerfFail({ bytes: file.size, path: 'single', error: err })
         throw err
       }
-      trackUploadPerf({ bytes: file.size, startedAt: perfStart, path: 'single' })
+      trackUploadPerf({ bytes: file.size, startedAt: perfStart, path: 'single', retries })
       // 응답을 받은 뒤의 취소는 무시하고 완료로 처리한다
       handle.state = 'committed'
       await thumbUpload
 
       const result = {
         success: true,
-        path: `${roomId}/${proxied?.fileName || target.fileName}`,
-        fileName: proxied?.fileName || target.fileName,
-        url: proxied?.url || target.fileUrl,
+        path: `${roomId}/${target.fileName}`,
+        fileName: target.fileName,
+        url: target.fileUrl,
         size: file.size,
         created: new Date().toISOString(),
         ...hPart(file)
@@ -616,7 +624,7 @@ export function useFileManager() {
       outcomes.set(file, { result })
       onComplete?.(file, result)
       return result
-    }).then(settled => {
+    })).then(settled => {
       settled.forEach((outcome, index) => {
         if (outcome.status === 'rejected') {
           console.error('[useFileManager] 업로드 실패:', small[index].name, outcome.reason)
@@ -628,7 +636,7 @@ export function useFileManager() {
 
     // 3-c. 잠금 파일: 한 조각짜리(작은) 파일은 동시에 몇 개씩, 여러 조각짜리 큰 파일은 하나씩(조각은 파일 안에서 병렬).
     // 작은 파일을 먼저 끝내고 큰 파일을 올린다 (암호문 조각이 메모리에 한꺼번에 쌓이지 않게)
-    const uploadOneLocked = async (file) => {
+    const uploadOneLocked = guarded(async (file) => {
       const handle = handles.get(file)
       if (handle.state !== 'queued') return undefined
       handle.state = 'running'
@@ -647,6 +655,7 @@ export function useFileManager() {
           ...(ep ? { folder: { id: fo.id, ep } } : {}),
           ...hPart(file),
           signal: handle.controller.signal,
+          retryDelays: ctPartCount(file.size) <= 1 ? smallRetryDelays : partRetryDelays,
           onCommit: () => { handle.state = 'committed' },
           onProgress: ({ encPercent, upPercent }) => onProgress?.(file, upPercent, { locked: true, encPercent })
         })
@@ -678,7 +687,7 @@ export function useFileManager() {
         trackUploadPerfFail({ bytes: file.size, path: 'locked', error: err })
         throw err
       }
-    }
+    })
     const lockedSmall = lockedFiles.filter(file => ctPartCount(file.size) <= 1)
     const lockedLarge = lockedFiles.filter(file => ctPartCount(file.size) > 1)
     const reportLocked = (list) => (settled) => {
@@ -692,7 +701,7 @@ export function useFileManager() {
     await runWithConcurrency(lockedSmall, lockedFileConcurrency(), uploadOneLocked).then(reportLocked(lockedSmall))
     await runWithConcurrency(lockedLarge, 1, uploadOneLocked).then(reportLocked(lockedLarge))
 
-    return summarize(files, outcomes)
+    return { ...summarize(files, outcomes), halted: breaker.isOpen() }
   }
 
   /** uploadFiles 결과 집계 (입력 순서 유지) */

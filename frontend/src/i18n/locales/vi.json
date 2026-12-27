@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Việc này sẽ vượt quá giới hạn dung lượng của phòng.",
     "connectUser": "Không kết nối được máy chủ. Hãy kiểm tra Internet rồi tải lại trang.",
     "uploadUser": "Không tải lên được “{name}”. Vui lòng thử lại.",
+    "uploadNetwork": "Không tải lên được “{name}” do sự cố mạng. Vui lòng thử lại bằng mạng khác.",
     "downloadUser": "Không tải xuống được tệp. Có thể tệp đã bị xóa.",
     "deleteUser": "Không xóa được. Vui lòng thử lại."
   },

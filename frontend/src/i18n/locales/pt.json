@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "Isso excederia o limite de armazenamento da sala.",
     "connectUser": "Não foi possível conectar ao servidor. Verifique sua internet e recarregue a página.",
     "uploadUser": "Não foi possível enviar «{name}». Tente novamente.",
+    "uploadNetwork": "Não foi possível enviar «{name}» devido a um problema de rede. Tente novamente noutra rede.",
     "downloadUser": "Não foi possível baixar o arquivo. Ele pode já ter sido excluído.",
     "deleteUser": "Não foi possível excluir. Tente novamente."
   },

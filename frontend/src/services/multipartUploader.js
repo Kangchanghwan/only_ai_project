@@ -2,10 +2,13 @@
  * R2 멀티파트(조각) 업로드 + 이어올리기.
  *
  * - 100MB 초과 파일은 64MiB 파트로 잘라 동시에 N개씩 PUT 한다 (모바일 UA는 2개).
- * - 파트별 재시도(최대 4회, 지수 백오프 1s/2s/4s/8s), 서명 만료 대비 재서명.
- * - 오프라인이면 일시정지했다가 online 이벤트에 재개한다 (재시도 횟수를 소모하지 않음).
+ * - 파트별 재시도(기본 최대 4회, 약 1s/2s/4s/8s), 서명 만료 대비 재서명 1회. 다시 해도 같은 4xx는 바로 멈춘다.
+ * - 한 파트가 최종 실패하면 나머지 파트 전송도 멈춘다.
+ * - 오프라인이면 일시정지했다가 online 이벤트에 재개한다 (파트마다 10번까지는 재시도 횟수를 소모하지 않음).
  * - localStorage의 지문(fingerprint)으로 같은 파일을 다시 고르면 완료된 파트를 건너뛴다.
  */
+
+import { PART_RETRY_DELAYS, cancelError, isOffline, jitter, pause, waitUntilOnline } from '../utils/uploadRetry.js'
 
 const MB = 1024 * 1024
 
@@ -13,8 +16,8 @@ const MB = 1024 * 1024
 export const MULTIPART_THRESHOLD = 100 * MB
 export const DEFAULT_PART_SIZE = 64 * MB
 export const MAX_SIGN_BATCH = 20
-const MAX_PART_RETRIES = 4
-const RETRY_BASE_DELAY_MS = 1000
+/** 파트마다 오프라인 복귀 재전송을 이만큼까지는 재시도로 세지 않는다 (연결이 계속 끊겼다 붙었다 하면 끝이 있어야 한다) */
+const MAX_OFFLINE_RESUMES = 10
 /** 서명 URL은 1시간 유효 — 50분이 지나면 재서명 */
 export const SIGN_TTL_MS = 50 * 60 * 1000
 const RESUME_MAX_AGE_MS = 24 * 60 * 60 * 1000
@@ -80,72 +83,35 @@ export function pruneStaleUploads(storage = defaultStorage(), now = Date.now()) 
   }
 }
 
-function waitForOnline() {
-  if (typeof navigator === 'undefined' || navigator.onLine !== false) return Promise.resolve()
-  return new Promise((resolve) => {
-    const handler = () => {
-      window.removeEventListener('online', handler)
-      resolve()
-    }
-    window.addEventListener('online', handler)
-  })
-}
-
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-
-import { isProxyPartUrl, headersForProxyUrl, markR2DirectBlocked, looksBlocked } from '../utils/r2Reachability.js'
-
-const cancelError = () => Object.assign(new Error('Upload canceled'), { code: 'UPLOAD_CANCELED' })
 
 /**
  * 파트 하나를 XHR로 PUT 하고 ETag를 돌려준다 (진행률: 바이트).
  * ETag를 못 읽으면(CORS expose 누락) NO_ETAG 에러.
  */
 export function putPartXhr(url, blob, { onProgress, signal, timeoutMs = 10 * 60 * 1000 } = {}) {
-  const proxy = isProxyPartUrl(url)
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(cancelError()); return }
     const xhr = new XMLHttpRequest()
     xhr.upload.addEventListener('progress', (e) => {
       if (e.lengthComputable) onProgress?.(e.loaded)
     })
     xhr.addEventListener('load', () => {
       if (xhr.status >= 200 && xhr.status < 300) {
-        let etag = null
-        if (proxy) {
-          // 프록시는 CORS expose 설정 없이 읽도록 ETag를 JSON 본문으로 준다
-          try { etag = JSON.parse(xhr.responseText)?.etag } catch { /* NO_ETAG 처리 */ }
-        } else {
-          etag = xhr.getResponseHeader('ETag')
-        }
+        const etag = xhr.getResponseHeader('ETag')
         if (!etag) reject(Object.assign(new Error('ETag header missing'), { code: 'NO_ETAG', retryable: false }))
         else resolve(etag)
       } else {
         reject(Object.assign(new Error(`Part upload failed: ${xhr.status}`), { status: xhr.status }))
       }
     })
-    xhr.addEventListener('error', () => {
-      // R2 직접 접속 차단망(SNI 차단) 의심: 프록시가 아닌 직접 PUT이 오프라인이 아닌데 네트워크 오류로 끝남
-      if (!proxy && looksBlocked()) {
-        markR2DirectBlocked()
-        reject(Object.assign(new Error('Network error'), { network: true, blocked: true }))
-        return
-      }
-      reject(Object.assign(new Error('Network error'), { network: true }))
-    })
+    xhr.addEventListener('error', () => reject(Object.assign(new Error('Network error'), { network: true })))
     xhr.addEventListener('timeout', () => reject(Object.assign(new Error('Timeout'), { network: true })))
     xhr.addEventListener('abort', () => reject(cancelError()))
     signal?.addEventListener('abort', () => xhr.abort(), { once: true })
-    const start = (headers) => {
-      xhr.open('PUT', url)
-      if (proxy) {
-        xhr.setRequestHeader('Content-Type', 'application/octet-stream')
-        for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v)
-      }
-      xhr.timeout = timeoutMs
-      xhr.send(blob)
-    }
-    if (proxy) headersForProxyUrl(url).then(start, () => start({}))
-    else start({})
+    xhr.open('PUT', url)
+    xhr.timeout = timeoutMs
+    xhr.send(blob)
   })
 }
 
@@ -159,7 +125,8 @@ export function putPartXhr(url, blob, { onProgress, signal, timeoutMs = 10 * 60 
  * @param {AbortSignal} [opts.signal]  취소 시 서버 abort + 저장 항목 삭제
  * @param {()=>void} [opts.onCommit]  complete 요청을 보내기 직전 1회 (이후의 취소는 무시해야 한다)
  * @param {number} [opts.concurrency]
- * @param {object} [opts.deps]  테스트 주입: putPart, storage, sleep, now
+ * @param {number[]} [opts.retryDelays]  파트별 재시도 대기 시간(ms). 길이가 곧 재시도 횟수
+ * @param {object} [opts.deps]  테스트 주입: putPart, storage, sleep, now, random
  * @returns {Promise<{fileName,fileUrl,size,parts,retries,resumed}>}
  */
 export async function multipartUpload(roomId, file, opts) {
@@ -168,6 +135,8 @@ export async function multipartUpload(roomId, file, opts) {
   const putPart = deps.putPart || putPartXhr
   const sleep = deps.sleep || defaultSleep
   const now = deps.now || Date.now
+  const random = deps.random || Math.random
+  const retryDelays = opts.retryDelays || PART_RETRY_DELAYS
   const storage = deps.storage === undefined ? defaultStorage() : deps.storage
   const concurrency = opts.concurrency ?? uploadConcurrency()
   const contentType = file.type || 'application/octet-stream'
@@ -263,8 +232,13 @@ export async function multipartUpload(roomId, file, opts) {
     return run
   }
 
-  const throwIfCanceled = () => {
-    if (signal?.aborted) throw cancelError()
+  // 사용자가 취소했거나 다른 파트가 최종 실패하면 진행 중인 파트도 모두 멈춘다
+  const stopAll = new AbortController()
+  const stop = stopAll.signal
+  const relayAbort = () => stopAll.abort()
+  signal?.addEventListener('abort', relayAbort, { once: true })
+  const throwIfStopped = () => {
+    if (stop.aborted) throw cancelError()
   }
 
   // === 4. 파트 업로드 (재시도) ===
@@ -272,15 +246,18 @@ export async function multipartUpload(roomId, file, opts) {
     const spec = parts[partNumber - 1]
     const blob = file.slice(spec.start, spec.end)
     let attempt = 0
+    let offlineResumes = 0
+    let resigned = false
     for (;;) {
-      throwIfCanceled()
-      await waitForOnline()
-      throwIfCanceled()
+      throwIfStopped()
+      await waitUntilOnline({ signal: stop, sleep, random })
+      throwIfStopped()
       try {
         const url = await getUrl(partNumber)
+        throwIfStopped()
         inflight.set(partNumber, 0)
         const etag = await putPart(url, blob, {
-          signal,
+          signal: stop,
           onProgress: (loaded) => {
             inflight.set(partNumber, Math.min(loaded, spec.length))
             report()
@@ -294,17 +271,20 @@ export async function multipartUpload(roomId, file, opts) {
       } catch (err) {
         inflight.delete(partNumber)
         report()
-        if (err?.code === 'UPLOAD_CANCELED' || signal?.aborted) throw cancelError()
+        if (err?.code === 'UPLOAD_CANCELED' || stop.aborted) throw cancelError()
         if (err?.retryable === false) throw err
-        // 직접 PUT이 막힌 망: 캐시된 직접 URL을 버리고 프록시 URL로 같은 파트를 바로 다시 보낸다 (재시도 횟수·대기 없음)
-        if (err?.blocked) { urls.clear(); continue }
-        // 서명 만료/거절은 재서명
-        if (err?.status === 403 || err?.status === 400) urls.delete(partNumber)
-        // 오프라인 중 발생한 실패는 재시도 횟수를 소모하지 않고 online 대기
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) continue
-        if (attempt >= MAX_PART_RETRIES) throw err
+        const status = err?.status
+        if (status >= 400 && status < 500 && status !== 408 && status !== 429) {
+          // 서명 만료·거절은 한 번만 재서명한다. 그 밖의 4xx는 다시 보내도 같다
+          if ((status !== 403 && status !== 400) || resigned) throw err
+          resigned = true
+          urls.delete(partNumber)
+        }
+        // 오프라인 중 발생한 실패는 정해진 횟수까지 재시도로 세지 않고 다시 연결되길 기다린다
+        if (isOffline() && offlineResumes < MAX_OFFLINE_RESUMES) { offlineResumes++; continue }
+        if (attempt >= retryDelays.length) throw err
         retries++
-        await sleep(RETRY_BASE_DELAY_MS * 2 ** attempt)
+        await pause(jitter(retryDelays[attempt], random), { signal: stop, sleep })
         attempt++
       }
     }
@@ -320,7 +300,10 @@ export async function multipartUpload(roomId, file, opts) {
       try {
         await uploadPart(n)
       } catch (err) {
-        failure = failure || err
+        if (!failure) {
+          failure = err
+          stopAll.abort()
+        }
       }
     }
   })
@@ -333,6 +316,7 @@ export async function multipartUpload(roomId, file, opts) {
   })
   const outcome = await Promise.race([Promise.all(workers).then(() => 'done'), aborted])
   if (onAbort) signal.removeEventListener('abort', onAbort)
+  signal?.removeEventListener('abort', relayAbort)
   if (outcome === 'aborted') failure = failure || cancelError()
 
   const partsDone = done.size

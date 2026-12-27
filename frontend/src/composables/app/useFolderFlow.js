@@ -31,7 +31,7 @@ export function useFolderFlow(ctx) {
       const r = ctx.privateRooms.rooms.find((x) => x.roomId === roomId)
       return !!r && r.status !== 'left'
     },
-    upload: (files, opts) => ctx.uploadFiles(files, opts.scope || 'ip', undefined, { folder: opts.folder, onResult: opts.onResult }),
+    upload: (files, opts) => ctx.uploadFiles(files, opts.scope || 'ip', undefined, { folder: opts.folder, onResult: opts.onResult, onHalted: opts.onHalted, onFailed: opts.onFailed, onCancelled: opts.onCancelled, onRetry: opts.onRetry }),
     // 내용 지문 (ip 방: 평문 지문, 그룹·1:1 방: 방 열쇠 HMAC). 올릴 때 같은 값을 재사용한다(파일별 메모)
     contentHash: (file, { scope, roomId }) => roomHashOf(file, ctx.contentHashCtx(scope, roomId)),
     // 방의 현재 파일 중 지문이 있는 것: Map<h, [{fileName, folderId|null}]>

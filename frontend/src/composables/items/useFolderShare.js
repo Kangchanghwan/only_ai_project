@@ -42,12 +42,17 @@ import {
   watchDirectory
 } from '../../utils/folderSource'
 import { createFolderIdb } from '../../utils/folderIdb'
+import { isTransientUploadError } from '../../utils/uploadRetry.js'
 import { countBucket, bytesBucket, durationBucket, roomKindOfScope, safeRoomKind, safeTrack, createSyncReporter } from '../../utils/folderMetrics'
 
 export const PRESIGN_BATCH = 50
 export const VERIFY_MS = 10 * 60 * 1000
 export const STABLE_MS = 1000
 const MAX_RETRY = 3
+/** 올리지 못한 파일을 다시 보내기까지의 간격 (1번 실패, 2번 실패 뒤) */
+const RETRY_GAPS_MS = [5000, 15000]
+/** 네트워크 문제로 전송이 통째로 멈춘 뒤의 간격 (1번째, 2번째, 3번째 이후) */
+const HALT_GAPS_MS = [30 * 1000, 2 * 60 * 1000, 10 * 60 * 1000]
 const ID_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'
 
 function defaultGenId() {
@@ -157,7 +162,10 @@ export function useFolderShare(deps = {}) {
     mx('folder_share_end', { reason, duration_bucket: durationBucket(now() - s.startedAt), ...extra })
   }
   const lastSeen = new Map() // relPath → "size:lastModified" (직전 스캔)
-  const failures = new Map() // relPath → { sig, n }
+  const failures = new Map() // relPath → { sig, n, nextAt }
+  // 네트워크 문제로 멈춘 상태. 연달아 MAX_RETRY번 멈추면 자동 재시도를 그만두고, 다시 온라인이 되거나 새 파일이 생기면 이어 간다
+  const halt = { rounds: 0, until: 0, newFiles: false, sigs: new Map() } // sigs: relPath → sig (멈췄을 때 못 보낸 파일)
+  let retryTimer = null
 
   const sigOf = (file) => `${file.size}:${file.lastModified}`
   const setError = (code) => { error.value = code; if (code) track('folder_share_error', { code }) }
@@ -202,6 +210,44 @@ export function useFolderShare(deps = {}) {
   /** 탭을 나가면 공유가 끝나므로 기록을 남기지 않는다 (예전 버전이 남긴 기록은 restore 가 지운다) */
   async function persist() {}
 
+  function clearHalt() {
+    halt.rounds = 0
+    halt.until = 0
+    halt.newFiles = false
+    halt.sigs.clear()
+  }
+
+  /** 멈춘 상태에서 지금 보내도 되는지. 계속 막혀 있으면 새로 생기거나 바뀐 파일이 있을 때만 다시 해 본다 */
+  function mayUpload(items) {
+    if (!halt.rounds) return true
+    halt.newFiles = items.some((it) => halt.sigs.get(it.relPath) !== sigOf(it.file))
+    return now() >= halt.until && (halt.rounds < MAX_RETRY || halt.newFiles)
+  }
+
+  /** 못 보낸 파일이 남았으면 정해진 때에 한 번 더 살핀다. 이미 다 써 버린 재시도는 예약하지 않는다 */
+  function scheduleRetry() {
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null }
+    if (state.value !== 'live') return
+    let at = Infinity
+    if (halt.rounds) {
+      if (halt.rounds < MAX_RETRY || halt.newFiles) at = halt.until
+    } else {
+      for (const f of failures.values()) if (f.n < MAX_RETRY) at = Math.min(at, f.nextAt)
+    }
+    if (at === Infinity) return
+    retryTimer = setTimeout(() => { retryTimer = null; tick() }, Math.max(STABLE_MS, at - now()))
+  }
+
+  /** 사용자가 '다시 시도'를 눌렀거나 다시 온라인이 됐을 때: 처음부터 다시 세고 바로 살핀다 */
+  function retryNow() {
+    if (state.value !== 'live') return
+    failures.clear()
+    clearHalt()
+    return tick()
+  }
+
+  const onOnline = () => { if (halt.rounds) retryNow() }
+
   /** 파일 목록을 50개씩 올린다. 올라간 것은 매니페스트에 기록. 올라간 파일 수를 돌려준다 */
   async function uploadItems(allItems) {
     let ok = 0
@@ -219,6 +265,8 @@ export function useFolderShare(deps = {}) {
         byFile.set(it.file, it)
         return it.file
       })
+      let halted = false
+      const gaveUp = new Set() // 다시 보내도 소용없거나(한도·404 등) 사용자가 취소한 파일
       // 그룹·1:1 방도 같은 평문 정보를 넘긴다. 잠그는 일은 업로드 경로(App → useFileManager)가 방 열쇠로 한다
       const infoOf = (file) => {
         const it = byFile.get(file)
@@ -229,7 +277,11 @@ export function useFolderShare(deps = {}) {
         roomId: roomId.value,
         scope: shareScope.value || 'ip',
         folder: infoOf,
-        onResult: (file, result) => { done.push([file, result]) }
+        onResult: (file, result) => { done.push([file, result]) },
+        onHalted: () => { halted = true },
+        onFailed: (file, error) => { if (!isTransientUploadError(error)) gaveUp.add(file) },
+        onCancelled: (file) => { gaveUp.add(file) },
+        onRetry: retryNow
       })
       for (const [file, result] of done) {
         const it = byFile.get(file)
@@ -238,12 +290,27 @@ export function useFolderShare(deps = {}) {
         failures.delete(it.relPath)
         ok += 1
       }
+      if (done.length) clearHalt()
+      if (halted) {
+        // 파일이 아니라 네트워크 문제다: 파일별 실패로 세지 않고, 남은 묶음도 보내지 않고 전체를 쉰다
+        halt.sigs.clear()
+        for (const it of items.slice(i)) {
+          if (!done.some(([f]) => f === it.file)) halt.sigs.set(it.relPath, sigOf(it.file))
+        }
+        halt.until = now() + HALT_GAPS_MS[Math.min(halt.rounds, HALT_GAPS_MS.length - 1)]
+        halt.rounds += 1
+        halt.newFiles = false
+        syncCount()
+        await persist()
+        break
+      }
       // 올리지 못한 파일은 실패로 세어 같은 상태로 3번까지만 다시 시도한다
       for (const it of chunk) {
         if (done.some(([f]) => f === it.file)) continue
         const sig = sigOf(it.file)
         const prev = failures.get(it.relPath)
-        failures.set(it.relPath, { sig, n: prev && prev.sig === sig ? prev.n + 1 : 1 })
+        const n = gaveUp.has(it.file) ? MAX_RETRY : (prev && prev.sig === sig ? prev.n + 1 : 1)
+        failures.set(it.relPath, { sig, n, nextAt: now() + (RETRY_GAPS_MS[n - 1] || 0) })
       }
       syncCount()
       await persist()
@@ -394,6 +461,7 @@ export function useFolderShare(deps = {}) {
     entries = {}
     lastSeen.clear()
     failures.clear()
+    clearHalt()
     syncCount()
     pendingScan = null
     pending.value = null
@@ -452,12 +520,16 @@ export function useFolderShare(deps = {}) {
     if (!handle) return
     stopWatch = watch(handle, () => tick())
     verifyTimer = setInterval(() => { verify() }, VERIFY_MS)
+    win?.addEventListener?.('online', onOnline)
+    scheduleRetry()
   }
 
   function stopWatching() {
     if (stopWatch) { try { stopWatch() } catch { /* ignore */ } stopWatch = null }
     if (verifyTimer) { clearInterval(verifyTimer); verifyTimer = null }
     if (stableTimer) { clearTimeout(stableTimer); stableTimer = null }
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null }
+    win?.removeEventListener?.('online', onOnline)
   }
 
   /** 스캔 → 비교 → 반영. 겹쳐 호출되면 끝난 뒤 한 번 더 */
@@ -477,13 +549,14 @@ export function useFolderShare(deps = {}) {
       for (const item of [...add, ...change]) {
         const sig = sigOf(item.file)
         const f = failures.get(item.relPath)
-        if (f && f.sig === sig && f.n >= MAX_RETRY) continue
+        if (f && f.sig === sig && (f.n >= MAX_RETRY || now() < f.nextAt)) continue
         if (lastSeen.get(item.relPath) === sig) stable.push(item)
         else waitForStable = true
       }
       lastSeen.clear()
       for (const item of result.entries) lastSeen.set(item.relPath, sigOf(item.file))
 
+      if (stable.length && !mayUpload(stable)) stable.length = 0
       if (stable.length) {
         const oldNames = stable.filter((it) => entries[it.relPath]?.fileName).map((it) => ({ relPath: it.relPath, fileName: entries[it.relPath].fileName }))
         await uploadItems(stable)
@@ -514,6 +587,7 @@ export function useFolderShare(deps = {}) {
     }
     session?.reporter.maybe()
     if (state.value !== 'live') return
+    scheduleRetry()
     if (rerun) { rerun = false; tick(); return }
     if (waitForStable && !stableTimer) {
       stableTimer = setTimeout(() => { stableTimer = null; tick() }, STABLE_MS)

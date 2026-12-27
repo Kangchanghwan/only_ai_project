@@ -427,6 +427,7 @@
     "serverRoomSizeExceeded": "将超过房间存储容量上限。",
     "connectUser": "无法连接到服务器。请检查网络后刷新页面。",
     "uploadUser": "“{name}”上传失败，请重新上传。",
+    "uploadNetwork": "网络出现问题，“{name}”上传失败。请换个网络后重试。",
     "downloadUser": "无法下载文件，文件可能已被删除。",
     "deleteUser": "删除失败，请重试。"
   },
