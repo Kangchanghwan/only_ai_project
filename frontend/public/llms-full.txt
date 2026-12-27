@@ -2578,7 +2578,7 @@ Source: https://www.clipboardapp.org/guide/video-trim-convert.html
 ## 알아두면 좋은 것
 - 시험에서 3초 영상을 1초로 잘라 새 파일로 만드는 데 약 7초가 걸렸고 167 KB가 26 KB가 됐습니다. 실제 시간은 영상 길이와 PC에 따라 다릅니다.
 - 영상 수정은 PC에서 합니다. 폰 영상 옮기기는 [핸드폰 동영상 컴퓨터로 옮기기](https://www.clipboardapp.org/guide/phone-video-to-pc-transfer.html)에 있습니다.
-- 가입·설치 없이 무료이고 파일당 5GB까지 올립니다. 200MB가 넘는 파일은 수정할 수 없습니다.
+- 가입·설치 없이 무료이고 파일당 5GB까지 올립니다. 영상 수정은 크롬·엣지에서 5GB까지, 다른 브라우저에서는 2GB까지 됩니다.
 - 파일은 방 열쇠로 암호화된 뒤 올라가고, 접속 중이어도 최대 약 1일 안에 정리됩니다.
 
 ## 다른 방법과 비교
@@ -3577,6 +3577,134 @@ Open the ⋯ menu on the text and choose Delete, or choose Stop keeping to end i
 ### Is a temporary online clipboard safe on public Wi-Fi?
 
 The Same network tab is shared by devices on the same internet connection, so strangers on a public network may see what you send there. Turn on Lock with a password, or use a room.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/edit-pdf-online.html
+
+# Edit a PDF online: change the text in your browser, no software
+
+You have a PDF and need to fix one number, a date or a few words, and there is no PDF editor on this computer. Clipboard Share is an [online clipboard](https://www.clipboardapp.org/en/) that also opens PDFs in an editor inside the browser tab. This guide shows how to change the text that is already in a PDF and save the result. It was checked on a desktop browser in December 2026.
+
+## The quick way: open the PDF on this device
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) on a computer. While nothing has been shared yet, the Same network screen shows a card titled "On your own? Edit a file first". Press **Edit a document** (HWP, Word, Excel, PowerPoint, PDF) and choose your PDF. It opens in a window over the page, with the file name and the label "Only on this device".
+- On the **Home** tab press **Edit PDF**. Insert, Forms and Redact tabs appear, along with Edit Text, Insert Page, Rotate Page, Delete Page, Text Box, Image and Shape.
+- Press **Edit Text**. The lines of text get a dotted box. Click the line you want, delete the old characters and type the new ones.
+- Press **Save ▾** at the top right and choose **Download**. The browser saves a PDF with the same file name, and the new text is in it. The other choice in that menu, "Upload to the room", is for sending the file on.
+- When you close the window, the page asks "You have unsaved changes. They will be lost if you close. Close anyway?" This appeared in the test even after the download had finished.
+- If you open the page and the Edit a document card is missing, press **+ New room**, choose **Create a new room**, and use the room steps below.
+
+## If the PDF is already in a room
+- Press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. The room shows "Auto-encrypted room" and the line "Text and files kept 1 day".
+- Press **Choose files** and pick the PDF. The page confirms with "1 file(s) uploaded!".
+- On the file row press **⋯**. The menu has Edit, Share, Share via QR code and Delete. Choose **Edit**.
+- On a computer the editor opens in a new browser tab. The original tab says "The editor is open in a new tab" and "Edit in the editor tab and save (Ctrl+S or File > Save) to replace the original in this room. Keep this tab open."
+- In the editor tab use Edit PDF, then Edit Text, and change the line. Save with the save icon at the top left or Ctrl+S. The original tab then shows "Saved: file name".
+- Press **Receive** on the file row to download it. The room copy has the new text.
+
+In the room version, **Save ▾** in the original tab lists "Save (overwrite original)", "Save to room as…" and "Download".
+
+## What was checked
+
+The test file was a one-page PDF made for this check, with two lines of Latin text: "Dummy invoice 2026" and "Total 120". The second line was changed to "Total 150". The PDF saved with Download and the copy received from the room were both run through a text extractor, and both gave "Dummy invoice 2026" and "Total 150". The file grew from 10.0 KB to 48.3 KB after saving.
+
+After editing, the editor listed its own font name for the line. If layout matters, open the saved PDF and look at it before you send it on.
+
+## On a phone
+
+In a phone-sized test (a 390 by 844 screen, with the browser identifying as an iPhone), Edit was in the file menu and opened the PDF on the same page. It showed the page with only Save ▾ and a close button, and typing on the text changed nothing. This was not tried on a real phone. Edit PDF text on a computer. If the PDF is on your phone, send it to a room and open that room on the computer.
+
+## Not tested
+- Scanned PDFs, where the text is a picture.
+- Password-protected PDFs and PDFs with form fields.
+- Large PDFs, many-page PDFs and text in other alphabets.
+- The result of "Save to room as…".
+
+## Keep it private
+- Editing from the Same network screen keeps the file on your device until you choose "Upload to the room".
+- Files shared on the **Same network** tab can be seen by other people on that internet connection. In a school, office or café, use a room instead.
+- A room says "Only devices in this room can open it. No password needed". Anyone who has the room's QR code or link can join, so share it only with people you trust.
+
+## Questions
+
+### Can I edit a PDF online without installing software?
+
+Yes, on a computer. Open Clipboard Share in a browser, press Edit a document, choose the PDF, press Edit PDF and then Edit Text, change the line and save with Download. There is nothing to install and no sign-in.
+
+### Does the original PDF change?
+
+Not when you edit on this device: Download saves a new copy and the file on your computer is left alone. If the PDF is in a room, "Save (overwrite original)" replaces the copy in that room. The menu also lists "Save to room as…"; that choice was not tested.
+
+### Can I edit a PDF on my phone?
+
+In a phone-sized test the PDF opened for viewing only, and typing on the text changed nothing. Use a computer browser for PDF text edits. A phone can still send the PDF to a room that you then open on the computer.
+
+### Can I edit text in a scanned PDF?
+
+That was not tested. The test file had real text lines. A scan is a picture of text, so there may be no text lines to select.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/extract-frame-from-video.html
+
+# Extract a frame from a video and save it as an image
+
+You want one still from a video: the exact moment, not a screenshot of a paused player. Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/), has a video editor that steps through the clip one frame at a time and saves the current frame as a PNG photo. This guide was checked on a desktop browser in December 2026 with a small test video.
+
+## The quick way: open the video on this device
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) on a computer. While nothing has been shared yet, the Same network screen shows a card titled "On your own? Edit a file first". Press **Edit a video** (the card says "Trim, convert, save a frame") and choose the video. The editor opens in a window over the page and shows the file name and size, for example "dummy.mp4 640×360 · 0:05.0 · 33 KB".
+- Find the moment. Press **Play** to watch, or step with **Previous frame** and **Next frame**. The position shows as "0:00.0 / 0:05.0". The editor lists its shortcuts: Space play, ←/→ one frame, Shift+←/→ one second.
+- Press **Save this frame as a photo** (shortcut F). A card appears with "Downloaded", the file name and "640×360 · 54 KB", and the browser saves the PNG to your download folder.
+- The file name is the video name plus the time of the frame in minutes, seconds and milliseconds. In the test, three frames in on a 25 frames-per-second video gave **dummy_00-00.120.png**.
+
+## If the video is in a room
+- Press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**.
+- Press **Choose files** and pick the video. On the file row press **⋯** and choose **Edit** (the menu is Edit, Share, Share via QR code, Delete).
+- The editor opens over the same page, with "Fetching the file…" for a moment. Move to the frame you want in the same way as above.
+- Press **Save this frame as a photo**. The button changes to "Saving…", the room list shows "In progress (1)" with "Locking" and "Uploading" for a moment, and then the PNG appears as its own file in the room. In the test, five frames in gave **dummy_00-00.200.png** (53.9 KB), and the editor said "Added to the room dummy_00-00.200.png 640×360 · 54 KB". This took a few seconds.
+- Press **Receive** on the new PNG row to download it. The editor stays open and the button is ready again.
+
+## What was checked
+
+The test video was a 5-second, 640 by 360 MP4 made for this check. The PNG received from the room was 640 by 360 pixels, the same as the video. The MP4 in the room stayed at 33.2 KB, so saving a frame does not replace the video. Other video sizes and lengths were not tested.
+
+The same editor also has trim, format (MP4 or WebM), target size and quality controls in its right panel, with a "Make and add to room" button. They are not covered here.
+
+## On a phone
+
+The app's help text says video editing works on a computer, and nothing in this guide was checked on a phone. If the video is on your phone, send it to a room and open that room on the computer.
+
+## Not tested
+- Long, high-resolution or very large videos.
+- MOV, WebM and M4V files. The test used an MP4, although the app's help lists the others.
+- Saving several frames in a row, and what happens when two frames get the same name.
+
+## Keep it private
+- Editing from the Same network screen keeps the video on your device. Nothing is uploaded unless you choose to.
+- Files shared on the **Same network** tab can be seen by other people on that internet connection. In a school, office or café, use a room instead.
+- A room says "Only devices in this room can open it. No password needed", and files are kept for 1 day. Anyone who has the room's QR code or link can join, so share it only with people you trust.
+
+## Questions
+
+### How do I save a frame from a video as an image?
+
+Open the video in the Clipboard Share editor, move to the frame with Previous frame and Next frame, and press "Save this frame as a photo". The frame is saved as a PNG file.
+
+### Does saving a frame lower the quality?
+
+In the test, a 640 by 360 video gave a 640 by 360 PNG, so the image was the same size as the video. Larger videos were not tested.
+
+### Does the original video change?
+
+No. In the room test the MP4 stayed at 33.2 KB and the frame was added as a separate PNG file.
+
+### Can I do this on a phone?
+
+The app's own help says video editing is for a computer, and this guide was only checked on a computer. Open the video from a computer browser.
 
 [Try it now](https://www.clipboardapp.org/en/)
 
