@@ -27,8 +27,19 @@ jobs:
         with:
           node-version: 22
 
+      - name: 게이트 파일이 바뀌지 않았는지 (바뀐 스크립트가 스스로를 통과시키지 못하게)
+        run: |
+          if ! git diff --quiet --no-renames origin/master...HEAD -- .github ops/scripts ops/auto-merge-allowlist.txt ops/auto-safety.json ops/content-rules.json ops/bands.json intent/goal.md; then
+            echo "게이트 파일 변경은 자동 머지할 수 없다 → pr/* 브랜치로 owner 승인"
+            git diff --name-only --no-renames origin/master...HEAD -- .github ops/scripts ops/auto-merge-allowlist.txt ops/auto-safety.json ops/content-rules.json ops/bands.json intent/goal.md
+            exit 1
+          fi
+
       - name: 허용목록 게이트
         run: node ops/scripts/check-allowlist.mjs origin/master
+
+      - name: 안전 검사 (스크립트·새 외부 주소·운영 규칙)
+        run: node ops/scripts/check-auto-safety.mjs origin/master
 
       - name: SEO/콘텐츠 평가
         run: node ops/scripts/check-seo.mjs
@@ -52,6 +63,7 @@ jobs:
           git fetch origin master
           git rebase origin/master
           node ops/scripts/check-allowlist.mjs origin/master
+          node ops/scripts/check-auto-safety.mjs origin/master
           node ops/scripts/check-seo.mjs
           git push origin HEAD:master
           git push origin --delete "$GITHUB_REF_NAME"

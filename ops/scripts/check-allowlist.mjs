@@ -17,7 +17,8 @@ const toRegex = (p) => new RegExp('^' + p
 const regexes = patterns.filter(p => !p.startsWith('!')).map(toRegex)
 const denies = patterns.filter(p => p.startsWith('!')).map(p => toRegex(p.slice(1)))
 
-const changed = execSync(`git diff --name-only ${base}...HEAD`, { encoding: 'utf8' })
+// --no-renames: 이름 바꾸기는 새 이름만 나와서, 허용 밖 파일을 허용 폴더로 옮기며 지우는 변경이 통과하던 것을 막는다
+const changed = execSync(`git diff --name-only --no-renames ${base}...HEAD`, { encoding: 'utf8' })
   .split('\n').filter(Boolean)
 
 if (changed.length === 0) {
