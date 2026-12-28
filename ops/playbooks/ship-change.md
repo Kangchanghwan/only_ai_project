@@ -2,7 +2,7 @@
 
 ## 공통
 1. 오늘 worktree에서 브랜치 생성: `git switch -c auto/YYYYMMDD-<slug>` (허용 경로 밖이면 `pr/...`).
-2. 변경 → `node ops/scripts/check-seo.mjs` → `node ops/scripts/check-allowlist.mjs origin/master` 로 로컬 확인.
+2. 변경 → `node ops/scripts/check-seo.mjs` → `node ops/scripts/check-allowlist.mjs origin/master` → 커밋한 뒤 `node ops/scripts/check-auto-safety.mjs origin/master` 로 로컬 확인.
    (로컬 샌드박스는 rollup 네이티브 모듈이 막혀 vitest를 못 돌린다. 테스트는 Actions에 맡긴다.)
 3. 커밋 메시지: `<type>(<scope>): <요약> (intent NNNN)`. 본문에 근거 수치 1줄.
 4. `git push origin HEAD`. auto/* 는 Actions가 게이트 통과 시 master로 머지하고 브랜치를 지운다.

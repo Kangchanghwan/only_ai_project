@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: node ops/scripts/check-seo.mjs
+      - run: node --test ops/scripts/*.test.mjs
 
   frontend:
     runs-on: ubuntu-latest
