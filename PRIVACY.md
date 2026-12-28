@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 ## Overview
 
@@ -43,6 +43,17 @@ We use the collected information to:
 We do not sell, trade, or otherwise transfer your information to third parties. Your files and content are only accessible to:
 - Users who have the specific room code
 - Our service infrastructure for the purpose of file delivery and synchronization
+
+## Clipboard Share Printing (Windows app)
+
+Clipboard Share Printing is a companion app that prints files on the printer connected to your PC. It has no account and no analytics.
+
+- **What it sends to our server**: the app version, the Windows platform name, a random device ID created on your PC, and connection messages used to find other devices. Our server also sees your public IP address, which it uses to match devices on the same network.
+- **What other devices see**: devices on the same network can see that a printing PC is available, its assigned nickname, the names of its printers, and the status of jobs they sent.
+- **Files, same Wi-Fi**: a file sent over a direct connection goes from the phone or tablet to the PC without passing through our server.
+- **Files, approval requests**: if a direct connection isn't possible, or you require approval, the PC downloads the file you shared from our temporary storage to count pages, and again when you approve it.
+- **What stays on the PC**: your settings, the random device ID, and a log with times, device nicknames, page counts and errors. The app does not store the files it prints or write their names to its log. Windows and your printer may keep their own print queue records.
+- **Your control**: pause printing, require approval for every request, block a device, or quit from the taskbar icon. Uninstalling the app removes its settings and log.
 
 ## Security
 
