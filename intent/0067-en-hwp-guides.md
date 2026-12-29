@@ -39,3 +39,4 @@ intent 0066과 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 클릭
 
 ## Result
 - 2026-12-23: 배포 2eba323(auto/20261223-en-hwp-guides 자동 머지), 라이브 200. 메인 검수에서 확인 안 된 문장('Saving may change fonts...') 1개 뺌. 라이브 판정은 별도 하위 에이전트가 함: canonical·noindex·내부 링크 8개·금지어·허브·sitemap 모두 pass. GSC 색인 요청 2건(둘 다 '등록되지 않음' 상태에서 요청됨). 색인 확인 12-30부터 URL 검사(재요청 금지).
+- 2026-12-29 URL 검사(재요청 없음): 두 페이지 모두 'URL이 Google에 등록되어 있음'(hwp-to-pdf 마지막 크롤링 12-24, open-hwp-file-without-hancom 12-23). 색인일은 12-24로 둔다. GSC 11-30~12-27: hwp-to-pdf 클릭 0 / 노출 1 / 8.0위, open-hwp 0 / 5 / 39.0위. +7 판독 12-31, +28 판독 01-21.

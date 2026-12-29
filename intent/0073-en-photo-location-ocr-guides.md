@@ -42,3 +42,4 @@ intent 0071·0072와 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 
 
 ## Result
 - 2026-12-29: 로컬 커밋, 메인 검수 대기(push 안 함).
+- 2026-12-29: 배포 af2a11f(auto/20261229-en-photo-guides 자동 머지), 라이브 200. 메인 검수: 앱 도움말 인용(edit3, privateHelper)을 en.json과 대조해 통과, 확인 못 한 경로(빈 화면 Edit a photo, 실제 폰, HEIC)는 미시험으로 적힘. 라이브 판정은 별도 하위 에이전트: canonical·noindex·내부 링크 10개씩 전부 200·금지어 없음('first'는 CSS 선택자)·GA 없음·허브·sitemap·들어오는 링크 3곳 pass. GSC 색인 요청 2건(둘 다 '등록되지 않음'에서 요청). 색인 확인 01-05 URL 검사(재요청 금지).
