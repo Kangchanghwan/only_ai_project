@@ -3710,6 +3710,136 @@ The app's own help says video editing is for a computer, and this guide was only
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/remove-location-from-photo.html
+
+# Remove location from a photo before you send it
+
+A photo from a phone can carry the place where it was taken as GPS data, plus the camera model, inside the file. To remove GPS from a photo, or to remove EXIF data online before you send it, you can use the Location data tab in Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) with a built-in photo editor. It runs in a browser tab with no account. This guide was checked on a desktop browser in December 2026 with a test JPG made for this check.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Close the invite window with **Close**. Press **Choose files** and pick the photo. A notice says "1 file(s) uploaded!".
+- On the photo row press **⋯**. The menu lists Edit, Copy image, Share, Convert to PDF, Share via QR code and Delete. Choose **Edit**. The editor opens in a window over the page and shows the file name and size, for example "dummy-gps.jpg 800×600 · 15 KB". Its tabs are Compress & Convert, Crop, Draw, Background, Location data, Mosaic, OCR and Document PDF.
+- Choose **Location data**. The test file showed two rows: "Location (GPS) Found" and "Camera Found". The tab only tells you whether the data is there. It did not show a map or the coordinates. A line under the rows says "Compressing, converting or pixelating also removes location data automatically".
+- Press **Remove location data**. The panel changes to a check mark and "Removed", and the window title shows "Modified".
+- Press **Save ▾**. The menu has **Upload to the room as a new file** and **Download**. With the upload, the editor says "Uploaded as a new file: dummy-gps-edited.jpg" and the room lists both files. With Download, the browser saves dummy-gps-edited.jpg. The new name is the original name with -edited added. Send this file, not the original.
+
+## What was checked
+
+The test photo was an 800 by 600 JPG of plain shapes, made with Python Pillow, with GPS coordinates, a camera make and a camera model written into its EXIF data. The editor listed GPS and Camera as Found before the change. I pressed Remove location data and used Download. When I read the saved dummy-gps-edited.jpg with Pillow, it was still an 800 by 600 JPEG, and it had no GPS, no make, no model and no EXIF tags at all.
+
+In the room, the original stayed at 14.9 KB and the edited copy appeared as its own file at 14.7 KB, so the original is not replaced. I read only the downloaded copy with Pillow, not the room copy.
+
+A test file with three tags is not a real phone photo. Real photos can carry more information, such as the time they were taken. If it matters, open the saved file in an EXIF viewer before you send it.
+
+## On a phone
+
+The app's help text says photos can be cleared of location info on both PC and phone. This guide was run on a computer only. In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the editor opened over the page and had a Location data tab, but I did not run the removal there, and I have not tried it on a real phone.
+
+Phones also have their own options. An iPhone can leave the location out when you share a photo from the Photos share sheet (the Options button). They were not tested for this guide. The editor here is useful when the photo is already on your computer, or when you want the cleaned copy as a separate file.
+
+## Not tested
+- Photos taken with a real phone camera, HEIC photos, and files with other tags such as capture time.
+- PNG and WEBP photos. The app help lists them as supported, but the test used a JPG.
+- The "Edit a photo" button on an empty Same network screen. I did not try it.
+- Large or many-megapixel photos, and removing location from several photos at once.
+
+## Keep it private
+- A room says "Only devices in this room can open it. No password needed", and files are kept for 1 day. Anyone who has the room's QR code or link can join, so share it only with people you trust.
+- Files shared on the **Same network** tab can be seen by other people on that internet connection. In a school, office or café, use a room instead.
+- Remember that the original photo still has its location. Delete it from the room when you are done, and send only the edited file.
+
+## Questions
+
+### How do I remove location from a photo before sending it?
+
+Open the photo in the Clipboard Share editor from a room, choose the Location data tab, press "Remove location data" and save the result as a new file with "Save ▾". Send the new file.
+
+### Does it remove all EXIF metadata?
+
+In the test, the file I made had GPS, camera make and camera model tags. After saving, Pillow found no GPS, no make or model, and no EXIF at all. Real phone photos can carry more tags, and those were not tested.
+
+### Does the original photo change?
+
+No. In the room test the original stayed at 14.9 KB and the edited copy was added as a separate file of 14.7 KB.
+
+### Do I need an account or an app?
+
+No. The test used a browser tab and a new room, with no sign-up and nothing installed.
+
+### Can I do this on a phone?
+
+The app help text says clearing location info works on both PC and phone, but this guide was only run on a computer. A phone-sized window showed the Location data tab in the editor, and I did not use it on a real phone.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/extract-text-from-image.html
+
+# Extract text from an image and copy it to your PC
+
+You have a photo or screenshot with text in it and you want the words as text, not as a picture. To extract text from an image, turn an image into text, or copy text from a photo to a PC, you can use the OCR tab in Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) that has a photo editor built in. It is an OCR tool you can use online for free with no sign-up and nothing to install. This guide was checked on a desktop browser in December 2026 with a test PNG made for this check.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Close the invite window with **Close**. Press **Choose files** and pick the image. A notice says "1 file(s) uploaded!". If the image is on your phone, open the same room on the phone and add it there.
+- On the image row press **⋯** and choose **Edit**. The editor opens in a window over the page. Choose the **OCR** tab. It shows two language buttons, **한국어** and **English**. In the English screen, English was already highlighted.
+- A card says "Getting the text recognition tool · about 38 MB · one time only" with a **Get** button. Press it. The panel shows "Downloading tools", then "Preparing", then "Looking for text". In the test the lines were on screen about 8 seconds after pressing Get.
+- The text is listed one line per row, each with a check box, under the note "Pick lines to use only those, or leave empty to use all". The test image had three lines and all three came out exactly as written: "Meeting notes: May 14", "Buy 3 apples and 2 pears" and "Call Anna at 5 pm".
+- With nothing ticked the buttons are **Copy all** and **Send to room**. After ticking two lines they read **Copy 2 lines** and **Send 2 lines to room** (with one line, "Copy 1 lines"). Copy shows "Copied to clipboard", and you can paste with Ctrl+V. Send to room adds the text to the room as a text item that shows only its opening line with a "Show more" button.
+
+## What was checked
+
+The test image was a 1000 by 420 PNG (22 KB) with three lines of black text at 48 pixel size on a white background, drawn with Python Pillow. The result matched the image line for line. That is the easy case. Small print, handwriting, tilted photos, coloured backgrounds and tables were not tested, and OCR can misread them, so read the lines before you use them.
+
+I did not paste the copied text into a document. I only saw the "Copied to clipboard" notice and the text item in the room after Send to room.
+
+## Languages
+
+The OCR tab offered two languages, 한국어 and English, and you pick one at a time. For an image with text in another language, this tab does not list one.
+
+## On a phone
+
+The app's help text says OCR also works on a phone, only more slowly than on a PC. In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the editor opened over the page, the tabs sat along the bottom with OCR among them, and the same language buttons, "Get" card and lines appeared, with Copy all and Send to room at the bottom. The second run there took under 2 seconds on my Mac. I have not tried it on a real phone, so the speed on one is unknown.
+
+Phones also have their own tools for this. iPhone has Live Text for selecting text in a photo and Google Lens can copy text from a photo. They were not tested for this guide. The OCR tab here is handy when the image is on a computer, or when you want the lines as text in a room.
+
+## Not tested
+- Real photos of documents, receipts, signs or handwriting, and screenshots with busy backgrounds.
+- Korean text, and mixed Korean and English text.
+- The "Edit a photo" button on an empty Same network screen. I did not try it.
+- Pasting the copied text into other apps, and long text with many lines.
+
+## Keep it private
+- A room says "Only devices in this room can open it. No password needed", and files are kept for 1 day. Anyone who has the room's QR code or link can join, so share it only with people you trust.
+- Files shared on the **Same network** tab can be seen by other people on that internet connection. In a school, office or café, use a room instead.
+- Delete the image and any text you sent to the room when you are done.
+
+## Questions
+
+### How do I extract text from an image online?
+
+Add the image to a Clipboard Share room, press the ⋯ button, choose Edit, open the OCR tab, pick English or 한국어, press Get when the tool card appears, and then copy the lines it finds.
+
+### Is it free and do I need to sign up?
+
+Clipboard Share needs no sign-up and nothing to install, and the test used a browser tab and a new room with no account.
+
+### How accurate is the text it reads?
+
+In the test, a clean image with three lines of large black text on white gave all three lines exactly as written. Small text, handwriting, skewed photos and screenshots with busy backgrounds were not tested, so check the result before you rely on it.
+
+### How long does it take?
+
+On my Mac, about 8 seconds from pressing Get to seeing the lines, including the one-time tool download. When I ran it again after reloading the page, it took under 2 seconds. Times on other devices will differ.
+
+### Can I copy text from a photo on a phone?
+
+The app help says OCR also works on a phone, only more slowly than on a PC. In a phone-sized window the OCR tab was there and worked, but I have not tried it on a real phone.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html
 
 # PCとスマホでクリップボードを共有する方法（Windows・iPhone・Android）
