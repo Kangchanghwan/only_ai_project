@@ -3917,6 +3917,82 @@ The editor says "Compressing, converting or pixelating also removes location dat
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/compress-image-online.html
+
+# Compress an image online and reduce photo size before you send it
+
+A photo is too heavy for an upload form, an email or a slow connection. You can compress an image online, free and with no sign up, in the photo editor of Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) that runs in a browser tab. The same tab can compress a JPG, shrink the pixel size or convert the format. This guide was checked on a desktop browser in December 2026 with two generated pictures: a 2.71 MB JPG of 3000 by 2000 pixels and a small PNG drawing.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Press **Choose files** and pick the photo. If an invite window appears, press **Close**.
+- On the photo row press **⋯** and choose **Edit**. The editor opens in a window over the page on the **Compress & Convert** tab. The top shows the file name, pixel size and file size, for example "compress-test-photo.jpg 3000×2000 · 2.71 MB".
+- Under **Output format**, pick one of JPG, PNG, WEBP, AVIF, GIF, BMP, TIFF or ICO.
+- Under **Target size**, pick a smaller target, or under **Long side** pick **2048px** or **1280px**. For the test JPG the target buttons were Original, 50% · ~1.35MB, 30% · ~831KB, Under 1MB, Under 500KB and Custom.
+- There is no apply button on this tab. A notice such as "Converting to JPG" appears, then the panel shows the result, for example "2.71 MB → 499 KB" and "-82%". The preview is split into **Original** and **Result** so you can compare them.
+- Press **Save ▾** and choose **Upload to the room as a new file** or **Download**. The new file has -edited added to its name, for example compress-test-photo-edited.jpg.
+
+## Compress a JPG to a target size
+
+Press **Under 500KB** to reduce photo size for a form with a limit. In the test, the 2.71 MB JPG came out at 499 KB and kept its 3000 by 2000 pixels. The **Advanced** section showed "Quality 92 · Auto" before the choice and "Quality 70 · Auto" after it. It also has a quality slider from 1 to 100.
+
+These numbers belong to one generated test picture. Another photo can end up larger or smaller and can lose more or less detail, so zoom in on the result before you use it.
+
+## Reduce image size by pixels
+
+To reduce image size before sending, you can also shorten the long side. With the target set back to **Original** and **1280px** chosen, the same JPG became 1280 by 853 pixels and 461 KB, shown as -83%. This suits a photo that will only be viewed on a screen. Keep the original if you may need to print or crop it later.
+
+## Convert an image to WEBP
+
+Choose **WEBP** under **Output format**. A PNG drawing of 800 by 600 pixels was converted this way. The downloaded file opened as WEBP at 800 by 600, and it went from 4,600 bytes to 3,740 bytes. The panel rounds small files, so it read "4 KB → 4 KB" with "-19%". Check that the place you are sending it to accepts WEBP, and pick JPG if you are not sure.
+
+## What was checked
+
+The downloaded files were opened with Python Pillow. Both JPG copies and the WEBP copy matched the pixel sizes above. The test JPG had been given made-up GPS coordinates, a camera make and a camera model, and neither compressed JPG had any EXIF tags left. The editor's help line reads "Compressing, converting or pixelating also removes location data automatically".
+
+In the room, the original JPG stayed at 2.7 MB and the 500KB copy appeared as its own file at 498.6 KB, so the original is not replaced. The files read with Pillow were the downloaded ones, not the room copies.
+
+## On a phone
+
+The app's help text says photos can be compressed or converted on both PC and phone. In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the Compress & Convert tab was there with the output formats, target sizes, long side choices and Save. Nothing was converted or saved in that window, and no real phone was used.
+
+## Not tested
+- Real camera photos, HEIC files, very large photos, and several photos at once.
+- The Custom target, the 2048px choice, moving the quality slider by hand, and the AVIF, GIF, BMP, TIFF and ICO outputs.
+- PNG files with transparent areas.
+- Other tools such as TinyPNG or Squoosh. No comparison of size or picture quality was made.
+
+## Before you share
+- Open the saved file and zoom in on small text and fine edges. If they look rough, go back and pick a larger target.
+- The original, with any location data it had, is still in the room. Share the new file, and delete the original when you are done.
+- A room says "Only devices in this room can open it. No password needed", text and files are kept for 1 day, and the limit is 5GB per file. Anyone with the room's QR code or link can join, so show it only to people you trust.
+- Files shared on the **Same network** tab can be seen by other devices on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### How do I compress an image online for free with no sign up?
+
+Open Clipboard Share, make a room, add the photo, then press ⋯ > Edit. On the "Compress & Convert" tab pick a target size or a long side, then press "Save ▾". The test needed no account and nothing installed.
+
+### Can I compress a JPG to under 500KB?
+
+The editor has an "Under 500KB" choice. In the test a 2.71 MB JPG of 3000 by 2000 pixels came out at 499 KB with the same pixel size. A different photo can give a different result, so read the new size on screen.
+
+### Can I convert an image to WEBP?
+
+Yes. Choose "WEBP" under "Output format". In the test a small PNG drawing of 800 by 600 pixels went from 4,600 bytes to 3,740 bytes as WEBP.
+
+### Does compressing change the original photo?
+
+No. In the room test the original stayed at 2.7 MB and the compressed copy was added as a separate file of 498.6 KB.
+
+### Does compressing remove the location data?
+
+The editor says "Compressing, converting or pixelating also removes location data automatically". In a test, the downloaded compressed JPG had no GPS, camera tags or other EXIF left.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html
 
 # PCとスマホでクリップボードを共有する方法（Windows・iPhone・Android）
