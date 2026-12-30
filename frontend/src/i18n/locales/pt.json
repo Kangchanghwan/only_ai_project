@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Agora abra no seu outro dispositivo",
+    "waitingToast": "Salvo. Vai aparecer quando outro dispositivo entrar",
+    "filesStay": "Os arquivos continuam em \"{room}\". Envie-os novamente aqui para compartilhar",
     "title": "Traga outro dispositivo",
     "share": "Compartilhar",
     "showQr": "Mostrar QR",

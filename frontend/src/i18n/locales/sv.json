@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Öppna det nu på din andra enhet",
+    "waitingToast": "Sparat. Det visas när en annan enhet ansluter",
+    "filesStay": "Filerna ligger kvar i ”{room}”. Ladda upp dem här igen för att skicka dem",
     "title": "Hämta in en annan enhet",
     "share": "Dela",
     "showQr": "Visa QR",

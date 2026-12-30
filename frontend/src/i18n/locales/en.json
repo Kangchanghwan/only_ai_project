@@ -1048,7 +1048,8 @@
   },
   "inviteCard": {
     "waitingTitle": "Now open it on your other device",
-    "waitingToast": "Saved. It will be there when your other device joins",
+    "waitingToast": "Saved. It will show up when another device joins",
+    "filesStay": "Files stay in '{room}'. Upload them here again to send them",
     "title": "Bring in another device",
     "share": "Share",
     "showQr": "Show QR",

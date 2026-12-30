@@ -22,6 +22,7 @@ import { useShownOnce } from '../../composables/ui/useShownOnce'
 import InvitePanel from './InvitePanel.vue'
 import EditStartCard from './EditStartCard.vue'
 import InviteCard from '../mobile/InviteCard.vue'
+import { allMine } from '../../utils/waitingItems'
 import { EMPTY_STATE_QR_URL } from '../../utils/emptyState'
 const PhoneConnectSheet = lazyComponent(() => import('../sheets/PhoneConnectSheet.vue'))
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
@@ -203,8 +204,7 @@ const showIpPanel = computed(() => props.scope === 'ip' && isWide.value && !list
 // 혼자서 먼저 보낸 뒤: 목록에 내가 보낸 것만 있고 아직 받을 기기가 없으면 여는 방법(QR·링크)을 계속 보인다
 const waitingAlone = computed(() => {
   if (props.scope !== 'ip' || listLoading.value || ipRoomDevices.value.length === 0 || ipOthers.value.length > 0) return false
-  const items = [...props.files, ...props.texts]
-  return items.length > 0 && items.every((x) => !!x.sender && sameIdentity(x.sender.identity, myIdentity.value))
+  return allMine([...props.files, ...props.texts], myIdentity.value)
 })
 const peerLeft = computed(() => !isGroupRoom.value && currentRoom.value?.status === 'left')
 // 상대 오프라인: 파일은 올릴 수 있고(상대가 나중에 받음), 텍스트도 10분 보관되므로 보낼 수 있다

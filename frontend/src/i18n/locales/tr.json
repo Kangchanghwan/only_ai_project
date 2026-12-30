@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Şimdi diğer cihazınızda açın",
+    "waitingToast": "Kaydedildi. Başka bir cihaz katılınca görünecek",
+    "filesStay": "Dosyalar \"{room}\" içinde kaldı. Göndermek için buraya yeniden yükleyin",
     "title": "Başka bir cihaz ekleyin",
     "share": "Paylaş",
     "showQr": "QR göster",

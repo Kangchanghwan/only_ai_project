@@ -282,7 +282,7 @@ export function createPairing({ socket, onPaired, qrVerify = null }) {
         try {
           onPaired?.({
             roomId: p.roomId, peer, roomToken: p.roomToken, roomTokenTtlSec: p.roomTokenTtlSec,
-            ticket: isStr(p.ticket) ? p.ticket : null, roomSecret, role: s.role
+            ticket: isStr(p.ticket) ? p.ticket : null, roomSecret, role: s.role, viaQr: !!s.viaQr
           })
         } catch (e) {
           console.error('[pairing] onPaired error:', e?.message || e)

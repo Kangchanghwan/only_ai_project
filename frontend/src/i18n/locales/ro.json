@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Acum deschide-l pe celălalt dispozitiv",
+    "waitingToast": "Salvat. Va apărea când se alătură alt dispozitiv",
+    "filesStay": "Fișierele rămân în „{room}”. Încarcă-le din nou aici ca să le trimiți",
     "title": "Adu un alt dispozitiv",
     "share": "Distribuie",
     "showQr": "Arată codul QR",

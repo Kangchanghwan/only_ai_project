@@ -69,10 +69,12 @@ export function usePairingFlow(ctx) {
     },
     getRoomDevices: (roomId) => ctx.socket.privateRoomDevices?.value?.[roomId] ?? null,
     getMySocketId: () => ctx.socket.mySocketId?.value ?? null,
-    onRoomReady: async (roomId) => {
+    onRoomReady: async (roomId, _peer, { fromMyQr = false } = {}) => {
       // 새 방 탭으로 자동 이동하고, 그 방의 파일 목록을 불러온다
       ctx.shareScope.setScope(scopeForPrivateRoom(roomId))
       await ctx.fileManager.loadFilesFromRooms(listRoomIds.value, { limit: FILE_PAGE_SIZE })
+      // 내 QR·링크로 다른 네트워크 기기가 들어왔다: 혼자 먼저 보낸 글을 새 방에도 보낸다
+      if (fromMyQr) await ctx.carryWaitingItems?.(roomId)
     }
   })
   // 받은 요청 시트: 요청 + (내가 수락해서 상대 확인을 기다리는 동안 같은 시트의 대기 문구). 옛 흐름의 그림 확인 시트가 뜨면 숨긴다

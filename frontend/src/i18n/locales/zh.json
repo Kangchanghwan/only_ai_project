@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "现在在另一台设备上打开",
+    "waitingToast": "已保存。其他设备加入后就会显示",
+    "filesStay": "文件仍在“{room}”中。如需发送，请在此重新上传",
     "title": "邀请另一台设备",
     "share": "分享",
     "showQr": "显示二维码",

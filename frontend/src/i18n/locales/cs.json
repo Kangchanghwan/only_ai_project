@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Teď to otevřete na druhém zařízení",
+    "waitingToast": "Uloženo. Zobrazí se, jakmile se připojí další zařízení",
+    "filesStay": "Soubory zůstaly v „{room}“. Chcete-li je poslat, nahrajte je sem znovu",
     "title": "Přidat další zařízení",
     "share": "Sdílet",
     "showQr": "Ukázat QR",
