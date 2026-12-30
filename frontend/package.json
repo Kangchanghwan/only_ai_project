@@ -9,6 +9,7 @@
     "build:prod": "vite build --mode production && node scripts/build-cli.mjs",
     "build:seo": "vite build --mode production && node scripts/build-cli.mjs && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "smoke": "node scripts/smoke-prod.mjs",
     "prerender": "node scripts/prerender.mjs",
     "assets:brand": "node scripts/generate-brand-assets.mjs",
     "test": "vitest",

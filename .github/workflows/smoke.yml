@@ -1,0 +1,55 @@
+name: smoke (배포 뒤 운영 고정 시험)
+
+# 화면·백엔드 코드가 master에 들어오면 Vercel 배포가 끝나기를 기다렸다가 운영 사이트를 실제로 써 본다.
+# 백엔드는 따로 배포하므로(ops/scripts/deploy-backend.sh) 배포한 뒤 손으로 한 번 더 돌린다: Actions → smoke → Run workflow
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'frontend/src/**'
+      - 'frontend/index.html'
+      - 'frontend/vite.config.js'
+      - 'frontend/package-lock.json'
+      - 'frontend/scripts/smoke-prod.mjs'
+      - '.github/workflows/smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: read
+
+# 도는 중에 끊으면 시험 파일과 방이 남으므로 취소하지 않고 차례로 돌린다
+concurrency:
+  group: smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 이 커밋의 Vercel 배포가 끝날 때까지 기다린다
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            s=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" --jq '[.statuses[]|select(.context=="Vercel")][0].state // "none"')
+            echo "$i $s"
+            case "$s" in success) sleep 10; exit 0;; failure|error) echo "Vercel 배포 실패"; exit 1;; esac
+            sleep 15
+          done
+          echo "Vercel 배포가 10분 안에 끝나지 않음"; exit 1
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - name: 운영 고정 시험
+        working-directory: frontend
+        env:
+          SMOKE_CHROME: /usr/bin/google-chrome
+        run: npm run smoke

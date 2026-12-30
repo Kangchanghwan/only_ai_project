@@ -4,7 +4,9 @@
  *
  * - 감지: 방 ID 형식 조작(1번), 없는 API 주소 훑기(1분 10번), 인증 실패 반복(5분 10번). 뒤의 둘은 접속 IP별로 센다.
  *   기준은 2026-12-23~27 운영 로그로 맞췄다(인증 실패 10번 기준 헛알림 0회).
- * - 묶음: 같은 종류는 10분에 한 번만 알리고, 그 사이 더 온 것은 10분 뒤 한 번에 요약한다.
+ * - 거절 급증: 429로 거절한 요청이 10분에 100번이면 알린다. 공격보다는 정상 사용자가 막힌 신호다
+ *   (2026-12-29 앱이 같은 요청을 되풀이해 2.4만 번 거절됐는데 아무 알림이 없었다). IP를 쓰지 않고 전체를 센다.
+ * - 묶음: 같은 종류는 10분(거절 급증은 1시간)에 한 번만 알리고, 그 사이 더 온 것은 그 뒤 한 번에 요약한다.
  * - IP: 횟수를 셀 때 메모리에서만 쓴다. 알림에도 로그에도 남기지 않는다 (공격자가 IP를 계속 바꿔 쓸모가 없었다, 2026-12-27).
  * - 전달: 중계 서버(ALERT_URL) → 폰 앱. 1분 안에 폰이 받지 못하면 웹 알림(OWNER_PUSH_SUBSCRIPTION)으로 한 번 더.
  *   둘 다 안 되면 ERROR 로그를 남겨 ops-watcher가 메일로 알린다.
@@ -18,14 +20,15 @@ import logger from '../utils/logger';
 import { isAllowedPushEndpoint, isValidPushKeys } from './pushStore';
 import { isPushEnabled } from './pushNotifier';
 
-export type SecurityKind = 'room_id_format' | 'unknown_api' | 'auth_fail';
+export type SecurityKind = 'room_id_format' | 'unknown_api' | 'auth_fail' | 'rate_limited';
 
-export const SECURITY_RULES: Record<SecurityKind, { count: number; windowMs: number; title: string }> = {
+export const ALERT_COOLDOWN_MS = 10 * 60_000;
+export const SECURITY_RULES: Record<SecurityKind, { count: number; windowMs: number; title: string; cooldownMs?: number; note?: string }> = {
     room_id_format: { count: 1, windowMs: 60_000, title: '공격 의심: 방 ID 조작 시도' },
     unknown_api: { count: 10, windowMs: 60_000, title: '공격 의심: 없는 주소 훑기' },
     auth_fail: { count: 10, windowMs: 5 * 60_000, title: '공격 의심: 인증 실패 반복' },
+    rate_limited: { count: 100, windowMs: 10 * 60_000, title: '요청 거절 급증', cooldownMs: 60 * 60_000, note: '정상 사용자가 막혔을 수 있음' },
 };
-export const ALERT_COOLDOWN_MS = 10 * 60_000;
 export const ALERT_CONFIRM_MS = 60_000;
 /** 세고 있는 IP 수 상한. 넘으면 오래된 것부터 버린다 (IP를 바꿔 가며 메모리를 채우지 못하게) */
 export const MAX_TRACKED = 5000;
@@ -38,7 +41,7 @@ export interface AlertDeps {
     deliver?: (message: AlertMessage) => Promise<void>;
 }
 
-interface Hits { times: number[] }
+interface Hits { seen: { t: number; request: string }[] }
 interface Burst { total: number; paths: Map<string, number>; firstAt: number; timer: ReturnType<typeof setTimeout> | null }
 
 const kstTime = (t: number): string =>
@@ -70,26 +73,31 @@ export class SecurityMonitor {
         const t = this.now();
 
         const burst = this.bursts.get(kind);
-        if (burst) { // 이미 알린 공격이 이어지는 중: 세기만 하고 10분 뒤 요약한다
+        if (burst) { // 이미 알린 일이 이어지는 중: 세기만 하고 나중에 요약한다
             burst.total += 1;
             bump(burst.paths, request, 200);
             return;
         }
 
         const key = `${kind}|${ip}`;
-        const h = this.hits.get(key) ?? { times: [] };
-        h.times = h.times.filter((x) => t - x < rule.windowMs);
-        h.times.push(t);
+        const h = this.hits.get(key) ?? { seen: [] };
+        h.seen = h.seen.filter((x) => t - x.t < rule.windowMs);
+        h.seen.push({ t, request });
         this.hits.delete(key); // 다시 넣어 최근 순서를 유지한다
         this.hits.set(key, h);
         if (this.hits.size > MAX_TRACKED) this.hits.delete(this.hits.keys().next().value as string);
-        if (h.times.length < rule.count) return;
+        if (h.seen.length < rule.count) return;
 
         this.hits.delete(key);
-        const count = h.times.length;
-        this.send(rule.title, [`${kstTime(t)} · ${count}번 · 모두 거절함`, `요청: ${request}`]);
+        const paths = new Map<string, number>();
+        for (const x of h.seen) bump(paths, x.request, 200);
+        this.send(rule.title, [
+            `${kstTime(t)} · ${h.seen.length}번 · 모두 거절함`,
+            `요청: ${topKeys(paths, MAX_PATHS).join(', ')}`,
+            ...(rule.note ? [rule.note] : []),
+        ]);
         const next: Burst = { total: 0, paths: new Map(), firstAt: t, timer: null };
-        next.timer = setTimeout(() => this.finish(kind), ALERT_COOLDOWN_MS);
+        next.timer = setTimeout(() => this.finish(kind), rule.cooldownMs ?? ALERT_COOLDOWN_MS);
         next.timer.unref?.();
         this.bursts.set(kind, next);
     }
@@ -100,7 +108,7 @@ export class SecurityMonitor {
         // 뒤따른 요청이 기준에 못 미치면 요약하지 않는다. 형식 조작(기준 1번)은 한 번이라도 알린다
         if (!b || b.total < SECURITY_RULES[kind].count) return;
         this.send(`${SECURITY_RULES[kind].title} (계속됨)`, [
-            `${kstTime(b.firstAt)}부터 10분 동안 ${b.total}번 더 · 모두 거절함`,
+            `${kstTime(b.firstAt)}부터 ${(SECURITY_RULES[kind].cooldownMs ?? ALERT_COOLDOWN_MS) / 60_000}분 동안 ${b.total}번 더 · 모두 거절함`,
             `요청: ${topKeys(b.paths, MAX_PATHS).join(', ')}`,
         ]);
     }
@@ -193,13 +201,21 @@ const kindOf = (req: Request, res: Response): SecurityKind | null => {
     const mark = res.locals.security as SecurityKind | 'skip' | undefined;
     if (mark === 'skip') return null;
     if (mark) return mark;
+    if (res.statusCode === 429) return 'rate_limited';
     if (res.statusCode === 401 || res.statusCode === 403) return 'auth_fail';
     // 맞는 라우트가 없을 때만 req.route가 비어 있다. "파일이 없음" 같은 정상 404는 세지 않는다
     if (res.statusCode === 404 && !req.route) return 'unknown_api';
     return null;
 };
 
-/** /api 응답이 끝날 때 의심 요청을 센다 */
+/** 방·파일 id를 뺀 기능 주소만 남긴다 (파일마다 주소가 달라 알림에서 묶이지 않는다) */
+const featurePath = (path: string): string => {
+    const parts = path.split('/');
+    const cut = parts.findIndex((p, i) => i > 0 && (/^(room|prv)-|[0-9a-f]{12}/.test(p) || !/^[a-z][a-z0-9-]*$/.test(p)));
+    return (cut < 0 ? parts : parts.slice(0, cut)).join('/') || '/';
+};
+
+/** /api 응답이 끝날 때 의심 요청과 거절(429)을 센다. 요청 제한보다 먼저 등록해야 제한이 거절한 것도 보인다 */
 export const securityMonitor = (monitor: () => SecurityMonitor = getSecurityMonitor, enabled: () => boolean = () => alertConfig() !== null) =>
     (req: Request, res: Response, next: NextFunction): void => {
         if (!enabled()) { next(); return; }
@@ -207,6 +223,10 @@ export const securityMonitor = (monitor: () => SecurityMonitor = getSecurityMoni
             try {
                 const kind = kindOf(req, res);
                 if (!kind) return;
+                if (kind === 'rate_limited') {
+                    monitor().record(kind, '', `${req.method} ${featurePath(req.originalUrl.split('?')[0]).slice(0, 80)}`);
+                    return;
+                }
                 const ip = extractClientIp({ headers: req.headers, address: req.socket.remoteAddress }) ?? '알 수 없음';
                 const path = maskUrl(req.originalUrl).split('?')[0].slice(0, 80);
                 monitor().record(kind, ip.slice(0, 45), `${req.method} ${path}`);

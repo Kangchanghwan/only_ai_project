@@ -92,11 +92,12 @@ app.use('/api', (_req, res, next) => {
     next();
 });
 
+// 공격 의심 요청·거절 급증 감지 (운영자 폰 알림). 응답이 끝난 뒤 세기만 한다.
+// 아래 요청 제한이 거절한 것(429)도 세야 하므로 그보다 먼저 둔다
+app.use('/api', securityMonitor());
+
 // 공통 IP별 요청 제한 (넉넉한 토큰 버킷)
 app.use('/api', createApiRateLimiter().middleware);
-
-// 공격 의심 요청 감지 (운영자 폰 알림). 응답이 끝난 뒤 세기만 한다
-app.use('/api', securityMonitor());
 
 // 요청 로깅 미들웨어
 app.use(requestLogger);

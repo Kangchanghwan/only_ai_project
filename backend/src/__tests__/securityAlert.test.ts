@@ -1,8 +1,11 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import express from 'express';
 import { AddressInfo } from 'net';
 import { Server } from 'http';
 import webpush from 'web-push';
 import { ALERT_COOLDOWN_MS, AlertMessage, deliverAlert, MAX_TRACKED, SecurityMonitor, securityMonitor } from '../services/securityAlert';
+import { createApiRateLimiter } from '../middleware/apiRateLimit';
 import { requireRoomToken } from '../middleware/roomAuth';
 import logger from '../utils/logger';
 
@@ -55,6 +58,27 @@ describe('SecurityMonitor: 기준과 묶음', () => {
     expect(sent).toHaveLength(3);
   });
 
+  test('거절은 10분에 100번이면 알리고, 이어지면 1시간 뒤 한 번 요약한다', () => {
+    for (let i = 0; i < 99; i++) m.record('rate_limited', '', 'GET /api/r2/locked/meta');
+    expect(sent).toHaveLength(0);
+    m.record('rate_limited', '', 'POST /api/r2/locked/unlock');
+    expect(sent).toHaveLength(1);
+    expect(sent[0].title).toBe('요청 거절 급증');
+    expect(sent[0].text).toContain('100번');
+    expect(sent[0].text).toContain('GET /api/r2/locked/meta, POST /api/r2/locked/unlock');
+    for (let i = 0; i < 24_000; i++) m.record('rate_limited', '', 'GET /api/r2/locked/meta');
+    jest.advanceTimersByTime(ALERT_COOLDOWN_MS);
+    expect(sent).toHaveLength(1);
+    jest.advanceTimersByTime(ALERT_COOLDOWN_MS * 5);
+    expect(sent).toHaveLength(2);
+    expect(sent[1].text).toContain('60분 동안 24000번 더');
+  });
+
+  test('띄엄띄엄 나는 거절은 알리지 않는다', () => {
+    for (let i = 0; i < 500; i++) { m.record('rate_limited', '', 'GET /x'); t += 7_000; }
+    expect(sent).toHaveLength(0);
+  });
+
   test('IP를 바꿔 가며 보내도 세는 양이 상한을 넘지 않는다', () => {
     for (let i = 0; i < MAX_TRACKED + 500; i++) m.record('auth_fail', `ip-${i}`, 'GET /x');
     expect((m as unknown as { hits: Map<string, unknown> }).hits.size).toBe(MAX_TRACKED);
@@ -103,6 +127,29 @@ describe('securityMonitor 미들웨어: 무엇을 세나', () => {
     await fetch(`${base}/api/file/1`);
     await fetch(`${base}/api/expired`);
     expect(rec.map((r) => [r[0], r[2]])).toEqual([['unknown_api', 'GET /api/admin']]);
+  });
+});
+
+describe('요청 제한이 거절한 요청도 센다 (server.ts와 같은 순서)', () => {
+  test('넘친 만큼만 세고, 방·파일 id와 IP는 넘기지 않는다', async () => {
+    const rec: string[][] = [];
+    const app = express();
+    app.use('/api', securityMonitor(() => ({ record: (...a: string[]) => { rec.push(a); } }) as unknown as SecurityMonitor, () => true));
+    app.use('/api', createApiRateLimiter(() => 0).middleware);
+    app.get('/api/r2/locked/meta/:roomId/:id', (_q, r) => { r.json({}); });
+    const server = app.listen(0);
+    try {
+      const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+      for (let i = 0; i < 245; i++) await (await fetch(`${base}/api/r2/locked/meta/prv-g-abc${i}/0f${i}?a=1`, { headers: { 'cf-connecting-ip': '198.51.100.9' } })).text();
+      expect(rec).toEqual(Array(5).fill(['rate_limited', '', 'GET /api/r2/locked/meta']));
+    } finally {
+      await new Promise((r) => server.close(r));
+    }
+  });
+  test('server.ts에서 감지가 요청 제한보다 먼저 등록된다', () => {
+    const src = readFileSync(join(__dirname, '../server.ts'), 'utf8');
+    expect(src.indexOf("app.use('/api', securityMonitor()")).toBeGreaterThan(0);
+    expect(src.indexOf("app.use('/api', securityMonitor()")).toBeLessThan(src.indexOf("app.use('/api', createApiRateLimiter()"));
   });
 });
 
