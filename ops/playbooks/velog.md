@@ -33,6 +33,8 @@
 
 - (발행 2026-12-17, 12-16 새 기능 편) WebMCP로 웹앱 기능을 AI 에이전트 도구로 내놓기: origin trial 등록과 iframe을 새 탭으로 바꾼 이유 (#199~#203): https://velog.io/@ch_kang/WebMCP%EB%A1%9C-%EC%9B%B9%EC%95%B1-%EA%B8%B0%EB%8A%A5%EC%9D%84-AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EB%8F%84%EA%B5%AC%EB%A1%9C-%EB%82%B4%EB%86%93%EA%B8%B0-origin-trial-%EB%93%B1%EB%A1%9D%EA%B3%BC-iframe%EC%9D%84-%EC%83%88-%ED%83%AD%EC%9C%BC%EB%A1%9C-%EB%B0%94%EA%BE%BC-%EC%9D%B4%EC%9C%A0-%EC%98%A8%EB%9D%BC%EC%9D%B8-%ED%81%B4%EB%A6%BD%EB%B3%B4%EB%93%9C-%EA%B0%9C%EB%B0%9C%EA%B8%B0 / DEV.to https://dev.to/kangchanghwan/exposing-a-web-app-as-webmcp-tools-for-ai-agents-origin-trial-setup-and-why-we-moved-an-editor-out-3pcm
 
+- (발행 2026-12-31, 12-22 개인정보 수정 편) GA4 page_location과 로그 마스킹으로 개인정보 덜 남기기 (b4322893 GA # 뒤 제거, a95395a9 logRedact, #218 광고 식별자 끔): https://velog.io/@ch_kang/GA4-pagelocation%EA%B3%BC-%EB%A1%9C%EA%B7%B8-%EB%A7%88%EC%8A%A4%ED%82%B9%EC%9C%BC%EB%A1%9C-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EB%8D%9C-%EB%82%A8%EA%B8%B0%EA%B8%B0-%EC%98%A8%EB%9D%BC%EC%9D%B8-%ED%81%B4%EB%A6%BD%EB%B3%B4%EB%93%9C-%EA%B0%9C%EB%B0%9C%EA%B8%B0 / DEV.to https://dev.to/kangchanghwan/keeping-less-the-ga4-pagelocation-fragment-and-log-masking-in-a-no-login-clipboard-app-5f9g
+
 ## 작성과 발행
 - 제목에 구글 검색 키워드 포함 (예: "온라인 클립보드", "Socket.IO", "Cloudflare R2 multipart upload", "presigned URL", "WebRTC", "이어올리기"), 태그 5~8개, 150자 요약.
 - 이 하네스 자체(intent.md, 자동 머지 게이트, 지표 밴드, 일일 루프)도 시리즈 소재다. "AI 에이전트가 내 사이드 프로젝트를 운영한다" 편을 4주 운영 데이터가 쌓인 뒤 쓴다.
