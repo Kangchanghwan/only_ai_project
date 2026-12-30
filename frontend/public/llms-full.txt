@@ -3840,6 +3840,83 @@ The app help says OCR also works on a phone, only more slowly than on a PC. In a
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/blur-face-in-photo.html
+
+# Blur a face in a photo or pixelate a license plate online
+
+You want to post a photo, but a bystander's face or a car's plate is in it. You can blur a face in a photo, or blur part of an image online, free and with no sign up, in the photo editor of Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) that runs in a browser tab. The effect is a pixelate (mosaic) one, made of square blocks. This guide was checked on a desktop browser in December 2026 with drawn test pictures: a cartoon face and a made-up plate reading AB 1234.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Press **Choose files** and pick the photo. A notice says "1 file(s) uploaded!". If an invite window appears, press **Close**.
+- On the photo row press **⋯**. The menu lists Edit, Copy image, Share, Convert to PDF, Share via QR code and Delete. Choose **Edit**. The editor opens in a window over the page and shows the file name and size, for example "blur-test-photo.jpg 1000×700 · 37 KB". Open the **Mosaic** tab.
+- Press **Process selected areas only**. This matters, because without it the preview pixelates the whole photo. Three controls appear: **Select rectangle**, **Brush** and **Find faces**, with the hint "Drag over the image with mouse or finger to select the area to pixelate."
+- Mark what you want to hide, using the two ways described below. Each mark gets a number, and its × button removes it.
+- Move the **Mosaic strength** slider until you cannot read the preview. It goes from 2 to 100 px and starts at 12px. Then press **Apply**. The window title shows "Modified".
+- Press **Save ▾**. The menu has **Upload to the room as a new file** and **Download**. Either way the new file is named after the original with -edited added, for example blur-test-photo-edited.jpg. Share that file, not the original.
+
+## Pixelate a face online
+
+With area selection on, press **Find faces**. It was not instant. In the test it then showed "1 face(s)", a small thumbnail of the face, a **Clear all** link and an oval mark over the drawn face.
+
+The oval did not cover every line. After applying at 40px, parts of the face's outline were still visible around the blocks, and the two eyes still showed as two darker squares. Zoom in, then add a box or brush strokes and raise the strength if a person could still be recognised. The button was tried on a drawn face only, so do not count on it to catch every face in a real photo.
+
+## Blur a license plate in a photo
+
+Keep **Select rectangle** chosen and drag a box over the plate, a little wider than the plate itself. The preview shows the blocks inside the box. At 12px the test plate could still be made out. At 40px "AB 1234" could not be read. The right strength depends on how large the letters are in your photo, so check with your own eyes.
+
+You can draw the same kind of box over a name tag, an address on a parcel or a line in a screenshot, though those were not tried here.
+
+## What was checked
+
+The test photo was a 1000 by 700 JPG made with Python Pillow. One face was marked with Find faces, one box was drawn over the plate, and the strength was 40px. Reading the downloaded file with Pillow and comparing it with the original, 99% of the pixels in the plate area had clearly changed. A green rectangle and an empty patch of background that had no mark over them were the same or nearly the same as before.
+
+In the room, the original stayed at 37.0 KB and the pixelated copy appeared as its own file at 13.5 KB, so the original is not replaced. Only the downloaded copy was read with Pillow, not the room copy.
+
+A second test picture carried GPS coordinates, a camera make and a camera model. The Location data tab showed both as Found, with the line "Compressing, converting or pixelating also removes location data automatically". The whole photo was pixelated at 12px and downloaded, and the file had no EXIF tags left. The plate in that copy was still readable, which is a good reason not to stop at the starting strength.
+
+## On a phone
+
+The app's help text says photos can be mosaicked on both PC and phone. In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the Mosaic tab was there with area selection, Select rectangle, Brush, Find faces and the strength slider. Nothing was pixelated or saved in that window, and no real phone was used.
+
+Phones and photo apps have their own tools too, such as Markup on iPhone or the editor in Google Photos. They were not tested for this guide.
+
+## Not tested
+- Photos of real people or real cars, small or side-on faces, and several faces at once.
+- The Brush and Grayscale controls, which were seen on screen but not used.
+- HEIC, PNG and WEBP files, very large photos, and several photos at once. The app help lists jpg, png and webp, but the test used JPG.
+- Whether location data is removed when only selected areas are pixelated.
+
+## Before you share
+- Open the saved file and zoom in on every hidden spot. Look for faces or plates you missed, including reflections.
+- The original is still in the room with everything visible. Delete it when you are done. A room says "Only devices in this room can open it. No password needed", text and files are kept for 1 day, and the limit is 5GB per file. Anyone with the room's QR code or link can join, so show it only to people you trust.
+- Files shared on the **Same network** tab can be seen by other devices on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### How do I blur part of an image online for free with no sign up?
+
+Open Clipboard Share, make a room, add the photo, then press ⋯ > Edit > Mosaic. Turn on "Process selected areas only", drag over the part, press "Apply" and save a new file. The test needed no account and nothing installed.
+
+### Is it a blur or a pixelate effect?
+
+It is a pixelate (mosaic) effect made of square blocks. The Mosaic tab showed a strength slider and a Grayscale box, and no soft blur setting.
+
+### Can it find faces automatically?
+
+The tab has a "Find faces" button once area selection is on. In the test it marked one drawn cartoon face. It was not tried on photos of real people, so look over the result and mark any missed face yourself.
+
+### Does the original photo change?
+
+No. In the room test the original stayed at 37.0 KB and the pixelated copy was added as a separate file of 13.5 KB.
+
+### Does pixelating remove the location data too?
+
+The editor says "Compressing, converting or pixelating also removes location data automatically". In a test with the whole photo pixelated, the downloaded JPG had no GPS, camera tags or other EXIF left.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html
 
 # PCとスマホでクリップボードを共有する方法（Windows・iPhone・Android）
