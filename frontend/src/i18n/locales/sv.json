@@ -1046,6 +1046,13 @@
       "peerLeft": "Enheten kopplade från"
     }
   },
+  "carry": {
+    "title": "Texter att skicka med",
+    "old": "Texter som skickats tidigare",
+    "all": "Markera alla",
+    "none": "Avmarkera alla",
+    "accept": "Godkänn och skicka {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Öppna det nu på din andra enhet",
     "waitingToast": "Sparat. Det visas när en annan enhet ansluter",

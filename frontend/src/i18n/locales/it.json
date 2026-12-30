@@ -1046,6 +1046,13 @@
       "peerLeft": "Il dispositivo si è disconnesso"
     }
   },
+  "carry": {
+    "title": "Testi da inviare anche",
+    "old": "Testi inviati prima",
+    "all": "Seleziona tutto",
+    "none": "Deseleziona tutto",
+    "accept": "Accetta e invia {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Ora aprilo sull'altro dispositivo",
     "waitingToast": "Salvato. Comparirà quando si unirà un altro dispositivo",

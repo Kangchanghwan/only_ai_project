@@ -13,11 +13,14 @@ import PairPeerAvatar from '../devices/PairPeerAvatar.vue'
 import { sasImages } from '../../utils/sasImages'
 import { isValidIdentity, identityName, deviceAndBrowser } from '../../utils/identity'
 import { trapTab } from '../../utils/focusTrap'
+import CarryPicker from './CarryPicker.vue'
 
 const { t } = useI18n()
 const props = defineProps({
   /** pairing 세션 스냅샷 (state === 'incoming') 또는 null */
   session: { type: Object, default: null },
+  /** 새 방에 함께 보낼 수 있는 글 (useCarryTexts 의 carryChoices). 비면 목록을 그리지 않는다 */
+  carry: { type: Array, default: () => [] },
   /** aria-live 안내 문구 */
   announcement: { type: String, default: '' }
 })
@@ -35,9 +38,11 @@ const viaQr = computed(() => !!props.session?.viaQr)
 const tilesReady = ref(false)
 const sasReady = computed(() => images.value.length === 4 && tilesReady.value)
 const acceptEnabled = computed(() => legacy.value || (viaQr.value ? !!props.session?.sas : sasReady.value))
+const picked = ref([])
+watch(() => props.carry, (list) => { picked.value = list.filter((x) => !x.old).map((x) => x.key) }, { immediate: true })
 const accept = () => {
   if (!acceptEnabled.value) return
-  emit('respond', legacy.value ? { accept: true } : { accept: true, same: true })
+  emit('respond', legacy.value ? { accept: true } : { accept: true, same: true, ...(props.carry.length ? { carry: picked.value } : {}) })
 }
 
 const peer = computed(() => props.session?.peer || null)
@@ -74,7 +79,7 @@ function onKeydown(event) {
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="pair-request-title"
-        class="w-full sm:max-w-sm bg-surface text-text-primary rounded-none border-2 border-ink border-t-4 border-t-scope-private p-5"
+        class="w-full sm:max-w-sm max-h-full overflow-y-auto bg-surface text-text-primary rounded-none border-2 border-ink border-t-4 border-t-scope-private p-5"
         @keydown="onKeydown"
       >
         <h2 id="pair-request-title" class="text-base font-semibold m-0">{{ viaQr ? t('qrLink.requestTitle') : t('pair.request.title') }}</h2>
@@ -95,6 +100,7 @@ function onKeydown(event) {
           <PairSasTiles class="mt-3" :images="images" size="lg" @ready-change="tilesReady = $event" />
         </template>
         <p v-else class="mt-3 text-xs text-text-secondary leading-relaxed m-0">{{ t('pair.request.body') }}</p>
+        <CarryPicker v-if="carry.length && !waiting" v-model="picked" :items="carry" />
         <div v-if="waiting" class="mt-4 text-center">
           <p class="m-0 text-sm font-semibold text-scope-private" role="status" data-testid="pair-waiting">{{ t('pair.confirm.doneWaitingPeer') }}</p>
           <button
@@ -105,17 +111,17 @@ function onKeydown(event) {
             @click="emit('cancel')"
           >{{ t('pair.cancel') }}</button>
         </div>
-        <div v-if="!waiting" class="mt-4 grid grid-cols-2 gap-2">
+        <div v-if="!waiting" class="mt-4 grid gap-2" :class="carry.length ? 'grid-cols-[2fr_3fr]' : 'grid-cols-2'">
           <button
             ref="declineBtn"
             type="button"
-            class="min-h-[44px] px-5 rounded-none border-2 border-ink text-ink hover:bg-tint text-sm font-bold"
+            class="min-h-[44px] px-3 rounded-none border-2 border-ink text-ink hover:bg-tint text-sm font-bold"
             data-testid="pair-decline"
             @click="decline"
           >{{ t('pair.request.decline') }}</button>
           <button
             type="button"
-            class="min-h-[44px] px-5 rounded-none bg-scope-private text-on-accent text-sm font-semibold disabled:opacity-40 disabled:grayscale disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
+            class="min-h-[44px] px-3 rounded-none bg-scope-private text-on-accent text-sm font-semibold disabled:opacity-40 disabled:grayscale disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
             :disabled="!acceptEnabled"
             :aria-disabled="!acceptEnabled"
             :aria-busy="!acceptEnabled"
@@ -123,7 +129,7 @@ function onKeydown(event) {
             @click="accept"
           >
             <span v-if="!acceptEnabled" class="inline-block w-4 h-4 rounded-none border-2 border-on-accent border-t-transparent animate-spin" aria-hidden="true" data-testid="pair-accept-spinner"></span>
-            {{ t('pair.request.accept') }}
+            {{ picked.length ? t('carry.accept', { n: picked.length }) : t('pair.request.accept') }}
           </button>
         </div>
         <div v-if="!waiting" class="mt-1 flex flex-col items-center">

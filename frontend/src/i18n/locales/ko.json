@@ -1046,6 +1046,13 @@
       "peerLeft": "상대가 연결을 끊었어요"
     }
   },
+  "carry": {
+    "title": "함께 보낼 글",
+    "old": "이전에 보낸 글",
+    "all": "모두 선택",
+    "none": "모두 빼기",
+    "accept": "수락하고 {n}개 보내기"
+  },
   "inviteCard": {
     "waitingTitle": "이제 받을 기기에서 여세요",
     "waitingToast": "올려 뒀어요. 다른 기기가 들어오면 바로 보여요",

@@ -1046,6 +1046,13 @@
       "peerLeft": "对方已断开连接"
     }
   },
+  "carry": {
+    "title": "一并发送的文本",
+    "old": "之前发送的文本",
+    "all": "全选",
+    "none": "全部取消",
+    "accept": "接受并发送 {n} 项"
+  },
   "inviteCard": {
     "waitingTitle": "现在在另一台设备上打开",
     "waitingToast": "已保存。其他设备加入后就会显示",

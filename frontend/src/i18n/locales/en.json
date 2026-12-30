@@ -1046,6 +1046,13 @@
       "peerLeft": "They disconnected"
     }
   },
+  "carry": {
+    "title": "Texts to send too",
+    "old": "Texts sent earlier",
+    "all": "Select all",
+    "none": "Clear all",
+    "accept": "Accept and send {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Now open it on your other device",
     "waitingToast": "Saved. It will show up when another device joins",

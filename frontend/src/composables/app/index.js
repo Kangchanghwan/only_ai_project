@@ -8,6 +8,7 @@ import { useVisibleItems } from './useVisibleItems'
 import { useConnection } from './useConnection'
 import { useArrivalFlow } from './useArrivalFlow'
 import { useFolderFlow } from './useFolderFlow'
+import { useCarryTexts } from './useCarryTexts'
 import { useUploadFlow } from './useUploadFlow'
 import { useDownloadFlow } from './useDownloadFlow'
 import { useTextFlow } from './useTextFlow'
@@ -26,6 +27,7 @@ const SECTIONS = [
   useConnection,
   useArrivalFlow,
   useFolderFlow,
+  useCarryTexts,
   useUploadFlow,
   useDownloadFlow,
   useTextFlow,

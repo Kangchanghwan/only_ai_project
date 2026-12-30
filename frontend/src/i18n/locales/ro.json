@@ -1046,6 +1046,13 @@
       "peerLeft": "Dispozitivul s-a deconectat"
     }
   },
+  "carry": {
+    "title": "Texte de trimis și",
+    "old": "Texte trimise anterior",
+    "all": "Selectează tot",
+    "none": "Deselectează tot",
+    "accept": "Acceptă și trimite {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Acum deschide-l pe celălalt dispozitiv",
     "waitingToast": "Salvat. Va apărea când se alătură alt dispozitiv",

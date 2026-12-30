@@ -38,7 +38,7 @@ const ctx = runAppSections({})
 useAppStore().setContext(ctx)
 const {
   roomManager, socket, notification, download, shareScope, publicGuard, privateRooms, currentRoute, qrHost, pairFlow,
-  incomingSession, isMobile, groupRooms, groupInvite, groupInviteCandidates, groupInviteContext, legacyStatus, legacyPeerName, handleUploadFiles, FileEditSheet, EditStartSheet, editStart, handleEditLocal, editSheet,
+  carryChoices, respondPair, incomingSession, isMobile, groupRooms, groupInvite, groupInviteCandidates, groupInviteContext, legacyStatus, legacyPeerName, handleUploadFiles, FileEditSheet, EditStartSheet, editStart, handleEditLocal, editSheet,
   multiDownload, undoToast, undoPendingDelete, confirmSheet, answerConfirm, isShareConfirmOpen, shareConfirmSummary,
   handleShareConfirm, handleShareCancel
 } = ctx
@@ -99,8 +99,9 @@ const shownShareConfirmSheet = useShownOnce(() => isShareConfirmOpen.value)
       <!-- 1:1 연결: 받은 요청 / 그림 확인 -->
       <PairRequestSheet v-if="shownPairRequestSheet"
         :session="incomingSession"
+        :carry="carryChoices"
         :announcement="pairFlow.announcement.value"
-        @respond="({ accept, block, same, mismatch }) => pairFlow.respond(accept, { block, same, mismatch })"
+        @respond="respondPair"
         @cancel="pairFlow.cancel(incomingSession?.sessionId)"
       />
       <PairConfirmSheet v-if="shownPairConfirmSheet"
