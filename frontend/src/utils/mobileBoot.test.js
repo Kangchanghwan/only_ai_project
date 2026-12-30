@@ -60,7 +60,7 @@ describe('fillMobileBoot / finishMobileBoot', () => {
     const hint = document.querySelector('[data-boot="mobile.helpHint"]')
     expect(hint.firstChild.nodeValue).toBe(en.mobile.helpHint)
     expect(hint.querySelector('svg')).not.toBeNull()
-    expect(document.querySelector('[data-boot-receivers]').textContent).toContain(en.text.deliverOnJoin)
+    expect(document.querySelector('[data-boot-receivers]').textContent).toContain(en.pair.statusConnecting)
   })
   it('마운트 뒤: 첫 화면을 지우고 html.app-mounted 를 단다', () => {
     finishMobileBoot(document, {})

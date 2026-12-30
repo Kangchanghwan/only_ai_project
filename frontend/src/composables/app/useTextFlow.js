@@ -6,16 +6,24 @@ import { isGroupRoomId } from '../../utils/groupRoom'
 import { trackEvent } from '../../utils/analytics'
 import { textMetaParams } from '../../utils/uploadMeta'
 import { consumePendingSendLink } from '../../utils/sendLink'
+import { mustWait, waitUntilSendable } from './sendGate'
 import { t } from '../../i18n/translate'
+
+/** 연결을 기다리는 동안 "보내는 중" 안내를 남겨 두는 시간 (연결되거나 실패하면 바로 바뀐다) */
+const SENDING_NOTICE_MS = 60000
 
 export function useTextFlow(ctx) {
   // ========================================
   // 텍스트 공유 핸들러
   // ========================================
 
-  /** @returns {Promise<boolean>} 실제로 공유했으면 true (취소/빈 입력/실패는 false) */
-  async function handleAddText(content, scopeOverride) {
-    if (ctx.roomManager.roomIds.value.length === 0) return false
+  /**
+   * 연결되기 전에 불러도 된다: "보내는 중"을 보이고 기다렸다가, 연결되면 누른 순간의 범위·잠금으로 보낸다.
+   * @param {{lock?: object, retry?: (lock: object|null) => any}} [opts] lock: 처음 누른 순간의 잠금(다시 시도할 때 이어 쓴다),
+   *   retry: 끝내 연결하지 못했을 때 '다시 시도'가 할 일 (기본: 같은 글을 같은 곳으로 다시 보낸다)
+   * @returns {Promise<boolean>} 실제로 공유했으면 true (취소/빈 입력/실패는 false)
+   */
+  async function handleAddText(content, scopeOverride, opts = {}) {
     if (!content || !String(content).trim()) return false
 
     // scope 고정 (확인창 대기 중 scope 변경 방지)
@@ -25,6 +33,21 @@ export function useTextFlow(ctx) {
     } else if (!(await ctx.publicGuard.ensure(targetScope))) {
       return false
     }
+
+    // 보내기를 누른 순간의 잠금. 기다리는 사이 잠금이 꺼지거나 켜기에 실패해도 평문으로 보내지 않는다
+    const lockAtPress = isPrivateScope(targetScope) ? null : (ctx.lockState.getLock(targetScope) || opts.lock || null)
+    const lockWasBusy = !isPrivateScope(targetScope) && !!ctx.lockState.busy[targetScope]
+    if (mustWait(ctx, targetScope)) {
+      ctx.notification.showInfo(t('text.sendingWait'), SENDING_NOTICE_MS)
+      if (!(await waitUntilSendable(ctx, targetScope))) {
+        const lock = lockAtPress || (lockWasBusy ? ctx.lockState.getLock(targetScope) : null)
+        if (lockWasBusy && !lock) ctx.notification.showError(t('lock.errors.setFailed'))
+        else ctx.notification.showAction(t('errors.notSentYet'), t('notification.retry'), () => (opts.retry ? opts.retry(lock) : handleAddText(content, targetScope, { lock })))
+        return false
+      }
+      ctx.notification.hideNotification()
+    }
+
     const targetRoomId = ctx.roomManager.roomIdForScope(targetScope)
     if (!targetRoomId) return false
 
@@ -36,7 +59,11 @@ export function useTextFlow(ctx) {
       ctx.notification.showError(t('lock.errors.setFailed'))
       return false
     }
-    const scopeLock = isPrv ? null : ctx.lockState.getLock(targetScope)
+    const scopeLock = isPrv ? null : (ctx.lockState.getLock(targetScope) || lockAtPress)
+    if (lockWasBusy && !scopeLock) {
+      ctx.notification.showError(t('lock.errors.setFailed'))
+      return false
+    }
     let enc = null
     let sealed = null
     try {
@@ -137,16 +164,22 @@ export function useTextFlow(ctx) {
     applySendLink(consumePendingSendLink())
   }
 
-  async function handleShareText({ content, done }) {
+  let inFlight = null // { content, dones }
+  async function handleShareText({ content, done, scope, lock }) {
+    // '다시 시도'와 보내기 버튼을 함께 눌러도 한 번만 보낸다
+    if (inFlight?.content === content) { inFlight.dones.push(done); return }
+    const mine = inFlight = { content, dones: [done] }
+    const pressedScope = scope || ctx.shareScope.scope.value
     let ok = false
     try {
-      ok = await handleAddText(content)
+      ok = await handleAddText(content, scope, { lock, retry: (pressedLock) => handleShareText({ content, done, scope: pressedScope, lock: pressedLock }) })
       if (ok && prefillPending) {
         prefillPending = false
         trackEvent('send_link_share', { chars: content.length })
       }
     } finally {
-      done?.(ok)
+      if (inFlight === mine) inFlight = null
+      for (const fn of mine.dones) fn?.(ok)
     }
   }
 

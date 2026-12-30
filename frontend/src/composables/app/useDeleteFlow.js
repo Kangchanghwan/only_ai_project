@@ -144,8 +144,6 @@ export function useDeleteFlow(ctx) {
 
 
   async function handlePasteContent() {
-    if (ctx.roomManager.roomIds.value.length === 0) return
-
     try {
       const clipboardItems = await navigator.clipboard.read()
 

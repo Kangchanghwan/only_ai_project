@@ -26,6 +26,14 @@ describe('TextShareBox 보관 방식·받는 기기 수 안내', () => {
     expect(mountBox({ storageMode: 'private', scope: 'prv:prv-1' }).find('[data-testid="lock-chip"]').exists()).toBe(false)
   })
 
+  it('연결되기 전에는 받을 기기 0대 대신 연결 중을, 연결하지 못하면 오프라인을 보인다', () => {
+    const w = mountBox({ storageMode: 'plain', scope: 'ip', receiverCount: 0, linkState: 'connecting' })
+    expect(w.find('[data-testid="text-receivers"]').exists()).toBe(false)
+    expect(w.find('[data-testid="text-link-state"]').text()).toContain('연결 중')
+    expect(mountBox({ storageMode: 'plain', receiverCount: 0, linkState: 'offline' }).find('[data-testid="text-link-state"]').text()).toContain('오프라인')
+    expect(mountBox({ storageMode: 'plain', receiverCount: 0 }).find('[data-testid="text-receivers"]').exists()).toBe(true)
+  })
+
   it('보관 안 함(구버전 서버) 문구는 그대로', () => {
     const none = mountBox({ storageMode: 'none' })
     expect(label(none)).toBe('보관 안 함 · 지금 열린 기기에만 전달')

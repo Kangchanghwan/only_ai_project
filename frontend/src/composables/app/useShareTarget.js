@@ -46,9 +46,8 @@ export function useShareTarget(ctx) {
         console.log('[App] 사용자가 공유를 취소함')
         return
       }
-      // 첫 연결이 실패했으면 다시 붙어 본다. 남아 있는 옛 소켓은 먼저 끊어 소켓이 둘이 되지 않게 한다
+      // 첫 연결이 실패했으면 다시 붙어 본다 (실패한 소켓은 connectToRoom이 이미 끊었다)
       if (ctx.roomManager.roomIds.value.length === 0) {
-        ctx.socket.disconnect()
         await ctx.connectToRoom()
         if (ctx.roomManager.roomIds.value.length === 0) continue
       }

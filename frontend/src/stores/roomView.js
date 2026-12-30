@@ -7,6 +7,8 @@ export const roomViewDefaults = () => ({
   textStorageMode: 'none',
   userCount: 1,
   isConnecting: false,
+  /** 첫 연결 상태: '' 연결됨 | 'connecting' 연결 중 | 'offline' 연결하지 못함 */
+  linkState: '',
   hasMore: false,
   ipRoomDevices: [],
   globalRoomDevices: [],

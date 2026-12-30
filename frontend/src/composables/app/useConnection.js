@@ -1,5 +1,5 @@
 // App.vue 에서 옮겨 온 "useConnection" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
-import { computed } from 'vue'
+import { computed, onUnmounted } from 'vue'
 import { reportError } from '../../utils/userErrors.js'
 import { useArrivalBadge } from '../ui/useArrivalBadge'
 import { useUnreadStore } from '../../stores/unread'
@@ -9,6 +9,11 @@ import { setInitialListScope } from '../../services/initialLists'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
 import { subscribeReconnected, subscribeIpRoomChanged } from '../../services/socketBridge'
+
+/** 첫 연결이 실패하면 알리기 전에 조용히 다시 해 보는 간격 */
+export const CONNECT_RETRY_DELAYS_MS = [1000, 3000]
+/** 처음부터 이만큼 지났으면 더 해 보지 않고 실패를 알린다 */
+export const CONNECT_GIVE_UP_MS = 15000
 
 export function useConnection(ctx) {
   // 접속할 때 지금 보고 있는 방의 첫 파일 목록을 같이 받는다
@@ -76,54 +81,89 @@ export function useConnection(ctx) {
    * 공유 룸에 연결하고 관련 이벤트 리스너를 설정합니다.
    */
   let hasConnectedOnce = false
-  async function connectToRoom() {
+  async function connectOnce() {
+    // 기존 연결 및 리스너 정리
+    if (ctx.socket.isConnected.value) {
+      ctx.socket.disconnect()
+    }
+    if (ctx.cleanupUserLeft) ctx.cleanupUserLeft()
+    if (ctx.cleanupOnMessage) ctx.cleanupOnMessage()
+    ctx.fileManager.clearFiles()
+    ctx.textShare.clearAllTexts()
+
+    // 소켓 연결 (자동으로 전체 공유 룸 + IP 격리 룸에 입장)
+    const { globalRoomId, ipRoomId } = await ctx.socket.connect()
+
+    ctx.roomManager.setRooms({ globalRoomId, ipRoomId })
+    // 파일 로딩을 백그라운드에서 실행: 지금 보는 방만 최신 FILE_PAGE_SIZE개 (나머지는 "더 보기", 다른 방은 옮겨 갈 때)
+    ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
+    // 내가 없는 동안 보관된 텍스트를 받는다 (1:1 방은 다시 입장한 뒤 불러온다)
+    const textsGeneration = ++ctx.initialTextsGeneration
+    ctx.initialTextsLoading.value = true
+    const releaseTexts = () => { if (textsGeneration === ctx.initialTextsGeneration) ctx.initialTextsLoading.value = false }
+    // 응답이 늦어도 목록을 계속 가리지 않도록 기다리는 시간에 상한을 둔다
+    const textsTimer = setTimeout(releaseTexts, ctx.INITIAL_TEXTS_WAIT_MS)
+    Promise.resolve(ctx.textQueue.loadRooms(ctx.roomManager.roomIds.value)).catch(() => {}).finally(() => { clearTimeout(textsTimer); releaseTexts() })
+    // 정상적인 첫 연결은 알리지 않는다. 한 번 연결된 뒤 다시 연결될 때만 알린다
+    if (hasConnectedOnce) ctx.notification.showSuccess(t('notification.connected'))
+    hasConnectedOnce = true
+    // 저장된 1:1 방에 입장권으로 다시 들어간다 (백그라운드)
+    ctx.rejoinPrivateRooms()
+    // 도착 알림을 켜 둔 기기는 구독을 서버에 다시 맞춘다 (꺼져 있으면 아무 일도 없다)
+    ctx.push.sync()
+
+    // 새 이벤트 리스너 설정
+    ctx.setupSocketListeners()
+
+    // P2P 연결 사전 점검 (화면 변화 없음, 실패해도 무영향, 내부에서 예외를 모두 처리)
+    // (무거운 모듈이라 시작 번들에 넣지 않고 연결된 뒤에 불러온다)
+    import('../../services/p2pProbe').then((m) => m.startP2pProbe(socketService)).catch(() => {})
+  }
+
+  let connecting = null
+  /** 연결하는 중에 또 부르면 같은 연결을 함께 기다린다 (소켓이 둘이 되지 않게) */
+  function connectToRoom() {
+    connecting ??= connectWithRetry().finally(() => { connecting = null })
+    return connecting
+  }
+
+  async function connectWithRetry() {
+    const startedAt = Date.now()
     ctx.isConnecting.value = true
+    ctx.connectFailed.value = false
     try {
-      // 기존 연결 및 리스너 정리
-      if (ctx.socket.isConnected.value) {
-        ctx.socket.disconnect()
+      for (let attempt = 0; ; attempt++) {
+        try {
+          return await connectOnce()
+        } catch (error) {
+          console.error('[App] 연결 실패:', error)
+          // 실패한 소켓을 끊어 둔다: 뒤늦게 혼자 붙으면 기기 목록에만 있고 아무것도 못 보내는 상태가 된다
+          ctx.socket.disconnect()
+          ctx.roomManager.leaveRoom()
+          if (attempt >= CONNECT_RETRY_DELAYS_MS.length || Date.now() - startedAt >= CONNECT_GIVE_UP_MS) {
+            ctx.connectFailed.value = true
+            reportError('connect', error)
+            ctx.notification.showError(t('errors.connectUser'))
+            return
+          }
+          await new Promise((r) => setTimeout(r, CONNECT_RETRY_DELAYS_MS[attempt]))
+        }
       }
-      if (ctx.cleanupUserLeft) ctx.cleanupUserLeft()
-      if (ctx.cleanupOnMessage) ctx.cleanupOnMessage()
-      ctx.fileManager.clearFiles()
-      ctx.textShare.clearAllTexts()
-
-      // 소켓 연결 (자동으로 전체 공유 룸 + IP 격리 룸에 입장)
-      const { globalRoomId, ipRoomId } = await ctx.socket.connect()
-
-      ctx.roomManager.setRooms({ globalRoomId, ipRoomId })
-      // 파일 로딩을 백그라운드에서 실행: 지금 보는 방만 최신 FILE_PAGE_SIZE개 (나머지는 "더 보기", 다른 방은 옮겨 갈 때)
-      ctx.fileManager.loadFilesFromRooms(ctx.listRoomIds.value, { limit: ctx.FILE_PAGE_SIZE })
-      // 내가 없는 동안 보관된 텍스트를 받는다 (1:1 방은 다시 입장한 뒤 불러온다)
-      const textsGeneration = ++ctx.initialTextsGeneration
-      ctx.initialTextsLoading.value = true
-      const releaseTexts = () => { if (textsGeneration === ctx.initialTextsGeneration) ctx.initialTextsLoading.value = false }
-      // 응답이 늦어도 목록을 계속 가리지 않도록 기다리는 시간에 상한을 둔다
-      const textsTimer = setTimeout(releaseTexts, ctx.INITIAL_TEXTS_WAIT_MS)
-      Promise.resolve(ctx.textQueue.loadRooms(ctx.roomManager.roomIds.value)).catch(() => {}).finally(() => { clearTimeout(textsTimer); releaseTexts() })
-      // 정상적인 첫 연결은 알리지 않는다. 한 번 연결된 뒤 다시 연결될 때만 알린다
-      if (hasConnectedOnce) ctx.notification.showSuccess(t('notification.connected'))
-      hasConnectedOnce = true
-      // 저장된 1:1 방에 입장권으로 다시 들어간다 (백그라운드)
-      ctx.rejoinPrivateRooms()
-      // 도착 알림을 켜 둔 기기는 구독을 서버에 다시 맞춘다 (꺼져 있으면 아무 일도 없다)
-      ctx.push.sync()
-
-      // 새 이벤트 리스너 설정
-      ctx.setupSocketListeners()
-
-      // P2P 연결 사전 점검 (화면 변화 없음, 실패해도 무영향, 내부에서 예외를 모두 처리)
-      // (무거운 모듈이라 시작 번들에 넣지 않고 연결된 뒤에 불러온다)
-      import('../../services/p2pProbe').then((m) => m.startP2pProbe(socketService)).catch(() => {})
-    } catch (error) {
-      console.error('[App] 연결 실패:', error)
-      reportError('connect', error)
-      ctx.notification.showError(t('errors.connectUser'))
-      ctx.roomManager.leaveRoom()
     } finally {
       ctx.isConnecting.value = false
     }
   }
+
+  /** 연결하지 못한 채로 인터넷이 돌아오거나 화면으로 돌아오면 다시 연결한다 */
+  function retryIfFailed() {
+    if (ctx.connectFailed.value && document.visibilityState !== 'hidden') connectToRoom()
+  }
+  window.addEventListener('online', retryIfFailed)
+  document.addEventListener('visibilitychange', retryIfFailed)
+  onUnmounted(() => {
+    window.removeEventListener('online', retryIfFailed)
+    document.removeEventListener('visibilitychange', retryIfFailed)
+  })
 
   // 탭이 뒤에 있을 때 도착 표시 (제목 숫자·파비콘 점·선택 알림)
   const unreadStore = useUnreadStore() // 새 항목 수 (stores/unread.js)
