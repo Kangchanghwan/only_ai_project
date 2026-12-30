@@ -57,6 +57,8 @@ Browser (Vue 3) ←→ Socket.IO ←→ Node.js Server ←→ CloudFlare R2 (sto
 
 Socket.IO handles real-time events (file publish, user join/leave). File uploads go through REST endpoints with presigned URLs for R2. Socket.IO server config: `pingTimeout: 60s`, `pingInterval: 25s`, `connectTimeout: 45s`.
 
+**첫 목록 (`initial-lists`)**: 접속할 때 `auth.lists`를 보낸 클라이언트에는 `registered.lists`로 예고한 뒤 텍스트(ip·global, 합계 64KB까지)와 보고 있는 방의 파일 첫 50개를 소켓으로 바로 보낸다 (`backend/src/handlers/initialLists.ts`, `frontend/src/services/initialLists.js`). 예고가 없거나 3초 안에 안 오면 REST로 받는다. 연결 복구 때 옛 목록이 다시 가지 않도록 ack를 붙여 보낸다.
+
 ### Backend Key Modules (`backend/src/`)
 - `server.ts` — Express + Socket.IO setup, REST API endpoints, graceful shutdown
 - `managers/RoomManager.ts` — In-memory room state singleton, auto-cleanup of empty rooms via StorageService

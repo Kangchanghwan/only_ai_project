@@ -7,6 +7,7 @@ import { t } from '../i18n/translate.js'
  * 다운로드는 퍼블릭 URL을 통해 직접 접근합니다.
  */
 import { roomAuthHeaders, invalidateRoomToken } from './roomTokenStore'
+import { takeInitialFiles } from './initialLists.js'
 import { trackEvent } from '../utils/analytics.js'
 import { SERVER_ERROR_MESSAGES } from '../utils/apiErrors.js'
 import { multipartUpload, isMultipartFile } from './multipartUploader.js'
@@ -365,6 +366,19 @@ class R2Service {
     return Object.fromEntries(urls.map(({ fileName, url }) => [fileName, url]))
   }
 
+  /** GET /api/r2/files/:roomId 한 쪽 */
+  async _fetchFileList(roomId, limit, continuationToken) {
+    const params = new URLSearchParams({ limit: limit.toString() })
+    if (continuationToken) params.append('continuationToken', continuationToken)
+
+    const response = await this.fetchWithRoomAuth(
+      roomId,
+      `${this.apiUrl}/api/r2/files/${roomId}?${params.toString()}`
+    )
+    if (!response.ok) throw new Error(t('errors.listFailed', { status: response.status }))
+    return response.json()
+  }
+
   /**
    * 특정 룸의 파일 목록을 불러옵니다
    *
@@ -384,22 +398,9 @@ class R2Service {
     console.log('[R2Service] 파일 로드 시작:', { roomId, limit, continuationToken })
 
     try {
-      // URL 파라미터 구성
-      const params = new URLSearchParams({ limit: limit.toString() })
-      if (continuationToken) {
-        params.append('continuationToken', continuationToken)
-      }
-
-      const response = await this.fetchWithRoomAuth(
-        roomId,
-        `${this.apiUrl}/api/r2/files/${roomId}?${params.toString()}`
-      )
-
-      if (!response.ok) {
-        throw new Error(t('errors.listFailed', { status: response.status }))
-      }
-
-      const { files, nextToken } = await response.json()
+      // 접속 직후에는 서버가 소켓으로 보내 주는 첫 목록을 쓴다 (없거나 늦으면 REST)
+      const initial = continuationToken ? null : takeInitialFiles(roomId, limit)
+      const { files, nextToken } = (initial && await initial) || await this._fetchFileList(roomId, limit, continuationToken)
 
       console.log(`[R2Service] 파일 로드 완료: ${files.length}개, nextToken: ${nextToken ? '있음' : '없음'}`)
 

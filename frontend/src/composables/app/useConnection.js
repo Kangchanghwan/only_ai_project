@@ -5,11 +5,15 @@ import { useArrivalBadge } from '../ui/useArrivalBadge'
 import { useUnreadStore } from '../../stores/unread'
 import { useNextTimeHint, pickPairTarget } from '../devices/useNextTimeHint'
 import { socketService } from '../../services/socketService'
+import { setInitialListScope } from '../../services/initialLists'
 import { isValidIdentity, identityName } from '../../utils/identity'
 import { t } from '../../i18n/translate'
 import { subscribeReconnected, subscribeIpRoomChanged } from '../../services/socketBridge'
 
 export function useConnection(ctx) {
+  // 접속할 때 지금 보고 있는 방의 첫 파일 목록을 같이 받는다
+  setInitialListScope(() => ctx.shareScope?.scope.value)
+
   // ========================================
   // 재연결 콜백 등록
   // ========================================

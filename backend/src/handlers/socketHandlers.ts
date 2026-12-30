@@ -18,6 +18,7 @@ import { getPushNotifier } from '../services/pushNotifier';
 import { isValidPid } from '../services/pushStore';
 import { setupCodeHandlers } from './codeHandlers';
 import { setupReceivedHandler } from './receivedHandler';
+import { planInitialLists } from './initialLists';
 import { buildSnapshot, bumpRev, dropRev, getRosterFullMax, parseFindQuery, findDevice, allowFind } from '../utils/roster';
 import logger from '../utils/logger';
 
@@ -770,9 +771,9 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
         if (socket.recovered) cancelAway(socket.id);
         const deviceIdHint = parseDeviceId((socket.handshake.auth as Record<string, unknown> | undefined)?.deviceId);
         if (!socket.recovered && ((clientId && awayByClient.has(clientId)) || hasAwayForDevice(deviceIdHint))) {
-            void flushAwayForClient(clientId).then(() => flushAwayForDevice(deviceIdHint)).then(() => { if (socket.connected) handleConnection(socket, io, roomManager); });
+            void flushAwayForClient(clientId).then(() => flushAwayForDevice(deviceIdHint)).then(() => { if (socket.connected) handleConnection(socket, io, roomManager, textQueue); });
         } else {
-            handleConnection(socket, io, roomManager);
+            handleConnection(socket, io, roomManager, textQueue);
         }
 
         socket.on('disconnect', (reason: string) => {
@@ -861,7 +862,7 @@ export const setupSocketHandlers = (io: Server, roomManager: RoomManager, textQu
 // === 개별 이벤트 핸들러 ===
 
 /** 새 연결 처리: 전체 공유 룸 + IP 격리 룸 양쪽에 입장 */
-const handleConnection = (socket: ExtendedSocket, io: Server, roomManager: RoomManager) => {
+const handleConnection = (socket: ExtendedSocket, io: Server, roomManager: RoomManager, textQueue: TextQueue) => {
     try {
         const handshakeAuth = (socket.handshake.auth ?? {}) as Record<string, unknown>;
         // 복구된 연결은 처음 받은 힌트·정체성을 재사용한다
@@ -922,7 +923,12 @@ const handleConnection = (socket: ExtendedSocket, io: Server, roomManager: RoomM
         roomManager.addUserToRoom(globalRoomId, socket.id, deviceInfo);
         roomManager.addUserToRoom(ipRoomId, socket.id, deviceInfo);
 
-        socket.emit('registered', { globalRoomId, ipRoomId, identity: deviceInfo.identity, ...buildRoomTokenPayload(socket) });
+        const lists = planInitialLists(socket, { globalRoomId, ipRoomId }, textQueue);
+        socket.emit('registered', {
+            globalRoomId, ipRoomId, identity: deviceInfo.identity, ...buildRoomTokenPayload(socket),
+            ...(lists ? { lists: lists.announcement } : {}),
+        });
+        lists?.send();
         rosterJoined(io, roomManager, ipRoomId, socket.id);
         rosterJoined(io, roomManager, globalRoomId, socket.id);
 
