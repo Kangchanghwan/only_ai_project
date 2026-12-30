@@ -29,6 +29,7 @@ import { usePrivateRooms } from '../../composables/room/usePrivateRooms'
 import { openLockedFile, createLockedShareLink } from '../../services/lockedDownloader'
 import FileQRCodeModal from '../sheets/FileQRCodeModal.vue'
 import { r2Service } from '../../services/r2Service.js'
+import { runPassive } from '../../services/lockedPassive.js'
 import { trackEvent } from '../../utils/analytics'
 import { canEditOn, mediaBadgeFor } from '../../utils/editTarget'
 import { canConvertToPdf } from '../../utils/convertPdf'
@@ -114,27 +115,42 @@ onUnmounted(() => clearTimeout(savedTimer))
 
 // 이번 접속에서 같은 비밀번호 묶음(salt)을 이미 풀었거나 내가 잠갔으면 시트 없이 바로 받는다.
 // salt는 공개 정보라 meta로 확인한다 (keyring이 비어 있으면 요청하지 않는다).
+// 그룹·1:1 방 파일은 모두 방 열쇠로 잠기므로 서버에 묻지 않고, 그 밖의 파일은 한 번 받은 salt를 기억해 다시 묻지 않는다.
+const privateRooms = usePrivateRooms()
+let alive = true
+onUnmounted(() => { alive = false })
+const isAlive = () => alive
 const hasKey = ref(false)
-let saltCache = null
+let checkingKey = false
 async function checkKnownKey() {
-  if (hasKey.value || lockState.version === 0) return
-  try {
-    if (!saltCache) saltCache = (await r2Service.lockedMeta(props.file.roomId, props.file.name))?.salt || null
-    hasKey.value = !!(saltCache && lockState.keyFor(saltCache))
-  } catch {
-    /* 확인 실패는 무시: 풀기 버튼을 그대로 보여 준다 */
+  if (checkingKey || hasKey.value || lockState.version === 0) return
+  const { roomId, name: id } = props.file
+  let salt = privateRooms.lockFor(roomId)?.salt || lockState.saltFor(roomId, id)
+  if (!salt) {
+    checkingKey = true
+    try {
+      salt = (await runPassive(() => r2Service.lockedMeta(roomId, id), isAlive))?.salt || null
+      lockState.rememberSalt(roomId, id, salt)
+    } catch {
+      /* 확인 실패는 무시: 풀기 버튼을 그대로 보여 준다 */
+    } finally {
+      checkingKey = false
+    }
   }
+  hasKey.value = !!(salt && lockState.keyFor(salt))
 }
 onMounted(checkKnownKey)
 
 // 1:1 방의 파일: 방 키가 이미 keyring에 있으므로 이름을 자동으로 풀어 보여 준다(받기는 하지 않음)
-const privateRooms = usePrivateRooms()
 let autoRevealing = false
 async function autoRevealName() {
   if (autoRevealing || knownName.value || !privateRooms.has(props.file.roomId)) return
   autoRevealing = true
   try {
-    await openLockedFile({ roomId: props.file.roomId, id: props.file.name, lockState, download: false })
+    const { roomId, name: id } = props.file
+    await runPassive(async () => {
+      if (!knownName.value) await openLockedFile({ roomId, id, lockState, download: false })
+    }, isAlive)
   } catch {
     /* 실패하면 기존처럼 알아볼 수 없는 문자열로 둔다 */
   } finally {
@@ -142,7 +158,8 @@ async function autoRevealName() {
   }
 }
 onMounted(autoRevealName)
-watch(() => lockState.version, checkKnownKey)
+// 목록을 다시 읽어도 카드는 그대로 남는다. 앞서 실패한 확인·이름 풀기는 목록이 새로 오거나 열쇠가 늘 때 다시 해 본다
+watch([() => lockState.version, () => props.file], () => { checkKnownKey(); autoRevealName() })
 
 // 삭제는 지울 수 있는 증명이 있을 때만: 내가 올린 파일(삭제 키) 또는 이번 접속에서 같은 비밀번호를 확인한 경우
 const canDelete = computed(() =>

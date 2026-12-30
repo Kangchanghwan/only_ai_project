@@ -116,6 +116,16 @@ const renderItems = computed(() => groupFolderItems(items.value))
 /** 이 개수를 넘는 긴 목록은 화면 밖 항목의 그리기를 브라우저에 맡긴다(content-visibility). 항목 DOM·선택·드래그는 그대로다 */
 const LONG_LIST_MIN = 30
 const hasItems = computed(() => props.files.length > 0 || props.texts.length > 0)
+/**
+ * 자리 표시는 이 방의 목록을 아직 보여 준 적이 없을 때만 쓴다. 이미 보이는 목록을 다시 읽는 동안에는 카드를 그대로 둔다
+ * (카드를 모두 지웠다 새로 만들면 화면이 깜빡이고, 잠긴 파일 카드가 저마다 서버에 다시 물어 요청이 폭증했다)
+ */
+const shownScope = ref(null)
+watch([() => props.isLoading, () => props.scope, hasItems], ([loading, scope, has]) => {
+  if (!has) shownScope.value = null
+  else if (!loading) shownScope.value = scope
+}, { immediate: true })
+const showPlaceholder = computed(() => props.isLoading && !(hasItems.value && shownScope.value === props.scope))
 /** 로딩 자리 표시 줄 수: 지난번 목록을 기억하면 그만큼(비어 있었으면 0), 모르면 PC는 두 줄. 모바일 첫 방문은 0줄(빈 방 최종 배치와 같게: 목록이 비면 줄이 사라지며 아래가 움직이던 CLS) */
 const loadingRows = computed(() => (props.loadingHint ? Math.max(0, Math.min(3, Number(props.loadingHint.rows) || 0)) : (props.mobile ? 0 : 2)))
 
@@ -218,7 +228,7 @@ onUnmounted(() => {
   <div>
     <!-- 다운로드 컨트롤 버튼 (파일이 있고 로딩 중이 아닐 때, mobile 아닌 임베드 모양) -->
     <DownloadControls
-      v-if="files.length > 0 && !isLoading && !mobile"
+      v-if="files.length > 0 && !showPlaceholder && !mobile"
       :selected-count="selectedCount"
       :total-count="selectableFiles.length"
       :all-selected="allFilesSelected"
@@ -244,7 +254,7 @@ onUnmounted(() => {
     />
 
     <!-- 로딩 중: 실제 목록 줄과 같은 모양·높이의 자리 표시 두 줄 (목록이 뜰 때 화면이 덜 움직인다) -->
-    <div v-if="isLoading" class="flex flex-col gap-2 mt-0 sm:mt-4" aria-busy="true" data-testid="list-loading">
+    <div v-if="showPlaceholder" class="flex flex-col gap-2 mt-0 sm:mt-4" aria-busy="true" data-testid="list-loading">
       <!-- "모든 텍스트 삭제" 줄 자리 (지난번에 텍스트가 있었을 때) -->
       <div v-if="loadingHint && loadingHint.hasTexts" class="min-h-[44px] -mb-1" aria-hidden="true" data-testid="list-loading-clear"></div>
       <div
@@ -383,7 +393,7 @@ onUnmounted(() => {
 
     <!-- PC: 카드 안쪽 아래에 붙는 아이콘+라벨 바 (선택 모드면 선택 칸으로 바뀐다). 모바일은 위 Teleport 로 셸이 자리를 준다 -->
     <PcBottomBar
-      v-if="mobile && !injectedSel && !isLoading && hasItems"
+      v-if="mobile && !injectedSel && !showPlaceholder && hasItems"
       :selecting="selecting"
       :total="selectableTotal"
       :selected-total="selectedTotal"
