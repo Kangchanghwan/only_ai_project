@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Ouvrez-le maintenant sur votre autre appareil",
+    "waitingToast": "Enregistré. Il apparaîtra dès qu’un autre appareil rejoindra",
+    "filesStay": "Les fichiers restent dans « {room} ». Importez-les à nouveau ici pour les envoyer",
     "title": "Ajouter un autre appareil",
     "share": "Partager",
     "showQr": "Afficher le QR",

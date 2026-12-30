@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Teraz otwórz to na drugim urządzeniu",
+    "waitingToast": "Zapisano. Pojawi się, gdy dołączy inne urządzenie",
+    "filesStay": "Pliki zostały w „{room}”. Aby je wysłać, prześlij je tutaj ponownie",
     "title": "Dodaj kolejne urządzenie",
     "share": "Udostępnij",
     "showQr": "Pokaż QR",

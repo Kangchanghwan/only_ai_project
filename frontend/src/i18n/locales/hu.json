@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Most nyisd meg a másik eszközödön",
+    "waitingToast": "Mentve. Megjelenik, amint egy másik eszköz csatlakozik",
+    "filesStay": "A fájlok itt maradtak: „{room}”. A küldéshez töltsd fel őket ide újra",
     "title": "Újabb eszköz behívása",
     "share": "Megosztás",
     "showQr": "QR megjelenítése",

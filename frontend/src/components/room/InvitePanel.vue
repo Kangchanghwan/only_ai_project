@@ -21,7 +21,11 @@ const props = defineProps({
   /** 기본 안내 대신 쓸 문구(같은 네트워크) */
   hint: { type: String, default: '' },
   /** 안내 아래 작은 보조 문구 */
-  note: { type: String, default: '' }
+  note: { type: String, default: '' },
+  /** 기본 제목 대신 쓸 문구 */
+  title: { type: String, default: '' },
+  /** 'stack' = 가운데 정렬 큰 QR | 'row' = 입력 상자 아래 한 줄(QR 왼쪽, 안내 오른쪽) */
+  layout: { type: String, default: 'stack' }
 })
 
 const groupRooms = useAppStore().ctx?.groupRooms
@@ -57,15 +61,18 @@ function copy() { groupRooms?.copyUrl?.(url.value) }
 </script>
 
 <template>
-  <section class="flex flex-col items-center text-center rounded-none border p-6" :class="accent === 'ip' ? 'border-ink bg-surface' : 'border-scope-private bg-scope-private/10'" data-testid="invite-panel" :data-accent="accent">
-    <h2 class="m-0 text-base font-extrabold text-ink" data-testid="invite-panel-title">{{ t('group.panelTitle') }}</h2>
-    <div class="mt-4 w-[220px] h-[220px] bg-white border border-border flex items-center justify-center">
+  <section class="flex rounded-none border" :class="[accent === 'ip' ? 'border-ink bg-surface' : 'border-scope-private bg-scope-private/10', layout === 'row' ? 'flex-row items-center gap-5 p-4 text-left' : 'flex-col items-center text-center p-6']" data-testid="invite-panel" :data-accent="accent" :data-layout="layout">
+    <h2 v-if="layout !== 'row'" class="m-0 text-base font-extrabold text-ink" data-testid="invite-panel-title">{{ title || t('group.panelTitle') }}</h2>
+    <div class="shrink-0 bg-white border border-border flex items-center justify-center" :class="layout === 'row' ? 'w-[148px] h-[148px]' : 'mt-4 w-[220px] h-[220px]'">
       <img v-if="qr" :src="qr" width="220" height="220" alt="QR" class="w-full h-full" data-testid="invite-panel-qr" />
       <p v-else-if="failed" class="m-0 px-3 text-xs text-text-secondary" data-testid="invite-panel-failed">{{ t('group.failed') }}</p>
       <div v-else class="w-full h-full bg-background animate-pulse" aria-hidden="true" data-testid="invite-panel-loading"></div>
     </div>
-    <p class="m-0 mt-3 text-sm text-text-primary" data-testid="invite-panel-hint">{{ hint || t('group.panelHint') }}</p>
-    <p v-if="note" class="m-0 mt-1 text-xs text-text-secondary" data-testid="invite-panel-note">{{ note }}</p>
-    <button type="button" class="mt-4 min-h-[44px] px-5 rounded-none border bg-surface text-sm font-semibold disabled:opacity-40" :class="accent === 'ip' ? 'border-primary text-primary' : 'border-scope-private text-scope-private'" :disabled="!url" data-testid="invite-panel-copy" @click="copy">{{ t('group.panelCopy') }}</button>
+    <div class="min-w-0 flex flex-col" :class="layout === 'row' ? 'flex-1 items-start' : 'items-center'">
+      <h2 v-if="layout === 'row'" class="m-0 text-base font-extrabold text-ink" data-testid="invite-panel-title">{{ title || t('group.panelTitle') }}</h2>
+      <p class="m-0 text-sm text-text-primary" :class="layout === 'row' ? 'mt-1' : 'mt-3'" data-testid="invite-panel-hint">{{ hint || t('group.panelHint') }}</p>
+      <p v-if="note" class="m-0 mt-1 text-xs text-text-secondary" data-testid="invite-panel-note">{{ note }}</p>
+      <button type="button" class="min-h-[44px] px-5 rounded-none border bg-surface text-sm font-semibold disabled:opacity-40" :class="[accent === 'ip' ? 'border-primary text-primary' : 'border-scope-private text-scope-private', layout === 'row' ? 'mt-3' : 'mt-4']" :disabled="!url" data-testid="invite-panel-copy" @click="copy">{{ t('group.panelCopy') }}</button>
+    </div>
   </section>
 </template>

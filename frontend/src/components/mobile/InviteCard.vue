@@ -6,14 +6,16 @@ const { t } = useI18n()
 defineProps({
   /** 'ip' = 같은 네트워크, 'group' = 그룹 방 */
   mode: { type: String, default: 'ip' },
-  otherCount: { type: Number, default: 0 }
+  otherCount: { type: Number, default: 0 },
+  /** 혼자 먼저 보낸 뒤: 제목을 '다른 기기에서 여세요'로 */
+  waiting: { type: Boolean, default: false }
 })
 defineEmits(['share', 'qr', 'others'])
 </script>
 
 <template>
   <section class="border-2 border-ink bg-surface p-4 flex flex-col gap-3" data-testid="invite-card" :data-mode="mode">
-    <h2 class="m-0 text-base font-extrabold text-ink" data-testid="invite-card-title">{{ t('inviteCard.title') }}</h2>
+    <h2 class="m-0 text-base font-extrabold text-ink" data-testid="invite-card-title">{{ waiting ? t('inviteCard.waitingTitle') : t('inviteCard.title') }}</h2>
     <div class="grid grid-cols-2 gap-2">
       <button type="button" class="min-h-[48px] rounded-none bg-primary text-on-accent text-sm font-extrabold" data-testid="invite-card-share" @click="$emit('share')">{{ t('inviteCard.share') }}</button>
       <button type="button" class="min-h-[48px] rounded-none border-2 border-ink bg-surface text-ink text-sm font-extrabold" data-testid="invite-card-qr" @click="$emit('qr')">{{ t('inviteCard.showQr') }}</button>

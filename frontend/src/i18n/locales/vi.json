@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Giờ hãy mở trên thiết bị kia",
+    "waitingToast": "Đã lưu. Sẽ hiện ra khi có thiết bị khác tham gia",
+    "filesStay": "Tệp vẫn nằm trong '{room}'. Hãy tải lại lên đây để gửi",
     "title": "Đưa thêm thiết bị khác vào",
     "share": "Chia sẻ",
     "showQr": "Hiện mã QR",

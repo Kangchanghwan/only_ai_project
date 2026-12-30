@@ -102,6 +102,7 @@ describe('QR 연결 (그림 비교 없음)', () => {
     expect(paired.A?.roomId).toBeTruthy()
     expect(paired.B?.roomId).toBe(paired.A.roomId)
     expect(paired.A.roomSecret).toEqual(paired.B.roomSecret)
+    expect(paired.B).toMatchObject({ role: 'responder', viaQr: true }) // QR을 띄운 쪽만 먼저 보낸 글을 새 방에 보낸다
   })
 
   it('직전 회차는 받고, 그보다 오래된 회차는 expired로 거절한다', async () => {

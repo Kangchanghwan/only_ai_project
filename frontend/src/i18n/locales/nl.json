@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Open het nu op je andere apparaat",
+    "waitingToast": "Opgeslagen. Het verschijnt zodra een ander apparaat meedoet",
+    "filesStay": "Bestanden blijven in '{room}'. Upload ze hier opnieuw om ze te versturen",
     "title": "Haal een ander apparaat erbij",
     "share": "Delen",
     "showQr": "QR tonen",

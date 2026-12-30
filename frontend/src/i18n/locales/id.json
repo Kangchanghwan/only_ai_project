@@ -1047,6 +1047,9 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "Sekarang buka di perangkat lain Anda",
+    "waitingToast": "Tersimpan. Akan muncul saat perangkat lain bergabung",
+    "filesStay": "File tetap ada di '{room}'. Unggah lagi di sini untuk mengirimnya",
     "title": "Ajak perangkat lain",
     "share": "Bagikan",
     "showQr": "Tampilkan QR",

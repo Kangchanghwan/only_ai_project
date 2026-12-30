@@ -1,7 +1,9 @@
 // App.vue 에서 옮겨 온 "useTextFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { ref, nextTick } from 'vue'
 import { textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from '../items/useTextQueue'
-import { isPrivateScope } from '../room/useShareScope'
+import { isPrivateScope, scopeForPrivateRoom } from '../room/useShareScope'
+import { isMeDevice } from '../../utils/devices'
+import { isMyItem } from '../../utils/waitingItems'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { trackEvent } from '../../utils/analytics'
 import { textMetaParams } from '../../utils/uploadMeta'
@@ -17,10 +19,18 @@ export function useTextFlow(ctx) {
   // 텍스트 공유 핸들러
   // ========================================
 
+  /** 같은 네트워크에 나 말고 아무도 없다고 확인됐는지 (같은 기기의 다른 탭은 나로 친다. 명단을 아직 모르면 false) */
+  function aloneInIp() {
+    const devices = ctx.socket.ipRoomDevices?.value
+    if (!Array.isArray(devices) || devices.length === 0) return false
+    return devices.every((d) => isMeDevice(d, ctx.socket.mySocketId?.value, ctx.socket.myIdentity?.value))
+  }
+
   /**
    * 연결되기 전에 불러도 된다: "보내는 중"을 보이고 기다렸다가, 연결되면 누른 순간의 범위·잠금으로 보낸다.
    * @param {{lock?: object, retry?: (lock: object|null) => any}} [opts] lock: 처음 누른 순간의 잠금(다시 시도할 때 이어 쓴다),
    *   retry: 끝내 연결하지 못했을 때 '다시 시도'가 할 일 (기본: 같은 글을 같은 곳으로 다시 보낸다)
+   *   quiet: 앱이 대신 보내는 글(사용자가 누른 전송이 아님): 전송 집계와 '공유됨' 안내를 하지 않는다
    * @returns {Promise<boolean>} 실제로 공유했으면 true (취소/빈 입력/실패는 false)
    */
   async function handleAddText(content, scopeOverride, opts = {}) {
@@ -116,9 +126,10 @@ export function useTextFlow(ctx) {
       return false
     }
 
-    if (isPrv) trackEvent('private_text', textMetaParams(content.trim(), false))
+    if (opts.quiet) { /* 집계하지 않는다 */ }
+    else if (isPrv) trackEvent('private_text', textMetaParams(content.trim(), false))
     else trackEvent('text_share', { scope: targetScope, locked: !!sealed, ...textMetaParams(content.trim(), !!sealed) })
-    ctx.nextTime.markSuccess('text', isPrv ? 'prv' : targetScope)
+    if (!opts.quiet) ctx.nextTime.markSuccess('text', isPrv ? 'prv' : targetScope)
 
     // 보관 결과: 크기 초과·서버 보관함 가득이면 지금 열린 기기에만 갔다고 알린다 (구버전 백엔드는 이유가 없어 크기로 판단)
     const tooLarge = res?.notStored === 'TOO_LARGE' ||
@@ -140,8 +151,37 @@ export function useTextFlow(ctx) {
       return true
     }
 
-    ctx.notification.showSuccess(t('text.shared'))
+    if (opts.quiet) return true
+    // 같은 네트워크에 나뿐이면 아직 아무도 받지 않았다: "공유됨" 대신 기다린다고 알린다
+    const alone = targetScope === 'ip' && aloneInIp()
+    ctx.notification.showSuccess(t(alone ? 'inviteCard.waitingToast' : 'text.shared'))
     return true
+  }
+
+  /**
+   * 내 QR·링크로 다른 네트워크 기기가 들어와 새 방이 열렸을 때: 같은 네트워크에서 혼자 먼저 보낸 글을 그 방에도 보낸다.
+   * 다른 기기가 이미 같은 네트워크에 있으면(받은 사람이 있을 수 있으면) 보내지 않는다. 비밀번호로 잠근 글은 풀지 않고 그대로 둔다.
+   * 파일은 옮기지 않고 어디 있는지만 알린다.
+   */
+  async function carryWaitingItems(roomId) {
+    const ipRoomId = ctx.roomManager.roomIdForScope('ip')
+    const me = ctx.socket.getSelfSender()?.identity
+    if (!ipRoomId || !me || !aloneInIp()) return 0
+    const mine = (list) => (list || []).filter((x) => x.roomId === ipRoomId && isMyItem(x, me))
+    const texts = mine(ctx.textShare.sharedTexts.value)
+      .filter((x) => !x.locked && !x.sending && x.content)
+      .sort((a, b) => a.timestamp - b.timestamp)
+      .slice(-TEXT_QUEUE_SENDER_QUOTA)
+      .map((x) => x.content)
+    const hasFiles = mine(ctx.fileManager.files?.value).length > 0
+    let sent = 0
+    for (const content of texts) {
+      if (!(await handleAddText(content, scopeForPrivateRoom(roomId), { quiet: true }))) break
+      sent++
+    }
+    if (sent) trackEvent('waiting_text_carried', { count: sent })
+    if (hasFiles) ctx.notification.showInfo(t('inviteCard.filesStay', { room: t('shareScope.ip') }))
+    return sent
   }
 
   /** 텍스트 탭의 직접 입력 공유. 결과를 done(ok)으로 돌려줘 성공 시에만 입력을 비운다 */
@@ -184,6 +224,7 @@ export function useTextFlow(ctx) {
   }
 
   Object.assign(ctx, {
+    carryWaitingItems,
     handleAddText,
     prefillText,
     applySendLink,

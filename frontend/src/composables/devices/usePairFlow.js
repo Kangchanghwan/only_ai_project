@@ -166,7 +166,7 @@ export function usePairFlow({ adapter, privateRooms, notify, track = () => {}, t
     return t('group.defaultName', { name: initiatorName || t('pair.unknownDevice') })
   }
 
-  async function handlePaired({ roomId, peer, roomSecret, ticket = null, role = null }) {
+  async function handlePaired({ roomId, peer, roomSecret, ticket = null, role = null, viaQr = false }) {
     // 같은 상대와 이전에 나간 방이 남아 있으면 정리
     for (const r of [...privateRooms.rooms]) {
       const samePeer = !!peer && ((peer.socketId && r.peer?.socketId === peer.socketId) ||
@@ -184,7 +184,7 @@ export function usePairFlow({ adapter, privateRooms, notify, track = () => {}, t
       clearTimeout(highlightTimer)
       highlightTimer = setTimeout(() => { highlightRoomId.value = null }, 2400)
     }
-    await onRoomReady?.(roomId, peer)
+    await onRoomReady?.(roomId, peer, { fromMyQr: viaQr && role === 'responder' })
   }
 
   const pairing = adapter ? createPairing({ socket: adapter, qrVerify, onPaired: (info) => { handlePaired(info).catch((e) => console.error('[pair] 완료 처리 실패:', e?.message || e)) } }) : null
