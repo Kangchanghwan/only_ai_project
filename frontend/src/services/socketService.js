@@ -2,6 +2,7 @@ import { t } from '../i18n/translate.js'
 import { ref } from 'vue'
 import { io } from 'socket.io-client'
 import { setRoomTokens, setRoomTokenRefresher, clearRoomTokens } from './roomTokenStore'
+import { beginInitialLists, initialListRequest, receiveInitialLists } from './initialLists.js'
 import { trackEvent } from '../utils/analytics.js'
 import { collectClientHints, loadIdentity, saveIdentity, isValidIdentity, getDeviceId } from '../utils/identity.js'
 
@@ -358,7 +359,7 @@ class SocketService {
         auth: (cb) => {
           collectClientHints()
             .catch(() => ({}))
-            .then((hints) => cb({ identity: loadIdentity(), hints, clientId: this.clientId, deviceId: getDeviceId(), roster: 2 }))
+            .then((hints) => cb({ identity: loadIdentity(), hints, clientId: this.clientId, deviceId: getDeviceId(), roster: 2, lists: initialListRequest() }))
         },
         ...this.reconnectionConfig
       })
@@ -385,6 +386,8 @@ class SocketService {
         this._applyIdentity(payload.identity)
         // REST API용 룸 토큰 (구버전 백엔드는 토큰이 없어 무시된다)
         setRoomTokens(payload)
+        // 곧 소켓으로 올 첫 목록 (예고가 없으면 REST로 받는다)
+        beginInitialLists(payload.lists)
 
         this.usersInRoom.value = 1
         this.connectionError.value = null
@@ -469,6 +472,10 @@ class SocketService {
 
       // 자동 룸 입장 이벤트 리스너 등록
       this.socket.on('registered', handleRegistered)
+      this.socket.on('initial-lists', (payload, ack) => {
+        receiveInitialLists(payload)
+        if (typeof ack === 'function') ack()
+      })
 
       // 다시 뽑기 결과 등 서버가 정체성을 (재)할당했을 때
       this.socket.on('identity', (payload) => this._applyIdentity(payload?.identity))

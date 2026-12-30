@@ -6,6 +6,7 @@
  * (보관 없이 실시간 전달만 하는 기존 동작).
  */
 import { r2Service } from './r2Service.js'
+import { takeInitialTexts } from './initialLists.js'
 
 const api = () => r2Service.apiUrl
 
@@ -32,6 +33,10 @@ export const textQueueService = {
    * @returns {Promise<Array<object>|null>} text-shared 메시지 모양 (잠긴 텍스트는 enc 없이 lock.salt만)
    */
   async list(roomId) {
+    // 접속 직후에는 서버가 소켓으로 보내 주는 첫 목록을 쓴다 (없거나 늦으면 REST)
+    const initial = takeInitialTexts(roomId)
+    const pushed = initial && await initial
+    if (pushed) return pushed
     const response = await r2Service.fetchWithRoomAuth(roomId, `${api()}/api/texts/${encodeURIComponent(roomId)}`)
     if (response.status === 404) return null
     if (!response.ok) throw await readError(response)

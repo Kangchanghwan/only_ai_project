@@ -57,12 +57,20 @@ export interface RoomTokensPayload {
     roomTokenTtlSec: number;
 }
 
+/** registered에 싣는 예고: 바로 이어서 'initial-lists'로 보낼 목록 */
+export interface InitialListsAnnouncement {
+    texts: string[];
+    files?: { roomId: string; limit: number };
+}
+
 /** registered 이벤트 페이로드 (두 룸 ID + 룸 토큰) */
 export interface RegisteredPayload extends RoomTokensPayload {
     globalRoomId: string;
     ipRoomId: string;
     /** 서버가 이 기기에 할당(또는 보장)한 정체성 — 클라이언트가 저장해 다음 접속에 보낸다 */
     identity?: Identity;
+    /** auth.lists를 보낸 클라이언트에게만 (handlers/initialLists.ts) */
+    lists?: InitialListsAnnouncement;
 }
 
 /** identity:reroll 응답 */
@@ -104,6 +112,11 @@ export interface ClientToServerEvents {
 /** 서버 → 클라이언트 이벤트 */
 export interface ServerToClientEvents {
     registered: (payload: RegisteredPayload) => void;
+    /** 접속 직후의 첫 목록. ack는 연결 복구 때 옛 목록이 다시 가지 않게 하려고 붙인다 */
+    'initial-lists': (
+        payload: { texts: Record<string, unknown[]> } | { files: { roomId: string; body: object | null } },
+        ack: () => void
+    ) => void;
     message: (msg: any) => void;
     'user-left': (userCount: number) => void;
     /** 룸(ip 또는 global)의 접속 기기 목록이 바뀔 때마다 해당 룸의 전체 목록을 브로드캐스트 */
