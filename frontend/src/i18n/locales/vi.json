@@ -1046,6 +1046,13 @@
       "peerLeft": "Họ đã ngắt kết nối"
     }
   },
+  "carry": {
+    "title": "Văn bản gửi kèm",
+    "old": "Văn bản đã gửi trước đó",
+    "all": "Chọn tất cả",
+    "none": "Bỏ chọn tất cả",
+    "accept": "Chấp nhận và gửi {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Giờ hãy mở trên thiết bị kia",
     "waitingToast": "Đã lưu. Sẽ hiện ra khi có thiết bị khác tham gia",

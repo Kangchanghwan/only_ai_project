@@ -1046,6 +1046,13 @@
       "peerLeft": "Het apparaat heeft de verbinding verbroken"
     }
   },
+  "carry": {
+    "title": "Teksten meesturen",
+    "old": "Eerder verzonden teksten",
+    "all": "Alles selecteren",
+    "none": "Alles wissen",
+    "accept": "Accepteren en {n} verzenden"
+  },
   "inviteCard": {
     "waitingTitle": "Open het nu op je andere apparaat",
     "waitingToast": "Opgeslagen. Het verschijnt zodra een ander apparaat meedoet",

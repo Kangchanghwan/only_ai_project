@@ -1046,6 +1046,13 @@
       "peerLeft": "Zařízení se odpojilo"
     }
   },
+  "carry": {
+    "title": "Texty k odeslání",
+    "old": "Dříve odeslané texty",
+    "all": "Vybrat vše",
+    "none": "Zrušit výběr",
+    "accept": "Přijmout a odeslat {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Teď to otevřete na druhém zařízení",
     "waitingToast": "Uloženo. Zobrazí se, jakmile se připojí další zařízení",

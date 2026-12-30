@@ -1046,6 +1046,13 @@
       "peerLeft": "El dispositivo se ha desconectado"
     }
   },
+  "carry": {
+    "title": "Textos para enviar también",
+    "old": "Textos enviados antes",
+    "all": "Seleccionar todo",
+    "none": "Quitar todo",
+    "accept": "Aceptar y enviar {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Ahora ábrelo en tu otro dispositivo",
     "waitingToast": "Guardado. Aparecerá cuando se una otro dispositivo",

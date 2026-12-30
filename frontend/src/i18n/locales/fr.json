@@ -1046,6 +1046,13 @@
       "peerLeft": "L’appareil s’est déconnecté"
     }
   },
+  "carry": {
+    "title": "Textes à envoyer aussi",
+    "old": "Textes envoyés avant",
+    "all": "Tout sélectionner",
+    "none": "Tout retirer",
+    "accept": "Accepter et envoyer {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Ouvrez-le maintenant sur votre autre appareil",
     "waitingToast": "Enregistré. Il apparaîtra dès qu’un autre appareil rejoindra",

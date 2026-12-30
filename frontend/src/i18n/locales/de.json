@@ -1046,6 +1046,13 @@
       "peerLeft": "Das Gerät hat die Verbindung getrennt"
     }
   },
+  "carry": {
+    "title": "Texte mitsenden",
+    "old": "Früher gesendete Texte",
+    "all": "Alle auswählen",
+    "none": "Alle abwählen",
+    "accept": "Annehmen und {n} senden"
+  },
   "inviteCard": {
     "waitingTitle": "Öffne es jetzt auf deinem anderen Gerät",
     "waitingToast": "Gespeichert. Es erscheint, sobald ein weiteres Gerät beitritt",

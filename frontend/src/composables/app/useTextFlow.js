@@ -1,9 +1,8 @@
 // App.vue 에서 옮겨 온 "useTextFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
 import { ref, nextTick } from 'vue'
 import { textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from '../items/useTextQueue'
-import { isPrivateScope, scopeForPrivateRoom } from '../room/useShareScope'
+import { isPrivateScope } from '../room/useShareScope'
 import { isMeDevice } from '../../utils/devices'
-import { isMyItem } from '../../utils/waitingItems'
 import { isGroupRoomId } from '../../utils/groupRoom'
 import { trackEvent } from '../../utils/analytics'
 import { textMetaParams } from '../../utils/uploadMeta'
@@ -119,6 +118,7 @@ export function useTextFlow(ctx) {
       return false
     }
     if (pendingEntry) delete pendingEntry.sending
+    ctx.rememberSentText?.(newText.id)
     if (res?.success === false) {
       // 속도 제한 등으로 서버가 받지 않았다: 아무에게도 가지 않았으므로 입력을 남긴다
       ctx.textShare.removeText(newText.id)
@@ -156,32 +156,6 @@ export function useTextFlow(ctx) {
     const alone = targetScope === 'ip' && aloneInIp()
     ctx.notification.showSuccess(t(alone ? 'inviteCard.waitingToast' : 'text.shared'))
     return true
-  }
-
-  /**
-   * 내 QR·링크로 다른 네트워크 기기가 들어와 새 방이 열렸을 때: 같은 네트워크에서 혼자 먼저 보낸 글을 그 방에도 보낸다.
-   * 다른 기기가 이미 같은 네트워크에 있으면(받은 사람이 있을 수 있으면) 보내지 않는다. 비밀번호로 잠근 글은 풀지 않고 그대로 둔다.
-   * 파일은 옮기지 않고 어디 있는지만 알린다.
-   */
-  async function carryWaitingItems(roomId) {
-    const ipRoomId = ctx.roomManager.roomIdForScope('ip')
-    const me = ctx.socket.getSelfSender()?.identity
-    if (!ipRoomId || !me || !aloneInIp()) return 0
-    const mine = (list) => (list || []).filter((x) => x.roomId === ipRoomId && isMyItem(x, me))
-    const texts = mine(ctx.textShare.sharedTexts.value)
-      .filter((x) => !x.locked && !x.sending && x.content)
-      .sort((a, b) => a.timestamp - b.timestamp)
-      .slice(-TEXT_QUEUE_SENDER_QUOTA)
-      .map((x) => x.content)
-    const hasFiles = mine(ctx.fileManager.files?.value).length > 0
-    let sent = 0
-    for (const content of texts) {
-      if (!(await handleAddText(content, scopeForPrivateRoom(roomId), { quiet: true }))) break
-      sent++
-    }
-    if (sent) trackEvent('waiting_text_carried', { count: sent })
-    if (hasFiles) ctx.notification.showInfo(t('inviteCard.filesStay', { room: t('shareScope.ip') }))
-    return sent
   }
 
   /** 텍스트 탭의 직접 입력 공유. 결과를 done(ok)으로 돌려줘 성공 시에만 입력을 비운다 */
@@ -224,7 +198,6 @@ export function useTextFlow(ctx) {
   }
 
   Object.assign(ctx, {
-    carryWaitingItems,
     handleAddText,
     prefillText,
     applySendLink,

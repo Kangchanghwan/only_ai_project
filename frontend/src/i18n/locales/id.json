@@ -1046,6 +1046,13 @@
       "peerLeft": "Mereka terputus"
     }
   },
+  "carry": {
+    "title": "Teks yang ikut dikirim",
+    "old": "Teks yang dikirim sebelumnya",
+    "all": "Pilih semua",
+    "none": "Hapus semua",
+    "accept": "Terima dan kirim {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Sekarang buka di perangkat lain Anda",
     "waitingToast": "Tersimpan. Akan muncul saat perangkat lain bergabung",

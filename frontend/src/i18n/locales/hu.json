@@ -1046,6 +1046,13 @@
       "peerLeft": "Az eszköz megszakította a kapcsolatot"
     }
   },
+  "carry": {
+    "title": "Szövegek küldése is",
+    "old": "Korábban küldött szövegek",
+    "all": "Összes kijelölése",
+    "none": "Kijelölés törlése",
+    "accept": "Elfogadás és {n} küldése"
+  },
   "inviteCard": {
     "waitingTitle": "Most nyisd meg a másik eszközödön",
     "waitingToast": "Mentve. Megjelenik, amint egy másik eszköz csatlakozik",

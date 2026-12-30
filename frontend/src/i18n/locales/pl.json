@@ -1046,6 +1046,13 @@
       "peerLeft": "Urządzenie się rozłączyło"
     }
   },
+  "carry": {
+    "title": "Teksty do wysłania",
+    "old": "Wcześniej wysłane teksty",
+    "all": "Zaznacz wszystko",
+    "none": "Odznacz wszystko",
+    "accept": "Akceptuj i wyślij {n}"
+  },
   "inviteCard": {
     "waitingTitle": "Teraz otwórz to na drugim urządzeniu",
     "waitingToast": "Zapisano. Pojawi się, gdy dołączy inne urządzenie",

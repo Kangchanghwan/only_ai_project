@@ -1046,6 +1046,13 @@
       "peerLeft": "Cihazın bağlantısı kesildi"
     }
   },
+  "carry": {
+    "title": "Birlikte gönderilecek metinler",
+    "old": "Daha önce gönderilen metinler",
+    "all": "Tümünü seç",
+    "none": "Tümünü kaldır",
+    "accept": "Kabul et ve {n} öğe gönder"
+  },
   "inviteCard": {
     "waitingTitle": "Şimdi diğer cihazınızda açın",
     "waitingToast": "Kaydedildi. Başka bir cihaz katılınca görünecek",
