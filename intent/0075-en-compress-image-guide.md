@@ -44,3 +44,5 @@ intent 0071·0073과 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 
 
 ## Result
 - 2026-12-30: 로컬 커밋, 메인 검수 대기(push 안 함).
+- 2026-12-30: 배포 763563c(auto/20261230-en-compress-image 자동 머지 10:46), 라이브 200(10:47). 메인 검수: 수치는 모두 더미 2개의 시험값이라고 밝힘(2.71 MB → 499 KB, 1280px 461 KB, PNG 4,600 B → WEBP 3,740 B), 화면 표시 499 KB와 받은 파일 510,591 B(498.6 KiB)는 같은 값, 금지어·em dash 없음. 색인 확인 01-06 URL 검사(재요청 금지).
+- 2026-12-30: 라이브 판정은 별도 하위 에이전트(Haiku) pass: 200·canonical 자기 URL·noindex 없음·GA 없음·em dash와 금지어 없음·내부 링크 전부 200·허브·sitemap·remove-location-from-photo 들어오는 링크 확인. GSC 색인 요청 1건('Google에 아직 알려지지 않은 URL'에서 요청).

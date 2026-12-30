@@ -45,3 +45,5 @@ intent 0071·0073과 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 
 
 ## Result
 - 2026-12-30: 로컬 커밋, 메인 검수 대기(push 안 함).
+- 2026-12-30: 배포 f3642fb(auto/20261230-en-blur-face 자동 머지 10:41), 라이브 200(10:42). 메인 검수: 본문의 화면 라벨·시험값(12px에서 번호판 읽힘, 40px에서 안 읽힘, 원본 37.0 KB 유지·사본 13.5 KB, 전체 모자이크 뒤 EXIF 없음)이 하위 에이전트 라이브 확인 기록과 일치, 앱 도움말 인용은 en.json edit3과 대조해 통과, 금지어·em dash 없음('first'는 CSS 선택자). 색인 확인 01-06 URL 검사(재요청 금지).
+- 2026-12-30: 라이브 판정은 별도 하위 에이전트(Haiku) pass: 200·canonical 자기 URL·noindex 없음·GA 없음·em dash와 금지어 없음·내부 링크 전부 200·허브·sitemap·remove-location-from-photo 들어오는 링크 확인. GSC 색인 요청 1건('Google에 아직 알려지지 않은 URL'에서 요청).
