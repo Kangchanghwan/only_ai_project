@@ -21,6 +21,7 @@ export const useLockStore = defineStore('lock', () => {
   const keyring = shallowReactive(new Map()) // 값(CryptoKey)은 감싸지 않고, 열쇠가 늘어나면 읽는 쪽이 다시 계산된다
   const names = reactive(new Map())
   const deleteKeys = shallowReactive(new Map()) // roomId::id → 삭제 키 (내가 올린 잠긴 파일만, 메모리에만)
+  const salts = new Map() // roomId::id → salt. 파일마다 정해져 바뀌지 않는 공개 정보라 한 번만 묻는다
   const version = ref(0) // keyring 변경 알림용
 
   // 이 탭에서 잠금을 켰다가 새로고침으로 꺼진 범위 표시 (표시만 sessionStorage에 두고, 비밀번호·키는 절대 두지 않는다)
@@ -113,6 +114,12 @@ export const useLockStore = defineStore('lock', () => {
     if (roomId && id && name) names.set(nameKey(roomId, id), name)
   }
 
+  function rememberSalt(roomId, id, salt) {
+    if (roomId && id && salt) salts.set(nameKey(roomId, id), salt)
+  }
+
+  const saltFor = (roomId, id) => salts.get(nameKey(roomId, id)) || null
+
   const nameFor = (roomId, id) => names.get(nameKey(roomId, id)) || null
 
   function rememberDeleteKey(roomId, id, key) {
@@ -128,12 +135,13 @@ export const useLockStore = defineStore('lock', () => {
     for (const k of SCOPE_KEYS) { markRemove(k); lapsed[k] = false }
     keyring.clear()
     names.clear()
+    salts.clear()
     deleteKeys.clear()
   }
 
 
   return {
     scopes, busy, version, setLock, whenLockReady, clearLock, getLock, isLocked, rememberKey, keyFor,
-    rememberName, nameFor, rememberDeleteKey, deleteKeyFor, resetLockState, lapsed, dismissLapsed, editRequest, requestEdit
+    rememberName, nameFor, rememberSalt, saltFor, rememberDeleteKey, deleteKeyFor, resetLockState, lapsed, dismissLapsed, editRequest, requestEdit
   }
 })

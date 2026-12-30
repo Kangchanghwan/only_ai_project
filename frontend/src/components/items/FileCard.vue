@@ -85,6 +85,13 @@ watch(() => `${props.file.roomId}::${props.file.name}`, () => {
   imageBroken.value = false
   imgLoaded.value = false
 })
+// 목록을 다시 읽어도 카드는 그대로 남으므로, 실패했던 미리보기만 새 목록이 올 때 다시 불러 본다
+watch(() => props.file, () => {
+  if (!thumbFailed.value && !imageBroken.value) return
+  thumbFailed.value = false
+  imageBroken.value = false
+  imgLoaded.value = false
+})
 
 // 원본이 이 크기보다 크면 썸네일 실패 시 원본으로 폴백하지 않고 아이콘을 보여준다
 // (큰 원본을 미리보기로 내려받거나 presigned를 남발하지 않기 위함).
