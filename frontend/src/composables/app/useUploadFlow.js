@@ -8,6 +8,7 @@ import { formatSizeMB } from '../../utils/fileUtils'
 import { roomHashOf } from '../../utils/contentFingerprint'
 import { openFileInNewTab } from '../../utils/openFile'
 import { createUploadProgress } from '../../utils/uploadProgress'
+import { mustWait, waitUntilSendable } from './sendGate'
 import { t } from '../../i18n/translate'
 import { onUnmounted } from 'vue'
 import { useReceived } from '../items/useReceived'
@@ -32,7 +33,6 @@ export function useUploadFlow(ctx) {
   // ========================================
 
   async function handlePaste(event) {
-    if (ctx.roomManager.roomIds.value.length === 0) return
     // textarea 등 입력 요소에 붙여넣을 때는 일반 입력으로 두고 자동 전송하지 않는다 (공유 버튼으로 전송)
     if (isEditableTarget(event.target) || isEditableTarget(document.activeElement)) return
 
@@ -49,7 +49,6 @@ export function useUploadFlow(ctx) {
   }
 
   async function handleUploadFiles(files) {
-    if (ctx.roomManager.roomIds.value.length === 0) return
     if (!files || files.length === 0) return
 
     await uploadFiles(files)
@@ -62,8 +61,8 @@ export function useUploadFlow(ctx) {
     return lock ? { kind: 'global' } : { kind: 'ip' }
   }
 
+  /** 연결되기 전에 불러도 된다: 진행 카드를 먼저 보이고 기다렸다가, 연결되면 누른 순간의 범위·잠금으로 올린다 */
   async function uploadFiles(files, scopeOverride, lockOverride, extra = {}) {
-    if (ctx.roomManager.roomIds.value.length === 0) return false
 
     // scope를 지금 시점으로 고정한다. 확인창을 기다리는 동안 탭이 바뀌어도 이 전송은 고정된 scope의 룸으로만 간다.
     const targetScope = scopeOverride || ctx.shareScope.getScope()
@@ -73,9 +72,40 @@ export function useUploadFlow(ctx) {
     } else if (!(await ctx.publicGuard.ensure(targetScope))) {
       return false
     }
+
+    // 진행 카드는 전송 대기열에 들어간 파일에 만든다 (거절/사전 실패 파일은 토스트만).
+    // progressSink: PDF 변환처럼 호출한 쪽이 자기 카드에 업로드 진행률을 이어 그릴 때는 카드를 새로 만들지 않는다
+    const progress = extra.progressSink ? sinkProgress(extra.progressSink) : createUploadProgress(ctx.notification)
+    // 보내기를 누른 순간의 잠금. 기다리는 사이 잠금이 꺼지거나 켜기에 실패해도 평문으로 올리지 않는다
+    const lockAtPress = !isPrivateScope(targetScope) && lockOverride === undefined ? ctx.lockState.getLock(targetScope) : null
+    const lockWasBusy = !isPrivateScope(targetScope) && lockOverride === undefined && !!ctx.lockState.busy[targetScope]
+    let waited = []
+    const cancelled = new Set() // 기다리는 동안 취소한 파일
+    if (mustWait(ctx, targetScope)) {
+      extra.onAttempt?.()
+      for (const file of files) {
+        progress.queue(file, { cancel: () => { cancelled.add(file); progress.cancelled(file, { method: 'waiting' }); return true } })
+      }
+      ctx.notification.showInfo(t('text.sendingWait'), 60000)
+      const ready = await waitUntilSendable(ctx, targetScope)
+      ctx.notification.hideNotification()
+      files = files.filter((f) => !cancelled.has(f))
+      if (files.length === 0) return false
+      if (!ready) {
+        const pressedLock = lockOverride ?? lockAtPress ?? (lockWasBusy ? ctx.lockState.getLock(targetScope) : null) ?? undefined
+        const again = (file) => (lockWasBusy && !pressedLock ? undefined : (dismiss) => uploadFiles([file], targetScope, pressedLock, { ...extra, onAttempt: dismiss }))
+        for (const file of files) progress.fail(file, Object.assign(new Error('not connected'), { code: 'NOT_CONNECTED' }), again(file))
+        return false
+      }
+      waited = files
+    }
+    /** 기다린 뒤 올리지 못하게 됐으면 먼저 만든 카드를 치운다 */
+    const dropCards = () => { for (const file of waited) progress.discard?.(file) }
+
     const targetRoomId = ctx.roomManager.roomIdForScope(targetScope)
 
     if (!targetRoomId) {
+      dropCards()
       ctx.notification.showError(t('notification.shareRoomNotFound'))
       return false
     }
@@ -86,6 +116,7 @@ export function useUploadFlow(ctx) {
     const currentRoomSize = ctx.fileManager.roomSize(targetRoomId)
 
     if (currentRoomSize + totalUploadSize > MAX_ROOM_SIZE) {
+      dropCards()
       const currentSizeMB = (currentRoomSize / 1024 / 1024).toFixed(2)
       const uploadSizeMB = (totalUploadSize / 1024 / 1024).toFixed(2)
       ctx.notification.showError(
@@ -95,28 +126,31 @@ export function useUploadFlow(ctx) {
     }
 
     // 배치 presign 1회 + 제한 병렬 업로드. 성공한 파일은 useFileManager가 목록에 바로 반영한다.
-    // 진행 카드는 실제 전송이 시작된 파일에만 만든다 (거절/사전 실패 파일은 토스트만).
-    // progressSink: PDF 변환처럼 호출한 쪽이 자기 카드에 업로드 진행률을 이어 그릴 때는 카드를 새로 만들지 않는다
-    const progress = extra.progressSink ? sinkProgress(extra.progressSink) : createUploadProgress(ctx.notification)
-
     // 이 범위에 비밀번호 잠금이 켜져 있으면 이 기기에서 잠근 뒤 올린다 (확인창에서 방금 켠 경우 포함)
     // 1:1 방은 항상 방 키로 잠금 업로드한다. 일반(공개) 업로드 경로는 절대 쓰지 않는다
     const isPrv = isPrivateScope(targetScope)
     if (!isPrv && lockOverride === undefined && ctx.lockState.busy[targetScope] && !(await ctx.lockState.whenLockReady(targetScope))) {
+      dropCards()
       ctx.notification.showError(t('lock.errors.setFailed'))
       return false
     }
     // lockOverride: 수정 시트의 덮어쓰기 저장이 원본의 잠금 상태를 그대로 지키려고 넘긴다
     //   (잠긴 원본 → 원래 비밀번호 묶음으로 다시 잠금, 잠기지 않은 원본 → false 로 잠그지 않음). 1:1/그룹 방은 언제나 방 키.
-    const lock = isPrv ? ctx.privateRooms.lockFor(targetRoomId) : (lockOverride !== undefined ? (lockOverride || null) : ctx.lockState.getLock(targetScope))
+    const lock = isPrv ? ctx.privateRooms.lockFor(targetRoomId) : (lockOverride !== undefined ? (lockOverride || null) : (ctx.lockState.getLock(targetScope) || lockAtPress))
+    if (lockWasBusy && !lock) {
+      dropCards()
+      ctx.notification.showError(t('lock.errors.setFailed'))
+      return false
+    }
     if (isPrv && !lock) {
+      dropCards()
       ctx.notification.showError(t(isGroupRoomId(targetRoomId) ? 'group.noRoom' : 'pair.errors.noRoom'))
       return false
     }
     // 폴더 공유 업로드: 잠금과 함께 쓰지 않고, 파일마다 알리지 않고 묶어서(배치) 알린다
     const folderMode = !!extra.folder
     // 비밀번호 잠금이 켜진 ip 방은 막고, 그룹·1:1 방은 방 열쇠로 잠금 업로드하며 허용한다
-    if (folderMode && lock && !isPrv) return false
+    if (folderMode && lock && !isPrv) { dropCards(); return false }
     const target = ctx.publishTargetForScope(targetScope)
     const uploadedForMeta = [] // 측정용: 이름·크기만 잠깐 들고 있다가 범주로만 바꿔 보낸다
     const folderBatch = [] // 폴더 공유: 올라간 파일 알림 묶음
@@ -150,7 +184,10 @@ export function useUploadFlow(ctx) {
       ...(hashCtx.kind === 'global' ? {} : { hashOf: (file) => roomHashOf(file, hashCtx) }),
       ...(folderMode ? { folder: extra.folder } : {}),
       ...(extra.overwrite === true ? { overwrite: true } : {}),
-      onQueue: (file, handle) => progress.queue(file, handle),
+      onQueue: (file, handle) => {
+        progress.queue(file, handle)
+        if (cancelled.has(file)) handle.cancel()
+      },
       onStart: (file) => progress.start(file),
       onCancel: (file, info) => {
         if (folderMode) extra.onCancelled?.(file)

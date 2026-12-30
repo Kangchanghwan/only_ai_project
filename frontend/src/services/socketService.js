@@ -1,27 +1,14 @@
 import { t } from '../i18n/translate.js'
 import { ref } from 'vue'
-import { io } from 'socket.io-client'
+import { createClientId, openSocket, takeEarlySocket, RECONNECTION_CONFIG, SOCKET_URL } from './earlySocket.js'
 import { setRoomTokens, setRoomTokenRefresher, clearRoomTokens } from './roomTokenStore'
 import { beginInitialLists, initialListRequest, receiveInitialLists } from './initialLists.js'
 import { trackEvent } from '../utils/analytics.js'
-import { collectClientHints, loadIdentity, saveIdentity, isValidIdentity, getDeviceId } from '../utils/identity.js'
+import { saveIdentity } from '../utils/deviceAuth.js'
+import { isValidIdentity } from '../utils/identityName.js'
 
 /** 이름표 다시 뽑기 쿨다운 (서버와 같은 3초) */
 export const REROLL_COOLDOWN_MS = 3000
-
-/** 이 페이지 로드(탭) 고유 ID. 메모리에만 두어 탭끼리 공유하지 않는다. */
-function createClientId() {
-  try {
-    if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
-  } catch { /* 폴백 */ }
-  try {
-    if (globalThis.crypto?.getRandomValues) {
-      const b = globalThis.crypto.getRandomValues(new Uint8Array(16))
-      return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')
-    }
-  } catch { /* 폴백 */ }
-  return `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}${Math.random().toString(36).slice(2, 12)}`
-}
 
 /** 전체 공유 방이 잘렸을 때 들고 있을 최근 기기 수 (서버 ROSTER_RECENT와 같다) */
 export const ROSTER_RECENT = 20
@@ -109,16 +96,9 @@ class SocketService {
     this._pairListeners = new Map()
 
     // 설정
-    this.serverUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:3001'
+    this.serverUrl = SOCKET_URL
 
-    // 재연결 설정 (Socket.IO Best Practice)
-    this.reconnectionConfig = {
-      reconnection: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000,
-      reconnectionDelayMax: 5000,
-      timeout: 10000
-    }
+    this.reconnectionConfig = RECONNECTION_CONFIG
 
     // 네트워크 이벤트 리스너 등록
     this._boundHandleOnline = () => this._handleOnline()
@@ -349,20 +329,13 @@ class SocketService {
     console.log('[SocketService] 서버 연결 시작:', this.serverUrl)
 
     return new Promise((resolve, reject) => {
-      // 처음 붙기까지 걸린 시간을 재기 위해 io() 호출 시각을 적어 둔다
-      const connectStartedAt = Date.now()
+      // 전체 프로그램을 받는 동안 먼저 시작해 둔 연결이 있으면 이어받는다 (earlySocket.js)
+      const early = takeEarlySocket(initialListRequest)
+      // 처음 붙기까지 걸린 시간을 재기 위해 연결을 시작한 시각을 적어 둔다
+      const connectStartedAt = early?.startedAt ?? Date.now()
       let connectReported = false
-      // Socket.IO 클라이언트 초기화
-      this.socket = io(this.serverUrl, {
-        transports: ['websocket', 'polling'],
-        // 접속(재접속)마다 저장된 정체성과 기기 힌트를 보낸다. 구버전 백엔드는 auth를 무시한다.
-        auth: (cb) => {
-          collectClientHints()
-            .catch(() => ({}))
-            .then((hints) => cb({ identity: loadIdentity(), hints, clientId: this.clientId, deviceId: getDeviceId(), roster: 2, lists: initialListRequest() }))
-        },
-        ...this.reconnectionConfig
-      })
+      if (early) this.clientId = early.clientId
+      this.socket = early?.socket ?? openSocket({ url: this.serverUrl, clientId: this.clientId, lists: initialListRequest })
 
       this._attachPairListeners()
 
@@ -484,6 +457,9 @@ class SocketService {
       this.socket.on('room-users', (payload) => this._applyRoomUsers(payload))
       // 명단 증분 (rev 순서대로 적용, 구멍이 나면 스냅샷을 다시 받는다)
       this.socket.on('room-delta', (payload) => this._applyRoomDelta(payload))
+
+      // 이어받기 전에 지나간 연결 신호와 메시지를 순서대로 다시 넘긴다
+      early?.replay()
     })
   }
 

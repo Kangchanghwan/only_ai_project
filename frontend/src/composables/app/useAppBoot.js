@@ -61,6 +61,8 @@ export function useAppBoot(ctx) {
 
     // 도착 알림: 지원 여부 확인 + 구독 맞춤, 알림 클릭으로 열렸는지 확인
     navigator.serviceWorker?.addEventListener('message', ctx.onServiceWorkerMessage)
+    // 연결되기 전에 붙여넣어도 받아 두었다가 보낸다
+    document.addEventListener('paste', ctx.handlePaste)
     // 공유 룸에 연결 (목록 REST는 소켓 등록 때 받는 룸 토큰이 있어야 해서 연결 직후 바로 나간다)
     await ctx.connectToRoom()
     // 도착 알림 키 확인(GET /api/push/key)은 목록 요청이 나간 뒤로 미룬다: 느린 회선에서 같은 연결을 두고 다투지 않게
@@ -80,8 +82,6 @@ export function useAppBoot(ctx) {
 
     // URL을 깨끗하게 정리
     window.history.replaceState(null, '', window.location.pathname)
-
-    document.addEventListener('paste', ctx.handlePaste)
   })
 
   onUnmounted(() => {

@@ -16,8 +16,8 @@ const {
   handleDownloadFile, handleDownloadParallel, handleEditFile, handleEditLocal, handleConvertPdf, handleLeaveRooms, handleLoadMore,
   handlePasteContent, handlePrivateLeave, handleRemoveText, handleRenameRoom, handleRerollIdentity,
   handleScanResult, handleSendTextAsFile, handleShareText, handleUnlockText, handleUploadFiles,
-  initialTextsLoading, isConnecting, notification, onSelectScope, pairFlow, prefillText, privateRooms,
-  qrArrival, qrHost, shareScope, socket, textReceiverCount, textStorageMode, visibleFiles, visibleTexts
+  connectFailed, initialTextsLoading, isConnecting, notification, onSelectScope, pairFlow, prefillText, privateRooms,
+  qrArrival, qrHost, roomManager, shareScope, socket, textReceiverCount, textStorageMode, visibleFiles, visibleTexts
 } = useAppStore().ctx
 
 // 연결·기기·방·1:1 상태는 props 로 내리지 않고 저장소(stores/roomView.js)에 맞춰 둔다. 화면(RoomScreenView)이 거기서 읽는다
@@ -28,6 +28,8 @@ watchEffect(() => {
     textStorageMode: unref(textStorageMode),
     userCount: socket.usersInRoom.value,
     isConnecting: unref(isConnecting),
+    // 프리렌더에는 '연결 중'이 구워지지 않게 비워 둔다
+    linkState: roomManager.roomIds.value.length > 0 || window.__PRERENDER__ ? '' : (unref(connectFailed) ? 'offline' : 'connecting'),
     hasMore: fileManager.hasMoreForRoom(unref(activeRoomId)),
     ipRoomDevices: socket.ipRoomDevices.value,
     globalRoomDevices: socket.globalRoomDevices.value,

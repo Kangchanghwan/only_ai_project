@@ -11,6 +11,7 @@ import { MOBILE_SELECT_KEY } from '../../utils/mobileSelectContext'
 import { useI18n } from 'vue-i18n'
 import BottomNav from './BottomNav.vue'
 import RoomBar from './RoomBar.vue'
+import { draftAfterSent } from '../../utils/sentDraft'
 import Composer from './Composer.vue'
 import DevicesSheet from './DevicesSheet.vue'
 import InviteCard from './InviteCard.vue'
@@ -35,6 +36,8 @@ const props = defineProps({
   roomRows: { type: Array, default: () => [] },
   ipCount: { type: Number, default: 0 },
   globalCount: { type: Number, default: 0 },
+  /** 연결되기 전 기기 수 대신 보일 말 */
+  linkText: { type: String, default: '' },
   /** 내 기기 카드용 { socketId, identity, deviceLabel?, browser? } */
   meDevice: { type: Object, default: null },
   /** 이 방의 전체 항목 수(텍스트 + 파일): 공유 탭 숫자 배지 */
@@ -86,7 +89,7 @@ function onShareText(payload) {
   emit('share-text', {
     ...payload,
     done: (ok) => {
-      if (ok && draft.value.trim() === sent) draft.value = ''
+      if (ok) draft.value = draftAfterSent(draft.value, sent)
       done?.(ok)
     }
   })
@@ -258,6 +261,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
         :scope="scope"
         :ip-count="ipCount"
         :global-count="globalCount"
+        :link-text="linkText"
         :pair-enabled="pairEnabled"
         @select="onSelect"
         @create="emit('create')"
@@ -277,7 +281,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
     <Transition name="sheet">
     <div v-if="switcherOpen" class="absolute inset-0 z-40 flex flex-col justify-end bg-black/40" data-testid="room-switcher" @click.self="switcherOpen = false">
       <div class="bg-surface rounded-t-2xl max-h-[75%] overflow-y-auto pb-[env(safe-area-inset-bottom)]" role="dialog" aria-modal="true" :aria-label="t('mobile.switchRoom')">
-        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :global-count="globalCount" :pair-enabled="pairEnabled" @select="onSelect" @create="switcherOpen = false; emit('create')" @enter-code="switcherOpen = false; emit('enter-code')" />
+        <RoomsTab compact :rows="roomRows" :scope="scope" :ip-count="ipCount" :global-count="globalCount" :link-text="linkText" :pair-enabled="pairEnabled" @select="onSelect" @create="switcherOpen = false; emit('create')" @enter-code="switcherOpen = false; emit('enter-code')" />
       </div>
     </div>
     </Transition>

@@ -1,13 +1,35 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
+/**
+ * 연결부터 시작하는 작은 파일(src/earlyEntry.js)을 따로 만들어 index.html 에 async 로 넣는다.
+ * 전체 프로그램(index)은 그대로다. 개발 서버에서는 넣지 않는다(앱이 뜬 뒤 연결한다).
+ */
+function earlyConnect() {
+  return {
+    name: 'early-connect',
+    apply: 'build',
+    buildStart() {
+      this.emitFile({ type: 'chunk', id: 'src/earlyEntry.js', name: 'early' })
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        const chunk = Object.values(bundle || {}).find((c) => c.type === 'chunk' && c.name === 'early')
+        if (!chunk) throw new Error('early 청크가 없습니다')
+        return [{ tag: 'script', attrs: { type: 'module', async: true, crossorigin: true, src: `/${chunk.fileName}` }, injectTo: 'head' }]
+      }
+    }
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
   const isProd = mode === 'production'
   const isBuild = command === 'build'
 
   return {
-    plugins: [vue()],
+    plugins: [vue(), earlyConnect()],
     server: {
       port: Number(process.env.PORT) || 5173,
     },

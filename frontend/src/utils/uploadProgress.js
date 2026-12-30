@@ -95,6 +95,7 @@ export function createUploadProgress(notification) {
     if (error?.code === 'FILE_EMPTY' || FRIENDLY_ERROR_CODES.has(error?.code)) return error.message
     const name = file?.name ?? ''
     // 앞선 파일들이 네트워크 문제로 연달아 실패해 보내지 않은 파일: 원인은 이미 기록했다
+    if (error?.code === 'NOT_CONNECTED') return t('errors.notSentYet')
     if (error?.code === 'UPLOAD_HALTED') return t('errors.uploadNetwork', { name })
     reportError('upload', error)
     return t(isNetworkFailure(error) ? 'errors.uploadNetwork' : 'errors.uploadUser', { name })

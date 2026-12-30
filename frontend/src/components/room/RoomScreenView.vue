@@ -44,7 +44,7 @@ const { t, locale } = useI18n()
 
 const roomView = useRoomViewStore().view
 // 연결·기기·방·1:1 상태는 props 대신 저장소(stores/roomView.js)에서 읽는다 (RoomScreen 컨테이너가 채운다)
-const { textReceiverCount, textStorageMode, userCount, isConnecting, hasMore, ipRoomDevices, globalRoomDevices, qrUrl, qrPinnedDevice, myIdentity, mySocketId, rerollAvailableAt, pairEnabled, privateRooms, privateDevices, pairStates, pairIncoming, highlightRoomId } = toRefs(roomView)
+const { textReceiverCount, textStorageMode, userCount, isConnecting, linkState, hasMore, ipRoomDevices, globalRoomDevices, qrUrl, qrPinnedDevice, myIdentity, mySocketId, rerollAvailableAt, pairEnabled, privateRooms, privateDevices, pairStates, pairIncoming, highlightRoomId } = toRefs(roomView)
 
 const props = defineProps({
   /** #/send?t= 링크로 받은 텍스트: 텍스트 탭을 열고 입력란을 채운다 */
@@ -267,6 +267,8 @@ const { bg: accentBg } = useScopeAccent(() => props.scope)
 
 // ── 지난번 목록 배치 기억: 로딩 중 입력 칸 높이와 자리 표시 줄 수를 지난번과 같게 잡아 목록이 움직이지 않게 한다 ──
 const listHint = computed(() => (props.isLoading && !isPrerender ? readListHint(props.scope) : null))
+/** 연결되기 전 기기 수 자리에 쓰는 말 ('' 이면 기기 수를 그대로 보인다) */
+const linkText = computed(() => (linkState.value ? t(linkState.value === 'offline' ? 'pair.statusOffline' : 'pair.statusConnecting') : ''))
 /** 서버 연결 전(기기 목록이 아직 없음)에 지난번 받을 기기 수: 연결 전에 '받을 기기 0대'를 잠깐 그렸다 지우는 일을 막는 데만 쓴다 */
 const receiverHint = computed(() => {
   if (isPrerender || activeDevices.value.length > 0) return null
@@ -374,6 +376,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
     :others="mobileOthers"
     :room-rows="roomRows"
     :ip-count="ipDeviceCount"
+    :link-text="linkText"
     :global-count="globalDeviceCount"
     :me-device="mobileMeDevice"
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
@@ -456,6 +459,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
         :prefill="prefillText"
         :receiver-count="textReceiverCount"
         :receiver-hint="receiverHint"
+        :link-state="linkState"
         :storage-mode="textStorageMode"
         :has-items="false"
         :placeholder="t('mobile.placeholder')"
@@ -516,8 +520,9 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
           data-testid="room-bar-devices-button"
           @click="devicesOpen = true"
         >
-          <span id="room-devices-count" class="sr-only">{{ t('mobile.devicesCountDesc', { n: mobileOthers.length + (mobileMeDevice ? 1 : 0) }) }}</span>
-          <RoomAvatars :members="[mobileMeDevice, ...mobileOthers].filter((d) => d && isValidIdentity(d.identity))" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
+          <span id="room-devices-count" class="sr-only">{{ linkText || t('mobile.devicesCountDesc', { n: mobileOthers.length + (mobileMeDevice ? 1 : 0) }) }}</span>
+          <span v-if="linkText" class="text-xs text-text-secondary whitespace-nowrap" aria-hidden="true" data-testid="room-link-state">{{ linkText }}</span>
+          <RoomAvatars v-else :members="[mobileMeDevice, ...mobileOthers].filter((d) => d && isValidIdentity(d.identity))" size="xs" overflow="ellipsis" highlight-first loose :max="5" />
         </button>
       </div>
       <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" :reroll-available-at="rerollAvailableAt" :other-network="sheetOtherNetwork" :other-more="sheetOtherMore" :other-mode="isGroupRoom ? 'group' : 'pair'" :other-room-id="isGroupRoom ? currentRoom?.roomId : ''" @reroll="$emit('reroll-identity')" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
@@ -630,6 +635,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
                     :prefill="prefillText"
                     :receiver-count="textReceiverCount"
                     :receiver-hint="receiverHint"
+        :link-state="linkState"
                     :storage-mode="textStorageMode"
                     :has-items="composerHasItems"
                     enter-to-send

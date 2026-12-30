@@ -25,6 +25,7 @@ import NewMark from './NewMark.vue'
 import { useNewMarks } from '../../composables/items/useNewMarks'
 import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
 import { useLiveDraft } from '../../composables/ui/useLiveDraft'
+import { draftAfterSent } from '../../utils/sentDraft'
 
 const { t } = useI18n()
 
@@ -40,6 +41,8 @@ const props = defineProps({
   receiverCount: { type: Number, default: null },
   /** 서버 연결 전, 지난번 받을 기기 수(1 이상). 있으면 연결 전의 '받을 기기 0대'를 그리지 않아 연결 뒤 줄이 바뀌지 않게 한다 */
   receiverHint: { type: Number, default: null },
+  /** 첫 연결 상태: '' 연결됨 | 'connecting' | 'offline'. 연결 전에는 '받을 기기 0대' 대신 이것을 보인다 */
+  linkState: { type: String, default: '' },
   /** 보내는 텍스트의 보관 방식: private(1:1 방 키) | locked(범위 잠금) | plain(평문) | none(보관 안 함) */
   storageMode: { type: String, default: 'none' },
   /** 이 범위의 한 목록(파일+텍스트)에 항목이 있는지: 없으면 입력 영역을 크게 */
@@ -203,13 +206,14 @@ function submit() {
   const content = draft.value.trim()
   if (!content || sending.value) return
   sending.value = true
-  let settled = false
+  // 실패한 뒤 '다시 시도'로 성공하면 done이 한 번 더 온다
+  let sent = false
   const done = (ok) => {
-    if (settled) return
-    settled = true
+    if (sent) return
+    sent = ok
     sending.value = false
     if (ok) {
-      draft.value = ''
+      draft.value = draftAfterSent(draft.value, content)
       live.markSent()
       fromLink.value = false
     }
@@ -356,8 +360,9 @@ function onKeydown(event) {
         <span aria-hidden="true"> · </span>
       </template>
       <span data-testid="upload-limit">{{ t('file.limitShort', { size: formatSizeMB(maxFileSizeMB) }) }}</span>
+      <span v-if="!composeDisabled && linkState" data-testid="text-link-state" :data-state="linkState"> · {{ t(linkState === 'offline' ? 'pair.statusOffline' : 'pair.statusConnecting') }}</span>
       <span
-        v-if="!composeDisabled && receiverCount === 0 && !(receiverHint > 0)"
+        v-else-if="!composeDisabled && receiverCount === 0 && !(receiverHint > 0)"
         class="tabular-nums"
         :class="{ 'font-semibold text-text-primary': !willQueue }"
         data-testid="text-receivers"

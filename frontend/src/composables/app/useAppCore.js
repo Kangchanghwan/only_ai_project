@@ -36,6 +36,8 @@ export function useAppCore(ctx) {
   // 로케일에 맞춰 title/description/og/canonical/lang을 갱신 (언어 전환 시 자동 반영)
   useSeoMeta()
   const isConnecting = ref(false)
+  // 다시 해 봐도 연결하지 못한 상태 (다시 보내기·인터넷 복귀 때 풀린다)
+  const connectFailed = ref(false)
   // 접속 직후 보관 텍스트를 받아 오는 동안 (목록이 파일만 먼저 뜬 뒤 텍스트가 들어와 다시 밀리지 않게 로딩에 포함한다)
   const initialTextsLoading = ref(false)
   ctx.initialTextsGeneration = 0
@@ -59,6 +61,7 @@ export function useAppCore(ctx) {
     publicGuard,
     lockState,
     isConnecting,
+    connectFailed,
     initialTextsLoading,
     INITIAL_TEXTS_WAIT_MS,
     privateRooms,

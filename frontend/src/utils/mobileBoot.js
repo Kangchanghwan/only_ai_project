@@ -14,7 +14,7 @@ export function fillMobileBoot(t, doc = document) {
     else if (el.children.length === 0) el.textContent = text
   })
   const rec = doc.querySelector('#mobile-boot [data-boot-receivers]')
-  if (rec) rec.textContent = ` · ${t('text.receiversCount', { count: 0 })} · ${t('text.deliverOnJoin')}`
+  if (rec) rec.textContent = ` · ${t('pair.statusConnecting')}`
 }
 
 export function finishMobileBoot(doc = document, win = window) {

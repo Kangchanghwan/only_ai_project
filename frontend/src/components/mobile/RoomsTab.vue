@@ -12,6 +12,8 @@ defineProps({
   scope: { type: String, default: 'ip' },
   ipCount: { type: Number, default: 0 },
   globalCount: { type: Number, default: 0 },
+  /** 연결되기 전 기기 수 대신 보일 말 */
+  linkText: { type: String, default: '' },
   pairEnabled: { type: Boolean, default: false },
   /** 방 바꾸기 창 안: 제목 줄을 숨기고, 하단 버튼은 누르면 창을 닫는다(부모가 create/enter-code에서 닫는다) */
   compact: { type: Boolean, default: false }
@@ -36,19 +38,19 @@ const rowCls = (cur) => ['touch-manipulation w-full min-h-[60px] py-2 px-3 flex 
     >
       <span class="shrink-0 inline-flex w-6 justify-center" data-testid="rooms-row-icon" data-kind="private"><PeopleIcon :size="22" class="text-ink" /></span>
       <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ r.label }}</span></span>
-      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: r.deviceCount }) }}</span>
+      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ linkText || t('mobile.deviceCount', { count: r.deviceCount }) }}</span>
     </button>
 
     <h2 class="m-0 px-3 pt-4 pb-2 text-xs font-extrabold text-text-secondary">{{ t('mobile.autoRooms') }}</h2>
     <button type="button" :class="rowCls(scope === 'ip')" :aria-current="scope === 'ip' ? 'true' : undefined" data-testid="rooms-row-ip" @click="emit('select', { kind: 'ip' })">
       <span class="shrink-0 inline-flex w-6 justify-center" data-testid="rooms-row-icon" data-kind="ip"><WifiIcon :size="22" class="text-ink" /></span>
       <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ t('shareScope.ip') }}</span><span class="block text-xs text-text-secondary" data-testid="room-desc">{{ t('mobile.descIp') }}</span></span>
-      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: ipCount }) }}</span>
+      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ linkText || t('mobile.deviceCount', { count: ipCount }) }}</span>
     </button>
     <button type="button" :class="rowCls(scope === 'global')" :aria-current="scope === 'global' ? 'true' : undefined" data-testid="rooms-row-global" @click="emit('select', { kind: 'global' })">
       <span class="shrink-0 inline-flex w-6 justify-center" data-testid="rooms-row-icon" data-kind="global"><GlobeIcon :size="22" class="text-[var(--color-bar-green)]" /></span>
       <span class="flex-1 min-w-0"><span class="block truncate font-bold text-ink">{{ t('shareScope.global') }}</span><span class="block text-xs text-text-secondary" data-testid="room-desc">{{ t('mobile.descGlobal') }}</span></span>
-      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ t('mobile.deviceCount', { count: globalCount }) }}</span>
+      <span class="shrink-0 text-xs text-text-secondary tabular-nums">{{ linkText || t('mobile.deviceCount', { count: globalCount }) }}</span>
     </button>
 
     <div v-if="pairEnabled" class="p-3 flex flex-col gap-2">
