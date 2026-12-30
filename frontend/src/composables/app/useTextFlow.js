@@ -1,4 +1,5 @@
 // App.vue 에서 옮겨 온 "useTextFlow" 구간. 공유 이름은 ctx(앱 컨텍스트 객체)로 주고받는다.
+import { socketService } from '../../services/socketService'
 import { ref, nextTick } from 'vue'
 import { textBytes, TEXT_QUEUE_MAX_BYTES, TEXT_QUEUE_SENDER_QUOTA } from '../items/useTextQueue'
 import { isPrivateScope } from '../room/useShareScope'
@@ -140,7 +141,10 @@ export function useTextFlow(ctx) {
       return true
     }
 
-    ctx.notification.showSuccess(t('text.shared'))
+    // 같은 네트워크에 나뿐이면 아직 아무도 받지 않았다: "공유됨" 대신 기다린다고 알린다
+    const ipDevices = socketService.ipRoomDevices?.value
+    const alone = targetScope === 'ip' && Array.isArray(ipDevices) && ipDevices.length === 1
+    ctx.notification.showSuccess(t(alone ? 'inviteCard.waitingToast' : 'text.shared'))
     return true
   }
 

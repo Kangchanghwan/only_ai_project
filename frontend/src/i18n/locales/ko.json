@@ -1047,6 +1047,8 @@
     }
   },
   "inviteCard": {
+    "waitingTitle": "이제 받을 기기에서 여세요",
+    "waitingToast": "올려 뒀어요. 다른 기기가 들어오면 바로 보여요",
     "title": "다른 기기를 불러오세요",
     "share": "공유하기",
     "showQr": "QR 보여주기",

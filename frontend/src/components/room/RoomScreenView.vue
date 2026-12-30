@@ -21,6 +21,7 @@ const MyRoomsModal = lazyComponent(() => import('../sheets/MyRoomsModal.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
 import InvitePanel from './InvitePanel.vue'
 import EditStartCard from './EditStartCard.vue'
+import InviteCard from '../mobile/InviteCard.vue'
 import { EMPTY_STATE_QR_URL } from '../../utils/emptyState'
 const PhoneConnectSheet = lazyComponent(() => import('../sheets/PhoneConnectSheet.vue'))
 import RoomRenameSheet from '../sheets/RoomRenameSheet.vue'
@@ -199,6 +200,12 @@ const showInvitePanel = computed(() => {
 // 같은 네트워크 빈 화면(PC): 나 말고 같은 네트워크 기기가 없고 목록이 비면 입력 상자 위에 초대 패널 (QR 은 시트와 같은 qrUrl)
 const ipOthers = computed(() => ipRoomDevices.value.filter((d) => !isMeDevice(d, mySocketId.value, myIdentity.value)))
 const showIpPanel = computed(() => props.scope === 'ip' && isWide.value && !listLoading.value && props.files.length === 0 && props.texts.length === 0 && ipOthers.value.length === 0)
+// 혼자서 먼저 보낸 뒤: 목록에 내가 보낸 것만 있고 아직 받을 기기가 없으면 여는 방법(QR·링크)을 계속 보인다
+const waitingAlone = computed(() => {
+  if (props.scope !== 'ip' || listLoading.value || ipRoomDevices.value.length === 0 || ipOthers.value.length > 0) return false
+  const items = [...props.files, ...props.texts]
+  return items.length > 0 && items.every((x) => !!x.sender && sameIdentity(x.sender.identity, myIdentity.value))
+})
 const peerLeft = computed(() => !isGroupRoom.value && currentRoom.value?.status === 'left')
 // 상대 오프라인: 파일은 올릴 수 있고(상대가 나중에 받음), 텍스트도 10분 보관되므로 보낼 수 있다
 // (보관을 지원하지 않는 구버전 서버면 접속 중인 상대에게만 가므로 막는다)
@@ -449,6 +456,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
           </div>
         </template>
       </FileGallery>
+      <InviteCard v-if="waitingAlone" class="mt-3" waiting @share="mobileInviteShare" @qr="mobileInviteQr" />
       <!-- 목록이 비면 소개·FAQ를 메인 화면에 둔다(검색엔진용 DOM 유지). 아니면 설정 > 사용법 안에 있다 -->
       <RoomRenameSheet :open="!!renameTarget" :name="renameTarget?.name || ''" @close="renameTarget = null" @save="saveRename" />
       <PhoneConnectSheet v-if="phoneSheetShown" :open="phoneSheetOpen" :mode="phoneSheetMode" :qr-url="qrUrl" :other-network="phoneOtherNetwork" :other-more="otherNetworkMore" @close="phoneSheetOpen = false" />
@@ -625,10 +633,6 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
                   </div>
                 </template>
                 <template v-if="!peerLeft" #composer>
-                  <div v-if="showIpPanel" class="mt-4 mb-4 grid gap-3 md:grid-cols-[1.15fr_1fr]" data-testid="alone-row">
-                    <InvitePanel accent="ip" :room-id="'ip'" :legacy-url="qrUrl || EMPTY_STATE_QR_URL" :hint="t('room.emptyState.qrLine')" :note="t('roomQr.line2Ip')" />
-                    <EditStartCard layout="side" @pick="$emit('edit-local', $event)" />
-                  </div>
                   <InvitePanel v-if="showInvitePanel" class="mt-4 mb-4" :room-id="currentRoom.roomId" :group="isGroupRoom" :legacy-url="roomView.roomQrUrl || ''" />
                   <TextShareBox
                     :scope="scope"
@@ -648,6 +652,10 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
                     @upload-files="$emit('upload-files', $event)"
                     @paste-content="$emit('paste-content')"
                   />
+                  <div v-if="showIpPanel || waitingAlone" class="mt-4 mb-4 flex flex-col gap-3" data-testid="alone-row">
+                    <InvitePanel accent="ip" layout="row" :room-id="'ip'" :title="waitingAlone ? t('inviteCard.waitingTitle') : ''" :legacy-url="qrUrl || EMPTY_STATE_QR_URL" :hint="t('room.emptyState.qrLine')" :note="t('roomQr.line2Ip')" />
+                    <EditStartCard v-if="showIpPanel" layout="below" @pick="$emit('edit-local', $event)" />
+                  </div>
                 </template>
               </FileGallery>
             </section>
