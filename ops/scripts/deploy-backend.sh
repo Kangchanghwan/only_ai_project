@@ -41,7 +41,7 @@ release)
   have=$(ssh "$HOST" "docker inspect -f '{{.Id}}' $IMAGE:cand")
   [ "$want" = "$have" ] || { echo "SBOM과 후보 이미지가 다르다. check부터 다시 한다."; exit 1; }
   ssh "$HOST" "docker tag \$(docker inspect -f '{{.Image}}' backend-app) $IMAGE:prev"
-  if up cand; then echo "배포 완료: $want"; else echo "상태 확인 실패, 직전 이미지로 되돌린다"; up prev; exit 1; fi
+  if up cand; then echo "배포 완료: $want"; echo "이어서 운영 고정 시험: (cd frontend && npm run smoke) 또는 Actions → smoke → Run workflow"; else echo "상태 확인 실패, 직전 이미지로 되돌린다"; up prev; exit 1; fi
   ;;
 rollback) up prev && echo "직전 이미지로 되돌림" ;;
 *) echo "사용: $0 check|release|rollback"; exit 2 ;;

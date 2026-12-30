@@ -29,5 +29,14 @@
 - 브라우저로 `https://github.com/Kangchanghwan/only_ai_project/compare/master...pr/<branch>` 에서 PR 생성. 본문: 연결 intent, 변경 이유, 위험, 롤백 방법.
 - 머지는 owner만 한다.
 
+## 배포 뒤 고정 시험 (owner 결정 2026-12-30)
+화면·백엔드 코드를 배포하면 매번 같은 시험을 통과해야 "배포 완료"로 보고한다. 바꾼 기능만 확인하는 것으로 대신하지 않는다.
+- 내용: `frontend/scripts/smoke-prod.mjs`. 기기 2대, 그룹 방, 파일 50개로 업로드 → 탭 복귀 5번 → 새로고침 → 받기 → 삭제. 거절(429)·서버 오류·화면 오류 0건과 요청 수 기준을 숫자로 판정한다.
+- 화면 코드: master에 머지되면 Actions의 smoke가 Vercel 배포를 기다렸다가 자동으로 돈다. 결과를 확인하고 보고에 적는다.
+- 백엔드: `deploy-backend.sh release` 뒤에 Actions → smoke → Run workflow (또는 `cd frontend && npm run smoke`).
+- 실패하면 보고 맨 위에 적고, 이번 배포 탓이면 되돌린다. 기준(LIMITS)을 올려서 통과시키지 않는다. 기능이 바뀌어 요청이 늘어야 한다면 이유를 PR에 적고 owner 승인을 받는다.
+- 가이드·문구만 바꾼 auto/* 배포는 대상이 아니다.
+- 파일 수백 개 시험은 운영에서 하지 않는다 (같은 IP의 실제 사용자와 요청 한도를 나눠 쓴다). 별도 서버에서 하는 안은 보류 중이다.
+
 ## 롤백
 - 배포 후 라이브 사이트가 깨지면 즉시 `git revert <sha>` 를 auto/YYYYMMDD-revert 로 푸시 (원래 변경이 auto였다면 revert도 같은 경로라 게이트 통과, PR 변경이면 owner에게 즉시 알림). 보고에 최우선으로 적는다.
