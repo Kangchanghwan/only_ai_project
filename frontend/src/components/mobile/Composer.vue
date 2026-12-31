@@ -20,6 +20,8 @@ const props = defineProps({
   scope: { type: String, default: 'ip' },
   disabled: { type: Boolean, default: false },
   note: { type: String, default: '' },
+  /** 연결이 끊긴 안내처럼 눈에 띄어야 할 때 */
+  noteStrong: { type: Boolean, default: false },
   prefill: { type: String, default: '' },
   /** 입력 내용을 빈 화면 입력과 공유할 때 v-model */
   modelValue: { type: String, default: undefined },
@@ -119,7 +121,7 @@ useEventListener(() => (menuOpen.value ? document : null), 'pointerdown', onDocD
 <template>
   <div class="shrink-0 relative bg-surface border-t border-border" data-testid="mobile-composer">
     <LockBar v-if="!isPrivate" :scope="scope" :text-locked="storageMode !== 'none'" />
-    <p v-if="disabled && note" class="m-0 px-3 pt-2 text-xs text-text-secondary" role="status">{{ note }}</p>
+    <p v-if="note" class="m-0 px-3 pt-2" :class="noteStrong ? 'text-sm font-bold text-text-primary' : 'text-xs text-text-secondary'" role="status" data-testid="composer-note">{{ note }}</p>
 
     <div v-if="menuOpen" class="absolute left-2 bottom-full mb-1 z-[60] w-64 max-w-[85vw] bg-surface border-2 border-ink flex flex-col" role="menu" data-composer-menu data-testid="composer-menu">
       <button type="button" role="menuitem" class="min-h-[48px] px-3 flex items-center gap-3 text-left text-sm font-bold text-ink hover:bg-tint rounded-none" data-testid="menu-photo" @click="photoRef?.click()">

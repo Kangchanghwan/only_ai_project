@@ -251,6 +251,7 @@
     "deleteCountFailed": "{count}개 파일 삭제 실패",
     "loadMoreFailed": "추가 파일 로드에 실패했습니다.",
     "activeHeader": "진행 중 ({count}개)",
+    "timeLeft": "약 {time} 남음",
     "uploadResumed": "이어서 올립니다",
     "cancel": "취소",
     "cancelAll": "모두 취소",
@@ -522,7 +523,7 @@
     "offConfirmYes": "풀기",
     "reloadOff": "페이지를 새로 열어서 잠금이 꺼졌어요. 지금 보내면 잠기지 않아요.",
     "reloadRelock": "다시 잠그기",
-    "tag": "잠금"
+    "tag": "암호화됨"
   },
   "pair": {
     "button": "방으로 연결",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "접기",
     "statusOffline": "오프라인",
     "statusConnecting": "연결 중…",
+    "statusReconnecting": "다시 연결 중…",
+    "linkLostNote": "연결이 끊겼어요. 다시 잇는 중이에요…",
     "offlineUploadNote": "상대가 접속하면 받을 수 있어요 (파일은 최대 1일 보관)",
     "offlineTextNote": "상대가 접속하면 보낼 수 있어요",
     "expired": "방 입장권이 만료됐어요. 다시 연결해 주세요",

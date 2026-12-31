@@ -251,6 +251,7 @@
     "deleteCountFailed": "{count} 个文件删除失败",
     "loadMoreFailed": "加载更多文件失败。",
     "activeHeader": "进行中（{count}）",
+    "timeLeft": "约剩 {time}",
     "uploadResumed": "正在继续上传",
     "cancel": "取消",
     "cancelAll": "全部取消",
@@ -522,7 +523,7 @@
     "offConfirmYes": "关闭",
     "reloadOff": "页面刷新后锁定已关闭。现在发送的内容不会被锁定。",
     "reloadRelock": "重新锁定",
-    "tag": "已锁定"
+    "tag": "已加密"
   },
   "pair": {
     "button": "在房间中连接",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "收起",
     "statusOffline": "离线",
     "statusConnecting": "连接中…",
+    "statusReconnecting": "正在重新连接…",
+    "linkLostNote": "连接已断开，正在重新连接…",
     "offlineUploadNote": "对方上线后即可接收（文件最多保存 1 天）",
     "offlineTextNote": "对方上线后你才能发送文本",
     "expired": "房间通行证已过期，请重新连接",

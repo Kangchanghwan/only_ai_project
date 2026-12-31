@@ -251,6 +251,7 @@
     "deleteCountFailed": "Verwijderen van {count} bestand(en) mislukt",
     "loadMoreFailed": "Meer bestanden laden mislukt.",
     "activeHeader": "Bezig ({count})",
+    "timeLeft": "nog ongeveer {time}",
     "uploadResumed": "Upload wordt hervat",
     "cancel": "Annuleren",
     "cancelAll": "Alles annuleren",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Uitzetten",
     "reloadOff": "Het slot ging uit toen de pagina opnieuw laadde. Wat je nu stuurt is niet vergrendeld.",
     "reloadRelock": "Opnieuw vergrendelen",
-    "tag": "Vergrendeld"
+    "tag": "Versleuteld"
   },
   "pair": {
     "button": "Verbinden in een kamer",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Verbergen",
     "statusOffline": "Offline",
     "statusConnecting": "Verbinden…",
+    "statusReconnecting": "Opnieuw verbinden…",
+    "linkLostNote": "Verbinding verbroken. Opnieuw verbinden…",
     "offlineUploadNote": "Ze kunnen het ontvangen wanneer ze online zijn (bestanden worden maximaal 1 dag bewaard)",
     "offlineTextNote": "Je kunt tekst versturen wanneer ze online zijn",
     "expired": "Je ruimtepas is verlopen. Verbind opnieuw",

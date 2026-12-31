@@ -44,6 +44,20 @@ describe('RoomScreen 1:1 상태별 화면', () => {
     expect(cn.find('[data-testid="text-compose-note"]').exists()).toBe(false)
   })
 
+  it('쓰던 중 연결이 끊기면 막힌 입력 칸 아래에 이유를 보인다', () => {
+    const w = mountWith({ privateRooms: roomWith('connecting'), linkState: 'lost' })
+    expect(w.find('[data-testid="text-compose-note"]').text()).toBe('연결이 끊겼어요. 다시 잇는 중이에요…')
+    expect(w.find('[data-testid="room-link-state"]').text()).toBe('다시 연결 중…')
+  })
+
+  it('QR로 보낸 요청을 기다리는 동안 안내를 보이고 취소할 수 있다', async () => {
+    const w = mountWith({ scope: 'ip', roomId: 'ip', privateRooms: [], qrPinnedDevice: peer, pairStates: { p: { state: 'pending', sessionId: 's1' } } })
+    expect(w.find('[data-testid="qr-wait-notice"]').text()).toContain('PC에서 수락하면')
+    await w.find('[data-testid="qr-wait-cancel"]').trigger('click')
+    expect(w.findComponent(RoomScreen).emitted('pair-cancel')[0]).toEqual(['s1'])
+    expect(mountWith({ scope: 'ip', roomId: 'ip', privateRooms: [] }).find('[data-testid="qr-wait-notice"]').exists()).toBe(false)
+  })
+
   it('상대가 끊으면 "상대가 연결을 끊었어요" 안내와 (상대가 목록에 있으면) 다시 연결', () => {
     const w = mountWith({ privateRooms: roomWith('left'), ipRoomDevices: [me, peer] })
     expect(w.find('[data-testid="peer-left-notice"]').text()).toContain('상대가 연결을 끊었어요')

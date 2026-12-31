@@ -251,6 +251,7 @@
     "deleteCountFailed": "فشل حذف {count} ملف",
     "loadMoreFailed": "فشل تحميل المزيد من الملفات.",
     "activeHeader": "قيد التنفيذ ({count})",
+    "timeLeft": "متبقٍ حوالي {time}",
     "uploadResumed": "جارٍ استئناف الرفع",
     "cancel": "إلغاء",
     "cancelAll": "إلغاء الكل",
@@ -522,7 +523,7 @@
     "offConfirmYes": "إيقاف",
     "reloadOff": "توقف القفل عند إعادة تحميل الصفحة. ما ترسله الآن لن يكون مقفلًا.",
     "reloadRelock": "قفل مجددًا",
-    "tag": "مقفل"
+    "tag": "مشفّر"
   },
   "pair": {
     "button": "الاتصال في غرفة",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "إخفاء",
     "statusOffline": "غير متصل",
     "statusConnecting": "جارٍ الاتصال…",
+    "statusReconnecting": "جارٍ إعادة الاتصال…",
+    "linkLostNote": "انقطع الاتصال. جارٍ إعادة الاتصال…",
     "offlineUploadNote": "يمكنه الاستلام عندما يكون متصلًا (تُحفظ الملفات لمدة يوم واحد)",
     "offlineTextNote": "يمكنك إرسال النص عندما يكون متصلًا",
     "expired": "انتهت صلاحية تصريح غرفتك. يرجى الاتصال مرة أخرى",

@@ -251,6 +251,7 @@
     "deleteCountFailed": "{count} Datei(en) konnten nicht gelöscht werden",
     "loadMoreFailed": "Weitere Dateien konnten nicht geladen werden.",
     "activeHeader": "In Bearbeitung ({count})",
+    "timeLeft": "noch etwa {time}",
     "uploadResumed": "Upload wird fortgesetzt",
     "cancel": "Abbrechen",
     "cancelAll": "Alle abbrechen",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Aufheben",
     "reloadOff": "Die Sperre wurde beim Neuladen der Seite aufgehoben. Was Sie jetzt senden, ist nicht gesperrt.",
     "reloadRelock": "Erneut sperren",
-    "tag": "Gesperrt"
+    "tag": "Verschlüsselt"
   },
   "pair": {
     "button": "In einem Raum verbinden",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Ausblenden",
     "statusOffline": "Offline",
     "statusConnecting": "Verbinden…",
+    "statusReconnecting": "Wird neu verbunden…",
+    "linkLostNote": "Verbindung unterbrochen. Wird neu verbunden…",
     "offlineUploadNote": "Sie können es erhalten, wenn sie online sind (Dateien werden bis zu einem Tag aufbewahrt).",
     "offlineTextNote": "Sie können SMS senden, wenn sie online sind",
     "expired": "Ihr Zimmerpass ist abgelaufen. Bitte verbinden Sie sich erneut",

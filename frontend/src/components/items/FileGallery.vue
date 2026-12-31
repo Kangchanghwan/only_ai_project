@@ -225,7 +225,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div>
+  <!-- 아래 고정 바가 있으면 진행 요약 줄은 그 바로 위에 붙는다 -->
+  <div :style="mobile && !injectedSel && !showPlaceholder && hasItems ? { '--transfer-bottom': '4rem' } : undefined">
     <!-- 다운로드 컨트롤 버튼 (파일이 있고 로딩 중이 아닐 때, mobile 아닌 임베드 모양) -->
     <DownloadControls
       v-if="files.length > 0 && !showPlaceholder && !mobile"

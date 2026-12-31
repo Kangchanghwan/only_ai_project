@@ -20,6 +20,8 @@ import PrivateRoomStrip from './PrivateRoomStrip.vue'
 const MyRoomsModal = lazyComponent(() => import('../sheets/MyRoomsModal.vue'))
 import { useShownOnce } from '../../composables/ui/useShownOnce'
 import InvitePanel from './InvitePanel.vue'
+import QrWaitNotice from './QrWaitNotice.vue'
+import { linkStateKey } from '../../utils/linkState'
 import EditStartCard from './EditStartCard.vue'
 import InviteCard from '../mobile/InviteCard.vue'
 import { allMine } from '../../utils/waitingItems'
@@ -275,7 +277,14 @@ const { bg: accentBg } = useScopeAccent(() => props.scope)
 // ── 지난번 목록 배치 기억: 로딩 중 입력 칸 높이와 자리 표시 줄 수를 지난번과 같게 잡아 목록이 움직이지 않게 한다 ──
 const listHint = computed(() => (props.isLoading && !isPrerender ? readListHint(props.scope) : null))
 /** 연결되기 전 기기 수 자리에 쓰는 말 ('' 이면 기기 수를 그대로 보인다) */
-const linkText = computed(() => (linkState.value ? t(linkState.value === 'offline' ? 'pair.statusOffline' : 'pair.statusConnecting') : ''))
+const linkText = computed(() => (linkState.value ? t(linkStateKey(linkState.value)) : ''))
+/** 입력 칸 안내: 쓰던 중 연결이 끊겼으면 그 말을, 상대가 오프라인이라 막혔으면 그 이유를 */
+const composeNote = computed(() => {
+  if (linkState.value === 'lost' && !peerLeft.value) return t('pair.linkLostNote')
+  return peerOffline.value && textStorageMode.value === 'none' ? t('pair.offlineTextNote') : ''
+})
+/** QR을 찍고 다른 네트워크 PC에 보낸 연결 요청: PC 쪽 수락을 기다리는 동안 이 화면에 알린다 */
+const qrWaiting = computed(() => (qrPinnedDevice.value ? { sessionId: pairStates.value[qrPinnedDevice.value.socketId]?.sessionId || '' } : null))
 /** 서버 연결 전(기기 목록이 아직 없음)에 지난번 받을 기기 수: 연결 전에 '받을 기기 0대'를 잠깐 그렸다 지우는 일을 막는 데만 쓴다 */
 const receiverHint = computed(() => {
   if (isPrerender || activeDevices.value.length > 0) return null
@@ -387,7 +396,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
     :global-count="globalDeviceCount"
     :me-device="mobileMeDevice"
     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
-    :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
+    :compose-note="composeNote"
     :hide-composer="peerLeft"
     :item-count="files.length + texts.length"
     :show-empty="files.length === 0 && texts.length === 0 && !listLoading && !peerLeft && !hintHasItems"
@@ -413,6 +422,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
     @paste-content="$emit('paste-content')"
   >
     <template #feed>
+      <QrWaitNotice v-if="qrWaiting" class="mt-2 mb-3" :session-id="qrWaiting.sessionId" @cancel="$emit('pair-cancel', $event)" />
       <div v-if="scope === 'global'" class="mb-3 rounded-none border border-scope-global bg-scope-global/10 p-3 text-sm text-text-primary" role="note" dir="auto" data-testid="global-warning">{{ t('identity.globalWarning', { lock: t('lock.chipStart') }) }}</div>
       <PrivateRoomStrip
         v-if="currentRoom"
@@ -477,7 +487,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
         @open-help="openHelp"
         :send-label="t('mobile.send')"
         :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
-        :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
+        :compose-note="composeNote"
         @share-text="$emit('share-text', $event)"
         @upload-files="$emit('upload-files', $event)"
         @paste-content="$emit('paste-content')"
@@ -535,6 +545,8 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
       </div>
       <DevicesSheet :open="devicesOpen" :devices="mobileOthers" :me="mobileMeDevice" :pairable="!isPrivateScope(scope)" :reroll-available-at="rerollAvailableAt" :other-network="sheetOtherNetwork" :other-more="sheetOtherMore" :other-mode="isGroupRoom ? 'group' : 'pair'" :other-room-id="isGroupRoom ? currentRoom?.roomId : ''" @reroll="$emit('reroll-identity')" @close="devicesOpen = false" @connect="devicesOpen = false; openPhoneSheet()" />
       <!-- 방 탭만 한 줄 안내. 같은 네트워크·전체 공유는 아래 안내 상자 -->
+
+      <QrWaitNotice v-if="qrWaiting" class="mb-4" :session-id="qrWaiting.sessionId" @cancel="$emit('pair-cancel', $event)" />
 
       <!-- 같은 네트워크 안내 상자: 전체 공유 경고와 같은 구조, 오른쪽에 초대 -->
       <div
@@ -647,7 +659,7 @@ const roomListShown = useShownOnce(() => roomListOpen.value)
                     :send-label="t('mobile.send')"
                     @open-help="headerRef?.openHelp()"
                     :compose-disabled="peerLeft || (peerOffline && textStorageMode === 'none') || peerConnecting"
-                    :compose-note="peerOffline && textStorageMode === 'none' ? t('pair.offlineTextNote') : ''"
+                    :compose-note="composeNote"
                     @share-text="$emit('share-text', $event)"
                     @upload-files="$emit('upload-files', $event)"
                     @paste-content="$emit('paste-content')"

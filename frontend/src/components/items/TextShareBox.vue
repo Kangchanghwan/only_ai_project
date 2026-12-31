@@ -26,6 +26,7 @@ import { useNewMarks } from '../../composables/items/useNewMarks'
 import { FOLDER_SHARE_KEY } from '../../utils/folderShareContext'
 import { useLiveDraft } from '../../composables/ui/useLiveDraft'
 import { draftAfterSent } from '../../utils/sentDraft'
+import { linkStateKey } from '../../utils/linkState'
 
 const { t } = useI18n()
 
@@ -33,7 +34,7 @@ const props = defineProps({
   scope: { type: String, default: 'ip' },
   /** 1:1 상대가 나간 방: 입력을 막는다 */
   composeDisabled: { type: Boolean, default: false },
-  /** 입력을 막은 이유 안내 (예: 상대 오프라인) */
+  /** 입력 칸 안내 (예: 상대 오프라인이라 막힘, 연결이 끊겨 다시 잇는 중) */
   composeNote: { type: String, default: '' },
   /** #/send?t= 링크로 받은 텍스트. 입력란이 비어 있을 때만 채우고 자동 전송하지 않는다 */
   prefill: { type: String, default: '' },
@@ -41,7 +42,7 @@ const props = defineProps({
   receiverCount: { type: Number, default: null },
   /** 서버 연결 전, 지난번 받을 기기 수(1 이상). 있으면 연결 전의 '받을 기기 0대'를 그리지 않아 연결 뒤 줄이 바뀌지 않게 한다 */
   receiverHint: { type: Number, default: null },
-  /** 첫 연결 상태: '' 연결됨 | 'connecting' | 'offline'. 연결 전에는 '받을 기기 0대' 대신 이것을 보인다 */
+  /** 연결 상태: '' 연결됨 | 'connecting' | 'offline' | 'lost'(쓰던 중 끊김). 연결 전에는 '받을 기기 0대' 대신 이것을 보인다 */
   linkState: { type: String, default: '' },
   /** 보내는 텍스트의 보관 방식: private(1:1 방 키) | locked(범위 잠금) | plain(평문) | none(보관 안 함) */
   storageMode: { type: String, default: 'none' },
@@ -341,7 +342,7 @@ function onKeydown(event) {
       >{{ t('dropOverlay.title') }}</div>
     </div>
     <p v-if="folderErrorText" class="m-0 mt-2 text-xs text-primary" role="alert" data-testid="folder-error">{{ folderErrorText }}</p>
-    <p v-if="composeDisabled && composeNote" class="m-0 mt-2 text-xs text-text-secondary" role="status" data-testid="text-compose-note">{{ composeNote }}</p>
+    <p v-if="composeNote" class="m-0 mt-2" :class="linkState === 'lost' ? 'text-sm font-bold text-text-primary' : 'text-xs text-text-secondary'" role="status" data-testid="text-compose-note">{{ composeNote }}</p>
     <!-- 페이지 어디서나 붙여넣기 자동 공유 안내는 스크린리더용 -->
     <p v-if="!hideKeyHints" class="sr-only" data-testid="text-autoshare-hint">{{ t('text.autoShareHint') }}</p>
     <p v-if="fromLink" class="m-0 mt-2 text-xs font-semibold text-text-primary" data-testid="text-prefill-note">{{ t('text.prefillNote') }}</p>
@@ -360,7 +361,7 @@ function onKeydown(event) {
         <span aria-hidden="true"> · </span>
       </template>
       <span data-testid="upload-limit">{{ t('file.limitShort', { size: formatSizeMB(maxFileSizeMB) }) }}</span>
-      <span v-if="!composeDisabled && linkState" data-testid="text-link-state" :data-state="linkState"> · {{ t(linkState === 'offline' ? 'pair.statusOffline' : 'pair.statusConnecting') }}</span>
+      <span v-if="!composeDisabled && linkState" data-testid="text-link-state" :data-state="linkState"> · {{ t(linkStateKey(linkState)) }}</span>
       <span
         v-else-if="!composeDisabled && receiverCount === 0 && !(receiverHint > 0)"
         class="tabular-nums"

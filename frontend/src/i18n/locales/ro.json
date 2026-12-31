@@ -251,6 +251,7 @@
     "deleteCountFailed": "Ștergerea a {count} fișier(e) a eșuat",
     "loadMoreFailed": "Nu s-au putut încărca mai multe fișiere.",
     "activeHeader": "În desfășurare ({count})",
+    "timeLeft": "încă aproximativ {time}",
     "uploadResumed": "Încărcarea se reia",
     "cancel": "Anulează",
     "cancelAll": "Anulează tot",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Dezactivează",
     "reloadOff": "Blocarea s-a oprit la reîncărcarea paginii. Ce trimiți acum nu este blocat.",
     "reloadRelock": "Blochează din nou",
-    "tag": "Blocat"
+    "tag": "Criptat"
   },
   "pair": {
     "button": "Conectează într-o cameră",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Ascunde",
     "statusOffline": "Offline",
     "statusConnecting": "Se conectează…",
+    "statusReconnecting": "Se reconectează…",
+    "linkLostNote": "Conexiunea s-a întrerupt. Se reconectează…",
     "offlineUploadNote": "Îl pot primi când sunt online (fișierele sunt păstrate până la 1 zi)",
     "offlineTextNote": "Poți trimite text când sunt online",
     "expired": "Permisul tău pentru cameră a expirat. Conectează-te din nou",

@@ -41,7 +41,7 @@ describe('LockedFileCard', () => {
     const tag = w.find('[data-testid="locked-meta"] > [data-testid="locked-lock-tag"]')
     expect(tag.exists()).toBe(true)
     expect(tag.text()).toBe('lock.tag')
-    expect(tag.classes()).toContain('max-[359px]:hidden')
+    expect(tag.classes()).toContain('max-sm:hidden')
     expect(w.find('[data-testid="locked-meta"]').element.firstElementChild).toBe(tag.element)
   })
 

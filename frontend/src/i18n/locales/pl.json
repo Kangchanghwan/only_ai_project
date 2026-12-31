@@ -251,6 +251,7 @@
     "deleteCountFailed": "Nie udało się usunąć plików: {count}",
     "loadMoreFailed": "Nie udało się wczytać kolejnych plików.",
     "activeHeader": "W toku ({count})",
+    "timeLeft": "pozostało około {time}",
     "uploadResumed": "Wznawianie przesyłania",
     "cancel": "Anuluj",
     "cancelAll": "Anuluj wszystko",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Wyłącz",
     "reloadOff": "Blokada wyłączyła się po odświeżeniu strony. To, co teraz wyślesz, nie będzie zablokowane.",
     "reloadRelock": "Zablokuj ponownie",
-    "tag": "Zablokowane"
+    "tag": "Zaszyfrowane"
   },
   "pair": {
     "button": "Połącz w pokoju",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Ukryj",
     "statusOffline": "Offline",
     "statusConnecting": "Łączenie…",
+    "statusReconnecting": "Ponowne łączenie…",
+    "linkLostNote": "Utracono połączenie. Ponowne łączenie…",
     "offlineUploadNote": "Odbiorą to, gdy będą online (pliki są przechowywane do 1 doby)",
     "offlineTextNote": "Tekst możesz wysłać, gdy będą online",
     "expired": "Twoja przepustka do pokoju wygasła. Połącz się ponownie",

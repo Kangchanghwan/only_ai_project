@@ -251,6 +251,7 @@
     "deleteCountFailed": "Det gick inte att radera {count} fil(er)",
     "loadMoreFailed": "Det gick inte att läsa in fler filer.",
     "activeHeader": "Pågår ({count})",
+    "timeLeft": "cirka {time} kvar",
     "uploadResumed": "Uppladdningen återupptas",
     "cancel": "Avbryt",
     "cancelAll": "Avbryt alla",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Stäng av",
     "reloadOff": "Låset stängdes av när sidan laddades om. Det du skickar nu är inte låst.",
     "reloadRelock": "Lås igen",
-    "tag": "Låst"
+    "tag": "Krypterad"
   },
   "pair": {
     "button": "Anslut i ett rum",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Dölj",
     "statusOffline": "Offline",
     "statusConnecting": "Ansluter…",
+    "statusReconnecting": "Återansluter…",
+    "linkLostNote": "Anslutningen bröts. Återansluter…",
     "offlineUploadNote": "De kan ta emot det när de är online (filer sparas i upp till 1 dygn)",
     "offlineTextNote": "Du kan skicka text när de är online",
     "expired": "Ditt rumspass har gått ut. Anslut igen",
