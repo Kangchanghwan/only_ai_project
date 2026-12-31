@@ -3993,6 +3993,147 @@ The editor says "Compressing, converting or pixelating also removes location dat
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/crop-image-online.html
+
+# Crop an image online and rotate it before you send it
+
+You only want part of a picture to go out, or a photo is lying on its side. You can crop an image online, free and with no sign up, in the photo editor of Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) that runs in a browser tab. There is nothing to install. This guide was checked on a desktop browser in December 2026 with two generated pictures: a JPG of 1600 by 1000 pixels and a made-up PNG screenshot of 1280 by 800.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Press **Choose files** and pick the picture. If an invite window appears, press **Close**.
+- On the file row press **⋯**, choose **Edit**, then open the **Crop** tab. The top shows the file name, pixel size and file size.
+- Under **Ratio**, pick **Free**, **Original**, **1:1**, **4:3** or **16:9**. Drag the box to move it, or drag a round handle on its edge to change its size. The panel shows the new pixel size as you go.
+- Press the **Crop** button. If it is not what you wanted, press **Undo** at the top.
+- Press **Save ▾** and choose **Upload to the room as a new file** or **Download**. The new file has -edited added to its name, for example crop-test-photo-edited.jpg. The original is not overwritten.
+
+## Crop a photo to a square or another ratio
+
+Choosing **1:1** on the 1600 by 1000 test picture made a box of 1000 by 1000, with "Original 1600 × 1000" under it. The box was dragged to the right and **Crop** was pressed. The downloaded JPG opened in Python Pillow at 1000 by 1000. The copy uploaded to the room, received back, was the same file.
+
+## Crop a screenshot freely
+
+To crop a screenshot to just the part that matters, stay on **Free** and drag a corner handle inward. In the test the 1280 by 800 screenshot was cut down to 887 by 564 this way. The downloaded PNG had that size and matched the top left part of the original pixel for pixel. There are no boxes for typing an exact width and height on this tab.
+
+## Rotate an image left or right
+
+The same tab has **Left** and **Right** under **Rotate**. One press of **Right** turned the 1600 by 1000 picture into 1000 by 1600, and the downloaded file had that size. After the turn, the last two ratio buttons read **3:4** and **9:16**. The tab has no flip or mirror button.
+
+## Your original stays as it was
+
+After the upload, the room listed the original at 54.8 KB and crop-test-photo-edited.jpg at 34.4 KB next to it. The original received back from the room was byte for byte the file that had been added. To get the cropped copy on another device, join the same room there and press **Receive** on it. These sizes belong to the generated test picture.
+
+## On a phone
+
+The app's help text says photos can be cropped on both PC and phone. In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the Crop tab was there with Left, Right, the ratio buttons and Crop. Nothing was cropped or saved in that window, and no real phone was used.
+
+## Not tested
+- Real camera photos, HEIC files and very large pictures.
+- Cropping with the 4:3, 16:9, 3:4 or 9:16 buttons, the Original ratio and the Left rotate button.
+- Touch dragging on a phone.
+- Other croppers, so no comparison is made here.
+
+## Before you share
+- Open the saved file and check that nothing private is left near the edges.
+- The full original is still in the room. Share the new file, and delete the original when you are done.
+- A room says "Only devices in this room can open it. No password needed", text and files are kept for 1 day, and the limit is 5GB per file. Anyone with the room's QR code or link can join, so show it only to people you trust.
+- Files shared on the **Same network** tab can be seen by other devices on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### How do I crop an image online for free with no sign up?
+
+Open Clipboard Share, make a room, add the picture, press ⋯ > Edit and open the "Crop" tab. Set the box, press "Crop", then "Save ▾". The test needed no account and nothing installed.
+
+### Can I crop a photo to a square?
+
+Yes. Choose "1:1" under "Ratio". In the test a 1600 by 1000 picture gave a 1000 by 1000 copy.
+
+### Can I rotate an image online here?
+
+Yes, with "Left" and "Right" on the Crop tab. There is no flip or mirror button.
+
+### Does cropping overwrite my original?
+
+No. In the room test the original stayed in the list and the cropped copy was added as a separate file with -edited in its name.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/add-arrow-to-screenshot.html
+
+# Add an arrow to a screenshot and label it with text
+
+A screenshot is easier to follow when it points at the button you mean. You can add an arrow to a screenshot, free and with no sign up, in the photo editor of Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) that runs in a browser tab. The same Draw tab adds text and a highlighter stroke. This guide was checked on a desktop browser in December 2026 with a made-up PNG screenshot of 1280 by 800 pixels.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Press **Choose files** and pick the screenshot. If an invite window appears, press **Close**.
+- On the file row press **⋯**, choose **Edit**, then open the **Draw** tab.
+- Keep **Arrow** selected, pick a color and a size, and drag on the picture. The drag starts at the tail and ends at the tip.
+- Choose **Text**, click the picture where the label should start and type. Choose **Highlighter** and drag across a line to mark it.
+- Press **Save ▾** and choose **Upload to the room as a new file** or **Download**. The new file has -edited added to its name, for example draw-test-screenshot-edited.png. The original is not overwritten.
+
+## What the Draw tab has
+- Three tools: **Arrow**, **Text** and **Highlighter**.
+- Six colors: Red, Yellow, Green, Blue, Black and White.
+- Three sizes: Small, Medium and Large.
+- **Undo** and **Redo** at the top of the editor.
+
+There is no rectangle, circle or free pen tool on this tab. There is also no apply button: each mark shows up as you make it, and the window reads "Modified".
+
+## Annotate a screenshot: the test
+
+A red Medium arrow was dragged toward a "Save" button, the words "Click Save" were typed above it, and a yellow highlighter stroke went over one line of text. Right after typing, the first press on **Highlighter** did not switch the tool, so check which tool is selected before you drag. **Undo** took the highlight away and **Redo** brought it back.
+
+The downloaded PNG was opened with Python Pillow. It was still 1280 by 800, and a pixel comparison with the original found changes where the arrow, the text and the highlight were.
+
+## Add text to an image online
+
+The Text tool is for short labels such as a step number or "Click here". The test used one short English line at Medium size. To cut the picture down first, use the [Crop tab](https://www.clipboardapp.org/en/guide/crop-image-online.html) in the same editor, then draw on the smaller image.
+
+## Your original stays as it was
+
+After the upload, the room listed the original screenshot at 34.7 KB and draw-test-screenshot-edited.png at 32.8 KB as a separate file. The original received back from the room was byte for byte the file that had been added. To get the marked copy on another device, join the same room there and press **Receive** on it. These sizes belong to the generated test picture.
+
+## On a phone
+
+The app's help text says photos can be drawn on (arrows, text, highlighter) on both PC and phone. In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the Draw tab was there with the three tools, the colors and the sizes. Nothing was drawn or saved in that window, and no real phone was used.
+
+## Not tested
+- Real screenshots, very large pictures and drawing by touch.
+- The Small and Large sizes, and colors other than red and yellow.
+- Moving, editing or removing one mark after other marks were made (only Undo and Redo were tried).
+- Long or multi-line text, and text in other languages.
+- Other annotation tools, so no comparison is made here.
+
+## Before you share
+- Look over the whole screenshot for names, email addresses or codes. An arrow or a highlight does not hide anything. To cover something up, use the [Mosaic tab](https://www.clipboardapp.org/en/guide/blur-face-in-photo.html).
+- The unmarked original is still in the room. Share the new file, and delete the original when you are done.
+- A room says "Only devices in this room can open it. No password needed", text and files are kept for 1 day, and the limit is 5GB per file. Anyone with the room's QR code or link can join, so show it only to people you trust.
+- Files shared on the **Same network** tab can be seen by other devices on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### How do I add an arrow to a screenshot online for free?
+
+Open Clipboard Share, make a room, add the screenshot, press ⋯ > Edit and open the "Draw" tab. Drag on the picture with "Arrow" selected, then press "Save ▾". The test needed no account and nothing installed.
+
+### Can I add text to the image too?
+
+Yes. Choose "Text" on the Draw tab, click the picture and type.
+
+### Can I draw a box or a circle?
+
+No. The Draw tab has Arrow, Text and Highlighter only.
+
+### Does drawing change the original screenshot?
+
+No. In the room test the original stayed in the list and the marked copy was added as a separate file with -edited in its name.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html
 
 # PCとスマホでクリップボードを共有する方法（Windows・iPhone・Android）
