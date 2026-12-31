@@ -1,8 +1,11 @@
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, afterEach } from 'vitest'
+import { mount, enableAutoUnmount } from '@vue/test-utils'
 import RoomScreen from './RoomScreenView.vue'
 import { mountRoomView } from '../../test/mountRoomView'
 import i18n from '../../i18n/index.js'
+
+// 초대 QR 은 비동기로 그려진다. 시험이 끝난 뒤 다시 그리다 'window is not defined' 로 CI 가 실패하지 않게 바로 치운다
+enableAutoUnmount(afterEach)
 
 const stubs = {
   AppHeader: true, AppFooter: true, LandingContent: true, ShareScopeTabs: true, TransferProgress: true,
