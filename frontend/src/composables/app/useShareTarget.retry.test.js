@@ -39,7 +39,7 @@ describe('공유받은 내용 지키기', () => {
     await opened(ctx)
     ctx.handleShareConfirm('ip')
     await opened(ctx)
-    expect(ctx.shareConfirmSummary.value).toEqual({ fileCount: 0, hasText: true })
+    expect(ctx.shareConfirmSummary.value).toMatchObject({ fileCount: 0, hasText: true, fileNames: [] })
     ctx.handleShareConfirm('ip')
     await done
     expect(ctx.uploadFiles).toHaveBeenCalledTimes(1)

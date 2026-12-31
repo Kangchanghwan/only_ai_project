@@ -149,7 +149,7 @@
     "titleText": "テキストを共有します",
     "titleFilesAndText": "{count} 個のファイルとテキストを共有します",
     "cancel": "キャンセル",
-    "confirm": "共有する"
+    "sendTo": "{name}に送る"
   },
   "file": {
     "download": "ダウンロード",

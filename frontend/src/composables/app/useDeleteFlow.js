@@ -4,18 +4,23 @@ import { onUnmounted, ref } from 'vue'
 import { trackEvent } from '../../utils/analytics'
 import { reportError } from '../../utils/userErrors.js'
 import { t } from '../../i18n/translate'
+import { forgetLeftDeletes, leftDeletes, rememberLeftDeletes } from '../../utils/leftDeletes.js'
 
 export function useDeleteFlow(ctx) {
   // ── 글 삭제 되돌리기: 내 화면에서는 바로 숨기고, 5초 안에 실행 취소하지 않으면 서버·다른 기기에서도 지운다 ──
   const UNDO_MS = 5000
   const undoToast = ref(null)
   let pendingDelete = null
+  /** 지난번에 지우다 창을 닫은 글: 마저 지울 때까지 화면에 다시 보이지 않게 한다 */
+  let resuming = leftDeletes().map((x) => x.id)
+  const syncHidden = () => ctx.itemsStore.setHiddenTextIds([...resuming, ...(pendingDelete?.targets || []).map((x) => x.id)])
+  if (resuming.length > 0) syncHidden()
 
   function endPendingDelete(p) {
     clearTimeout(p.timer)
     pendingDelete = null
     undoToast.value = null
-    ctx.itemsStore.setHiddenTextIds([])
+    syncHidden()
   }
 
   /** 대기 중인 삭제를 즉시 실제로 실행한다 */
@@ -31,17 +36,64 @@ export function useDeleteFlow(ctx) {
     if (pendingDelete) endPendingDelete(pendingDelete)
   }
 
-  function startPendingDelete(ids, message, commit) {
+  /** targets: 지울 글 [{id, roomId}] */
+  function startPendingDelete(targets, message, commit) {
     commitPendingDelete()
-    const p = { commit, timer: null }
+    const p = { targets, commit, timer: null }
     p.timer = setTimeout(() => { if (pendingDelete === p) commitPendingDelete() }, UNDO_MS)
     pendingDelete = p
-    ctx.itemsStore.setHiddenTextIds(ids)
+    syncHidden()
     undoToast.value = { message, label: t('notification.undo') }
   }
 
+  /**
+   * 대기 중에 창을 닫거나 새로고침하면 그 자리에서 지운다. 화면에서 이미 사라진 글이 다른 기기에 계속 남지 않게 한다.
+   * 닫히는 창의 소켓으로는 알림이 나가지 않아, 다른 기기에 알리는 일도 서버에 맡긴다(leaving).
+   * 요청이 닿지 못했을 때를 위해 적어 둔다(resumeLeftDeletes).
+   */
+  function deleteOnLeave() {
+    const p = pendingDelete
+    if (!p) return
+    rememberLeftDeletes(p.targets)
+    const byRoom = new Map()
+    for (const x of p.targets) byRoom.set(x.roomId, [...(byRoom.get(x.roomId) || []), x.id])
+    for (const [roomId, textIds] of byRoom) {
+      ctx.textQueue.removeFromServer(roomId, { textIds, leaving: true })
+      // 뒤로 가기로 이 화면이 되살아나도 지운 글은 없어야 한다
+      for (const id of textIds) ctx.textShare.removeText(id)
+    }
+    endPendingDelete(p)
+  }
+
+  /** 지난번에 지우다 창을 닫은 글이 서버에 남아 있으면 마저 지운다. 방의 글 목록을 받을 때마다 불린다 */
+  async function resumeLeftDeletes(listedRoomId) {
+    const mine = leftDeletes().filter((x) => x.roomId === listedRoomId)
+    if (mine.length === 0) return
+    for (const { id, roomId } of mine) {
+      try {
+        if (!ctx.textShare.sharedTexts.value.some((x) => x.id === id)) continue
+        const res = await ctx.textQueue.removeFromServer(roomId, { textIds: [id] })
+        if (res === null) return // 요청이 닿지 않았다. 기록을 남겨 두고 다음에 다시 한다
+        if (res.forbidden?.includes(id)) continue
+        ctx.textShare.removeText(id)
+        ctx.socket.publishMessage({ type: 'text-removed', textId: id, roomId }, ctx.publishTargetForRoom(roomId))
+      } catch (error) {
+        console.warn('[App] 지난번 글 삭제 마저 하기 실패:', error?.message || error)
+      }
+    }
+    const done = mine.map((x) => x.id)
+    forgetLeftDeletes(done)
+    resuming = resuming.filter((id) => !done.includes(id))
+    syncHidden()
+  }
+
+  ctx.textQueue?.onListed?.(resumeLeftDeletes)
+
+  const onPageHide = () => deleteOnLeave()
+  if (typeof window !== 'undefined') window.addEventListener('pagehide', onPageHide)
+
   onUnmounted(() => {
-    // 대기 중에 페이지를 닫으면 삭제는 일어나지 않는다
+    window.removeEventListener('pagehide', onPageHide)
     if (pendingDelete) { clearTimeout(pendingDelete.timer); pendingDelete = null }
   })
 
@@ -58,7 +110,7 @@ export function useDeleteFlow(ctx) {
     const targets = textIds.map((id) => ctx.textShare.sharedTexts.value.find((x) => x.id === id)).filter(Boolean)
       .map((x) => ({ id: x.id, roomId: x.roomId }))
     if (targets.length === 0) return 0
-    startPendingDelete(targets.map((x) => x.id), message, async () => {
+    startPendingDelete(targets, message, async () => {
       for (const x of targets) {
         try {
           await commitRemoveText(x.id, x.roomId)
@@ -123,8 +175,8 @@ export function useDeleteFlow(ctx) {
     const targetRoomId = ctx.activeRoomId.value
     if (!targetRoomId) return
 
-    const ids = ctx.textShare.sharedTexts.value.filter((x) => x.roomId === targetRoomId).map((x) => x.id)
-    startPendingDelete(ids, t('notification.textsCleared'), async () => {
+    const targets = ctx.textShare.sharedTexts.value.filter((x) => x.roomId === targetRoomId).map(({ id, roomId }) => ({ id, roomId }))
+    startPendingDelete(targets, t('notification.textsCleared'), async () => {
       // 서버 대기열도 함께 지운다 (1:1 방은 모두, 공개 범위는 지울 증명이 있는 잠긴 텍스트만)
       await ctx.textQueue.removeFromServer(targetRoomId, { all: true })
       ctx.textShare.clearTextsForRoom(targetRoomId)

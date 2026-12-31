@@ -8,15 +8,15 @@ export function useShareTarget(ctx) {
 
   // 모바일 Share Sheet 확인 시트 상태
   const isShareConfirmOpen = ref(false)
-  const shareConfirmSummary = ref({ fileCount: 0, hasText: false })
+  const shareConfirmSummary = ref({ fileCount: 0, hasText: false, fileNames: [], text: '' })
   let shareConfirmResolve = null
 
   /**
    * 확인 시트를 열고 사용자가 scope를 고르거나 취소할 때까지 대기한다.
    * 취소 시 null을 resolve한다.
    */
-  function requestShareConfirmation(fileCount, hasText) {
-    shareConfirmSummary.value = { fileCount, hasText }
+  function requestShareConfirmation(files, text) {
+    shareConfirmSummary.value = { fileCount: files.length, hasText: Boolean(text), fileNames: files.map((f) => f.name), text }
     isShareConfirmOpen.value = true
     return new Promise((resolve) => {
       shareConfirmResolve = resolve
@@ -41,7 +41,7 @@ export function useShareTarget(ctx) {
    */
   async function sendShared(files, text) {
     while (files.length > 0 || text) {
-      const scope = await requestShareConfirmation(files.length, Boolean(text))
+      const scope = await requestShareConfirmation(files, text)
       if (!scope) {
         console.log('[App] 사용자가 공유를 취소함')
         return

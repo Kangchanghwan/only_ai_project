@@ -20,6 +20,16 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  /** 보내려는 파일 이름들. 무엇을 보내는지 보고 고르게 한다 */
+  fileNames: {
+    type: Array,
+    default: () => []
+  },
+  /** 함께 보내는 글 (한 줄만 보인다) */
+  text: {
+    type: String,
+    default: ''
+  },
   /** 내가 들어가 있는 1:1·그룹 방 [{roomId, peer, name, status}]. 나간 방은 빼고 보인다 */
   privateRooms: {
     type: Array,
@@ -45,11 +55,30 @@ const roomLabel = (room) => roomDisplayName(rooms.value, room.roomId, t('group.u
 const roomScope = (room) => scopeForPrivateRoom(room.roomId)
 const isRoomScope = (s) => rooms.value.some((r) => roomScope(r) === s)
 
+/** 보낼 곳 한 줄: 이름·설명·고른 표시 색 */
+const options = computed(() => [
+  { scope: 'ip', label: t('shareScope.ip'), hint: t('shareScope.ipDescription'), on: [ipBorder.value, ipBgSoft10.value] },
+  { scope: 'global', label: t('shareScope.global'), hint: t('shareScope.globalDescription'), on: [globalBorder.value, globalBgSoft10.value] },
+  ...rooms.value.map((room) => ({ scope: roomScope(room), roomId: room.roomId, label: roomLabel(room), on: [prvBorder.value, prvBgSoft10.value] }))
+])
+/** 열 때 골라 둔 곳. 방이 많아도 밀어 내리지 않고 보이게 맨 위에 둔다 (고르는 동안 순서는 그대로다) */
+const firstScope = ref('ip')
+const ordered = computed(() => [
+  ...options.value.filter((o) => o.scope === firstScope.value),
+  ...options.value.filter((o) => o.scope !== firstScope.value)
+])
+const selectedLabel = computed(() => options.value.find((o) => o.scope === localScope.value)?.label || '')
+
+const SHOWN_NAMES = 3
+const shownNames = computed(() => props.fileNames.slice(0, SHOWN_NAMES))
+const moreNames = computed(() => props.fileNames.length - shownNames.value.length)
+
 // 시트가 열릴 때마다 지금 보던 방(1:1·그룹)이면 그 방을, 아니면 안전한 기본값(ip)을 고른다.
 // 전체 공유는 공개 범위라 미리 고르지 않는다.
 watch(() => props.isOpen, (isOpen) => {
   if (isOpen) {
     localScope.value = isRoomScope(props.initialScope) ? props.initialScope : 'ip'
+    firstScope.value = localScope.value
   }
 }, { immediate: true })
 
@@ -109,55 +138,45 @@ function handleCancel() {
           @click.stop
         >
           <div class="mx-auto mb-3 h-1 w-8 rounded-none bg-border"></div>
-          <p class="mb-3 text-sm font-semibold text-text-primary">{{ title }}</p>
+          <p class="mb-1 text-sm font-semibold text-text-primary">{{ title }}</p>
+          <ul v-if="shownNames.length || text" class="share-contents mb-3 space-y-0.5 text-xs text-text-secondary">
+            <li v-for="(name, i) in shownNames" :key="i" class="truncate">{{ name }}</li>
+            <li v-if="moreNames > 0">+{{ moreNames }}</li>
+            <li v-if="text" class="truncate">{{ text }}</li>
+          </ul>
 
-          <div class="mb-4 space-y-2 max-h-[50vh] overflow-y-auto">
+          <div class="mb-4 mt-3 space-y-2 max-h-[45vh] overflow-y-auto">
             <button
+              v-for="o in ordered"
+              :key="o.scope"
               type="button"
               class="w-full min-h-[44px] rounded-none border px-3 py-2.5 text-left transition-colors"
-              :class="localScope === 'ip' ? [ipBorder, ipBgSoft10] : 'border-border'"
-              @click="localScope = 'ip'"
+              :class="[o.roomId && 'share-room-option', localScope === o.scope ? o.on : 'border-border']"
+              :data-room-id="o.roomId"
+              :data-scope="o.scope"
+              :aria-pressed="localScope === o.scope"
+              @click="localScope = o.scope"
             >
-              <span class="block text-sm font-medium text-text-primary">{{ t('shareScope.ip') }}</span>
-              <span class="block text-xs text-text-secondary">{{ t('shareScope.ipDescription') }}</span>
-            </button>
-            <button
-              type="button"
-              class="w-full min-h-[44px] rounded-none border px-3 py-2.5 text-left transition-colors"
-              :class="localScope === 'global' ? [globalBorder, globalBgSoft10] : 'border-border'"
-              @click="localScope = 'global'"
-            >
-              <span class="block text-sm font-medium text-text-primary">{{ t('shareScope.global') }}</span>
-              <span class="block text-xs text-text-secondary">{{ t('shareScope.globalDescription') }}</span>
-            </button>
-            <button
-              v-for="room in rooms"
-              :key="room.roomId"
-              type="button"
-              class="share-room-option w-full min-h-[44px] rounded-none border px-3 py-2.5 text-left transition-colors"
-              :class="localScope === roomScope(room) ? [prvBorder, prvBgSoft10] : 'border-border'"
-              :data-room-id="room.roomId"
-              @click="localScope = roomScope(room)"
-            >
-              <span class="block text-sm font-medium text-text-primary">{{ roomLabel(room) }}</span>
+              <span class="block text-sm font-medium text-text-primary">{{ o.label }}</span>
+              <span v-if="o.hint" class="block text-xs text-text-secondary">{{ o.hint }}</span>
             </button>
           </div>
 
           <div class="flex gap-2">
             <button
               type="button"
-              class="flex-1 min-h-[44px] rounded-none border-2 border-ink bg-surface py-2.5 text-sm font-bold text-ink"
+              class="shrink-0 min-h-[44px] rounded-none border-2 border-ink bg-surface px-5 py-2.5 text-sm font-bold text-ink"
               @click="handleCancel"
             >
               {{ t('shareTargetConfirm.cancel') }}
             </button>
             <button
               type="button"
-              class="flex-1 min-h-[44px] rounded-none py-2.5 text-sm font-semibold text-on-accent"
+              class="share-confirm-send flex-1 min-w-0 min-h-[44px] rounded-none px-3 py-2.5 text-sm font-semibold text-on-accent break-words"
               :class="confirmBg"
               @click="handleConfirm"
             >
-              {{ t('shareTargetConfirm.confirm') }}
+              {{ t('shareTargetConfirm.sendTo', { name: selectedLabel }) }}
             </button>
           </div>
         </div>

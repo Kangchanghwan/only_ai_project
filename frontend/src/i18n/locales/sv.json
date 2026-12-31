@@ -149,7 +149,7 @@
     "titleText": "Dela text",
     "titleFilesAndText": "Dela {count} fil(er) och text",
     "cancel": "Avbryt",
-    "confirm": "Dela"
+    "sendTo": "Skicka till {name}"
   },
   "file": {
     "download": "Ladda ner",

@@ -149,7 +149,7 @@
     "titleText": "分享文本",
     "titleFilesAndText": "分享 {count} 个文件和文本",
     "cancel": "取消",
-    "confirm": "分享"
+    "sendTo": "发送到{name}"
   },
   "file": {
     "download": "下载",

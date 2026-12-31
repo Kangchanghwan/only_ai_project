@@ -149,7 +149,7 @@
     "titleText": "اشتراک‌گذاری متن",
     "titleFilesAndText": "اشتراک‌گذاری {count} فایل و متن",
     "cancel": "لغو",
-    "confirm": "اشتراک‌گذاری"
+    "sendTo": "ارسال به {name}"
   },
   "file": {
     "download": "دانلود",

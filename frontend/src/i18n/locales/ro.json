@@ -149,7 +149,7 @@
     "titleText": "Distribuie text",
     "titleFilesAndText": "Distribuie {count} fișier(e) și text",
     "cancel": "Anulează",
-    "confirm": "Distribuie"
+    "sendTo": "Trimite la: {name}"
   },
   "file": {
     "download": "Descarcă",

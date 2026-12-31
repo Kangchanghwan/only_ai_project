@@ -149,7 +149,7 @@
     "titleText": "Szöveg megosztása",
     "titleFilesAndText": "{count} fájl és szöveg megosztása",
     "cancel": "Mégse",
-    "confirm": "Megosztás"
+    "sendTo": "Küldés ide: {name}"
   },
   "file": {
     "download": "Letöltés",

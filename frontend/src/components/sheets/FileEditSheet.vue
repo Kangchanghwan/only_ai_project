@@ -227,7 +227,11 @@ function setup() {
   unsubs.push(
     client.on('ready', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('chrome', (d) => { if (d?.chrome) chrome.value = d.chrome }),
-    client.on('progress', (d) => { const p = Number(d?.pct); progressPct.value = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; working.value = !busy.value || progressPct.value !== 100 ? true : working.value }),
+    client.on('progress', (d) => {
+      // pct 없음 = 편집기가 만들기를 끝냈거나 멈췄다 (0%가 아니다). 저장 중이면 저장 쪽이 표시를 맡는다
+      if (d?.pct == null) { progressPct.value = null; if (!busy.value) working.value = false; return }
+      const p = Number(d.pct); progressPct.value = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; working.value = !busy.value || progressPct.value !== 100 ? true : working.value
+    }),
     client.on('dirty', (d) => {
       if (useTab && d?.dirty && !dirty.value && phase.value === 'ready' && !busy.value) client?.notice?.(s.value.tabDirty, 'info') // 고치기 시작할 때마다 한 번 (저장하면 다시 센다)
       dirty.value = !!d?.dirty; if (d?.dirty && phase.value === 'ready') metrics.change()

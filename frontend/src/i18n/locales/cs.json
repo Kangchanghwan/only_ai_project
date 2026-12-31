@@ -149,7 +149,7 @@
     "titleText": "Sdílet text",
     "titleFilesAndText": "Sdílet {count} soubor(ů) a text",
     "cancel": "Zrušit",
-    "confirm": "Sdílet"
+    "sendTo": "Odeslat do: {name}"
   },
   "file": {
     "download": "Stáhnout",
