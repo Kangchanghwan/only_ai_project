@@ -149,7 +149,7 @@
     "titleText": "텍스트를 공유합니다",
     "titleFilesAndText": "파일 {count}개와 텍스트를 공유합니다",
     "cancel": "취소",
-    "confirm": "공유하기"
+    "sendTo": "{name}에 보내기"
   },
   "file": {
     "download": "다운로드",

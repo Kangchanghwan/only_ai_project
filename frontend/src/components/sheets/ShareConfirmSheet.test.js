@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { mount, DOMWrapper } from '@vue/test-utils'
 
 vi.mock('vue-i18n', () => ({
-  useI18n: () => ({ t: (key) => key })
+  useI18n: () => ({ t: (key, vars) => (vars?.name ? `${key}:${vars.name}` : key) })
 }))
 
 import ShareConfirmSheet from './ShareConfirmSheet.vue'
@@ -69,7 +69,7 @@ describe('ShareConfirmSheet', () => {
     mountSheet({ fileCount: 1 })
     await findSheet().findAll('button')[1].trigger('click') // 전체 공유로 전환
     const confirmButton = findSheet().findAll('button')
-      .find((b) => b.text() === 'shareTargetConfirm.confirm')
+      .find((b) => b.classes().includes('share-confirm-send'))
     await confirmButton.trigger('click')
 
     expect(wrapper.emitted('confirm')).toBeTruthy()
@@ -136,5 +136,25 @@ describe('ShareConfirmSheet 방 선택 (PWA 공유로 들어온 경우)', () => 
     const buttons = findSheet().findAll('button')
     await buttons[buttons.length - 1].trigger('click')
     expect(wrapper.emitted('confirm')[0]).toEqual(['ip'])
+  })
+
+  it('지금 보던 방을 맨 위에 두고, 다른 곳을 골라도 순서는 그대로다', async () => {
+    mountSheet({ privateRooms: rooms, initialScope: 'prv:prv-g-xyz' })
+    const order = () => findSheet().findAll('[data-scope]').map((b) => b.attributes('data-scope'))
+    expect(order()).toEqual(['prv:prv-g-xyz', 'ip', 'global', 'prv:prv-abc'])
+    await findSheet().find('[data-scope="global"]').trigger('click')
+    expect(order()).toEqual(['prv:prv-g-xyz', 'ip', 'global', 'prv:prv-abc'])
+  })
+
+  it('보내기 버튼에 고른 곳 이름을 보인다', async () => {
+    mountSheet({ privateRooms: rooms, initialScope: 'prv:prv-g-xyz' })
+    expect(findSheet().find('.share-confirm-send').text()).toBe('shareTargetConfirm.sendTo:우리반')
+    await findSheet().find('[data-scope="ip"]').trigger('click')
+    expect(findSheet().find('.share-confirm-send').text()).toBe('shareTargetConfirm.sendTo:shareScope.ip')
+  })
+
+  it('보내려는 파일 이름을 세 개까지 보이고 나머지는 개수로 보인다', () => {
+    mountSheet({ fileCount: 5, fileNames: ['a.png', 'b.png', 'c.png', 'd.png', 'e.png'] })
+    expect(findSheet().findAll('.share-contents li').map((x) => x.text())).toEqual(['a.png', 'b.png', 'c.png', '+2'])
   })
 })

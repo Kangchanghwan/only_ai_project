@@ -149,7 +149,7 @@
     "titleText": "Поделиться текстом",
     "titleFilesAndText": "Поделиться {count} файлом(ами) и текстом",
     "cancel": "Отмена",
-    "confirm": "Поделиться"
+    "sendTo": "Отправить: {name}"
   },
   "file": {
     "download": "Скачать",

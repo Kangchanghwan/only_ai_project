@@ -149,7 +149,7 @@
     "titleText": "Text teilen",
     "titleFilesAndText": "{count} Datei(en) und Text teilen",
     "cancel": "Abbrechen",
-    "confirm": "Teilen"
+    "sendTo": "Senden an: {name}"
   },
   "file": {
     "download": "Herunterladen",

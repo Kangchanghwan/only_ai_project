@@ -149,7 +149,7 @@
     "titleText": "Metni paylaş",
     "titleFilesAndText": "{count} dosya ve metni paylaş",
     "cancel": "İptal",
-    "confirm": "Paylaş"
+    "sendTo": "Şuraya gönder: {name}"
   },
   "file": {
     "download": "İndir",

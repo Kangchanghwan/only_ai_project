@@ -308,6 +308,27 @@ describe('텍스트 대기열 (10분 보관) — 소켓 + API', () => {
         expect((await list(room)).some((t) => t.textId === msg.textId)).toBe(false);
     });
 
+    test('notify: 창을 닫는 기기를 대신해 서버가 방에 알린다. 못 지운 잠긴 글은 알리지 않고, notify 가 없으면 예전처럼 조용하다', async () => {
+        const ip = freshIp();
+        const A = await connect(ip);
+        const B = await connect(ip);
+        const room = A.reg.ipRoomId;
+        const plain = (id: string) => ({ type: 'text-shared', textId: `${Date.now()}-${id}`, content: '메모', timestamp: 1, roomId: room });
+        const [quiet, told] = [plain('quiet'), plain('told')];
+        const locked = lockedText(room, makeLock());
+        for (const m of [quiet, told, locked]) await publish(A.c, m, 'ip');
+        const removed = () => B.messages.filter((m) => m.type === 'text-removed').map((m) => m.textId);
+
+        await api('/api/texts/delete', room, { roomId: room, textIds: [quiet.textId] });
+        await wait();
+        expect(removed()).toEqual([]);
+
+        const res = await api('/api/texts/delete', room, { roomId: room, textIds: [told.textId, locked.textId, 'never-kept'], notify: true });
+        expect(await readJson(res)).toEqual({ deleted: [told.textId], forbidden: [locked.textId] });
+        await wait();
+        expect(removed().sort()).toEqual([told.textId, 'never-kept'].sort());
+    });
+
     test('전체 삭제: 비밀번호 증명이 맞는 묶음만 지우고, 틀린 증명은 시도 횟수에 센다', async () => {
         const A = await connect(freshIp());
         const room = A.reg.ipRoomId;

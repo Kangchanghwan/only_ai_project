@@ -149,7 +149,7 @@
     "titleText": "مشاركة النص",
     "titleFilesAndText": "مشاركة {count} ملف ونص",
     "cancel": "إلغاء",
-    "confirm": "مشاركة"
+    "sendTo": "إرسال إلى {name}"
   },
   "file": {
     "download": "تنزيل",

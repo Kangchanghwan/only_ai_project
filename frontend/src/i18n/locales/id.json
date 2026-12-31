@@ -149,7 +149,7 @@
     "titleText": "Bagikan teks",
     "titleFilesAndText": "Bagikan {count} file dan teks",
     "cancel": "Batal",
-    "confirm": "Bagikan"
+    "sendTo": "Kirim ke {name}"
   },
   "file": {
     "download": "Unduh",

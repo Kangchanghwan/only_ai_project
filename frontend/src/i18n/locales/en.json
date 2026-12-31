@@ -149,7 +149,7 @@
     "titleText": "Share text",
     "titleFilesAndText": "Share {count} file(s) and text",
     "cancel": "Cancel",
-    "confirm": "Share"
+    "sendTo": "Send to {name}"
   },
   "file": {
     "download": "Download",

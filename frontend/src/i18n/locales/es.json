@@ -149,7 +149,7 @@
     "titleText": "Compartir texto",
     "titleFilesAndText": "Compartir {count} archivo(s) y texto",
     "cancel": "Cancelar",
-    "confirm": "Compartir"
+    "sendTo": "Enviar a: {name}"
   },
   "file": {
     "download": "Descargar",

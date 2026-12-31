@@ -50,7 +50,7 @@ describe('i18n shareTargetConfirm', () => {
   it('모든 로케일 파일에 shareTargetConfirm의 5개 키가 모두 있어야 한다', () => {
     const entries = Object.entries(locales)
     expect(entries.length).toBeGreaterThanOrEqual(21)
-    const requiredKeys = ['titleFiles', 'titleText', 'titleFilesAndText', 'cancel', 'confirm']
+    const requiredKeys = ['titleFiles', 'titleText', 'titleFilesAndText', 'cancel', 'sendTo']
     for (const [path, mod] of entries) {
       const json = mod.default || mod
       expect(json.shareTargetConfirm, `${path}에 shareTargetConfirm 섹션 없음`).toBeTruthy()

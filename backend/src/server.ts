@@ -233,7 +233,9 @@ registerQuickSendRoutes(app, {
 registerPushRoutes(app);
 
 // 텍스트 대기열(10분 보관): 목록·풀기·삭제. 보관은 소켓 publish에서 한다
-registerTextRoutes(app, roomIdFromParams, roomIdFromBody);
+registerTextRoutes(app, roomIdFromParams, roomIdFromBody, undefined, (roomId, textId) => {
+    io.to(roomId).emit('message', { type: 'text-removed', textId, roomId });
+});
 
 /**
  * presign 요청 파일들의 크기를 검증한다 (파일당 한도 + 룸 총량 한도).

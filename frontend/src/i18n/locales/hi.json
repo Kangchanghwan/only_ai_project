@@ -149,7 +149,7 @@
     "titleText": "पाठ साझा करें",
     "titleFilesAndText": "{count} फ़ाइल(फ़ाइलें) और टेक्स्ट साझा करें",
     "cancel": "रद्द करना",
-    "confirm": "शेयर करना"
+    "sendTo": "{name} को भेजें"
   },
   "file": {
     "download": "डाउनलोड करना",

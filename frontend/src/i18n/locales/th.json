@@ -149,7 +149,7 @@
     "titleText": "แบ่งปันข้อความ",
     "titleFilesAndText": "แชร์ไฟล์ {count} และข้อความ",
     "cancel": "ยกเลิก",
-    "confirm": "แบ่งปัน"
+    "sendTo": "ส่งไปที่ {name}"
   },
   "file": {
     "download": "ดาวน์โหลด",

@@ -356,6 +356,16 @@ describe('FileEditSheet media', () => {
     await flushPromises()
     expect(wrapper.get('[data-testid=edit-msg]').text()).toBe('처리 중 42%')
   })
+
+  it('만들기가 끝나면(pct 없음) 처리 중 0% 를 남기지 않는다', async () => {
+    await mountSheet({ file: { name: 'a.png', roomId: 'r1', size: 1 } })
+    client.emit('progress', { pct: 42, label: 'x' })
+    await flushPromises()
+    expect(wrapper.get('[data-testid=edit-msg]').text()).toBe('처리 중 42%')
+    client.emit('progress', { pct: null, label: '' })
+    await flushPromises()
+    expect(wrapper.get('[data-testid=edit-msg]').text()).not.toContain('처리 중')
+  })
   it('영상은 GB 단위도 Blob 으로 열고 Blob 결과를 올린다. 사진은 200MB 초과면 열지 않는다', async () => {
     const hooks = await mountSheet({ file: { name: 'a.mp4', roomId: 'r1', size: 1.5 * 1024 ** 3 } })
     expect(wrapper.find('[data-testid=edit-error]').exists()).toBe(false)

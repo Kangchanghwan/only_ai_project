@@ -32,7 +32,9 @@ export function registerTextRoutes(
     app: Express,
     roomAuthFromParams: RequestHandler,
     roomAuthFromBody: RequestHandler,
-    queue: () => TextQueue = getTextQueue
+    queue: () => TextQueue = getTextQueue,
+    /** 방에 열려 있는 기기들에게 이 글이 지워졌다고 알린다 */
+    announceRemoved: (roomId: string, textId: string) => void = () => {}
 ): void {
     app.get('/api/texts/:roomId', roomAuthFromParams, (req, res) => {
         const { roomId } = req.params;
@@ -74,12 +76,14 @@ export function registerTextRoutes(
     });
 
     /**
-     * body: {roomId, textIds? | all?: true, deleteKeys?: {textId: key}, proofs?: [{salt, verifier}]}
+     * body: {roomId, textIds? | all?: true, deleteKeys?: {textId: key}, proofs?: [{salt, verifier}], notify?: true}
      * 지운 것과 증명이 없어 못 지운 것을 돌려준다.
+     * notify: 창을 닫는 중이라 소켓으로 알릴 수 없는 기기를 대신해 서버가 방에 알린다. 보관된 적 없는 글도 알린다
+     * (방 멤버가 소켓으로 보내는 text-removed 와 같은 권한이다). 증명이 없어 못 지운 잠긴 글은 알리지 않는다.
      */
     app.post('/api/texts/delete', roomAuthFromBody, (req, res) => {
         try {
-            const { roomId, textIds, all, deleteKeys, proofs } = req.body ?? {};
+            const { roomId, textIds, all, deleteKeys, proofs, notify } = req.body ?? {};
             const keysOk = deleteKeys === undefined || (
                 !!deleteKeys && typeof deleteKeys === 'object' && !Array.isArray(deleteKeys) &&
                 Object.keys(deleteKeys).length <= TEXT_QUEUE_MAX_PER_ROOM &&
@@ -124,6 +128,10 @@ export function registerTextRoutes(
                 (ok ? allowed : forbidden).push(e.textId);
             }
             const deleted = q.remove(roomId, allowed);
+            if (notify === true) {
+                const gone = all === true ? deleted : (textIds as string[]).filter((id) => !forbidden.includes(id));
+                for (const textId of gone) announceRemoved(roomId, textId);
+            }
             res.json({ deleted, forbidden, ...(state.failure ?? {}) });
         } catch (error) {
             logger.error('[API] 텍스트 삭제 오류:', error instanceof Error ? error.message : error);

@@ -156,6 +156,8 @@ const shownShareConfirmSheet = useShownOnce(() => isShareConfirmOpen.value)
         :is-open="isShareConfirmOpen"
         :file-count="shareConfirmSummary.fileCount"
         :has-text="shareConfirmSummary.hasText"
+        :file-names="shareConfirmSummary.fileNames"
+        :text="shareConfirmSummary.text"
         :private-rooms="privateRooms.rooms"
         :initial-scope="shareScope.scope.value"
         @confirm="handleShareConfirm"

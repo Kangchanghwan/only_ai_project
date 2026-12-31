@@ -149,7 +149,7 @@
     "titleText": "Chia sẻ văn bản",
     "titleFilesAndText": "Chia sẻ {count} tệp và văn bản",
     "cancel": "Hủy",
-    "confirm": "Chia sẻ"
+    "sendTo": "Gửi đến {name}"
   },
   "file": {
     "download": "Tải xuống",

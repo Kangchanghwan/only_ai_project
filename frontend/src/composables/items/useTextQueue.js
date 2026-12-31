@@ -31,6 +31,9 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
   const supported = ref(null)
   const texts = textShare.sharedTexts
   const find = (id) => texts.value.find((x) => x.id === id)
+  /** 방의 보관 목록을 실제로 받았을 때(실패는 빼고) 부를 함수 */
+  let listedHook = null
+  const onListed = (fn) => { listedHook = fn }
 
   /**
    * 범위 잠금으로 텍스트를 봉인한다. 삭제 키는 이 기기 메모리에만 두고 서버에는 해시(dh)만 보낸다.
@@ -116,6 +119,7 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
           if (x && !listed.has(id) && !x.sending && !x.notStored && (x.wasKept || typeof x.expiresAt === 'number')) textShare.removeText(id)
         }
         for (const m of list) if (await ingest({ ...m, roomId })) added++
+        listedHook?.(roomId)
       } catch (error) {
         console.warn('[TextQueue] 보관 텍스트 불러오기 실패:', error?.message || error)
       }
@@ -238,16 +242,18 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
 
   /**
    * 서버 대기열에서 지운다 (항목 삭제·보관 취소·전체 삭제). 보관 중이 아닌 것만이면 요청하지 않는다.
+   * leaving: 창을 닫는 중에 보내는 요청. 창이 사라져도 끝까지 나가고, 다른 기기에 알리는 일도 서버가 한다(보관된 적 없는 글도 알린다)
    * @returns {Promise<{deleted: string[], forbidden: string[]}|null>} 실패·구버전 백엔드면 null
    */
-  async function removeFromServer(roomId, { textIds, all = false } = {}) {
+  async function removeFromServer(roomId, { textIds, all = false, leaving = false } = {}) {
     if (supported.value === false) return null
     const entries = all ? texts.value.filter((x) => x.roomId === roomId) : (textIds || []).map(find).filter(Boolean)
-    if (!all && !entries.some((x) => isQueued(x))) return { deleted: [], forbidden: [] }
+    if (!all && !leaving && !entries.some((x) => isQueued(x))) return { deleted: [], forbidden: [] }
     try {
       return await service.remove(roomId, {
         ...(all ? { all: true } : { textIds: entries.map((x) => x.id) }),
-        ...proofsFor(roomId, entries)
+        ...proofsFor(roomId, entries),
+        ...(leaving ? { leaving } : {})
       })
     } catch (error) {
       console.warn('[TextQueue] 보관 텍스트 삭제 실패:', error?.message || error)
@@ -267,6 +273,7 @@ export function useTextQueue({ textShare, privateRooms, lockState, t, getMySocke
     sealForScope,
     ingest,
     loadRooms,
+    onListed,
     unlockKnown,
     unlockWithPassword,
     isQueued,

@@ -149,7 +149,7 @@
     "titleText": "Udostępnij tekst",
     "titleFilesAndText": "Udostępnij {count} plik(ów) i tekst",
     "cancel": "Anuluj",
-    "confirm": "Udostępnij"
+    "sendTo": "Wyślij do: {name}"
   },
   "file": {
     "download": "Pobierz",

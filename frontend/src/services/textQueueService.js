@@ -10,11 +10,12 @@ import { takeInitialTexts } from './initialLists.js'
 
 const api = () => r2Service.apiUrl
 
-const postJson = (roomId, path, body) =>
+const postJson = (roomId, path, body, init) =>
   r2Service.fetchWithRoomAuth(roomId, `${api()}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    ...init
   })
 
 async function readError(response) {
@@ -58,7 +59,8 @@ export const textQueueService = {
 
   /**
    * 보관 중 텍스트를 지운다. 증명(보낸 기기의 삭제 키, 비밀번호 확인값)이 맞는 것만 지워진다.
-   * @param {{textIds?: string[], all?: boolean, deleteKeys?: Record<string,string>, proofs?: Array<{salt:string, verifier:string}>}} opts
+   * @param {{textIds?: string[], all?: boolean, deleteKeys?: Record<string,string>, proofs?: Array<{salt:string, verifier:string}>, leaving?: boolean}} opts
+   *   leaving: 창을 닫는 중. 창이 사라져도 요청이 끝까지 나가고(keepalive), 다른 기기에는 서버가 알린다(notify)
    * @returns {Promise<{deleted: string[], forbidden: string[]}|null>} 구버전 백엔드면 null
    */
   async remove(roomId, opts) {
@@ -67,7 +69,8 @@ export const textQueueService = {
     else body.textIds = opts.textIds
     if (opts.deleteKeys && Object.keys(opts.deleteKeys).length > 0) body.deleteKeys = opts.deleteKeys
     if (opts.proofs && opts.proofs.length > 0) body.proofs = opts.proofs
-    const response = await postJson(roomId, '/api/texts/delete', body)
+    if (opts.leaving) body.notify = true
+    const response = await postJson(roomId, '/api/texts/delete', body, opts.leaving ? { keepalive: true } : undefined)
     if (response.status === 404) return null
     if (!response.ok) throw await readError(response)
     return response.json()
