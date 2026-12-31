@@ -251,6 +251,7 @@
     "deleteCountFailed": "Impossibile eliminare i file {count}",
     "loadMoreFailed": "Impossibile caricare altri file.",
     "activeHeader": "In corso ({count})",
+    "timeLeft": "circa {time} rimanenti",
     "uploadResumed": "Riprendere il caricamento",
     "cancel": "Cancellare",
     "cancelAll": "Annulla tutto",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Spegnere",
     "reloadOff": "Il blocco si è disattivato quando la pagina è stata ricaricata. Gli elementi che invii adesso non sono bloccati.",
     "reloadRelock": "Blocca di nuovo",
-    "tag": "Bloccato"
+    "tag": "Crittografato"
   },
   "pair": {
     "button": "Connettiti in una stanza",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Nascondere",
     "statusOffline": "Non in linea",
     "statusConnecting": "Connessione…",
+    "statusReconnecting": "Riconnessione…",
+    "linkLostNote": "Connessione persa. Riconnessione in corso…",
     "offlineUploadNote": "Possono riceverlo quando sono online (i file vengono conservati fino a 1 giorno)",
     "offlineTextNote": "Puoi inviare SMS quando sono online",
     "expired": "Il tuo pass per la camera è scaduto. Per favore, connettiti di nuovo",

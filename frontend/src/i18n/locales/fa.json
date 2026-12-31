@@ -251,6 +251,7 @@
     "deleteCountFailed": "حذف {count} فایل ناموفق بود",
     "loadMoreFailed": "بارگذاری فایل‌های بیشتر ناموفق بود.",
     "activeHeader": "در حال انجام ({count})",
+    "timeLeft": "حدود {time} مانده",
     "uploadResumed": "آپلود از سر گرفته می‌شود",
     "cancel": "لغو",
     "cancelAll": "لغو همه",
@@ -522,7 +523,7 @@
     "offConfirmYes": "برداشتن",
     "reloadOff": "با بارگذاری دوباره صفحه قفل خاموش شد. آنچه اکنون می‌فرستید قفل نیست.",
     "reloadRelock": "دوباره قفل کن",
-    "tag": "قفل"
+    "tag": "رمزگذاری‌شده"
   },
   "pair": {
     "button": "اتصال در یک اتاق",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "پنهان کردن",
     "statusOffline": "آفلاین",
     "statusConnecting": "در حال اتصال…",
+    "statusReconnecting": "در حال اتصال دوباره…",
+    "linkLostNote": "اتصال قطع شد. در حال اتصال دوباره…",
     "offlineUploadNote": "وقتی آنلاین شوند می‌توانند دریافت کنند (فایل‌ها تا ۱ روز نگه داشته می‌شوند)",
     "offlineTextNote": "وقتی آنلاین شوند می‌توانید متن بفرستید",
     "expired": "مجوز اتاق شما منقضی شد. لطفاً دوباره وصل شوید",

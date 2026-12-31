@@ -6,7 +6,7 @@
 import { t } from '../../i18n/translate'
 import { cancelUpload, cancelAllUploads } from '../../utils/uploadProgress'
 import { useAppStore } from '../../stores/app'
-import { watchEffect, unref } from 'vue'
+import { onBeforeUnmount, ref, watch, watchEffect, unref } from 'vue'
 import { useRoomViewStore } from '../../stores/roomView'
 import RoomScreenView from './RoomScreenView.vue'
 
@@ -22,6 +22,16 @@ const {
 
 // 연결·기기·방·1:1 상태는 props 로 내리지 않고 저장소(stores/roomView.js)에 맞춰 둔다. 화면(RoomScreenView)이 거기서 읽는다
 const { setView } = useRoomViewStore()
+// 쓰던 중 연결이 끊긴 상태. 금방 돌아오는 순간 끊김(화면 전환 등)은 알리지 않는다
+const LINK_LOST_DELAY_MS = 1500
+const linkLost = ref(false)
+let linkTimer = null
+watch(() => unref(socket.isConnected), (connected) => {
+  clearTimeout(linkTimer)
+  if (connected !== false) linkLost.value = false
+  else linkTimer = setTimeout(() => { linkLost.value = true }, LINK_LOST_DELAY_MS)
+})
+onBeforeUnmount(() => clearTimeout(linkTimer))
 watchEffect(() => {
   setView({
     textReceiverCount: unref(textReceiverCount),
@@ -29,7 +39,7 @@ watchEffect(() => {
     userCount: socket.usersInRoom.value,
     isConnecting: unref(isConnecting),
     // 프리렌더에는 '연결 중'이 구워지지 않게 비워 둔다
-    linkState: roomManager.roomIds.value.length > 0 || window.__PRERENDER__ ? '' : (unref(connectFailed) ? 'offline' : 'connecting'),
+    linkState: roomManager.roomIds.value.length > 0 || window.__PRERENDER__ ? (linkLost.value && !window.__PRERENDER__ ? 'lost' : '') : (unref(connectFailed) ? 'offline' : 'connecting'),
     hasMore: fileManager.hasMoreForRoom(unref(activeRoomId)),
     ipRoomDevices: socket.ipRoomDevices.value,
     globalRoomDevices: socket.globalRoomDevices.value,

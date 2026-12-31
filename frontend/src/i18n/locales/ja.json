@@ -251,6 +251,7 @@
     "deleteCountFailed": "{count}個のファイルの削除に失敗しました",
     "loadMoreFailed": "追加のファイルを読み込めませんでした。",
     "activeHeader": "進行中（{count}件）",
+    "timeLeft": "残り約{time}",
     "uploadResumed": "アップロードを再開します",
     "cancel": "キャンセル",
     "cancelAll": "すべてキャンセル",
@@ -522,7 +523,7 @@
     "offConfirmYes": "解除",
     "reloadOff": "ページの再読み込みでロックが解除されました。今送るものはロックされません。",
     "reloadRelock": "再ロック",
-    "tag": "ロック"
+    "tag": "暗号化済み"
   },
   "pair": {
     "button": "ルームで接続",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "閉じる",
     "statusOffline": "オフライン",
     "statusConnecting": "接続中…",
+    "statusReconnecting": "再接続中…",
+    "linkLostNote": "接続が切れました。再接続しています…",
     "offlineUploadNote": "相手がオンラインになったら受信できます(ファイルは最大1日保存されます)",
     "offlineTextNote": "相手がオンラインのときにテキストを送信できます",
     "expired": "ルームのパスの有効期限が切れました。もう一度接続してください",

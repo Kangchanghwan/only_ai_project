@@ -251,6 +251,7 @@
     "deleteCountFailed": "Gagal menghapus {count} file",
     "loadMoreFailed": "Gagal memuat file tambahan.",
     "activeHeader": "Sedang berlangsung ({count})",
+    "timeLeft": "sekitar {time} lagi",
     "uploadResumed": "Melanjutkan unggahan",
     "cancel": "Batal",
     "cancelAll": "Batalkan semua",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Matikan",
     "reloadOff": "Kunci mati saat halaman dimuat ulang. Yang Anda kirim sekarang tidak terkunci.",
     "reloadRelock": "Kunci lagi",
-    "tag": "Terkunci"
+    "tag": "Terenkripsi"
   },
   "pair": {
     "button": "Hubungkan dalam ruang",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Sembunyikan",
     "statusOffline": "Luring",
     "statusConnecting": "Menghubungkan…",
+    "statusReconnecting": "Menyambungkan kembali…",
+    "linkLostNote": "Koneksi terputus. Menyambungkan kembali…",
     "offlineUploadNote": "Mereka dapat menerimanya saat online (file disimpan hingga 1 hari)",
     "offlineTextNote": "Anda dapat mengirim SMS saat mereka sedang online",
     "expired": "Tiket kamar Anda sudah habis masa berlakunya. Silakan sambungkan lagi",

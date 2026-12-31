@@ -28,4 +28,23 @@ describe('TransferProgress (inline 진행 패널)', () => {
     const w = mountWith([['d', up('d', { cancellable: false })], ['c', up('c', { status: 'completed' })]])
     expect(w.find('.cancel-btn').exists()).toBe(false)
   })
+
+  it('패널이 화면 아래로 벗어나면 한 줄 요약을 보이고, 보이면 치운다', async () => {
+    let fire
+    const old = globalThis.IntersectionObserver
+    globalThis.IntersectionObserver = class { constructor(fn) { fire = fn } observe() {} disconnect() {} }
+    try {
+      const w = mountWith([['a', up('a.bin', { etaSec: 90 })]])
+      await w.vm.$nextTick()
+      expect(w.find('[data-testid="transfer-mini"]').exists()).toBe(false)
+      fire([{ isIntersecting: false, boundingClientRect: { top: 900 } }])
+      await w.vm.$nextTick()
+      const text = w.get('[data-testid="transfer-mini"]').text()
+      expect(text).toContain('a.bin')
+      expect(text).toContain('30%')
+      fire([{ isIntersecting: false, boundingClientRect: { top: -500 } }]) // 위로 지나간 것은 사용자가 내린 것
+      await w.vm.$nextTick()
+      expect(w.find('[data-testid="transfer-mini"]').exists()).toBe(false)
+    } finally { globalThis.IntersectionObserver = old }
+  })
 })

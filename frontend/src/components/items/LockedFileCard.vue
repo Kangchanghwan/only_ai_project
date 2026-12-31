@@ -413,7 +413,8 @@ onUnmounted(() => clearInterval(revealTimer))
         data-testid="locked-name"
       >{{ displayName }}</p>
       <p class="file-meta flex flex-nowrap items-center gap-x-1 whitespace-nowrap truncate text-xs text-text-secondary mt-0.5 m-0 min-w-0 overflow-hidden" data-testid="locked-meta">
-        <span v-if="isPlain" data-testid="locked-lock-tag" class="max-[359px]:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
+        <!-- 좁은 화면에서는 보낸 사람·용량이 잘리지 않게 뺀다 (왼쪽 자물쇠 그림이 같은 뜻) -->
+        <span v-if="isPlain" data-testid="locked-lock-tag" class="max-sm:hidden shrink-0 inline-flex items-center border border-ink text-ink text-[10px] leading-4 font-bold px-1 rounded-[2px] whitespace-nowrap">{{ t('lock.tag') }}</span>
         <SenderLabel v-if="file.uploader" :sender="file.uploader" :received-count="received.of(file).length" class="shrink min-w-0" />
         <span v-if="file.uploader" aria-hidden="true">·</span>
         <span class="whitespace-nowrap" :class="{ 'shrink-0': isReceived }">{{ meta.size }}</span>

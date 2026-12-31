@@ -251,6 +251,7 @@
     "deleteCountFailed": "{count} fájl törlése sikertelen",
     "loadMoreFailed": "További fájlok betöltése sikertelen.",
     "activeHeader": "Folyamatban ({count})",
+    "timeLeft": "még kb. {time}",
     "uploadResumed": "A feltöltés folytatódik",
     "cancel": "Mégse",
     "cancelAll": "Összes megszakítása",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Kikapcsolás",
     "reloadOff": "Az oldal újratöltésekor a zár kikapcsolt. Amit most küld, nem lesz zárolva.",
     "reloadRelock": "Zárolás újra",
-    "tag": "Zárolt"
+    "tag": "Titkosítva"
   },
   "pair": {
     "button": "Csatlakozás szobában",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Elrejtés",
     "statusOffline": "Offline",
     "statusConnecting": "Kapcsolódás…",
+    "statusReconnecting": "Újracsatlakozás…",
+    "linkLostNote": "Megszakadt a kapcsolat. Újracsatlakozás…",
     "offlineUploadNote": "Akkor kapják meg, amikor online lesznek (a fájlokat legfeljebb 1 napig őrizzük)",
     "offlineTextNote": "Szöveget akkor küldhetsz, amikor online lesznek",
     "expired": "A szobabelépőd lejárt. Kapcsolódj újra",

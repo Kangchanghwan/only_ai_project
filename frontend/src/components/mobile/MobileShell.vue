@@ -247,6 +247,7 @@ onBeforeUnmount(() => { document.body.classList.remove('ms-sheet-open');  })
         :scope="scope"
         :disabled="composeDisabled"
         :note="composeNote"
+        :note-strong="!!linkText"
         :prefill="prefillText"
         :storage-mode="storageMode"
         @share-text="onShareText"

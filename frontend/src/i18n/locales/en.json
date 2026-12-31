@@ -251,6 +251,7 @@
     "deleteCountFailed": "Failed to delete {count} file(s)",
     "loadMoreFailed": "Failed to load more files.",
     "activeHeader": "In progress ({count})",
+    "timeLeft": "about {time} left",
     "uploadResumed": "Resuming the upload",
     "cancel": "Cancel",
     "cancelAll": "Cancel all",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Turn off",
     "reloadOff": "The lock turned off when the page reloaded. Items you send now are not locked.",
     "reloadRelock": "Lock again",
-    "tag": "Locked"
+    "tag": "Encrypted"
   },
   "pair": {
     "button": "Connect in a room",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Hide",
     "statusOffline": "Offline",
     "statusConnecting": "Connecting…",
+    "statusReconnecting": "Reconnecting…",
+    "linkLostNote": "Connection lost. Reconnecting…",
     "offlineUploadNote": "They can receive it when they're online (files are kept up to 1 day)",
     "offlineTextNote": "You can send text when they're online",
     "expired": "Your room pass expired. Please connect again",

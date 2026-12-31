@@ -251,6 +251,7 @@
     "deleteCountFailed": "{count} dosya silinemedi",
     "loadMoreFailed": "Daha fazla dosya yüklenemedi.",
     "activeHeader": "Devam ediyor ({count})",
+    "timeLeft": "yaklaşık {time} kaldı",
     "uploadResumed": "Yükleme devam ettiriliyor",
     "cancel": "İptal",
     "cancelAll": "Tümünü iptal et",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Kaldır",
     "reloadOff": "Sayfa yenilenince kilit kalktı. Şimdi göndereceğiniz kilitlenmez.",
     "reloadRelock": "Tekrar kilitle",
-    "tag": "Kilitli"
+    "tag": "Şifreli"
   },
   "pair": {
     "button": "Odada bağlan",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Gizle",
     "statusOffline": "Çevrimdışı",
     "statusConnecting": "Bağlanıyor…",
+    "statusReconnecting": "Yeniden bağlanıyor…",
+    "linkLostNote": "Bağlantı koptu. Yeniden bağlanıyor…",
     "offlineUploadNote": "Çevrimiçi olduklarında alabilirler (dosyalar 1 güne kadar saklanır)",
     "offlineTextNote": "Çevrimiçi olduklarında mesaj gönderebilirsiniz",
     "expired": "Oda geçiş kartınızın süresi doldu. Lütfen tekrar bağlanın",

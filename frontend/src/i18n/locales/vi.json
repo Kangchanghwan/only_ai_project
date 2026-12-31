@@ -251,6 +251,7 @@
     "deleteCountFailed": "Xóa {count} tệp thất bại",
     "loadMoreFailed": "Không thể tải thêm tệp.",
     "activeHeader": "Đang xử lý ({count})",
+    "timeLeft": "còn khoảng {time}",
     "uploadResumed": "Đang tiếp tục tải lên",
     "cancel": "Hủy",
     "cancelAll": "Hủy tất cả",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Tắt",
     "reloadOff": "Khóa đã tắt khi tải lại trang. Nội dung gửi bây giờ sẽ không được khóa.",
     "reloadRelock": "Khóa lại",
-    "tag": "Đã khóa"
+    "tag": "Đã mã hóa"
   },
   "pair": {
     "button": "Kết nối trong phòng",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Ẩn",
     "statusOffline": "Ngoại tuyến",
     "statusConnecting": "Đang kết nối…",
+    "statusReconnecting": "Đang kết nối lại…",
+    "linkLostNote": "Mất kết nối. Đang kết nối lại…",
     "offlineUploadNote": "Họ có thể nhận khi trực tuyến (tệp được giữ tối đa 1 ngày)",
     "offlineTextNote": "Bạn có thể gửi văn bản khi họ trực tuyến",
     "expired": "Thẻ vào phòng đã hết hạn. Vui lòng kết nối lại",

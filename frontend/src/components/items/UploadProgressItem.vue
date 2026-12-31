@@ -1,7 +1,8 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { etaLabel } from '../../utils/transferEta'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const emit = defineEmits(['cancel', 'retry', 'dismiss'])
 
 defineProps({
@@ -28,6 +29,11 @@ defineProps({
     type: Boolean,
     default: false
   },
+  /** 남은 시간(초). 모르면 null */
+  etaSec: {
+    type: Number,
+    default: null
+  },
   encPercent: {
     type: Number,
     default: 0
@@ -52,6 +58,7 @@ defineProps({
   <div class="upload-item">
     <div class="file-info">
       <span class="file-name">{{ fileName }}</span>
+      <span v-if="status === 'uploading' && etaSec > 0" class="time-left" data-testid="time-left">{{ t('notification.timeLeft', { time: etaLabel(etaSec, locale) }) }}</span>
       <span class="status-indicator">
         <template v-if="status === 'completed'">✓</template>
         <template v-else-if="status === 'failed'">✗</template>
@@ -170,6 +177,12 @@ defineProps({
 
 .fail-btn:hover {
   background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+}
+
+.time-left {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
 }
 
 .status-indicator {

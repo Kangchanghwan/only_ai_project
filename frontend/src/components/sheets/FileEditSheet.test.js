@@ -7,6 +7,7 @@ vi.mock('vue-i18n', async (importOriginal) => ({
 }))
 
 import FileEditSheet from './FileEditSheet.vue'
+import { notificationService } from '../../services/notificationService'
 
 function fakeClientFactory(opts = {}) {
   const handlers = {}
@@ -222,6 +223,25 @@ describe('FileEditSheet', () => {
     expect(wrapper.find('[data-testid=edit-frame]').exists()).toBe(false)
     expect(wrapper.get('[data-testid=edit-error]').text()).toContain('파일이 커서 이 화면에서 수정할 수 없어요')
   })
+  it('크기 때문에 못 여는 표는 내려받아 다시 올리는 길을 준다', async () => {
+    const make = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:x')
+    const hooks = await mountSheet({ file: { name: 'big.csv', roomId: 'r1', size: 25 * 1024 * 1024 } })
+    expect(wrapper.get('[data-testid=edit-big-hint]').text()).toContain('다시 올려 주세요')
+    await wrapper.get('[data-testid=edit-big-download]').trigger('click')
+    await flushPromises()
+    expect(hooks.getBlob).toHaveBeenCalled()
+    expect(make).toHaveBeenCalled()
+    expect(wrapper.get('[data-testid=edit-big-hint]').text()).toContain('내려받았어요')
+  })
+  it('이 기기의 큰 파일과 큰 영상에는 내려받기를 보이지 않는다', async () => {
+    await mountSheet({ file: { name: 'big.csv', local: true, size: 25 * 1024 * 1024 } })
+    expect(wrapper.find('[data-testid=edit-big-hint]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid=edit-big-download]').exists()).toBe(false)
+    wrapper.unmount()
+    await mountSheet({ file: { name: 'big.mp4', roomId: 'r1', size: 50 * 1024 ** 3 } })
+    expect(wrapper.find('[data-testid=edit-error]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid=edit-big-hint]').exists()).toBe(false)
+  })
   it('open 실패하면 오류 문구와 닫기', async () => {
     await mountSheet({ client: fakeClientFactory({ openFail: true }) })
     expect(wrapper.get('[data-testid=edit-error]').text()).toContain('편집기를 열지 못했습니다.')
@@ -394,7 +414,30 @@ describe('FileEditSheet 새 탭 (openMode tab)', () => {
     await flushPromises()
     expect(client.reply).toHaveBeenCalledWith('saveRequest', 's1', true)
     expect(hooks.replace).toHaveBeenCalled()
-    expect(client.notice).toHaveBeenCalledWith('저장했습니다: a.docx', 'info')
+    expect(client.notice).toHaveBeenCalledWith('방에 저장했어요: a.docx. 다 고쳤으면 이 탭을 닫아도 돼요.', 'info')
+  })
+  it('열리면 저장 방법을, 고치기 시작하면 아직 저장 전임을 편집기 탭에 한 번씩 알린다', async () => {
+    vi.spyOn(window, 'open').mockReturnValue(fakePopup())
+    await mountSheet({ openMode: 'tab' })
+    expect(client.notice).toHaveBeenCalledTimes(1)
+    expect(client.notice.mock.calls[0][0]).toContain('방에 있는 파일에 저장돼요')
+    client.emit('dirty', { dirty: true })
+    client.emit('dirty', { dirty: true })
+    expect(client.notice).toHaveBeenCalledTimes(2)
+    expect(client.notice.mock.calls[1][0]).toContain('아직 방에 저장되지 않았어요')
+  })
+  it('저장하지 않고 편집기 탭을 닫으면 방의 파일이 그대로임을 알린다', async () => {
+    vi.useFakeTimers()
+    const info = vi.spyOn(notificationService, 'showInfo').mockImplementation(() => {})
+    try {
+      const pop = fakePopup()
+      vi.spyOn(window, 'open').mockReturnValue(pop)
+      await mountSheet({ openMode: 'tab' })
+      client.emit('dirty', { dirty: true })
+      pop.closed = true
+      vi.advanceTimersByTime(900)
+      expect(info.mock.calls[0][0]).toContain('a.docx')
+    } finally { vi.useRealTimers() }
   })
   it('저장 실패도 편집기 탭에 error 로 알린다', async () => {
     vi.spyOn(window, 'open').mockReturnValue(fakePopup())

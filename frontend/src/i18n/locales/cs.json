@@ -251,6 +251,7 @@
     "deleteCountFailed": "Nepodařilo se smazat souborů: {count}",
     "loadMoreFailed": "Načtení dalších souborů se nezdařilo.",
     "activeHeader": "Probíhá ({count})",
+    "timeLeft": "zbývá asi {time}",
     "uploadResumed": "Nahrávání pokračuje",
     "cancel": "Zrušit",
     "cancelAll": "Zrušit vše",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Vypnout",
     "reloadOff": "Zámek se po znovunačtení stránky vypnul. Co teď odešlete, nebude zamčené.",
     "reloadRelock": "Zamknout znovu",
-    "tag": "Zamčeno"
+    "tag": "Šifrováno"
   },
   "pair": {
     "button": "Připojit v místnosti",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Skrýt",
     "statusOffline": "Offline",
     "statusConnecting": "Připojování…",
+    "statusReconnecting": "Obnovování připojení…",
+    "linkLostNote": "Připojení se přerušilo. Obnovuje se…",
     "offlineUploadNote": "Dostanou to, až budou online (soubory se uchovávají až 1 den)",
     "offlineTextNote": "Text můžete odeslat, až budou online",
     "expired": "Platnost vaší vstupenky do místnosti vypršela. Spojte se prosím znovu",

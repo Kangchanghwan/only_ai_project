@@ -251,6 +251,7 @@
     "deleteCountFailed": "No se pudieron eliminar {count} archivo(s)",
     "loadMoreFailed": "No se pudieron cargar más archivos.",
     "activeHeader": "En curso ({count})",
+    "timeLeft": "quedan unos {time}",
     "uploadResumed": "Reanudando la subida",
     "cancel": "Cancelar",
     "cancelAll": "Cancelar todo",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Quitar",
     "reloadOff": "El bloqueo se quitó al recargar la página. Lo que envíes ahora no estará bloqueado.",
     "reloadRelock": "Bloquear de nuevo",
-    "tag": "Bloqueado"
+    "tag": "Cifrado"
   },
   "pair": {
     "button": "Conectar en una sala",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Ocultar",
     "statusOffline": "Desconectado",
     "statusConnecting": "Conectando…",
+    "statusReconnecting": "Reconectando…",
+    "linkLostNote": "Se perdió la conexión. Reconectando…",
     "offlineUploadNote": "Pueden recibirlo cuando estén en línea (los archivos se conservan hasta 1 día)",
     "offlineTextNote": "Puedes enviar mensajes de texto cuando estén en línea.",
     "expired": "Tu pase de habitación expiró. Por favor conéctate de nuevo",

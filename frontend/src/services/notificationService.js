@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { nextEta } from '../utils/transferEta.js'
 
 /**
  * 알림 서비스
@@ -52,6 +53,10 @@ class NotificationService {
     const upload = this.uploads.value.get(uploadId)
     if (upload) {
       upload.percent = percent
+      // 남은 시간 (초, 아직 모르면 null)
+      const eta = nextEta(upload.etaMark, percent)
+      upload.etaMark = eta.mark
+      upload.etaSec = eta.etaSec
       // 잠금 업로드: { locked: true, encPercent } (잠그는 진행률)
       if (extra?.locked) {
         upload.locked = true

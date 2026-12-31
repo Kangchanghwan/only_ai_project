@@ -251,6 +251,7 @@
     "deleteCountFailed": "Échec de la suppression de {count} fichier(s)",
     "loadMoreFailed": "Impossible de charger d'autres fichiers.",
     "activeHeader": "En cours ({count})",
+    "timeLeft": "environ {time} restantes",
     "uploadResumed": "Reprise de l'envoi",
     "cancel": "Annuler",
     "cancelAll": "Tout annuler",
@@ -522,7 +523,7 @@
     "offConfirmYes": "Retirer",
     "reloadOff": "Le verrou s'est désactivé au rechargement de la page. Ce que vous envoyez maintenant n'est pas verrouillé.",
     "reloadRelock": "Reverrouiller",
-    "tag": "Verrouillé"
+    "tag": "Chiffré"
   },
   "pair": {
     "button": "Connecter dans un salon",
@@ -597,6 +598,8 @@
     "otherNetworkHide": "Masquer",
     "statusOffline": "Hors ligne",
     "statusConnecting": "De liaison…",
+    "statusReconnecting": "Reconnexion…",
+    "linkLostNote": "Connexion perdue. Reconnexion en cours…",
     "offlineUploadNote": "Ils peuvent le recevoir lorsqu'ils sont en ligne (les fichiers sont conservés jusqu'à 1 jour)",
     "offlineTextNote": "Vous pouvez envoyer des SMS lorsqu'ils sont en ligne",
     "expired": "Votre pass de chambre a expiré. Veuillez vous reconnecter",

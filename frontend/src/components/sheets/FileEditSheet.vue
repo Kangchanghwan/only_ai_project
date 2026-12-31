@@ -22,6 +22,7 @@ import { trackEvent } from '../../utils/analytics'
 import { createEditMetrics, codeOf, safeExt } from '../../utils/editMetrics'
 import { editorLangOf } from '../../utils/editorLang'
 import { maxVideoBytes } from '../../utils/blobParts'
+import { notificationService } from '../../services/notificationService'
 
 const props = defineProps({
   // 사인(tool='sign')은 파일 없이 새로 만든다 (file=null)
@@ -49,9 +50,10 @@ const MAX_EDIT_BYTES = 200 * 1024 * 1024 // 브라우저 메모리 보호
 const MAX_TEXT_BYTES = 20 * 1024 * 1024 // 글 편집기가 버벅이지 않는 크기
 const MEDIA_EXPORT_TIMEOUT = 10 * 60 * 1000 // 영상 변환은 오래 걸린다 (진행률이 오면 다시 센다)
 const sizeLabel = (mb) => (mb >= 1024 ? `${Math.floor(mb / 1024)}GB` : `${mb}MB`)
+const SAVE_KEY = /Mac|iPhone|iPad/i.test(globalThis.navigator?.platform || '') ? '⌘S' : 'Ctrl+S'
 const STR = {
-  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: (mb) => `파일이 커서 이 화면에서 수정할 수 없어요 (최대 ${sizeLabel(mb)})`, localNote: '이 기기에만 있어요', share: '방에 올리기', shareOk: '방에 올렸어요: ', localSaved: '내려받았어요. 방에 보내려면 저장 ▾ › 방에 올리기', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', saveAs2: '다른 이름으로 방에 저장', askName: '방에 저장할 새 파일 이름', copySuffix: '_수정', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인', tabOpen: '편집기를 새 탭에서 열었어요', tabHint: '편집기 탭에서 고친 뒤 저장(Ctrl+S 또는 파일 메뉴의 저장)하면 이 방의 원본이 바뀝니다. 이 탭은 닫지 마세요.', tabGo: '편집기 탭으로 가기', tabBlocked: '브라우저가 새 탭을 막았어요. 아래 버튼을 눌러 편집기를 여세요.', tabOpenBtn: '편집기 열기', leaveWarn: '편집기 탭에 저장하지 않은 변경이 있습니다.' },
-  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: (mb) => `This file is too large to edit on this screen (max ${sizeLabel(mb)})`, localNote: 'Only on this device', share: 'Upload to the room', shareOk: 'Uploaded to the room: ', localSaved: 'Downloaded. To send it, choose Save ▾ › Upload to the room', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', saveAs2: 'Save to room as…', askName: 'New file name to save in the room', copySuffix: '_edited', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature', tabOpen: 'The editor is open in a new tab', tabHint: 'Edit in the editor tab and save (Ctrl+S or File > Save) to replace the original in this room. Keep this tab open.', tabGo: 'Go to the editor tab', tabBlocked: 'The browser blocked the new tab. Press the button below to open the editor.', tabOpenBtn: 'Open the editor', leaveWarn: 'The editor tab has unsaved changes.' },
+  ko: { loading: '편집기를 불러오는 중…', slow: '처음 한 번은 시간이 걸려요', fileBusy: '파일을 받는 중…', fail: '편집기를 열지 못했습니다.', failFile: '파일을 불러오지 못했습니다.', tooBig: (mb) => `파일이 커서 이 화면에서 수정할 수 없어요 (최대 ${sizeLabel(mb)})`, localNote: '이 기기에만 있어요', share: '방에 올리기', shareOk: '방에 올렸어요: ', localSaved: '내려받았어요. 방에 보내려면 저장 ▾ › 방에 올리기', close: '닫기', save: '저장 ▾', up: '저장 (원본 덮어쓰기)', saveAs2: '다른 이름으로 방에 저장', askName: '방에 저장할 새 파일 이름', copySuffix: '_수정', dl: '내려받기', dlHwp: 'HWP로 내려받기', dlHwpx: 'HWPX로 내려받기', changed: '변경됨', confirm: '저장하지 않은 변경이 있습니다. 닫으면 사라집니다. 닫을까요?', upping: '저장하는 중…', upok: '저장했습니다: ', upfail: '저장하지 못했습니다.', keep: '원본을 지우지 못해 둘 다 남았어요: ', lockOff: '이 파일의 비밀번호 확인이 끝나지 않아 저장할 수 없어요. 닫고 다시 열어 주세요.', exfail: '저장할 내용을 만들지 못했습니다.', saveAs: (e) => `${e}로 저장됩니다`, engineDown: '편집기가 멈췄습니다. 닫고 다시 열어 주세요.', upNew: '방에 새 파일로 올리기', upNewOk: '새 파일로 올렸습니다: ', working: (p) => (p == null ? '처리 중…' : `처리 중 ${p}%`), signTitle: '사인', tabOpen: '편집기를 새 탭에서 열었어요', tabHint: `편집기 탭에서 고친 뒤 저장(${SAVE_KEY} 또는 파일 메뉴의 저장)하면 이 방의 원본이 바뀝니다. 이 탭은 닫지 마세요.`, tabGuide: `고친 뒤 ${SAVE_KEY}를 누르면 방에 있는 파일에 저장돼요. 원래 탭은 닫지 마세요.`, tabDirty: `아직 방에 저장되지 않았어요. 다 고치면 ${SAVE_KEY}를 누르세요.`, tabSaved: (n) => `방에 저장했어요: ${n}. 다 고쳤으면 이 탭을 닫아도 돼요.`, tabLost: (n) => `저장하지 않고 편집기를 닫아서 방의 파일은 그대로예요: ${n}`, bigHint: '내려받아 원래 쓰던 프로그램으로 고친 뒤, 이 방에 다시 올려 주세요.', bigHintLocal: '원래 쓰던 프로그램으로 고친 뒤 방에 올려 주세요.', bigDone: '내려받았어요. 고친 뒤 이 방에 다시 올려 주세요.', bigGet: '내려받기', tabGo: '편집기 탭으로 가기', tabBlocked: '브라우저가 새 탭을 막았어요. 아래 버튼을 눌러 편집기를 여세요.', tabOpenBtn: '편집기 열기', leaveWarn: '편집기 탭에 저장하지 않은 변경이 있습니다.' },
+  en: { loading: 'Loading the editor…', slow: 'The first time takes a while', fileBusy: 'Fetching the file…', fail: 'Could not open the editor.', failFile: 'Could not load the file.', tooBig: (mb) => `This file is too large to edit on this screen (max ${sizeLabel(mb)})`, localNote: 'Only on this device', share: 'Upload to the room', shareOk: 'Uploaded to the room: ', localSaved: 'Downloaded. To send it, choose Save ▾ › Upload to the room', close: 'Close', save: 'Save ▾', up: 'Save (overwrite original)', saveAs2: 'Save to room as…', askName: 'New file name to save in the room', copySuffix: '_edited', dl: 'Download', dlHwp: 'Download as HWP', dlHwpx: 'Download as HWPX', changed: 'Modified', confirm: 'You have unsaved changes. They will be lost if you close. Close anyway?', upping: 'Saving…', upok: 'Saved: ', upfail: 'Could not save.', keep: 'Could not remove the original, so both remain: ', lockOff: 'The password for this file is not confirmed, so it cannot be saved. Close and open it again.', exfail: 'Could not prepare the file to save.', saveAs: (e) => `Will be saved as ${e}`, engineDown: 'The editor stopped. Close and open it again.', upNew: 'Upload to the room as a new file', upNewOk: 'Uploaded as a new file: ', working: (p) => (p == null ? 'Working…' : `Working ${p}%`), signTitle: 'Signature', tabOpen: 'The editor is open in a new tab', tabHint: `Edit in the editor tab and save (${SAVE_KEY} or File > Save) to replace the original in this room. Keep this tab open.`, tabGuide: `Press ${SAVE_KEY} to save your edits to the file in the room. Keep the original tab open.`, tabDirty: `Not saved to the room yet. Press ${SAVE_KEY} when you are done.`, tabSaved: (n) => `Saved to the room: ${n}. You can close this tab when you are done.`, tabLost: (n) => `The editor was closed without saving, so the file in the room is unchanged: ${n}`, bigHint: 'Download it, edit it in the app you normally use, then upload it to this room again.', bigHintLocal: 'Edit it in the app you normally use, then upload it to the room.', bigDone: 'Downloaded. Edit it, then upload it to this room again.', bigGet: 'Download', tabGo: 'Go to the editor tab', tabBlocked: 'The browser blocked the new tab. Press the button below to open the editor.', tabOpenBtn: 'Open the editor', leaveWarn: 'The editor tab has unsaved changes.' },
 }
 const i18n = useI18n()
 const s = computed(() => (String(i18n.locale?.value ?? '').startsWith('ko') ? STR.ko : STR.en))
@@ -96,6 +98,23 @@ const phase = ref((props.file?.size || 0) > maxBytes ? 'error' : 'loading') // l
 const errorText = ref('')
 const tooBigText = () => s.value.tooBig(maxBytes / 1024 / 1024)
 const tooBig = phase.value === 'error'
+// 크기 때문에 못 여는 문서·표: 내려받아 고치고 다시 올리는 길을 안내한다 (사진·영상은 예전처럼 안내만)
+const oversize = ref(tooBig)
+const bigGet = ref('') // '' | 'busy' | 'done' | 'fail'
+const bigPct = ref(null)
+async function downloadOriginal() {
+  if (bigGet.value === 'busy') return
+  bigGet.value = 'busy'
+  bigPct.value = null
+  try {
+    const got = await props.hooks.getBlob(current, { signal: aborter.signal, onProgress: (p) => { bigPct.value = p } })
+    if (gone) return
+    triggerDownload(got.blob, got.name || name.value)
+    bigGet.value = 'done'
+  } catch {
+    bigGet.value = 'fail'
+  }
+}
 const stepText = ref('')
 const dirty = ref(false)
 const barMsg = ref('')
@@ -114,11 +133,11 @@ const tabBlocked = ref(false)
 // 상단 바에 보이고, 새 탭 경로면 편집기 탭에도 같은 문구를 알린다(Clipboard Share 화면이 안 보이므로)
 let gone = false // 닫혔거나 언마운트됨
 const aborter = new AbortController() // 닫으면 받던 영상을 멈춘다
-const setMsg = (m) => {
+const setMsg = (m, inTab = m) => {
   barMsg.value = m; clearTimeout(msgTimer)
   if (m && !/…$/.test(m)) {
     msgTimer = setTimeout(() => { barMsg.value = '' }, 6000)
-    if (useTab) client?.notice?.(m, [s.value.upfail, s.value.exfail, s.value.lockOff].includes(m) ? 'error' : 'info')
+    if (useTab) client?.notice?.(inTab, [s.value.upfail, s.value.exfail, s.value.lockOff].includes(m) ? 'error' : 'info')
   }
 }
 // 여는 중에 사용자가 닫으면 기다리던 요청이 모두 실패로 끝난다. 이건 오류가 아니므로 세지 않는다 (edit_close 에 closed_loading 과 기다린 시간으로 남는다)
@@ -163,7 +182,7 @@ async function boot() {
     f.catch(() => {})
     let got
     try { got = await f } catch (e) { return fail(s.value.failFile, 'fetch', codeOf(e)) }
-    if ((got.blob?.size ?? got.bytes.byteLength) > maxBytes) { return fail(tooBigText(), 'too_large', 'SIZE') }
+    if ((got.blob?.size ?? got.bytes.byteLength) > maxBytes) { oversize.value = true; return fail(tooBigText(), 'too_large', 'SIZE') }
     name.value = got.name || name.value
     stepText.value = ''
     try { await ready } catch (e) { return fail(s.value.fail, 'load', codeOf(e)) }
@@ -175,6 +194,7 @@ async function boot() {
     dirty.value = false
     phase.value = 'ready'
     metrics.ready()
+    if (useTab) client?.notice?.(s.value.tabGuide, 'info') // 사용자는 편집기 탭을 보고 있어 이 시트의 안내를 못 본다
   } catch (e) {
     fail(s.value.fail, 'load', codeOf(e))
   }
@@ -190,7 +210,7 @@ function openEditorTab() {
   popup = w
   tabBlocked.value = false
   clearInterval(popupTimer)
-  popupTimer = setInterval(() => { if (popup && popup.closed) { clearInterval(popupTimer); finish() } }, 800) // 편집기 탭을 닫으면 시트도 닫는다
+  popupTimer = setInterval(() => { if (popup && popup.closed) { clearInterval(popupTimer); if (dirty.value && !busy.value) notificationService.showInfo(s.value.tabLost(name.value), 8000); finish() } }, 800) // 편집기 탭을 닫으면 시트도 닫는다
   return true
 }
 function focusEditorTab() { livePopup()?.focus() }
@@ -208,7 +228,10 @@ function setup() {
     client.on('ready', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('chrome', (d) => { if (d?.chrome) chrome.value = d.chrome }),
     client.on('progress', (d) => { const p = Number(d?.pct); progressPct.value = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : null; working.value = !busy.value || progressPct.value !== 100 ? true : working.value }),
-    client.on('dirty', (d) => { dirty.value = !!d?.dirty; if (d?.dirty && phase.value === 'ready') metrics.change() }),
+    client.on('dirty', (d) => {
+      if (useTab && d?.dirty && !dirty.value && phase.value === 'ready' && !busy.value) client?.notice?.(s.value.tabDirty, 'info') // 고치기 시작할 때마다 한 번 (저장하면 다시 센다)
+      dirty.value = !!d?.dirty; if (d?.dirty && phase.value === 'ready') metrics.change()
+    }),
     client.on('saveRequest', (d) => { // 편집기 안 Ctrl/Cmd+S·파일 메뉴 저장 = 덮어쓰기 저장. 새 탭 편집기는 id 를 붙여 응답을 기다린다(없으면 '원래 탭이 닫혔다' 안내)
       if (d && typeof d.id === 'string') client?.reply?.('saveRequest', d.id, true)
       if (phase.value !== 'ready') return
@@ -379,7 +402,8 @@ async function uploadToRoom(how) {
       if (first && r.next) isLocal.value = false // 이제부터는 방 파일을 덮어쓴다
       metrics.save(first ? 'add' : 'overwrite', how, !!out.ext && safeExt(out.ext) !== safeExt(origExt))
       if (r.next) current = r.next
-      setMsg(note + (first ? s.value.shareOk : r.removed === false ? s.value.keep : s.value.upok) + up)
+      const saved = note + (first ? s.value.shareOk : r.removed === false ? s.value.keep : s.value.upok) + up
+      setMsg(saved, r.removed === false ? saved : note + s.value.tabSaved(up))
       try { await client.markSaved(); dirty.value = false } catch { /* 표시만 */ }
     } else {
       failUpload(r)
@@ -510,7 +534,11 @@ onBeforeUnmount(() => {
       </div>
       <div v-else-if="phase === 'error'" class="fe-cover" role="alert" data-testid="edit-error">
         <p class="fe-cover-t">{{ shownError }}</p>
-        <button type="button" class="fe-btn" data-testid="edit-error-close" @click="requestClose">{{ s.close }}</button>
+        <template v-if="oversize && !isMedia">
+          <p class="fe-cover-s fe-tab-hint" data-testid="edit-big-hint">{{ isLocal ? s.bigHintLocal : bigGet === 'done' ? s.bigDone : bigGet === 'fail' ? s.failFile : s.bigHint }}</p>
+          <button v-if="!isLocal" type="button" class="fe-btn" data-testid="edit-big-download" :disabled="bigGet === 'busy'" @click="downloadOriginal">{{ bigGet === 'busy' ? `${s.fileBusy}${bigPct == null ? '' : ` ${bigPct}%`}` : s.bigGet }}</button>
+        </template>
+        <button type="button" class="fe-btn" :class="{ 'fe-btn-2': oversize && !isMedia && !isLocal }" data-testid="edit-error-close" @click="requestClose">{{ s.close }}</button>
       </div>
     </div>
   </div>
@@ -542,4 +570,6 @@ onBeforeUnmount(() => {
 @keyframes fe-rot { to { transform: rotate(360deg); } }
 .fe-btn { min-height: 44px; margin-top: 8px; padding: 0 20px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-ink); color: var(--color-on-ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .fe-btn:hover { opacity: 0.9; }
+.fe-btn:disabled { opacity: 0.6; cursor: default; }
+.fe-btn-2 { margin-top: 0; background: transparent; color: var(--color-ink); }
 </style>
