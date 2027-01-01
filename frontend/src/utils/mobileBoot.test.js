@@ -49,6 +49,14 @@ describe('index.html 모바일 첫 화면(#mobile-boot)', () => {
   })
 })
 
+describe('#mobile-boot 번역 누락 방지', () => {
+  it('채운 뒤에는 한국어 글자가 남지 않는다(한국어 문구에 data-boot 를 빼먹으면 다른 언어 정적 HTML에 그대로 남는다)', () => {
+    const doc = new DOMParser().parseFromString(html.slice(html.indexOf('<div id="mobile-boot"'), html.indexOf('<div id="app">')), 'text/html')
+    fillMobileBoot(tOf(en), doc)
+    expect(doc.body.textContent.match(/[^\n]*[가-힣][^\n]*/g)).toBeNull()
+  })
+})
+
 describe('fillMobileBoot / finishMobileBoot', () => {
   beforeEach(() => {
     document.documentElement.className = ''
