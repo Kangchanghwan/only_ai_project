@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Online vágólap – szöveg, kép és fájl megosztása telefon és PC között",
-    "description": "Ingyenes online vágólap fiók és alkalmazás nélkül. Azonos Wi-Fi-n összekötött eszközök azonnal megosztják a szöveget, képet, fájlt. Törlődik, ha elmész."
+    "description": "Ingyenes online vágólap fiók és alkalmazás nélkül. Azonos Wi-Fi-n összekötött eszközök azonnal megosztják a szöveget, képet, fájlt. Törlődik, ha elmész.",
+    "feature1": "Az azonos Wi-Fi-n lévő eszközök automatikusan kapcsolódnak",
+    "feature2": "Vágólapon lévő szöveg és kép beillesztése és megosztása",
+    "feature3": "Fájlfeltöltés húzással",
+    "feature4": "Eszköz csatlakoztatása QR-kóddal",
+    "feature5": "Több fájl letöltése egy ZIP-ben",
+    "feature6": "Zárolás jelszóval",
+    "feature7": "Sötét mód, 24 nyelv, alkalmazásként telepíthető (PWA)"
   },
   "landing": {
     "headline": "Az online vágólap telefonod és géped között",

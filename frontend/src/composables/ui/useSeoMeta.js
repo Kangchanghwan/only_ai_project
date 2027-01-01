@@ -45,8 +45,45 @@ function applyFaqJsonLd(faq) {
   })
 }
 
+/** og 로케일(en_US) → BCP 47 언어 태그(en-US) */
+export function langTagFor(code) {
+  return ogLocaleFor(code).replace('_', '-')
+}
+
+function rewriteJsonLd(id, edit) {
+  const el = document.querySelector(`script#${id}`)
+  if (!el) return
+  let data
+  try { data = JSON.parse(el.textContent) } catch { return }
+  edit(data)
+  el.textContent = JSON.stringify(data)
+}
+
+/**
+ * Organization·WebSite·WebApplication JSON-LD를 페이지 언어로 맞춘다.
+ * index.html 원본은 한국어라 ko는 그대로 두고, 다른 언어에서는 한국어 별칭을 빼고
+ * 설명·기능 목록·inLanguage를 그 언어로 바꾼다. 기능 목록 번역이 없으면 목록을 뺀다.
+ */
+function applyAppJsonLd({ locale, description, features }) {
+  if (!locale || locale === 'ko') return
+  const lang = langTagFor(locale)
+  rewriteJsonLd('ld-org', (d) => { delete d.alternateName })
+  rewriteJsonLd('ld-website', (d) => {
+    delete d.alternateName
+    if (description) d.description = description
+    d.inLanguage = lang
+  })
+  rewriteJsonLd('ld-webapp', (d) => {
+    delete d.alternateName
+    if (description) d.description = description
+    if (Array.isArray(features) && features.length) d.featureList = features
+    else delete d.featureList
+    d.inLanguage = lang
+  })
+}
+
 /** head 태그를 로케일/경로에 맞게 갱신한다. 요소가 없으면 건너뛴다. */
-export function applySeoMeta({ locale, title, description, pathname, faq }) {
+export function applySeoMeta({ locale, title, description, pathname, faq, features }) {
   if (typeof document === 'undefined') return
   const url = canonicalFor(pathname)
   if (title) document.title = title
@@ -62,6 +99,7 @@ export function applySeoMeta({ locale, title, description, pathname, faq }) {
   setAttr('meta[name="twitter:url"]', 'content', url)
   setAttr('link[rel="canonical"]', 'href', url)
   applyFaqJsonLd(faq)
+  applyAppJsonLd({ locale, description, features })
 }
 
 /** 로케일이 바뀔 때마다 SEO 메타를 갱신하는 컴포저블 (App.vue에서 1회 호출) */
@@ -85,12 +123,18 @@ export function useSeoMeta() {
       ? [1, 2, 3, 4, 5].map((n) => ({ q: t(`landing.faq${n}q`), a: t(`landing.faq${n}a`) }))
       : undefined
 
+    // 구조화 데이터 기능 목록. 번역이 없는 로케일이면 빈 배열 → 목록을 뺀다
+    const features = [1, 2, 3, 4, 5, 6, 7]
+      .filter((n) => te(`seo.feature${n}`, locale.value))
+      .map((n) => t(`seo.feature${n}`))
+
     applySeoMeta({
       locale: locale.value,
       title: t('seo.title'),
       description: t('seo.description'),
       pathname,
-      faq
+      faq,
+      features
     })
   }
 

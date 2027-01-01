@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Clipboard Online – Distribuie Text și Fișiere Între Telefon și PC",
-    "description": "Clipboard online gratuit, fără cont sau aplicație. Wi-Fi conectează automat dispozitivele și distribuie instant text, capturi și fișiere. Se șterge la plecare."
+    "description": "Clipboard online gratuit, fără cont sau aplicație. Wi-Fi conectează automat dispozitivele și distribuie instant text, capturi și fișiere. Se șterge la plecare.",
+    "feature1": "Dispozitivele din aceeași rețea Wi-Fi se conectează automat",
+    "feature2": "Lipește și partajează text și imagini din clipboard",
+    "feature3": "Încărcare de fișiere prin tragere și plasare",
+    "feature4": "Conectează un dispozitiv cu un cod QR",
+    "feature5": "Descarcă mai multe fișiere într-un singur ZIP",
+    "feature6": "Blocare cu parolă",
+    "feature7": "Mod întunecat, 24 de limbi, instalabil ca aplicație (PWA)"
   },
   "landing": {
     "headline": "Clipboard-ul online dintre telefonul și PC-ul tău",

@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Área de transferência online - arquivos do celular ao PC",
-    "description": "Área de transferência online grátis, sem cadastro nem app. Envie arquivos, fotos e textos do celular ao PC na mesma Wi-Fi, pelo navegador. Tudo some ao sair."
+    "description": "Área de transferência online grátis, sem cadastro nem app. Envie arquivos, fotos e textos do celular ao PC na mesma Wi-Fi, pelo navegador. Tudo some ao sair.",
+    "feature1": "Dispositivos na mesma Wi-Fi se conectam sozinhos",
+    "feature2": "Cole e compartilhe textos e imagens da área de transferência",
+    "feature3": "Envio de arquivos arrastando e soltando",
+    "feature4": "Conecte um dispositivo com um código QR",
+    "feature5": "Baixe vários arquivos em um único ZIP",
+    "feature6": "Bloqueio com senha",
+    "feature7": "Modo escuro, 24 idiomas, instalável como app (PWA)"
   },
   "landing": {
     "headline": "A área de transferência online entre seu celular e seu PC",

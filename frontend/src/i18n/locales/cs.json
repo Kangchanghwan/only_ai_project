@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Online schránka – sdílejte text a soubory mezi telefonem a PC",
-    "description": "Bezplatná online schránka bez účtu a aplikace. Stejná Wi-Fi propojí zařízení automaticky a sdílí text, snímky a soubory okamžitě. Smaže se po odchodu."
+    "description": "Bezplatná online schránka bez účtu a aplikace. Stejná Wi-Fi propojí zařízení automaticky a sdílí text, snímky a soubory okamžitě. Smaže se po odchodu.",
+    "feature1": "Zařízení ve stejné Wi-Fi se spojí automaticky",
+    "feature2": "Vložení a sdílení textu a obrázků ze schránky",
+    "feature3": "Nahrávání souborů přetažením",
+    "feature4": "Připojení zařízení QR kódem",
+    "feature5": "Stažení více souborů jako jednoho ZIP",
+    "feature6": "Zamknutí heslem",
+    "feature7": "Tmavý režim, 24 jazyků, instalace jako aplikace (PWA)"
   },
   "landing": {
     "headline": "Online schránka mezi telefonem a počítačem",

@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Clipboard online - chuyển file điện thoại sang máy tính",
-    "description": "Clipboard online: dán văn bản, ảnh chụp màn hình hoặc tệp rồi mở và copy trên thiết bị khác. Miễn phí, không cần đăng ký hay cài app, cùng Wi-Fi tự kết nối."
+    "description": "Clipboard online: dán văn bản, ảnh chụp màn hình hoặc tệp rồi mở và copy trên thiết bị khác. Miễn phí, không cần đăng ký hay cài app, cùng Wi-Fi tự kết nối.",
+    "feature1": "Thiết bị cùng Wi-Fi tự động kết nối",
+    "feature2": "Dán và chia sẻ văn bản, hình ảnh từ bộ nhớ tạm",
+    "feature3": "Tải tệp lên bằng kéo và thả",
+    "feature4": "Kết nối thiết bị bằng mã QR",
+    "feature5": "Tải nhiều tệp về dưới dạng một tệp ZIP",
+    "feature6": "Khóa bằng mật khẩu",
+    "feature7": "Chế độ tối, 24 ngôn ngữ, cài đặt như ứng dụng (PWA)"
   },
   "landing": {
     "headline": "Clipboard trực tuyến giữa điện thoại và PC của bạn",

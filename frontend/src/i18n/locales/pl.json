@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Schowek online między telefonem a PC",
-    "description": "Darmowy schowek online, bez rejestracji i aplikacji. Urządzenia w tej samej sieci Wi-Fi udostępniają tekst, zrzuty ekranu i pliki. Usuwane po wyjściu."
+    "description": "Darmowy schowek online, bez rejestracji i aplikacji. Urządzenia w tej samej sieci Wi-Fi udostępniają tekst, zrzuty ekranu i pliki. Usuwane po wyjściu.",
+    "feature1": "Urządzenia w tej samej sieci Wi-Fi łączą się automatycznie",
+    "feature2": "Wklejanie i udostępnianie tekstu oraz obrazów ze schowka",
+    "feature3": "Przesyłanie plików metodą przeciągnij i upuść",
+    "feature4": "Łączenie urządzenia kodem QR",
+    "feature5": "Pobieranie wielu plików jako jednego ZIP",
+    "feature6": "Blokada hasłem",
+    "feature7": "Tryb ciemny, 24 języki, instalacja jako aplikacja (PWA)"
   },
   "landing": {
     "headline": "Schowek online między telefonem a PC",
