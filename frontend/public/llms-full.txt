@@ -4134,6 +4134,145 @@ No. In the room test the original stayed in the list and the marked copy was add
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/trim-video-online.html
+
+# Trim a video online, then convert or mute it before you send it
+
+A recording runs long and only ten seconds of it matter. You can trim a video online, free and with no sign up, in the video editor of Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) that runs in a browser tab. The app's help text says MP4, MOV, WebM and M4V videos can be edited on a PC only. This guide was checked in a desktop browser in January 2027 with generated test videos of 1280 by 720 that show a colour pattern and play a tone.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Press **Choose files** and pick the video. If an invite window appears, press **Close**.
+- On the file row press **⋯** and choose **Edit**. The top shows the file name, picture size, length and file size, and a panel called **Video** sits on the right.
+- Set the start and end on the frame strip under the video. It has a **Start** handle and an **End** handle. With the keyboard, Shift and an arrow key moves 1 second, Q trims away what is to the left and W trims away what is to the right.
+- Under **Sound** pick **Keep**, **Mute** or **Sound only**. Under **Format** pick **MP4** or **WebM**. There are also **Target size** and **Quality** buttons.
+- Press **Save ▾** and choose **Upload to the room as a new file** or **Download**. The **Make and add to room** button at the bottom of the panel also puts the result in the room. The new file has -edited added to its name, and the original is not overwritten.
+
+## Cut a video online to the seconds you need
+
+The test clip was a 30 second MP4 of 692 KB. Shift and the right arrow was pressed five times, then Q. After ten more presses, W set the end. The editor showed a start of 0:05.0, an end of 0:15.0 and "Selected 0:10.0". The downloaded MP4 was 10.03 seconds long, still 1280 by 720, with H.264 picture and AAC sound. The handles were not dragged with a mouse in this test.
+
+Treat the size shown before saving as a rough guide. The panel said "about 231 KB" for this cut, and the finished file was 587 KB. Both numbers come from one generated test video, so yours will differ.
+
+## Convert a video to MP4 or WebM
+
+The **Format** row has MP4 and WebM. There is no GIF choice there. With the quality and target size left on **Original**, these were the results:
+- **MP4 to WebM:** the 10 second cut became a WebM with VP9 picture and Opus sound, 283 KB.
+- **WebM to MP4:** an 8 second WebM became an MP4 file, but the picture inside stayed VP9 and the sound stayed Opus.
+- **MOV to MP4:** an 8 second test MOV with H.264 picture and uncompressed PCM sound became an MP4 file that still held H.264 and PCM.
+
+So an MP4 made this way is not always H.264 with AAC. If the file has to play on a particular phone, TV or editing program, open it there before you rely on it.
+
+## Mute a video online
+
+Pick **Mute** under **Sound** and save. The muted copy of the 10 second cut was an MP4 with one H.264 video track and no audio track, 357 KB.
+
+## Extract audio from a video
+
+Pick **Sound only**. The panel then says "Drops the picture and makes an M4A sound file", and the Format, Target size and Quality rows go away. The download was an M4A with AAC sound, 10.03 seconds and 230 KB. The panel had estimated about 85 KB.
+
+## Your original stays as it was
+
+Pressing **Make and add to room** on the MP4 cut showed a progress line with a Cancel button. The room then listed the new file, with -edited in its name, at 586.9 KB next to the original at 692.0 KB. The original received back from the room was byte for byte the file that had been added.
+
+## On a phone
+
+Video editing is for computers. In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the ⋯ menu of the video had Share, Share via QR code and Delete, with no Edit. No real phone was used.
+
+## Not tested
+- Long or large videos, real phone recordings, M4V files and rotated footage.
+- The 1080p and 720p quality buttons and the target size buttons.
+- Playing the converted files in other players, and other video tools, so no comparison is made here.
+
+## Before you share
+- Play the saved file from start to end and check that the cut points and the sound are what you meant.
+- The full original is still in the room. Share the new file, and delete the original when you are done.
+- A room says "Only devices in this room can open it. No password needed", text and files are kept for 1 day, and the limit is 5GB per file. Anyone with the room's QR code or link can join, so show it only to people you trust.
+- Files shared on the **Same network** tab can be seen by other devices on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### How do I trim a video online for free with no sign up?
+
+Open Clipboard Share on a computer, make a room, add the video and press ⋯ > Edit. Set the start and end, then press "Save ▾". The test needed no account and nothing installed.
+
+### Can I convert a video to MP4 here?
+
+Yes, MP4 is one of the two choices under "Format". In the test, WebM and MOV sources came out as MP4 files that kept their old picture and sound codecs, so check that the file plays where you need it.
+
+### Can I mute a video or save only the sound?
+
+Yes. "Mute" saves the video without an audio track, and "Sound only" makes an M4A sound file.
+
+### Can I trim a video on my phone here?
+
+No. The app's help text says videos can be edited on a PC only, and the phone-sized test window showed no Edit button for the video.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/remove-background-from-image.html
+
+# Remove the background from an image and make it transparent
+
+You want the person or the object without the wall behind it. You can remove the background from an image online, free and with no sign up, in the photo editor of Clipboard Share, an [online clipboard](https://www.clipboardapp.org/en/) that runs in a browser tab. The app's help text says background removal is PC only. This guide was checked in a desktop browser in January 2027 with one generated picture: a flat drawing of a person and a mug on a plain background, 1200 by 900 pixels. It is a much easier job than a real photo.
+
+## Steps
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/), press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. Press **Choose files** and pick the picture. If an invite window appears, press **Close**.
+- On the file row press **⋯**, choose **Edit**, then open the **Background** tab. It showed "Working…" and "Reading the photo…" for a short while before the instructions appeared.
+- Drag a box around the thing you want to keep. The app finds the outline and tints it. If a part is missing or wrong, the panel says to tap it to add or remove it, and **Start over** clears the selection.
+- Press **Keep only this**. The rest of the picture turns into a checkerboard, which means it is transparent. **Undo** is at the top. There is also an **Erase only this** button, which removes the selected thing.
+- Press **Save ▾** and choose **Upload to the room as a new file** or **Download**. The JPG used in the test came out as a PNG with -edited added to its name.
+
+## Make a background transparent
+
+The downloaded file opened in Python Pillow as a 1200 by 900 PNG with an alpha channel. 78.1% of its pixels were fully transparent, 21.7% fully opaque and the rest in between. The copy uploaded to the room was listed at 51.5 KB, larger than the 36.1 KB JPG it came from. These numbers belong to the test drawing.
+
+## How clean was the result?
+
+On this drawing the outline of the head and body followed the shapes closely. The mug, which was outside the box, became transparent along with the background. One spot was not clean: a thin strip where the neck meets the shirt came out partly see-through. Zoom in on joins and edges before you use your own picture. Hair, soft shadows and busy backgrounds were not tested.
+
+## Your original stays as it was
+
+Photos are saved from **Save ▾** as a new copy, and the original is not overwritten. In the test the room listed both the JPG and the new PNG.
+
+## On a phone
+
+In a phone-sized window (390 by 844, iPhone browser string, on a Mac) the editor had Compress & Convert, Crop, Draw, Location data, Mosaic and OCR. There was no Background tab. No real phone was used.
+
+## Not tested
+- Real camera photos, product photos, hair and fur, and very large pictures.
+- The Erase only this button and fixing a selection by tapping.
+- Other background removers, so no comparison is made here.
+
+## Before you share
+- Open the PNG over a dark or bright colour and look for leftover background or holes along the edges.
+- The original with its background is still in the room. Share the new file, and delete the original when you are done.
+- A room says "Only devices in this room can open it. No password needed", text and files are kept for 1 day, and the limit is 5GB per file. Anyone with the room's QR code or link can join, so show it only to people you trust.
+- Files shared on the **Same network** tab can be seen by other devices on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### How do I remove the background from an image for free with no sign up?
+
+Open Clipboard Share on a computer, make a room, add the picture, press ⋯ > Edit and open the "Background" tab. Draw a box around the subject, press "Keep only this", then "Save ▾". The test needed no account and nothing installed.
+
+### Will the saved image have a transparent background?
+
+In the test, yes. The saved copy was a PNG with an alpha channel, and the area around the subject was transparent.
+
+### Can I remove an image background on my phone here?
+
+No. The app's help text says background removal is PC only, and the phone-sized test window had no Background tab.
+
+### Does it overwrite my original photo?
+
+No. The result is saved as a separate file with -edited in its name.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/ja/guide/clipboard-share-pc-smartphone.html
 
 # PCとスマホでクリップボードを共有する方法（Windows・iPhone・Android）
