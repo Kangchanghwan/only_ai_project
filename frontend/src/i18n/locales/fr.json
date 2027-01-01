@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Presse-papiers en ligne - fichiers du téléphone au PC",
-    "description": "Presse-papiers en ligne gratuit, sans inscription ni appli. Envoyez fichiers, photos et texte du téléphone au PC en Wi-Fi, via le navigateur. Effacé en sortant."
+    "description": "Presse-papiers en ligne gratuit, sans inscription ni appli. Envoyez fichiers, photos et texte du téléphone au PC en Wi-Fi, via le navigateur. Effacé en sortant.",
+    "feature1": "Connexion automatique des appareils sur le même Wi-Fi",
+    "feature2": "Collez et partagez le texte et les images du presse-papiers",
+    "feature3": "Envoi de fichiers par glisser-déposer",
+    "feature4": "Connexion d'un appareil par code QR",
+    "feature5": "Téléchargement de plusieurs fichiers en un seul ZIP",
+    "feature6": "Verrouillage par mot de passe",
+    "feature7": "Mode sombre, 24 langues, installable comme application (PWA)"
   },
   "landing": {
     "headline": "Le presse-papiers en ligne entre votre mobile et votre PC",

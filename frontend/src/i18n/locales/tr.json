@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Çevrimiçi pano - telefondan bilgisayara dosya aktarımı",
-    "description": "Ücretsiz çevrimiçi pano, üyelik ve uygulama yok. Aynı Wi-Fi'daki telefon ile bilgisayar arasında dosya, fotoğraf ve metin gönderin. Çıkınca her şey silinir."
+    "description": "Ücretsiz çevrimiçi pano, üyelik ve uygulama yok. Aynı Wi-Fi'daki telefon ile bilgisayar arasında dosya, fotoğraf ve metin gönderin. Çıkınca her şey silinir.",
+    "feature1": "Aynı Wi-Fi'deki cihazlar otomatik bağlanır",
+    "feature2": "Panodaki metin ve görselleri yapıştırıp paylaşma",
+    "feature3": "Sürükle-bırak ile dosya yükleme",
+    "feature4": "QR koduyla cihaz bağlama",
+    "feature5": "Birden çok dosyayı tek ZIP olarak indirme",
+    "feature6": "Parolayla kilitleme",
+    "feature7": "Karanlık mod, 24 dil, uygulama olarak yükleme (PWA)"
   },
   "landing": {
     "headline": "Telefonunuz ve PC'niz arasında online pano",

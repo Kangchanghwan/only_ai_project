@@ -350,6 +350,14 @@ function assertOutput(html, route) {
   if (!keywords) fail('keywords meta가 없습니다')
   if (route.keywords && keywords[1] !== route.keywords) fail(`keywords 불일치: ${keywords[1]}`)
 
+  // 한국어가 아닌 페이지의 구조화 데이터(JSON-LD)에 한글이 남으면 안 된다 (검색 엔진이 읽는다)
+  if (route.path !== '/') {
+    const blocks = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g) || []
+    if (blocks.length < 4) fail(`JSON-LD 블록이 ${blocks.length}개뿐입니다 (기대: 4개 이상)`)
+    const bad = blocks.find((b) => /[\uAC00-\uD7AF]/.test(b))
+    if (bad) fail(`JSON-LD에 한글이 남았습니다: ${bad.slice(0, 120)}`)
+  }
+
   if (route.expect.faqFirstQuestion) {
     const faq = html.match(/<script[^>]*id="ld-faq"[^>]*>([\s\S]*?)<\/script>/)
     if (!faq) fail('#ld-faq JSON-LD 블록이 없습니다')

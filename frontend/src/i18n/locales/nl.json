@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Online Klembord – Tekst & Bestanden Delen tussen Telefoon en PC",
-    "description": "Gratis online klembord zonder account of app. Dezelfde wifi verbindt apparaten automatisch en deelt tekst, screenshots en bestanden. Verwijderd na vertrek."
+    "description": "Gratis online klembord zonder account of app. Dezelfde wifi verbindt apparaten automatisch en deelt tekst, screenshots en bestanden. Verwijderd na vertrek.",
+    "feature1": "Apparaten op hetzelfde wifi-netwerk verbinden automatisch",
+    "feature2": "Tekst en afbeeldingen van het klembord plakken en delen",
+    "feature3": "Bestanden uploaden met slepen en neerzetten",
+    "feature4": "Een apparaat verbinden met een QR-code",
+    "feature5": "Meerdere bestanden als één ZIP downloaden",
+    "feature6": "Vergrendelen met een wachtwoord",
+    "feature7": "Donkere modus, 24 talen, te installeren als app (PWA)"
   },
   "landing": {
     "headline": "Het online klembord tussen je telefoon en pc",

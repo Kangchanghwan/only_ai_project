@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Appunti online - trasferire file dal telefono al PC",
-    "description": "Appunti online gratis, senza registrazione né app. Trasferisci file, foto e testo dal telefono al PC con la stessa Wi-Fi, dal browser. Si cancella all'uscita."
+    "description": "Appunti online gratis, senza registrazione né app. Trasferisci file, foto e testo dal telefono al PC con la stessa Wi-Fi, dal browser. Si cancella all'uscita.",
+    "feature1": "I dispositivi sulla stessa Wi-Fi si collegano da soli",
+    "feature2": "Incolla e condividi testo e immagini dagli appunti",
+    "feature3": "Caricamento file con trascina e rilascia",
+    "feature4": "Collega un dispositivo con un codice QR",
+    "feature5": "Scarica più file in un unico ZIP",
+    "feature6": "Blocco con password",
+    "feature7": "Modalità scura, 24 lingue, installabile come app (PWA)"
   },
   "landing": {
     "headline": "Gli appunti online tra il telefono e il PC",

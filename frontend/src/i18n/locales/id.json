@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Clipboard online - kirim file HP ke laptop tanpa daftar",
-    "description": "Clipboard online: tempel teks, screenshot, atau file, lalu buka dan salin di perangkat lain. Gratis, tanpa daftar atau aplikasi. Wi-Fi sama terhubung otomatis."
+    "description": "Clipboard online: tempel teks, screenshot, atau file, lalu buka dan salin di perangkat lain. Gratis, tanpa daftar atau aplikasi. Wi-Fi sama terhubung otomatis.",
+    "feature1": "Perangkat di Wi-Fi yang sama terhubung otomatis",
+    "feature2": "Tempel dan bagikan teks serta gambar dari clipboard",
+    "feature3": "Unggah file dengan seret dan lepas",
+    "feature4": "Hubungkan perangkat dengan kode QR",
+    "feature5": "Unduh beberapa file sebagai satu ZIP",
+    "feature6": "Kunci dengan kata sandi",
+    "feature7": "Mode gelap, 24 bahasa, bisa dipasang sebagai aplikasi (PWA)"
   },
   "landing": {
     "headline": "Clipboard online antara HP dan PC kamu",

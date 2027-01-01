@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Online Clipboard – Share Text, Images & Files – Clipboard Share",
-    "description": "Free online clipboard: paste text, screenshots or files, then open them on your other device. No sign-up, no app, no code to type on the same Wi-Fi."
+    "description": "Free online clipboard: paste text, screenshots or files, then open them on your other device. No sign-up, no app, no code to type on the same Wi-Fi.",
+    "feature1": "Devices on the same Wi-Fi connect automatically",
+    "feature2": "Paste and share clipboard text and images",
+    "feature3": "Drag-and-drop file upload",
+    "feature4": "Connect a device with a QR code",
+    "feature5": "Download several files as one ZIP",
+    "feature6": "Lock with a password",
+    "feature7": "Dark mode, 24 languages, install as an app (PWA)"
   },
   "landing": {
     "headline": "The online clipboard between your phone and PC",

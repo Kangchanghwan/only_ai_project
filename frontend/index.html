@@ -307,7 +307,7 @@
     </style>
 
     <!-- Structured Data (JSON-LD) - Organization -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="ld-org">
     {
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -320,7 +320,7 @@
     </script>
 
     <!-- Structured Data (JSON-LD) - WebSite -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="ld-website">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -334,7 +334,7 @@
     </script>
 
     <!-- Structured Data (JSON-LD) - WebApplication -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="ld-webapp">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -348,13 +348,13 @@
       "browserRequirements": "Requires JavaScript. Modern browser (Chrome, Firefox, Safari, Edge).",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
-        "같은 네트워크 기기 자동 연결",
+        "같은 와이파이 기기 자동 연결",
         "클립보드 텍스트·이미지 붙여넣기 공유",
         "파일 드래그 앤 드롭 업로드",
-        "QR 코드로 파일 전달",
-        "여러 파일 순차 다운로드",
-        "모두 나가면 자동 삭제",
-        "다크 모드, 21개 언어, PWA 설치"
+        "QR 코드로 기기 연결",
+        "여러 파일을 ZIP 하나로 받기",
+        "비밀번호로 잠그기",
+        "다크 모드, 24개 언어, 앱으로 설치(PWA)"
       ],
       "screenshot": { "@type": "ImageObject", "url": "https://www.clipboardapp.org/og-image.png", "width": 1200, "height": 630 },
       "author": { "@type": "Organization", "name": "Clipboard Share" },

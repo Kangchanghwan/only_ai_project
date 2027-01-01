@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Online-Zwischenablage - Dateien vom Handy auf den PC",
-    "description": "Kostenlose Online-Zwischenablage ohne Anmeldung und App. Dateien, Fotos, Text vom Handy auf den PC im selben WLAN senden, im Browser. Beim Verlassen gelöscht."
+    "description": "Kostenlose Online-Zwischenablage ohne Anmeldung und App. Dateien, Fotos, Text vom Handy auf den PC im selben WLAN senden, im Browser. Beim Verlassen gelöscht.",
+    "feature1": "Geräte im selben WLAN verbinden sich automatisch",
+    "feature2": "Text und Bilder aus der Zwischenablage einfügen und teilen",
+    "feature3": "Datei-Upload per Drag-and-drop",
+    "feature4": "Gerät per QR-Code verbinden",
+    "feature5": "Mehrere Dateien als eine ZIP herunterladen",
+    "feature6": "Mit Passwort sperren",
+    "feature7": "Dunkelmodus, 24 Sprachen, als App installierbar (PWA)"
   },
   "landing": {
     "headline": "Die Online-Zwischenablage zwischen deinem Handy und deinem PC",

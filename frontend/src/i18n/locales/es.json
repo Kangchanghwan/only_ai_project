@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Portapapeles online - pasar archivos del móvil al PC",
-    "description": "Portapapeles online gratis, sin registro ni app. Pasa archivos, fotos y texto del móvil al PC con la misma Wi-Fi, desde el navegador. Se borra todo al salir."
+    "description": "Portapapeles online gratis, sin registro ni app. Pasa archivos, fotos y texto del móvil al PC con la misma Wi-Fi, desde el navegador. Se borra todo al salir.",
+    "feature1": "Los dispositivos en la misma Wi-Fi se conectan solos",
+    "feature2": "Pega y comparte texto e imágenes del portapapeles",
+    "feature3": "Subida de archivos arrastrando y soltando",
+    "feature4": "Conecta un dispositivo con un código QR",
+    "feature5": "Descarga varios archivos en un solo ZIP",
+    "feature6": "Bloqueo con contraseña",
+    "feature7": "Modo oscuro, 24 idiomas, instalable como app (PWA)"
   },
   "landing": {
     "headline": "El portapapeles online entre tu móvil y tu PC",

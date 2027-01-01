@@ -361,7 +361,14 @@
   },
   "seo": {
     "title": "Online-urklipp – dela text, bilder och filer mellan mobil och dator",
-    "description": "Gratis online-urklipp utan konto och app. Enheter på samma Wi-Fi ansluter automatiskt och delar text, skärmdumpar och filer direkt. Raderas när du lämnar."
+    "description": "Gratis online-urklipp utan konto och app. Enheter på samma Wi-Fi ansluter automatiskt och delar text, skärmdumpar och filer direkt. Raderas när du lämnar.",
+    "feature1": "Enheter på samma wifi ansluter automatiskt",
+    "feature2": "Klistra in och dela text och bilder från urklipp",
+    "feature3": "Filuppladdning med dra och släpp",
+    "feature4": "Anslut en enhet med en QR-kod",
+    "feature5": "Ladda ner flera filer som en ZIP",
+    "feature6": "Lås med lösenord",
+    "feature7": "Mörkt läge, 24 språk, kan installeras som app (PWA)"
   },
   "landing": {
     "headline": "Online-urklippet mellan din mobil och dator",
