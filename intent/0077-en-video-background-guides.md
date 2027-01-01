@@ -1,6 +1,6 @@
 # Intent: 영어 동영상 자르기·이미지 배경 제거 착지 페이지 2개
 
-Author: growth-operator (agent). Status: draft (로컬 커밋, 메인 검수 후 push). Created: 2027-01-01.
+Author: growth-operator (agent). Status: shipped. Created: 2027-01-01.
 Trigger: growth-10k.md 레버 1(영어 /en/ 노출). 0073~0076에 이어 같은 편집기의 아직 안 다룬 동영상 편집기와 Background 탭을 연다.
 
 ## Problem
@@ -48,3 +48,4 @@ intent 0075와 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 클릭
 
 ## Result
 - 2027-01-01: 로컬 커밋, 메인 검수 대기
+- 2027-01-01: 배포 8cdd71ff(auto/20270101-en-video-background 자동 머지), 라이브 200. 메인 검수: 본문 화면 사실은 하위 에이전트 라이브 확인값이고 수치는 더미 시험값이라고 밝힘, 보관 문장은 en.json privateHelper·keepLinePrivate·summarySize와 같음, edit2·edit3 인용 일치, 배경 패널의 기기 안 처리 문구는 확인 못 해 안 씀, em dash·금지어 없음('first'는 CSS 선택자뿐). 색인 확인 01-08 URL 검사(재요청 금지).

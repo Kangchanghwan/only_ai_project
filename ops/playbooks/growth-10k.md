@@ -68,8 +68,10 @@ owner 2026-12-17 결정: 2027-01-14까지 GA4 28일 활성 사용자(원본) 10,
 | 12-29(화) | 1·4 | **완료** 영어 사진 가이드 2(intent 0073, af2a11f): /en/guide/remove-location-from-photo.html('remove location/gps/exif from photo'), /en/guide/extract-text-from-image.html('extract text from image', 'image to text'). 라이브 영어 화면 새 방에서 더미 JPG(GPS·Make·Model)로 Location data > Remove location data > Download, 받은 파일은 EXIF 전부 비어 있음, 방 원본은 그대로. 더미 PNG 영어 3줄 OCR이 줄 단위로 일치(Get 뒤 약 7.6초, 도구 약 38 MB 한 번). 들어오는 링크: 색인된 영어 가이드 3곳 + 허브. 외부 링크 상태: awesome-cloudflare PR #431 병합(12-23), awesome-web-online-tools #492 승인·README 'Clipboard Sharing'에 /en/ 반영(12-28). URL 검사: 0067 hwp 2개 색인됨(12-24), 0071 2개 발견됨-미색인 | 색인일 +7·+28 (01-05 URL 검사), 01-04 GA 소스 github.com·uretgec.github.io |
 | 12-30(수) | 1·4 | **완료** 영어 사진 편집 가이드 2(남는 슬롯까지 채움): /en/guide/blur-face-in-photo.html(intent 0074, f3642fb, 'blur face in photo'·'pixelate face online'·'blur license plate'), /en/guide/compress-image-online.html(intent 0075, 763563c, 'compress image online'·'reduce photo size'·'convert image to webp'). 라이브 영어 화면 새 방에서 더미 JPG·PNG로 Mosaic(영역 선택·Find faces·세기 2~100px)과 Compress & Convert(Under 500KB 2.71 MB → 499 KB, 1280px, PNG → WEBP) 확인, 받은 파일 Pillow 대조. 라이브 판정은 별도 하위 에이전트, GSC 색인 요청 2. /en/ 외부 링크 1곳: NHTanvir/awesome-no-signup-tools 'Text and File Sharing'에 PR #45(entries/clipboard-share.toml 1개, 12-29 외부 PR 병합 선례, 워크플로 관리자 승인 대기) | 01-01 PR #45 병합 여부, 01-06 두 페이지 URL 검사 |
 | 12-31(목) | 판독·1·4 | **완료** 0058 14일 성공(일일 루틴 판독: /en/ 하루 48.1 → 87.3클릭, +82%, 8.5 → 6.4위, closed). 영어 사진 편집 가이드 2(intent 0076, 8b6d468): /en/guide/crop-image-online.html('crop image online'·'crop photo online'·'rotate image online'), /en/guide/add-arrow-to-screenshot.html('add arrow to screenshot'·'annotate screenshot online'·'add text to image online'). 라이브 영어 화면 새 방에서 더미 JPG·PNG로 Crop(1:1 → 1000x1000, Free 손잡이 1280x800 → 887x564, Right 회전 1000x1600)과 Draw(Arrow·Text·Highlighter, 6색·3크기, 1280x800 유지·픽셀 반영) 확인, 원본 그대로. 라이브 판정 별도 하위 에이전트, GSC 색인 요청 2. URL 재검사 17개(재요청 없음): 새로 색인 6(iphone-video·pc-to-pc·phone-video·word/excel/ppt-to-pdf), 0069 크롤링됨-미색인, 0070 발견됨-미색인, 언어 첫 페이지 0/5·ru 2번째 미색인, phone-edit-hwp·phone-edit-excel-word·vi 첫 페이지는 '알려지지 않은 URL'(200·canonical·index 정상, 들어오는 링크 있음). /en/ 외부 링크 1곳 더: amardeeplakshkar/awesome-no-signup-tools 'Quick Utilities'에 PR #135(1줄) | 01-03 PR #135·01-01 PR #45 병합 여부, 01-07 두 페이지 URL 검사 |
-| 01-01(금) | 판정 | 2주차 점검선 2,200 | |
-| 01-02~07 | 1~4 | 성공한 패턴 확장(언어 추가 ja·zh·de·fr, 한국 주제 확장) | |
+| 01-01(금) | 판정·1·1'·3·4 | **완료** 2주차 판정: 신규 1,308 / 2,200(7절 표). 늘어난 297명 중 305명이 구글 /en/. 바로 실행: 영어 새 기능 가이드 2(intent 0077, 8cdd71ff): /en/guide/trim-video-online.html('trim video online'·'convert video to mp4'·'mute video'·'extract audio from video'), /en/guide/remove-background-from-image.html('remove background from image'·'make background transparent'), 라이브 영어 화면 새 방에서 더미 영상·그림으로 확인(PC 전용, 폰 크기에는 Edit·Background 없음), 라이브 판정 별도 하위 에이전트, GSC 색인 요청. 한국어 미색인 가이드 4개(phone-edit-hwp·phone-edit-excel-word·pdf-edit-without-program·video-frame-to-photo)로 가는 관련 글 1줄을 색인된 5곳에(93820251). /id/ 설명 실험(intent 0078, aae63b39, 사이트 전체 영향 1건). /en/ 외부 링크: ishanvyas22/awesome-open-source-systems PR #62. 모든 언어 홈 프리렌더 본문의 한국어 두 단어 수정 PR #251(앱 코드, owner 머지) | 01-03 PR #62·#45, 01-04 0078 3일, 01-08 두 가이드 URL 검사 |
+| 01-02(토) | 1·3·4 | 영어 새 기능 가이드 2(오피스 문서 수정 또는 txt·csv 수정, 워드·엑셀·PPT PDF 변환 중), 색인된 영어 가이드 3곳(send-text·transfer-photos·files-and-images)에서 0071~0077 새 가이드로 관련 글 1줄씩, /en/ 외부 목록 1곳 | |
+| 01-03(일) | 1·1'·4 | 0064 /vi/ 14일 판독, 영어 새 기능 가이드 2, 외부 목록 1곳, PR #62·#45 확인 | |
+| 01-04(월)~07(목) | 1·1'·3·4 | 매일 영어 새 기능 가이드 2 + /en/ 외부 목록 1곳. 사이트 전체 영향 슬롯은 언어 홈 설명 pt(01-05)·es(01-06) 순(0078 3일 확인 뒤). PR #251 머지 뒤 /en/ 재크롤 요청 | |
 | 01-08(금) | 판정 | 3주차 점검선 2,800 | |
 | 01-15(금) | 판정 | 최종 | |
 
@@ -116,3 +118,29 @@ GSC URL별 클릭(12-18~23 6일 / 전주 7일): /en/ 517 / 332(6.4위 / 8.4위),
 2. 색인 병목을 푼다: 새 페이지마다 색인된 페이지 2곳 이상에서 같은 날 링크, 첫 화면 → 허브(PR #225).
 3. 새 페이지 슬롯은 영어부터 채운다(12-26~30 일정). 한국어는 owner 새 기능이 나올 때 1개씩(0070처럼).
 4. qr 초대 신규는 전체 신규의 약 11%라 1~3이 늘면 같이 는다.
+
+### 2주차 (12-25~12-31, 판정 01-01): 신규 1,308 / 점검선 2,200
+GA4 첫 사용자 소스/매체별 7일 신규(이번 주 vs 1주차 1,011):
+
+| 소스 | 2주차 | 1주차 | 변화 | 레버 |
+|---|---|---|---|---|
+| google / organic | 788 | 483 | +305 | 1 (거의 /en/) |
+| (direct) / (none) | 327 | 309 | +18 | 두 번째 기기·재방문 |
+| qr / empty_state(+global_tab) | 114 | 113 | +1 | 방 초대 |
+| bing / organic | 31 | 36 | -5 | 1 |
+| blog.naver.com(+m) | 12 | 23 | -11 | 일일 루틴 네이버 |
+| velog.io | 6 | 0 | +6 | 일일 루틴 velog |
+| github.com·nextgeeker.com | 2 | 1 | +1 | 4 (외부 목록 PR #431·#492·#135) |
+| reddit·fazier·startupbase·HN | 0 | 1 | -1 | 4 |
+| 기타(cn.bing·duckduckgo·yahoo·chatgpt·gemini·cafe·ping 등) | 약 28 | 약 45 | | |
+
+GA 착지(신규): /en/ 866(1주차 509, +357), / 352(405, -53), /ru/ 39(33), /id/ 10(4), /ja/ 10(18), /pt/ 8(4), /es/ 8(8), /zh/ 7(9), /vi/ 4(5).
+GSC URL별 클릭(12-25~12-31 / 12-18~12-24, 노출): 전체 약 1,080 / 745. /en/ 870 / 577(83,944 / 89,136노출, CTR 1.04% / 0.65%), /ru/ 81 / 67, / 25 / 19, 영어 가이드 합 약 38 / 29(send-text-from-phone-to-pc 14, transfer-photos-iphone-to-windows 7, files-and-images 6). 0071~0076 새 영어 가이드 12개는 상위 30 밖(색인 대기). 언어 홈: /id/ 8 / 1,207노출(0.7%), /pt/ 8, /vi/ 7, /es/ 6.
+검색어: "online clipboard" 124클릭 / 43,345노출 / 5.4위(CTR 0.29%), "clipboard" 349 / 22,653 / 7.7위. 구글 인도 검색(01-01, hl=en gl=in)에서 /en/은 6번째, 우리 설명문이 그대로 스니펫으로 나온다. 위 5개는 도메인·앱 이름이 "online clipboard"인 곳이라 CTR은 순위에 묶여 있다.
+
+**판정과 3주차에 몰 곳**: 늘어난 297명 중 305명이 구글 /en/에서 왔다. 효과가 난 레버는 여전히 레버 1 하나다(순위 8.5 → 5.4위로 클릭 1.5배). 레버 3(새 가이드 12개)은 색인 대기로 아직 0~1클릭, 레버 4(외부 목록 3곳 실림)는 직접 유입 2명이지만 /en/ 순위를 받치는 링크로 본다. 3주차 점검선 2,800에 닿으려면 1,492명이 더 필요하고, 그 크기를 가진 곳은 "online clipboard" 주 4.3만 노출과 "clipboard" 주 2.3만 노출뿐이다(3위 안이면 이 두 검색어만으로 주 1,000명 이상 더 들어올 크기, 가설). 그래서 3주차는:
+1. /en/ 순위: /en/로 오는 외부 링크 하루 1곳(최근 30일 외부 PR 병합 선례가 있는 목록만). 01-01 ishanvyas22/awesome-open-source-systems PR #62.
+2. 영어 새 기능 가이드 하루 2(01-01 trim-video-online·remove-background-from-image, 다음 후보: 오피스 문서 수정, txt·csv 수정, 워드·엑셀·PPT PDF 변환, 사진 PDF, 전자서명). 각 페이지에서 /en/로 링크.
+3. 색인 병목: 색인된 가이드에서 미색인 가이드로 관련 글 1줄씩(01-01 한국어 5곳 93820251), 영어는 색인된 send-text·transfer-photos·files-and-images에서 새 영어 가이드로.
+4. 언어 홈 설명(사이트 전체 영향 슬롯): ru·vi 방식(붙여넣고 다른 기기에서 열기)을 노출이 가장 큰 /id/(주 1,207노출, CTR 0.7%)부터, 다음 pt·es.
+5. 모든 언어 홈 프리렌더 본문에 한국어 '붙여넣기'·'비밀번호로 잠그기'가 섞여 구글에 찍히는 문제(01-01 재현) → 앱 코드 PR(owner 머지).
