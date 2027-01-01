@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import logger from '../utils/logger';
-import { maskUrl } from '../utils/logRedact';
+import { maskIp, maskUrl } from '../utils/logRedact';
 
 /** 운영에서 성공(2xx/3xx) + 빠른 요청 중 로그로 남기는 비율. env REQUEST_LOG_SAMPLE_RATE(0~1)로 조정 */
 const getSampleRate = (): number => {
@@ -21,7 +21,8 @@ export const requestLogger = (req: Request, res: Response, next: NextFunction): 
   const quiet = production && Math.random() >= getSampleRate();
 
   // 요청 시작 로그 (운영에서는 샘플링에 걸린 요청만)
-  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  // IP는 끝자리를 가려서 남긴다 (정보는 최소화)
+  const clientIp = maskIp(req.ip || req.socket.remoteAddress);
 
   if (!quiet) logger.info(`[REQ] ${req.method} ${maskUrl(req.originalUrl)} - IP: ${clientIp}`);
 

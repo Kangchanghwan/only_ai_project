@@ -4,7 +4,7 @@ import { EventEmitter } from 'events';
 import type { Request, Response } from 'express';
 import logger from '../utils/logger';
 import { requestLogger } from '../middleware/requestLogger';
-import { maskFileName, maskKey, maskRoomId, maskUrl } from '../utils/logRedact';
+import { maskFileName, maskIp, maskKey, maskRoomId, maskUrl } from '../utils/logRedact';
 
 describe('로그에 파일 이름과 온전한 방 ID를 남기지 않는다', () => {
     test('방 ID는 앞부분만', () => {
@@ -48,6 +48,19 @@ describe('로그에 파일 이름과 온전한 방 ID를 남기지 않는다', (
         expect(all).toContain('*.docx');
         expect(all).not.toContain(encodeURIComponent('비밀계약서'));
         expect(all).not.toContain('1a2b3c4d5e6f');
+        expect(all).toContain('IP: 1.1.1.x');
+        expect(all).not.toContain('1.1.1.1');
+    });
+
+    test('IP는 끝자리를 가린다', () => {
+        expect(maskIp('123.45.67.89')).toBe('123.45.67.x');
+        expect(maskIp('::ffff:203.0.113.7')).toBe('203.0.113.x');
+        expect(maskIp('2001:db8:1234:5678::1')).toBe('2001:db8:1234:x');
+        expect(maskIp('2001:db8::1')).toBe('2001:db8:x');
+        expect(maskIp('fe80::1%en0')).toBe('fe80:x');
+        expect(maskIp('::1')).toBe('x');
+        expect(maskIp(undefined)).toBe('x');
+        expect(maskIp('not-an-ip')).toBe('x');
     });
 
     test('소스의 로그 문장에 가리지 않은 이름·키·방 ID를 넣지 않는다', () => {

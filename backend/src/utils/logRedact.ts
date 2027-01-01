@@ -47,3 +47,22 @@ export const maskUrl = (url: string): string => {
     const names = query.split('&').map((p) => p.split('=')[0]).filter(Boolean).slice(0, 10);
     return names.length ? `${masked}?${names.join('&')}` : masked;
 };
+
+/**
+ * 접속 IP의 끝자리를 가린다. 장애 추적에는 어느 대역에서 온 요청인지만 있으면 된다.
+ * IPv4 `123.45.67.89` → `123.45.67.x`, IPv4 매핑 `::ffff:123.45.67.89` → `123.45.67.x`,
+ * IPv6 `2001:db8:1234:5678::1` → `2001:db8:1234:x` (앞 세 칸만). 알아볼 수 없는 값은 `x`.
+ */
+export const maskIp = (ip: string | undefined | null): string => {
+    if (!ip) return 'x';
+    const v4 = /^(?:::ffff:)?(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.\d{1,3}$/i.exec(ip.trim());
+    if (v4) return `${v4[1]}.${v4[2]}.${v4[3]}.x`;
+    const v6 = ip.trim().split('%')[0];
+    if (/^[0-9a-f:]+$/i.test(v6) && v6.includes(':')) {
+        const [head] = v6.split('::');
+        const parts = head ? head.split(':').filter(Boolean) : [];
+        const kept = parts.slice(0, 3);
+        return kept.length ? `${kept.join(':')}:x` : 'x';
+    }
+    return 'x';
+};
