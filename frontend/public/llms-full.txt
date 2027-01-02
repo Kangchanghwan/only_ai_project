@@ -3649,6 +3649,141 @@ That was not tested. The test file had real text lines. A scan is a picture of t
 
 ---
 
+Source: https://www.clipboardapp.org/en/guide/edit-word-document-online.html
+
+# Edit a Word, Excel or PowerPoint file online without Office
+
+You have a .docx with one wrong number and no Office on this computer. Clipboard Share is an [online clipboard](https://www.clipboardapp.org/en/) with a document editor in the browser: put the file in a room, press Edit, fix it, and keep the result as a new file. There is no account to create. The steps below were checked with small made-up files on a Mac desktop browser on January 2, 2027.
+
+## How to edit a DOCX, XLSX or PPTX in the browser
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) on a computer. Press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. The room shows "Auto-encrypted room".
+- Press **Choose files** and pick the .docx, .xlsx or .pptx file. The page confirms with "file(s) uploaded!". If an invite window opens, close it.
+- On the file row press **⋯**. The menu has Edit, Convert to PDF, Share via QR code and Delete. Choose **Edit**. The editor opens in a new browser tab with File, Home, Insert and other tabs at the top. The original tab says "The editor is open in a new tab". Keep it open.
+- Click into the text, the cell or the slide and type. Until you save, the editor shows "Not saved to the room yet."
+- Go back to the original tab, press **Save ▾** and choose **Save to room as…** for a new file, or **Download** to save it to your computer. To get a new room file onto this computer, press **Receive** on its row.
+
+## New file, download, or overwrite: pick before you save
+
+This matters if you want to keep the file you started with. The **Save ▾** button in the original tab lists three choices.
+- **Save to room as…** asks "New file name to save in the room" and suggests a name ending in _edited. Your original stays in the room next to the new file.
+- **Download** saves the edited file to your computer. The copy in the room is not changed.
+- **Save (overwrite original)** replaces the file in the room. Pressing ⌘+S in the editor tab does the same: it showed "Saved to the room: file name. You can close this tab when you are done."
+
+So if the original has to survive, use Save to room as… or Download and do not press ⌘+S. The key shown on a Mac is ⌘S.
+
+## What was checked
+
+These are dummy test files, only a few KB each. The numbers describe this test, not your documents.
+- **Word (.docx):** four lines of text. "Total 120" was changed to "Total 150" and saved with Save to room as…. The new file had the new line, the original in the room was byte for byte the file that was uploaded, and the size went from 1.7 KB to 24.7 KB.
+- **Excel (.xlsx):** one cell was changed from 40 to 50. The total, a SUM formula, went from 120 to 130 in the editor. The downloaded file had both new values and still had the formula, and the copy in the room was unchanged.
+- **PowerPoint (.pptx):** two slides. "Total 120" on slide 1 was changed to "Total 150" and saved with ⌘+S. The room file was replaced, and the file received from the room had the new text, with the second slide as before.
+
+Open the saved file and look through it before you send it on, above all if the layout matters.
+
+## On a phone
+
+The app's help says that on a phone you can change the text only. In a phone-sized test (a 390 by 844 screen, with the browser identifying as an iPhone), Edit was in the file menu and the editor opened on the same page, without the tab bar and toolbar of the computer version. In a Word file, tapping a line and typing a letter worked, and the file saved with Download had it. Save ▾ is at the top right and lists the same three choices. In an Excel file, a new number could be typed into a cell and the total followed; that change was not saved. PowerPoint was not tried at phone size, and none of this was tried on a real phone.
+
+## Not tested
+- The older .doc, .xls and .ppt formats.
+- Large files, and documents with images, charts, complex tables, macros or unusual fonts.
+- Password-protected files.
+- Two people editing the same file.
+- Windows keyboard shortcuts and real phones.
+- Other online editors. This guide does not compare them.
+
+## Who can see the file
+- A room says "Only devices in this room can open it. No password needed". The room also shows "Text and files kept 1 day" and "5GB per file".
+- Anyone who has the room's QR code or link can join, so share it only with people you trust.
+- Files shared on the **Same network** tab can be seen by other people on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### Can I edit a Word document online free with no sign up?
+
+Yes. Create a room in Clipboard Share, upload the .docx, choose Edit from its menu and save with Download or Save to room as. No account or e-mail address is asked for.
+
+### Can I edit a DOCX without Microsoft Office?
+
+Yes. The editor runs in the browser tab, so Office does not need to be installed. Very detailed layouts were not tested, so check the saved file.
+
+### Can I edit Excel and PowerPoint files too?
+
+Yes. An .xlsx and a .pptx file were edited the same way in the test: a cell value in the spreadsheet and a line on a slide.
+
+### Does saving change my original file?
+
+Save to room as and Download leave the room copy as it was. Save (overwrite original) and the Save shortcut in the editor replace the copy in the room. The file on your own disk is not touched by the upload.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
+Source: https://www.clipboardapp.org/en/guide/convert-word-to-pdf-online.html
+
+# Word to PDF online: convert DOCX, Excel and PowerPoint in your browser
+
+A form wants a PDF and you only have a .docx. Clipboard Share is an [online clipboard](https://www.clipboardapp.org/en/) where a file in a room has a Convert to PDF button. It works from a browser tab with no account, and the PDF shows up next to your original. The steps below were checked with small made-up files on a Mac desktop browser on January 2, 2027.
+
+## How to convert DOCX to PDF
+- Open [https://www.clipboardapp.org/en/](https://www.clipboardapp.org/en/) on a computer. Press **+ New room**, give it a name (or leave it empty) and choose **Create a new room**. The room shows "Auto-encrypted room".
+- Press **Choose files** and pick the .docx, .xlsx or .pptx file. The page confirms with "file(s) uploaded!". If an invite window opens, close it.
+- On the file row press **⋯** and choose **Convert to PDF**. When it finishes, the page says "Converted to PDF: file name.pdf" and a new row with the same name and a .pdf ending is in the room.
+- Press **Receive** on the PDF row to save it to your computer.
+
+Excel to PDF and PowerPoint to PDF are the same steps: upload the .xlsx or .pptx and choose **Convert to PDF** from its menu. Korean .hwp files have their own guide, [HWP to PDF](https://www.clipboardapp.org/en/guide/hwp-to-pdf.html).
+
+## What was checked
+
+Three dummy files were converted, one after another. The sizes and times are from this test only.
+- **.docx** (1.7 KB, four lines): a 1 page PDF of 51.6 KB.
+- **.xlsx** (2.1 KB, one small table): a 1 page PDF of 27.8 KB.
+- **.pptx** (18.4 KB, two slides): a 2 page PDF of 29.1 KB.
+
+Each PDF appeared in the room roughly 6 to 8 seconds after pressing the button. All three were real text PDFs: the words and numbers could be extracted and matched the originals. The original files were still in the room afterwards. Only the text was compared, not fonts, spacing or page breaks, so open the PDF and look at it before you submit it.
+
+## Need to change something before converting?
+
+Change the document before converting it: see [how to edit a Word, Excel or PowerPoint file online](https://www.clipboardapp.org/en/guide/edit-word-document-online.html). Convert the file you saved. In the test, the presentation was edited and saved first, and its PDF had the new text. To change a line in the PDF itself, see [edit a PDF online](https://www.clipboardapp.org/en/guide/edit-pdf-online.html).
+
+## On a phone
+
+In a phone-sized test (a 390 by 844 screen, with the browser identifying as an iPhone), the file menu also listed Convert to PDF. The conversion itself was not run at that size, and it was not tried on a real phone.
+
+## Not tested
+- The older .doc, .xls and .ppt formats.
+- Large or many-page files, and documents with images, charts, complex tables or unusual fonts.
+- Wide spreadsheets that might split across pages.
+- Password-protected files.
+- Other converters. This guide does not compare them.
+
+## Who can see the file
+- A room says "Only devices in this room can open it. No password needed". The room also shows "Text and files kept 1 day" and "5GB per file".
+- Anyone who has the room's QR code or link can join, so share it only with people you trust.
+- Files shared on the **Same network** tab can be seen by other people on that internet connection. In a school, office or café, use a room instead.
+
+## Questions
+
+### Is this Word to PDF converter free with no sign up?
+
+Yes. Create a room, upload the .docx, choose Convert to PDF and press Receive. No account or e-mail address is asked for, and there is nothing to install.
+
+### Can I convert Excel and PowerPoint to PDF as well?
+
+Yes. An .xlsx and a .pptx file were converted with the same menu item in the test.
+
+### Does converting change my original file?
+
+No. The PDF is added to the room as a new file, and the original stays there.
+
+### Will the PDF look exactly like my Word file?
+
+That was not checked. The text in the test PDFs matched the originals, but layout and fonts were not compared. Open the PDF before you send it.
+
+[Try it now](https://www.clipboardapp.org/en/)
+
+---
+
 Source: https://www.clipboardapp.org/en/guide/extract-frame-from-video.html
 
 # Extract a frame from a video and save it as an image
