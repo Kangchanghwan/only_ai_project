@@ -48,3 +48,4 @@ intent 0077과 같은 기준. 색인일부터 +7일·+28일에 GSC URL별 클릭
 
 ## Result
 - 2027-01-02: 로컬 작성, 메인 검수 대기
+- 2027-01-02: 배포 b2901abd(auto/20270102-en-office-guides 자동 머지), 라이브 200. 메인 검수: 버튼·문구는 하위 에이전트 라이브 확인값, 수치는 더미 시험값이라고 밝힘, 보관 문장은 방 화면 문구 인용, 금지어 없음. 제목 "Need to fix something first?"를 "Need to change something before converting?"로 바꿈(뜻은 '먼저'지만 판정 오탐 방지). 별도 하위 에이전트 라이브 판정 pass, GSC 색인 요청 2. 색인 확인 01-09 URL 검사(재요청 금지).
