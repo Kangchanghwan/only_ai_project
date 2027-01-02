@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { describe, it, expect, afterEach } from 'vitest'
+import { mount, enableAutoUnmount } from '@vue/test-utils'
 import RoomScreen from './RoomScreenView.vue'
 import { mountRoomView } from '../../test/mountRoomView'
 import i18n from '../../i18n/index.js'
@@ -18,6 +18,10 @@ const base = {
 }
 const room = (status = 'online') => [{ roomId: G, name: '우리 방', peer: null, status }]
 const mountWith = (props) => mountRoomView(RoomScreen, { props: { ...base, ...props }, global: { plugins: [i18n], stubs } })
+
+// 초대 QR 칸은 QR을 비동기로 만든 뒤 다시 그린다. 테스트마다 화면을 닫아, 파일이 끝나고 테스트 환경이 정리된 뒤
+// 늦게 끝난 QR이 다시 그리다 'window is not defined' 처리 안 된 오류를 내지 않게 한다(CI 간헐 실패)
+enableAutoUnmount(afterEach)
 
 describe('RoomScreen 그룹 방', () => {
 
